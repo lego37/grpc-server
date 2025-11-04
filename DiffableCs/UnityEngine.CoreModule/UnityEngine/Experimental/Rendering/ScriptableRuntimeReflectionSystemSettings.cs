@@ -1,0 +1,47 @@
+namespace UnityEngine.Experimental.Rendering;
+
+[NativeHeader("Runtime/Camera/ScriptableRuntimeReflectionSystem.h")]
+[RequiredByNativeCode]
+public static class ScriptableRuntimeReflectionSystemSettings
+{
+	private static ScriptableRuntimeReflectionSystemWrapper s_Instance; //Field offset: 0x0
+
+	private static ScriptableRuntimeReflectionSystemWrapper Internal_ScriptableRuntimeReflectionSystemSettings_instance
+	{
+		[RequiredByNativeCode]
+		private get { } //Length: 83
+	}
+
+	private static IScriptableRuntimeReflectionSystem Internal_ScriptableRuntimeReflectionSystemSettings_system
+	{
+		private get { } //Length: 97
+		[RequiredByNativeCode]
+		private set { } //Length: 348
+	}
+
+	public static IScriptableRuntimeReflectionSystem system
+	{
+		 get { } //Length: 148
+		 set { } //Length: 974
+	}
+
+	private static ScriptableRuntimeReflectionSystemSettings() { }
+
+	[RequiredByNativeCode]
+	private static ScriptableRuntimeReflectionSystemWrapper get_Internal_ScriptableRuntimeReflectionSystemSettings_instance() { }
+
+	private static IScriptableRuntimeReflectionSystem get_Internal_ScriptableRuntimeReflectionSystemSettings_system() { }
+
+	public static IScriptableRuntimeReflectionSystem get_system() { }
+
+	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType::AfterSceneLoad (0))]
+	[StaticAccessor("ScriptableRuntimeReflectionSystem", StaticAccessorType::DoubleColon (2))]
+	private static void ScriptingDirtyReflectionSystemInstance() { }
+
+	[RequiredByNativeCode]
+	private static void set_Internal_ScriptableRuntimeReflectionSystemSettings_system(IScriptableRuntimeReflectionSystem value) { }
+
+	public static void set_system(IScriptableRuntimeReflectionSystem value) { }
+
+}
+

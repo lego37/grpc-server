@@ -1,0 +1,99 @@
+namespace Steamworks.Data;
+
+internal static class Defines
+{
+	internal static readonly AppId k_uAppIdInvalid; //Field offset: 0x0
+	internal static readonly DepotId_t k_uDepotIdInvalid; //Field offset: 0x4
+	internal static readonly SteamAPICall_t k_uAPICallInvalid; //Field offset: 0x8
+	internal static readonly PartyBeaconID_t k_ulPartyBeaconIdInvalid; //Field offset: 0x10
+	internal static readonly HAuthTicket k_HAuthTicketInvalid; //Field offset: 0x18
+	internal static readonly uint k_unSteamAccountIDMask; //Field offset: 0x1C
+	internal static readonly uint k_unSteamAccountInstanceMask; //Field offset: 0x20
+	internal static readonly uint k_unSteamUserDefaultInstance; //Field offset: 0x24
+	internal static readonly int k_cchGameExtraInfoMax; //Field offset: 0x28
+	internal static readonly int k_cchMaxFriendsGroupName; //Field offset: 0x2C
+	internal static readonly int k_cFriendsGroupLimit; //Field offset: 0x30
+	internal static readonly FriendsGroupID_t k_FriendsGroupID_Invalid; //Field offset: 0x34
+	internal static readonly int k_cEnumerateFollowersMax; //Field offset: 0x38
+	internal static readonly uint k_cubChatMetadataMax; //Field offset: 0x3C
+	internal static readonly int k_cbMaxGameServerGameDir; //Field offset: 0x40
+	internal static readonly int k_cbMaxGameServerMapName; //Field offset: 0x44
+	internal static readonly int k_cbMaxGameServerGameDescription; //Field offset: 0x48
+	internal static readonly int k_cbMaxGameServerName; //Field offset: 0x4C
+	internal static readonly int k_cbMaxGameServerTags; //Field offset: 0x50
+	internal static readonly int k_cbMaxGameServerGameData; //Field offset: 0x54
+	internal static readonly int HSERVERQUERY_INVALID; //Field offset: 0x58
+	internal static readonly uint k_unFavoriteFlagNone; //Field offset: 0x5C
+	internal static readonly uint k_unFavoriteFlagFavorite; //Field offset: 0x60
+	internal static readonly uint k_unFavoriteFlagHistory; //Field offset: 0x64
+	internal static readonly uint k_unMaxCloudFileChunkSize; //Field offset: 0x68
+	internal static readonly PublishedFileId k_PublishedFileIdInvalid; //Field offset: 0x70
+	internal static readonly UGCHandle_t k_UGCHandleInvalid; //Field offset: 0x78
+	internal static readonly PublishedFileUpdateHandle_t k_PublishedFileUpdateHandleInvalid; //Field offset: 0x80
+	internal static readonly UGCFileWriteStreamHandle_t k_UGCFileStreamHandleInvalid; //Field offset: 0x88
+	internal static readonly uint k_cchPublishedDocumentTitleMax; //Field offset: 0x90
+	internal static readonly uint k_cchPublishedDocumentDescriptionMax; //Field offset: 0x94
+	internal static readonly uint k_cchPublishedDocumentChangeDescriptionMax; //Field offset: 0x98
+	internal static readonly uint k_unEnumeratePublishedFilesMaxResults; //Field offset: 0x9C
+	internal static readonly uint k_cchTagListMax; //Field offset: 0xA0
+	internal static readonly uint k_cchFilenameMax; //Field offset: 0xA4
+	internal static readonly uint k_cchPublishedFileURLMax; //Field offset: 0xA8
+	internal static readonly int k_cubAppProofOfPurchaseKeyMax; //Field offset: 0xAC
+	internal static readonly uint k_nScreenshotMaxTaggedUsers; //Field offset: 0xB0
+	internal static readonly uint k_nScreenshotMaxTaggedPublishedFiles; //Field offset: 0xB4
+	internal static readonly int k_cubUFSTagTypeMax; //Field offset: 0xB8
+	internal static readonly int k_cubUFSTagValueMax; //Field offset: 0xBC
+	internal static readonly int k_ScreenshotThumbWidth; //Field offset: 0xC0
+	internal static readonly UGCQueryHandle_t k_UGCQueryHandleInvalid; //Field offset: 0xC8
+	internal static readonly UGCUpdateHandle_t k_UGCUpdateHandleInvalid; //Field offset: 0xD0
+	internal static readonly uint kNumUGCResultsPerPage; //Field offset: 0xD8
+	internal static readonly uint k_cchDeveloperMetadataMax; //Field offset: 0xDC
+	internal static readonly uint INVALID_HTMLBROWSER; //Field offset: 0xE0
+	internal static readonly InventoryItemId k_SteamItemInstanceIDInvalid; //Field offset: 0xE8
+	internal static readonly SteamInventoryResult_t k_SteamInventoryResultInvalid; //Field offset: 0xF0
+	internal static readonly SteamInventoryUpdateHandle_t k_SteamInventoryUpdateHandleInvalid; //Field offset: 0xF8
+	internal static readonly Connection k_HSteamNetConnection_Invalid; //Field offset: 0x100
+	internal static readonly Socket k_HSteamListenSocket_Invalid; //Field offset: 0x104
+	internal static readonly HSteamNetPollGroup k_HSteamNetPollGroup_Invalid; //Field offset: 0x108
+	internal static readonly int k_cchMaxSteamNetworkingErrMsg; //Field offset: 0x10C
+	internal static readonly int k_cchSteamNetworkingMaxConnectionCloseReason; //Field offset: 0x110
+	internal static readonly int k_cchSteamNetworkingMaxConnectionDescription; //Field offset: 0x114
+	internal static readonly int k_cchSteamNetworkingMaxConnectionAppName; //Field offset: 0x118
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_Unauthenticated; //Field offset: 0x11C
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_Unencrypted; //Field offset: 0x120
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_LoopbackBuffers; //Field offset: 0x124
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_Fast; //Field offset: 0x128
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_Relayed; //Field offset: 0x12C
+	internal static readonly int k_nSteamNetworkConnectionInfoFlags_DualWifi; //Field offset: 0x130
+	internal static readonly int k_cbMaxSteamNetworkingSocketsMessageSizeSend; //Field offset: 0x134
+	internal static readonly int k_nSteamNetworkingSend_Unreliable; //Field offset: 0x138
+	internal static readonly int k_nSteamNetworkingSend_NoNagle; //Field offset: 0x13C
+	internal static readonly int k_nSteamNetworkingSend_UnreliableNoNagle; //Field offset: 0x140
+	internal static readonly int k_nSteamNetworkingSend_NoDelay; //Field offset: 0x144
+	internal static readonly int k_nSteamNetworkingSend_UnreliableNoDelay; //Field offset: 0x148
+	internal static readonly int k_nSteamNetworkingSend_Reliable; //Field offset: 0x14C
+	internal static readonly int k_nSteamNetworkingSend_ReliableNoNagle; //Field offset: 0x150
+	internal static readonly int k_nSteamNetworkingSend_UseCurrentThread; //Field offset: 0x154
+	internal static readonly int k_nSteamNetworkingSend_AutoRestartBrokenSession; //Field offset: 0x158
+	internal static readonly int k_cchMaxSteamNetworkingPingLocationString; //Field offset: 0x15C
+	internal static readonly int k_nSteamNetworkingPing_Failed; //Field offset: 0x160
+	internal static readonly int k_nSteamNetworkingPing_Unknown; //Field offset: 0x164
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Default; //Field offset: 0x168
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Disable; //Field offset: 0x16C
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Relay; //Field offset: 0x170
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Private; //Field offset: 0x174
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_Public; //Field offset: 0x178
+	internal static readonly int k_nSteamNetworkingConfig_P2P_Transport_ICE_Enable_All; //Field offset: 0x17C
+	internal static readonly SteamNetworkingPOPID k_SteamDatagramPOPID_dev; //Field offset: 0x180
+	internal static readonly ushort STEAMGAMESERVER_QUERY_PORT_SHARED; //Field offset: 0x184
+	internal static readonly ushort MASTERSERVERUPDATERPORT_USEGAMESOCKETSHARE; //Field offset: 0x186
+	internal static readonly uint k_cbSteamDatagramMaxSerializedTicket; //Field offset: 0x188
+	internal static readonly uint k_cbMaxSteamDatagramGameCoordinatorServerLoginAppData; //Field offset: 0x18C
+	internal static readonly uint k_cbMaxSteamDatagramGameCoordinatorServerLoginSerialized; //Field offset: 0x190
+	internal static readonly int k_cbSteamNetworkingSocketsFakeUDPPortRecommendedMTU; //Field offset: 0x194
+	internal static readonly int k_cbSteamNetworkingSocketsFakeUDPPortMaxMessageSize; //Field offset: 0x198
+
+	private static Defines() { }
+
+}
+
