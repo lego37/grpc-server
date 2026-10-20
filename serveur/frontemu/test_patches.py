@@ -747,6 +747,60 @@ def test_reward_entitlement():
     print("OK  reward_entitlement -> items=%s" % [x.id for x in r.entitlement.list])
 
 
+def test_template_par_mode():
+    """Le temoin doit decrire assez d'armees pour le mode joue.
+
+    Le GameData servi EST celui du replay temoin : ses `initial_actions` creent
+    une base et ses extensions PAR ARMEE. Avec un temoin 1v1 (2 armees) en 2v2,
+    `fill_matchmaking_armies` plafonne a 2 armees et les slots 2/3 n'ont ni base
+    ni unites : 4 joueurs dans le HUD, rien sur la carte (le sim tourne quand
+    meme, les revenus montent).
+    """
+    assert (fe.ai_count(1), fe.ai_count(2), fe.ai_count(4), fe.ai_count(5),
+            fe.ai_count(0)) == (1, 3, 1, 2, 0)
+
+    import replay_dec
+    p2 = replay_dec.newest_replay(min_frames=1000, min_armies=2)
+    p4 = replay_dec.newest_replay(min_frames=1000, min_armies=4)
+    assert p2, "aucun replay temoin a 2 armees"
+    assert p4, "aucun replay temoin a 4 armees (2v2 impossible)"
+    n2 = len(replay_dec.load_replay(p2).game_data.game_config.armies)
+    n4 = len(replay_dec.load_replay(p4).game_data.game_config.armies)
+    assert n4 >= 4
+    print("temoin 2 armees : %s (%d)" % (os.path.basename(p2), n2))
+    print("temoin 4 armees : %s (%d)" % (os.path.basename(p4), n4))
+
+    # 2v2 en matchmaking solo : 4 armees, toutes pourvues (joueur ou IA).
+    cfg = fe.Cfg()
+    fe.CFG = cfg
+    msg = fe.mk("front_pb.FrontServerConsumer")
+    msg.join_matchmaking_queue.game_mode = 2          # MODE_2V2
+    pm = msg.join_matchmaking_queue.party_members.add()
+    pm.deck.units.extend([75, 74, 76, 73])
+    out = fe.process_front(msg, cfg, "127.0.0.1:9")
+    assert [o for o in out if o.HasField("matchmaking_game_found_notification")]
+
+    gc = cfg.game_data.game_config
+    print("2v2 : %d armees, carte=%r, %d actions initiales"
+          % (len(gc.armies), gc.map.display_name,
+             len(cfg.game_data.initial_actions)))
+    assert len(gc.armies) == 4, "2v2 servi avec %d armees" % len(gc.armies)
+    for i, a in enumerate(gc.armies):
+        assert len(a.players) == 1, "armee %d sans joueur" % i
+        p = a.players[0]
+        humain = p.player_handle_with_name.player_handle.steam_id
+        assert humain or p.ai_profile_id, "armee %d ni humaine ni IA" % i
+    ia = [a for a in gc.armies if a.players[0].ai_profile_id]
+    assert len(ia) == 3
+    # une base par armee : 4 QG (type 3) dans les actions initiales
+    qg = [x.create_entity.army_id for x in cfg.game_data.initial_actions
+          if x.HasField("create_entity") and x.create_entity.entity_type == 3]
+    print("QG crees par armee : %s" % sorted(qg))
+    assert sorted(qg) == [0, 1, 2, 3], "2v2 sans base pour certaines armees"
+    # la grille de placement doit etre servie (sinon crash sim au 1er pas)
+    assert len(gc.map.cell_data) > 1000, "2v2 sans grille de placement"
+
+
 if __name__ == "__main__":
     for t in (test_ftue_flags, test_ftue_flags_forces_true,
               test_ftue_flags_forces,
@@ -755,6 +809,8 @@ if __name__ == "__main__":
               test_lobby, test_lan_pairing, test_ftue_flags_off_by_default,
               test_start_gating, test_attente_2e_joueur,
               test_matchmaking_1vai, test_matchmaking_1v1_solo,
+              test_template_par_mode,
+              test_game_connection_info_spectate,
               test_login_profil_complet,
               test_profil_et_commandes_debug,
               test_cosmetic_keys, test_reward_entitlement,

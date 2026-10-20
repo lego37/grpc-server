@@ -248,21 +248,18 @@ Frida (captures `s6/s7/s8.png`).
 Test de non-régression : `test_matchmaking_1v1_solo` (armées) ; le champ
 `spectate_target_handle` est vérifié par `test_patches.py`.
 
-### 2v2 : la carte se charge, mais les unités restent invisibles (20/10)
+### 2v2 : grille de placement, puis « armées manquantes » — CORRIGÉ (21/10)
 
-Symptôme : 2v2 → écran de chargement (bonne carte : « 2v2 / MINES CENTRALES :
-Mars ») → `ERREUR INATTENDUE`. `Player.log` :
-`Unhandled exception ... simulation.dll (+0x9a203) ... reading location 0x0` au
-**premier pas** de simulation.
+Deux problèmes distincts se cachaient derrière le 2v2.
 
-Cause exacte : `GameData.game_config.map.cell_data` — la **grille de placement**
-de la carte (~292 Ko) — est présente dans les replays du build 37822 mais
-**vide dans tous les replays 30807/31240**, donc dans **tous** nos replays 2v2.
-Grille vide = ligne nulle lue au premier `SimStep`.
+**1. `map.cell_data` vide → `ERREUR INATTENDUE`.** `GameData.game_config.map.
+cell_data` — la **grille de placement** de la carte (~292 Ko) — est présente dans
+les replays du build 37822 mais **vide dans les replays 30807/31240**. Grille
+vide = ligne nulle lue au premier `SimStep` (`simulation.dll+0x9a203`).
 
 Correctif (`prepare_game_data`) : quand `map.cell_data` est vide, le serveur
 emprunte la grille au replay le plus récent du build client qui en a une
-(surcharge : `--map-cell-from <replay.rep>`). Journal :
+(surcharge : `--map-cell-from <replay.rep>`) :
 
 ```
 !! carte du temoin sans grille de placement (replay d'un ancien build)
@@ -270,17 +267,45 @@ emprunte la grille au replay le plus récent du build client qui en a une
    292696 octets
 ```
 
-Résultat mesuré : le 2v2 **démarre** sur la bonne carte, avec **4 joueurs nommés**
-(`lego37` + 3 `Robot d'entraînement`) — le « `[0]` sans portrait » venait
-simplement du fait qu'on ne servait que 2 armées pour un mode à 4 slots. Le sim
-tourne (frames, revenus, IA qui joue).
+Mesure : les grilles `RGame1v1.cells` et `RGame2v2.cells` du client sont
+identiques à **99,99 %** (25 cellules sur 292 140) — l'emprunt est donc sans
+risque. Format : l'asset Unity `RGame2v2.cells` (TextAsset de
+`Battle Aces_Data/resources.assets`) est un conteneur `UCLL` (magic + version +
+largeur + hauteur + flags, puis 1 octet par cellule) ; `cell_data` est la même
+matrice sur 16 octets d'en-tête (`largeur+2`, `hauteur`, flags, 0).
 
-Ce qui reste bloqué : **aucune unité n'est visible**. Les `initial_actions` du
-replay 2024 décrivent les entités/unités de *son* build ; dans le build 37822
-elles existent encore dans la simulation (les revenus montent) mais n'ont plus de
-modèle associé. Pour un vrai 2v2 il faut réécrire ces actions de départ avec les
-ids du build courant (ou dupliquer les `initial_actions` d'un replay 1v1 37822
-pour les armées 2/3, avec des positions tournées) — chantier suivant.
+**2. Un témoin 1v1 ne décrit que 2 armées.** Le GameData servi *est* celui du
+replay témoin : ses `initial_actions` créent une base et ses extensions **par
+armée**. Avec un témoin 1v1 (2 armées) en mode 2v2, `fill_matchmaking_armies`
+plafonnait à 2 armées et les slots 2/3 n'avaient **ni base ni unités** — d'où
+l'écran « 4 joueurs mais rien sur la carte », et non un problème d'ids d'un
+autre build (vérifié : les types d'entités utilisés par la 2v2 31240 — 3, 19, 88,
+89 — existent tous en 37822).
+
+Correctif : sélection du témoin **par mode**, via
+`replay_dec.newest_replay(min_armies=N)` et `ai_count(mode)` (1v1 → 2 armées,
+2v2 → 4, 2vAI → 3, 1vAI → 2). Le serveur journalise :
+
+```
+GameData temoin (4 armee(s) demandee(s)) : ...-build-37822_...rep
+GameData servi : mode=2 armees=4 entites=64 capacites=34 carte='RGame2v2.unity'
+```
+
+Résultat mesuré (21/10, 00:12) : 2v2 complet — carte `RGame2v2`, 4 armées,
+4 joueurs dans le HUD (`lego37` + 3 `Robot d'entraînement`), base posée, unités
+et bâtiments visibles, revenus qui montent, IA qui joue.
+
+**Reste : la première partie après un lancement à froid.** Les pods de
+débarquement restent figés en l'air pendant ~2 min 30 en 2v2 alors que l'horloge
+de partie tourne déjà ; la base se pose ensuite normalement. C'est le temps de
+chargement des **sessions IA locales** (une par armée : le `Player.log` montre 4
+blocs `Unit prefab finished loading` successifs), pas un problème de données —
+d'où un délai plus court en 1v1 (une seule session IA en plus de la nôtre). La
+2ᵉ partie de la même session démarre instantanément (vérifié : base déjà posée à
+09:27, aucun pod). `--start-delay-ms` ne peut que retarder le début du sim, pas
+accélérer ce chargement ; le seul contournement pratique est de jouer une partie
+courte (1v1) avant le premier 2v2.
+
 
 ### Fin de partie 1v1 : « ERREUR INATTENDUE » sur l'écran de débrief — CORRIGÉ (20/10)
 
@@ -638,6 +663,13 @@ recopie, sinon `refresh_profile` doublait les paliers).
 Symptômes rapportés : la base ne « pose » pas (pas d'animation d'atterrissage),
 les unités se déplacent sans animation de marche, les tirs restent figés, les
 unités à animation d'apparition sont invisibles.
+
+**Mesure du 21/10 (2v2, 00:10-00:16)** : « la base ne pose pas » se produit sur
+la **première partie après un lancement à froid**. Les pods restent figés en
+l'air alors que l'horloge de partie tourne, puis tout se pose d'un coup au bout
+de ~2 min 30 en 2v2. La **2ᵉ partie de la même session** est normale (base déjà
+posée à 09:27, aucun pod visible) : c'est le chargement des sessions IA locales
+(une par armée), pas la réplication ni les prefabs.
 
 Mesures sur `frida_trace.log` (partie Proving Grounds complète) :
 

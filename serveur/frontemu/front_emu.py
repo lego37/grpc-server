@@ -166,6 +166,11 @@ class Cfg:
         # On la tire d'un replay local, qui EST un GameData complet.
         self.replay_path = None          # None -> le plus recent de AutoSaveReplays
         self.game_data_template = None   # game_pb.GameData temoin
+        # Replay effectivement choisi comme temoin (--replay, ou selection
+        # automatique par mode : un temoin 1v1 n'a que 2 armees, il n'a donc ni
+        # base ni unites pour un 2v2).
+        self.template_path = None
+        self.template_cache = {}         # nb d'armees requises -> (chemin, GameData)
         self.game_data = None            # game_pb.GameData servi
         self.game_data_gz = None         # gzip(protobuf) pour JoinedGame
         self.fps = 20                    # cadence de simulation (replays : 20 fps)
@@ -1015,6 +1020,15 @@ def game_connection_info(cfg, name="lan-game-1", steam_id=None):
     return ci
 
 
+def ai_count(mode):
+    """Nombre d'IA qui completent une partie de matchmaking.
+
+    MODE_1V1 (1) : 1 IA ; MODE_2V2 (2) : 3 IA (le joueur + 3 bots = 4 armees) ;
+    MODE_1VAI (4) : 1 IA ; MODE_2VAI (5) : 2 IA. Ailleurs : aucune.
+    """
+    return {1: 1, 2: 3, 4: 1, 5: 2}.get(mode, 0)
+
+
 def fill_matchmaking_armies(cfg, mode, ident=None):
     """Armees d'une partie de MATCHMAKING (le joueur + N IA selon le mode).
 
@@ -1033,7 +1047,7 @@ def fill_matchmaking_armies(cfg, mode, ident=None):
     On sert donc des IA a la place (1 en 1v1, 3 en 2v2).
     """
     gc = cfg.game_data.game_config
-    n_ai = {1: 1, 2: 3, 4: 1, 5: 2}.get(mode, 0)
+    n_ai = ai_count(mode)
     if not len(gc.armies):
         log("    !! matchmaking : aucune armee dans le temoin")
         return
@@ -1097,8 +1111,23 @@ def prepare_game_data(cfg, req, ident=None):
     (entites, carte, actions initiales) vient du serveur. On la tire d'un replay
     local, car un .rep *est* un GameData complet.
     """
-    if cfg.game_data_template is None:
+    # Nombre d'armees que la partie va utiliser (joueur + IA en matchmaking).
+    # Le GameData servi EST celui du replay temoin : ses `initial_actions`
+    # creent une base et ses extensions PAR ARMEE, et ses armees portent les
+    # joueurs. Un temoin 1v1 (2 armees) ne peut donc pas decrire un 2v2
+    # (4 armees) : les armees 2/3 n'auraient ni base ni unites (rien a l'ecran,
+    # alors que le sim tourne et que les revenus montent).
+    besoin = 1 + ai_count(req.game_mode)
+
+    if cfg.template_cache.get(besoin) is None:
         path = cfg.replay_path
+        if not path:
+            path = replay_dec.newest_replay(min_frames=1000,
+                                            build=cfg.client_build,
+                                            min_armies=besoin)
+        if not path:
+            path = replay_dec.newest_replay(min_frames=1000,
+                                            min_armies=besoin)
         if not path:
             path = replay_dec.newest_replay(min_frames=1000,
                                             build=cfg.client_build)
@@ -1112,10 +1141,17 @@ def prepare_game_data(cfg, req, ident=None):
         except Exception:
             log("!!! replay illisible (%s) :\n%s" % (path, traceback.format_exc()))
             return
-        cfg.replay_path = path
-        cfg.game_data_template = rep.game_data
-        log("    GameData temoin : %s" % os.path.basename(path))
+        got = len(rep.game_data.game_config.armies)
+        if cfg.replay_path and got < besoin:
+            log("    !! --replay : %d armee(s) seulement, %d necessaires pour "
+                "le mode %d (les armees manquantes n'auront ni base ni unites)"
+                % (got, besoin, req.game_mode))
+        cfg.template_cache[besoin] = (path, rep.game_data)
+        log("    GameData temoin (%d armee(s) demandee(s)) : %s"
+            % (besoin, os.path.basename(path)))
         log("      %s" % replay_dec.summary(rep))
+
+    cfg.template_path, cfg.game_data_template = cfg.template_cache[besoin]
 
     ov = req.dynamic_game_data if req.HasField("dynamic_game_data") else None
 

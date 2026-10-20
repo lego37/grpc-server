@@ -87,7 +87,8 @@ def load_replay(path):
     return rep
 
 
-def newest_replay(directory=None, min_frames=0, build=None, need_cell=False):
+def newest_replay(directory=None, min_frames=0, build=None, need_cell=False,
+                  min_armies=0):
     """Replay le plus recent decrivant le build voulu.
 
     On parcourt REPLAY_DIRS dans l'ordre et on s'arrete au PREMIER repertoire
@@ -97,7 +98,10 @@ def newest_replay(directory=None, min_frames=0, build=None, need_cell=False):
     finiraient par servir de temoin a elles-memes.
 
     min_frames : ignore nos parties de test trop courtes ;
-    build      : ne garde que les replays dont le GameConfig annonce ce build.
+    build      : ne garde que les replays dont le GameConfig annonce ce build ;
+    min_armies : ne garde que les replays qui decrivent au moins N armees (le
+                 GameData servi *est* le GameData du replay : un temoin 1v1 ne
+                 contient que 2 armees, donc ni base ni unites pour un 2v2).
     """
     dirs = [directory] if directory else REPLAY_DIRS
     for d in dirs:
@@ -116,6 +120,8 @@ def newest_replay(directory=None, min_frames=0, build=None, need_cell=False):
                 gc = rep.game_data.game_config
                 if not gc.HasField("version_build") or gc.version_build.build != build:
                     continue
+            if min_armies and len(rep.game_data.game_config.armies) < min_armies:
+                continue
             if need_cell:
                 # Grille de placement (map.cell_data) : absente des replays des
                 # anciens builds (31240 et avant) -> le sim plante au 1er pas.
