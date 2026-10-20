@@ -17,10 +17,12 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 | `frida_hooks.js` + `ba_trace.mjs` | trace client (`frida_trace.log`) : protocole, VIS, IA |
 | `frida_asm.js` + `ba_trace_asm.mjs` + `asm_hooks.json` | trace assembleur (`frida_asm.log`) : appels horodatés à la ms |
 | `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (patch Frida, voir « Replays ») |
-| `replay_patch.mjs` | copie de référence du patch Frida (exécutable : `%TEMP%\opencode\frida-install`) |
-| `analysis\ba_exc.js` + `%TEMP%\opencode\frida-install\ba_exc.mjs` | trace des **exceptions** (`frida_exc.log`) : type, message, pile managed + pile native. Lancement : `node ba_exc.mjs 900` (jeu déjà démarré) |
-| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `key F1`, `focus`, `wait` (coordonnées = pixels image ×2) |
+| `replay_patch.mjs` | patch Frida du replay (exécuté **depuis le dépôt**, chemins relatifs) |
+| `analysis\ba_exc.js` + `analysis\frida_run.mjs` | trace des **exceptions** (`frida_exc.log`) : type, message, pile managed + pile native. Lancement : `node analysis\frida_run.mjs analysis\ba_exc.js` |
+| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
 | `analysis\resolve.py` | RVA → méthode (symbole le plus proche dans `names_index.tsv`) |
+| `analysis\proto_inventory.md` | **inventaire complet du protocole** (généré) : chaque champ des enveloppes, traité ou non, et la réponse émise |
+| `analysis\ports_probe.py` | relève les ports réellement ouverts par le jeu (`--watch 300`) |
 
 ## Lancer
 
@@ -65,6 +67,61 @@ toucher au `.toml` (il ne sert que de repli quand `-frontoverride` est absent).
 marqués `default = true` et c'est **le premier** de la liste qui gagne
 (10148) — pour en imposer un autre : le mettre en premier avec
 `default = true` et passer les autres à `false`.
+
+## Ports réellement utilisés par le jeu (mesuré le 20/10)
+
+Relevé `analysis/ports_probe.py --watch 420` pendant menu → chargement → partie
+→ écran de résultat (`analysis/ports_probe.log`) :
+
+| proto | sens | adresse | rôle |
+|---|---|---|---|
+| TCP | **sortant** | `127.0.0.1:23798 → 127.0.0.1:10148` | **la seule connexion** : front + partie (gRPC bidi) |
+| TCP | écoute | `[::]:23798` | socket local de cette même connexion |
+| UDP | écoute | `0.0.0.0:10148` | socket UDP du jeu (découverte / Steam networking) — **aucun trafic observé** |
+| UDP | écoute | `0.0.0.0:54877` | socket éphémère du jeu — aucun trafic observé |
+
+Conclusions :
+
+- le jeu **n'ouvre aucune autre connexion TCP** : ni télémétrie, ni serveur
+  externe, ni port de partie séparé. Tout passe par **10148** ;
+- les deux sockets UDP sont ouverts mais silencieux : en solo/LAN ils ne
+  servent à rien, et ils ne gênent pas ;
+- conséquence pratique : un seul port à autoriser dans le pare-feu
+  (`10148/tcp`), et pour deux PC sur le réseau, `--bind 0.0.0.0` +
+  `-frontoverride <IP-du-serveur>:10148` suffisent.
+
+> Ne pas confondre avec `gameconfig-client.toml` qui liste aussi 10149, 31001,
+> 30000, 30101, 31101 : ce sont les environnements **minikube** (serveurs
+> officiels), jamais contactés ici.
+
+## Chemins : tout est relatif au dépôt
+
+Le workspace a été déplacé (`work\` → `work\serveur\`) et plusieurs lanceurs
+pointaient encore vers l'ancien emplacement. C'est corrigé, et il n'y a plus
+**aucun chemin absolu vers le dépôt** dans les scripts :
+
+| Côté | Mécanisme |
+|---|---|
+| Python | `analysis/paths.py` : `ROOT`, `FRONTEMU`, `ANALYSIS`, `GAME`, `LOCALLOW`… calculés depuis `__file__` |
+| Node/Frida | `analysis/frida_common.mjs` : `ICI`, `ROOT`, `FRONTEMU`, chargement de `frida` via `createRequire` |
+| Batch | `%~dp0` / `cd /d "%~dp0"` |
+
+Seuls les chemins **extérieurs au dépôt** restent absolus, et tous sont
+surchargeables par variable d'environnement :
+
+```bat
+set BA_GAME=E:\Battle Aces (Beta)\Battle Aces (Beta) - free
+set BA_LOCALLOW=C:\Users\lego37\AppData\LocalLow\Uncapped Games\Battle Aces
+set BA_FRIDA_HOME=C:\Users\lego37\AppData\Local\Temp\opencode\frida-install
+```
+
+Contrôle après un déplacement :
+
+```bat
+python analysis\check_paths.py           rem liste [STALE] (inexistant) et [LOCAL] (absolu dans le dépôt)
+python analysis\check_paths.py --strict  rem code de sortie 1 si un chemin est cassé
+python analysis\paths.py                 rem affiche l'état de tous les chemins
+```
 
 ## Ce que fait le serveur
 
@@ -297,10 +354,35 @@ Mesures :
   `end_of_game_response.player_ratings` → l'entête ne change pas. Le drapeau
   reste disponible (off par défaut) mais n'apporte rien.
 
-Reste à faire : trouver quel champ alimente ce libellé. Prochaine piste
-concrète : hooker `TMPro.TMP_Text.set_text` (ou `UnityEngine.UI.Text.set_text`)
-pendant la transition et journaliser (texte, nom du GameObject) pour identifier
-l'élément exact qui reçoit « Aucun(e) ».
+**CAUSE TROUVÉE ET CORRIGÉE (20/10, 23 h 05)** : c'est `EndOfGameResponse.game_mode`.
+
+Le client **n'envoie pas** `game_mode` dans `end_of_game_request` (vérifié dans
+`frontemu/resultats/*.json` : le dump ne contient que `winningAllianceId`,
+`frameGameEnded`, `finalChecksum`, `gameStats`, `clientStats`). Le serveur
+laissait donc le champ à sa valeur par défaut, `MODE_NONE = 0`
+(`enum GameMode { MODE_NONE = 0; MODE_1V1 = 1; ... }` dans
+`proto/common_game_pb.proto`), et l'écran de résultat affiche le **libellé
+localisé de l'énumération** : `MODE_NONE` → « Aucun(e) ».
+
+Correctif (2 lignes dans le handler `end_of_game_request`) : si la requête ne
+porte pas `game_mode`, on reprend `CFG.game_data.game_config.game_mode` (le mode
+réellement servi dans le `GameData`). Vérifié en jeu : l'entête affiche
+maintenant **« 1v1 »**.
+
+> Leçon : l'entête n'était pas un nom de carte, ni une ligue, ni un nom de
+> joueur — c'était une **énumération** dont la valeur 0 est rendue par le
+> placeholder de localisation « Aucun(e) ». Toute valeur d'enum laissée à 0
+> dans une réponse s'affiche comme « Aucun(e) » ; c'est un piège générique à
+> garder en tête pour les autres écrans.
+
+Sondes conservées : `analysis/ba_result2.js` / `ba_result3.js` (+ runners
+`ba_result2.mjs` / `ba_result3.mjs`), hook de
+`UIPostGameController+MatchResultState.BuildMatchResultModel`
+(VA `0x183B7A630`), log `frontemu\frida_result*.log`.
+`analysis/ba_uiscan.js` (énumération des `TextMeshProUGUI` via `FindObjectsOfType`)
+a été écrit pour l'enquête mais **n'a pas servi** : `il2cpp_runtime_invoke` sur
+`Object.FindObjectsOfType` déclenche une violation d'accès (0x135) même depuis
+le thread principal. Ne pas perdre de temps avec cette voie.
 
 ### Profils d'IA : les ids valides du build
 
@@ -803,13 +885,16 @@ Remarques :
 
 ## Points ouverts (à itérer)
 
-- **Animations / atterrissage** : confirmer avec `VIS.evtState` /
-  `VIS.animState` si les transitions arrivent à la présentation (voir ci-dessus).
+- **Animations / atterrissage** : ✅ piste identifiée le 20/10 — le client
+  précharge les prefabs après `ready_to_play`, et la 1re partie à froid démarre
+  avant la fin du préchargement. Remède serveur : `--start-delay-ms 2500`
+  (voir la section dédiée). Reste à confirmer visuellement.
 - **Replays jouables** : ✅ validé le 20/10 (`lancer_replay.bat`, voir la
   section « Replays »).
 - **Débrief / écran de résultat** : ✅ corrigé le 20/10 (voir « Fin de partie
   1v1 »), enchaînement `résultat → baptême du feu → contrats → sentier de la
-  guerre → menu` sans plantage.
+  guerre → menu` sans plantage. Entête « Aucun(e) » : ✅ résolu le 20/10 au soir
+  (`EndOfGameResponse.game_mode` jamais rempli → `MODE_NONE`).
 - **Cosmétiques** : toujours bloqués par l'absence d'`EntitlementCache`
   (itemdefs Steam). L'équipement hors-Steam n'est possible que pour les
   cosmétiques déjà connus du client (voir « Cosmétiques : état mesuré »).
@@ -961,6 +1046,112 @@ en jeu (les touches de commandement sont celles qui manquaient) :
 À retenir pour nos tests automatiques : **F3 = abandon immédiat**, c'est le
 chemin le plus court pour atteindre l'écran de résultat (utilisé pour valider le
 correctif du débrief).
+
+### Les menus sont CONTEXTUELS : F1 **puis** F3 (relâcher entre les deux)
+
+Précision importante du 20/10 (elle explique plusieurs « la touche ne fait rien »
+de nos essais) :
+
+- `F1` (`ShowOptions`) **ouvre** le menu en jeu, dans lequel se trouve l'entrée
+  **ABANDON** ;
+- `F3` (`Concede`) n'agit **que lorsque ce menu est ouvert** : pressé en jeu,
+  seul, il ne fait rien (aucune erreur, aucun message) ;
+- il faut donc **relâcher** la touche entre les deux (un `keydown` maintenu ne
+  déclenche pas la seconde action), d'où la séquence `F1` → pause → `F3`.
+
+Côté automatisation, `analysis/autotest.py` fournit exactement ça :
+
+```bat
+python analysis\autotest.py keys F1,F3          rem 0,12 s d'appui, 0,6 s entre les deux
+python analysis\autotest.py keys F1,F3 0.2 1.5  rem appui 0,2 s / pause 1,5 s
+```
+
+Les touches sont envoyées en **scan code** (`MapVirtualKeyW` + `KEYEVENTF_SCANCODE`)
+et non en code virtuel seul. Limite mesurée le 20/10 : **le jeu ignore les
+touches injectées par `SendInput`**, même en scan code et même fenêtre au premier
+plan. Les **clics souris fonctionnent** parfaitement (`click X Y`), et l'icône de
+menu en bas à droite (`≈ 3704,1446`) ouvre le même menu que `F1`. En pratique :
+
+- automatisation fiable = **souris** : `click` sur l'icône de menu, puis sur
+  ABANDON / CONTINUER ;
+- les touches `F1`/`F3` sont à réserver aux essais **manuels**.
+
+## Animations absentes à la première partie (piste serveur : `--start-delay-ms`)
+
+Symptôme signalé : les animations (atterrissage de la base, intro) ne se jouent
+pas lors de la **première** partie après le lancement du jeu, alors qu'elles
+fonctionnent dès la seconde.
+
+Ce que montre `Player.log` : le client précharge les prefabs d'unités **après**
+avoir annoncé `ready_to_play` :
+
+```
+Connecting to: 127.0.0.1:10148 Service: game
+Loading map
+...
+Unit prefab finished loading. prewarming events Worker
+Unit prefab finished loading. prewarming events Crab
+...
+```
+
+Le bloc « prewarming events » apparaît une fois par unité, à chaque connexion de
+partie. À froid (première partie), les bundles sortent du disque : le
+préchargement n'est pas terminé quand la simulation démarre, donc l'intro et
+l'atterrissage de la base sont sautés. À la deuxième partie, les assets sont
+chauds (cache OS / `AssetMemoryManager`), d'où la différence.
+
+Le remède est côté serveur : **retarder `game_started`** après le dernier
+`ready_to_play` pour laisser le préchargement se terminer.
+
+```bat
+lancer_frontemu.bat --start-delay-ms 2500
+```
+
+- `0` par défaut (comportement inchangé, aucun risque pour les tests existants) ;
+- 1500 à 3000 ms est la plage à essayer ; le délai n'allonge que l'écran de
+  chargement ;
+- journal : `ready_to_play (joueur, humains=ready) -> game_started dans 2500 ms
+  (prechargement des prefabs cote client)` puis `game_started` à l'échéance.
+
+Validé le 20/10 : le délai est bien appliqué (23:01:58 → 23:02:08), la partie
+démarre normalement. Reste à confirmer **visuellement** sur une première partie
+à froid (c'est le test que seul l'œil peut trancher).
+
+## Inventaire protobuf complet (`analysis/proto_inventory.md`)
+
+Question récurrente : « pourquoi ne pas lister **tous** les appels protobuf, pour
+savoir à chaque fois ce qu'il faut envoyer ? » — c'est fait, et c'est
+**régénéré depuis le code** (donc jamais périmé) :
+
+```bat
+python analysis\proto_inventory.py
+```
+
+Le script relit `frontemu/proto/*.proto` **et** `frontemu/front_emu.py` et écrit :
+
+- `analysis/proto_inventory.md` — tableaux lisibles ;
+- `analysis/proto_inventory.tsv` — une ligne par champ (filtrable).
+
+Contenu :
+
+1. **les 11 services déclarés** (Account, Data, Discovery, External, Front,
+   GameManager, Matchmaking, Party, Reward, Game, Debug) avec la mention
+   « utilisé par le client » — seuls **FrontService** et **GameService** le sont ;
+2. **les 4 enveloppes du client** (`FrontServerConsumer`,
+   `FrontClientConsumer`, `GameServerConsumer`, `GameClientConsumer`) : numéro de
+   champ, type, **statut dans FrontEmu** (`traite`, `en-tete`, `non reference`,
+   `emis`, `jamais emis`) et surtout **la ou les réponses émises** (`emit("...")`,
+   y compris les envois différés : `broadcast_started`, boucle lockstep) ;
+3. **le détail des champs de chaque réponse** (tags protobuf à remplir) ;
+4. **les champs jamais utilisés**.
+
+État au 20/10 : **un seul champ client n'est pas référencé** —
+`force_matchmaking_batch` (message de debug, jamais envoyé par ce build), plus
+`message_context` qui est un simple en-tête présent sur tous les messages.
+
+> C'est ce document qui évite les erreurs « il manque un champ » : pour chaque
+> requête on lit la ligne correspondante et on sait exactement quoi renvoyer
+> (et quel champ laisser à 0 est dangereux — cf. `game_mode` → « Aucun(e) »).
 
 ## « QG Ultra 78 » = cosmétique de QG, pas une unité
 

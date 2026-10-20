@@ -3,7 +3,7 @@
  *
  *   node ba_trace_asm.mjs
  *
- * Produit E:\Battle Aces (Beta)\work\serveur\frontemu\frida_asm.log
+ * Produit frontemu/frida_asm.log (chemin relatif au depot)
  * Une ligne par evenement, horodatee a la milliseconde :
  *
  *   [05:41:12.345 +000123ms] ASM {"dt":0,"fn":"Unit.HandleStateTransition","a":["0x2227..","0x2"],"ret":1,"caller":"UnitManager.ProcessSimulationUpdate","tid":123}
@@ -33,17 +33,21 @@
  *   Pour un autre module : { "module": "KERNEL32.DLL", "off": "0x1a2b" }.
  *   stalker:true n'est a utiliser qu'en connaissance de cause (cf. README).
  */
-import frida from 'frida';
 import fs from 'fs';
 import path from 'path';
+import {
+  FRONTEMU, ROOT, loadFrida, resolvePath, makeLog,
+} from '../analysis/frida_common.mjs';
 
-const ICI = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
-const LOG = process.env.ASM_LOG ||
-  'E:\\Battle Aces (Beta)\\work\\serveur\\frontemu\\frida_asm.log';
-const AGENT = process.env.ASM_AGENT || path.join(ICI, 'frida_asm.js');
-const CONFIG = process.env.ASM_CONFIG || path.join(ICI, 'asm_hooks.json');
-const NAMES = process.env.ASM_NAMES ||
-  'E:\\Battle Aces (Beta)\\work\\serveur\\analysis\\names_index.tsv';
+const frida = loadFrida();
+
+/* chemins relatifs au depot : plus rien en dur sur E:\...\work */
+const ICI = FRONTEMU;
+const LOG = resolvePath(process.env.ASM_LOG || path.join(FRONTEMU, 'frida_asm.log'));
+const AGENT = resolvePath(process.env.ASM_AGENT || path.join(ICI, 'frida_asm.js'));
+const CONFIG = resolvePath(process.env.ASM_CONFIG || path.join(ICI, 'asm_hooks.json'));
+const NAMES = resolvePath(process.env.ASM_NAMES ||
+  path.join(ROOT, 'analysis', 'names_index.tsv'));
 const TARGETS = (process.env.ASM_TARGETS || 'Battle Aces.exe,Battle Aces')
   .split(',').map(s => s.trim()).filter(Boolean);
 const PID = process.env.ASM_PID ? Number(process.env.ASM_PID) : 0;

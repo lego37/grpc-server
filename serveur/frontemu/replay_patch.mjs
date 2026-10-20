@@ -17,10 +17,13 @@
  *
  * Usage : node replay_patch.mjs
  */
-import frida from 'frida';
 import fs from 'fs';
+import path from 'path';
+import { FRONTEMU, loadFrida, resolvePath } from '../analysis/frida_common.mjs';
 
-const LOG = 'E:\\Battle Aces (Beta)\\work\\serveur\\frontemu\\replay_patch.log';
+const frida = loadFrida();
+
+const LOG = resolvePath(process.env.BA_REPLAY_LOG || path.join(FRONTEMU, 'replay_patch.log'));
 const TARGETS = ['Battle Aces.exe', 'Battle Aces'];
 const WAIT_MS = 60000;
 

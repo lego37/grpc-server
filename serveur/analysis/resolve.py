@@ -6,7 +6,9 @@ Usage :
 import bisect
 import sys
 
-PATH = r"E:\Battle Aces (Beta)\work\serveur\analysis\names_index.tsv"
+from paths import NAMES_INDEX
+
+PATH = NAMES_INDEX
 
 
 def load():

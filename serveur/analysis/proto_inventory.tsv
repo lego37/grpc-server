@@ -1,0 +1,89 @@
+service	direction	num	champ	type	label	statut	reponse
+FrontService	client -> serveur	1	message_context	common_pb.MessageContext	optional	en-tete	-
+FrontService	client -> serveur	10	check_client_version	front_pb.ClientCheckVersionRequest	optional	traite	version_response
+FrontService	client -> serveur	11	get_filtered_environments	front_pb.GetFilteredEnvironmentsRequest	optional	traite	filtered_environments_response
+FrontService	client -> serveur	12	steam_login_request	front_pb.SteamLoginRequest	optional	traite	login_response, version_response, debug_info_update
+FrontService	client -> serveur	13	update_deck	front_pb.UpdateDeck	optional	traite	(aucune reponse)
+FrontService	client -> serveur	14	join_matchmaking_queue	game_pb.JoinMatchmakingQueue	optional	traite	matchmaking_queue_update, matchmaking_game_found_notification
+FrontService	client -> serveur	15	leave_matchmaking_queue	common_pb.LeaveMatchmakingQueue	optional	traite	matchmaking_queue_update
+FrontService	client -> serveur	17	create_game_request	game_pb.CreateGameRequest	optional	traite	create_game_response
+FrontService	client -> serveur	18	force_matchmaking_batch	common_pb.ForceMatchmakingBatch	optional	non reference	-
+FrontService	client -> serveur	19	update_in_game_status_notification	front_pb.UpdateInGameStatusNotification	optional	traite	matchmaking_queue_update
+FrontService	client -> serveur	20	profile_request	front_pb.ProfileRequest	optional	traite	profile_response
+FrontService	client -> serveur	21	save_decks_request	front_pb.SaveDecksRequest	optional	traite	save_decks_response
+FrontService	client -> serveur	22	get_game_versions	front_pb.GetGameVersions	optional	traite	get_game_versions_response
+FrontService	client -> serveur	23	invite_player_to_party_request	front_pb.InvitePlayerToPartyRequest	optional	traite	invite_player_to_party_response
+FrontService	client -> serveur	24	cancel_invite_to_party_request	front_pb.CancelInviteToPartyRequest	optional	traite	cancel_invite_to_party_response
+FrontService	client -> serveur	25	party_invite_reply_request	front_pb.PartyInviteReplyRequest	optional	traite	party_invite_reply_response
+FrontService	client -> serveur	26	join_matchmaking_queue_as_party	game_pb.JoinMatchmakingQueueAsParty	optional	traite	(aucune reponse)
+FrontService	client -> serveur	27	disband_party_notification	front_pb.DisbandPartyNotification	optional	traite	(aucune reponse)
+FrontService	client -> serveur	28	save_deck_request	front_pb.SaveDeckRequest	optional	traite	save_deck_response
+FrontService	client -> serveur	29	save_selected_deck_request	front_pb.SaveSelectedDeckRequest	optional	traite	save_deck_response
+FrontService	client -> serveur	30	sent_rich_presence_join_request_notification	front_pb.SentRichPresenceJoinRequestNotification	optional	traite	(aucune reponse)
+FrontService	client -> serveur	31	bi_client_telemetry_notification	business_intelligence_pb.BIClientTelemetryNotification	optional	traite	(aucune reponse)
+FrontService	client -> serveur	32	debug_command_notification	front_pb.DebugCommandNotification	optional	traite	profile_response
+FrontService	client -> serveur	33	create_lobby_request	front_pb.CreateLobbyRequest	optional	traite	create_lobby_response
+FrontService	client -> serveur	34	update_lobby_state_request	front_pb.UpdateLobbyStateRequest	optional	traite	update_lobby_state_response, lobby_closed_notification
+FrontService	client -> serveur	35	tutorial_part_complete_notification	front_pb.TutorialPartCompleteNotification	optional	traite	(aucune reponse)
+FrontService	client -> serveur	36	reconcile_progression_request	common_pb.ReconcileProgressionRequest	optional	traite	reconcile_progression_response
+FrontService	client -> serveur	37	save_cosmetic_loadout_request	common_pb.SaveCosmeticLoadoutRequest	optional	traite	(aucune reponse)
+FrontService	client -> serveur	38	clear_last_game_conn_info_request	front_pb.ClearLastGameConnectionInfoRequest	optional	traite	clear_last_game_conn_info_response
+FrontService	client -> serveur	39	validate_judge_login_request	common_pb.ValidateJudgeLoginRequest	optional	traite	validate_judge_login_response
+FrontService	client -> serveur	40	judge_pay_request	common_pb.JudgePayRequest	optional	traite	judge_pay_response
+FrontService	client -> serveur	41	report_pay_notification	common_pb.ReportPayNotification	optional	traite	(aucune reponse)
+FrontService	client -> serveur	42	survey_1_criteria_met_notification	front_pb.Survey1CriteriaMetNotification	optional	traite	(aucune reponse)
+FrontService	serveur -> client	1	message_context	common_pb.MessageContext	optional	en-tete	-
+FrontService	serveur -> client	2	error	common_pb.Error	optional	emis	dans emit
+FrontService	serveur -> client	10	version_response	front_pb.ClientCheckVersionResponse	optional	emis	reponse a check_client_version, steam_login_request
+FrontService	serveur -> client	11	filtered_environments_response	front_pb.GetFilteredEnvironmentsResponse	optional	emis	reponse a get_filtered_environments
+FrontService	serveur -> client	12	login_response	front_pb.LoginResponse	optional	emis	reponse a steam_login_request
+FrontService	serveur -> client	13	debug_info_update	front_pb.DebugInfoUpdateNotification	optional	emis	reponse a steam_login_request
+FrontService	serveur -> client	14	matchmaking_queue_update	common_pb.MatchmakingQueueUpdate	optional	emis	reponse a join_matchmaking_queue, leave_matchmaking_queue, update_in_game_status_notification
+FrontService	serveur -> client	15	create_game_response	game_pb.CreateGameResponse	optional	emis	reponse a create_game_request
+FrontService	serveur -> client	16	matchmaking_game_found_notification	front_pb.MatchmakingGameFoundNotification	optional	emis	reponse a join_matchmaking_queue
+FrontService	serveur -> client	17	profile_response	front_pb.ProfileResponse	optional	emis	reponse a debug_command_notification, profile_request
+FrontService	serveur -> client	18	save_decks_response	front_pb.SaveDecksResponse	optional	emis	reponse a save_decks_request
+FrontService	serveur -> client	19	get_game_versions_response	front_pb.GetGameVersionsResponse	optional	emis	reponse a get_game_versions
+FrontService	serveur -> client	20	save_profile_notification	front_pb.SaveProfileNotification	optional	jamais emis	-
+FrontService	serveur -> client	21	invite_player_to_party_response	front_pb.InvitePlayerToPartyResponse	optional	emis	reponse a invite_player_to_party_request
+FrontService	serveur -> client	22	cancel_invite_to_party_response	front_pb.CancelInviteToPartyResponse	optional	emis	reponse a cancel_invite_to_party_request
+FrontService	serveur -> client	23	party_invite_update_notification	front_pb.PartyInviteUpdateNotification	optional	jamais emis	-
+FrontService	serveur -> client	24	party_invite_request_notification	front_pb.PartyInviteRequestNotification	optional	jamais emis	-
+FrontService	serveur -> client	25	party_invite_reply_response	front_pb.PartyInviteReplyResponse	optional	emis	reponse a party_invite_reply_request
+FrontService	serveur -> client	26	party_disbanded_notification	front_pb.PartyDisbandedNotification	optional	jamais emis	-
+FrontService	serveur -> client	27	save_deck_response	front_pb.SaveDeckResponse	optional	emis	reponse a save_deck_request, save_selected_deck_request
+FrontService	serveur -> client	28	custom_game_created_notification	front_pb.CustomGameCreatedNotification	optional	jamais emis	-
+FrontService	serveur -> client	29	create_lobby_response	front_pb.CreateLobbyResponse	optional	emis	reponse a create_lobby_request
+FrontService	serveur -> client	30	update_lobby_state_response	front_pb.UpdateLobbyStateResponse	optional	emis	reponse a update_lobby_state_request
+FrontService	serveur -> client	31	lobby_state_notification	front_pb.LobbyStateNotification	optional	jamais emis	-
+FrontService	serveur -> client	32	lobby_closed_notification	front_pb.LobbyClosedNotification	optional	emis	reponse a update_lobby_state_request
+FrontService	serveur -> client	33	service_event_notification	front_pb.ServiceEventNotification	optional	jamais emis	-
+FrontService	serveur -> client	34	reconcile_progression_response	common_pb.ReconcileProgressionResponse	optional	emis	reponse a reconcile_progression_request
+FrontService	serveur -> client	35	free_unit_rotation_changed_notification	front_pb.FreeUnitRotationChangedNotification	optional	jamais emis	-
+FrontService	serveur -> client	36	save_cosmetic_loadout_request	common_pb.SaveCosmeticLoadoutResponse	optional	jamais emis	-
+FrontService	serveur -> client	37	clear_last_game_conn_info_response	front_pb.ClearLastGameConnectionInfoResponse	optional	emis	reponse a clear_last_game_conn_info_request
+FrontService	serveur -> client	38	validate_judge_login_response	common_pb.ValidateJudgeLoginResponse	optional	emis	reponse a validate_judge_login_request
+FrontService	serveur -> client	39	judge_pay_response	common_pb.JudgePayResponse	optional	emis	reponse a judge_pay_request
+FrontService	serveur -> client	40	judge_timing_notification	common_pb.JudgeTimingNotification	optional	jamais emis	-
+FrontService	serveur -> client	41	disconnect_notification	common_pb.DisconnectNotification	optional	jamais emis	-
+GameService	client -> serveur	1	message_context	common_pb.MessageContext	optional	en-tete	-
+GameService	client -> serveur	10	join_game	game_pb.JoinGame	optional	traite	joined_game, ai_assignment_notification
+GameService	client -> serveur	11	end_game	game_pb.EndGame	optional	traite	(aucune reponse)
+GameService	client -> serveur	12	leave_game	game_pb.LeaveGame	optional	traite	left_game
+GameService	client -> serveur	13	player_input	game_pb.PlayerInput	optional	traite	(aucune reponse)
+GameService	client -> serveur	14	debug_change_game_instance_speed	game_pb.DebugChangeGameInstanceSpeed	optional	traite	(aucune reponse)
+GameService	client -> serveur	15	ready_to_play	game_pb.ReadyToPlay	optional	traite	game_started (differe)
+GameService	client -> serveur	16	connect_request	game_pb.ConnectRequest	optional	traite	connect_response
+GameService	client -> serveur	17	end_of_game_request	common_pb.EndOfGameRequest	optional	traite	end_of_game_response
+GameService	serveur -> client	1	message_context	common_pb.MessageContext	optional	en-tete	-
+GameService	serveur -> client	2	error	common_pb.Error	optional	emis	dans emit
+GameService	serveur -> client	10	input_actions_encoded	game_pb.InputActionsEncoded	optional	emis	dans _run, log_game_out
+GameService	serveur -> client	11	joined_game	game_pb.JoinedGame	optional	emis	reponse a join_game
+GameService	serveur -> client	12	game_started	game_pb.GameStarted	optional	emis	dans broadcast_started
+GameService	serveur -> client	13	game_ended	game_pb.GameEnded	optional	jamais emis	-
+GameService	serveur -> client	14	left_game	game_pb.LeftGame	optional	emis	reponse a leave_game
+GameService	serveur -> client	15	create_game_response	game_pb.CreateGameResponse	optional	emis	reponse a create_game_request
+GameService	serveur -> client	16	connect_response	game_pb.ConnectResponse	optional	emis	reponse a connect_request
+GameService	serveur -> client	17	end_of_game_response	common_pb.EndOfGameResponse	optional	emis	reponse a end_of_game_request
+GameService	serveur -> client	18	ai_assignment_notification	game_pb.AIPlayerAssignmentNotification	optional	emis	reponse a join_game
+GameService	serveur -> client	19	disconnect_notification	common_pb.DisconnectNotification	optional	jamais emis	-

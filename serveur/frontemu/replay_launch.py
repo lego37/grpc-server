@@ -49,8 +49,8 @@ AUTOSAVE = os.path.join(
     os.environ.get("USERPROFILE", r"C:\Users\lego37"),
     r"AppData\LocalLow\Uncapped Games\Battle Aces\AutoSaveReplays")
 SMOKE = os.path.join(GAME, r"Battle Aces_Data\StreamingAssets\SmokeTestReplay")
-FRIDA_DIR = r"C:\Users\lego37\AppData\Local\Temp\opencode\frida-install"
-PATCH_JS = os.path.join(FRIDA_DIR, "replay_patch.mjs")
+ICI = os.path.dirname(os.path.abspath(__file__))
+PATCH_JS = os.path.join(ICI, "replay_patch.mjs")
 
 
 def die(msg):
@@ -124,7 +124,7 @@ def main():
 
     time.sleep(2)
     print("patch frida:", PATCH_JS)
-    r = subprocess.run(["node", PATCH_JS], cwd=FRIDA_DIR)
+    r = subprocess.run(["node", PATCH_JS], cwd=ICI)
     if r.returncode != 0:
         die("le patch Frida a echoue (voir replay_patch.log)")
     print()

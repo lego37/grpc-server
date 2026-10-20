@@ -7,8 +7,14 @@ Sous-commandes :
     python autotest.py dclick X Y               double-clic
     python autotest.py move  X Y                deplace la souris
     python autotest.py key   F1|ESC|ENTER|...   frappe une touche
+    python autotest.py keys  F1,F3              sequence (relache entre chaque)
     python autotest.py focus                    met la fenetre du jeu au premier plan
     python autotest.py wait  SECONDES           pause
+
+Les menus du jeu sont CONTEXTUELS : une touche n'agit que dans le menu
+courant. Pour quitter une partie il faut F1 (ouvre le menu) PUIS F3
+(concéder) ; F3 seul ne fait rien. La touche doit etre RELACHEE avant la
+suivante (d'ou la pause de 0,6 s de `keys`).
 
 Pourquoi pas du pyautogui : rien a installer, tout passe par user32 (SendInput).
 
@@ -32,6 +38,8 @@ MOUSEEVENTF_RIGHTDOWN = 0x0008
 MOUSEEVENTF_RIGHTUP = 0x0010
 MOUSEEVENTF_MOVE = 0x0001
 KEYEVENTF_KEYUP = 0x0002
+KEYEVENTF_SCANCODE = 0x0008
+USER32_MAPVK = getattr(user32, "MapVirtualKeyW", None)
 INPUT_MOUSE = 0
 INPUT_KEYBOARD = 1
 
@@ -67,10 +75,15 @@ def _mouse(flags):
     return i
 
 
-def _kbd(vk, up):
+def _kbd(vk, up, scan=False):
     i = INPUT()
     i.type = INPUT_KEYBOARD
-    i.ki = KEYBDINPUT(vk, 0, KEYEVENTF_KEYUP if up else 0, 0, None)
+    flags = KEYEVENTF_KEYUP if up else 0
+    code = vk
+    if scan and USER32_MAPVK:
+        code = USER32_MAPVK(vk, 0)
+        flags |= KEYEVENTF_SCANCODE
+    i.ki = KEYBDINPUT(code, 0, flags, 0, None)
     return i
 
 
@@ -95,14 +108,24 @@ VK = {
 }
 
 
-def key(name):
+def key(name, hold=0.12, pause=0.15, scan=True):
     vk = VK.get(name.upper())
     if vk is None:
         vk = ord(name.upper())
-    _send(_kbd(vk, False))
-    time.sleep(0.05)
-    _send(_kbd(vk, True))
-    time.sleep(0.1)
+    _send(_kbd(vk, False, scan))    # appui (scan code par defaut : Unity
+    time.sleep(hold)                #  ignore parfois les VK virtuels)
+    _send(_kbd(vk, True, scan))     # relachement (obligatoire avant la suivante)
+    time.sleep(pause)
+
+
+def keys(seq, hold=0.12, pause=0.6, scan=True):
+    """Sequence de touches, chacune pressee puis relachee.
+
+    Les menus sont contextuels : F1,F3 = ouvrir le menu de partie puis
+    conceder. La pause laisse au jeu le temps de changer de menu.
+    """
+    for name in seq:
+        key(name, hold=hold, pause=pause, scan=scan)
 
 
 def game_hwnd():
@@ -224,6 +247,12 @@ def main():
         return 0
     if cmd == "key":
         key(sys.argv[2])
+        return 0
+    if cmd == "keys":
+        seq = [s.strip() for s in sys.argv[2].split(",") if s.strip()]
+        hold = float(sys.argv[3]) if len(sys.argv) > 3 else 0.08
+        pause = float(sys.argv[4]) if len(sys.argv) > 4 else 0.6
+        keys(seq, hold=hold, pause=pause)
         return 0
     if cmd == "focus":
         return focus()

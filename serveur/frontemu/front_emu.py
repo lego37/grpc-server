@@ -169,6 +169,13 @@ class Cfg:
         self.game_data = None            # game_pb.GameData servi
         self.game_data_gz = None         # gzip(protobuf) pour JoinedGame
         self.fps = 20                    # cadence de simulation (replays : 20 fps)
+        # Delai entre le dernier ready_to_play et game_started (ms). Le client
+        # precharge ses prefabs d'unites APRES avoir annonce "pret"
+        # ("Unit prefab finished loading. prewarming events <unite>" dans
+        # Player.log). A froid (1re partie apres le lancement) ce prechargement
+        # n'est pas fini quand le sim demarre : animations/atterrissage de base
+        # ne se jouent pas. Retarder game_started laisse le temps au prechargement.
+        self.start_delay_ms = 0
         # None = automatique : on assigne l'armee IA au client des que le GameData
         # servi contient une armee avec ai_profile_id (cas du tutoriel : "Robot
         # d'entrainement", profil 1). --ai / --no-ai forcent le comportement.
@@ -2785,8 +2792,14 @@ def process_game(msg, s):
             log("    ready_to_play (%s) : en ATTENTE du joueur humain "
                 "(le sim ne doit pas demarrer sans lui)" % who)
         else:
-            log("    ready_to_play (%s, humains=%s) -> game_started" % (who, etat))
-            GAME.broadcast_started()
+            delay = int(getattr(CFG, "start_delay_ms", 0) or 0)
+            if delay > 0:
+                log("    ready_to_play (%s, humains=%s) -> game_started dans %d ms "
+                    "(prechargement des prefabs cote client)" % (who, etat, delay))
+                threading.Timer(delay / 1000.0, GAME.broadcast_started).start()
+            else:
+                log("    ready_to_play (%s, humains=%s) -> game_started" % (who, etat))
+                GAME.broadcast_started()
 
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
@@ -2868,8 +2881,19 @@ def process_game(msg, s):
             r.winning_alliance_id = eo.winning_alliance_id
         if eo.HasField("game_mode"):
             r.game_mode = eo.game_mode
+        # Le client n'envoie PAS game_mode dans end_of_game_request (verifie
+        # dans resultats/*.json). Sans ce champ la reponse porte MODE_NONE (0)
+        # et l'entete de l'ecran de resultat affiche le libelle de "None",
+        # soit "Aucun(e)" en francais. On reprend donc le mode du GameData servi.
+        if not r.game_mode:
+            gd = getattr(CFG, "game_data", None)
+            if gd is not None and gd.game_config.game_mode:
+                r.game_mode = gd.game_config.game_mode
+                log("    game_mode de la reponse : %d (repris du GameData)"
+                    % r.game_mode)
         log("    end_of_game_response -> progression + feature_flags=0x%x, "
-            "gagnant=alliance %d" % (CFG.feature_flags, r.winning_alliance_id))
+            "gagnant=alliance %d, mode=%d" %
+            (CFG.feature_flags, r.winning_alliance_id, r.game_mode))
         dump_end_of_game(eo)
         emit("end_of_game_response", r)
 
@@ -3089,6 +3113,13 @@ def main():
                     help="copie map.cell_data (grille de placement) depuis ce "
                          "replay : diagnostic quand le temoin vient d'un build "
                          "qui ne l'embarque pas (replays 31240)")
+    ap.add_argument("--start-delay-ms", dest="start_delay_ms", type=int,
+                    default=0, metavar="MS",
+                    help="delai entre le dernier ready_to_play et game_started. "
+                         "Le client precharge ses prefabs d'unites apres s'etre "
+                         "declare pret : a froid (1re partie), un delai de "
+                         "1500-3000 ms laisse les animations se charger "
+                         "(defaut 0)")
     ap.add_argument("--tls-cert", default=None,
                     help="certificat PEM : active TLS (si le jeu l'exige)")
     ap.add_argument("--tls-key", default=None, help="cle privee PEM")
@@ -3102,6 +3133,7 @@ def main():
     CFG.game_port = a.game_port
     CFG.replay_path = a.replay
     CFG.fps = a.fps
+    CFG.start_delay_ms = a.start_delay_ms
     CFG.ai_assign = a.ai_assign
     CFG.ai_profile = a.ai_profile
     CFG.ai_difficulty = a.ai_difficulty

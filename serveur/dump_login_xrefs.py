@@ -11,9 +11,14 @@
 # avec GameAssembly.dll ouvert et analysé. Idéalement après il2cpp.py : les fonctions
 # et les chaînes portent alors leurs noms d'origine.
 
+import os
+
 from java.lang import Long
 
-OUT_PATH = r"E:\Battle Aces (Beta)\work\serveur\ghidra_login_dump.txt"
+# Le script tourne dans Ghidra : on ecrit dans le profil utilisateur par
+# defaut pour ne dependre d'aucun chemin du depot (surchargeable par BA_OUT).
+OUT_PATH = os.environ.get(
+    "BA_OUT", os.path.join(os.path.expanduser("~"), "ghidra_login_dump.txt"))
 DECOMPILE_TIMEOUT_S = 180
 MAX_FUNCTIONS = 30
 MAX_CHARS_PER_FUNCTION = 40000

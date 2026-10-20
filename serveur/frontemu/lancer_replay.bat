@@ -3,7 +3,7 @@ rem ============================================================
 rem  Lance un replay Battle Aces (build 37822)
 rem
 rem  Usage :  lancer_replay.bat
-rem           lancer_replay.bat "C:\chemin\vers\fichier.rep"
+rem           lancer_replay.bat "chemin\fichier.rep"
 rem
 rem  Prerequis : FrontEmu doit tourner (login obligatoire avant que le
 rem  jeu n'evalue les variables de replay).
