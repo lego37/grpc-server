@@ -1020,6 +1020,14 @@ def game_connection_info(cfg, name="lan-game-1", steam_id=None):
     return ci
 
 
+# Identite des IA servies en matchmaking. Le client resout un joueur par
+# SimPlayerHandle.Equals (steam_id + nom + profil) : si les trois IA d'un 2v2
+# partagent le meme handle, une seule armee joue (mesure du 21/10 : armee 1 avec
+# 69 unites construites, armees 2 et 3 a 0). On donne donc a chaque IA un
+# steam_id distinct, dans la plage "bot" vue dans les replays retail (76561198000000000).
+IA_STEAM_BASE = 76561198000000000
+
+
 def ai_count(mode):
     """Nombre d'IA qui completent une partie de matchmaking.
 
@@ -1094,13 +1102,54 @@ def fill_matchmaking_armies(cfg, mode, ident=None):
         a = gc.armies[i]
         del a.players[:]
         pg = a.players.add()
-        pg.player_handle_with_name.player_name = "Robot d'entrainement"
-        pg.player_handle_with_name.filtered_name = "Robot d'entrainement"
+        # Identite UNIQUE par armee IA (cf. IA_STEAM_BASE). Le client resout un
+        # joueur par SimPlayerHandle.Equals (steam_id + nom + profil) : trois IA
+        # au meme handle = un seul cerveau, et il pilote toujours la PREMIERE
+        # armee qui correspond. Mesure du 21/10 en 2v2 : armee 1 -> 69 unites
+        # construites et 64 kills, armees 2 (l'allie !) et 3 -> 0 unite ; le
+        # coequipier IA restait donc inactif.
+        nom = ("Robot d'entrainement %d" % i if n_ai > 1
+               else "Robot d'entrainement")
+        pg.player_handle_with_name.player_name = nom
+        pg.player_handle_with_name.filtered_name = nom
+        pg.player_handle_with_name.player_handle.steam_id = IA_STEAM_BASE + i
         pg.ai_profile_id = profil
-        fix_handle(pg)               # steam_id 0 present (cf. fix_handle)
+        fix_handle(pg)               # sous-messages materialises (cf. fix_handle)
         if deck_ia is not None:
             a.deck.CopyFrom(deck_ia)
-        log("    armee %d : IA profil %d (hote du client)" % (i, profil))
+        log("    armee %d : IA profil %d, handle %r/%d (hote du client)"
+            % (i, profil, nom, IA_STEAM_BASE + i))
+
+
+def dump_game_data(cfg):
+    """Ecrit le GameData servi dans `frontemu/gamedata_dumps/` (JSON + .pb).
+
+    But : tester l'hypothese « quelque chose est initialise trop tard cote
+    serveur, et ne prend effet qu'a la partie suivante » (1re partie d'une
+    session = QG jamais pose, 2e = pose immediate). Si les deux dumps sont
+    identiques, la cause n'est pas dans le GameData ; sinon `analysis/
+    diff_gamedata.py` liste les chemins qui changent.
+
+    Dossier ignoré par git (quelques Mo par partie).
+    """
+    try:
+        from google.protobuf.json_format import MessageToDict
+        import json
+        import os
+        d = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "gamedata_dumps")
+        os.makedirs(d, exist_ok=True)
+        cfg.gamedata_seq = getattr(cfg, "gamedata_seq", 0) + 1
+        mode = cfg.game_data.game_config.game_mode
+        base = "%02d_%s_mode%d" % (cfg.gamedata_seq,
+                                   time.strftime("%Y%m%d-%H%M%S"), mode)
+        with open(os.path.join(d, base + ".pb"), "wb") as f:
+            f.write(cfg.game_data.SerializeToString())
+        with open(os.path.join(d, base + ".json"), "w", encoding="utf-8") as f:
+            json.dump(MessageToDict(cfg.game_data), f, ensure_ascii=False)
+        log("    dump GameData : gamedata_dumps/%s.json" % base)
+    except Exception as e:                       # jamais bloquer une partie
+        log("    !! dump GameData impossible : %r" % (e,))
 
 
 def prepare_game_data(cfg, req, ident=None):
@@ -1308,6 +1357,7 @@ def prepare_game_data(cfg, req, ident=None):
          gc.version_build.build))
     log("    game_data_encoded : %d octets gzip (GameData brut : %d octets)" %
         (len(cfg.game_data_gz), cfg.game_data.ByteSize()))
+    dump_game_data(cfg)
 
 
 # ===========================================================================
@@ -1772,6 +1822,7 @@ def prepare_lobby_game_data(cfg, lb):
     cfg.game_data_gz = replay_dec.gz(cfg.game_data)
     log("    GameData LAN : %d joueur(s), %d octets gzip" %
         (n, len(cfg.game_data_gz)))
+    dump_game_data(cfg)
     return True
 
 

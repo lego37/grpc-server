@@ -314,6 +314,56 @@ phénomène : c'est l'initialisation de la scène de jeu qui n'a lieu qu'à la
 pragmatique : jouer une partie courte (ou abandonner la 1ʳᵉ immédiatement) puis
 lancer la vraie partie.
 
+### 2v2 : le coéquipier IA restait inactif — CORRIGÉ (21/10)
+
+Symptôme signalé en jeu : en 2v2 le coéquipier IA ne fait rien (et l'abandon
+semble bloqué, l'accord du coéquipier n'arrivant jamais).
+
+Mesure : les statistiques par armée du débrief (`resultats/*_partie.json`,
+`gameStats.armyStatTrackers`) étaient sans ambiguïté sur une 2v2 à chaud :
+
+| Armée | Alliance | Ressources récoltées | Unités construites | Kills d'ouvriers |
+| --- | --- | --- | --- | --- |
+| 0 (joueur) | 0 | 5445 | 5 | — |
+| 1 (IA) | 1 | 7766 | **69** | 64 |
+| 2 (IA, coéquipier) | 0 | 5487 | **0** | — |
+| 3 (IA) | 1 | 5796 | **0** | — |
+
+Une seule IA jouait — et trois fois trop (une seule armée encaissait les inputs
+des trois cerveaux).
+
+**Cause** : les trois armées IA recevaient le **même** `PlayerGameHandle`
+(`steam_id` 0, nom « Robot d'entrainement », même `ai_profile_id` 48). Le client
+résout un joueur par `SimPlayerHandle.Equals` (steam_id + nom + profil) : les
+trois sessions IA se résolvaient donc sur la **première** armée correspondante
+(l'armée 1), les armées 2 et 3 restant sans pilote. Le nom du replay le montrait
+déjà : `lego37 & Robot d'entrainement-vs-Robot d'entrainement & Robot
+d'entrainement`.
+
+**Correctif** (`fill_matchmaking_armies`, constante `IA_STEAM_BASE`) : chaque IA
+reçoit une identité **unique** — `steam_id` `76561198000000001/2/3` (plage « bot »
+vue dans un replay retail) et nom `Robot d'entrainement 1/2/3` (suffixe seulement
+s'il y a plusieurs IA, pour ne pas changer l'affichage en 1vAI).
+
+**Preuve après correctif** (2v2 du 21/10 01:22, replay client
+`...-build-37822_2026.10.21-01.22.04.rep`, 2740 frames) — actions par joueur :
+
+```
+(76561198000000002, "Robot d'entrainement 2")   300 actions, 1re a la frame 51
+(76561198000000003, "Robot d'entrainement 3")   282 actions, 1re a la frame 51
+(76561198000000001, "Robot d'entrainement 1")   257 actions, 1re a la frame 51
+(76561200028960933, 'lego37')                     2 actions
+```
+
+Les trois IA jouent, chacune sur son armée. Test de non-régression :
+`test_template_par_mode` vérifie que les 3 identités IA sont distinctes et
+porteuses d'un `steam_id`.
+
+Reste à vérifier : le **vote d'abandon** en 2v2. Il n'existe aucun message de
+protocole pour l'abandon (le client termine en local et n'envoie qu'un
+`end_of_game_request`) ; l'accord du coéquipier est purement côté client. Avec
+l'IA alliée de nouveau active, l'abandon a été accepté en ~14 s lors du test.
+
 
 
 ### Fin de partie 1v1 : « ERREUR INATTENDUE » sur l'écran de débrief — CORRIGÉ (20/10)
@@ -1155,6 +1205,53 @@ chargements de scène** : la 2ᵉ partie de la session est immédiatement correc
 `--start-delay-ms` reste utile pour d'autres réglages (laisser le client finir de
 charger avant de lancer le sim), mais **ne corrige pas** l'atterrissage. Voir le
 tableau de mesures et le contournement dans la section « 2v2 ».
+
+### Hypothèse « le serveur initialise quelque chose trop tard » : TESTÉE, ÉCARTÉE (21/10)
+
+L'hypothèse naturelle (et proposée en jeu) était : un réglage côté serveur est
+initialisé trop tard et ne prend effet qu'à la partie suivante. Test direct :
+
+1. le serveur écrit désormais **chaque GameData servi** dans
+   `frontemu/gamedata_dumps/<n>_<horodatage>_mode<mode>.json` + `.pb`
+   (`dump_game_data()`, dossier ignoré par git) ;
+2. deux 1v1 de la même session : la **1ʳᵉ** (à froid) puis la **2ᵉ** (à chaud) ;
+3. comparaison des deux dumps :
+
+```bat
+python analysis\diff_gamedata.py frontemu\gamedata_dumps\01_..._mode1.json ^
+                                 frontemu\gamedata_dumps\02_..._mode1.json
+```
+
+Résultat :
+
+```
+A : 01_20261021-012912_mode1.json (5164 feuilles)
+B : 02_20261021-013135_mode1.json (5164 feuilles)
+ajoutes dans B : 0
+retires (dans A seulement) : 0
+valeurs differentes : 0
+GAMEDATA IDENTIQUE (hors champs ignores)
+```
+
+Et les deux `.pb` ont le **même SHA-256** (`7ACBE553ED866D4B…`, 323 828 octets).
+Le serveur envoie donc **exactement les mêmes octets** dans les deux cas : la
+différence n'est pas dans les données de partie (ni armees, ni entites, ni
+`initial_actions`, ni grille, ni carte, ni seed). Elle est **côté client**, dans
+l'initialisation de la scène/des prefabs au premier chargement — ce qui colle
+avec `Player.log` (« Unit prefab finished loading. prewarming events … ») et
+avec le fait que l'atterrissage finit par se produire très tard (pod encore en
+descente à 09:32 sur la 1ʳᵉ partie).
+
+Conséquence pratique : aucun réglage serveur (`--start-delay-ms`, `--ftue`,
+sélection de témoin) ne peut corriger ce point ; le contournement reste
+« jouer/abandonner une partie courte d'abord ». Pour aller plus loin, il faut
+instrumenter le **client** (événement d'atterrissage : `EventRunner.
+TriggerStateEvents`, `VIS.evtState` / `VIS.animState`) et comparer 1ʳᵉ vs 2ᵉ
+partie.
+
+Outil de comparaison : `analysis/diff_gamedata.py` accepte `.json` ou `.pb` et
+affiche les chemins ajoutés / retirés / modifiés (listes indexées, valeurs
+tronquées) ; `--max=N` et `--ignore=rng_seed_value,...` au besoin.
 
 ## Inventaire protobuf complet (`analysis/proto_inventory.md`)
 

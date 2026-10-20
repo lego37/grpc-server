@@ -792,6 +792,18 @@ def test_template_par_mode():
         assert humain or p.ai_profile_id, "armee %d ni humaine ni IA" % i
     ia = [a for a in gc.armies if a.players[0].ai_profile_id]
     assert len(ia) == 3
+    # Identites UNIQUES : le client resout un joueur par SimPlayerHandle.Equals
+    # (steam_id + nom + profil). Trois IA au meme handle = un seul cerveau, qui
+    # pilote la premiere armee correspondante (mesure du 21/10 : armee 1 avec 69
+    # unites construites, armees 2 et 3 a 0 -> coequipier 2v2 inactif).
+    idents = set()
+    for a in ia:
+        p = a.players[0]
+        h = p.player_handle_with_name
+        idents.add((h.player_handle.steam_id, h.player_name))
+    print("identites IA : %s" % sorted(idents))
+    assert len(idents) == 3, "IA au meme handle -> une seule armee jouera"
+    assert all(k[0] for k in idents), "IA sans steam_id distinct"
     # une base par armee : 4 QG (type 3) dans les actions initiales
     qg = [x.create_entity.army_id for x in cfg.game_data.initial_actions
           if x.HasField("create_entity") and x.create_entity.entity_type == 3]
