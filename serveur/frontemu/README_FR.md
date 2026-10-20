@@ -1113,9 +1113,9 @@ lancer_frontemu.bat --start-delay-ms 2500
 - journal : `ready_to_play (joueur, humains=ready) -> game_started dans 2500 ms
   (prechargement des prefabs cote client)` puis `game_started` à l'échéance.
 
-Validé le 20/10 : le délai est bien appliqué (23:01:58 → 23:02:08), la partie
-démarre normalement. Reste à confirmer **visuellement** sur une première partie
-à froid (c'est le test que seul l'œil peut trancher).
+Validé le 20/10 : le délai est bien appliqué (`23:01:58` → `23:02:01`,
+soit 2,5 s), la partie démarre normalement. Reste à confirmer **visuellement**
+sur une première partie à froid (c'est le test que seul l'œil peut trancher).
 
 ## Inventaire protobuf complet (`analysis/proto_inventory.md`)
 
