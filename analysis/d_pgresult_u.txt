@@ -1,0 +1,178 @@
+﻿==============================================================================================================
+### Void UpdateDisplay()   (0x183C72260, taille max 0x2F0)
+   0x183C72260: push rdi                               
+   0x183C72262: sub rsp, 0x30                          
+   0x183C72266: cmp byte ptr [rip + 0x31e6f11], 0      0x186E5917E
+   0x183C7226D: mov rdi, rcx                           
+   0x183C72270: jne 0x183c7228a                        
+   0x183C72272: lea rcx, [rip + 0x2e89a5f]             0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183C72279: call 0x18061cc00                       
+   0x183C7227E: lock or dword ptr [rsp], 0             
+   0x183C72283: mov byte ptr [rip + 0x31e6ef4], 1      0x186E5917E
+   0x183C7228A: mov rcx, qword ptr [rdi + 0x118]       
+   0x183C72291: mov qword ptr [rsp + 0x40], 0          
+   0x183C7229A: test rcx, rcx                          
+   0x183C7229D: je 0x183c723f7                         
+   0x183C722A3: mov rax, qword ptr [rcx + 0x20]        
+   0x183C722A7: mov qword ptr [rsp + 0x48], rbx        
+   0x183C722AC: test rax, rax                          
+   0x183C722AF: je 0x183c72541                         
+   0x183C722B5: mov rax, qword ptr [rax + 0x18]        
+   0x183C722B9: test rax, rax                          
+   0x183C722BC: je 0x183c72541                         
+   0x183C722C2: cmp dword ptr [rax + 0x18], 0          
+   0x183C722C6: jbe 0x183c72547                        
+   0x183C722CC: mov rdx, qword ptr [rax + 0x20]        
+   0x183C722D0: test rdx, rdx                          
+   0x183C722D3: je 0x183c72541                         
+   0x183C722D9: mov rax, qword ptr [rcx + 0x20]        
+   0x183C722DD: test rax, rax                          
+   0x183C722E0: je 0x183c72541                         
+   0x183C722E6: cmp dword ptr [rax + 0x10], 0          
+   0x183C722EA: jne 0x183c724f0                        
+   0x183C722F0: mov rcx, qword ptr [rip + 0x2e899e1]   0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183C722F7: mov ebx, dword ptr [rdx + 0x10]        
+   0x183C722FA: cmp dword ptr [rcx + 0xe0], 0          
+   0x183C72301: jne 0x183c72308                        
+   0x183C72303: call 0x1805ea590                       
+   0x183C72308: cmp byte ptr [rip + 0x31e7fa6], 0      0x186E5A2B5
+   0x183C7230F: jne 0x183c7233a                        
+   0x183C72311: lea rcx, [rip + 0x2e714e8]             0x186AE3800
+   0x183C72318: call 0x18061cc00                       
+   0x183C7231D: lock or dword ptr [rsp], 0             
+   0x183C72322: lea rcx, [rip + 0x2e899af]             0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183C72329: call 0x18061cc00                       
+   0x183C7232E: lock or dword ptr [rsp], 0             
+   0x183C72333: mov byte ptr [rip + 0x31e7f7b], 1      0x186E5A2B5
+   0x183C7233A: mov rcx, qword ptr [rip + 0x2e89997]   0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183C72341: cmp dword ptr [rcx + 0xe0], 0          
+   0x183C72348: jne 0x183c7234f                        
+   0x183C7234A: call 0x1805ea590                       
+   0x183C7234F: mov rax, qword ptr [rip + 0x2e89982]   0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183C72356: mov rcx, qword ptr [rax + 0xb8]        
+   0x183C7235D: mov rcx, qword ptr [rcx + 0x40]        
+   0x183C72361: test rcx, rcx                          
+   0x183C72364: je 0x183c72541                         
+   0x183C7236A: mov r9, qword ptr [rip + 0x2e7148f]    0x186AE3800
+   0x183C72371: lea r8, [rsp + 0x40]                   
+   0x183C72376: mov edx, ebx                           
+   0x183C72378: call 0x182c94910                       
+   0x183C7237D: test al, al                            
+   0x183C7237F: je 0x183c724f0                         
+   0x183C72385: mov rax, qword ptr [rsp + 0x40]        
+   0x183C7238A: test rax, rax                          
+   0x183C7238D: je 0x183c72541                         
+   0x183C72393: mov ecx, dword ptr [rax + 0x3c]        
+   0x183C72396: test ecx, ecx                          
+   0x183C72398: jne 0x183c72420                        
+   0x183C7239E: mov edx, dword ptr [rax + 0x1c]        
+   0x183C723A1: xor r8d, r8d                           
+   0x183C723A4: mov rcx, rdi                           
+   0x183C723A7: call 0x183c70e80                       0x183C70E80  ;= Void set_RewardItemEntitlementType(EntitlementItemType)
+   0x183C723AC: mov rax, qword ptr [rsp + 0x40]        
+   0x183C723B1: test rax, rax                          
+   0x183C723B4: je 0x183c72541                         
+   0x183C723BA: mov ecx, dword ptr [rax + 0x1c]        
+   0x183C723BD: cmp ecx, 2                             
+   0x183C723C0: je 0x183c723fd                         
+   0x183C723C2: cmp ecx, 3                             
+   0x183C723C5: je 0x183c724c9                         
+   0x183C723CB: xor r8d, r8d                           
+   0x183C723CE: mov rcx, rdi                           
+   0x183C723D1: lea edx, [r8 + 4]                      
+   0x183C723D5: call 0x183c70e80                       0x183C70E80  ;= Void set_RewardItemEntitlementType(EntitlementItemType)
+   0x183C723DA: cmp dword ptr [rdi + 0xc4], 4          
+   0x183C723E1: jne 0x183c723f2                        
+   0x183C723E3: xor r8d, r8d                           
+   0x183C723E6: mov rcx, rdi                           
+   0x183C723E9: lea edx, [r8 + 6]                      
+   0x183C723ED: call 0x183c711a0                       0x183C711A0  ;= Void set_SubtitleState(ProvingGroundsMatchResultVM+ProvingGroundsRewardSubtitleState)
+   0x183C723F2: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C723F7: add rsp, 0x30                          
+   0x183C723FB: pop rdi                                
+   0x183C723FC: ret                                    
+   0x183C723FD: mov rcx, qword ptr [rdi + 0x68]        
+   0x183C72401: test rcx, rcx                          
+   0x183C72404: je 0x183c72541                         
+   0x183C7240A: mov edx, dword ptr [rax + 0x24]        
+   0x183C7240D: xor r8d, r8d                           
+   0x183C72410: call 0x183d37e10                       0x183D37E10  ;= Void PreviewUnit(IntKey`1[UnitType])
+   0x183C72415: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C7241A: add rsp, 0x30                          
+   0x183C7241E: pop rdi                                
+   0x183C7241F: ret                                    
+   0x183C72420: cmp ecx, 1                             
+   0x183C72423: jne 0x183c723f2                        
+   0x183C72425: lea edx, [rcx + 2]                     
+   0x183C72428: xor r8d, r8d                           
+   0x183C7242B: mov rcx, rdi                           
+   0x183C7242E: call 0x183c70e80                       0x183C70E80  ;= Void set_RewardItemEntitlementType(EntitlementItemType)
+   0x183C72433: mov rax, qword ptr [rsp + 0x40]        
+   0x183C72438: test rax, rax                          
+   0x183C7243B: je 0x183c72541                         
+   0x183C72441: mov rcx, qword ptr [rax + 0x48]        
+   0x183C72445: test rcx, rcx                          
+   0x183C72448: je 0x183c72541                         
+   0x183C7244E: xor r8d, r8d                           
+   0x183C72451: lea edx, [r8 + 3]                      
+   0x183C72455: call 0x183e79370                       0x183E79370  ;= Int32 GetBundleTotalCurrencyAmount(SteamDigitalCurrencyType)
+   0x183C7245A: cmp byte ptr [rip + 0x31e6d14], 0      0x186E59175
+   0x183C72461: mov ebx, eax                           
+   0x183C72463: jne 0x183c7249f                        
+   0x183C72465: lea rcx, [rip + 0x2edf494]             0x186B51900
+   0x183C7246C: call 0x18061cc00                       
+   0x183C72471: lock or dword ptr [rsp], 0             
+   0x183C72476: lea rcx, [rip + 0x2ec570b]             0x186B37B88
+   0x183C7247D: call 0x18061cc00                       
+   0x183C72482: lock or dword ptr [rsp], 0             
+   0x183C72487: lea rcx, [rip + 0x2ec548a]             0x186B37918  ;= "SoftCurrencyAmount"
+   0x183C7248E: call 0x18061cc00                       
+   0x183C72493: lock or dword ptr [rsp], 0             
+   0x183C72498: mov byte ptr [rip + 0x31e6cd6], 1      0x186E59175
+   0x183C7249F: mov rcx, qword ptr [rip + 0x2edf45a]   0x186B51900
+   0x183C724A6: call 0x180732480                       
+   0x183C724AB: mov r9, qword ptr [rip + 0x2ec5466]    0x186B37918  ;= "SoftCurrencyAmount"
+   0x183C724B2: lea rdx, [rdi + 0xb8]                  
+   0x183C724B9: mov r8d, ebx                           
+   0x183C724BC: mov qword ptr [rsp + 0x20], rax        
+   0x183C724C1: mov rcx, rdi                           
+   0x183C724C4: call 0x1804e5480                       
+   0x183C724C9: cmp dword ptr [rdi + 0xc4], 4          
+   0x183C724D0: jne 0x183c723f2                        
+   0x183C724D6: xor r8d, r8d                           
+   0x183C724D9: mov rcx, rdi                           
+   0x183C724DC: lea edx, [r8 + 5]                      
+   0x183C724E0: call 0x183c711a0                       0x183C711A0  ;= Void set_SubtitleState(ProvingGroundsMatchResultVM+ProvingGroundsRewardSubtitleState)
+   0x183C724E5: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C724EA: add rsp, 0x30                          
+   0x183C724EE: pop rdi                                
+   0x183C724EF: ret                                    
+   0x183C724F0: mov rax, qword ptr [rdi + 0x118]       
+   0x183C724F7: test rax, rax                          
+   0x183C724FA: je 0x183c72541                         
+   0x183C724FC: mov rax, qword ptr [rax + 0x20]        
+   0x183C72500: test rax, rax                          
+   0x183C72503: je 0x183c72541                         
+   0x183C72505: cmp dword ptr [rax + 0x10], 1          
+   0x183C72509: jne 0x183c723f2                        
+   0x183C7250F: cmp dword ptr [rdi + 0xc4], 4          
+   0x183C72516: jne 0x183c72527                        
+   0x183C72518: xor r8d, r8d                           
+   0x183C7251B: mov rcx, rdi                           
+   0x183C7251E: lea edx, [r8 + 6]                      
+   0x183C72522: call 0x183c711a0                       0x183C711A0  ;= Void set_SubtitleState(ProvingGroundsMatchResultVM+ProvingGroundsRewardSubtitleState)
+   0x183C72527: xor r8d, r8d                           
+   0x183C7252A: mov rcx, rdi                           
+   0x183C7252D: lea edx, [r8 + 4]                      
+   0x183C72531: call 0x183c70e80                       0x183C70E80  ;= Void set_RewardItemEntitlementType(EntitlementItemType)
+   0x183C72536: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C7253B: add rsp, 0x30                          
+   0x183C7253F: pop rdi                                
+   0x183C72540: ret                                    
+   0x183C72541: call 0x1805e46f0                       
+   0x183C72546: int3                                   
+   0x183C72547: call 0x1805e4700                       
+   0x183C7254C: int3                                   
+   0x183C7254D: int3                                   
+   0x183C7254E: int3                                   
+   0x183C7254F: int3                                   

@@ -1,0 +1,179 @@
+0x0000000186B35888 | struct Action_2_GamePb_GameData_CommonPb_GameConnectionInfo___Class * | Action<GameData, GameConnectionInfo>
+0x0000000186AD1508 | struct GameConnectionInfo__Class * | GameConnectionInfo
+0x0000000186AD6FD0 | struct ConnectionStatus__Enum__Class * | ConnectionStatus
+0x0000000186ADE530 | struct List_1_CommonPb_GameConnectionInfo___Class * | List<GameConnectionInfo>
+0x0000000186ADDC60 | struct ConnectionType__Enum__Class * | ConnectionType
+0x0000000186ADFF40 | struct ControlConnection__Class * | ControlConnection
+0x0000000186AD51D0 | struct GraphConnectionCollection_3_ControlConnection_ControlOutput_ControlInput___Class * | GraphConnectionCollection<ControlConnection, ControlOutput, ControlInput>
+0x0000000186ADFC40 | struct ValueConnection__Class * | ValueConnection
+0x0000000186AD51D8 | struct GraphConnectionCollection_3_ValueConnection_ValueOutput_ValueInput___Class * | GraphConnectionCollection<ValueConnection, ValueOutput, ValueInput>
+0x0000000186B11FC0 | struct InvalidConnection__Class * | InvalidConnection
+0x0000000186AD51E0 | struct GraphConnectionCollection_3_InvalidConnection_IUnitOutputPort_IUnitInputPort___Class * | GraphConnectionCollection<InvalidConnection, IUnitOutputPort, IUnitInputPort>
+0x0000000186B289D0 | struct NativeMethods_Delegates_grpcsharp_channel_check_connectivity_state_delegate__Class * | grpcsharp_channel_check_connectivity_state_delegate
+0x0000000186B289F0 | struct NativeMethods_Delegates_grpcsharp_channel_watch_connectivity_state_delegate__Class * | grpcsharp_channel_watch_connectivity_state_delegate
+0x0000000186B29450 | struct Func_1_CommonPb_GameConnectionInfo___Class * | Func<GameConnectionInfo>
+0x0000000186B29430 | struct MessageParser_1_CommonPb_GameConnectionInfo___Class * | MessageParser<GameConnectionInfo>
+0x0000000186B12128 | struct IConnectionCollection_3_IUnitRelation_IUnitPort_IUnitPort___Class * | IConnectionCollection<IUnitRelation, IUnitPort, IUnitPort>
+0x0000000186AEFD98 | struct GraphConnectionCollection_3_IStateTransition_IState_IState___Class * | GraphConnectionCollection<IStateTransition, IState, IState>
+0x0000000186B1ED80 | struct Action_1_Uncapped_UI_Signals_DisconnectQuitGameSignal___Class * | Action<DisconnectQuitGameSignal>
+0x0000000186AC7D50 | struct RepeatedField_1_CommonPb_GameConnectionInfo___Class * | RepeatedField<GameConnectionInfo>
+0x0000000186ACEC38 | struct ClearLastGameConnectionInfoResponse__Class * | ClearLastGameConnectionInfoResponse
+0x0000000186AD9E38 | struct Func_1_FrontPb_ClearLastGameConnectionInfoResponse___Class * | Func<ClearLastGameConnectionInfoResponse>
+0x0000000186AD9E28 | struct MessageParser_1_FrontPb_ClearLastGameConnectionInfoResponse___Class * | MessageParser<ClearLastGameConnectionInfoResponse>
+0x0000000186B0F420 | struct DisconnectNotification__Class * | DisconnectNotification
+0x0000000186B29AB0 | struct Func_1_CommonPb_DisconnectNotification___Class * | Func<DisconnectNotification>
+0x0000000186B29B08 | struct MessageParser_1_CommonPb_DisconnectNotification___Class * | MessageParser<DisconnectNotification>
+0x0000000186AB38F0 | struct ConnectResponse__Class * | ConnectResponse
+0x0000000186AB1B60 | struct Func_1_GamePb_ConnectResponse___Class * | Func<ConnectResponse>
+0x0000000186AB1B50 | struct MessageParser_1_GamePb_ConnectResponse___Class * | MessageParser<ConnectResponse>
+0x0000000186AE3868 | struct SteamServersConnectedSignal__Class * | SteamServersConnectedSignal
+0x0000000186AE3958 | struct SteamServersDisconnectedSignal__Class * | SteamServersDisconnectedSignal
+0x0000000186B357B8 | struct UIGameConnectionStatus_ReconnectingSequence_d_21__Class * | _ReconnectingSequence_d__21
+0x0000000186B52B00 | struct UILoginFlowController_DisconnectSequence_d_27__Class * | _DisconnectSequence_d__27
+0x0000000186AB1A40 | struct Func_1_GamePb_AIPlayerConnectInfo___Class * | Func<AIPlayerConnectInfo>
+0x0000000186AB1AA0 | struct MessageParser_1_GamePb_AIPlayerConnectInfo___Class * | MessageParser<AIPlayerConnectInfo>
+0x0000000186AB38E8 | struct AIPlayerConnectInfo__Class * | AIPlayerConnectInfo
+0x0000000186AB1A80 | struct AIPlayerConnectInfo_c__Class * | __c
+0x0000000186AB1BC8 | struct Func_1_GamePb_ConnectRequest___Class * | Func<ConnectRequest>
+0x0000000186AB1BB8 | struct MessageParser_1_GamePb_ConnectRequest___Class * | MessageParser<ConnectRequest>
+0x0000000186AB3910 | struct ConnectRequest__Class * | ConnectRequest
+0x0000000186AB1C20 | struct ConnectRequest_c__Class * | __c
+0x0000000186AB1608 | struct ConnectResponse_c__Class * | __c
+0x0000000186ABF998 | struct DebugForceServerBasedDisconnectCommand__Class * | DebugForceServerBasedDisconnectCommand
+0x0000000186AC8AC0 | struct Func_1_FrontPb_DebugForceServerBasedDisconnectCommand___Class * | Func<DebugForceServerBasedDisconnectCommand>
+0x0000000186AC8970 | struct MessageParser_1_FrontPb_DebugForceServerBasedDisconnectCommand___Class * | MessageParser<DebugForceServerBasedDisconnectCommand>
+0x0000000186AC8950 | struct DebugForceServerBasedDisconnectCommand_c__Class * | __c
+0x0000000186ACEA68 | struct ClearLastGameConnectionInfoRequest__Class * | ClearLastGameConnectionInfoRequest
+0x0000000186AD9E08 | struct Func_1_FrontPb_ClearLastGameConnectionInfoRequest___Class * | Func<ClearLastGameConnectionInfoRequest>
+0x0000000186AD9E00 | struct MessageParser_1_FrontPb_ClearLastGameConnectionInfoRequest___Class * | MessageParser<ClearLastGameConnectionInfoRequest>
+0x0000000186AD9E18 | struct ClearLastGameConnectionInfoRequest_c__Class * | __c
+0x0000000186AD9E48 | struct ClearLastGameConnectionInfoResponse_c__Class * | __c
+0x0000000186AF1240 | struct ConnectedHandshakeNotification__Class * | ConnectedHandshakeNotification
+0x0000000186B4FE50 | struct Func_1_CommonPb_ConnectedHandshakeNotification___Class * | Func<ConnectedHandshakeNotification>
+0x0000000186B4FE40 | struct MessageParser_1_CommonPb_ConnectedHandshakeNotification___Class * | MessageParser<ConnectedHandshakeNotification>
+0x0000000186AF12A0 | struct ProbeConnectionNotification__Class * | ProbeConnectionNotification
+0x0000000186B4FA90 | struct Func_1_CommonPb_ProbeConnectionNotification___Class * | Func<ProbeConnectionNotification>
+0x0000000186B4FAE8 | struct MessageParser_1_CommonPb_ProbeConnectionNotification___Class * | MessageParser<ProbeConnectionNotification>
+0x0000000186AF8F38 | struct UpdateLastGameConnectionInfoRequest__Class * | UpdateLastGameConnectionInfoRequest
+0x0000000186B010F8 | struct Func_1_DataPb_UpdateLastGameConnectionInfoRequest___Class * | Func<UpdateLastGameConnectionInfoRequest>
+0x0000000186B01110 | struct MessageParser_1_DataPb_UpdateLastGameConnectionInfoRequest___Class * | MessageParser<UpdateLastGameConnectionInfoRequest>
+0x0000000186AF91F0 | struct ClearLastGameConnectionInfoRequest_1__Class * | ClearLastGameConnectionInfoRequest
+0x0000000186B00F80 | struct Func_1_DataPb_ClearLastGameConnectionInfoRequest___Class * | Func<ClearLastGameConnectionInfoRequest>
+0x0000000186B00F98 | struct MessageParser_1_DataPb_ClearLastGameConnectionInfoRequest___Class * | MessageParser<ClearLastGameConnectionInfoRequest>
+0x0000000186AF8F90 | struct UpdateLastGameConnectionInfoResponse__Class * | UpdateLastGameConnectionInfoResponse
+0x0000000186B00F00 | struct Func_1_DataPb_UpdateLastGameConnectionInfoResponse___Class * | Func<UpdateLastGameConnectionInfoResponse>
+0x0000000186B00F10 | struct MessageParser_1_DataPb_UpdateLastGameConnectionInfoResponse___Class * | MessageParser<UpdateLastGameConnectionInfoResponse>
+0x0000000186AF9200 | struct ClearLastGameConnectionInfoResponse_1__Class * | ClearLastGameConnectionInfoResponse
+0x0000000186B00F38 | struct Func_1_DataPb_ClearLastGameConnectionInfoResponse___Class * | Func<ClearLastGameConnectionInfoResponse>
+0x0000000186B00F20 | struct MessageParser_1_DataPb_ClearLastGameConnectionInfoResponse___Class * | MessageParser<ClearLastGameConnectionInfoResponse>
+0x0000000186B010E0 | struct UpdateLastGameConnectionInfoRequest_c__Class * | __c
+0x0000000186B00EF0 | struct UpdateLastGameConnectionInfoResponse_c__Class * | __c
+0x0000000186B00F60 | struct ClearLastGameConnectionInfoRequest_c_1__Class * | __c
+0x0000000186B00F30 | struct ClearLastGameConnectionInfoResponse_c_1__Class * | __c
+0x0000000186B07188 | struct UpdateLastGameConnectionInfoRequest_1__Class * | UpdateLastGameConnectionInfoRequest
+0x0000000186B0FB30 | struct Func_1_AccountPb_UpdateLastGameConnectionInfoRequest___Class * | Func<UpdateLastGameConnectionInfoRequest>
+0x0000000186B0FB10 | struct MessageParser_1_AccountPb_UpdateLastGameConnectionInfoRequest___Class * | MessageParser<UpdateLastGameConnectionInfoRequest>
+0x0000000186B07508 | struct ClearLastGameConnectionInfoRequest_2__Class * | ClearLastGameConnectionInfoRequest
+0x0000000186B0F8D8 | struct Func_1_AccountPb_ClearLastGameConnectionInfoRequest___Class * | Func<ClearLastGameConnectionInfoRequest>
+0x0000000186B0F8B8 | struct MessageParser_1_AccountPb_ClearLastGameConnectionInfoRequest___Class * | MessageParser<ClearLastGameConnectionInfoRequest>
+0x0000000186B07228 | struct UpdateLastGameConnectionInfoResponse_1__Class * | UpdateLastGameConnectionInfoResponse
+0x0000000186B0F7A0 | struct Func_1_AccountPb_UpdateLastGameConnectionInfoResponse___Class * | Func<UpdateLastGameConnectionInfoResponse>
+0x0000000186B0F7E0 | struct MessageParser_1_AccountPb_UpdateLastGameConnectionInfoResponse___Class * | MessageParser<UpdateLastGameConnectionInfoResponse>
+0x0000000186B075B8 | struct ClearLastGameConnectionInfoResponse_2__Class * | ClearLastGameConnectionInfoResponse
+0x0000000186B0F640 | struct Func_1_AccountPb_ClearLastGameConnectionInfoResponse___Class * | Func<ClearLastGameConnectionInfoResponse>
+0x0000000186B0F620 | struct MessageParser_1_AccountPb_ClearLastGameConnectionInfoResponse___Class * | MessageParser<ClearLastGameConnectionInfoResponse>
+0x0000000186B0F838 | struct UpdateLastGameConnectionInfoRequest_c_1__Class * | __c
+0x0000000186B0F7B8 | struct UpdateLastGameConnectionInfoResponse_c_1__Class * | __c
+0x0000000186B0F8F8 | struct ClearLastGameConnectionInfoRequest_c_2__Class * | __c
+0x0000000186B0F658 | struct ClearLastGameConnectionInfoResponse_c_2__Class * | __c
+0x0000000186B29AE8 | struct DisconnectNotification_c__Class * | __c
+0x0000000186B29250 | struct GameConnectionInfo_c__Class * | __c
+0x0000000186B4FD88 | struct ConnectedHandshakeNotification_c__Class * | __c
+0x0000000186B4FAC0 | struct ProbeConnectionNotification_c__Class * | __c
+0x0000000186ACABC0 | struct IEditorPlayerConnection__Class * | IEditorPlayerConnection
+0x0000000186ACAC20 | struct RemoteInputPlayerConnection_Subscriber__Class * | Subscriber
+0x0000000186ACAC28 | struct RemoteInputPlayerConnection__Class * | RemoteInputPlayerConnection
+0x0000000186ACAC98 | struct MessageEventArgs__Class * | MessageEventArgs
+0x0000000186AAB0E8 | struct UISelectable_ConnectBehaviours_d_136__Class * | _ConnectBehaviours_d__136
+0x0000000186AAA898 | struct UITab_UpdateConnection_d_14__Class * | _UpdateConnection_d__14
+0x0000000186AF11E8 | struct WebConnectionTunnel__Class * | WebConnectionTunnel
+0x0000000186AF14E8 | struct WebConnection__Class * | WebConnection
+0x0000000186AF1468 | struct LinkedList_1_System_Net_WebConnection___Class * | LinkedList<WebConnection>
+0x0000000186AF1598 | struct ServicePointScheduler_ConnectionGroup__Class * | ConnectionGroup
+0x0000000186AF1488 | struct Dictionary_2_System_String_System_Net_ServicePointScheduler_ConnectionGroup___Class * | Dictionary<string, ConnectionGroup>
+0x0000000186AF1580 | struct LinkedList_1_System_ValueTuple_2_System_Net_ServicePointScheduler_ConnectionGroup_System_Net_WebOperation___Class * | LinkedList<ValueTuple<ConnectionGroup, WebOperation>>
+0x0000000186AF1590 | struct LinkedList_1_System_ValueTuple_3_System_Net_ServicePointScheduler_ConnectionGroup_System_Net_WebConnection_System_Threading_Tasks_Task___Class * | LinkedList<ValueTuple<ConnectionGroup, WebConnection, Task>>
+0x0000000186AF1340 | struct ValueTuple_2_System_Net_ServicePointScheduler_ConnectionGroup_System_Net_WebOperation___Array__Class * | ValueTuple<ConnectionGroup, WebOperation>[]
+0x0000000186AF1348 | struct ValueTuple_3_System_Net_ServicePointScheduler_ConnectionGroup_System_Net_WebConnection_System_Threading_Tasks_Task___Array__Class * | ValueTuple<ConnectionGroup, WebConnection, Task>[]
+0x0000000186B363F8 | struct MonoTlsConnectionInfo__Class * | MonoTlsConnectionInfo
+0x0000000186AF11D0 | struct WebConnection_c__Class * | __c
+0x0000000186B2E8E8 | struct PlayerConnectionInternal__Class * | PlayerConnectionInternal
+0x0000000186B2E750 | struct PlayerEditorConnectionEvents_MessageEvent__Class * | MessageEvent
+0x0000000186B2E7F8 | struct PlayerEditorConnectionEvents_MessageTypeSubscribers__Class * | MessageTypeSubscribers
+0x0000000186B2E4F8 | struct List_1_UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageTypeSubscribers___Class * | List<MessageTypeSubscribers>
+0x0000000186B2E508 | struct PlayerEditorConnectionEvents_ConnectionChangeEvent__Class * | ConnectionChangeEvent
+0x0000000186B2E748 | struct PlayerEditorConnectionEvents__Class * | PlayerEditorConnectionEvents
+0x0000000186B2E8C8 | struct PlayerConnection__Class * | PlayerConnection
+0x0000000186B2E8C0 | struct IPlayerEditorConnectionNative__Class * | IPlayerEditorConnectionNative
+0x0000000186B2E720 | struct IEnumerator_1_UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageTypeSubscribers___Class * | IEnumerator<MessageTypeSubscribers>
+0x0000000186ACAC30 | struct UnityAction_1_UnityEngine_Networking_PlayerConnection_MessageEventArgs___Class * | UnityAction<MessageEventArgs>
+0x0000000186B2E678 | struct PlayerConnection_c_DisplayClass12_0__Class * | __c__DisplayClass12_0
+0x0000000186B2E6A0 | struct PlayerConnection_c_DisplayClass13_0__Class * | __c__DisplayClass13_0
+0x0000000186B2E6E0 | struct PlayerConnection_c_DisplayClass20_0__Class * | __c__DisplayClass20_0
+0x0000000186B2E7A8 | struct PlayerEditorConnectionEvents_c_DisplayClass6_0__Class * | __c__DisplayClass6_0
+0x0000000186B2E7D8 | struct PlayerEditorConnectionEvents_c_DisplayClass7_0__Class * | __c__DisplayClass7_0
+0x0000000186B2E7B8 | struct PlayerEditorConnectionEvents_c_DisplayClass8_0__Class * | __c__DisplayClass8_0
+0x0000000186B121C8 | struct InvalidConnectionException__Class * | InvalidConnectionException
+0x0000000186B34598 | struct Connection__Class * | Connection
+0x0000000186B136E8 | struct SteamNetConnectionStatusChangedCallback_t__Class * | SteamNetConnectionStatusChangedCallback_t
+0x0000000186B13778 | struct IConnectionManager__Class * | IConnectionManager
+0x0000000186B11B18 | struct ConnectionManager__Class * | ConnectionManager
+0x0000000186B13660 | struct HashSet_1_Steamworks_Data_Connection___Class * | HashSet<Connection>
+0x0000000186B34E70 | struct GameConnectedFriendChatMsg_t__Class * | GameConnectedFriendChatMsg_t
+0x0000000186B34ED0 | struct GameConnectedClanChatMsg_t__Class * | GameConnectedClanChatMsg_t
+0x0000000186B11D00 | struct Action_1_Steamworks_Data_P2PSessionConnectFail_t___Class * | Action<P2PSessionConnectFail_t>
+0x0000000186B34A10 | struct P2PSessionConnectFail_t__Class * | P2PSessionConnectFail_t
+0x0000000186B11A90 | struct Dictionary_2_System_UInt32_Steamworks_ConnectionManager___Class * | Dictionary<uint, ConnectionManager>
+0x0000000186B11B88 | struct Action_2_Steamworks_Data_Connection_Steamworks_Data_ConnectionInfo___Class * | Action<Connection, ConnectionInfo>
+0x0000000186B11720 | struct Action_1_Steamworks_Data_SteamRemotePlaySessionConnected_t___Class * | Action<SteamRemotePlaySessionConnected_t>
+0x0000000186B347A0 | struct SteamRemotePlaySessionConnected_t__Class * | SteamRemotePlaySessionConnected_t
+0x0000000186B11728 | struct Action_1_Steamworks_Data_SteamRemotePlaySessionDisconnected_t___Class * | Action<SteamRemotePlaySessionDisconnected_t>
+0x0000000186B34798 | struct SteamRemotePlaySessionDisconnected_t__Class * | SteamRemotePlaySessionDisconnected_t
+0x0000000186B114F8 | struct Action_1_Steamworks_Data_SteamServersConnected_t___Class * | Action<SteamServersConnected_t>
+0x0000000186B351A8 | struct SteamServersConnected_t__Class * | SteamServersConnected_t
+0x0000000186B11528 | struct Action_1_Steamworks_Data_SteamServerConnectFailure_t___Class * | Action<SteamServerConnectFailure_t>
+0x0000000186B35180 | struct SteamServerConnectFailure_t__Class * | SteamServerConnectFailure_t
+0x0000000186B114E8 | struct Action_1_Steamworks_Data_SteamServersDisconnected_t___Class * | Action<SteamServersDisconnected_t>
+0x0000000186B35168 | struct SteamServersDisconnected_t__Class * | SteamServersDisconnected_t
+0x0000000186B34EA0 | struct GameConnectedChatJoin_t__Class * | GameConnectedChatJoin_t
+0x0000000186B34E90 | struct GameConnectedChatLeave_t__Class * | GameConnectedChatLeave_t
+0x0000000186B34960 | struct SteamInputDeviceConnected_t__Class * | SteamInputDeviceConnected_t
+0x0000000186B34958 | struct SteamInputDeviceDisconnected_t__Class * | SteamInputDeviceDisconnected_t
+0x0000000186B12208 | struct UnitConnectionDebugData__Class * | UnitConnectionDebugData
+0x0000000186AD5A50 | struct ValueConnection_DebugData__Class * | DebugData
+0x0000000186AD4CC0 | struct Func_2_Unity_VisualScripting_ValueConnection_Unity_VisualScripting_ValueOutput___Class * | Func<ValueConnection, ValueOutput>
+0x0000000186AD4CB8 | struct Func_2_Unity_VisualScripting_ValueConnection_Unity_VisualScripting_ValueInput___Class * | Func<ValueConnection, ValueInput>
+0x0000000186AE0618 | struct Func_2_Unity_VisualScripting_ControlConnection_Unity_VisualScripting_ControlOutput___Class * | Func<ControlConnection, ControlOutput>
+0x0000000186AE0670 | struct Func_2_Unity_VisualScripting_InvalidConnection_Unity_VisualScripting_IUnitOutputPort___Class * | Func<InvalidConnection, IUnitOutputPort>
+0x0000000186AE0110 | struct Func_2_Unity_VisualScripting_ControlConnection_Unity_VisualScripting_ControlInput___Class * | Func<ControlConnection, ControlInput>
+0x0000000186AE0250 | struct Func_2_Unity_VisualScripting_InvalidConnection_Unity_VisualScripting_IUnitInputPort___Class * | Func<InvalidConnection, IUnitInputPort>
+0x0000000186AEB468 | struct Func_2_Unity_VisualScripting_IUnitPort_System_Collections_Generic_IEnumerable_1_Unity_VisualScripting_IUnitConnection___Class * | Func<IUnitPort, IEnumerable<IUnitConnection>>
+0x0000000186B133C8 | struct Action_1_Steamworks_Data_GameConnectedClanChatMsg_t___Class * | Action<GameConnectedClanChatMsg_t>
+0x0000000186B13398 | struct Action_1_Steamworks_Data_GameConnectedFriendChatMsg_t___Class * | Action<GameConnectedFriendChatMsg_t>
+0x0000000186B11C08 | struct Action_1_Steamworks_Data_SteamNetConnectionStatusChangedCallback_t___Class * | Action<SteamNetConnectionStatusChangedCallback_t>
+0x0000000186B3C400 | struct Action_1_Uncapped_ConnectionStatusSignal___Class * | Action<ConnectionStatusSignal>
+0x0000000186B35D80 | struct Action_1_Uncapped_Signals_GameConnectionActionReceiveDelayed___Class * | Action<GameConnectionActionReceiveDelayed>
+0x0000000186B35D88 | struct Action_1_Uncapped_Signals_GameConnectionActionReceiveRestored___Class * | Action<GameConnectionActionReceiveRestored>
+0x0000000186AF38C0 | struct Action_1_Uncapped_Signals_GameConnectionLost___Class * | Action<GameConnectionLost>
+0x0000000186B35898 | struct Action_1_Uncapped_Signals_GameConnectionRestablished___Class * | Action<GameConnectionRestablished>
+0x0000000186AFB830 | struct Action_1_Uncapped_SteamServersConnectedSignal___Class * | Action<SteamServersConnectedSignal>
+0x0000000186AFB840 | struct Action_1_Uncapped_SteamServersDisconnectedSignal___Class * | Action<SteamServersDisconnectedSignal>
+0x0000000186AD5358 | struct IUnitConnectionDebugData__Class * | IUnitConnectionDebugData
+0x0000000186AD5468 | struct IConnection_2_IUnitPort_IUnitPort___Class * | IConnection<IUnitPort, IUnitPort>
+0x0000000186ADFAA8 | struct Func_2_Unity_VisualScripting_ValueConnection_Boolean___Class * | Func<ValueConnection, bool>
+0x0000000186AE0098 | struct Func_2_Unity_VisualScripting_ControlConnection_Boolean___Class * | Func<ControlConnection, bool>
+0x0000000186AEB6D8 | struct ConnectionCollection_3_IUnitRelation_IUnitPort_IUnitPort___Class * | ConnectionCollection<IUnitRelation, IUnitPort, IUnitPort>
+0x0000000186AF03F0 | struct IConnection_2_IState_IState___Class * | IConnection<IState, IState>
+0x0000000186B11FD0 | struct Func_2_Unity_VisualScripting_InvalidConnection_Boolean___Class * | Func<InvalidConnection, bool>
+0x0000000186B2E728 | struct IEnumerable_1_UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageTypeSubscribers___Class * | IEnumerable<MessageTypeSubscribers>
+0x0000000186B2E8D0 | struct Func_2_UnityEngine_Networking_PlayerConnection_PlayerEditorConnectionEvents_MessageTypeSubscribers_Boolean___Class * | Func<MessageTypeSubscribers, bool>

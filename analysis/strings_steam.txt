@@ -1,0 +1,89 @@
+0x0000000186AC5570 | SteamClient.Shutdown
+0x0000000186ACDB00 |   > [Steam Client Name]   = 
+0x0000000186ACDB10 | Steam Initialized!
+0x0000000186ACDB20 |   > [Steam IP Country]    = 
+0x0000000186ACDB30 |   > [Steam Client Id]     = {0}
+0x0000000186ACDB40 |   > [Steam Game Language] = 
+0x0000000186ACDBC8 | Steam Failed To Initialize: 
+0x0000000186ACE530 | SteamLoginRequest
+0x0000000186AD5F90 | Failed to Clear Progression: Steam is not ready right now - try again in ~ 15 seconds.
+0x0000000186AD6058 | steamId
+0x0000000186AD67B0 | Steam not initialized! Cannot login. Do you have Steam on with the right account? - using debug pathway.
+0x0000000186AD6B30 | Steam command line arguments: 
+0x0000000186AD6FF0 | [UncappedSteamRemoteStorageSync - 
+0x0000000186AD7020 | {0} Failed to read file {1} to steam remote file system - unexepcted error: {2}
+0x0000000186AD7038 |  - Steam user has disabled remote storage - reading from local backup
+0x0000000186AD7048 |  - Steam client not connected, cannot read from remote storage - using local backup
+0x0000000186AD7078 | {0} FAILED to update steam cloud file (was {1} bytes) user's remaining quota is {2} bytes
+0x0000000186AD7088 |  - Steam user has disabled remote storage - writing to local backup
+0x0000000186AD7098 |  - Steam client not connected, cannot write to remote storage - using local backup
+0x0000000186AD70B0 | {0} Reading remote sync file from steam was successful @ {1}{2}
+0x0000000186AD7100 | {0} Updated in steam cloud, wrote {1} bytes and user's quota has {2} bytes remaining{3}
+0x0000000186AD7110 | {0} Failed to write file {1} to steam remote file system - unexepcted error: {2}
+0x0000000186AD7930 | Deterministically selected random army color for account that hasn't completed the tutorial using steam id: {0}
+0x0000000186ADD4B0 | {0} (steamId={1})
+0x0000000186ADD4C8 | {0} <AI> - (AI Profile ID={1}, Steam ID={2}, Name Loc ID={3})
+0x0000000186ADE5D8 |  seconds for Steam Login retry backoff...
+0x0000000186ADE5E8 | Connection changed during steam authentication ticket request - cancel request.
+0x0000000186ADE5F8 | SteamLoginAsync: Failed to Get Authentication ticket from Steam!
+0x0000000186AE2EB0 | A Steam Generator Task has failed!
+0x0000000186AE3590 | Called SteamInventory.Debug_TryGenerateItem with zero amount!
+0x0000000186AE35D0 | Tried to SteamInventory.Debug_TryConsumeItem with zero amount!
+0x0000000186AE3610 | Tried to SteamInventory.CraftItems with zero instances
+0x0000000186AE3688 | Tried to SteamInventory.StartPurchase with zero amount!
+0x0000000186AE3860 | Steam Micro transaction Purchase Response: OrderId:{0} Authorized: {1}
+0x0000000186AE38B0 | OnSteamInventoryUpdated Expected an update but inventory was identical to its previous state, locking inventory operations but will try to update the inventory again. You might need to restart the game to fix this.
+0x0000000186AE38B8 | OnSteamInventoryUpdated Expected an update but inventory was identical to its previous state, locking inventory operations but will try to update the inventory again.
+0x0000000186AE3940 | Steam Servers Connected
+0x0000000186AE3968 | Steam Servers Disconnected
+0x0000000186AE39A0 | Steam Exception: {0}
+0x0000000186AE3B00 | TailoredUXTracking - Failed to write call to action data for unit ownership on steam inventory update - this data will be lost and may re-show call to action for units next run of the game
+0x0000000186AE3C58 | TailoredUXTracking - noticed a steam inventory change, but no unit call to action changes were detected
+0x0000000186AEB890 | Test failed, Steam throttled us
+0x0000000186AEC348 | UncappedSteamRemoteStorageSync
+0x0000000186AEC388 | [{0}: Warning] Supressing an unexpected error from steam, storage quota calculations aborted. {1}
+0x0000000186AEC3C0 | [UncappedSteamRemoteStorageSync: Warning] SteamRemoteStorage does not have cloud enabled for this account, this is an unexpected configuration
+0x0000000186AEC3C8 | [UncappedSteamRemoteStorageSync: Warning] Steam does not have cloud enabled for this app, user's access to remote sync files be invalid
+0x0000000186AEC740 | [UncappedSteamRemoteStorageSync] Storage usage validation complete, usages within valid range
+0x0000000186AECAE0 | steam_display
+0x0000000186AECAF8 | aliased_steam_display
+0x0000000186AF51D8 | SteamGetInventoryRequest
+0x0000000186AF5210 | SteamAuthenticationResponse
+0x0000000186AF5238 | SteamAuthenticationRequest
+0x0000000186AF52D8 | SteamAddItemsResponse
+0x0000000186AF52F0 | SteamGetInventoryResponse
+0x0000000186AF5380 | SteamLoginResponseData
+0x0000000186AF5398 | SteamWipeAccountRequest
+0x0000000186AF5430 | SteamAddItemsRequest
+0x0000000186AF5448 | SteamWipeAccountResponse
+0x0000000186AF5480 | SteamGetUserInfoRequest
+0x0000000186AF54C0 | SteamLoginRequestData
+0x0000000186AF5550 | SteamRequestId
+0x0000000186AF56C8 | SteamGetUserInfoResponse
+0x0000000186AF8AE8 | SteamIdBlockRequest
+0x0000000186AF8C30 | SteamIdBlockResponse
+0x0000000186AF8D18 | ProfileFromSteamRequest
+0x0000000186AFC860 | Could not determine locale from steam language '
+0x0000000186AFC880 | Steam Client is not valid - will fallback to system language, and then english if that fails.
+0x0000000186AFC8C8 | Error building locale - steam provided: {0} which was determined to be a locale - but loading from the locales provider failed!  - will fallback to system language, and then english if that fails. Exception:
+{1}
+0x0000000186AFC8E8 | Determined game locale to be '{0}' based on steam game language setting of '{1}'
+0x0000000186B0E390 | SSteamCountry
+0x0000000186B0E778 | NSteamId
+0x0000000186B0EAF8 | SteamAuthTicket
+0x0000000186B0ED28 | SteamId
+0x0000000186B11410 | Calling SteamServer.Init but is already initialized
+0x0000000186B13408 | SteamClient isn't initialized
+0x0000000186B13468 | SteamApi_Init returned false. Steam isn't running, couldn't find Steam, App ID is ureleased, Don't own App ID.
+0x0000000186B13470 | SteamAppId
+0x0000000186B13480 | Calling SteamClient.Init but is already initialized
+0x0000000186B13488 | SteamGameId
+0x0000000186B34700 | Oops - can't convert SteamIPAddress to System.Net.IPAddress because no-one coded support for {0} yet
+0x0000000186B35DB0 | http://steamcommunity.com/sharedfiles/filedetails/stats/{0}
+0x0000000186B35DD0 | http://steamcommunity.com/sharedfiles/filedetails/comments/{0}
+0x0000000186B35DD8 | http://steamcommunity.com/sharedfiles/filedetails/discussions/{0}
+0x0000000186B35DF8 | http://steamcommunity.com/sharedfiles/filedetails/changelog/{0}
+0x0000000186B35E30 | http://steamcommunity.com/sharedfiles/filedetails/?source=Facepunch.Steamworks&id={0}
+0x0000000186B39D38 | SteamId for server is invalid
+0x0000000186B54408 | SSteamId
+0x0000000186B588F8 | IsSteamFriend

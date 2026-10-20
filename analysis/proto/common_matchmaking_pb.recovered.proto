@@ -1,0 +1,56 @@
+import "common_game_pb.proto";
+import "common_data_pb.proto";
+import "common_pb.proto";
+syntax = "proto3";
+package common_pb;
+
+message LeaveMatchmakingQueue {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message ForceMatchmakingBatch {
+}
+message MatchmakingQueueUpdate {
+  optional bool      in_queue                                         = 1;
+  repeated common_pb.MatchmakingPartyMember members_in_party                                 = 3;
+  optional string    required_version                                 = 4;
+  optional string    required_dll_profile                             = 5;
+  optional common_pb.GameMode game_mode                                        = 6;
+  optional bool      game_found                                       = 7;
+  optional int64     time_entered_queue_unix_milliseconds             = 9;
+  optional common_pb.Region region                                           = 10;
+}
+message MatchmakingQueueUpdateNotification {
+  optional common_pb.MatchmakingQueueUpdate queue_update                                     = 1;
+  optional common_pb.PlayerHandle player_handle                                    = 2;
+}
+message MatchmakingPartyMember {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional common_pb.Deck deck                                             = 2;
+  optional common_pb.ServiceHandle front_handle                                     = 3;
+  optional common_pb.MatchmakingRating rating                                           = 4;
+  optional uint64    feature_flags                                    = 5;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 7;
+  optional int32     ai_difficulty_level                              = 8;
+  optional common_pb.BICommonFields bi_common_fields                                 = 9;
+}
+message AIPlayerMatchmakingContext {
+  optional common_pb.PlayerGameHandle ai_player_game_handle                            = 1;
+  optional common_pb.AIPlayerInfo ai_player_info                                   = 2;
+}
+message PlayerMatchmakingContext {
+  optional common_pb.PlayerGameHandle player_game_handle                               = 1;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 2;
+}
+message MatchmakingContext {
+  repeated common_pb.AIPlayerMatchmakingContext ai_players                                       = 1;
+  repeated common_pb.PlayerMatchmakingContext players                                          = 2;
+}
+message CurrentDeckRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message CurrentDeckResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.Deck player_deck                                      = 2;
+  optional uint32    banner_id                                        = 3;
+  optional uint32    portrait_id                                      = 4;
+}

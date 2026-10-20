@@ -1,0 +1,202 @@
+import "common_matchmaking_pb.proto";
+import "common_game_pb.proto";
+import "common_pb.proto";
+import "game_debug_pb.proto";
+import "game_config_pb.proto";
+import "game_structures_pb.proto";
+import "game_types_pb.proto";
+syntax = "proto3";
+package game_pb;
+
+message JoinMatchmakingQueue {
+  repeated common_pb.MatchmakingPartyMember party_members                                    = 2;
+  optional int64     time_joined_queue                                = 3;
+  optional common_pb.Region region                                           = 4;
+  optional common_pb.GameMode game_mode                                        = 5;
+  optional common_pb.GameConfigParameters game_config_parameters                           = 6;
+}
+message JoinMatchmakingQueueAsParty {
+  optional common_pb.PlayerHandle party_leader                                     = 2;
+  optional common_pb.GameMode game_mode                                        = 3;
+  optional common_pb.GameConfigParameters game_config_parameters                           = 4;
+}
+message GameData {
+  optional game_pb.GameConfig game_config                                      = 1;
+  repeated game_pb.InputAction initial_actions                                  = 2;
+}
+message Replay {
+  optional game_pb.GameData game_data                                        = 1;
+  repeated game_pb.InputActions input_actions                                    = 2;
+}
+message AIPlayerConnectInfo {
+  optional common_pb.PlayerGameHandle host_client_player_handle                        = 1;
+  optional uint32    sequence_id                                      = 2;
+}
+message ConnectRequest {
+  optional common_pb.PlayerGameHandle player_handle                                    = 1;
+  optional common_pb.ClientConfig client_config                                    = 2;
+  optional bytes     steam_auth_ticket                                = 3;
+  optional common_pb.Country country                                          = 4;
+  optional common_pb.PlayerSessionHandle front_session_handle                             = 5;
+  optional common_pb.ServiceHandle front_handle                                     = 6;
+  optional game_pb.AIPlayerConnectInfo ai_player_conn_info                              = 7;
+  optional common_pb.PracticeVsAIInitiation practice_vs_ai_init                              = 8;
+}
+message ConnectResponse {
+}
+message CreateGameRequest {
+  optional game_pb.GameData game_data                                        = 2;
+  optional common_pb.Region region                                           = 3;
+  optional bool      matchmaking_game                                 = 4;
+  optional common_pb.GameMode game_mode                                        = 5;
+  optional common_pb.GameConfigParameters game_config_parameters                           = 6;
+  optional bool      is_custom_game                                   = 7;
+  repeated common_pb.PlayersQueuedTogether players_queued_together                          = 8;
+  optional game_pb.DynamicGameConfig dynamic_game_data                                = 10;
+  optional common_pb.MatchmakingContext matchmaking_context                              = 11;
+}
+message CreateGameResponse {
+  optional common_pb.GameConnectionInfo created_game                                     = 1;
+  optional common_pb.GameMode game_mode                                        = 2;
+}
+message CreateGameNotification {
+  optional common_pb.GameConnectionInfo created_game                                     = 1;
+  optional common_pb.PlayerHandle player_handle                                    = 2;
+}
+message JoinGame {
+  optional common_pb.GameHandle game_handle                                      = 1;
+  optional bool      spectator                                        = 2;
+  optional sint32    current_game_frame                               = 3;
+  optional bool      reconnecting                                     = 4;
+  optional common_pb.PlayerHandle spectate_player_handle                           = 5;
+  optional bool      spectate_player_is_friend                        = 6;
+}
+message StartGame {
+}
+message EndGame {
+}
+message LeaveGame {
+}
+message ReadyToPlay {
+}
+message DebugChangeGameInstanceSpeed {
+  optional int32     frames_per_second                                = 1;
+  optional float     game_speed                                       = 2;
+}
+message PlayerInput {
+  repeated game_pb.InputAction actions                                          = 1;
+  optional int32     debug_client_frame_marker                        = 2;
+  optional int32     debug_client_game_frame                          = 3;
+  repeated uint64    debug_system_checksums                           = 4;
+}
+message CreateEntityAction {
+  optional uint32    entity_type                                      = 1;
+  optional uint32    army_id                                          = 2;
+  optional game_pb.Position initial_position                                 = 3;
+  optional game_pb.Rotation initial_rotation                                 = 4;
+  repeated game_pb.UnitSetupData unit_setup_data                                  = 5;
+}
+message JoinArmyAction {
+  optional uint32    army_id                                          = 1;
+  optional common_pb.Deck deck                                             = 2;
+  optional uint32    banner_id                                        = 3;
+  optional uint32    portrait_id                                      = 4;
+}
+message PingCommand {
+  optional game_pb.Position location                                         = 1;
+  optional uint32    ping_id                                          = 2;
+}
+message SprayCommand {
+  optional game_pb.Position location                                         = 1;
+}
+message EmoteCommand {
+  optional uint32    index                                            = 1;
+}
+message CameraCommand {
+  optional game_pb.Position location                                         = 1;
+}
+message UICommand {
+  // oneof command
+  optional game_pb.PingCommand ping_command                                     = 1;
+  optional game_pb.EmoteCommand emote_command                                    = 2;
+  optional game_pb.SprayCommand spray_command                                    = 3;
+  optional game_pb.CameraCommand camera_command                                   = 4;
+}
+message ExecuteCommandEntityTypeData {
+  optional uint32    entity_type                                      = 1;
+  optional uint32    ability_id                                       = 2;
+  repeated uint32    entity_ids                                       = 3;
+}
+message ExecuteCommand {
+  repeated game_pb.ExecuteCommandEntityTypeData entity_type_data                                 = 1;
+  optional bool      queued                                           = 2;
+  optional game_pb.CommandData command_data                                     = 3;
+}
+message InputAction {
+  // oneof action
+  optional game_pb.ExecuteCommand execute_command                                  = 1;
+  optional game_pb.CreateEntityAction create_entity                                    = 2;
+  optional game_pb.JoinArmyAction join_army                                        = 3;
+  optional game_pb.DebugCommand debug_command                                    = 4;
+  optional game_pb.UICommand ui_command                                       = 5;
+}
+message InputActionQueue {
+  repeated game_pb.InputAction actions                                          = 1;
+}
+message InputActionsByPlayer {
+  optional common_pb.PlayerGameHandle player_handle                                    = 1;
+  repeated game_pb.InputAction actions                                          = 2;
+  repeated int32     debug_client_frame_markers                       = 3;
+}
+message InputActions {
+  optional int32     game_frame                                       = 1;
+  optional int32     debug_frames_per_second                          = 2;
+  optional int32     debug_game_time_step_ms                          = 3;
+  optional float     debug_game_speed                                 = 4;
+  repeated bool      debug_system_checksum_mismatches                 = 5;
+  repeated game_pb.InputActionsByPlayer player_input_actions                             = 6;
+  optional int32     spectator_count                                  = 7;
+}
+message InputActionsEncoded {
+  optional bytes     input_actions                                    = 1;
+}
+message JoinedGame {
+  optional common_pb.GameHandle game_handle                                      = 1;
+  optional common_pb.PlayerGameHandle player_handle                                    = 2;
+  optional game_pb.GameInstanceState server_state                                     = 3;
+  optional bytes     game_data_encoded                                = 4;
+  optional bool      spectator                                        = 5;
+  optional common_pb.GameConnectionInfo game_connection_info                             = 6;
+  optional bytes     input_actions_encoded                            = 8;
+  optional bool      reconnected                                      = 9;
+}
+message GameStarted {
+  optional common_pb.GameHandle game_handle                                      = 1;
+  optional game_pb.GameInstanceState server_state                                     = 2;
+}
+message GameEnded {
+  optional common_pb.GameHandle game_handle                                      = 1;
+  optional game_pb.GameInstanceState server_state                                     = 2;
+}
+message LeftGame {
+  optional common_pb.GameHandle game_handle                                      = 1;
+  optional common_pb.PlayerGameHandle player_handle                                    = 2;
+  optional game_pb.GameInstanceState server_state                                     = 3;
+}
+message GetGameVersion {
+}
+message GetGameVersionResponse {
+  optional common_pb.VersionConfig game_version                                     = 1;
+}
+message DynamicGameConfig {
+  repeated game_pb.DynamicArmyConfig army_config_overrides                            = 1;
+}
+message DynamicArmyConfig {
+  optional game_pb.ArmyConfig army_config_overrides                            = 1;
+  optional bool      use_current_player_deck                          = 2;
+}
+message AIPlayerAssignmentNotification {
+  optional common_pb.PlayerGameHandle ai_player_game_handle                            = 1;
+  optional uint32    army_id                                          = 2;
+  optional uint32    sequence_id                                      = 3;
+}

@@ -1,0 +1,279 @@
+syntax = "proto3";
+import "common_pb.proto";
+
+
+package common_pb;
+
+enum CriterionStatType {
+  CRITERION_STAT_TOTAL_RANKED_GAMES_WON = 0;
+  CRITERION_STAT_TOTAL_RANKED_GAMES_PLAYED = 1;
+  CRITERION_STAT_TOTAL_XP_EARNED = 2;
+  CRITERION_STAT_SIM_PRIMARY_RESOURCE_GATHERED = 3;
+  CRITERION_STAT_SIM_SECONDARY_RESOURCE_GATHERED = 4;
+  CRITERION_STAT_SIM_FOUNDRY = 5;
+  CRITERION_STAT_SIM_ADVANCED_FOUNDRY = 6;
+  CRITERION_STAT_SIM_STARFORGE = 7;
+  CRITERION_STAT_SIM_ADVANCED_STARFORGE = 8;
+  CRITERION_STAT_SIM_TOTAL_UNIT_KILLS = 9;
+  CRITERION_STAT_SIM_TOTAL_EXPANSION_KILLS = 10;
+  CRITERION_STAT_SIM_TOTAL_WORKER_KILLS = 11;
+  CRITERION_STAT_SIM_TOTAL_UNIT_LOSSES = 12;
+  CRITERION_STAT_SIM_TOTAL_EXPANSION_LOSSES = 13;
+  CRITERION_STAT_SIM_TOTAL_WORKER_LOSSES = 14;
+  CRITERION_STAT_SIM_TOTAL_UNITS_BUILT = 15;
+  CRITERION_STAT_SIM_TOTAL_EXPANSIONS_BUILT = 16;
+  CRITERION_STAT_SIM_TOTAL_TECH_UPS = 17;
+  CRITERION_STAT_TOTAL_PG_GAMES_WON_FTUE_ONLY = 18;
+  CRITERION_STAT_TOTAL_PG_GAMES_PLAYED_FTUE_ONLY = 19;
+  CRITERION_STAT_TOTAL_GAMES_PLAYED_FTUE_ONLY = 20;
+}
+enum GameAnalyticsStatType {
+  GAME_ANALYTICS_STAT_TOTAL_ARMY_ACTIONS = 0;
+  GAME_ANALYTICS_STAT_MAX_ARMY_SUPPLY = 1;
+  GAME_ANALYTICS_STAT_PRIMARY_RESOURCE_SPENT = 2;
+  GAME_ANALYTICS_STAT_SECONDARY_RESOURCE_SPENT = 3;
+  GAME_ANALYTICS_STAT_FINAL_ARMY_SUPPLY = 4;
+  GAME_ANALYTICS_STAT_UNITS_BUILT_SUBINDEX = 5;
+  GAME_ANALYTICS_STAT_UNITS_KILLED_SUBINDEX = 6;
+  GAME_ANALYTICS_STAT_UNITS_LOST_SUBINDEX = 7;
+  GAME_ANALYTICS_STAT_EFFECTIVE_ARMY_ACTIONS = 8;
+  GAME_ANALYTICS_STAT_ABILITY_USE_SUBINDEX = 9;
+}
+enum CriterionOperator {
+  CRITERION_OPERATOR_EQUAL_TO_OR_GREATER_THAN = 0;
+}
+enum ProgressionOperator {
+  PROGRESSION_OPERATOR_AND = 0;
+  PROGRESSION_OPERATOR_OR = 1;
+}
+enum RewardType {
+  REWARD_TYPE_ENTITLEMENT = 0;
+  REWARD_TYPE_FEATURE_UNLOCK = 1;
+  REWARD_TYPE_STAT = 2;
+}
+enum ProgressionSourceType {
+  PROGRESSION_SOURCE_TYPE_GLOBAL = 0;
+  PROGRESSION_SOURCE_TYPE_SEASON = 1;
+  PROGRESSION_SOURCE_TYPE_LOCAL = 2;
+}
+enum QuestType {
+  DAILY = 0;
+  WEEKLY = 1;
+}
+enum FeatureUnlockBit {
+  FEATURE_UNLOCK_BIT_PROVING_GROUNDS_COMPLETE = 0;
+  FEATURE_UNLOCK_BIT_TUTORIAL01_COMPLETE = 1;
+  FEATURE_UNLOCK_BIT_TUTORIAL02_COMPLETE = 2;
+  FEATURE_UNLOCK_BIT_ONBOARDING_EXPERIENCE_COMPLETE = 3;
+  FEATURE_UNLOCK_BIT_VIP_ACCOUNT = 4;
+  FEATURE_UNLOCK_BIT_RBP_ACCOUNT = 5;
+}
+enum RewardState {
+  REWARD_STATE_NONE = 0;
+  REWARD_STATE_PENDING = 1;
+  REWARD_STATE_GRANTED = 2;
+}
+enum SteamDigitalCurrencyType {
+  Invalid = 0;
+  UncappedHardCurrency = 2;
+  UncappedSoftCurrency = 3;
+}
+message ProgressionConfig {
+  optional uint32    id                                               = 1;
+  repeated common_pb.ProgressionItemConfig items                                            = 2;
+}
+message QuestConfig {
+  optional uint32    id                                               = 1;
+  repeated common_pb.Reward reward                                           = 2;
+  optional common_pb.ProgressionCriteria criteria                                         = 3;
+  optional common_pb.GameMode queue_type                                       = 4;
+}
+message DailyLoginRewardTrackConfig {
+  optional uint32    id                                               = 1;
+  repeated common_pb.DailyLoginRewardItemConfig items                                            = 2;
+}
+message DailyLoginRewardItemConfig {
+  optional uint32    id                                               = 1;
+  optional common_pb.Reward reward                                           = 2;
+}
+message ProgressionItemConfig {
+  optional uint32    id                                               = 1;
+  optional common_pb.Reward reward                                           = 2;
+  optional common_pb.ProgressionCriteria criteria                                         = 3;
+}
+message ProgressionCriteria {
+  optional common_pb.ProgressionOperator operator                                         = 1;
+  repeated common_pb.Criterion criteria                                         = 2;
+}
+message Reward {
+  // oneof reward_item
+  optional common_pb.RewardType reward_type                                      = 1;
+  optional common_pb.RewardItemEntitlementList entitlement                                      = 5;
+  optional common_pb.RewardItemFeatureUnlockList feature_unlock                                   = 6;
+  optional common_pb.RewardItemStatList stats                                            = 7;
+}
+message RewardItemEntitlementList {
+  repeated common_pb.RewardItemEntitlement list                                             = 1;
+}
+message RewardItemFeatureUnlockList {
+  repeated common_pb.RewardItemFeatureUnlock list                                             = 1;
+}
+message RewardItemStatList {
+  repeated common_pb.RewardItemStat list                                             = 1;
+}
+message RewardItemStat {
+  optional common_pb.StatSource stat                                             = 1;
+}
+message RewardItemFeatureUnlock {
+  optional common_pb.FeatureUnlockBit feature                                          = 1;
+}
+message RewardItemEntitlement {
+  optional uint32    id                                               = 1;
+}
+message CriterionStat {
+  optional common_pb.CriterionStatType stat_type                                        = 1;
+}
+message GameAnalyticsStat {
+  optional common_pb.GameAnalyticsStatType stat_type                                        = 1;
+  optional uint32    sub_index_id                                     = 2;
+}
+message Criterion {
+  optional common_pb.CriterionStat stat                                             = 1;
+  optional common_pb.CriterionOperator operator                                         = 2;
+  optional uint64    value                                            = 3;
+}
+message StatSource {
+  optional common_pb.CriterionStat stat                                             = 1;
+  optional uint64    value                                            = 2;
+}
+message GameAnalyticsStatSource {
+  optional common_pb.GameAnalyticsStat stat                                             = 1;
+  optional uint64    value                                            = 2;
+}
+message StatSourceCollection {
+  optional common_pb.ProgressionSourceType source_type                                      = 1;
+  optional common_pb.ProgressionKey source_key                                       = 2;
+  repeated common_pb.StatSource stats                                            = 3;
+}
+message ProgressionKey {
+  optional uint32    season_id                                        = 1;
+  optional uint32    progression_id                                   = 2;
+}
+message QuestKey {
+  optional uint32    quest_id                                         = 1;
+  optional common_pb.QuestType quest_type                                       = 2;
+}
+message DailyLoginRewardTrackKey {
+  optional uint32    track_id                                         = 1;
+}
+message ProgressionItemState {
+  optional uint32    id                                               = 1;
+  optional common_pb.RewardState state                                            = 2;
+  optional common_pb.Reward granted_reward                                   = 3;
+  optional uint64    steam_request_id                                 = 4;
+  optional int64     unix_time_seconds                                = 5;
+}
+message QuestItemState {
+  optional common_pb.RewardState state                                            = 1;
+  optional common_pb.Reward granted_reward                                   = 2;
+  optional uint64    steam_request_id                                 = 3;
+  optional int64     unix_time_seconds                                = 4;
+}
+message DailyLoginRewardItemState {
+  optional uint32    id                                               = 1;
+  optional common_pb.RewardState state                                            = 2;
+  optional common_pb.Reward granted_reward                                   = 3;
+  optional uint64    steam_request_id                                 = 4;
+  optional int64     unix_time_seconds                                = 5;
+}
+message SocialLinkRewardItemState {
+  optional common_pb.SocialLinkTypeFlag social_link_type                                 = 1;
+  optional string    social_link_drop_id                              = 2;
+  optional uint32    id                                               = 3;
+  optional common_pb.RewardState state                                            = 4;
+  optional common_pb.Reward granted_reward                                   = 5;
+  optional uint64    steam_request_id                                 = 6;
+  optional int64     unix_time_seconds                                = 7;
+}
+message ProgressionState {
+  optional common_pb.ProgressionKey key                                              = 1;
+  repeated common_pb.ProgressionItemState items                                            = 2;
+  optional common_pb.ProgressionSourceType source_type                                      = 3;
+}
+message QuestState {
+  optional int64     instance_id                                      = 1;
+  optional common_pb.QuestKey key                                              = 2;
+  repeated common_pb.QuestItemState items                                            = 3;
+  optional common_pb.ProgressionSourceType source_type                                      = 4;
+}
+message DailyLoginRewardTrackState {
+  optional common_pb.DailyLoginRewardTrackKey key                                              = 1;
+  repeated common_pb.DailyLoginRewardItemState items                                            = 2;
+  optional int64     unix_time_seconds                                = 3;
+}
+message DailyLoginRewardTrackRuntimeState {
+  optional common_pb.DailyLoginRewardTrackConfig daily_login_reward_track_config                  = 1;
+  optional common_pb.DailyLoginRewardTrackState daily_login_reward_track_state                   = 2;
+}
+message ProgressionRuntimeState {
+  optional common_pb.ProgressionConfig progression_config                               = 1;
+  optional common_pb.ProgressionState progression_state                                = 2;
+  optional common_pb.StatSourceCollection optional_stat_source                             = 3;
+}
+message SeasonRuntimeState {
+  optional common_pb.BattlePassRuntimeState battle_pass                                      = 1;
+  optional uint32    season_id                                        = 2;
+  optional common_pb.StatSourceCollection season_stat_source                               = 3;
+  repeated common_pb.WeeklyQuestsRuntimeState weekly_quests                                    = 4;
+}
+message BattlePassRuntimeState {
+  optional common_pb.ProgressionRuntimeState battle_pass_free                                 = 1;
+  optional common_pb.ProgressionRuntimeState battle_pass_paid                                 = 2;
+  optional uint32    battle_pass_entitlement_id                       = 3;
+}
+message BattlePassState {
+  optional common_pb.ProgressionState battle_pass_free                                 = 1;
+  optional common_pb.ProgressionState battle_pass_paid                                 = 2;
+}
+message QuestRuntimeState {
+  optional common_pb.QuestConfig quest_config                                     = 1;
+  optional common_pb.QuestState quest_state                                      = 2;
+  optional common_pb.StatSourceCollection optional_stat_source                             = 3;
+}
+message WeeklyQuestsRuntimeState {
+  repeated common_pb.QuestRuntimeState quests                                           = 1;
+}
+message QuestStateAndStatSource {
+  optional common_pb.QuestState state                                            = 1;
+  optional common_pb.StatSourceCollection stat_source                                      = 2;
+}
+message WeeklyQuestsProgression {
+  repeated common_pb.QuestStateAndStatSource quests                                           = 1;
+  optional uint32    weekly_id                                        = 2;
+}
+message DailyQuestProgression {
+  optional common_pb.QuestStateAndStatSource quest                                            = 1;
+}
+message PlayerSeasonalProgression {
+  optional uint32    season_id                                        = 1;
+  optional common_pb.BattlePassState battle_pass                                      = 2;
+  optional common_pb.StatSourceCollection stat_source                                      = 3;
+  repeated common_pb.WeeklyQuestsProgression weekly_quests                                    = 4;
+}
+message QuestProgression {
+  optional common_pb.QuestRuntimeState quest_state                                      = 1;
+}
+message PlayerProgression {
+  optional common_pb.ProgressionState proving_grounds                                  = 1;
+  optional common_pb.StatSourceCollection global_stat_source                               = 2;
+  optional common_pb.PlayerSeasonalProgression current_season                                   = 3;
+  optional common_pb.PlayerSeasonalProgression last_played_season                               = 4;
+  repeated common_pb.DailyQuestProgression daily_quests                                     = 5;
+  optional common_pb.DailyLoginRewardTrackState daily_login_reward_track                         = 6;
+}
+message ServiceEventInformation {
+  optional int64     next_daily_login_reward_unix_time_seconds        = 1;
+  optional int64     next_daily_quests_unix_time_seconds              = 2;
+  optional int64     next_seasonal_quests_unix_time_seconds           = 3;
+  optional common_pb.SurveyConfig survey_config                                    = 4;
+}

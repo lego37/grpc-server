@@ -1,0 +1,9 @@
+syntax = "proto3";
+package business_intelligence_pb;
+
+message AccountCreationTable {
+  optional string    s_player_name                                    = 1;
+}
+message DecksUpdatedTable {
+  optional string    j_decks                                          = 1;
+}

@@ -1,0 +1,127 @@
+import "game_types_pb.proto";
+syntax = "proto3";
+package game_pb;
+
+message ResourceCost {
+  optional int64     health_percent                                   = 1;
+  optional int64     primary_resource                                 = 2;
+  optional int64     secondary_resource                               = 3;
+}
+message Prerequisite {
+  optional uint32    tech_building                                    = 1;
+  optional uint32    tech_tier                                        = 2;
+  optional game_pb.LabelFilter label_filter                                     = 3;
+}
+message TargetPriorityFilter {
+  optional game_pb.LabelFilter filter                                           = 1;
+  optional bool      low_threat                                       = 2;
+}
+message TargetAbilityConstraint {
+  optional game_pb.LabelFilter required_filter                                  = 1;
+  optional game_pb.LabelFilter target_filter                                    = 2;
+  optional int64     range                                            = 3;
+  optional uint32    activated_army_filter                            = 5;
+}
+message EntityAttribute {
+  optional game_pb.AttributeType type                                             = 1;
+  optional int64     value                                            = 2;
+}
+message EntityAttributeModifier {
+  optional game_pb.AttributeModifierType modifier_type                                    = 1;
+  optional game_pb.EntityAttribute attribute                                        = 2;
+}
+message UnitUpgrade {
+  optional game_pb.Prerequisite prerequisite                                     = 1;
+  optional uint32    attribute_modifier_key                           = 2;
+}
+message OutOfCombatUpgrade {
+  optional game_pb.Prerequisite prerequisite                                     = 1;
+  optional uint32    modifier_key                                     = 2;
+}
+message GlobalOutOfCombat {
+  repeated uint32    modifier_keys                                    = 1;
+}
+message AttackAbilityUpgrade {
+  optional game_pb.Prerequisite prerequisite                                     = 1;
+  optional uint32    attack_modifier_key                              = 2;
+}
+message OptionalInt64 {
+  optional int64     value                                            = 1;
+}
+message UpgradeTechBuilding {
+  optional uint32    tech_building                                    = 1;
+  optional int64     research_time_ms                                 = 2;
+  optional uint32    tech_tier                                        = 3;
+}
+message Position {
+  optional int64     x                                                = 1;
+  optional int64     y                                                = 2;
+  optional int64     z                                                = 3;
+}
+message Rotation {
+  optional int64     x                                                = 1;
+  optional int64     y                                                = 2;
+  optional int64     z                                                = 3;
+  optional int64     w                                                = 4;
+}
+message FundSourceComponent {
+  optional int64     primary_fund_per_worker_per_minute               = 1;
+  optional int64     secondary_fund_per_worker_per_minute             = 2;
+  optional int64     total_funding_time_per_worker                    = 3;
+  optional int64     max_worker_count                                 = 4;
+}
+message WorkerLocationsComponent {
+  repeated game_pb.Hardpoint spawn_locations                                  = 1;
+}
+message ExpansionComponent {
+  optional int32     order                                            = 1;
+}
+message UnitSetupData {
+  // oneof unit_setup_data
+  optional game_pb.ExpansionComponent expansion                                        = 1;
+  optional game_pb.FundSourceComponent fund_source                                      = 2;
+  optional game_pb.WorkerLocationsComponent worker_locations                                 = 3;
+}
+message InstantCommandData {
+}
+message TargetGroundCommandData {
+  optional game_pb.Position position                                         = 1;
+}
+message TargetUnitCommandData {
+  optional uint32    target_entity_id                                 = 1;
+  optional bool      is_focus_fire                                    = 2;
+  optional bool      is_sticky_priority_target                        = 3;
+}
+message CommandData {
+  // oneof command_data
+  optional game_pb.InstantCommandData instant_command_data                             = 1;
+  optional game_pb.TargetUnitCommandData target_unit_command_data                         = 2;
+  optional game_pb.TargetGroundCommandData target_ground_command_data                       = 3;
+}
+message EntityLabel {
+  optional string    label_string                                     = 1;
+  optional int32     id                                               = 2;
+}
+message LabelFilter {
+  repeated uint32    required_labels                                  = 1;
+  repeated uint32    undesirable_labels                               = 2;
+}
+message Hardpoint {
+  optional game_pb.Position position                                         = 1;
+  optional game_pb.Rotation rotation                                         = 2;
+  optional game_pb.Rotation payload_rotation                                 = 3;
+}
+message Charges {
+  optional int64     max_amount                                       = 1;
+  optional int64     start_count                                      = 2;
+  optional int64     cooldown                                         = 3;
+  optional int64     lifetime_max_recharges                           = 4;
+}
+message SuddenDeathRules {
+  optional int64     balance_of_power_threshold                       = 1;
+  optional int64     time_until_dead                                  = 2;
+}
+message CadenceRules {
+  optional int64     executions_per_cadence                           = 1;
+  optional int64     cadence_time                                     = 2;
+}

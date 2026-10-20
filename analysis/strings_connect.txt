@@ -1,0 +1,102 @@
+0x0000000186AAA8A0 | UpdateConnection
+0x0000000186AB2BA8 | Reconnecting
+0x0000000186AB35C8 | Reconnected
+0x0000000186AB80B8 | ] ProcessResponseStreamAsync: Caught RpcException - Unavailable. Unable to connect to service.
+0x0000000186AB8610 | GameConnection
+0x0000000186AB8AD8 | ConnectRequest
+0x0000000186AB8BA0 | ConnectResponse
+0x0000000186AB8C38 | DisconnectNotification
+0x0000000186ABE108 | Will not connect to 
+0x0000000186ABF480 | ForceServerBasedDisconnect
+0x0000000186AC5040 | [Tutorial 02] - Quitting Application due to player choosing to Quit from Disconnect Dialog or other issue
+0x0000000186AC50E0 | [Tutorial 01] - Quitting Application due to player choosing to Quit from Disconnect Dialog or Options menu
+0x0000000186AC80A8 | ConnectedClientCount
+0x0000000186ACAC38 | Already bound to an IEditorPlayerConnection
+0x0000000186ACAD40 | DisconnectMsg.Process
+0x0000000186ACAD80 | Could not find layout '{0}' meant to be sent through remote connection; this should not happen
+0x0000000186ACBD88 | Connection 0! [{0}]
+0x0000000186ACDFB8 | time out connecting to front server...
+0x0000000186AD5AD0 | Value input ports do not support multiple connections.
+0x0000000186AD5BD8 | Control output ports do not support multiple connections.
+0x0000000186AD5F40 | [Front] ProcessDisconnectNotification error: {0}
+0x0000000186AD6080 | frontServerConnected
+0x0000000186AD6FE8 | New front connection status: 
+0x0000000186AD7048 |  - Steam client not connected, cannot read from remote storage - using local backup
+0x0000000186AD7098 |  - Steam client not connected, cannot write to remote storage - using local backup
+0x0000000186AD94F0 | RewardConnection
+0x0000000186AD9C78 | FrontConnection
+0x0000000186ADA8C8 | [MonoTlsConnectionInfo: {0}:{1}]
+0x0000000186ADC950 | CreateGame: Map load was already in progress - multiple loads not supported - disconnecting
+0x0000000186ADD8E8 | gameServerConnected
+0x0000000186ADDDA0 | JoinGame Attempt: {0}, isSpectator: {1}, isReconnect: {2}, frame: {3}
+0x0000000186ADDFD8 | [Game] Connect unsuccessful, error: {0}
+0x0000000186ADE030 | [Game] ProcessDisconnectNotification error: {0}
+0x0000000186ADE128 | Max game join attempts reached ({0})- canceling reconnection to game.
+0x0000000186ADE290 | [UpdateConnectionDelayStatus] No input actions received in {0} milliseconds
+0x0000000186ADE298 | [UpdateConnectionDelayStatus] Receiving game input actions again
+0x0000000186ADE5E8 | Connection changed during steam authentication ticket request - cancel request.
+0x0000000186ADE678 | connectionType
+0x0000000186AE2618 | connectedBody
+0x0000000186AE3940 | Steam Servers Connected
+0x0000000186AE3968 | Steam Servers Disconnected
+0x0000000186AEFCF8 | MatchmakingConnection
+0x0000000186AF0658 | ConnectedHandshakeNotification
+0x0000000186AF0748 | ProbeConnectionNotification
+0x0000000186AF0938 | PartyConnection
+0x0000000186AF0E20 | connection
+0x0000000186AF10E8 | Connection
+0x0000000186AF10F0 | CONNECT 
+0x0000000186AF1108 | CONNECT
+0x0000000186AF1120 | 
+Proxy-Connection: keep-alive
+0x0000000186AF3DC8 | Cannot create channel sink to connect to the remote object. An appropriate channel has probably not been registered.
+0x0000000186AF3DD0 | Cannot create channel sink to connect to URL {0}. An appropriate channel has probably not been registered.
+0x0000000186AF5C70 | GameManagerInternalGameConnection
+0x0000000186AF5D90 | GameManagerConnection
+0x0000000186AF61F8 | Cannot send packets to an arbitrary host while connected.
+0x0000000186AF6D98 | EndConnect
+0x0000000186AF6E60 | EndDisconnect
+0x0000000186AF7148 | Unable to transfer data on the transport connection: {0}.
+0x0000000186AF7280 | Unable to read data from the transport connection: {0}.
+0x0000000186AF7340 | Unable to write data to the transport connection: {0}.
+0x0000000186AF75A0 | The operation is not allowed on non-connected sockets.
+0x0000000186AF7688 | Proxy-Connection
+0x0000000186AF8BE0 | GameConnectionInfo
+0x0000000186AF9478 | DiscoveryConnection
+0x0000000186AF9AB8 | ExternalConnection
+0x0000000186B07878 | DataConnection
+0x0000000186B0F798 | AccountConnection
+0x0000000186B11C38 | Invalid Connection
+0x0000000186B121E0 | Cannot create connections across graphs.
+0x0000000186B12238 | Cannot create connections on the same unit.
+0x0000000186B12310 | Could not load connection between '{0}' of '{1}' and '{2}' of '{3}'.
+0x0000000186B13698 | Closing Connection
+0x0000000186B13700 | `results` must have at least `connectionCount` entries
+0x0000000186B13720 | connections
+0x0000000186B13728 | `connectionCount` must be between 0 and `connections.Length`
+0x0000000186B13730 | connectionCount
+0x0000000186B18390 | Socket is already connected
+0x0000000186B183F8 | Connection broken, keep-alive detected a problem
+0x0000000186B18418 | Connection reset by peer
+0x0000000186B18478 | The socket is not connected
+0x0000000186B18598 | Connection refused
+0x0000000186B185F0 | Connection timed out
+0x0000000186B18AC0 | An established connection was aborted in your host machine.
+0x0000000186B1EEA0 | aborting connection
+0x0000000186B1F0D0 | Releasing connection: {0}
+0x0000000186B1F150 | The _stream member is not CloseEx hence the risk of connection been orphaned.
+0x0000000186B1F210 | Releasing connect:{0}
+0x0000000186B1F810 | Unable to connect to the remote server
+0x0000000186B20370 | starting Connect()
+0x0000000186B204B8 | The underlying connection was closed: An unexpected error occurred on a receive
+0x0000000186B20530 | The underlying connection was closed: The server committed a protocol violation
+0x0000000186B206C8 | The data connection was made from an address that is different than the address to which the FTP connection was made.
+0x0000000186B21C38 | The device is not connected to the internet (Application.internetReachability == NetworkReachability.NotReachable).
+0x0000000186B21C40 | A web page failed to load. This can happen if the URL loaded is invalid or if the device has no network connection. To detect and handle page load failures like this, applications can use the IWebView.LoadFailed event or the IWebView.LoadProgressChanged event. You can disable this warning message by attaching an event handler to one of those events. Load failure details: 
+0x0000000186B27D48 | connectionGroupName
+0x0000000186B32B60 | Insecure connection not allowed
+0x0000000186B35CF0 | Remote prematurely closed connection.
+0x0000000186B3F0F0 | This relation should connect two tables in this DataSet to be added to this DataSet.
+0x0000000186B51088 |  Client Connection to Server: 
+0x0000000186B51090 | Connecting to: 
+0x0000000186B51098 |  connection requirements not met, canceling connection.

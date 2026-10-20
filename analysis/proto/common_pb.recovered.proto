@@ -1,0 +1,203 @@
+import "google/protobuf/descriptor.proto";
+syntax = "proto3";
+package common_pb;
+
+enum SurveyNumber {
+  SURVEY_NUMBER_SURVEY_NONE = 0;
+  SURVEY_NUMBER_SURVEY_1A = 1;
+  SURVEY_NUMBER_SURVEY_1B = 2;
+  SURVEY_NUMBER_SURVEY_2 = 3;
+  SURVEY_NUMBER_SURVEY_3 = 4;
+}
+enum Region {
+  REGION_US = 0;
+  REGION_EU = 1;
+  REGION_ASIA = 2;
+}
+enum GameMode {
+  MODE_NONE = 0;
+  MODE_1V1 = 1;
+  MODE_2V2 = 2;
+  MODE_FTUE = 3;
+  MODE_1VAI = 4;
+  MODE_2VAI = 5;
+  MODE_TEMP_FTUE_TUTORIAL2 = 100;
+}
+enum MatchmakingLeague {
+  MATCHMAKING_LEAGUE_NONE = 0;
+  MATCHMAKING_LEAGUE_IRON = 1;
+  MATCHMAKING_LEAGUE_BRONZE = 2;
+  MATCHMAKING_LEAGUE_SILVER = 3;
+  MATCHMAKING_LEAGUE_GOLD = 4;
+  MATCHMAKING_LEAGUE_PLATINUM = 5;
+  MATCHMAKING_LEAGUE_EMERALD = 6;
+  MATCHMAKING_LEAGUE_DIAMOND = 7;
+  MATCHMAKING_LEAGUE_LEGEND = 8;
+}
+enum PlayerPartyStatus {
+  PLAYER_PARTY_STATUS_NONE = 0;
+  PLAYER_PARTY_STATUS_IN_PARTY = 1;
+  PLAYER_PARTY_STATUS_FEATURE_LOCKED = 2;
+  PLAYER_PARTY_STATUS_INVITABLE = 3;
+}
+enum BuildRelease {
+  BUILD_RELEASE_INTERNAL = 0;
+  BUILD_RELEASE_CBT3 = 3;
+  BUILD_RELEASE_NEXTFEST = 4;
+  BUILD_RELEASE_OB = 5;
+  BUILD_RELEASE_POST_OB = 6;
+}
+enum PlayerNameCategory {
+  ENGLISH = 0;
+  CHINESE = 1;
+  KOREAN = 2;
+  GERMAN = 3;
+  JAPANESE = 4;
+  RUSSIAN = 5;
+  SPANISH = 6;
+  FRENCH = 7;
+  THAI = 8;
+}
+enum ABTestingGroup {
+  AB_TESTING_GROUP_0 = 0;
+  AB_TESTING_GROUP_1 = 1;
+  AB_TESTING_GROUP_2 = 2;
+}
+enum SocialLinkTypeFlag {
+  SOCIAL_LINK_TYPE_NONE = 0;
+  SOCIAL_LINK_TYPE_TWITCH = 1;
+}
+enum PracticeVsAIInitiation {
+  NONE = 0;
+  INITIATED_FROM_MAIN_SCREEN_UI = 1;
+  INITIATED_FROM_DECK_EDIT_SCREEN_UI = 2;
+}
+enum Emotion {
+  DEFAULT = 0;
+  HAPPY = 1;
+  MAD = 2;
+  SPECIAL = 3;
+}
+message VersionConfig {
+  optional int32     major                                            = 1;
+  optional int32     minor                                            = 2;
+  optional int32     patch                                            = 3;
+}
+message VersionBuild {
+  optional string    build                                            = 1;
+}
+message DllProfile {
+  optional string    client_dll_profile                               = 1;
+}
+message VersionResponse {
+  optional bool      api_version_ok                                   = 1;
+  optional bool      build_version_ok                                 = 3;
+  optional common_pb.VersionConfig server_api_version                               = 5;
+  repeated common_pb.VersionBuild server_allowed_build_versions                    = 6;
+}
+message AppRequestInfo {
+  optional string    app_name                                         = 1;
+  optional string    app_namespace                                    = 2;
+  optional string    app_ip                                           = 3;
+}
+message DeviceProfile {
+  optional string    device_id                                        = 1;
+  optional string    device_model                                     = 2;
+}
+message ClientConfig {
+  optional common_pb.VersionConfig front_api_version                                = 1;
+  optional common_pb.VersionConfig game_api_version                                 = 2;
+  optional common_pb.VersionBuild client_build                                     = 3;
+  optional common_pb.DllProfile dll_profile                                      = 4;
+  optional common_pb.DeviceProfile device_profile                                   = 5;
+  optional string    locale                                           = 6;
+  optional common_pb.VersionConfig unified_build_version                            = 7;
+}
+message ServerConfig {
+  optional string    name                                             = 1;
+  optional string    address                                          = 2;
+  optional int32     port                                             = 3;
+  optional common_pb.VersionConfig service_api_version                              = 4;
+  repeated common_pb.VersionBuild build_allow_list                                 = 5;
+  optional common_pb.VersionBuild min_build_version                                = 6;
+  optional common_pb.ServiceHandle service_handle                                   = 7;
+  optional common_pb.Region region                                           = 8;
+}
+message EnvironmentConfig {
+  optional string    name                                             = 1;
+  optional common_pb.ServerConfig front_config                                     = 2;
+  repeated common_pb.ServerConfig parties                                          = 3;
+  optional string    character                                        = 4;
+  optional bool      vip                                              = 5;
+}
+message SurveyCriteria {
+  optional uint64    proving_grounds_games_won                        = 1;
+}
+message SurveyConfig {
+  optional string    survey_id                                        = 1;
+  optional string    survey_url                                       = 2;
+  optional common_pb.SurveyNumber survey_number                                    = 3;
+  optional common_pb.SurveyCriteria survey_criteria                                  = 4;
+}
+message MessageContext {
+  message MetadataEntry {
+    optional string    key                                              = 1;
+    optional string    value                                            = 2;
+  }
+  optional uint64    id                                               = 1;
+  repeated common_pb.MessageContext.MetadataEntry metadata                                         = 2;
+}
+message Country {
+  optional string    country_code                                     = 1;
+}
+message PlayerHandle {
+  optional uint64    steam_id                                         = 1;
+  optional bool      is_aliased                                       = 2;
+}
+message ServiceHandle {
+  optional string    handle                                           = 1;
+}
+message PlayerHandleWithName {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional string    player_name                                      = 2;
+  optional int64     player_name_loc_key_id                           = 3;
+  optional string    filtered_name                                    = 4;
+}
+message PlayerGameHandle {
+  optional common_pb.PlayerHandleWithName player_handle_with_name                          = 1;
+  optional uint32    ai_profile_id                                    = 2;
+}
+message MatchmakingRating {
+  optional double    mmr                                              = 1;
+  optional double    variance                                         = 2;
+  optional int32     external_rating_prev                             = 3;
+  optional int32     external_rating                                  = 4;
+  optional double    min_mmr                                          = 5;
+  optional common_pb.GameMode game_mode                                        = 6;
+  optional int32     current_streak                                   = 7;
+  optional int32     games_played                                     = 8;
+  optional int32     games_won                                        = 9;
+  optional common_pb.PlayerGameHandle player_handle                                    = 10;
+  optional common_pb.MatchmakingLeague league_prev                                      = 11;
+  optional common_pb.MatchmakingLeague league                                           = 12;
+  optional int32     updated_external_team_rating                     = 13;
+}
+message PlayerSessionHandle {
+  optional string    session_id                                       = 1;
+}
+message SteamItem {
+  optional uint64    item_id                                          = 1;
+  optional uint64    original_item_id                                 = 2;
+  optional uint64    item_def_id                                      = 3;
+  optional uint64    quantity                                         = 4;
+  optional uint64    acquired                                         = 5;
+  optional uint64    state_changed_timestamp                          = 6;
+}
+message ABetterChoiceExperiment {
+  optional int64     id                                               = 1;
+  optional string    parameter_name                                   = 2;
+  optional string    parameter_value                                  = 3;
+}
+message Cosmetic {
+  optional int32     id                                               = 1;
+}

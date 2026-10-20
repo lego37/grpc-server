@@ -1,0 +1,245 @@
+import "external_server_pb.proto";
+import "common_social_link_server_pb.proto";
+import "common_server_pb.proto";
+import "common_reward_pb.proto";
+import "common_game_pb.proto";
+import "common_errors_pb.proto";
+import "common_data_pb.proto";
+import "common_pb.proto";
+syntax = "proto3";
+package data_pb;
+
+enum LoginError {
+  ERROR_OK = 0;
+  ERROR_GENERAL = 1;
+  ERROR_BACKOFF = 2;
+  ERROR_NOT_FOUND = 3;
+  ERROR_CREATION_FAILURE = 4;
+}
+message DataServerConsumer {
+  // oneof data_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 3;
+  optional data_pb.CheckDataRequest check_data_request                               = 10;
+  optional data_pb.ProfileFromSteamRequest profile_from_steam_request                       = 11;
+  optional data_pb.ProfileRequest profile_request                                  = 12;
+  optional data_pb.GetLastSessionRequest get_last_session_request                         = 13;
+  optional data_pb.SaveDecksRequest save_decks_request                               = 14;
+  optional data_pb.SaveDeckRequest save_deck_request                                = 16;
+  optional data_pb.SaveSelectedDeckRequest save_selected_deck_request                       = 17;
+  optional data_pb.GetPlayerRatingRequest get_player_rating_request                        = 18;
+  optional data_pb.SaveRatingRequest save_rating_request                              = 19;
+  optional data_pb.GetProgressionRequest get_progression_request                          = 20;
+  optional data_pb.SaveProgressionRequest save_progression_request                         = 21;
+  optional data_pb.SteamIdBlockRequest steam_id_block_request                           = 22;
+  optional data_pb.StartSessionRequest start_session_request                            = 23;
+  optional data_pb.EndSessionNotification end_session_notification                         = 24;
+  optional data_pb.GetAccountFeatureFlagsRequest get_account_feature_flags_request                = 25;
+  optional data_pb.SaveAccountFeatureFlagsRequest save_account_feature_flags_request               = 26;
+  optional data_pb.GetEndOfGameRateMatchDependenciesRequest get_end_of_game_rate_match_dependencies_request  = 27;
+  optional data_pb.UpdateLastGameConnectionInfoRequest update_last_game_conn_info_request               = 28;
+  optional common_pb.SaveCosmeticLoadoutRequest save_cosmetic_loadout_request                    = 29;
+  optional data_pb.ClearLastGameConnectionInfoRequest clear_last_game_conn_info_request                = 30;
+  optional external_pb.SteamWipeAccountResponse steam_wipe_account_response                      = 31;
+  optional common_pb.LockProgressionRequest lock_progression_request                         = 32;
+  optional common_pb.UnlockProgressionNotification unlock_progression_notification                  = 33;
+  optional data_pb.GetEndOfGameProgressionDependenciesRequest get_end_of_game_progression_dependencies_request = 34;
+  optional common_pb.UnlockSocialAccountLinkNotification unlock_social_account_link_notification          = 35;
+  optional data_pb.GetAccountSocialLinkDataRequest get_account_social_link_data_request             = 36;
+  optional data_pb.UpdateAccountSocialLinkDataRequest update_account_social_link_data_request          = 37;
+  optional common_pb.SaveAccountSurveysCompletedRequest save_account_surveys_completed_request           = 38;
+}
+message DataClientConsumer {
+  // oneof data_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional data_pb.CheckDataResponse check_data_response                              = 10;
+  optional data_pb.ProfileResponse profile_response                                 = 11;
+  optional data_pb.GetLastSessionResponse get_last_session_response                        = 12;
+  optional data_pb.SaveDecksResponse save_decks_response                              = 13;
+  optional data_pb.SaveDeckResponse save_deck_response                               = 15;
+  optional data_pb.GetPlayerRatingResponse get_player_rating_response                       = 16;
+  optional data_pb.SaveRatingResponse save_rating_response                             = 17;
+  optional data_pb.GetProgressionResponse get_progression_response                         = 18;
+  optional data_pb.SaveProgressionResponse save_progression_response                        = 19;
+  optional data_pb.SteamIdBlockResponse steam_id_block_response                          = 20;
+  optional data_pb.StartSessionResponse start_session_response                           = 22;
+  optional data_pb.GetAccountFeatureFlagsResponse get_account_feature_flags_response               = 23;
+  optional data_pb.SaveAccountFeatureFlagsResponse save_account_feature_flags_response              = 24;
+  optional data_pb.GetEndOfGameRateMatchDependenciesResponse get_end_of_game_rate_match_dependencies_response = 25;
+  optional data_pb.UpdateLastGameConnectionInfoResponse update_last_game_conn_info_response              = 26;
+  optional common_pb.SaveCosmeticLoadoutResponse save_cosmetic_loadout_response                   = 27;
+  optional data_pb.ClearLastGameConnectionInfoResponse clear_last_game_conn_info_response               = 28;
+  optional external_pb.SteamWipeAccountRequest steam_wipe_account_request                       = 29;
+  optional common_pb.LockProgressionResponse lock_progression_response                        = 30;
+  optional data_pb.GetEndOfGameProgressionDependenciesResponse get_end_of_game_progression_dependencies_response = 31;
+  optional data_pb.GetAccountSocialLinkDataResponse get_account_social_link_data_response            = 32;
+  optional data_pb.UpdateAccountSocialLinkDataResponse update_account_social_link_data_response         = 33;
+  optional common_pb.SaveAccountSurveysCompletedResponse save_account_surveys_completed_response          = 34;
+}
+message CheckDataRequest {
+  optional data_pb.DataConfig data_config                                      = 1;
+}
+message CheckDataResponse {
+  optional common_pb.VersionResponse data_version_response                            = 1;
+}
+message DataConfig {
+  optional string    name                                             = 1;
+  optional string    address                                          = 2;
+  optional int32     port                                             = 3;
+  optional common_pb.VersionConfig data_api_version                                 = 4;
+}
+message ProfileFromSteamRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message ProfileRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message ProfileResponse {
+  optional common_pb.ProfileData profile_data                                     = 1;
+}
+message SaveDecksRequest {
+  optional common_pb.Deck selected_deck                                    = 1;
+  repeated common_pb.Deck decks                                            = 2;
+  optional common_pb.PlayerHandle player_handle                                    = 3;
+}
+message SaveDecksResponse {
+  optional bool      save_successful                                  = 1;
+}
+message SaveDeckRequest {
+  optional common_pb.Deck deck                                             = 1;
+  optional uint32    deck_index                                       = 2;
+  optional common_pb.PlayerHandle player_handle                                    = 3;
+}
+message SaveSelectedDeckRequest {
+  optional common_pb.Deck deck                                             = 1;
+  optional common_pb.PlayerHandle player_handle                                    = 2;
+}
+message SaveDeckResponse {
+  optional bool      save_successful                                  = 1;
+}
+message GetPlayerRatingRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.GameMode game_mode                                        = 2;
+}
+message GetPlayerRatingResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.MatchmakingRating rating                                           = 2;
+  optional uint64    feature_flags                                    = 3;
+  optional int32     ai_difficulty_level                              = 4;
+}
+message SaveRatingRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.MatchmakingRating rating                                           = 2;
+  optional int32     ai_difficulty_level                              = 3;
+}
+message SaveRatingResponse {
+}
+message GetProgressionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message GetProgressionResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.PlayerProgression progression                                      = 2;
+}
+message SaveProgressionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.PlayerProgression progression                                      = 2;
+  optional common_pb.RecentGameHistory recent_game_history                              = 3;
+}
+message SaveProgressionResponse {
+}
+message SteamIdBlockRequest {
+  optional string    app_id                                           = 1;
+  optional uint64    block_size                                       = 2;
+}
+message SteamIdBlockResponse {
+  optional uint64    block_start                                      = 1;
+  optional uint64    block_end                                        = 2;
+}
+message GetLastSessionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message GetLastSessionResponse {
+  optional common_pb.ServiceHandle service_handle                                   = 1;
+}
+message StartSessionRequest {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional common_pb.Region region                                           = 2;
+  optional common_pb.Country country                                          = 3;
+  optional common_pb.VersionBuild build                                            = 4;
+  optional common_pb.ServiceHandle service_handle                                   = 5;
+  optional common_pb.DevLoginData dev_login_data                                   = 6;
+}
+message StartSessionResponse {
+  optional common_pb.ProfileData profile_data                                     = 1;
+  optional data_pb.LoginError login_error                                      = 2;
+  optional bool      account_created                                  = 3;
+}
+message EndSessionNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message GetAccountFeatureFlagsRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message GetAccountFeatureFlagsResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional uint64    feature_flags                                    = 2;
+}
+message SaveAccountFeatureFlagsRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional uint64    feature_flags                                    = 2;
+}
+message SaveAccountFeatureFlagsResponse {
+}
+message GetEndOfGameRateMatchDependenciesRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.GameMode game_mode                                        = 2;
+}
+message GetEndOfGameRateMatchDependenciesResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.MatchmakingRating rating                                           = 2;
+  optional uint64    feature_flags                                    = 3;
+  optional int32     ai_difficulty_level                              = 4;
+}
+message GetEndOfGameProgressionDependenciesRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message GetEndOfGameProgressionDependenciesResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.PlayerProgression progression                                      = 2;
+  optional common_pb.RecentGameHistory recent_game_history                              = 3;
+  optional uint64    feature_flags                                    = 4;
+}
+message UpdateLastGameConnectionInfoRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.GameConnectionInfo game_connection_info                             = 2;
+}
+message UpdateLastGameConnectionInfoResponse {
+}
+message ClearLastGameConnectionInfoRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.GameHandle game_handle                                      = 2;
+}
+message ClearLastGameConnectionInfoResponse {
+  optional bool      cleared                                          = 1;
+}
+message GetAccountSocialLinkDataRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message PlayerSocialLinks {
+  repeated common_pb.AccountSocialLinkData account_social_links                             = 1;
+}
+message GetAccountSocialLinkDataResponse {
+  optional data_pb.PlayerSocialLinks player_social_links                              = 1;
+}
+message UpdateAccountSocialLinkDataRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  repeated common_pb.AccountSocialLinkData updated_account_social_links                     = 2;
+}
+message UpdateAccountSocialLinkDataResponse {
+}
+service DataService {
+  rpc DataConnection(stream data_pb.DataServerConsumer) returns (stream data_pb.DataClientConsumer);
+}

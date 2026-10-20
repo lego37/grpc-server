@@ -1,0 +1,8 @@
+import "common_pb.proto";
+syntax = "proto3";
+package common_pb;
+
+message DebugResetFulfilledTwitchDropsCommand {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional string    linked_twitch_account_id                         = 2;
+}

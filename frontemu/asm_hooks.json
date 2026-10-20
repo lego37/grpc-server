@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "Hooks du traceur ASM (3e type de log) : une ligne ASM par appel, avec",
+    "t en ms, duree, appelant, arguments et valeur de retour. Les VA sont",
+    "celles du build 37822 (base 0x180000000). Rien a modifier dans le JS.",
+    "",
+    "v2 : ce fichier remplace le Stalker (qui plantait le jeu, exception",
+    "single-step). Pour une vue large sans risque, generer une liste avec",
+    "analysis/make_asm_hooks.py (--type Unit --max 150 ...).",
+    "",
+    "ret : int | bool | u64 | null (null = methode void, rien a lire).",
+    "max : nombre max de lignes pour ce hook (defaut 5000) puis ASMQUIET.",
+    "disasm : n premieres instructions reelles de la fonction (ASMDIS)."
+  ],
+  "hooks": [
+    { "va": "0x183C08010", "name": "UnitManager.ProcessSimulationUpdate", "ret": null, "args": 2, "max": 40, "disasm": 14 },
+    { "va": "0x183BD60F0", "name": "EventRunner.TriggerStateEvents", "ret": null, "args": 3, "max": 400 },
+    { "va": "0x183C020C0", "name": "Unit.TriggerStateEvents", "ret": null, "args": 2, "max": 800 },
+    { "va": "0x183C01A00", "name": "Unit.TriggerAnimationsForState", "ret": null, "args": 2, "max": 800 },
+    { "va": "0x183BFEF50", "name": "Unit.HandleStateTransition", "ret": null, "args": 3, "max": 800 },
+    { "va": "0x183BD62D0", "name": "EventRunner.TriggerAnimationsForState", "ret": null, "args": 3, "max": 800 },
+    { "va": "0x183E2E320", "name": "AccountService.GetUnitUnlockedFlags", "ret": "int", "args": 2, "max": 200 },
+    { "va": "0x183E2E570", "name": "AccountService.IsUnitInFreeRotation", "ret": "bool", "args": 2, "max": 200 },
+    { "va": "0x183E2E300", "name": "AccountService.IsUnitUnlocked", "ret": "bool", "args": 2, "max": 200 },
+    { "va": "0x183E86920", "name": "SteamInventory.IsOwned", "ret": "bool", "args": 2, "max": 200 }
+  ],
+  "triggers": [],
+  "stalker": false
+}

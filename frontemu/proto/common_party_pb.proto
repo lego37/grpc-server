@@ -1,0 +1,67 @@
+syntax = "proto3";
+import "common_pb.proto";
+
+
+package common_pb;
+
+enum PartyType {
+  PARTY_TYPE_NONE = 0;
+  PARTY_TYPE_GROUP = 1;
+  PARTY_TYPE_CHALLENGE_1V1 = 2;
+  PARTY_TYPE_CUSTOM_LOBBY = 3;
+  PARTY_TYPE_DEBUG_2VAI = 4;
+}
+enum LobbyRole {
+  LOBBY_ROLE_NONE = 0;
+  LOBBY_ROLE_PLAYER = 1;
+  LOBBY_ROLE_SPECTATOR = 2;
+}
+enum LobbyStatus {
+  LOBBY_STATUS_NONE = 0;
+  LOBBY_STATUS_OPEN = 1;
+  LOBBY_STATUS_FULL = 2;
+  LOBBY_STATUS_CLOSED = 3;
+  LOBBY_STATUS_GAME_READY_TO_START = 4;
+  LOBBY_STATUS_GAME_STARTING = 5;
+}
+enum PermissionType {
+  PERMISSION_TYPE_CHANGE_MODE = 0;
+  PERMISSION_TYPE_UPDATE_MEMBER = 1;
+  PERMISSION_TYPE_PROMOTE_HOST = 2;
+  PERMISSION_TYPE_KICK_MEMBER = 3;
+  PERMISSION_TYPE_LEAVE = 4;
+  PERMISSION_TYPE_START_GAME = 5;
+  PERMISSION_TYPE_INVITE_PLAYER = 6;
+}
+message LobbyMember {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional common_pb.ServiceHandle player_front_handle                              = 2;
+  optional bool      is_host                                          = 3;
+  optional common_pb.LobbyRole lobby_role                                       = 4;
+  optional int32     role_slot                                        = 5;
+  optional uint32    banner_id                                        = 6;
+  optional uint32    portrait_id                                      = 7;
+  optional int32     external_rating                                  = 8;
+  optional common_pb.MatchmakingLeague league                                           = 9;
+}
+message LobbyPermissions {
+  repeated common_pb.RolePermissions permissions                                      = 1;
+  optional common_pb.RolePermissions host_permissions                                 = 2;
+}
+message RolePermissions {
+  optional common_pb.LobbyRole role                                             = 1;
+  repeated common_pb.PermissionType allowed_actions                                  = 2;
+}
+message LobbyState {
+  optional common_pb.LobbyStatus lobby_status                                     = 1;
+  optional common_pb.PlayerHandleWithName host_handle                                      = 2;
+  repeated common_pb.LobbyMember members                                          = 3;
+  optional common_pb.GameMode game_mode                                        = 4;
+  optional common_pb.Region region                                           = 5;
+  optional int64     game_try_start_expiry_time_unix_milliseconds     = 6;
+}
+message LobbyGameModeConfig {
+  optional int32     num_players                                      = 1;
+  optional int32     num_alliances                                    = 2;
+  optional int32     max_spectators                                   = 3;
+}

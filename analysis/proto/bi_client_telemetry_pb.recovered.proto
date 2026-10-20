@@ -1,0 +1,110 @@
+import "common_reward_pb.proto";
+syntax = "proto3";
+package business_intelligence_pb;
+
+enum BIMessageType {
+  BI_MESSAGE_TYPE_SERVER = 0;
+  BI_MESSAGE_TYPE_CLIENT = 1;
+}
+enum WalletEventReason {
+  WALLET_EVENT_REASON_GAMES_PLAYED_REWARD = 0;
+  WALLET_EVENT_REASON_UNIT_UNLOCK = 1;
+  WALLET_EVENT_REASON_COSMETIC_UNLOCK = 2;
+  WALLET_EVENT_REASON_QUEST_REWARD = 3;
+  WALLET_EVENT_REASON_PROGRESSION_REWARD = 4;
+}
+enum FTUEEventType {
+  FTUE_EVENT_TYPE_ENABLE_FOCUS_FIRE = 0;
+  FTUE_EVENT_TYPE_DISABLE_FOCUS_FIRE = 1;
+  FTUE_EVENT_TYPE_TUTORIAL1_START = 2;
+  FTUE_EVENT_TYPE_TUTORIAL1_COMPLETE = 3;
+  FTUE_EVENT_TYPE_TUTORIAL2_START = 4;
+  FTUE_EVENT_TYPE_TUTORIAL2_COMPLETE = 5;
+  FTUE_EVENT_TYPE_TUTORIAL1_REPLAY_START = 6;
+  FTUE_EVENT_TYPE_TUTORIAL1_REPLAY_COMPLETE = 7;
+  FTUE_EVENT_TYPE_TUTORIAL2_REPLAY_START = 8;
+  FTUE_EVENT_TYPE_TUTORIAL2_REPLAY_COMPLETE = 9;
+  FTUE_EVENT_TYPE_PG_GAME_WON = 10;
+  FTUE_EVENT_TYPE_PG_GAME_LOST = 11;
+  FTUE_EVENT_TYPE_PG_COMPLETE = 12;
+  FTUE_EVENT_TYPE_POST_PG_GAME_WON = 13;
+  FTUE_EVENT_TYPE_POST_PG_GAME_LOST = 14;
+  FTUE_EVENT_TYPE_GRADUATION = 15;
+}
+enum BIClientErrorType {
+  BI_CLIENT_ERROR_TYPE_CLOUD_STORAGE_UNINITIALIZED = 0;
+  BI_CLIENT_ERROR_TYPE_CLOUD_STORAGE_MAX_FILES = 1;
+  BI_CLIENT_ERROR_TYPE_CLOUD_STORAGE_INSUFFICIENT_STORAGE = 2;
+}
+enum BIClientShopErrorType {
+  BI_CLIENT_SHOP_ERROR_TYPE_CRAFT_FAILED = 0;
+}
+enum BIClientOptionType {
+  BI_CLIENT_OPTION_TYPE_FOCUS_FIRE = 0;
+  BI_CLIENT_OPTION_TYPE_INVERT_MOUSE_PAN = 1;
+}
+enum BIClientDeckModifiedActionType {
+  BI_CLIENT_DECK_MODIFIED_ACTION_TYPE_EQUIP = 0;
+  BI_CLIENT_DECK_MODIFIED_ACTION_TYPE_SWAP = 1;
+  BI_CLIENT_DECK_MODIFIED_ACTION_TYPE_REMOVE = 2;
+  BI_CLIENT_DECK_MODIFIED_ACTION_TYPE_LOAD_RECOMMENDED = 3;
+  BI_CLIENT_DECK_MODIFIED_ACTION_TYPE_LOAD_SAVED = 4;
+}
+message SampleClientTelemetryEventTable {
+  optional uint64    n_steam_id                                       = 1;
+  optional bool      b_sample_data                                    = 2;
+}
+message ClientWalletEventTable {
+  optional common_pb.SteamDigitalCurrencyType i_currency_type                                  = 12;
+  optional int32     i_currency_delta                                 = 13;
+  optional business_intelligence_pb.WalletEventReason i_reason                                         = 14;
+  repeated uint32    a_entitlements                                   = 15;
+  optional int32     i_previous_currency_balance                      = 16;
+}
+message ClientFTUEEventTable {
+  optional business_intelligence_pb.FTUEEventType i_event_type                                     = 12;
+  optional int32     i_pg_games                                       = 13;
+  optional int32     i_pg_wins                                        = 14;
+  optional int32     i_post_pg_games                                  = 15;
+  optional int32     i_post_pg_wins                                   = 16;
+}
+message ClientWalletBalanceTable {
+  optional int32     i_soft_currency_balance                          = 12;
+  optional int32     i_hard_currency_balance                          = 13;
+}
+message ClientErrorEventTable {
+  optional business_intelligence_pb.BIClientErrorType i_error_type                                     = 12;
+}
+message ClientShopErrorEventTable {
+  optional uint32    i_entitlement_id                                 = 12;
+  optional common_pb.SteamDigitalCurrencyType i_currency_type                                  = 13;
+  optional int32     i_currency_balance                               = 14;
+  optional business_intelligence_pb.BIClientShopErrorType i_error_type                                     = 15;
+}
+message ClientOptionModifiedEventTable {
+  optional business_intelligence_pb.BIClientOptionType i_option_type                                    = 12;
+  optional string    s_option_value                                   = 13;
+}
+message ClientCosmeticsModifiedTable {
+  optional uint32    i_new_cosmetic_id                                = 1;
+  optional uint32    i_old_cosmetic_id                                = 2;
+  repeated uint32    a_cosmetics                                      = 3;
+}
+message ClientDeckModifiedTable {
+  optional uint32    i_unit_id                                        = 12;
+  optional string    s_deck_id                                        = 13;
+  optional business_intelligence_pb.BIClientDeckModifiedActionType i_action                                         = 14;
+  repeated uint32    a_deck_units                                     = 15;
+}
+message BIClientTelemetryNotification {
+  // oneof bi_client_messages
+  optional business_intelligence_pb.SampleClientTelemetryEventTable sample_client_telemetry                          = 1;
+  optional business_intelligence_pb.ClientWalletEventTable client_wallet_telemetry                          = 2;
+  optional business_intelligence_pb.ClientFTUEEventTable client_ftue_telemetry                            = 3;
+  optional business_intelligence_pb.ClientWalletBalanceTable client_wallet_balance_telemetry                  = 4;
+  optional business_intelligence_pb.ClientErrorEventTable client_error_event_telemetry                     = 5;
+  optional business_intelligence_pb.ClientShopErrorEventTable client_shop_error_telemetry                      = 6;
+  optional business_intelligence_pb.ClientOptionModifiedEventTable client_option_telemetry                          = 7;
+  optional business_intelligence_pb.ClientDeckModifiedTable client_deck_modified_telemetry                   = 9;
+  optional business_intelligence_pb.ClientCosmeticsModifiedTable client_cosmetics_modified_telemetry              = 10;
+}

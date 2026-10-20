@@ -1,0 +1,32 @@
+import "common_game_pb.proto";
+import "common_pb.proto";
+syntax = "proto3";
+package front_pb;
+
+message UpdateMatchmakingAvailability {
+  optional bool      available                                        = 1;
+}
+message MatchmakingQueueInfo {
+  optional string    map_name                                         = 1;
+  optional string    asset_runtime_key                                = 2;
+  optional int32     queue_size                                       = 3;
+  optional common_pb.VersionBuild version_build                                    = 4;
+  optional common_pb.DllProfile dll_profile                                      = 5;
+  optional common_pb.Region region                                           = 6;
+  optional common_pb.GameMode game_mode                                        = 7;
+}
+message DebugInfoUpdateNotification {
+  repeated common_pb.GameConnectionInfo instances                                        = 1;
+  repeated front_pb.MatchmakingQueueInfo queue_states                                     = 2;
+  optional int32     connected_client_count                           = 3;
+  optional int64     time_travel_server_time_unix_seconds             = 4;
+}
+message DebugGameInstanceListNotification {
+  repeated common_pb.GameConnectionInfo instances                                        = 1;
+}
+message DebugMatchmakingQueueNotification {
+  repeated front_pb.MatchmakingQueueInfo queue_states                                     = 1;
+}
+message MatchmakingGameFoundNotification {
+  optional common_pb.GameConnectionInfo created_game                                     = 1;
+}

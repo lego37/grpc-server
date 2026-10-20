@@ -1,0 +1,46 @@
+syntax = "proto3";
+import "common_reward_pb.proto";
+import "common_server_pb.proto";
+
+
+package business_intelligence_pb;
+
+message EntitlementGrantedTable {
+  optional uint64    n_feature_flags                                  = 1;
+  optional uint64    n_transaction_id                                 = 2;
+  repeated uint32    a_entitlements                                   = 3;
+  optional common_pb.RewardSourceType i_source                                         = 4;
+  optional uint32    i_track_id                                       = 5;
+  optional uint32    i_track_index                                    = 6;
+}
+message BattlepassEventTable {
+  optional string    s_game_id                                        = 1;
+  optional string    s_transaction_id                                 = 2;
+  optional uint32    i_season_id                                      = 3;
+  optional uint32    i_progression_free_id                            = 4;
+  optional uint32    i_progression_paid_id                            = 5;
+  optional uint64    n_previous_xp                                    = 6;
+  optional uint64    n_game_xp                                        = 7;
+  optional uint64    n_current_xp                                     = 8;
+  repeated uint32    a_free_reward_ids                                = 9;
+  repeated uint32    a_paid_reward_ids                                = 10;
+}
+message QuestClaimedTable {
+  optional string    s_game_id                                        = 1;
+  optional uint32    i_quest_id                                       = 2;
+  optional int64     i_instance_id                                    = 3;
+  optional common_pb.QuestType quest_type                                       = 4;
+  optional string    s_transaction_id                                 = 5;
+  optional uint32    i_season_id                                      = 6;
+  optional int64     i_created_time                                   = 7;
+}
+message QuestProgressionTable {
+  optional string    s_game_id                                        = 1;
+  optional uint32    i_quest_id                                       = 2;
+  optional int64     i_instance_id                                    = 3;
+  optional common_pb.QuestType quest_type                                       = 4;
+  optional string    s_transaction_id                                 = 5;
+  optional uint64    n_progress                                       = 6;
+  optional uint32    i_season_id                                      = 7;
+  optional int64     i_created_time                                   = 8;
+}

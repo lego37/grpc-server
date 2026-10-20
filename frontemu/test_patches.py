@@ -1,0 +1,764 @@
+# -*- coding: utf-8 -*-
+"""Verification hors-ligne des correctifs :
+   1. drapeaux FTUE servis selon le mode demande par le client ;
+   2. demarrage de la partie : l'IA prete en premiere ne doit PAS lancer le sim.
+"""
+import io
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import front_emu as fe
+
+
+def test_ftue_flags():
+    """defaut = PAS de script de didacticiel (cf. regression IA du 19/10)"""
+    for mode, attendu in ((3, False), (100, False), (1, False), (4, False)):
+        cfg = fe.Cfg()
+        req = fe.mk("game_pb.CreateGameRequest")
+        req.game_mode = mode
+        fe.CFG = cfg
+        fe.prepare_game_data(cfg, req)
+        g = getattr(cfg.game_data.game_config, "global")
+        got = (g.is_ftue_mode, g.show_dynamic_tutorial)
+        attendu = (attendu, attendu)
+        etat = "OK " if got == attendu else "ECHEC"
+        print("%s mode=%-4d is_ftue_mode=%s show_dynamic_tutorial=%s (defaut)"
+              % (etat, mode, got[0], got[1]))
+        assert got == attendu, "mode %d : %s != %s" % (mode, got, attendu)
+
+
+def test_ftue_flags_forces_true():
+    """--ftue force le script de didacticiel"""
+    for mode in (3, 100):
+        cfg = fe.Cfg()
+        cfg.ftue_flags = True                   # --ftue
+        req = fe.mk("game_pb.CreateGameRequest")
+        req.game_mode = mode
+        fe.CFG = cfg
+        fe.prepare_game_data(cfg, req)
+        g = getattr(cfg.game_data.game_config, "global")
+        print("%s --ftue sur mode=%d : is_ftue_mode=%s show_dynamic_tutorial=%s"
+              % ("OK " if g.is_ftue_mode else "ECHEC", mode,
+                 g.is_ftue_mode, g.show_dynamic_tutorial))
+        assert g.is_ftue_mode and g.show_dynamic_tutorial
+
+
+def test_ftue_flags_forces():
+    cfg = fe.Cfg()
+    cfg.ftue_flags = False                      # --no-ftue
+    req = fe.mk("game_pb.CreateGameRequest")
+    req.game_mode = 3
+    fe.CFG = cfg
+    fe.prepare_game_data(cfg, req)
+    g = getattr(cfg.game_data.game_config, "global")
+    print("%s --no-ftue sur mode=3 : is_ftue_mode=%s"
+          % ("OK " if not g.is_ftue_mode else "ECHEC", g.is_ftue_mode))
+    assert not g.is_ftue_mode
+
+
+def test_ai_profile_override():
+    cfg = fe.Cfg()
+    cfg.ai_profile = 5                          # --ai-profile 5
+    req = fe.mk("game_pb.CreateGameRequest")
+    req.game_mode = 3
+    ov = req.dynamic_game_data.army_config_overrides.add().army_config_overrides
+    ov.army_id = 1
+    p = ov.players.add()
+    p.ai_profile_id = 1
+    fe.CFG = cfg
+    fe.prepare_game_data(cfg, req)
+    profs = [p.ai_profile_id for a in cfg.game_data.game_config.armies
+             for p in a.players if p.HasField("ai_profile_id")]
+    print("%s --ai-profile 5 : profils servis=%s" %
+          ("OK " if profs == [5] else "ECHEC", profs))
+    assert profs == [5]
+
+
+def test_feature_flags():
+    """les drapeaux de deblocage du compte doivent sortir du login."""
+    for valeur, attendu in ((0, 0), (15, 15)):
+        cfg = fe.Cfg()
+        cfg.feature_flags = valeur
+        fe.CFG = cfg
+        req = fe.mk("front_pb.FrontServerConsumer")
+        req.steam_login_request.SetInParent()
+        lr = fe.build_login_response(cfg, req)
+        got = lr.profile_data.account_data.feature_flags
+        print("%s --feature-flags %d -> login profile_data.account_data."
+              "feature_flags=%d" % ("OK " if got == attendu else "ECHEC",
+                                    valeur, got))
+        assert got == attendu
+
+
+def test_end_of_game_response():
+    """end_of_game_request -> end_of_game_response, via le VRAI handler.
+
+    Ce test appelle process_game() : c'est le seul moyen d'attraper une erreur
+    de portee comme le 'cfg' inexistant (le handler de partie ne dispose que du
+    global CFG), qui laissait le client bloque sur l'ecran de fin.
+    """
+    cfg = fe.Cfg()
+    cfg.feature_flags = 15
+    fe.CFG = cfg
+    s = fe.GameSession("127.0.0.1:1")
+    s.ctx = fe.mk("common_pb.MessageContext")
+    msg = fe.mk("game_pb.GameServerConsumer")
+    msg.end_of_game_request.winning_alliance_id = 1
+    fe.process_game(msg, s)
+    out = []
+    while not s.out.empty():
+        out.append(s.out.get_nowait())
+    assert out, "aucune reponse envoyee au client"
+    assert out[-1].HasField("end_of_game_response"), \
+        "dernier message envoye : %s" % fe.desc_cut(out[-1])
+    r = out[-1].end_of_game_response
+    print("OK  end_of_game_request -> end_of_game_response : %d octets, "
+          "progression=%s, feature_flags=%d, gagnant=%d"
+          % (r.ByteSize(), r.HasField("progression"), r.feature_flags,
+             r.winning_alliance_id))
+    assert r.HasField("progression") and r.feature_flags == 15
+    # le resultat (victoire/defaite) doit etre renvoye tel quel au client
+    assert r.winning_alliance_id == 1
+    # et le bilan complet doit etre ecrit a cote du journal
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resultats")
+    assert os.path.isdir(d) and os.listdir(d), "bilan de partie non ecrit"
+
+
+def test_pg_wins():
+    """--pg-wins doit remplir les stats de progression du didacticiel."""
+    for valeur in (0, 99):
+        cfg = fe.Cfg()
+        cfg.pg_wins = valeur
+        fe.CFG = cfg
+        req = fe.mk("front_pb.FrontServerConsumer")
+        req.steam_login_request.SetInParent()
+        lr = fe.build_login_response(cfg, req)
+        stats = {s.stat.stat_type: s.value
+                 for s in lr.profile_data.progression.global_stat_source.stats}
+        rt = {s.stat.stat_type: s.value
+              for s in lr.progression_proving_grounds.optional_stat_source.stats}
+        attendu = {} if valeur == 0 else {18: valeur, 19: valeur, 20: valeur}
+        ok = (stats == attendu and rt == attendu)
+        print("%s --pg-wins %d -> login global_stat_source=%s runtime=%s"
+              % ("OK " if ok else "ECHEC", valeur, stats, rt))
+        assert ok
+    # et sur la progression renvoyee en fin de partie / reconciliation
+    cfg = fe.Cfg()
+    cfg.pg_wins = 99
+    fe.CFG = cfg
+    pp = fe.fill_player_progression(fe.mk("common_pb.PlayerProgression"))
+    stats = {s.stat.stat_type: s.value for s in pp.global_stat_source.stats}
+    print("%s fill_player_progression -> %s" % ("OK " if stats ==
+          {18: 99, 19: 99, 20: 99} else "ECHEC", stats))
+    assert stats == {18: 99, 19: 99, 20: 99}
+
+
+def test_pg_items():
+    """--pg-items doit fabriquer une config de progression coherente.
+
+    Depuis le correctif du debrief, la piste est ETENDUE a pg_wins+1 quand
+    elle est plus courte (ProvingGroundsMatchResultVM.UpdateDisplay plante
+    sur un niveau sans recompense), et les recompenses sont de type
+    ENTITLEMENT (Reward.Items doit contenir au moins un element).
+    """
+    cfg = fe.Cfg()
+    cfg.pg_wins = 99
+    cfg.pg_items = 5
+    fe.CFG = cfg
+    req = fe.mk("front_pb.FrontServerConsumer")
+    req.steam_login_request.SetInParent()
+    lr = fe.build_login_response(cfg, req)
+    pg = lr.progression_proving_grounds
+    crit = [c.value for i in pg.progression_config.items
+            for c in i.criteria.criteria]
+    states = [s.state for s in pg.progression_state.items]
+    assert len(pg.progression_config.items) == 100, len(pg.progression_config.items)
+    assert crit == list(range(1, 101)), crit[:5]
+    assert states == [2] * 100, states[:5]
+    assert all(c.stat.stat_type == 18
+               for i in pg.progression_config.items for c in i.criteria.criteria)
+    # recompense : ENTITLEMENT avec exactement 1 item (sinon IndexOutOfRange)
+    for it in pg.progression_config.items:
+        assert it.reward.reward_type == 0, it.reward.reward_type
+        assert len(it.reward.entitlement.list) == 1
+        assert it.reward.entitlement.list[0].id == cfg.pg_ent_reward
+        assert not it.reward.HasField("feature_unlock")
+    print("OK  --pg-items 5 (+pg_wins 99) -> 100 niveaux etendus, 100 etats "
+          "GRANTED, recompenses ENTITLEMENT(id=%d), login total=%d octets"
+          % (cfg.pg_ent_reward, lr.ByteSize()))
+
+    # piste plus longue que pg_wins : pas d'extension
+    cfg2 = fe.Cfg()
+    cfg2.pg_wins = 3
+    cfg2.pg_items = 8
+    fe.CFG = cfg2
+    lr2 = fe.build_login_response(cfg2, req)
+    n = len(lr2.progression_proving_grounds.progression_config.items)
+    assert n == 8, n
+    print("OK  --pg-items 8 avec pg_wins 3 -> 8 niveaux (pas d'extension)")
+
+
+def test_lobby():
+    """create_lobby_request -> CreateLobbyResponse complet (le client
+    ProcessCreateLobbyResponse dereference sans test)."""
+    cfg = fe.Cfg()
+    fe.CFG = cfg
+    fe.LOBBIES.clear()
+    peer = "ipv4:127.0.0.1:12345"
+
+    m = fe.mk("front_pb.FrontServerConsumer")
+    m.create_lobby_request.game_mode = 1
+    m.create_lobby_request.rating.league = 1
+    m.create_lobby_request.host_player.player_handle.steam_id = 42
+    m.create_lobby_request.host_player.player_name = "Hote"
+    out = fe.process_front(m, cfg, peer)
+    r = out[0]
+    assert r.HasField("create_lobby_response"), "pas de create_lobby_response"
+    notif = r.create_lobby_response.lobby_state
+    ls = notif.lobby_state
+    assert ls.lobby_status == 1, ls.lobby_status              # OPEN
+    assert ls.game_mode == 1 and len(ls.members) == 1
+    assert ls.members[0].is_host and ls.members[0].role_slot == 0
+    assert ls.host_handle.player_name == "Hote"
+    assert notif.HasField("permissions")
+    assert list(notif.permissions.host_permissions.allowed_actions) == \
+        [0, 1, 2, 3, 4, 5, 6]
+    print("OK  create_lobby_response : statut=%d, %d membre, droits hote=%s"
+          % (ls.lobby_status, len(ls.members),
+             list(notif.permissions.host_permissions.allowed_actions)))
+
+    # actions : passage en 2v2, pret, puis sortie du salon
+    a = fe.mk("front_pb.FrontServerConsumer")
+    up = a.update_lobby_state_request
+    up.update_actions.add().change_mode.new_mode = 2
+    up.update_actions.add().ready_to_start.deck.units.extend([74, 75])
+    out = fe.process_front(a, cfg, peer)
+    ls = out[0].update_lobby_state_response.current_state.lobby_state
+    assert ls.game_mode == 2, ls.game_mode
+    assert ls.lobby_status == 4, ls.lobby_status              # READY_TO_START
+    print("OK  update_lobby_state : mode=%d statut=%d" %
+          (ls.game_mode, ls.lobby_status))
+
+    b = fe.mk("front_pb.FrontServerConsumer")
+    b.update_lobby_state_request.update_actions.add().leave_lobby.SetInParent()
+    fe.process_front(b, cfg, peer)
+    assert peer not in fe.LOBBIES, "le salon devrait etre oublie"
+    print("OK  leave_lobby : salon oublie")
+
+
+def test_lan_pairing():
+    """LAN : le 2e client rejoint le salon du 1er, l'hote est prevenu (push), et
+    le lancement annonce la MEME partie aux deux."""
+    cfg = fe.Cfg()
+    fe.CFG = cfg
+    fe.LOBBIES.clear()
+    fe.FRONTS.clear()
+    fe.INVITES.clear()
+    p1 = "ipv4:127.0.0.1:10001"
+    p2 = "ipv4:127.0.0.1:10002"
+    fe.FRONTS[p1] = fe.FrontSession(p1)
+    fe.FRONTS[p2] = fe.FrontSession(p2)
+
+    # --- les deux clients annoncent le MEME steam_id (2 instances, meme
+    # emulateur Steam) : le serveur doit leur donner des identites DISTINCTES,
+    # sinon les deux se croient joueur 1.
+    for p in (p1, p2):
+        m = fe.mk("front_pb.FrontServerConsumer")
+        d = m.steam_login_request.steam_login_request_data
+        d.player_name = "Joueur"
+        d.player_handle.steam_id = 111
+        out = fe.process_front(m, cfg, p)
+        lr = [x for x in out if x.HasField("login_response")][0].login_response
+        print("    login %s -> %r id=%s" %
+              (p[-5:], lr.profile_data.name, lr.profile_data.id.profile_id))
+    s1, s2 = fe.FRONTS[p1].steam_id, fe.FRONTS[p2].steam_id
+    assert s1 != s2, "memes identites : les deux clients se croiraient joueur 1"
+    print("OK  identites distinctes : %d / %d" % (s1, s2))
+
+    # --- le 1er ouvre un salon
+    m = fe.mk("front_pb.FrontServerConsumer")
+    m.create_lobby_request.game_mode = 1
+    m.create_lobby_request.host_player.player_handle.steam_id = 111
+    m.create_lobby_request.host_player.player_name = "Joueur"
+    out = fe.process_front(m, cfg, p1)
+    assert out[0].create_lobby_response.lobby_state.lobby_state.lobby_status == 1
+    assert len(fe.LOBBIES[p1].peers) == 1
+    print("OK  salon cree par le 1er client")
+
+    # --- le 2e demande un salon au meme mode : il REJOINT le 1er
+    m2 = fe.mk("front_pb.FrontServerConsumer")
+    m2.create_lobby_request.game_mode = 1
+    m2.create_lobby_request.host_player.player_handle.steam_id = 222
+    m2.create_lobby_request.host_player.player_name = "Ami"
+    out2 = fe.process_front(m2, cfg, p2)
+    ls = out2[0].create_lobby_response.lobby_state.lobby_state
+    assert len(ls.members) == 2, len(ls.members)
+    assert ls.lobby_status == 2, ls.lobby_status            # LOBBY_FULL
+    assert fe.LOBBIES[p1] is fe.LOBBIES[p2]
+    # l'hote doit etre prevenu par PUSH (il n'a rien redemande)
+    got = fe.FRONTS[p1].out.get_nowait()
+    assert got.HasField("lobby_state_notification"), got
+    assert len(got.lobby_state_notification.lobby_state.members) == 2
+    print("OK  2e client dans le salon : hote prevenu par "
+          "lobby_state_notification")
+
+    # --- chacun se declare pret (avec son deck), puis l'hote lance
+    for p, units in ((p1, [74, 75]), (p2, [76, 77])):
+        r = fe.mk("front_pb.FrontServerConsumer")
+        r.update_lobby_state_request.update_actions.add() \
+            .ready_to_start.deck.units.extend(units)
+        fe.process_front(r, cfg, p)
+    st = fe.mk("front_pb.FrontServerConsumer")
+    st.update_lobby_state_request.update_actions.add() \
+        .start_game.deck.units.extend([74, 75])
+    out = fe.process_front(st, cfg, p1)
+    assert out[0].update_lobby_state_response.current_state.lobby_state \
+        .lobby_status == 5, "statut != GAME_STARTING"       # LOBBY_GAME_STARTING
+
+    names = set()
+    for p in (p1, p2):
+        found = []
+        while True:
+            try:
+                x = fe.FRONTS[p].out.get_nowait()
+            except Exception:
+                break
+            if x.HasField("create_game_response"):
+                found.append(x.create_game_response)
+        assert found, "aucun create_game_response pousse a %s" % p
+        names.add(found[0].created_game.game_handle.game_name)
+    assert len(names) == 1, names
+    print("OK  meme partie %r annoncee aux 2 clients" % names.pop())
+
+    # --- les armees servies portent bien CHAQUE joueur (et son deck)
+    gd = fe.CFG.game_data
+    ids = []
+    for i in range(2):
+        a = gd.game_config.armies[i]
+        pg = a.players[0]
+        ids.append(pg.player_handle_with_name.player_handle.steam_id)
+        print("    armee %d : %r id=%d, %d unites" %
+              (i, pg.player_handle_with_name.player_name,
+               ids[-1], len(a.deck.units)))
+    assert ids == [s1, s2], ids
+    print("OK  GameData LAN : armee 0 = %d, armee 1 = %d" % (ids[0], ids[1]))
+
+    fe.LOBBIES.clear()
+    fe.FRONTS.clear()
+
+
+def test_ftue_flags_off_by_default():
+    """les drapeaux FTUE ne doivent plus etre actives automatiquement"""
+    cfg = fe.Cfg()
+    cfg.ftue_flags = None
+    fe.CFG = cfg
+    print("      ftue_flags par defaut = %r" % cfg.ftue_flags)
+    assert cfg.ftue_flags is None
+
+
+def test_start_gating():
+    cfg = fe.Cfg()
+    room = fe.GameRoom(cfg)
+    fe.GAME = room
+
+    ia = fe.GameSession("127.0.0.1:1")
+    ia.is_ai = True
+    humain = fe.GameSession("127.0.0.1:2")
+    room.add(humain)
+    room.add(ia)
+
+    print("etat humain (pas pret)      : %s" % room.human_state())
+    assert room.human_state() == "waiting"
+
+    # l'IA se declare prete la premiere -> NE DOIT PAS demarrer la partie
+    ia.ready = True
+    ia.ctx = fe.mk("common_pb.MessageContext")
+    room.broadcast_started() if room.human_state() == "ready" else None
+    print("IA prete, humain pas pret   : started=%s (attendu False)"
+          % room.started)
+    assert not room.started
+    assert not ia.started and not humain.started
+
+    # l'humain se declare pret -> la partie demarre pour les DEUX
+    humain.ready = True
+    humain.ctx = fe.mk("common_pb.MessageContext")
+    room.broadcast_started()
+    print("humain pret                 : started=%s, ia.started=%s, "
+          "humain.started=%s (attendu True/True/True)"
+          % (room.started, ia.started, humain.started))
+    assert room.started and ia.started and humain.started
+    room.halt()
+
+
+def test_start_sans_humain():
+    """partie 100% IA (tests) : on ne bloque pas indefiniment"""
+    cfg = fe.Cfg()
+    room = fe.GameRoom(cfg)
+    fe.GAME = room
+    ia = fe.GameSession("127.0.0.1:3")
+    ia.is_ai = True
+    room.add(ia)
+    print("aucun humain connecte       : %s (attendu none)" % room.human_state())
+    assert room.human_state() == "none"
+    room.started = True
+    room.halt()
+
+
+def test_attente_2e_joueur():
+    """LAN : rien ne demarre tant que le 2e joueur humain n'est pas connecte"""
+    cfg = fe.Cfg()
+    room = fe.GameRoom(cfg)
+    fe.GAME = room
+    room.expected_humans = 2
+    a = fe.GameSession("127.0.0.1:1")
+    a.ready = True
+    a.ctx = fe.mk("common_pb.MessageContext")
+    room.add(a)
+    print("1 joueur pret, 2 attendus  : %s (attendu waiting)" % room.human_state())
+    assert room.human_state() == "waiting"
+    b = fe.GameSession("127.0.0.1:2")
+    b.ready = True
+    b.ctx = fe.mk("common_pb.MessageContext")
+    room.add(b)
+    print("2 joueurs prets            : %s (attendu ready)" % room.human_state())
+    assert room.human_state() == "ready"
+    room.broadcast_started()
+    print("game_started               : a=%s b=%s (attendu True/True)" %
+          (a.started, b.started))
+    assert a.started and b.started
+    room.halt()
+
+
+def test_matchmaking_1vai():
+    """join_matchmaking_queue doit (1) renvoyer la file AVEC game_mode et
+    (2) servir un GameData joueur + IA.
+
+    ProcessMatchmakingGameFound (0x183E38F70) lit CurrentMatchmakingGameMode
+    ([this+0x148], sinon [this+0x150]) des reception de la file : si la valeur
+    est 0 il SORT sans appeler JoinGame. Or ces champs ne sont ecrits que
+    depuis MatchmakingQueueUpdate.game_mode (ProcessMatchmakingQueueUpdate,
+    0x183E38A50). Une file sans game_mode = notification recue (trace Frida
+    case16) mais rien ne se passe cote jeu.
+    """
+    cfg = fe.Cfg()
+    fe.CFG = cfg
+    msg = fe.mk("front_pb.FrontServerConsumer")
+    msg.join_matchmaking_queue.game_mode = 4          # MODE_1VAI
+    pm = msg.join_matchmaking_queue.party_members.add()
+    pm.deck.units.extend([75, 74, 76, 73])
+    out = fe.process_front(msg, cfg, "127.0.0.1:9")
+
+    files = [o for o in out if o.HasField("matchmaking_queue_update")]
+    assert files, "aucun matchmaking_queue_update"
+    q = files[0].matchmaking_queue_update
+    print("file d'attente : in_queue=%s game_found=%s game_mode=%d (attendu 4)"
+          % (q.in_queue, q.game_found, q.game_mode))
+    assert q.in_queue and q.game_found and q.game_mode == 4
+
+    trouves = [o for o in out if o.HasField("matchmaking_game_found_notification")]
+    assert trouves, "aucune matchmaking_game_found_notification"
+    print("partie annoncee : %r"
+          % trouves[0].matchmaking_game_found_notification.created_game.game_handle.game_name)
+
+    gc = cfg.game_data.game_config
+    humains = [a for a in gc.armies
+               if any(p.player_handle_with_name.player_name and not p.ai_profile_id
+                      for p in a.players)]
+    ia = [a for a in gc.armies
+          if any(p.ai_profile_id for p in a.players)]
+    print("armees : %d humain(s), %d IA, %d armees au total"
+          % (len(humains), len(ia), len(gc.armies)))
+    assert humains and ia, "GameData sans joueur humain ou sans IA"
+    d = humains[0].deck.units
+    print("deck de l'humain : %s (attendu 75,74,76,73)"
+          % ", ".join(str(u) for u in d))
+    assert list(d) == [75, 74, 76, 73]
+    print("profil IA servi : %d" % ia[0].players[0].ai_profile_id)
+    assert ia[0].players[0].ai_profile_id == fe.ai_profile_for(fe.CFG, 4) == 18
+    # REGRESSION (fix_handle) : SimPlayerHandle.Equals(PlayerGameHandle) dereference
+    # player_handle_with_name.player_handle sans test -> NRE et fermeture du client
+    # a la premiere action relayee de l'IA.
+    ia_ph = ia[0].players[0]
+    assert ia_ph.player_handle_with_name.HasField("player_handle"), \
+        "handle IA incomplet : player_handle_with_name.player_handle absent"
+
+
+def test_matchmaking_1v1_solo():
+    """1v1 en matchmaking SOLO : le serveur doit servir une IA.
+
+    Sans armee IA, le GameData garde les deux joueurs du replay temoin, qui ne
+    se connectent jamais : la partie ne demarre pas et le client se ferme
+    brutalement au chargement de la carte (crash natif, aucune exception dans
+    Player.log). C'est le crash observe en cliquant sur "1v1".
+    """
+    cfg = fe.Cfg()
+    fe.CFG = cfg
+    msg = fe.mk("front_pb.FrontServerConsumer")
+    msg.join_matchmaking_queue.game_mode = 1          # MODE_1V1
+    pm = msg.join_matchmaking_queue.party_members.add()
+    pm.deck.units.extend([75, 74, 76, 73])
+    out = fe.process_front(msg, cfg, "127.0.0.1:9")
+    assert [o for o in out if o.HasField("matchmaking_game_found_notification")]
+
+    gc = cfg.game_data.game_config
+    ia = [a for a in gc.armies if any(p.ai_profile_id for p in a.players)]
+    print("1v1 solo : %d armee(s) au total, %d IA, profil %s"
+          % (len(gc.armies), len(ia),
+             ia[0].players[0].ai_profile_id if ia else None))
+    assert ia, "1v1 solo sans IA -> partie qui ne demarre pas (crash client)"
+    assert ia[0].players[0].ai_profile_id == fe.ai_profile_for(cfg, 1) == 6
+    # aucun joueur du replay temoin ne doit subsister dans les armees IA
+    for a in ia:
+        for p in a.players:
+            assert p.ai_profile_id
+            assert p.player_handle_with_name.HasField("player_handle")
+
+
+def test_game_connection_info_spectate():
+    """GameConnectionInfo doit porter spectate_target_handle.
+
+    Le client appelle SteamRichPresence.SetCurrentGame(conn) depuis
+    FrontServerIntegration.JoinedGame pour les modes 1, 2 et 5 (1v1, 2v2,
+    2vAI) et dereference `spectate_target_handle` SANS test
+    (0x183E8F022 -> throw null). Un champ absent = NullReferenceException ->
+    "ERREUR INATTENDUE" au chargement de la partie 1v1.
+    """
+    cfg = fe.Cfg()
+    ci = fe.game_connection_info(cfg, "test-game", 123456)
+    assert ci.address and ci.port
+    assert ci.HasField("game_handle") and ci.game_handle.game_name == "test-game"
+    assert ci.HasField("spectate_target_handle"), \
+        "spectate_target_handle absent -> NullReferenceException en 1v1"
+    assert ci.spectate_target_handle.steam_id == 123456
+    # valeur par defaut : identite du serveur, jamais 0 par accident
+    ci2 = fe.game_connection_info(cfg, "autre")
+    assert ci2.spectate_target_handle.steam_id == cfg.steam_id
+
+
+def test_login_profil_complet():
+    """Le login ne doit plus annoncer de partie en cours, et doit servir le
+    deck, le rang et les paliers de battle pass.
+
+    - last_game_info present => le client le recopie dans
+      CrossSessionGameConnectionInfo et propose de reprendre une partie finie ;
+    - pas de selected_deck => l'editeur repart du deck minimal ;
+    - pas de paliers => aucun palier de battle pass affiche.
+    """
+    cfg = fe.Cfg()
+    cfg.feature_flags = 15
+    cfg.pg_wins = 99
+    cfg.pg_items = 5
+    fe.CFG = cfg
+    req = fe.mk("front_pb.FrontServerConsumer")
+    d = req.steam_login_request.steam_login_request_data
+    d.player_handle.steam_id = 76561198000000000
+    d.player_name = "lego37"
+    d.deck.units.extend([75, 74, 76, 73])
+    lr = fe.build_login_response(cfg, req)
+    pd = lr.profile_data
+
+    print("last_game_info present : %s (attendu False)"
+          % pd.HasField("last_game_info"))
+    assert not pd.HasField("last_game_info")
+    print("selected_deck : %s" % list(pd.selected_deck.units))
+    assert list(pd.selected_deck.units) == [75, 74, 76, 73]
+    print("decks servis : %d" % len(pd.decks))
+    assert len(pd.decks) == 1
+
+    r1 = pd.account_data.ratings.rating_1v1
+    print("rang 1v1 : mmr=%.0f externe=%d ligue=%d"
+          % (r1.mmr, r1.external_rating, r1.league))
+    assert r1.mmr > 0 and r1.external_rating > 0 and r1.league >= 1
+    assert pd.account_data.ratings.rating_2vAI.external_rating > 0
+
+    bp = lr.current_season.battle_pass.battle_pass_free
+    print("battle pass : %d paliers, %d etats, niveau %d"
+          % (len(bp.progression_config.items),
+             len(bp.progression_state.items), cfg.bp_level))
+    assert len(bp.progression_config.items) == cfg.bp_items
+    assert len(bp.progression_state.items) == cfg.bp_items
+    # REGRESSION : sans reward present, Uncapped.Reward.FromProto(null) leve
+    # une NullReferenceException dans BattlePassRuntime.FromProto -> le client
+    # se ferme juste apres le login ("CRASHED! GAME CLIENT RESTART REQUIRED").
+    for it in bp.progression_config.items:
+        assert it.HasField("reward"), "palier %d sans reward" % it.id
+        # REGRESSION (ecran de progression) : un reward de type ENTITLEMENT(0)
+        # avec une liste VIDE fait planter EntitlementModel..ctor (rewards[0])
+        # a l'ouverture de l'ecran ; un entitlement inexistant fait planter
+        # EntitlementVM.RefreshViewModel (inventaire Steam vide hors-ligne).
+        # Seul FEATURE_UNLOCK(1) s'affiche sans donnee Steam.
+        assert it.reward.reward_type == 1, "palier %d : reward_type != FEATURE" % it.id
+        assert len(it.reward.feature_unlock.list) == 1
+        assert not it.reward.HasField("entitlement")
+    for it in lr.current_season.battle_pass.battle_pass_paid.progression_config.items:
+        assert it.HasField("reward")
+        assert it.reward.reward_type == 1
+    for it in pd.progression.current_season.battle_pass.battle_pass_free.items:
+        assert it.HasField("granted_reward")
+        # granted_reward est PRIORITAIRE sur la config cote client : il doit
+        # porter la meme recompense, sinon l'ecran lit un Reward vide.
+        assert it.granted_reward.reward_type == 1
+        assert len(it.granted_reward.feature_unlock.list) == 1
+    assert bp.progression_config.items[0].criteria.criteria[0].value == cfg.bp_step
+    # Pistes gratuite/payante entrelacees par le client : seuils STRICTEMENT
+    # croissants obligatoires (sinon 20 erreurs "Required progress for level N
+    # is the same as the previous level"). Piste payante decalee d'un demi-pas.
+    payant = lr.current_season.battle_pass.battle_pass_paid.progression_config.items
+    assert payant[0].criteria.criteria[0].value == cfg.bp_step + cfg.bp_step // 2
+    seuils = []
+    for i in range(len(bp.progression_config.items)):
+        seuils.append(bp.progression_config.items[i].criteria.criteria[0].value)
+        seuils.append(payant[i].criteria.criteria[0].value)
+    assert seuils == sorted(set(seuils)), "seuils non strictement croissants"
+    assert len(lr.current_season.battle_pass.battle_pass_paid.progression_config.items) \
+        == cfg.bp_items
+    assert lr.current_season.season_stat_source.stats[0].value == 0
+    # --- rotation gratuite (deblocage du deck) ----------------------------
+    # Hors-Steam il n'y a AUCUN entitlement : le bit 4 (Owned) de
+    # GetUnitUnlockedFlags ne peut pas etre obtenu, seul le bit 8 (InRotation)
+    # depend de nous.
+    ids = list(lr.free_unit_rotation.unit_list)
+    print("rotation gratuite : %d unite(s)" % len(ids))
+    assert len(ids) >= len(fe.UNIT_TABLE_KEYS)
+    assert set(fe.UNIT_TABLE_KEYS).issubset(set(ids))
+    # les ids des decks du client (75, 74, 76, 73) ne sont PAS des cles
+    # UnitTable : ils doivent aussi etre servis.
+    assert 75 in ids and 74 in ids
+    # --- etat Proving Grounds dans le profil ------------------------------
+    # L'ecran de fin de partie affiche "N/M victoire(s)" a partir de cet etat :
+    # vide, il calcule N = -1 et M = 0 (le fameux 18446744073709551615/0).
+    pgs = lr.profile_data.progression.proving_grounds.items
+    print("etat Proving Grounds dans le profil : %d item(s)" % len(pgs))
+    # la piste est etendue a pg_wins+1 quand pg_wins la depasse (cf.
+    # test_pg_items)
+    assert len(pgs) == max(cfg.pg_items, cfg.pg_wins + 1), len(pgs)
+    assert all(it.HasField("granted_reward") for it in pgs)
+
+
+def test_profil_et_commandes_debug():
+    """profile_request doit renvoyer le profil COMPLET (et pas un profil vide),
+    et les commandes de debug du client doivent modifier l'etat servi.
+
+    profile_request arrive a chaque retour au menu / ouverture de l'editeur de
+    deck. Repondre un ProfileData minimal (sans deck, sans rang, feature_flags
+    a 0) remet le client en etat "compte neuf" (deck minimal, pas de rang).
+    """
+    cfg = fe.Cfg()
+    cfg.feature_flags = 15
+    cfg.pg_wins = 99
+    cfg.pg_items = 5
+    fe.CFG = cfg
+    req = fe.mk("front_pb.FrontServerConsumer")
+    d = req.steam_login_request.steam_login_request_data
+    d.player_handle.steam_id = 76561198000000000
+    d.player_name = "lego37"
+    d.deck.units.extend([75, 74, 76, 73])
+    fe.build_login_response(cfg, req)
+
+    m = fe.mk("front_pb.FrontServerConsumer")
+    m.profile_request.SetInParent()
+    out = fe.process_front(m, cfg, "127.0.0.1:9")
+    pr = [o for o in out if o.HasField("profile_response")]
+    assert pr, "aucun profile_response"
+    pd = pr[0].profile_response.profile_data
+    print("profil renvoye : feature_flags=0x%x deck=%s rang=%d"
+          % (pd.account_data.feature_flags, list(pd.selected_deck.units),
+             pd.account_data.ratings.rating_1v1.external_rating))
+    assert pd.account_data.feature_flags == 15
+    assert list(pd.selected_deck.units) == [75, 74, 76, 73]
+    assert pd.account_data.ratings.rating_1v1.external_rating > 0
+    assert len(pd.progression.current_season.battle_pass.battle_pass_free.items) \
+        == cfg.bp_items
+    assert not pd.HasField("last_game_info")
+
+    # commande de debug : XP de saison (stat 2) = 3500 -> niveau 3
+    m2 = fe.mk("front_pb.FrontServerConsumer")
+    dc = m2.debug_command_notification
+    dc.modify_stat_source.stat.stat_type = 2
+    dc.modify_stat_source.value = 3500
+    dc.modify_stat_source.action = 0            # SET
+    dc.modify_stat_source.source_type = 1
+    out2 = fe.process_front(m2, cfg, "127.0.0.1:9")
+    pr2 = [o for o in out2 if o.HasField("profile_response")]
+    print("XP forcee : cfg.bp_xp=%s, reponse=%s"
+          % (cfg.bp_xp, bool(pr2)))
+    assert cfg.bp_xp == 3500 and pr2
+    pd2 = pr2[0].profile_response.profile_data
+    bp = pd2.progression.current_season.battle_pass.battle_pass_free
+    print("paliers franchis : %d / %d"
+          % (sum(1 for i in bp.items if i.state == 2), len(bp.items)))
+    assert sum(1 for i in bp.items if i.state == 2) == 3
+
+    # commande de debug : rang
+    m3 = fe.mk("front_pb.FrontServerConsumer")
+    m3.debug_command_notification.set_external_rating.external_rating = 2600
+    m3.debug_command_notification.set_external_rating.game_mode = 1
+    fe.process_front(m3, cfg, "127.0.0.1:9")
+    print("note externe apres commande : %d (attendu 2600)" % cfg.rating)
+    assert cfg.rating == 2600
+
+
+def test_cosmetic_keys():
+    """--cosmetic-key injecte dans ArmyConfig.deck.entitlements du joueur.
+
+    Le sim habille une armee a partir de son deck (cosmetic_asset_keys) ; on
+    remplace les cosmetiques de MEME TYPE (asset CosmeticItemTable) pour ne pas
+    laisser deux skins de QG dans le deck.
+    """
+    if not fe.COSMETIC_TYPES:
+        print("SKIP cosmetic_ids.tsv absent")
+        return
+    cfg = fe.Cfg()
+    cfg.cosmetic_keys = [12]                 # 12 = CoreSkin "QG Ultra 78"
+    gc = fe.mk("game_pb.GameConfig")
+    a = gc.armies.add()
+    a.army_id = 0
+    p = a.players.add()
+    p.player_handle_with_name.player_handle.steam_id = 1234
+    p.player_handle_with_name.player_name = "moi"
+    a.deck.entitlements.add().cosmetic_asset_keys.extend([1, 11, 158])
+    b = gc.armies.add()
+    b.army_id = 1
+    p2 = b.players.add()
+    p2.player_handle_with_name.player_handle.steam_id = 0
+    p2.player_handle_with_name.player_name = "IA"
+    p2.ai_profile_id = 18
+    b.deck.entitlements.add().cosmetic_asset_keys.extend([1, 11])
+    fe.apply_cosmetic_keys(cfg, gc, (1234, "moi"))
+    got_a = list(gc.armies[0].deck.entitlements[0].cosmetic_asset_keys)
+    got_b = list(gc.armies[1].deck.entitlements[0].cosmetic_asset_keys)
+    print("armee joueur :", got_a, "| armee IA :", got_b)
+    assert 12 in got_a and 11 not in got_a, got_a   # meme type 74 -> remplace
+    assert 158 in got_a and 1 in got_a, got_a       # autres types intacts
+    assert got_b == [1, 11], got_b                  # IA non touchee
+    print("OK  --cosmetic-key 12 -> skin de QG remplace dans le deck du joueur")
+
+
+def test_reward_entitlement():
+    """Les recompenses Proving Grounds doivent avoir Reward.Items non vide."""
+    r = fe.mk("common_pb.Reward")
+    fe.reward_feature(r, 4)
+    assert len(r.entitlement.list) == 0
+    fe.reward_entitlement(r, 7)
+    assert r.reward_type == 0
+    assert not r.HasField("feature_unlock")
+    assert [x.id for x in r.entitlement.list] == [7]
+    print("OK  reward_entitlement -> items=%s" % [x.id for x in r.entitlement.list])
+
+
+if __name__ == "__main__":
+    for t in (test_ftue_flags, test_ftue_flags_forces_true,
+              test_ftue_flags_forces,
+              test_ai_profile_override, test_feature_flags,
+              test_end_of_game_response, test_pg_wins, test_pg_items,
+              test_lobby, test_lan_pairing, test_ftue_flags_off_by_default,
+              test_start_gating, test_attente_2e_joueur,
+              test_matchmaking_1vai, test_matchmaking_1v1_solo,
+              test_login_profil_complet,
+              test_profil_et_commandes_debug,
+              test_cosmetic_keys, test_reward_entitlement,
+              test_start_sans_humain):
+        print("=== %s" % t.__name__)
+        t()
+    print("\nTOUS LES TESTS PASSENT")

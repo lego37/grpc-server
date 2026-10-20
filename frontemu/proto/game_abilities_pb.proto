@@ -1,0 +1,129 @@
+syntax = "proto3";
+import "game_structures_pb.proto";
+
+
+package game_pb;
+
+message MoveAbility {
+}
+message AttackAbility {
+}
+message RallyPointAbility {
+}
+message PatrolAbility {
+}
+message ProjectileConfig {
+  optional uint32    projectile_type                                  = 1;
+  optional int64     acceleration                                     = 2;
+  optional int64     launch_speed                                     = 3;
+  optional int64     home_ability                                     = 4;
+  optional int64     visual_rotation_factor                           = 5;
+  optional int32     salvo_count                                      = 6;
+  optional int64     ignition_timer                                   = 7;
+  optional int64     gravity                                          = 8;
+  optional uint32    pre_ignition_label                               = 9;
+  optional int64     lead_lag_factor                                  = 10;
+}
+message WeaponConfig {
+  optional game_pb.LabelFilter target_filter                                    = 1;
+  optional game_pb.OptionalInt64 max_target_range                                 = 2;
+  optional uint32    presentation_label                               = 3;
+  optional game_pb.ProjectileConfig projectile                                       = 4;
+}
+message PerformSummon {
+  optional uint32    entity_type                                      = 1;
+}
+message PerformTeleport {
+  optional int64     distance_limit                                   = 1;
+}
+message PerformTeleportToNearest {
+  repeated uint32    find_unit_types                                  = 1;
+  optional uint32    army_filter                                      = 2;
+  optional int64     bias_toward_origin                               = 3;
+  optional uint32    presentation_label_on_target                     = 4;
+}
+message PerformActionConfig {
+  // oneof perform_action
+  optional game_pb.PerformSummon perform_summon                                   = 1;
+  optional game_pb.PerformTeleport perform_teleport                                 = 2;
+  optional game_pb.PerformTeleportToNearest perform_teleport_to_nearest                      = 3;
+}
+message PerformActionAbility {
+  optional int64     perform_time                                     = 1;
+  optional int64     perform_arc_half_angle                           = 2;
+  repeated game_pb.PerformActionConfig perform_actions                                  = 3;
+  repeated uint32    add_modifier_instant_keys                        = 4;
+  repeated uint32    add_modifier_complete_keys                       = 5;
+  repeated uint32    remove_modifier_instant_keys                     = 6;
+  repeated uint32    remove_modifier_complete_keys                    = 7;
+}
+message ContinuesAreaDamageAbility {
+  optional int64     pulse_time_gap                                   = 1;
+  optional int64     damage_per_second                                = 2;
+  optional bool      allow_stacking                                   = 3;
+  optional uint32    area_presentation_label                          = 4;
+  optional uint32    damage_presentation_label                        = 5;
+}
+message DespawnAbility {
+  optional int64     time_to_despawn                                  = 1;
+}
+message CancelDelayedCommandAbility {
+}
+message LoadTargetAbility {
+  optional int64     load_capacity                                    = 1;
+  repeated uint32    while_containing_modifier_keys                   = 2;
+}
+message EnterTargetAbility {
+  optional int64     load_size                                        = 1;
+}
+message UnloadAbility {
+  optional int64     unload_range                                     = 1;
+  optional int64     unload_delay                                     = 2;
+}
+message CreateUnitAbility {
+  optional uint32    entity_type                                      = 1;
+  optional bool      debug_ignore_cost                                = 2;
+}
+message PlaceUnitAbility {
+  optional uint32    entity_type                                      = 1;
+}
+message BuildExpansionAbility {
+}
+message ApplyStatusEffectsAbility {
+  repeated uint32    status_effect_keys                               = 1;
+}
+message HoldPositionAbility {
+}
+message UpgradeAbility {
+  // oneof upgrade
+  optional game_pb.UpgradeTechBuilding upgrade_tech_building                            = 1;
+}
+message SpawnWorkerAbility {
+}
+message WorkerAbility {
+}
+message SetupAbility {
+  optional int64     setup_time                                       = 1;
+  repeated uint32    add_modifier_instant_keys                        = 2;
+  repeated uint32    add_modifier_complete_keys                       = 3;
+  repeated uint32    remove_modifier_instant_keys                     = 4;
+  repeated uint32    remove_modifier_complete_keys                    = 5;
+}
+message SelfDestructAbility {
+}
+message SelfDestructDeniedAbility {
+}
+message CreateUnitFromDeckAbility {
+  optional int32     deck_slot                                        = 1;
+}
+message AttachUnitArmyAbility {
+  optional uint32    entity_type                                      = 1;
+  optional game_pb.LabelFilter attach_target_filter                             = 2;
+}
+message GrantImmunityArmyAbility {
+  optional game_pb.LabelFilter immunity_target_filter                           = 1;
+}
+message GrantModifierArmyAbility {
+  optional game_pb.LabelFilter modifier_target_filter                           = 1;
+  optional uint32    modifier_key                                     = 2;
+}

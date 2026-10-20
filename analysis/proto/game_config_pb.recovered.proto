@@ -1,0 +1,246 @@
+import "common_game_pb.proto";
+import "common_pb.proto";
+import "game_types_pb.proto";
+import "game_structures_pb.proto";
+import "game_abilities_pb.proto";
+syntax = "proto3";
+package game_pb;
+
+enum EntityCast {
+  ENTITY_CAST_INSTANT = 0;
+  ENTITY_CAST_PLACEABLE = 1;
+  ENTITY_CAST_PASSIVE = 2;
+}
+message GameConfig {
+  repeated game_pb.EntityConfig entities                                         = 1;
+  repeated game_pb.ArmyConfig armies                                           = 2;
+  optional game_pb.GlobalConfig global                                           = 3;
+  optional game_pb.MapConfig map                                              = 4;
+  repeated game_pb.ModifierConfig modifiers                                        = 5;
+  repeated game_pb.EntityLabel label_table                                      = 6;
+  repeated game_pb.AttackModifierConfig attack_modifiers                                 = 7;
+  repeated game_pb.StatusEffectConfig status_effects                                   = 8;
+  repeated game_pb.TargetPriorityFilterConfig target_priority_filters                          = 9;
+  repeated game_pb.AbilityConfig abilities                                        = 10;
+  optional int32     server_port_number                               = 31;
+  optional common_pb.VersionConfig version_config                                   = 32;
+  optional common_pb.VersionBuild version_build                                    = 33;
+  optional common_pb.DllProfile dll_profile                                      = 34;
+  optional bool      development_environment                          = 35;
+  optional common_pb.GameMode game_mode                                        = 36;
+  optional bool      is_custom_game                                   = 37;
+  optional uint64    rng_seed_value                                   = 38;
+}
+message GamelModeInformation {
+  optional common_pb.GameMode game_mode                                        = 1;
+  optional game_pb.GlobalConfig global_config                                    = 2;
+  optional game_pb.MapConfig map_config                                       = 3;
+}
+message AbilityConfig {
+  // oneof ability
+  optional bool      can_execute_immediately                          = 1;
+  optional game_pb.ResourceCost resource_cost                                    = 2;
+  optional game_pb.Prerequisite prerequisite                                     = 3;
+  optional game_pb.Charges charges                                          = 4;
+  optional game_pb.TargetAbilityConstraint optional_target_ability_constraint               = 5;
+  optional bool      delayable                                        = 6;
+  optional bool      execute_immediately                              = 7;
+  optional uint32    key                                              = 8;
+  optional game_pb.MoveAbility move_ability                                     = 10;
+  optional game_pb.AttackAbility attack_ability                                   = 11;
+  optional game_pb.ApplyStatusEffectsAbility apply_status_effects_ability                     = 12;
+  optional game_pb.HoldPositionAbility hold_position_ability                            = 13;
+  optional game_pb.UpgradeAbility upgrade_ability                                  = 14;
+  optional game_pb.RallyPointAbility rally_point_ability                              = 15;
+  optional game_pb.PatrolAbility patrol_ability                                   = 16;
+  optional game_pb.SpawnWorkerAbility spawn_worker_ability                             = 17;
+  optional game_pb.WorkerAbility worker_ability                                   = 18;
+  optional game_pb.BuildExpansionAbility build_expansion_ability                          = 19;
+  optional game_pb.SetupAbility setup_ability                                    = 20;
+  optional game_pb.LoadTargetAbility loadtarget_ability                               = 21;
+  optional game_pb.EnterTargetAbility entertarget_ability                              = 22;
+  optional game_pb.UnloadAbility unload_ability                                   = 23;
+  optional game_pb.SelfDestructAbility self_destruct_ability                            = 24;
+  optional game_pb.CreateUnitFromDeckAbility create_unit_from_deck_ability                    = 25;
+  optional game_pb.PerformActionAbility perform_action_ability                           = 26;
+  optional game_pb.ContinuesAreaDamageAbility continues_area_damage_ability                    = 27;
+  optional game_pb.DespawnAbility despawn_ability                                  = 28;
+  optional game_pb.CancelDelayedCommandAbility cancel_delayed_command_ability                   = 29;
+  optional game_pb.SelfDestructDeniedAbility self_destruct_denied_ability                     = 30;
+  optional game_pb.AttachUnitArmyAbility attach_unit__army_ability                        = 31;
+  optional game_pb.GrantImmunityArmyAbility grant_immunity__army_ability                     = 32;
+  optional game_pb.GrantModifierArmyAbility grant_modifier_army_ability                      = 33;
+}
+message EntityConfig {
+  optional uint32    entity_type                                      = 1;
+  optional int64     unit_radius                                      = 2;
+  optional int64     supply_cost                                      = 4;
+  optional int64     turn_speed                                       = 5;
+  optional int64     vision_range                                     = 6;
+  repeated uint32    abilities                                        = 7;
+  repeated game_pb.EntityAttribute attributes                                       = 8;
+  repeated uint32    labels                                           = 9;
+  repeated game_pb.UnitUpgrade upgrades                                         = 10;
+  repeated game_pb.Hardpoint hardpoints                                       = 11;
+  repeated game_pb.OutOfCombatUpgrade out_of_combat_upgrades                           = 12;
+  optional game_pb.FoWPersistenceType fow_persistence                                  = 13;
+  optional int64     placement_radius                                 = 14;
+  optional sint64    override_activation_time                         = 15;
+  optional game_pb.ResourceCost resource_cost                                    = 16;
+  optional game_pb.Prerequisite prerequisite                                     = 17;
+  optional game_pb.Charges charges                                          = 18;
+  optional int64     valid_placement_radius                           = 20;
+  optional uint32    deck_slot_flags                                  = 21;
+  optional sint64    aiming_turn_speed                                = 22;
+  optional int64     aiming_return_delay                              = 23;
+  optional int64     leader_priority                                  = 24;
+  optional bool      selectable                                       = 25;
+  optional bool      targetable                                       = 26;
+  optional int64     placement_random_rotation                        = 27;
+  optional game_pb.AttackConfig attack_config                                    = 28;
+  optional game_pb.EntityCast cast_type                                        = 29;
+  optional bool      placement_needs_vision                           = 30;
+  optional bool      use_grid_locked_placement_rules                  = 31;
+}
+message ArmyModifiers {
+  optional int64     resourcing_multiplier                            = 1;
+  repeated game_pb.ModifierConfig army_buffs                                       = 2;
+}
+message ArmyConfig {
+  optional uint32    army_id                                          = 1;
+  repeated common_pb.PlayerGameHandle players                                          = 2;
+  optional common_pb.Deck deck                                             = 3;
+  optional uint32    alliance_id                                      = 4;
+  optional uint32    banner_id                                        = 5;
+  optional uint32    portrait_id                                      = 6;
+  optional game_pb.ArmyModifiers modifiers                                        = 7;
+}
+message MapConfig {
+  optional string    asset_runtime_key                                = 1;
+  optional string    display_name                                     = 2;
+  optional uint32    check_sum                                        = 3;
+  optional bytes     cell_data                                        = 5;
+  repeated common_pb.Alliance alliances                                        = 6;
+}
+message ModifierConfig {
+  optional uint32    key                                              = 1;
+  repeated game_pb.EntityAttributeModifier modifiers                                        = 2;
+  repeated uint32    apply_labels                                     = 3;
+  repeated uint32    remove_labels                                    = 4;
+  optional uint32    presentation_label                               = 5;
+}
+message AttackConfig {
+  optional bool      allow_while_moving                               = 1;
+  optional int64     warm_up_time                                     = 2;
+  optional int64     firing_arc_half_angle                            = 3;
+  optional game_pb.ProjectileConfig projectile_data                                  = 4;
+  optional bool      self_destruct                                    = 5;
+  repeated game_pb.AttackAbilityUpgrade upgrades                                         = 6;
+  repeated game_pb.WeaponConfig secondary_weapon_data                            = 7;
+  optional game_pb.TargetAbilityConstraint target_ability_constraint                        = 8;
+  optional uint32    target_priority_filters_key                      = 9;
+  optional game_pb.LabelFilter splash_damage_filter                             = 10;
+}
+message AttackModifierConfig {
+  optional uint32    key                                              = 1;
+  optional game_pb.LabelFilter attack_filter                                    = 2;
+  optional game_pb.LabelFilter target_filter                                    = 3;
+  optional game_pb.AttributeModifierType damage_modifier_type                             = 4;
+  optional int64     damage_modifier_value                            = 5;
+}
+message StatusEffectConfig {
+  optional uint32    key                                              = 1;
+  optional int64     lifetime                                         = 2;
+  optional bool      interrupt_on_attack                              = 3;
+  repeated uint32    modifier_keys                                    = 4;
+}
+message TargetPriorityFilterConfig {
+  optional uint32    key                                              = 1;
+  repeated game_pb.TargetPriorityFilter target_priority_filters                          = 2;
+}
+message DeckConfig {
+  repeated uint32    deck_slot_flags                                  = 1;
+}
+message GameFilters {
+  optional uint32    engaged_presentation_label                       = 1;
+  optional game_pb.LabelFilter cloak_filter                                     = 2;
+  optional game_pb.LabelFilter detector_filter                                  = 3;
+  optional game_pb.LabelFilter immobile_filter                                  = 4;
+  optional game_pb.LabelFilter deployed_filter                                  = 5;
+  optional game_pb.LabelFilter flying_filter                                    = 6;
+  optional game_pb.LabelFilter hover_filter                                     = 7;
+  optional game_pb.LabelFilter include_in_select_all_army                       = 8;
+  optional game_pb.LabelFilter revealed_filter                                  = 9;
+  optional uint32    killing_blow_presentation_label                  = 10;
+  optional uint32    teleport_out_presentation_label                  = 11;
+  optional uint32    teleport_in_presentation_label                   = 12;
+  optional game_pb.LabelFilter variable_blocker_filter                          = 13;
+  optional uint32    in_combat_presentation_label                     = 14;
+  optional uint32    unit_move_flag_label                             = 15;
+  optional uint32    unit_warmup_flag_label                           = 16;
+  optional uint32    unit_attack_flag_label                           = 17;
+  optional uint32    unit_cooldown_flag_label                         = 18;
+  optional uint32    only_revealed_flag_label                         = 19;
+  optional game_pb.LabelFilter hq_shockwave_filter                              = 20;
+  optional game_pb.ArmyFilterType hq_shockwave_army_filter                         = 21;
+  optional uint32    unit_activating_flag_label                       = 22;
+  optional uint32    unit_not_moving_flag_label                       = 23;
+  optional uint32    unit_not_attacking_flag_label                    = 24;
+  optional uint32    self_destruct_flag_label                         = 25;
+  optional uint32    unit_in_attack_cycle_flag_label                  = 26;
+  optional uint32    small_label                                      = 27;
+  optional uint32    big_label                                        = 28;
+  optional uint32    core_unit_label                                  = 29;
+}
+message GlobalConfig {
+  optional int64     max_entity_follow_distance                       = 1;
+  optional int64     min_entity_agro_range                            = 2;
+  optional int64     call_for_help_distance                           = 3;
+  optional int64     activation_time                                  = 4;
+  optional int64     starting_amount_primary_resource                 = 5;
+  optional int64     starting_amount_secondary_resource               = 6;
+  optional int64     idle_time_before_returning_to_origin             = 7;
+  optional int64     idle_time_after_arrival_accepting_displacement   = 8;
+  optional int64     vision_linger_time                               = 9;
+  optional uint32    worker_entity_type                               = 10;
+  optional int64     worker_build_time                                = 11;
+  optional int64     supply_capacity                                  = 12;
+  optional uint32    expansion_built_entity_type                      = 13;
+  optional uint32    expansion_dormant_entity_type                    = 14;
+  optional int64     flying_height                                    = 15;
+  optional bool      inherit_labels_to_linger_vision                  = 16;
+  optional int64     hq_fund_base_multiplier                          = 17;
+  optional uint32    hq_entity_type                                   = 18;
+  optional int64     time_until_out_of_combat                         = 19;
+  optional game_pb.GlobalOutOfCombat out_of_combat                                    = 20;
+  optional int64     flee_distance                                    = 21;
+  optional int64     hq_health_increase_per_supply                    = 22;
+  optional int64     game_length                                      = 23;
+  optional game_pb.DeckConfig deck_config                                      = 24;
+  optional int64     balance_of_power_length                          = 25;
+  repeated game_pb.SuddenDeathRules sudden_death_rules                               = 26;
+  optional int64     game_start_show_decks_length                     = 27;
+  optional bool      game_start_show_decks                            = 28;
+  optional int64     delayed_command_time                             = 29;
+  optional int64     surrender_cooldown_time                          = 30;
+  optional game_pb.CadenceRules ping_cadence_rules                               = 31;
+  optional game_pb.GameFilters game_filters                                     = 32;
+  optional int32     max_queued_commands                              = 33;
+  optional bool      allow_spawn_cheat                                = 34;
+  optional bool      allow_build_any_army_expansion                   = 35;
+  optional bool      hide_game_clock                                  = 36;
+  optional game_pb.CadenceRules spray_cadence_rules                              = 37;
+  optional bool      is_ftue_mode                                     = 38;
+  optional bool      allow_resources_cheat                            = 39;
+  optional bool      ai_auto_join                                     = 40;
+  optional bool      show_dynamic_tutorial                            = 41;
+  optional bool      player_0_always_win_balance_of_power             = 42;
+  optional int64     hq_shockwave_radius                              = 43;
+  optional int64     hq_shockwave_speed                               = 44;
+  optional int64     hq_shockwave_delay                               = 45;
+  optional int64     sticky_target_forget_range                       = 46;
+  optional bool      allow_dual_research                              = 47;
+  optional game_pb.CadenceRules emote_cadence_rules                              = 48;
+  optional bool      allow_issue_any_army_command                     = 49;
+  optional game_pb.CadenceRules ping_additional_cadence_rules                    = 50;
+}

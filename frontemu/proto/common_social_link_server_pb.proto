@@ -1,0 +1,37 @@
+syntax = "proto3";
+import "common_pb.proto";
+
+
+package common_pb;
+
+message AccountSocialLinkData {
+  optional common_pb.SocialLinkTypeFlag social_link_type                                 = 1;
+  optional string    linked_account_id                                = 2;
+  optional string    access_token                                     = 3;
+  optional string    refresh_token                                    = 4;
+}
+message UnlockSocialAccountLinkNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message SocialLinkDropList {
+  optional common_pb.SocialLinkTypeFlag social_link_type                                 = 1;
+  optional string    social_account_user_id                           = 2;
+  repeated common_pb.SocialLinkDrop drops                                            = 3;
+}
+message SocialLinkDrop {
+  optional string    drop_id                                          = 1;
+  optional uint32    social_reward_id                                 = 2;
+}
+message GetSocialLinkRewardsRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  repeated common_pb.AccountSocialLinkData account_social_links                             = 2;
+}
+message GetSocialLinkRewardsResponse {
+  optional uint64    active_social_links                              = 1;
+  repeated common_pb.AccountSocialLinkData updated_social_links                             = 2;
+  repeated common_pb.SocialLinkDropList social_link_drop_lists                           = 3;
+}
+message HandledDrops {
+  optional common_pb.SocialLinkTypeFlag social_link_type                                 = 1;
+  repeated string    handled_drop_ids                                 = 2;
+}

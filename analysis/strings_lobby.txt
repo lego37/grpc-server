@@ -1,0 +1,38 @@
+0x0000000186AC7210 | LobbyState
+0x0000000186AC7308 | LeaveLobby
+0x0000000186ACE428 | CreateLobbyResponse
+0x0000000186ACE528 | LobbyClosedNotification
+0x0000000186ACE650 | CreateLobbyRequest
+0x0000000186ACE790 | LobbyGameData
+0x0000000186ACE7B0 | UpdateLobbyStateRequest
+0x0000000186ACE920 | LobbyStateNotification
+0x0000000186ACE990 | UpdateLobbyStateResponse
+0x0000000186AD58F0 | UpdateLobbyRequest multiAction 
+0x0000000186AD5930 | UpdateLobbyRequest singleAction 
+0x0000000186AD5B20 | Party is null - ignoring lobby update response
+0x0000000186AD5B30 | UpdateLobbyStateResponse Message: {0} Error: {1}
+0x0000000186AD5B50 | CustomGameLobby is null - ignoring lobby update response
+0x0000000186AD5B98 | Received on out-of-order lobby notification - ignoring
+0x0000000186AD5BA0 | LobbyClosedNotification ClosureType: 
+0x0000000186AD5BA8 | Received LobbyClosedNotification without an active lobby
+0x0000000186AD7008 | Active lobby update error code: {0}
+0x0000000186AEC860 | InCustomGameLobby
+0x0000000186B0DC20 | LobbyGameDataHash
+0x0000000186B26B08 | LobbyStatus
+0x0000000186B26B80 | LobbyRole
+0x0000000186B39C78 | Key string provided for LobbyQuery filter is null or empty
+0x0000000186B3BD08 | Lobby player {0} has role slot {1} with only {2} available slots.
+0x0000000186B3BD90 | Lobby spectator {0} would exceed max expected spectators {1}.
+0x0000000186B3BE40 | Trying to promote a lobby member that doesn't exist: 
+0x0000000186B3BE50 | Attempted to mark self as ready to start, but could not find local player in lobby
+0x0000000186B3BE58 | Trying to start game with insufficient number of players - lobby has {0}, but requires {1}
+0x0000000186B3BE60 | Can't change from {0}->{1}, lobby member count {2} exceeds max for new mode {3}
+0x0000000186B3BF88 | Discarding received lobby update, since lobby is already closed.
+0x0000000186B3BFE0 | Discarding received lobby update, since there is a CreateRequest.
+0x0000000186B3C068 | Attempted to mark self as ready to start, but local player is a not of lobby role type 'player'
+0x0000000186B3C078 | Attempted to mark self as ready to start, but lobby is not in the pre-game ready flow
+0x0000000186B3C080 | Trying to update a lobby member that doesn't exist: 
+0x0000000186B3C0B8 | Trying to kick a lobby member that doesn't exist: 
+0x0000000186B3C0C8 | CustomGameLobbyStateUpdated hit GeneralFailure, wiping pending update request
+0x0000000186B3C158 | Cannot get CustomGameLobby config for invalid game mode: {0}
+0x0000000186B52268 | CanViewCustomGameLobby

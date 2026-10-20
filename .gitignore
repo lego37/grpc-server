@@ -1,0 +1,46 @@
+# =========================================================
+#  Battle Aces (Beta) - work
+#  On ne versionne que le code / les notes.
+#  Tout le binaire extrait et les dumps generes sont exclus.
+# =========================================================
+
+# --- Binaires lourds / outils ---
+frida_binding.node
+*.node
+*.dll
+*.pdb
+*.exe
+*.gbf
+Il2CppInspectorRedux.CLI-win-x64/
+Il2CppInspector_output/
+
+# --- Dumps il2cpp (centaines de Mo) ---
+disassembler metadata/
+il2cpp.h
+il2cpp.json
+names_index.tsv
+
+# --- Donnees de jeu extraites ---
+battle_aces.rep/
+test_2.rep/
+*.rep/
+*.raw
+*.bin
+*.pb
+*.dat
+*.gpr
+
+# --- Logs et sorties ---
+*.log
+*.bak
+*.tmp
+*.pyc
+__pycache__/
+
+# --- OS / editeurs ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vs/
+.vscode/
+.idea/
