@@ -1,7 +1,0 @@
-﻿import json
-d = json.load(open(r"E:\Battle Aces (Beta)\work\Il2CppInspector_output\il2cpp.json", encoding="utf-8"))["addressMap"]
-for m in d["methodDefinitions"]:
-    nm = m.get("name") or ""
-    sig = (m.get("dotNetSignature") or "")
-    if "LobbyGameDataHash" in nm or "LobbyGameData" in nm and "GamePb" not in sig:
-        print(hex(int(m["virtualAddress"],16)), "|", nm[:120], "|", sig[:90])
