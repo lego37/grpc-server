@@ -1,0 +1,43 @@
+namespace UnityEngine.UIElements;
+
+public struct StyleBackgroundRepeat : IStyleValue<BackgroundRepeat>, IEquatable<StyleBackgroundRepeat>
+{
+	private BackgroundRepeat m_Value; //Field offset: 0x0
+	private StyleKeyword m_Keyword; //Field offset: 0x8
+
+	public override StyleKeyword keyword
+	{
+		 get { } //Length: 6
+	}
+
+	public override BackgroundRepeat value
+	{
+		 get { } //Length: 13
+	}
+
+	public StyleBackgroundRepeat(BackgroundRepeat v) { }
+
+	public StyleBackgroundRepeat(StyleKeyword keyword) { }
+
+	internal StyleBackgroundRepeat(BackgroundRepeat v, StyleKeyword keyword) { }
+
+	public override bool Equals(StyleBackgroundRepeat other) { }
+
+	public virtual bool Equals(object obj) { }
+
+	public override StyleKeyword get_keyword() { }
+
+	public override BackgroundRepeat get_value() { }
+
+	public virtual int GetHashCode() { }
+
+	public static bool op_Equality(StyleBackgroundRepeat lhs, StyleBackgroundRepeat rhs) { }
+
+	public static StyleBackgroundRepeat op_Implicit(StyleKeyword keyword) { }
+
+	public static StyleBackgroundRepeat op_Implicit(BackgroundRepeat v) { }
+
+	public virtual string ToString() { }
+
+}
+

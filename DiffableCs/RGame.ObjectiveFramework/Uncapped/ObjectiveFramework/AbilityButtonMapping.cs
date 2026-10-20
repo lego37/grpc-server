@@ -1,0 +1,19 @@
+namespace Uncapped.ObjectiveFramework;
+
+public enum AbilityButtonMapping
+{
+	None = -1,
+	Q = 0,
+	W = 1,
+	E = 2,
+	R = 3,
+	A = 4,
+	S = 5,
+	D = 6,
+	F = 7,
+	Z = 8,
+	X = 9,
+	C = 10,
+	V = 11,
+}
+

@@ -1,0 +1,139 @@
+namespace CommonPb;
+
+public sealed class ValidateJudgeLoginResponse : IMessage<ValidateJudgeLoginResponse>, IMessage, IEquatable<ValidateJudgeLoginResponse>, IDeepCloneable<ValidateJudgeLoginResponse>, IBufferMessage
+{
+	[CompilerGenerated]
+	private sealed class <>c
+	{
+		public static readonly <>c <>9; //Field offset: 0x0
+
+		private static <>c() { }
+
+		public <>c() { }
+
+		internal ValidateJudgeLoginResponse <.cctor>b__42_0() { }
+
+	}
+
+	private static readonly MessageParser<ValidateJudgeLoginResponse> _parser; //Field offset: 0x0
+	public const int AisCountryFieldNumber = 1; //Field offset: 0x0
+	public const int IsAdultFieldNumber = 2; //Field offset: 0x0
+	public const int EnabledConfigFieldNumber = 3; //Field offset: 0x0
+	public const int GameTrackingReportFieldNumber = 4; //Field offset: 0x0
+	private UnknownFieldSet _unknownFields; //Field offset: 0x10
+	private string aisCountry_; //Field offset: 0x18
+	private bool isAdult_; //Field offset: 0x20
+	private AIS_EnabledConf enabledConfig_; //Field offset: 0x28
+	private AIS_GameTrackingReport gameTrackingReport_; //Field offset: 0x30
+
+	[DebuggerNonUserCode]
+	public string AisCountry
+	{
+		 get { } //Length: 5
+		 set { } //Length: 246
+	}
+
+	[DebuggerNonUserCode]
+	public static MessageDescriptor Descriptor
+	{
+		 get { } //Length: 180
+	}
+
+	[DebuggerNonUserCode]
+	public AIS_EnabledConf EnabledConfig
+	{
+		 get { } //Length: 5
+		 set { } //Length: 82
+	}
+
+	[DebuggerNonUserCode]
+	public AIS_GameTrackingReport GameTrackingReport
+	{
+		 get { } //Length: 5
+		 set { } //Length: 82
+	}
+
+	[DebuggerNonUserCode]
+	public bool IsAdult
+	{
+		 get { } //Length: 5
+		 set { } //Length: 4
+	}
+
+	[DebuggerNonUserCode]
+	public static MessageParser<ValidateJudgeLoginResponse> Parser
+	{
+		 get { } //Length: 83
+	}
+
+	[DebuggerNonUserCode]
+	private override MessageDescriptor pb::Google.Protobuf.IMessage.Descriptor
+	{
+		private get { } //Length: 234
+	}
+
+	private static ValidateJudgeLoginResponse() { }
+
+	[DebuggerNonUserCode]
+	public ValidateJudgeLoginResponse() { }
+
+	[DebuggerNonUserCode]
+	public ValidateJudgeLoginResponse(ValidateJudgeLoginResponse other) { }
+
+	[DebuggerNonUserCode]
+	public override int CalculateSize() { }
+
+	[DebuggerNonUserCode]
+	public override ValidateJudgeLoginResponse Clone() { }
+
+	[DebuggerNonUserCode]
+	public override bool Equals(ValidateJudgeLoginResponse other) { }
+
+	[DebuggerNonUserCode]
+	public virtual bool Equals(object other) { }
+
+	public string get_AisCountry() { }
+
+	public static MessageDescriptor get_Descriptor() { }
+
+	public AIS_EnabledConf get_EnabledConfig() { }
+
+	public AIS_GameTrackingReport get_GameTrackingReport() { }
+
+	public bool get_IsAdult() { }
+
+	public static MessageParser<ValidateJudgeLoginResponse> get_Parser() { }
+
+	[DebuggerNonUserCode]
+	public virtual int GetHashCode() { }
+
+	[DebuggerNonUserCode]
+	public override void MergeFrom(ValidateJudgeLoginResponse other) { }
+
+	[DebuggerNonUserCode]
+	public override void MergeFrom(CodedInputStream input) { }
+
+	[DebuggerNonUserCode]
+	private override void pb::Google.Protobuf.IBufferMessage.InternalMergeFrom(ref ParseContext input) { }
+
+	[DebuggerNonUserCode]
+	private override void pb::Google.Protobuf.IBufferMessage.InternalWriteTo(ref WriteContext output) { }
+
+	private override MessageDescriptor pb::Google.Protobuf.IMessage.get_Descriptor() { }
+
+	public void set_AisCountry(string value) { }
+
+	public void set_EnabledConfig(AIS_EnabledConf value) { }
+
+	public void set_GameTrackingReport(AIS_GameTrackingReport value) { }
+
+	public void set_IsAdult(bool value) { }
+
+	[DebuggerNonUserCode]
+	public virtual string ToString() { }
+
+	[DebuggerNonUserCode]
+	public override void WriteTo(CodedOutputStream output) { }
+
+}
+
