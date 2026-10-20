@@ -295,16 +295,25 @@ Résultat mesuré (21/10, 00:12) : 2v2 complet — carte `RGame2v2`, 4 armées,
 4 joueurs dans le HUD (`lego37` + 3 `Robot d'entraînement`), base posée, unités
 et bâtiments visibles, revenus qui montent, IA qui joue.
 
-**Reste : la première partie après un lancement à froid.** Les pods de
-débarquement restent figés en l'air pendant ~2 min 30 en 2v2 alors que l'horloge
-de partie tourne déjà ; la base se pose ensuite normalement. C'est le temps de
-chargement des **sessions IA locales** (une par armée : le `Player.log` montre 4
-blocs `Unit prefab finished loading` successifs), pas un problème de données —
-d'où un délai plus court en 1v1 (une seule session IA en plus de la nôtre). La
-2ᵉ partie de la même session démarre instantanément (vérifié : base déjà posée à
-09:27, aucun pod). `--start-delay-ms` ne peut que retarder le début du sim, pas
-accélérer ce chargement ; le seul contournement pratique est de jouer une partie
-courte (1v1) avant le premier 2v2.
+**Reste : la toute première partie après un lancement.** Le QG ne se pose
+**jamais** sur la 1ʳᵉ partie d'une session : les pods restent figés en l'air
+pendant toute la partie, alors que le sim, lui, a déjà créé la base (revenus qui
+montent, IA qui attaque et qui gagne). Mesures du 21/10 :
+
+| Essai | Réglage | Résultat |
+| --- | --- | --- |
+| 1v1 à froid | `--start-delay-ms 2500` | pods figés à 09:42, 08:45… QG jamais posé, partie perdue |
+| 1v1 à froid | `--start-delay-ms 45000` | pods **encore figés 48 s après `game_started`** |
+| 1v1 à froid | `--ftue` (IA passive) | pods figés à 2 min 37, toujours pas posés |
+| 2v2 à froid | `--start-delay-ms 2500` | posés seulement à ~2 min 53 (après le bandeau « EN ATTENTE D'UN COÉQUIPIER ») |
+| **2ᵉ partie** de la session | identique | **posés immédiatement** (vérifié en 1v1 et en 2v2) |
+
+Donc ni `--start-delay-ms` ni le préchargement des prefabs n'expliquent le
+phénomène : c'est l'initialisation de la scène de jeu qui n'a lieu qu'à la
+**première** entrée (la 2ᵉ charge la scène déjà chaude). Contournement
+pragmatique : jouer une partie courte (ou abandonner la 1ʳᵉ immédiatement) puis
+lancer la vraie partie.
+
 
 
 ### Fin de partie 1v1 : « ERREUR INATTENDUE » sur l'écran de débrief — CORRIGÉ (20/10)
@@ -664,12 +673,15 @@ Symptômes rapportés : la base ne « pose » pas (pas d'animation d'atterrissag
 les unités se déplacent sans animation de marche, les tirs restent figés, les
 unités à animation d'apparition sont invisibles.
 
-**Mesure du 21/10 (2v2, 00:10-00:16)** : « la base ne pose pas » se produit sur
-la **première partie après un lancement à froid**. Les pods restent figés en
-l'air alors que l'horloge de partie tourne, puis tout se pose d'un coup au bout
-de ~2 min 30 en 2v2. La **2ᵉ partie de la même session** est normale (base déjà
-posée à 09:27, aucun pod visible) : c'est le chargement des sessions IA locales
-(une par armée), pas la réplication ni les prefabs.
+**Mesure du 21/10 (1v1 et 2v2, 00:10-00:50)** : « la base ne pose pas » se
+produit sur la **première partie après un lancement**, et le QG ne se pose
+**jamais** de toute la partie (pods figés à 09:42, 08:45, 07:20… jusqu'à la fin).
+Ce n'est pas un délai : `--start-delay-ms 45000` ne change rien (pods encore
+figés 48 s après `game_started`), et avec `--ftue` (IA passive) ils sont encore
+en l'air à 2 min 37. La **2ᵉ partie de la même session** est normale (base posée
+dès le début) — c'est l'initialisation de la scène de jeu qui n'a lieu qu'à la
+première entrée, pas la réplication ni les prefabs. Détail et tableau de mesures
+dans la section 2v2 ci-dessus.
 
 Mesures sur `frida_trace.log` (partie Proving Grounds complète) :
 
@@ -917,10 +929,13 @@ Remarques :
 
 ## Points ouverts (à itérer)
 
-- **Animations / atterrissage** : ✅ piste identifiée le 20/10 — le client
-  précharge les prefabs après `ready_to_play`, et la 1re partie à froid démarre
-  avant la fin du préchargement. Remède serveur : `--start-delay-ms 2500`
-  (voir la section dédiée). Reste à confirmer visuellement.
+- **Animations / atterrissage** : ⚠️ mesuré le 21/10 — le QG **ne se pose
+  jamais** sur la 1ʳᵉ partie d'une session, quel que soit `--start-delay-ms`
+  (testé jusqu'à 45 s) ni le mode (1v1/2v2) ; la 2ᵉ partie est normale. Ce n'est
+  donc pas le préchargement : c'est l'initialisation de la scène de jeu à la
+  première entrée. Contournement : jouer/abandonner une partie courte d'abord
+  (voir le tableau de mesures dans la section 2v2). Piste de fond : tracer
+  `EventRunner.TriggerStateEvents` sur une 1ʳᵉ partie (voir « Rendu des unités »).
 - **Replays jouables** : ✅ validé le 20/10 (`lancer_replay.bat`, voir la
   section « Replays »).
 - **Débrief / écran de résultat** : ✅ corrigé le 20/10 (voir « Fin de partie
@@ -1108,14 +1123,14 @@ menu en bas à droite (`≈ 3704,1446`) ouvre le même menu que `F1`. En pratiqu
   ABANDON / CONTINUER ;
 - les touches `F1`/`F3` sont à réserver aux essais **manuels**.
 
-## Animations absentes à la première partie (piste serveur : `--start-delay-ms`)
+## Animations absentes à la première partie (`--start-delay-ms` : inefficace)
 
 Symptôme signalé : les animations (atterrissage de la base, intro) ne se jouent
 pas lors de la **première** partie après le lancement du jeu, alors qu'elles
 fonctionnent dès la seconde.
 
-Ce que montre `Player.log` : le client précharge les prefabs d'unités **après**
-avoir annoncé `ready_to_play` :
+`Player.log` montre que le client précharge les prefabs d'unités **après** avoir
+annoncé `ready_to_play` :
 
 ```
 Connecting to: 127.0.0.1:10148 Service: game
@@ -1126,28 +1141,20 @@ Unit prefab finished loading. prewarming events Crab
 ...
 ```
 
-Le bloc « prewarming events » apparaît une fois par unité, à chaque connexion de
-partie. À froid (première partie), les bundles sortent du disque : le
-préchargement n'est pas terminé quand la simulation démarre, donc l'intro et
-l'atterrissage de la base sont sautés. À la deuxième partie, les assets sont
-chauds (cache OS / `AssetMemoryManager`), d'où la différence.
+L'hypothèse initiale (20/10) était que le préchargement n'était pas fini quand
+la simulation démarre, et que retarder `game_started` suffirait
+(`--start-delay-ms`, journal : `ready_to_play (joueur, humains=ready) ->
+game_started dans 2500 ms (prechargement des prefabs cote client)`).
 
-Le remède est côté serveur : **retarder `game_started`** après le dernier
-`ready_to_play` pour laisser le préchargement se terminer.
+**Mesure du 21/10 : l'hypothèse est fausse.** Avec `--start-delay-ms 45000`, les
+pods sont **encore figés 48 s après `game_started`** ; avec `--ftue` (IA passive)
+ils sont toujours en l'air à 2 min 37 ; en 1v1 comme en 2v2 le QG ne se pose
+jamais de toute la partie. Ce qui compte n'est pas le délai mais le **nombre de
+chargements de scène** : la 2ᵉ partie de la session est immédiatement correcte.
 
-```bat
-lancer_frontemu.bat --start-delay-ms 2500
-```
-
-- `0` par défaut (comportement inchangé, aucun risque pour les tests existants) ;
-- 1500 à 3000 ms est la plage à essayer ; le délai n'allonge que l'écran de
-  chargement ;
-- journal : `ready_to_play (joueur, humains=ready) -> game_started dans 2500 ms
-  (prechargement des prefabs cote client)` puis `game_started` à l'échéance.
-
-Validé le 20/10 : le délai est bien appliqué (`23:01:58` → `23:02:01`,
-soit 2,5 s), la partie démarre normalement. Reste à confirmer **visuellement**
-sur une première partie à froid (c'est le test que seul l'œil peut trancher).
+`--start-delay-ms` reste utile pour d'autres réglages (laisser le client finir de
+charger avant de lancer le sim), mais **ne corrige pas** l'atterrissage. Voir le
+tableau de mesures et le contournement dans la section « 2v2 ».
 
 ## Inventaire protobuf complet (`analysis/proto_inventory.md`)
 
