@@ -258,12 +258,24 @@ piste `daily_login_rewards_track` n'est donc plus nécessaire pour ce symptôme.
   valide aussi en partie personnalisée) ; ABANDON -> résultat -> CONTINUER.
   L'invité simulé n'a pas de canal partie : son armée reste inactive ; un
   vrai test à 2 clients reste à faire sur deux machines.
+- Test hôte UI + **3 invités gRPC** (`smoke_custom_guest.py --count 3
+  --mode 2`) : salon 2v2 4/4, Équipe 1 = lego37 + Invite2, Équipe 2 =
+  Invite1 + Invite3 ; les trois invités sont prêts et LANCER UNE PARTIE est
+  actif. Départ -> GameData `mode=2`, **4 armées**, 2 alliances
+  (`alliance_id` 0 pour lego37/Invite2, 1 pour Invite1/Invite3), carte
+  `RGame2v2.unity`, 64 entités, 34 capacités, build 37822 api 32. Le
+  chargement passe, le QG de l'hôte est posé, le timer descend (09:56 ->
+  08:41) et les ressources montent (486 -> 2303) : le correctif
+  `debug_game_speed` tient aussi en 2v2. Les armées des invités restent
+  inactives (pas de canal partie). Sortie par F1 -> QUITTER -> confirmation
+  RETOUR AU MENU PRINCIPAL -> OUI -> menu, sans écran de résultat.
 - Après partie : résultat (barres vert/rouge ; trophée décoratif) -> Baptême
   du feu (0/1 victoire, abandon non compté) -> Contrats (vides, EXP 0) ->
   Sentier de la guerre (paliers verrouillés) -> menu. Quatre CONTINUER.
 - Clavier : F1 **clavier** ignoré (SendInput) ; le bouton F1 à l'écran ouvre
-  le menu, ABANDON fonctionne à la souris. Le hint « Barre d'espace » n'est
-  pas testé (même limitation clavier).
+  le menu ; dans la session 2v2 le bouton s'appelle QUITTER (et non ABANDON)
+  et ramène au menu après confirmation. Le hint « Barre d'espace » n'est pas
+  testé (même limitation clavier).
 
 ---
 
@@ -316,6 +328,11 @@ l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
   ouvert dans l'UI, le déclare prêt, et permet de vérifier l'affichage
   « Équipe 2 » + l'activation de LANCER UNE PARTIE ; la partie démarre et le
   correctif de vitesse est validé côté hôte UI ;
+- **fait** : `smoke_custom_guest.py --count 3 --mode 2` : 2v2 à 4 joueurs
+  (hôte UI + 3 invités gRPC), équipes 0/1 conformes au GameData, départ,
+  chargement, QG/timer/ressources ; les armées des invités restent inactives
+  (pas de canal partie) ; sortie F1 -> QUITTER -> OUI -> menu, sans écran de
+  résultat (le chemin ABANDON de la partie 1v1 affichait un résultat) ;
 - **fait** : changement de mode 1v1 -> 2v2 dans l'UI (2 slots par équipe) ;
 - **fait** : quitter le salon -> `leave_lobby` + `lobby_closed_notification
   DISBANDED` + retour menu ;
@@ -336,8 +353,9 @@ Reste à faire :
 2. vérifier **dans l'UI** le passage 2v2 -> 1v1 avec 3-4 joueurs : le serveur
    le refuse déjà, mais l'écran doit refléter le mode inchangé (le menu
    déroulant peut afficher 1v1 jusqu'à la réponse serveur) ;
-3. tester un **2v2 personnalisé à 4 joueurs** (3 invités + hôte UI, ou deux
-   machines) : placement dans les deux équipes, prêt, départ, GameData 2v2 ;
+3. **partiellement fait** : 2v2 à 4 joueurs avec 3 invités gRPC (armées
+   inactives) ; reste à faire avec **4 vrais clients UI** sur deux machines
+   pour valider les armées des quatre joueurs ;
 4. tester **dans l'UI** (deux vrais clients) la dissolution d'un groupe et la
    déconnexion du chef : le serveur envoie désormais
    `party_disbanded_notification`, vérifier que l'écran de groupe se vide ;
@@ -397,12 +415,38 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
 2. ouverture/migration en **2022.3.76f1** (dernière 2022.3, moins d'erreurs
    pour la suite) ;
 3. **copie** du projet migrée en **6000.6.7f1** : c'est la copie de travail
-   Unity 6, l'originale 2022.3.76f1 reste intacte ;
+   Unity 6, l'originale 2022.3.40f1 reste intacte ;
 4. ne pas convertir les prefabs s'ils s'importent tels quels : vérifier
    d'abord l'import, ne lancer la conversion que si Unity l'exige ;
 5. consigner les erreurs de compilation / shaders / packages dans ce document.
 
-État : versions installées vérifiées, projet de test à créer.
+État au 21/10/2026 :
+
+- projet vide **2022.3.40f1** créé sur E: :
+  `E:\Battle Aces (Beta)\unity\BattleAces_2022_3_40f1` (log
+  `create_2022_3_40f1.log`, code 0) ;
+- migration **2022.3.76f1 bloquée par la licence** : le log
+  `migrate_2022_3_76f1.log` indique « This build of Unity 2022 is part of an
+  Extended LTS release, which requires either a valid Unity Industry or Unity
+  Enterprise license » ; code de retour 198, `ProjectVersion.txt` reste
+  2022.3.40f1. Ne pas contourner la licence : il faut soit une licence
+  Industry/Enterprise, soit rester sur 2022.3.40f1 / une 2022.3 LTS couverte
+  par la licence ;
+- copie Unity 6 : `E:\Battle Aces (Beta)\unity\BattleAces_6000_6_7f1`
+  (Assets/Packages/ProjectSettings/UserSettings uniquement, 0,05 Mo ;
+  `Library`/`Logs`/`Temp`/`obj` exclus). Ouverture avec 6000.6.7f1 **OK** :
+  log `migrate_6000_6_7f1.log`, `ProjectVersion.txt` = `6000.6.7f1`,
+  « Exiting batchmode successfully now! », code 0 ; `Library` régénéré
+  (117 Mo). Aucune erreur `error CS`, shader ou prefab dans le log ; seuls
+  les messages de licensing au démarrage (handshake) apparaissent ;
+- comme la 2022.3.76f1 est bloquée, la copie 6000.6.7f1 a été faite
+  **directement depuis 2022.3.40f1** (fallback documenté, pas le chemin
+  76f1 prévu) ;
+- aucun prefab dans le projet vide : la consigne « ne pas convertir les
+  prefabs » n'a pas encore été exercée. Les assets/prefabs du jeu n'ont pas
+  été trouvés (`D:\Users\lego37\My project` contient des bundles bruts, pas
+  un projet de prefabs exploitable) ; la migration actuelle valide donc
+  seulement la chaîne d'outils, pas les assets du jeu.
 
 ---
 
@@ -482,6 +526,38 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
 - non-régression : `test_patches.py`, `smoke_lan.py`,
   `smoke_lobby_actions.py`, `smoke_lobby_capacity.py` OK.
 
+### 21/10/2026 — 2v2 personnalisé à 4 joueurs (hôte UI + 3 invités gRPC)
+
+- `smoke_custom_guest.py --count 3 --mode 2 --hold 120` : trois invités
+  gRPC avec le même `steam_id` (décalés par `identity_for`) rejoignent le
+  salon 2v2 ouvert dans l'UI ; le dernier `create_lobby_request` indique
+  « REJOINT le salon de 'lego37' (4/4 joueurs) » ;
+- UI : Équipe 1 = lego37 + Invite2, Équipe 2 = Invite1 + Invite3 ; les trois
+  invités prêts, LANCER UNE PARTIE actif ;
+- GameData : `mode=2`, 4 armées, 2 alliances (0 = lego37/Invite2, 1 =
+  Invite1/Invite3), carte `RGame2v2.unity`, 64 entités, 34 capacités,
+  build 37822 api 32, `initial_actions=30`, 3588 frames ;
+- chargement OK, QG de l'hôte posé, timer 09:56 -> 08:41 et ressources
+  486 -> 2303 ; les armées des invités restent inactives (pas de canal
+  partie) ;
+- sortie F1 -> QUITTER -> confirmation RETOUR AU MENU PRINCIPAL -> OUI ->
+  menu, sans écran de résultat (chemin différent de l'ABANDON 1v1) ;
+- non-régression : `test_patches.py`, `smoke_lan.py`,
+  `smoke_lobby_actions.py`, `smoke_lobby_capacity.py`, `smoke_party.py` OK.
+
+### 21/10/2026 — Unity : projet 2022.3.40f1, licence 2022.3.76f1, copie Unity 6
+
+- projet vide 2022.3.40f1 créé sur E: (code 0, log
+  `create_2022_3_40f1.log`) ;
+- migration 2022.3.76f1 **refusée par la licence** : build Extended LTS
+  nécessitant Unity Industry/Enterprise, code 198, projet inchangé
+  (`ProjectVersion.txt` = 2022.3.40f1) ;
+- copie `BattleAces_6000_6_7f1` créée sans `Library`/`Logs`/`Temp`/`obj`
+  (0,05 Mo) puis ouverte avec 6000.6.7f1 : **OK**, version 6000.6.7f1,
+  code 0, log `migrate_6000_6_7f1.log`, aucune erreur de compilation/shader ;
+- aucun prefab ni asset du jeu dans le projet : la consigne de non-conversion
+  des prefabs reste à exercer sur un vrai projet.
+
 ---
 
 ## 7. Outils
@@ -528,15 +604,18 @@ python serveur\frontemu\smoke_party.py
 python serveur\frontemu\smoke_party.py --externe --port 10148
 ```
 
-`serveur/frontemu/smoke_custom_guest.py` : invité gRPC pour une **partie
+`serveur/frontemu/smoke_custom_guest.py` : invité(s) gRPC pour une **partie
 personnalisée ouverte dans l'UI**. À lancer quand l'hôte est sur l'écran
-PARTIE PERSONNALISÉE avec un salon 1v1 :
+PARTIE PERSONNALISÉE avec un salon 1v1 ou 2v2 :
 
 ```bat
 python serveur\frontemu\smoke_custom_guest.py --port 10148 --hold 30
+python serveur\frontemu\smoke_custom_guest.py --port 10148 --count 3 --mode 2 --hold 120
 ```
 
 Le script se connecte au FrontEmu externe, se fait décaler par `identity_for`,
-rejoint le salon, envoie `ready_to_start` et maintient la connexion 30 s.
-L'hôte clique ensuite LANCER UNE PARTIE. L'invité n'a pas de canal partie :
-son armée reste inactive ; pour un vrai match à deux, utiliser deux machines.
+rejoint le salon de l'hôte, envoie `ready_to_start` et maintient les
+connexions. `--count 3 --mode 2` crée les trois invités du test 2v2 (le
+dernier doit voir 4 membres). Les invités n'ont pas de canal partie : leurs
+armées restent inactives ; pour un vrai match à quatre, utiliser quatre
+clients UI sur deux machines.
