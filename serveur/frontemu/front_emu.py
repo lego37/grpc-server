@@ -2284,9 +2284,19 @@ def process_front(msg, cfg, peer):
                         % (len(lb.peers), lb.claims[lb.host].player_name))
                 lb = None      # la reponse au partant reste vide (comme avant)
             elif k == "change_mode":
-                lb.state.game_mode = a.change_mode.new_mode
-                lb.state.lobby_status = (LOBBY_OPEN if lb.free_slots()
-                                         else LOBBY_FULL)
+                new_mode = a.change_mode.new_mode
+                new_size = LOBBY_SIZE.get(new_mode, 2)
+                if len(lb.peers) > new_size:
+                    # Un salon 2v2 a 3-4 joueurs ne peut pas passer en 1v1 :
+                    # sinon on se retrouve avec un "1v1" a 3 joueurs et un
+                    # GameData incoherent. On garde le mode courant ; la
+                    # reponse renvoie l'etat inchange au client.
+                    log("    change_mode refuse : %d joueur(s) pour un mode "
+                        "a %d place(s)" % (len(lb.peers), new_size))
+                else:
+                    lb.state.game_mode = new_mode
+                    lb.state.lobby_status = (LOBBY_OPEN if lb.free_slots()
+                                             else LOBBY_FULL)
             elif k == "update_member":
                 # Changement de role / de slot (equipe en 2v2) ou echange de
                 # deux joueurs. Le client envoie cette action depuis l'ecran du

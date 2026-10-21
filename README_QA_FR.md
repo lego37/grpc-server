@@ -281,6 +281,11 @@ validé en gRPC. Cette passe ajoute les **actions de salon manquantes** dans
   `lobby_closed_notification { closure_type: KICKED (2) }` au client exclu,
   puis diffuse le nouvel état aux autres.
 
+Garde `change_mode` : le serveur refuse un mode dont la capacité est inférieure
+au nombre de joueurs déjà présents (un 2v2 à 3-4 joueurs ne peut pas passer en
+1v1). Sans cette garde, le salon devenait un « 1v1 » à 3 joueurs avec un
+GameData incohérent. Le changement reste autorisé à 2 joueurs (1v1 complet).
+
 Défaut corrigé au passage : en LAN, les deux clients partagent le même
 `steam_id`. Le serveur décale l'un des deux au login (`identity_for`), mais le
 client annonce toujours son `steam_id` d'origine dans `host_player`. Si
@@ -301,14 +306,20 @@ l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
   correctif de vitesse est validé côté hôte UI ;
 - **fait** : changement de mode 1v1 -> 2v2 dans l'UI (2 slots par équipe) ;
 - **fait** : quitter le salon -> `leave_lobby` + `lobby_closed_notification
-  DISBANDED` + retour menu.
+  DISBANDED` + retour menu ;
+- **fait** : `smoke_lobby_capacity.py` (5 clients gRPC) : 1v1 plafonné à 2
+  (le 3e crée son propre salon), 2v2 plafonné à 4 (le 5e crée son salon),
+  départ de l'hôte -> promotion du joueur restant, dernier joueur ->
+  dissolution + `DISBANDED`, et `change_mode` 1v1 refusé à 4 puis 3 joueurs,
+  autorisé à 2.
 
 Reste à faire :
 
 1. test en UI avec **deux vrais clients** (bloqué par le mutex mono-instance
    Unity sur un seul PC ; à faire sur deux machines) ;
-2. vérifier le changement de mode avec un salon déjà à 3-4 joueurs (le mode
-   1v1 ne doit pas accepter 3 joueurs) ;
+2. vérifier **dans l'UI** le passage 2v2 -> 1v1 avec 3-4 joueurs : le serveur
+   le refuse déjà, mais l'écran doit refléter le mode inchangé (le menu
+   déroulant peut afficher 1v1 jusqu'à la réponse serveur) ;
 3. tester un **2v2 personnalisé à 4 joueurs** (3 invités + hôte UI, ou deux
    machines) : placement dans les deux équipes, prêt, départ, GameData 2v2 ;
 4. vérifier que `party_disbanded_notification` est nécessaire quand le groupe
@@ -420,6 +431,21 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   floues), pas un bug persistant ;
 - ajout de `smoke_custom_guest.py` (invité gRPC pour la partie perso UI).
 
+### 21/10/2026 — capacités de salon et garde `change_mode`
+
+- `smoke_lobby_capacity.py` (5 clients gRPC, journal dédié
+  `smoke_lobby_capacity.log`) : 1v1 plafonné à 2, 2v2 plafonné à 4 ; le
+  joueur en trop crée son propre salon (aucun salon à 3 joueurs en 1v1) ;
+- départ de l'hôte d'un salon à 2 : le joueur restant est promu hôte
+  (`host_handle` + `is_host` recalculés) ;
+- dernier joueur : dissolution + `lobby_closed_notification DISBANDED` ;
+- `change_mode` 1v1 refusé à 4 puis 3 joueurs (le mode 2v2 est conservé),
+  autorisé à 2 joueurs (statut FULL) ;
+- `smoke_lan.py` écrit maintenant dans `smoke_lan.log` (comme les autres
+  tests) pour ne plus polluer `front_emu.log` ;
+- non-régression : `test_patches.py`, `smoke_lan.py`,
+  `smoke_lobby_actions.py`, `smoke_lobby_capacity.py` OK.
+
 ---
 
 ## 7. Outils
@@ -440,6 +466,22 @@ attendue (table `REPONSES`).
 `serveur/frontemu/smoke_lobby_actions.py` : test gRPC des actions de salon
 (`update_member`, `promote_host`, `kick_member`), journal dédié
 `smoke_lobby_actions.log` pour ne pas polluer `front_emu.log`.
+
+`serveur/frontemu/smoke_lobby_capacity.py` : test des limites de salon
+(1v1 = 2 joueurs, 2v2 = 4), promotion de l'hôte, dissolution et garde
+`change_mode`. Serveur interne sur le port 10196, 8 workers (5 flux
+`FrontConnection` ouverts en parallèle), journal dédié
+`smoke_lobby_capacity.log` :
+
+```bat
+python serveur\frontemu\smoke_lobby_capacity.py
+python serveur\frontemu\smoke_lobby_capacity.py --externe --port 10148
+```
+
+`serveur/frontemu/smoke_lan.py` : test LAN à deux clients gRPC (identités
+distinctes, même salon, même `create_game_response`, GameData 2 armées).
+Serveur interne sur le port 10198, ou `--externe` pour un serveur déjà lancé ;
+journal dédié `smoke_lan.log`.
 
 `serveur/frontemu/smoke_custom_guest.py` : invité gRPC pour une **partie
 personnalisée ouverte dans l'UI**. À lancer quand l'hôte est sur l'écran
