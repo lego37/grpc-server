@@ -2716,6 +2716,16 @@ class GameRoom:
                 ia.game_frame = frame
                 ia.debug_frames_per_second = fps
                 ia.debug_game_time_step_ms = step_ms
+                # Le client lit debug_game_speed dans CHAQUE trame et, si la
+                # valeur differe de la precedente, poste GameSpeedChangedSignal
+                # -> TimeSystem.SetTimeScale(valeur). Champ absent = 0 : sur le
+                # 1er match apres lancement, la 1re trame fait donc passer
+                # l'horloge de presentation a 0 et, comme toutes les trames
+                # suivantes valent aussi 0, plus aucun signal n'est poste :
+                # pod d'atterrissage et animations de spawn restent figes
+                # (TimeScale 0 pendant tout le match). Envoyer 1.0 = vitesse
+                # normale, et resynchronise l'horloge si elle a ete mise a 0.
+                ia.debug_game_speed = 1.0
                 for src, acts in pend:
                     byp = ia.player_input_actions.add()
                     if src.player_handle is not None:

@@ -723,6 +723,13 @@ Symptômes rapportés : la base ne « pose » pas (pas d'animation d'atterrissag
 les unités se déplacent sans animation de marche, les tirs restent figés, les
 unités à animation d'apparition sont invisibles.
 
+Toutes les unités ainsi que le QG ont des points de vie représenté par un
+barregraphe situé au dessus de l'unité de la couleur du joueur concerné 
+| Moi | allié | ennemie 1 | ennemie 2 |
+| Vert | Turquoise | Rouge | orange |
+note: un bug gelant l'animation fait que les unité alliés peuvent être invisibles
+et le QG au dessus du barregraphe
+
 **Mesure du 21/10 (1v1 et 2v2, 00:10-00:50)** : « la base ne pose pas » se
 produit sur la **première partie après un lancement**, et le QG ne se pose
 **jamais** de toute la partie (pods figés à 09:42, 08:45, 07:20… jusqu'à la fin).
@@ -1173,7 +1180,16 @@ menu en bas à droite (`≈ 3704,1446`) ouvre le même menu que `F1`. En pratiqu
   ABANDON / CONTINUER ;
 - les touches `F1`/`F3` sont à réserver aux essais **manuels**.
 
-## Animations absentes à la première partie (`--start-delay-ms` : inefficace)
+## Animations absentes à la première partie — RÉSOLU (21/10)
+
+> **Cause trouvée et corrigée côté serveur** : le client lit
+> `InputActions.debug_game_speed` (champ 4) dans **chaque** trame et, quand la
+> valeur change, poste `GameSpeedChangedSignal` → `TimeSystem.SetTimeScale`.
+> FrontEmu ne remplissait jamais ce champ (= 0) : sur la première partie, la
+> première trame faisait passer l'horloge de présentation de 1 à **0**, puis
+> toutes les trames valant 0, plus aucun signal n'était posté → horloge gelée
+> pour tout le match. Correctif : `ia.debug_game_speed = 1.0` à chaque trame
+> (voir « La cause réelle » plus bas).
 
 Symptôme signalé : les animations (atterrissage de la base, intro) ne se jouent
 pas lors de la **première** partie après le lancement du jeu, alors qu'elles
@@ -1300,6 +1316,94 @@ Note d'outillage : `Simulation.get_IsInPregameCountdown` est appelée ~40 fois
 par seconde par le HUD ; le traceur ne journalise que les changements de valeur
 (masquée sur 1 octet, le reste de `rax` étant du bruit pour un `bool`).
 
+### La cause réelle : `InputActions.debug_game_speed` (21/10)
+
+Le blocage n'était ni la scène froide, ni le préchauffage, ni les timelines :
+c'est **l'horloge de présentation** du client qui restait à `TimeScale = 0`
+pendant toute la première partie.
+
+Mesure directe (traceur `analysis/ba_tlnow.js`, lecture des champs de
+l'`IPresentationTime` porté par `TimelineSystem` en `+0x20`) :
+
+```
+ts = 0                  TimeScale
+now = 73.0606…          Now (figé)
+nowu = 180 → +1/s       NowUnmodified (avance !)
+de = 0                  Delta
+```
+
+`PresentationTime` (RVA `0x3AEBD00`, champs `+0x10` TimeScale, `+0x14` Now,
+`+0x18` NowUnmodified, `+0x1C` Delta, `+0x20` DeltaUnmodified) fait
+`Now += dt * TimeScale` et `Delta = dt * TimeScale`. À `TimeScale = 0`, **tous**
+les présentation-presenters sont figés : `CommonAnimationComponent`,
+`AudioSourceManager`, `VisualEffectManager`, `TimelineSystem`… D'où le pod qui
+ne se pose jamais (timeline d'atterrissage bloquée) et les unités invisibles
+(animations de spawn à l'échelle 0).
+
+Qui met ce 0 ? Pile d'appel au moment du `GameSpeedChangedSignal` :
+
+```
+SignalRouter.PostSignal[GameSpeedChangedSignal]
+GameServerIntegration.ProcessInputActions(InputActions, Boolean)   +0x1f1
+GameServerIntegration.ProcessUpdate
+RGameInstance.ProcessUpdate
+```
+
+Désassemblage de `GameServerIntegration.ProcessInputActions`
+(RVA `0x3E52D30`, VA `0x183E52D30`, dans la section PE `il2cpp`) :
+
+```asm
+movss xmm1, [r13 + 0x24]        ; InputActions.debug_game_speed (champ 4)
+ucomiss xmm1, [rdi + 0xfc]      ; comparé à la vitesse mémorisée
+je 0x183e52f21                  ; identique -> rien à faire
+movss [rdi + 0xfc], xmm1
+mov rcx, [rdi + 0x138]
+mov r8, TypeInfo:GameSpeedChangedSignal
+movd edx, xmm1
+call 0x1811f3e50                ; SignalRouter.PostSignal<GameSpeedChangedSignal>
+```
+
+Autrement dit : **la vitesse de jeu est pilotée par le serveur, trame par
+trame**, via ce champ (nom préfixé `debug_`, mais bien lu par le client
+Release). FrontEmu ne le remplissait pas → 0.
+
+Enchaînement exact de la première partie :
+
+| Heure | Événement | Effet |
+| --- | --- | --- |
+| +5,6 s après le clic | `Replay.Load` → `Replay.Pause` (actions du témoin) | `SetTimeScale(0)` puis `(1)` ; la vitesse mémorisée `[GameServerIntegration+0xFC]` passe à **1** |
+| `game_started` + 0,75 s | 1ʳᵉ trame `InputActions` sans `debug_game_speed` → **0** ≠ 1 | `GameSpeedChangedSignal(0)` → `SetTimeScale(0)` |
+| ensuite | toutes les trames valent 0 → comparaison égale | **plus aucun signal** : `TimeScale` reste 0 jusqu'à la fin du match |
+| fin de partie | `GameSpeedChangedSignal(0)` puis `(1)` | l'horloge repart (c'est ce qu'on voyait « tout s'anime au débrief ») |
+
+Pourquoi la 2ᵉ partie fonctionne : la vitesse mémorisée vaut déjà **0** (laissée
+par les trames de la partie précédente), donc la première trame à 0 ne produit
+aucun changement → aucun signal → `TimeScale` reste à 1 (valeur posée par le
+chargement). Le bug est donc bien un **problème de première trame**, pas de
+scène froide.
+
+Correctif (dans `front_emu.py`, boucle lockstep) :
+
+```python
+ia.debug_game_speed = 1.0     # vitesse normale, à chaque trame
+```
+
+Vérification (`analysis/ba_tscall.js` : valeur + adresse de retour de
+`TimeSystem.SetTimeScale`, échantillon de l'`IPresentationTime`) :
+
+| | avant | après |
+| --- | --- | --- |
+| `SetTimeScale` | `0` (chargement), `1`, puis **`0` isolé** à `game_started` | `0` puis `1` au chargement, **plus rien** |
+| `TimeScale` en partie | **0** en permanence | **1** en permanence |
+| `Now` / `Delta` | figés (73,06 / 0) | avancent (+1/s / 0,0166) |
+| QG | pod en l'air, modules fermés | **posé sur le pad**, modules ouverts avec les ouvriers |
+| tutoriel | figé | progresse (« Le Papillon (ANTI-GROSSE)… ») |
+
+À noter : `debug_game_speed` sert aussi au lecteur de replays (pause/×2), donc
+l'envoyer à 1.0 en partie est le comportement attendu. Le champ
+`InputActions.debug_game_time_step_ms` (champ 3) est lui aussi lu par le client
+(`/1000` → pas de temps), déjà rempli correctement par FrontEmu.
+
 ## Inventaire protobuf complet (`analysis/proto_inventory.md`)
 
 Question récurrente : « pourquoi ne pas lister **tous** les appels protobuf, pour
@@ -1408,6 +1512,8 @@ pas un artefact de section.
 
 Le jeu est installé à trois emplacements distinct et ne réagissent pas de la même
 manière.
+L'éditeur de jeu ce trouve là "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor"
+mais il ne dois servir que pour créer un nouveau build
 
 1. E:\Battle Aces (Beta)\Battle Aces (Beta) - free\
    Installation la plus fiable utilisé, elle nécessite tout de même l'utilisation

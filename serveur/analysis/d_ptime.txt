@@ -1,0 +1,34 @@
+﻿==============================================================================================================
+### Single get_Value()   (0x18085C000, taille max 0x10)
+   0x18085C000: movss xmm0, dword ptr [rcx + 0x14]     
+   0x18085C005: ret                                    
+   0x18085C006: int3                                   
+   0x18085C007: int3                                   
+   0x18085C008: int3                                   
+   0x18085C009: int3                                   
+   0x18085C00A: int3                                   
+   0x18085C00B: int3                                   
+   0x18085C00C: int3                                   
+   0x18085C00D: int3                                   
+   0x18085C00E: int3                                   
+   0x18085C00F: int3                                   
+==============================================================================================================
+### Void Update(Single)   (0x183AEBD00, taille max 0x30)
+   0x183AEBD00: movaps xmm0, xmm1                      
+   0x183AEBD03: movss dword ptr [rcx + 0x20], xmm1     
+   0x183AEBD08: mulss xmm0, dword ptr [rcx + 0x10]     
+   0x183AEBD0D: addss xmm1, dword ptr [rcx + 0x18]     
+   0x183AEBD12: movss dword ptr [rcx + 0x1c], xmm0     
+   0x183AEBD17: addss xmm0, dword ptr [rcx + 0x14]     
+   0x183AEBD1C: movss dword ptr [rcx + 0x18], xmm1     
+   0x183AEBD21: movss dword ptr [rcx + 0x14], xmm0     
+   0x183AEBD26: ret                                    
+   0x183AEBD27: int3                                   
+   0x183AEBD28: int3                                   
+   0x183AEBD29: int3                                   
+   0x183AEBD2A: int3                                   
+   0x183AEBD2B: int3                                   
+   0x183AEBD2C: int3                                   
+   0x183AEBD2D: int3                                   
+   0x183AEBD2E: int3                                   
+   0x183AEBD2F: int3                                   
