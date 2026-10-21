@@ -4,7 +4,9 @@ Sous-commandes :
 
     python autotest.py shot  out.png            capture l'ecran
     python autotest.py click X Y                clic gauche (coordonnees ecran)
+    python autotest.py rclick X Y               clic droit
     python autotest.py dclick X Y               double-clic
+    python autotest.py drag X1 Y1 X2 Y2 [sec]   glisser-deposer (bouton gauche)
     python autotest.py move  X Y                deplace la souris
     python autotest.py key   F1|ESC|ENTER|...   frappe une touche
     python autotest.py keys  F1,F3              sequence (relache entre chaque)
@@ -100,6 +102,25 @@ def click(x, y, button="left"):
     time.sleep(0.08)
     _send(_mouse(up))
     time.sleep(0.25)
+
+
+def drag(x1, y1, x2, y2, duration=0.6, steps=24):
+    """Glisser-deposer au bouton gauche, avec mouvements intermediaires.
+
+    Unity ignore un simple saut de curseur entre down et up : il faut
+    plusieurs evenements de mouvement pour que le drag soit reconnu.
+    """
+    x1, y1, x2, y2 = int(x1), int(y1), int(x2), int(y2)
+    move(x1, y1)
+    _send(_mouse(MOUSEEVENTF_LEFTDOWN))
+    time.sleep(0.15)
+    for i in range(1, steps + 1):
+        t = i / steps
+        user32.SetCursorPos(int(x1 + (x2 - x1) * t), int(y1 + (y2 - y1) * t))
+        time.sleep(duration / steps)
+    time.sleep(0.2)
+    _send(_mouse(MOUSEEVENTF_LEFTUP))
+    time.sleep(0.4)
 
 
 VK = {
@@ -239,8 +260,15 @@ def main():
     if cmd == "click":
         click(int(sys.argv[2]), int(sys.argv[3]))
         return 0
+    if cmd == "rclick":
+        click(int(sys.argv[2]), int(sys.argv[3]), button="right")
+        return 0
     if cmd == "dclick":
         click(int(sys.argv[2]), int(sys.argv[3]))
+        return 0
+    if cmd == "drag":
+        dur = float(sys.argv[6]) if len(sys.argv) > 6 else 0.6
+        drag(int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), dur)
         return 0
     if cmd == "move":
         move(int(sys.argv[2]), int(sys.argv[3]))

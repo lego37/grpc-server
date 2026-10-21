@@ -1917,6 +1917,13 @@ def prepare_lobby_game_data(cfg, lb):
     renvoie dans connect_request) : chaque joueur joue donc bien son camp.
     Le deck de chaque joueur vient de son action ready_to_start/start_game ;
     a defaut on garde celui du temoin (un deck valide de ce build).
+
+    Le joueur va sur l'armee de son `role_slot`, pas sur celle de son ordre
+    d'arrivee : les armees du temoin alternent les camps (0/2 = alliance 0,
+    1/3 = alliance 1) et portent les points de depart de la carte. Sans ce
+    mapping, un echange de slots dans le salon (glisser-deposer) reste
+    visible dans l'UI mais la partie demarre avec les equipes de l'ordre
+    d'arrivee.
     """
     req = mk("game_pb.CreateGameRequest")
     req.game_mode = lb.state.game_mode
@@ -1930,11 +1937,36 @@ def prepare_lobby_game_data(cfg, lb):
     if n > len(gc.armies):
         log("    !! salon : %d joueur(s) mais seulement %d armee(s) dans le "
             "temoin" % (n, len(gc.armies)))
-    for i, p in enumerate(lb.peers):
-        if i >= len(gc.armies):
-            break
-        a = gc.armies[i]
+    # role_slot -> (connexion, steam_id, nom). Les slots sont uniques
+    # (update_member echange les occupants) ; un slot absent ou invalide est
+    # place sur le premier slot libre pour ne jamais perdre un joueur.
+    membres = {m.player_handle.player_handle.steam_id: m
+               for m in lb.state.members}
+    par_slot = {}
+    sans_slot = []
+    for p in lb.peers:
         sid, name = peer_identity(cfg, p)
+        m = membres.get(sid)
+        slot = m.role_slot if m is not None else -1
+        if 0 <= slot < len(gc.armies) and slot not in par_slot:
+            par_slot[slot] = (p, sid, name)
+        else:
+            sans_slot.append((p, sid, name))
+    for slot in range(len(gc.armies)):
+        if slot not in par_slot and sans_slot:
+            p, sid, name = sans_slot.pop(0)
+            par_slot[slot] = (p, sid, name)
+            log("    (salon : %r sans slot valide -> armee %d par defaut)"
+                % (name, slot))
+    if sans_slot:
+        log("    !! salon : %d joueur(s) sans armee disponible (%s)" %
+            (len(sans_slot), ", ".join(x[2] for x in sans_slot)))
+    # armees dans l'ordre du temoin (donc de la carte), joueurs dans l'ordre
+    # de leur slot
+    for i in sorted(par_slot):
+        p, sid, name = par_slot[i]
+        a = gc.armies[i]
+        m = membres.get(sid)
         del a.players[:]                     # ni joueur du temoin ni IA
         pg = a.players.add()
         pg.player_handle_with_name.player_handle.steam_id = sid
@@ -1942,8 +1974,10 @@ def prepare_lobby_game_data(cfg, lb):
         d = lb.decks.get(p)
         if d is not None and len(d.units):
             a.deck.CopyFrom(d)
-        log("    armee %d : army_id=%d alliance_id=%d -> %r (%d), deck=%s" %
-            (i, a.army_id, a.alliance_id, name, sid,
+        log("    armee %d (slot %s) : army_id=%d alliance_id=%d -> %r (%d), "
+            "deck=%s" %
+            (i, m.role_slot if m is not None else "?",
+             a.army_id, a.alliance_id, name, sid,
              "%d unites" % len(a.deck.units) if len(a.deck.units)
              else "celui du temoin"))
     if n < len(gc.armies):
@@ -2381,7 +2415,10 @@ def process_front(msg, cfg, peer):
                 # deux joueurs. Le client envoie cette action depuis l'ecran du
                 # salon ; sans traitement, l'UI change mais l'etat serveur
                 # reste sur l'ancienne disposition (et le GameData part avec
-                # les mauvais camps).
+                # les mauvais camps). `role_slot` est le slot CIBLE et
+                # `swap_with_player` l'occupant a echanger : ne pas affecter
+                # role_slot avant l'echange, sinon les deux membres se
+                # retrouvent sur le meme slot.
                 d = a.update_member
                 sid = d.player_to_change.player_handle.steam_id
                 i = member_index_by_steam_id(lb, sid)
@@ -2389,8 +2426,7 @@ def process_front(msg, cfg, peer):
                     m = lb.state.members[i]
                     if d.HasField("role"):
                         m.lobby_role = d.role
-                    if d.HasField("role_slot"):
-                        m.role_slot = d.role_slot
+                    swapped = False
                     if d.HasField("swap_with_player"):
                         j = member_index_by_steam_id(
                             lb, d.swap_with_player.player_handle.steam_id)
@@ -2400,6 +2436,18 @@ def process_front(msg, cfg, peer):
                                                             m.role_slot)
                             m.lobby_role, other.lobby_role = (other.lobby_role,
                                                               m.lobby_role)
+                            swapped = True
+                    if d.HasField("role_slot") and not swapped:
+                        # Le client envoie le slot cible ; si un autre membre
+                        # l'occupe deja, on l'echange pour ne jamais avoir
+                        # deux membres sur le meme slot (l'UI 2v2 perdait
+                        # l'hote quand le drag-and-drop envoyait role_slot=1
+                        # ET swap_with_player=Invite1 deja en slot 1).
+                        for k, other in enumerate(lb.state.members):
+                            if k != i and other.role_slot == d.role_slot:
+                                other.role_slot = m.role_slot
+                                break
+                        m.role_slot = d.role_slot
                     refresh_host_flags(lb)
                     log("    update_member : %r role=%s slot=%d%s" %
                         (m.player_handle.player_name, m.lobby_role,

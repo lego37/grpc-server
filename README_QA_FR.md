@@ -613,6 +613,24 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   un lancement frais** avec le serveur courant ; captures
   `shot_cold_1v1_game2.png` (QG posé) et `shot_cold_1v1_result.png`.
 
+### 21/10/2026 — échange de slots 2v2 répercuté sur le GameData
+
+- constat (18:47) : après le drag de l'hôte vers le slot 1, le salon affiche
+  bien Équipe 1 = Invite1 + Invite2 / Équipe 2 = lego37 + Invite3, mais le
+  GameData servi reste celui du témoin (`lego37 + Invite2` contre
+  `Invite1 + Invite3`) ; les dumps 03 et 04 (18:47:08) sont identiques ;
+- cause : `prepare_lobby_game_data` affectait les joueurs aux armées dans
+  l'ordre d'arrivée (`lb.peers`), alors que l'armée `i` porte l'alliance
+  `i % 2` et le point de départ de la carte ;
+- correctif : affectation par `role_slot` (repli sur le premier slot libre si
+  le slot est absent ou en double), journal `armee i (slot s) : army_id=...` ;
+- tests : `smoke_lobby_capacity.py` étape 5b (2v2, 4 clients gRPC) ->
+  armées `[B, A, C, D]`, alliances `[0, 1, 0, 1]`, puis échange inverse ;
+  `smoke_lobby_actions.py` étape 2c (1v1) -> `[invité (slot 0), hôte (slot 1)]` ;
+- restant à valider en UI : le serveur 10148 (PID 11888, démarré à 18:30)
+  tourne encore avec le code d'avant le correctif ; il doit être redémarré
+  pour vérifier à l'écran l'équipe et le point de départ d'un 2v2 4/4.
+
 ---
 
 ## 7. Outils
@@ -636,9 +654,10 @@ attendue (table `REPONSES`).
 
 `serveur/frontemu/smoke_lobby_capacity.py` : test des limites de salon
 (1v1 = 2 joueurs, 2v2 = 4), promotion de l'hôte, dissolution et garde
-`change_mode`. Serveur interne sur le port 10196, 8 workers (5 flux
-`FrontConnection` ouverts en parallèle), journal dédié
-`smoke_lobby_capacity.log` :
+`change_mode`, plus l'échange de slots en 2v2 (les armées du GameData suivent
+`role_slot` : `[B, A, C, D]`, alliances `[0, 1, 0, 1]`). Serveur interne sur le
+port 10196, 8 workers (5 flux `FrontConnection` ouverts en parallèle), journal
+dédié `smoke_lobby_capacity.log` :
 
 ```bat
 python serveur\frontemu\smoke_lobby_capacity.py

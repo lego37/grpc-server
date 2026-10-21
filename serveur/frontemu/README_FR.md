@@ -19,7 +19,7 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 | `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (patch Frida, voir « Replays ») |
 | `replay_patch.mjs` | patch Frida du replay (exécuté **depuis le dépôt**, chemins relatifs) |
 | `analysis\ba_exc.js` + `analysis\frida_run.mjs` | trace des **exceptions** (`frida_exc.log`) : type, message, pile managed + pile native. Lancement : `node analysis\frida_run.mjs analysis\ba_exc.js` |
-| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
+| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `rclick X Y`, `drag X1 Y1 X2 Y2`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
 | `analysis\resolve.py` | RVA → méthode (symbole le plus proche dans `names_index.tsv`) |
 | `analysis\proto_inventory.md` | **inventaire complet du protocole** (généré) : chaque champ des enveloppes, traité ou non, et la réponse émise |
 | `analysis\ports_probe.py` | relève les ports réellement ouverts par le jeu (`--watch 300`) |
@@ -172,8 +172,10 @@ Détails importants :
 - **identités distinctes** : deux instances qui annoncent le même `steam_id`
   (même émulateur Steam) reçoivent du serveur `id+1` / `« nom (2) »`, sinon
   les deux clients se croiraient joueur 1 (un seul camp joue) ;
-- **GameData** : le témoin (replay) sert de gabarit ; chaque armée reçoit le
-  `PlayerHandle` du login d'un joueur et le deck envoyé dans `ready_to_start` ;
+- **GameData** : le témoin (replay) sert de gabarit ; l'armée `i` reçoit le
+  joueur de `role_slot == i` (armées 0/2 = alliance 0, 1/3 = alliance 1) avec
+  le deck envoyé dans `ready_to_start`. Un échange de slots dans le salon se
+  retrouve donc dans la partie : même équipe **et** même point de départ ;
 - **démarrage** : `GameRoom.expected_humans` empêche la simulation de partir
   tant que le 2e joueur n'est pas connecté au service de partie.
 
@@ -205,6 +207,23 @@ le même clic est refusé proprement.
 Tests : `smoke_lobby_capacity.py` (capacités, promotion, dissolution, garde)
 et `smoke_custom_guest.py --count 3 --mode 2` (invités gRPC ; pas de canal
 partie, donc armées inactives).
+
+### Échange de slots 2v2 : équipes dans la partie (21/10)
+
+Le glisser-déposer de l'UI envoie
+`update_member { player_to_change, role_slot, swap_with_player }`. Le serveur
+échange les deux `role_slot` **sans** affecter le slot cible avant l'échange
+(sinon les deux membres se retrouvent sur le même slot et l'hôte disparaît de
+l'UI), puis `prepare_lobby_game_data` place chaque joueur sur l'armée de son
+slot — pas dans l'ordre d'arrivée. C'est indispensable : l'armée `i` du témoin
+porte l'alliance `i % 2` et le point de départ de la carte. Avant le
+correctif, le salon affichait la nouvelle équipe mais la partie démarrait avec
+les camps de l'ordre d'arrivée (GameData identique avant/après le swap).
+
+Vérifié hors jeu par `smoke_lobby_capacity.py` étape 5b (4 clients gRPC 2v2 :
+échange hôte<->B -> armées `[B, A, C, D]`, alliances `[0, 1, 0, 1]`, puis
+échange inverse) et `smoke_lobby_actions.py` étape 2c (1v1 : armées
+`[invité (slot 0), hôte (slot 1)]`).
 
 ## Matchmaking / IA (1vAI)
 
@@ -1189,7 +1208,12 @@ Côté automatisation, `analysis/autotest.py` fournit exactement ça :
 ```bat
 python analysis\autotest.py keys F1,F3          rem 0,12 s d'appui, 0,6 s entre les deux
 python analysis\autotest.py keys F1,F3 0.2 1.5  rem appui 0,2 s / pause 1,5 s
+python analysis\autotest.py rclick X Y          rem clic droit
+python analysis\autotest.py drag X1 Y1 X2 Y2    rem glisser-deposer (0,6 s)
 ```
+
+`drag` envoie 24 mouvements intermédiaires : Unity ne reconnaît pas un
+`down`/`up` sans mouvement entre les deux.
 
 Les touches sont envoyées en **scan code** (`MapVirtualKeyW` + `KEYEVENTF_SCANCODE`)
 et non en code virtuel seul. Limite mesurée le 20/10 : **le jeu ignore les

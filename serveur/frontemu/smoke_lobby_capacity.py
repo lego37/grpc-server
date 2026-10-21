@@ -58,6 +58,20 @@ def changer_mode(c, mode):
                       quoi="update_lobby_state_response (change_mode)")
 
 
+def echanger_slots(c, sid, nom, autre_sid, autre_nom, slot):
+    """update_member { role_slot, swap_with_player }, comme le drag de l'UI."""
+    m = front_pb_pb2.FrontServerConsumer()
+    a = m.update_lobby_state_request.update_actions.add()
+    a.update_member.player_to_change.CopyFrom(fe.ph_with_name(sid, nom))
+    a.update_member.role_slot = slot
+    a.update_member.swap_with_player.CopyFrom(
+        fe.ph_with_name(autre_sid, autre_nom))
+    c.send(m)
+    r = c.wait_for(lambda x: x.HasField("update_lobby_state_response"),
+                   quoi="update_lobby_state_response (update_member)")
+    return r.update_lobby_state_response.current_state.lobby_state
+
+
 def membres(ls):
     return [(m.player_handle.player_name,
              m.player_handle.player_handle.steam_id,
@@ -197,6 +211,34 @@ def main():
             "le 5e joueur est entre dans le salon 2v2 (%d membres)" % len(lse.members)
         assert lse.host_handle.player_handle.steam_id == ids["E"]
         print("OK  2v2 plafonne a 4 ; E a cree son propre salon")
+
+        print("\n--- 5b. 2v2 : le GameData suit les slots echanges")
+        if a.externe:
+            print("    (ignore en --externe : le GameData vit dans le serveur)")
+        else:
+            A.drain()
+            ls = echanger_slots(A, ids["A"], "A", ids["B"], "B", 1)
+            slots = {n: s for (n, _i, s, _h) in membres(ls)}
+            print("    slots apres echange hote<->B : %s" % slots)
+            assert slots == {"A": 1, "B": 0, "C": 2, "D": 3}, slots
+            lb = next(lb for lb in fe.LOBBIES.values()
+                      if lb.state.game_mode == 2 and len(lb.peers) == 4)
+            assert fe.prepare_lobby_game_data(fe.CFG, lb), "GameData non prepare"
+            armees = fe.CFG.game_data.game_config.armies
+            assert len(armees) == 4, len(armees)
+            servis = [(x.players[0].player_handle_with_name.player_name,
+                       x.players[0].player_handle_with_name.player_handle.steam_id,
+                       x.alliance_id) for x in armees]
+            print("    armees servies : %s" % servis)
+            attendu = [ids["B"], ids["A"], ids["C"], ids["D"]]
+            assert [x[1] for x in servis] == attendu, (servis, attendu)
+            assert [x[2] for x in servis] == [0, 1, 0, 1], servis
+            print("OK  armees 0/2 = alliance 0 (B, C), 1/3 = alliance 1 (A, D)")
+            A.drain()
+            ls = echanger_slots(A, ids["A"], "A", ids["B"], "B", 0)
+            slots = {n: s for (n, _i, s, _h) in membres(ls)}
+            assert slots == {"A": 0, "B": 1, "C": 2, "D": 3}, slots
+            print("OK  echange inverse : slots restaures %s" % slots)
 
         print("\n--- 6. change_mode 1v1 avec 3-4 joueurs : refuse")
         A.drain()

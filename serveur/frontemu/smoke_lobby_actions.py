@@ -115,6 +115,40 @@ def main():
 
         A.drain()
         B.drain()
+        print("\n--- 2b. update_member avec swap_with_player (drag UI)")
+        r = action(A, "update_member",
+                   player_to_change=fe.ph_with_name(ida, "Hote"),
+                   role_slot=1,
+                   swap_with_player=fe.ph_with_name(idb, "Invite"))
+        ls = r.update_lobby_state_response.current_state.lobby_state
+        mh = membre(ls, ida)
+        mi = membre(ls, idb)
+        assert mh is not None and mi is not None
+        assert mh.role_slot == 1, mh.role_slot
+        assert mi.role_slot == 0, mi.role_slot
+        slots = [m.role_slot for m in ls.members]
+        assert len(slots) == len(set(slots)), slots
+        print("OK  echange hote<->invite : slots %s" % slots)
+
+        # le GameData doit suivre les slots : armee 0/2 = alliance 0,
+        # armee 1/3 = alliance 1. L'ancien code servait l'ordre d'arrivee.
+        print("\n--- 2c. GameData servi apres le swap (armees par slot)")
+        if a.externe:
+            print("    (ignore en --externe : le GameData vit dans le serveur)")
+        else:
+            lb = next(iter(fe.LOBBIES.values()))
+            assert fe.prepare_lobby_game_data(fe.CFG, lb), "GameData non prepare"
+            armees = fe.CFG.game_data.game_config.armies[:2]
+            ids = [a.players[0].player_handle_with_name.player_handle.steam_id
+                   for a in armees]
+            noms = [a.players[0].player_handle_with_name.player_name
+                    for a in armees]
+            assert ids == [idb, ida], (ids,
+                                       "attendu [invite(slot 0), hote(slot 1)]")
+            print("OK  armees par slot : %s -> %s" % (noms, ids))
+
+        A.drain()
+        B.drain()
         print("\n--- 3. un non-hote ne peut pas exclure")
         B.drain()
         action(B, "kick_member", player_handle=fe.ph_with_name(ida, "Hote"))
