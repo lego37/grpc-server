@@ -297,6 +297,9 @@ Garde `change_mode` : le serveur refuse un mode dont la capacité est inférieur
 au nombre de joueurs déjà présents (un 2v2 à 3-4 joueurs ne peut pas passer en
 1v1). Sans cette garde, le salon devenait un « 1v1 » à 3 joueurs avec un
 GameData incohérent. Le changement reste autorisé à 2 joueurs (1v1 complet).
+Ce garde n'est actif que dans un processus FrontEmu **relancé** après la
+modification : un serveur démarré avant le correctif accepte le mode invalide
+et le client plante (voir l'incident de la passe UI ci-dessous).
 
 Groupe (`party`) : le serveur suit désormais les groupes formés par les
 invitations acceptées (`PARTIES` / `PARTY_OF`). `disband_party_notification`
@@ -341,6 +344,17 @@ l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
   départ de l'hôte -> promotion du joueur restant, dernier joueur ->
   dissolution + `DISBANDED`, et `change_mode` 1v1 refusé à 4 puis 3 joueurs,
   autorisé à 2 ;
+- **fait** : garde `change_mode` **dans l'UI** : salon 2v2 4/4 (hôte UI +
+  3 invités gRPC), clic sur 1v1 -> refus serveur (`change_mode refuse : 4
+  joueur(s) pour un mode a 2 place(s)`), l'écran reste en 2v2 avec les 4
+  membres, sans « ERREUR INATTENDUE » ; le passage 1v1 -> 2v2 à 1 joueur est
+  accepté ;
+- **incident corrigé par redémarrage** : le premier essai utilisait le
+  serveur 10148 démarré avant l'ajout du garde ; il a accepté 1v1 avec 4
+  membres, et le client a levé `ArgumentOutOfRangeException: Lobby player
+  Invite2 has role slot 2 with only 2 available slots` -> « ERREUR
+  INATTENDUE ». Toujours redémarrer FrontEmu après une modification de
+  `front_emu.py` ;
 - **fait** : `smoke_party.py` (3 clients gRPC) : groupe de 2 puis de 3
   (la réponse d'acceptation contient tous les membres), dissolution explicite
   par le chef -> `party_disbanded_notification` aux autres membres, et
@@ -350,16 +364,13 @@ Reste à faire :
 
 1. test en UI avec **deux vrais clients** (bloqué par le mutex mono-instance
    Unity sur un seul PC ; à faire sur deux machines) ;
-2. vérifier **dans l'UI** le passage 2v2 -> 1v1 avec 3-4 joueurs : le serveur
-   le refuse déjà, mais l'écran doit refléter le mode inchangé (le menu
-   déroulant peut afficher 1v1 jusqu'à la réponse serveur) ;
-3. **partiellement fait** : 2v2 à 4 joueurs avec 3 invités gRPC (armées
+2. **partiellement fait** : 2v2 à 4 joueurs avec 3 invités gRPC (armées
    inactives) ; reste à faire avec **4 vrais clients UI** sur deux machines
    pour valider les armées des quatre joueurs ;
-4. tester **dans l'UI** (deux vrais clients) la dissolution d'un groupe et la
+3. tester **dans l'UI** (deux vrais clients) la dissolution d'un groupe et la
    déconnexion du chef : le serveur envoie désormais
    `party_disbanded_notification`, vérifier que l'écran de groupe se vide ;
-5. si les entitlements deviennent testables, accorder des cosmétiques côté
+4. si les entitlements deviennent testables, accorder des cosmétiques côté
    serveur et tester ÉQUIPER + `save_cosmetic_loadout_request` (aujourd'hui
    aucun item autre que l'équipé par défaut n'est possédé).
 
@@ -557,6 +568,23 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   code 0, log `migrate_6000_6_7f1.log`, aucune erreur de compilation/shader ;
 - aucun prefab ni asset du jeu dans le projet : la consigne de non-conversion
   des prefabs reste à exercer sur un vrai projet.
+
+### 21/10/2026 — garde `change_mode` en UI et serveur stale
+
+- salon 2v2 4/4 (hôte UI lego37 + Invite1/2/3 gRPC) ; clic sur 1v1 ;
+- premier essai : serveur 10148 PID 2236 démarré à 16:22:51, **avant** le
+  garde (`front_emu.py` modifié à 17:10:12, commit `f342dc8`) ; le serveur a
+  accepté `MODE_1V1` avec 4 membres ; `Player.log` :
+  `ArgumentOutOfRangeException: Lobby player Invite2 has role slot 2 with only
+  2 available slots` -> « ERREUR INATTENDUE » et retour menu ;
+- redémarrage du serveur (PID 16284, 18:01:32, code courant), relance du jeu,
+  salon 2v2 4/4 recréé ; clic 1v1 à 18:03:30 -> `change_mode refuse : 4
+  joueur(s) pour un mode a 2 place(s)` ; l'UI reste en 2v2 avec 4 membres,
+  aucun écran d'erreur ;
+- preuves locales : `serveur/analysis/change_mode_guard_4p_20261021.txt`
+  (échec) et `change_mode_guard_4p_OK_20261021.txt` (succès), captures
+  `shot_guard_new_full.png` / `shot_guard_new_1v1.png` ;
+- leçon : redémarrer FrontEmu après chaque modification de `front_emu.py`.
 
 ---
 
