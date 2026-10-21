@@ -273,9 +273,10 @@ piste `daily_login_rewards_track` n'est donc plus nécessaire pour ce symptôme.
   du feu (0/1 victoire, abandon non compté) -> Contrats (vides, EXP 0) ->
   Sentier de la guerre (paliers verrouillés) -> menu. Quatre CONTINUER.
 - Clavier : F1 **clavier** ignoré (SendInput) ; le bouton F1 à l'écran ouvre
-  le menu ; dans la session 2v2 le bouton s'appelle QUITTER (et non ABANDON)
-  et ramène au menu après confirmation. Le hint « Barre d'espace » n'est pas
-  testé (même limitation clavier).
+  le menu. En **1v1** : OPTIONS / ABANDON / QUITTER ; ABANDON termine la
+  partie et affiche le résultat. En **2v2** : OPTIONS / REDÉMARRER / QUITTER ;
+  QUITTER ramène au menu après confirmation, sans résultat. Le hint
+  « Barre d'espace » n'est pas testé (même limitation clavier).
 
 ---
 
@@ -336,6 +337,12 @@ l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
   chargement, QG/timer/ressources ; les armées des invités restent inactives
   (pas de canal partie) ; sortie F1 -> QUITTER -> OUI -> menu, sans écran de
   résultat (le chemin ABANDON de la partie 1v1 affichait un résultat) ;
+- **fait (21/10, lancement frais)** : 1re partie 1v1 avec le serveur
+  courant (PID 16284) : chargement, QG posé, timer 09:23 -> 09:00,
+  ressources 1277/750 ; le correctif `debug_game_speed` tient sur la
+  **première partie après un lancement frais** ; F1 1v1 = OPTIONS / ABANDON /
+  QUITTER, ABANDON -> résultat (victoire de l'adversaire,
+  `winning_alliance_id: 1`, frame 1688) -> CONTINUER -> menu ;
 - **fait** : changement de mode 1v1 -> 2v2 dans l'UI (2 slots par équipe) ;
 - **fait** : quitter le salon -> `leave_lobby` + `lobby_closed_notification
   DISBANDED` + retour menu ;
@@ -589,6 +596,22 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   (échec) et `change_mode_guard_4p_OK_20261021.txt` (succès), captures
   `shot_guard_new_full.png` / `shot_guard_new_1v1.png` ;
 - leçon : redémarrer FrontEmu après chaque modification de `front_emu.py`.
+
+### 21/10/2026 — 1re partie 1v1 à froid avec le serveur courant
+
+- client relancé à 18:01:49 (SmartSteamLoader), serveur 10148 PID 16284
+  (18:01:32, code courant avec le garde `change_mode`) ;
+- partie personnalisée 1v1 avec un invité gRPC (`--count 1 --mode 1`) :
+  chargement, QG posé, timer 09:23 -> 09:00, ressources 1277/750 ;
+- F1 1v1 : OPTIONS / ABANDON / QUITTER ; ABANDON -> `end_of_game_request`
+  à 18:14:14 (`winning_alliance_id: 1`, frame 1688, mode=1) -> écran
+  « RÉSULTAT DE LA PARTIE / 1v1 / lego37 CONTRE Invite (2) » -> CONTINUER ->
+  menu ;
+- différence 2v2 : F1 = OPTIONS / REDÉMARRER / QUITTER ; QUITTER ->
+  confirmation RETOUR AU MENU PRINCIPAL -> OUI -> menu, sans résultat ;
+- le correctif `debug_game_speed` tient donc sur la **première partie après
+  un lancement frais** avec le serveur courant ; captures
+  `shot_cold_1v1_game2.png` (QG posé) et `shot_cold_1v1_result.png`.
 
 ---
 
