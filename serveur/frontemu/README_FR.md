@@ -1540,8 +1540,6 @@ pas un artefact de section.
 
 Le jeu est installé à trois emplacements distinct et ne réagissent pas de la même
 manière.
-L'éditeur de jeu ce trouve là "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor"
-mais il ne dois servir que pour créer un nouveau build
 
 1. E:\Battle Aces (Beta)\Battle Aces (Beta) - free\
    Installation la plus fiable utilisé, elle nécessite tout de même l'utilisation
@@ -1553,3 +1551,13 @@ mais il ne dois servir que pour créer un nouveau build
    Installation qui ne nécessite pas d'émulateur pour démarrer, mais pose un
    problème à la connexion, peut-être causé par le fait que l'installation
    possède deux fichiers de plus que le précèdent
+
+L'éditeur de jeu ce trouve là "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor"
+mais il ne dois servir que pour créer un nouveau build
+D'autre éditeurs ont été trouvé sur D: et il a été confirmé via unity hub que les 
+dépendances ont été installé "D:\Program Files\Unity\Hub\Editor"
+
+   ### Les replay, une autre source d’analyse ###
+Il a été noté que l’utilisation de replay archivé pour comparer une situation c’est avéré fructueux à chaque reprise maintenant que le jeu peu jouer les replay
+Les replay archivé ne doivent pas être déplacé ou modifier, il sera préférable d’en faire une copie dans l’espace de travail
+Les replay archivé du build 37822 sont stocké 
