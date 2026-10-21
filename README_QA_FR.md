@@ -152,9 +152,11 @@ Le message fait ~9 Ko binaires (≈ 88 Ko en texte). Champs présents :
 Points à traiter / à tester :
 
 1. **`daily_login_rewards_track` quasi vide** : `config.id = 1` mais
-   `items = []`, `state.key = {}`, pas de `unix_time_seconds`. C'est la piste
-   la plus sérieuse pour le **menu flou** persistant (un panneau de récompense
-   quotidienne ouvert sans contenu). À tester en remplissant la piste.
+   `items = []`, `state.key = {}`, pas de `unix_time_seconds`. Piste testée
+   pour le « menu flou » : le flou observé est en fait l'effet de focus des
+   cartes (survolée nette, autres floues), pas un panneau de récompense
+   bloqué. La piste reste à remplir pour tester l'écran de récompense
+   quotidienne, mais n'est plus liée au flou.
 2. **`cosmetic_loadout` vide** (0 octet) dans `login_response` **et**
    `profile_data`. Les skins par défaut s'affichent, mais l'écran cosmétique
    peut ne pas refléter le loadout sauvegardé. La réponse à
@@ -193,28 +195,75 @@ Colonnes : menu, action, attendu, observé, anomalie.
 
 | # | menu / écran | action | attendu | état |
 |---|--------------|--------|---------|------|
-| 1 | Menu principal | clic 1V1 | file puis partie | OK (sessions 100/102) |
+| 1 | Menu principal | clic 1V1 | file puis partie | OK (sessions 100/102 + passe UI) |
 | 2 | Menu principal | clic 2V2 | file 4 armées | OK |
 | 3 | Menu principal | clic 2VIA | partie vs IA | OK |
 | 4 | Menu principal | clic Partie personnalisée | salon | OK |
-| 5 | Menu principal | OPTIONS | panneau, retour | à tester |
-| 6 | Menu principal | ACENET / INFOS RANGS / CONTRATS | panneaux | à tester |
-| 7 | Menu principal | SAISON 0 / DECK / COSMÉTIQUES / AMIS | panneaux | à tester |
-| 8 | Menu principal | double-clic rapide sur un mode | pas de double file | à tester |
+| 5 | Menu principal | OPTIONS | panneau, retour | OK : 4 onglets + FERMER |
+| 6 | Menu principal | ACENET / INFOS RANGS / CONTRATS | panneaux | ACENET inerte ; INFOS OK ; CONTRATS vide |
+| 7 | Menu principal | SAISON 0 / DECK / COSMÉTIQUES / AMIS | panneaux | SAISON 0 OK (0 XP, verrous) ; DECK OK ; COSM OK (filtre HS) ; AMIS vide |
+| 8 | Menu principal | double-clic rapide sur un mode | pas de double file | OK : un seul `join_matchmaking_queue` |
 | 9 | File d'attente | annuler | retour menu, file vidée | OK (leave_matchmaking) |
-| 10 | Salon perso | prêt / départ | partie commune | OK (gRPC) ; à refaire en UI |
+| 10 | Salon perso | prêt / départ | partie commune | OK hôte UI + invité gRPC (invité sans canal partie) |
 | 11 | Salon perso | quitter | `lobby_closed_notification` | OK |
-| 12 | Salon perso | changer de mode | état salon | à tester |
-| 13 | Salon perso | exclure un joueur | `KICKED` + sortie | **implémenté, à tester** |
-| 14 | Salon perso | transférer l'hôte | `is_host` recalculé | **implémenté, à tester** |
-| 15 | Salon perso | changer de slot / équipe | `update_member` | **implémenté, à tester** |
-| 16 | Après partie | retour menu | pas de flou | **anomalie connue** |
-| 17 | Après partie | enchaîner une 2e partie | départ normal | OK depuis le correctif |
+| 12 | Salon perso | changer de mode | état salon | OK UI 1v1 -> 2v2 |
+| 13 | Salon perso | exclure un joueur | `KICKED` + sortie | OK gRPC ; UI 2 machines à faire |
+| 14 | Salon perso | transférer l'hôte | `is_host` recalculé | OK gRPC ; UI 2 machines à faire |
+| 15 | Salon perso | changer de slot / équipe | `update_member` | OK gRPC ; UI 2 machines à faire |
+| 16 | Après partie | retour menu | pas de flou | OK : cartes floues hors survol = effet de focus, pas un bug |
+| 17 | Après partie | enchaîner une 2e partie | départ normal | OK |
+| 18 | Deck | sauvegarder | `save_deck_response save_ok` | OK |
+| 19 | Deck | charger | deck local | OK (télémétrie LOAD_SAVED, pas de requête serveur) |
+| 20 | Après partie | écrans de récompense | résultat -> Baptême -> Contrats -> Saison -> menu | OK, 4 CONTINUER ; pistes vides |
 
-L'anomalie « menu flou » est décrite dans le README technique (section
-« Symptôme annexe observé »). Piste : panneau de récompense quotidienne /
-progression dont le contenu n'est pas rendu. À reproduire avec la piste
-`daily_login_rewards_track` remplie.
+Le « flou » observé sur les cartes 2vIA/2v2/1v1 est l'effet de focus : la carte
+survolée est nette, les autres floues ; les libellés restent nets. Aucun flou
+persistant reproduit après OPTIONS, salon perso, partie ou redémarrage. La
+piste `daily_login_rewards_track` n'est donc plus nécessaire pour ce symptôme.
+
+### 2.1 Détail de la passe UI (21/10/2026)
+
+- Menu principal net ; profil `lego37`, MMR 1500 ; cartes en focus au survol.
+- OPTIONS : AUDIO, JOUABILITÉ, RACCOURCIS, GÉNÉRAL ; GRAPHISMES =
+  Intermédiaire, 3840x2160, SMAA, scaling simple 100 %, VSync 100 %. Aucun
+  réglage modifié.
+- INFOS RANGS : panneau des seuils (FER -> ACE DES ACES), pas de surbrillance
+  du rang courant (MMR 1500 = BRONZE) ; à améliorer.
+- CONTRATS : « 0 actif(s) / 0 terminé(s) », « Aucun contrat à afficher. » ;
+  quotidien et saisonnier vides (données serveur absentes).
+- SAISON 0 : « SENTIER DE LA GUERRE », 0/1000 EXP, paliers verrouillés ; le
+  serveur sert `bp_xp=0` par défaut (pas de désynchro : utiliser `--bp-xp`
+  pour tester un autre niveau).
+- DECK : 8 unités, Q/Z/E/R ; sauvegarde -> confirmation d'écrasement ->
+  `save_deck_request` -> `save_deck_response { save_ok: true }` ; chargement
+  local (télémétrie `LOAD_SAVED`), pas de requête serveur attendue.
+- COSMÉTIQUES : 9 catégories OK (matrice, base, ouvrier, coup de grâce,
+  camouflage, avatar, bannière, emotes, tag) ; liste et aperçu changent.
+  **Anomalie filtre** : le menu « Tout / En votre possession / Pas en votre
+  possession » s'ouvre mais le choix ne s'applique pas ; le clic ferme le menu
+  et sélectionne l'item de liste situé dessous ; « Tout » reste coché.
+  Les items autres que l'équipé par défaut ne sont pas possédés (pas
+  d'entitlements) : ÉQUIPER ne fait rien et n'envoie pas
+  `save_cosmetic_loadout_request`. Le panneau est navigable, l'équipement
+  n'est pas testable sans entitlements.
+- AMIS : « 0 en jeu / 0 en ligne », liste vide, modale INVITER -> « Aucun ami
+  en jeu. » (émulateur Steam sans amis). Pas de crash.
+- PARTIE PERSONNALISÉE : création 1v1 -> `create_lobby_request` ; mode 2v2 ->
+  `change_mode`, 2 slots par équipe ; INVITER -> modale vide ; QUITTER ->
+  `leave_lobby`, `lobby_closed_notification DISBANDED`, retour menu.
+- Test hôte UI + invité gRPC (`smoke_custom_guest.py`) : l'invité rejoint le
+  salon (2 membres), se déclare prêt ; l'UI affiche l'invité en Équipe 2 et
+  active LANCER UNE PARTIE ; départ -> GameData 1v1 (2 armées), chargement,
+  QG posé, timer et ressources qui avancent (correctif `debug_game_speed`
+  valide aussi en partie personnalisée) ; ABANDON -> résultat -> CONTINUER.
+  L'invité simulé n'a pas de canal partie : son armée reste inactive ; un
+  vrai test à 2 clients reste à faire sur deux machines.
+- Après partie : résultat (barres vert/rouge ; trophée décoratif) -> Baptême
+  du feu (0/1 victoire, abandon non compté) -> Contrats (vides, EXP 0) ->
+  Sentier de la guerre (paliers verrouillés) -> menu. Quatre CONTINUER.
+- Clavier : F1 **clavier** ignoré (SendInput) ; le bouton F1 à l'écran ouvre
+  le menu, ABANDON fonctionne à la souris. Le hint « Barre d'espace » n'est
+  pas testé (même limitation clavier).
 
 ---
 
@@ -241,15 +290,32 @@ alors le premier membre. `landing_claim` aligne désormais le handle du salon
 sur l'identité de **login** (unique) et `new_lobby_state` l'utilise aussi pour
 l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
 
+État des tests :
+
+- **fait** : `smoke_lobby_actions.py` couvre `update_member`, `promote_host`,
+  `kick_member` avec deux clients gRPC, dans les deux ordres d'identité
+  (6/6 OK) ;
+- **fait** : `smoke_custom_guest.py` connecte un invité gRPC au salon 1v1
+  ouvert dans l'UI, le déclare prêt, et permet de vérifier l'affichage
+  « Équipe 2 » + l'activation de LANCER UNE PARTIE ; la partie démarre et le
+  correctif de vitesse est validé côté hôte UI ;
+- **fait** : changement de mode 1v1 -> 2v2 dans l'UI (2 slots par équipe) ;
+- **fait** : quitter le salon -> `leave_lobby` + `lobby_closed_notification
+  DISBANDED` + retour menu.
+
 Reste à faire :
 
-1. test unitaire / gRPC des trois actions (deux clients simulés) ;
-2. test en UI avec deux vrais clients (bloqué par le mutex mono-instance
+1. test en UI avec **deux vrais clients** (bloqué par le mutex mono-instance
    Unity sur un seul PC ; à faire sur deux machines) ;
-3. vérifier le changement de mode avec un salon déjà à 3-4 joueurs (le mode
+2. vérifier le changement de mode avec un salon déjà à 3-4 joueurs (le mode
    1v1 ne doit pas accepter 3 joueurs) ;
+3. tester un **2v2 personnalisé à 4 joueurs** (3 invités + hôte UI, ou deux
+   machines) : placement dans les deux équipes, prêt, départ, GameData 2v2 ;
 4. vérifier que `party_disbanded_notification` est nécessaire quand le groupe
-   est dissous (le client a un handler dédié).
+   est dissous (le client a un handler dédié) ;
+5. si les entitlements deviennent testables, accorder des cosmétiques côté
+   serveur et tester ÉQUIPER + `save_cosmetic_loadout_request` (aujourd'hui
+   aucun item autre que l'équipé par défaut n'est possédé).
 
 ---
 
@@ -321,8 +387,9 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
 - séquence de démarrage reconstituée et croisée avec `Player.log` ;
 - audit des 33 types client / 41 types serveur : un seul type client non
   traité (`force_matchmaking_batch`) ;
-- champs du `login_response` audités : piste « daily login rewards » pour le
-  menu flou, quêtes vides, `cosmetic_loadout` vide ;
+- champs du `login_response` audités : piste « daily login rewards » étudiée
+  puis écartée pour le menu flou (effet de focus des cartes), quêtes vides,
+  `cosmetic_loadout` vide ;
 - actions de salon `update_member`, `promote_host`, `kick_member` ajoutées ;
 - correctif LAN : handle de salon aligné sur l'identité de login
   (`landing_claim` + `new_lobby_state`), sinon deux membres peuvent porter le
@@ -331,6 +398,27 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   d'identité (hôte décalé ou invité décalé) ;
 - `smoke_lan.py`, `smoke_lobby.py`, `test_patches.py` : OK (non-régression) ;
 - `test_patches.py` : tous les tests passent.
+
+### 21/10/2026 — passe UI menus et partie personnalisée
+
+- OPTIONS (4 onglets + FERMER), INFOS RANGS, CONTRATS, SAISON 0, DECK,
+  COSMÉTIQUES (9 catégories), AMIS : tous ouverts/fermés sans crash ;
+- deck : sauvegarde réelle (`save_deck_request` -> `save_deck_response
+  save_ok:true`, avec confirmation d'écrasement) ; chargement local
+  (télémétrie `LOAD_SAVED`, pas de requête serveur) ;
+- cosmétiques : liste/aperçu OK par catégorie ; **filtre HS** (le choix ferme
+  le menu et clique l'item dessous, « Tout » reste coché) ; items non
+  possédés -> ÉQUIPER sans effet, pas de `save_cosmetic_loadout_request` ;
+- amis : liste vide, INVITER -> « Aucun ami en jeu. » (émulateur Steam) ;
+- partie perso : création 1v1, changement 2v2, invité gRPC, prêt, départ,
+  match (QG posé, simulation qui avance), abandon, résultat ;
+- double-clic 1v1 : un seul `join_matchmaking_queue` (pas de double file) ;
+- post-partie : résultat -> Baptême du feu (0/1, abandons non comptés) ->
+  Contrats (vides) -> Sentier de la guerre (verrouillé) -> menu ;
+- F1 clavier ignoré ; bouton F1 à l'écran + ABANDON à la souris OK ;
+- « flou » du menu = effet de focus des cartes (survolée nette, autres
+  floues), pas un bug persistant ;
+- ajout de `smoke_custom_guest.py` (invité gRPC pour la partie perso UI).
 
 ---
 
@@ -348,3 +436,20 @@ python serveur\analysis\front_timeline.py --unanswered
 `--startup` résume le démarrage (login → menu) en masquant le bruit de
 sauvegarde de decks ; `--unanswered` vérifie le contrat requête → réponse
 attendue (table `REPONSES`).
+
+`serveur/frontemu/smoke_lobby_actions.py` : test gRPC des actions de salon
+(`update_member`, `promote_host`, `kick_member`), journal dédié
+`smoke_lobby_actions.log` pour ne pas polluer `front_emu.log`.
+
+`serveur/frontemu/smoke_custom_guest.py` : invité gRPC pour une **partie
+personnalisée ouverte dans l'UI**. À lancer quand l'hôte est sur l'écran
+PARTIE PERSONNALISÉE avec un salon 1v1 :
+
+```bat
+python serveur\frontemu\smoke_custom_guest.py --port 10148 --hold 30
+```
+
+Le script se connecte au FrontEmu externe, se fait décaler par `identity_for`,
+rejoint le salon, envoie `ready_to_start` et maintient la connexion 30 s.
+L'hôte clique ensuite LANCER UNE PARTIE. L'invité n'a pas de canal partie :
+son armée reste inactive ; pour un vrai match à deux, utiliser deux machines.
