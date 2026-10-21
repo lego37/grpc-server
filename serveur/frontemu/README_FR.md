@@ -185,6 +185,27 @@ python smoke_lobby.py      :: salon, bout en bout gRPC (1 client)
 python smoke_lan.py        :: appariement 2 clients, bout en bout gRPC
 ```
 
+### Garde `change_mode` et salon 2v2 (21/10)
+
+`LOBBY_SIZE` fixe 1v1 = 2 joueurs et 2v2 = 4. `change_mode` refuse un mode
+dont la capacité est inférieure au nombre de joueurs déjà présents
+(`change_mode refuse : N joueur(s) pour un mode a M place(s)`) et renvoie
+l'état inchangé ; le passage 2v2 -> 1v1 n'est donc autorisé qu'à 2 joueurs.
+Test UI : salon 2v2 4/4 (hôte + 3 invités `smoke_custom_guest.py --count 3
+--mode 2`), clic sur 1v1 -> refus, l'écran reste en 2v2 avec 4 membres.
+
+**Redémarrer FrontEmu après toute modification de `front_emu.py`.** Un
+processus démarré avant l'ajout du garde accepte le mode invalide ; le client
+reçoit alors un `LobbyState` 1v1 avec 4 membres et lève
+`ArgumentOutOfRangeException: Lobby player Invite2 has role slot 2 with only 2
+available slots` -> « ERREUR INATTENDUE ». C'est arrivé le 21/10 avec le
+serveur 10148 démarré à 16:22:51 (garde ajouté à 17:10:12) ; après redémarrage,
+le même clic est refusé proprement.
+
+Tests : `smoke_lobby_capacity.py` (capacités, promotion, dissolution, garde)
+et `smoke_custom_guest.py --count 3 --mode 2` (invités gRPC ; pas de canal
+partie, donc armées inactives).
+
 ## Matchmaking / IA (1vAI)
 
 Le client peut aussi lancer une partie par le **matchmaking** (« Proving

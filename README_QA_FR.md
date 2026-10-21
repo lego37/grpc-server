@@ -390,6 +390,10 @@ Reste à faire :
   `SmartSteamEmu.ini` (utilisé par `SmartSteamLoader_x64.exe`) qui porte
   `CommandLine = -frontoverride 127.0.0.1:10148`. Les deux fichiers peuvent
   diverger.
+- vérifié au lancement du 21/10/2026 : `Player.log` contient
+  `Steam Initialized!` et la ligne de commande
+  `... -frontoverride 127.0.0.1:10148` ; le client atteint le menu avec
+  l'App ID 480.
 
 Procédure pour le nouvel App ID (à appliquer quand Steam l'aura attribué) :
 
