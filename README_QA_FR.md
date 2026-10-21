@@ -286,6 +286,18 @@ au nombre de joueurs déjà présents (un 2v2 à 3-4 joueurs ne peut pas passer 
 1v1). Sans cette garde, le salon devenait un « 1v1 » à 3 joueurs avec un
 GameData incohérent. Le changement reste autorisé à 2 joueurs (1v1 complet).
 
+Groupe (`party`) : le serveur suit désormais les groupes formés par les
+invitations acceptées (`PARTIES` / `PARTY_OF`). `disband_party_notification`
+du chef est relayé aux autres membres par `party_disbanded_notification` ; la
+déconnexion du chef dissout le groupe et notifie les autres ; l'exclusion d'un
+membre le retire aussi du groupe. Côté client, le cas 26 de `ProcessMessage`
+(`0x183E3A7B9`) vide `Party` (+0x178) et remet le statut de matchmaking à
+zéro : sans cette notification, les autres membres gardaient un groupe
+fantôme. Défaut latent corrigé au passage : le champ généré est `inParty`
+(pas `in_party`) dans `PartyInviteReplyResponse` ; l'ancien code levait une
+exception et aucune réponse d'acceptation n'était envoyée. `smoke_party.py`
+couvre les deux cas.
+
 Défaut corrigé au passage : en LAN, les deux clients partagent le même
 `steam_id`. Le serveur décale l'un des deux au login (`identity_for`), mais le
 client annonce toujours son `steam_id` d'origine dans `host_player`. Si
@@ -311,7 +323,11 @@ l'hôte. `smoke_lobby_actions.py` couvre les deux ordres d'identité.
   (le 3e crée son propre salon), 2v2 plafonné à 4 (le 5e crée son salon),
   départ de l'hôte -> promotion du joueur restant, dernier joueur ->
   dissolution + `DISBANDED`, et `change_mode` 1v1 refusé à 4 puis 3 joueurs,
-  autorisé à 2.
+  autorisé à 2 ;
+- **fait** : `smoke_party.py` (3 clients gRPC) : groupe de 2 puis de 3
+  (la réponse d'acceptation contient tous les membres), dissolution explicite
+  par le chef -> `party_disbanded_notification` aux autres membres, et
+  déconnexion du chef -> notification aux membres restants.
 
 Reste à faire :
 
@@ -322,8 +338,9 @@ Reste à faire :
    déroulant peut afficher 1v1 jusqu'à la réponse serveur) ;
 3. tester un **2v2 personnalisé à 4 joueurs** (3 invités + hôte UI, ou deux
    machines) : placement dans les deux équipes, prêt, départ, GameData 2v2 ;
-4. vérifier que `party_disbanded_notification` est nécessaire quand le groupe
-   est dissous (le client a un handler dédié) ;
+4. tester **dans l'UI** (deux vrais clients) la dissolution d'un groupe et la
+   déconnexion du chef : le serveur envoie désormais
+   `party_disbanded_notification`, vérifier que l'écran de groupe se vide ;
 5. si les entitlements deviennent testables, accorder des cosmétiques côté
    serveur et tester ÉQUIPER + `save_cosmetic_loadout_request` (aujourd'hui
    aucun item autre que l'équipé par défaut n'est possédé).
@@ -446,6 +463,25 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
 - non-régression : `test_patches.py`, `smoke_lan.py`,
   `smoke_lobby_actions.py`, `smoke_lobby_capacity.py` OK.
 
+### 21/10/2026 — groupes (`party`) et `PartyDisbandedNotification`
+
+- suivi des groupes formés par les invitations acceptées
+  (`PARTIES` / `PARTY_OF`) ; la réponse d'acceptation liste désormais tous
+  les membres, pas seulement l'hôte et l'invité ;
+- `disband_party_notification` du chef -> `party_disbanded_notification` aux
+  autres membres ; le client vide `Party` (+0x178) et remet le statut de
+  matchmaking à zéro (cas 26 de `ProcessMessage`, `0x183E3A7B9`) ;
+- déconnexion du chef -> dissolution du groupe + notification aux membres
+  restants ; déconnexion d'un membre simple -> retrait silencieux ;
+- exclusion d'un membre -> retrait du groupe (+ notification au membre exclu) ;
+- défaut latent corrigé : `PartyInviteReplyResponse` utilise le champ
+  `inParty`, pas `in_party` ; l'ancien code levait une exception et aucune
+  réponse d'acceptation n'était envoyée ;
+- `smoke_party.py` (3 clients gRPC, journal dédié `smoke_party.log`) : groupe
+  de 2 puis de 3, dissolution explicite, déconnexion du chef : OK ;
+- non-régression : `test_patches.py`, `smoke_lan.py`,
+  `smoke_lobby_actions.py`, `smoke_lobby_capacity.py` OK.
+
 ---
 
 ## 7. Outils
@@ -482,6 +518,15 @@ python serveur\frontemu\smoke_lobby_capacity.py --externe --port 10148
 distinctes, même salon, même `create_game_response`, GameData 2 armées).
 Serveur interne sur le port 10198, ou `--externe` pour un serveur déjà lancé ;
 journal dédié `smoke_lan.log`.
+
+`serveur/frontemu/smoke_party.py` : test du groupe (invitations, acceptation,
+dissolution par le chef, déconnexion du chef) avec trois clients gRPC.
+Serveur interne sur le port 10195, journal dédié `smoke_party.log` :
+
+```bat
+python serveur\frontemu\smoke_party.py
+python serveur\frontemu\smoke_party.py --externe --port 10148
+```
 
 `serveur/frontemu/smoke_custom_guest.py` : invité gRPC pour une **partie
 personnalisée ouverte dans l'UI**. À lancer quand l'hôte est sur l'écran

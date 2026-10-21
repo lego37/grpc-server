@@ -1772,6 +1772,85 @@ def bind_lobby(peer, lb, claim=None):
 # l'hote et la partie se lance pour les deux.
 INVITES = {}                       # peer invite -> (peer hote, request)
 
+# Groupe (party) forme par les invitations acceptees. Le client a besoin de
+# PartyDisbandedNotification pour vider son etat Party (+0x178) et remettre le
+# statut de matchmaking a zero (voir ProcessMessage, cas 26 : 0x183E3A7B9).
+# Sans ce message, les autres membres gardent un groupe fantome quand le chef
+# le dissout ou se deconnecte.
+PARTIES = {}                       # peer chef -> set(peers), chef inclus
+PARTY_OF = {}                      # peer -> peer chef
+PARTIES_LOCK = threading.Lock()
+
+
+def party_join(host, guest):
+    """ajoute `guest` au groupe de `host` (cree le groupe au besoin).
+
+    Retourne (chef, membres ordonnes, chef en tete)."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.get(host, host)
+        members = PARTIES.setdefault(leader, {leader})
+        members.add(host)
+        old = PARTY_OF.get(guest)
+        if old is not None and old != leader:
+            old_members = PARTIES.get(old)
+            if old_members is not None:
+                old_members.discard(guest)
+                if len(old_members) <= 1:
+                    PARTIES.pop(old, None)
+                    for p in list(old_members):
+                        PARTY_OF.pop(p, None)
+        members.add(guest)
+        for p in members:
+            PARTY_OF[p] = leader
+        ordered = [leader] + sorted(p for p in members if p != leader)
+    return leader, ordered
+
+
+def party_disband(peer):
+    """dissout le groupe de `peer` et retourne tous ses membres."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.get(peer)
+        if leader is None:
+            return []
+        members = list(PARTIES.pop(leader, set()))
+        for p in members:
+            PARTY_OF.pop(p, None)
+    return members
+
+
+def party_remove(peer):
+    """retire un membre sans dissoudre le groupe (deconnexion simple)."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.pop(peer, None)
+        if leader is None:
+            return
+        members = PARTIES.get(leader)
+        if members is None:
+            return
+        members.discard(peer)
+        if len(members) <= 1:
+            PARTIES.pop(leader, None)
+            for p in list(members):
+                PARTY_OF.pop(p, None)
+
+
+def notify_party_disbanded_one(cfg, peer):
+    """envoie PartyDisbandedNotification a une seule connexion."""
+    ntf = mk("front_pb.PartyDisbandedNotification")
+    ntf.front_receiver.steam_id = receiver_id(cfg, peer)
+    return push_front(peer, "party_disbanded_notification", ntf)
+
+
+def notify_party_disbanded(cfg, members, except_peer=None):
+    """envoie PartyDisbandedNotification aux membres (sauf `except_peer`)."""
+    n = 0
+    for p in members:
+        if p == except_peer:
+            continue
+        if notify_party_disbanded_one(cfg, p):
+            n += 1
+    return n
+
 
 def other_front(peer):
     """l'autre client connecte (LAN) : le premier qui n'est pas `peer`."""
@@ -2363,6 +2442,17 @@ def process_front(msg, cfg, peer):
                     ts = FRONTS.get(target)
                     if ts is not None:
                         ts.lobby = None
+                    # Le membre exclu ne doit pas rester dans le groupe.
+                    with PARTIES_LOCK:
+                        in_party = target in PARTY_OF
+                        is_party_leader = PARTY_OF.get(target) == target
+                    if in_party:
+                        if is_party_leader:
+                            pm = party_disband(target)
+                            notify_party_disbanded(cfg, pm)
+                        else:
+                            party_remove(target)
+                            notify_party_disbanded_one(cfg, target)
                     n = mk("front_pb.LobbyClosedNotification")
                     n.front_receiver.steam_id = receiver_id(cfg, target)
                     n.closure_type = 2             # LOBBY_CLOSE_TYPE_KICKED
@@ -2498,12 +2588,16 @@ def process_front(msg, cfg, peer):
         party_type = req.party_type if req.HasField("party_type") else 3
         r = mk("front_pb.PartyInviteReplyResponse")
         ok = bool(req.accepted) and host is not None and host in FRONTS
-        r.in_party = ok
+        r.inParty = ok
         r.party_type = party_type
         if ok:
+            leader, ordered = party_join(host, peer)
             r.inviter.CopyFrom(ph_with_name(*peer_identity(cfg, host)))
-            r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, host)))
-            r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, peer)))
+            for p in ordered:
+                if p in FRONTS:
+                    r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, p)))
+            log("    groupe : %d membre(s), chef=%r" %
+                (len(ordered), peer_identity(cfg, leader)[1]))
         emit("party_invite_reply_response", r)
         if not ok:
             log("    invitation %s%s" %
@@ -2530,7 +2624,13 @@ def process_front(msg, cfg, peer):
             log("    (l'hote n'a pas de salon ouvert : le groupe est cree, "
                 "il peut ouvrir une 'Partie personnalisee')")
     elif msg.HasField("disband_party_notification"):
-        log("    disband_party_notification")
+        members = party_disband(peer)
+        if not members:
+            log("    disband_party_notification (aucun groupe suivi)")
+        else:
+            n = notify_party_disbanded(cfg, members, except_peer=peer)
+            log("    disband_party_notification : groupe de %d membre(s), "
+                "%d notifie(s)" % (len(members), n))
     elif msg.HasField("update_in_game_status_notification"):
         in_game = msg.update_in_game_status_notification.in_game
         log("    in_game=%s" % in_game)
@@ -2589,6 +2689,18 @@ def front_disconnected(cfg, peer):
     if s is not None:
         s.closed = True
         s.out.put(None)
+    # Le groupe est netoye AVANT le salon : sans cela, un chef de groupe qui
+    # se deconnecte laisse les autres membres avec un Party fantome (le client
+    # ne le vide que sur PartyDisbandedNotification).
+    leader = PARTY_OF.get(peer)
+    if leader == peer:
+        members = party_disband(peer)
+        if members:
+            n = notify_party_disbanded(cfg, members, except_peer=peer)
+            log("    groupe dissous (chef deconnecte), %d membre(s) notifie(s)"
+                % n)
+    elif leader is not None:
+        party_remove(peer)
     lb = LOBBIES.get(peer)
     if lb is None:
         return
