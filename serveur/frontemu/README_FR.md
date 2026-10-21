@@ -1253,6 +1253,53 @@ Outil de comparaison : `analysis/diff_gamedata.py` accepte `.json` ou `.pb` et
 affiche les chemins ajoutés / retirés / modifiés (listes indexées, valeurs
 tronquées) ; `--max=N` et `--ignore=rng_seed_value,...` au besoin.
 
+### Ce que le client exécute au chargement (trace Frida du 21/10)
+
+Traceur : `analysis/ba_load.js` (hooks posés par adresse depuis
+`names_index.tsv`, aucune interaction avec il2cpp), piloté par
+`node analysis/frida_run.mjs analysis/ba_load.js frontemu/frida_load.log`,
+puis résumé par `python analysis\trace_summary.py frontemu\frida_load.log`.
+
+Chaîne reconstruite : `Simulation.CheckForCountdownFinish()` (coroutine) →
+`CountdownFinishedSignal` → `CameraController`, `UIIntelligenceBar` et
+`UIInGameContent.OnCountdownFinished` → `PlayGameIntroUIAnimation`
+(TimelineAsset) → `GameIntroCompleted`.
+
+Mesures (1ʳᵉ puis 2ᵉ partie de la même session, 1v1, mêmes réglages serveur) :
+
+| Étape | 1ʳᵉ partie (à froid) | 2ᵉ partie (à chaud) |
+| --- | --- | --- |
+| `AssetMemory.LoadSceneAsset` | **appelé** à 0 s | **jamais appelé** |
+| début du compte à rebours | +8,40 s après le chargement | immédiat |
+| `UnitManager.PrewarmUnitPool` | +8,42 s | +0,03 s |
+| préchauffage des prefabs (18 appels) | **53 ms** | **11 ms** |
+| `PlayableDirector.Play(asset)` ×2 | +11,24 s | +2,73 s |
+| `PlayGameIntroUIAnimation` | +11,81 s | +2,99 s |
+| `CountdownFinishedSignal` | +17,21 s | +8,72 s |
+| `GameIntroCompleted` | +18,45 s | +9,95 s |
+
+À savoir : le « compte à rebours de 5 s » dure en fait **8,7 à 8,8 s** entre le
+début de la coroutine et le signal de fin, et l'animation d'intro démarre
+**≈ 5,5 s avant la fin** du compte à rebours (`PlayGameIntroUIAnimation` est
+appelée à +3 s, le signal Tombe à +8,7 s).
+
+Conclusion de la comparaison : **la séquence d'appels est identique** dans les
+deux cas (mêmes fonctions, même ordre, mêmes écarts relatifs). Ce qui change :
+
+1. la 2ᵉ partie ne recharge pas la scène (`LoadSceneAsset` n'est appelé qu'une
+   fois par session) ;
+2. le préchauffage des prefabs d'unités est **5 fois plus rapide** à chaud.
+
+Autrement dit, le client *joue bien* l'intro et le compte à rebours la première
+fois ; ce sont les objets animés (pods/QG) qui ne sont pas dans le bon état. Le
+prochain point à instrumenter est la **création/présentation de l'unité QG**
+(`UnitPresentationFactory`, `UnitManager`, états d'entité
+`EventRunner.TriggerStateEvents`), pas le serveur.
+
+Note d'outillage : `Simulation.get_IsInPregameCountdown` est appelée ~40 fois
+par seconde par le HUD ; le traceur ne journalise que les changements de valeur
+(masquée sur 1 octet, le reste de `rax` étant du bruit pour un `bool`).
+
 ## Inventaire protobuf complet (`analysis/proto_inventory.md`)
 
 Question récurrente : « pourquoi ne pas lister **tous** les appels protobuf, pour
