@@ -1316,6 +1316,22 @@ Note d'outillage : `Simulation.get_IsInPregameCountdown` est appelée ~40 fois
 par seconde par le HUD ; le traceur ne journalise que les changements de valeur
 (masquée sur 1 octet, le reste de `rax` étant du bruit pour un `bool`).
 
+### Symptôme annexe observé : menu flou (cosmétique, 21/10)
+
+Après plusieurs parties enchaînées (et une seule fois sur un relancement à
+froid), le menu est resté **flou** alors qu'aucune fenêtre n'était affichée :
+c'est l'effet de flou que le client applique au menu quand un panneau est
+ouvert. Les panneaux ouverts depuis ce menu ( `OBJETS COSMÉTIQUES`, etc.) sont
+nets, et le menu reste **cliquable** (un clic sur `1V1` lance bien une partie,
+l'arène est nette). Retour au menu → de nouveau flou. Un redémarrage du client
+ne l'a pas forcément levé.
+
+Piste : l'état « panneau ouvert » n'est jamais refermé (probablement une
+fenêtre de récompense de progression dont le contenu n'est pas rendu, cf.
+`progression_state` / `daily_login_rewards_track` envoyés par FrontEmu).
+Aucun impact sur le jeu lui-même ; à creuser avec le chantier « progression
+normale ».
+
 ### La cause réelle : `InputActions.debug_game_speed` (21/10)
 
 Le blocage n'était ni la scène froide, ni le préchauffage, ni les timelines :
@@ -1398,6 +1414,18 @@ Vérification (`analysis/ba_tscall.js` : valeur + adresse de retour de
 | `Now` / `Delta` | figés (73,06 / 0) | avancent (+1/s / 0,0166) |
 | QG | pod en l'air, modules fermés | **posé sur le pad**, modules ouverts avec les ouvriers |
 | tutoriel | figé | progresse (« Le Papillon (ANTI-GROSSE)… ») |
+
+Séquence d'intro observée sur captures (1v1, 21/10 04:17, ~0,4 s entre images) :
+
+```
+t+17,0 s  le pod descend au-dessus du pad, jet de lumière + poussière
+t+19,5 s  pod posé, anneau bleu allumé
+t+20,7 s  compte à rebours « 3 » avec les deux portraits (CONTRE)
+t+23,6 s  09:59 : les modules s'ouvrent, arcs électriques, ouvriers visibles
+```
+
+C'est exactement la séquence qui était figée avant le correctif (pod en vol,
+modules fermés, aucune animation de spawn).
 
 À noter : `debug_game_speed` sert aussi au lecteur de replays (pause/×2), donc
 l'envoyer à 1.0 en partie est le comportement attendu. Le champ
