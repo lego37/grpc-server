@@ -1,0 +1,181 @@
+# -*- coding: utf-8 -*-
+"""Test de bout en bout des actions de salon (partie personnalisee).
+
+Couvre les trois actions qui n'etaient pas traitees par FrontEmu :
+
+    update_member  -> change le role / le slot d'un membre
+    promote_host   -> transfere l'hotage (host_handle + is_host)
+    kick_member    -> l'hote exclut un joueur (LOBBY_CLOSE_TYPE_KICKED)
+
+Usage :
+    python smoke_lobby_actions.py              # serveur interne (port 10199)
+    python smoke_lobby_actions.py --externe    # serveur deja lance
+"""
+import argparse
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import front_emu as fe                         # noqa: E402
+import front_pb_pb2                            # noqa: E402
+from smoke_lan import Client, login, creer_salon   # noqa: E402
+
+# journal separe : les sessions de test ne doivent pas polluer front_emu.log
+fe.LOG_FILE = os.path.join(HERE, "smoke_lobby_actions.log")
+
+
+def action(c, kind, **champs):
+    """envoie un update_lobby_state_request avec une seule action."""
+    m = front_pb_pb2.FrontServerConsumer()
+    a = m.update_lobby_state_request.update_actions.add()
+    getattr(a, kind).SetInParent()
+    sub = getattr(a, kind)
+    for k, v in champs.items():
+        if hasattr(v, "DESCRIPTOR"):
+            getattr(sub, k).CopyFrom(v)
+        else:
+            setattr(sub, k, v)
+    c.send(m)
+    return c.wait_for(lambda r: r.HasField("update_lobby_state_response"),
+                      quoi="update_lobby_state_response")
+
+
+def membre(ls, steam_id):
+    for m in ls.members:
+        if m.player_handle.player_handle.steam_id == steam_id:
+            return m
+    return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=10199)
+    ap.add_argument("--externe", action="store_true")
+    a = ap.parse_args()
+
+    serveur = None
+    if not a.externe:
+        cfg = fe.Cfg()
+        cfg.port = a.port
+        cfg.game_port = a.port
+        fe.CFG = cfg
+        fe.GAME = fe.GameRoom(cfg)
+        serveur, borne = fe.build_server("127.0.0.1", a.port, workers=4)
+        if not borne:
+            print("impossible d'ecouter sur le port %d" % a.port)
+            return 1
+        serveur.start()
+        time.sleep(0.5)
+
+    A = Client(a.port, "hote", 1111)
+    B = Client(a.port, "invite", 1111)
+    A.start()
+    B.start()
+
+    try:
+        print("\n--- 1. login + salon")
+        login(A, 1111, "Hote")
+        login(B, 1111, "Invite")
+        la = A.wait_for(lambda r: r.HasField("login_response"))
+        lb = B.wait_for(lambda r: r.HasField("login_response"))
+        ida = la.login_response.profile_data.steam_id
+        idb = lb.login_response.profile_data.steam_id
+        print("    identites : hote=%d invite=%d" % (ida, idb))
+        assert ida != idb
+
+        creer_salon(A, 1111, "Hote")
+        ra = A.wait_for(lambda r: r.HasField("create_lobby_response"))
+        assert len(ra.create_lobby_response.lobby_state.lobby_state.members) == 1
+        A.drain()
+        creer_salon(B, 1111, "Invite")
+        rb = B.wait_for(lambda r: r.HasField("create_lobby_response"))
+        ls = rb.create_lobby_response.lobby_state.lobby_state
+        assert len(ls.members) == 2, len(ls.members)
+        # les deux handles du salon doivent etre les identites de LOGIN
+        # (uniques), meme si les deux clients ont annonce le meme steam_id.
+        assert membre(ls, ida) is not None, "hote absent (id login %d)" % ida
+        assert membre(ls, idb) is not None, "invite absent (id login %d)" % idb
+        A.wait_for(lambda r: r.HasField("lobby_state_notification"))
+        A.drain()
+        B.drain()
+        print("OK  salon a 2 membres")
+
+        A.drain()
+        B.drain()
+        print("\n--- 2. update_member (slot de l'invite)")
+        r = action(A, "update_member", player_to_change=fe.ph_with_name(idb, "Invite"),
+                   role_slot=1)
+        ls = r.update_lobby_state_response.current_state.lobby_state
+        m = membre(ls, idb)
+        assert m is not None and m.role_slot == 1, (m.role_slot if m else None)
+        print("OK  role_slot=%d pour l'invite" % m.role_slot)
+
+        A.drain()
+        B.drain()
+        print("\n--- 3. un non-hote ne peut pas exclure")
+        B.drain()
+        action(B, "kick_member", player_handle=fe.ph_with_name(ida, "Hote"))
+        time.sleep(0.4)
+        with A.lock:
+            exclu = [x for x in A.recues
+                     if x.HasField("lobby_closed_notification")]
+        assert not exclu, "un non-hote a pu exclure l'hote"
+        print("OK  exclusion refusee au non-hote")
+
+        A.drain()
+        B.drain()
+        print("\n--- 4. promote_host (l'invite devient hote)")
+        r = action(A, "promote_host", new_host=fe.ph_with_name(idb, "Invite"))
+        ls = r.update_lobby_state_response.current_state.lobby_state
+        assert ls.host_handle.player_handle.steam_id == idb
+        assert membre(ls, idb).is_host
+        assert not membre(ls, ida).is_host
+        # le client B recoit le nouvel etat
+        rb = B.wait_for(lambda x: x.HasField("lobby_state_notification"))
+        lsb = rb.lobby_state_notification.lobby_state
+        assert lsb.host_handle.player_handle.steam_id == idb
+        print("OK  hote transfere a l'invite (is_host coherent)")
+
+        A.drain()
+        B.drain()
+        print("\n--- 5. kick_member (le nouvel hote exclut l'ancien)")
+        A.drain()
+        action(B, "kick_member", player_handle=fe.ph_with_name(ida, "Hote"))
+        n = A.wait_for(lambda x: x.HasField("lobby_closed_notification"),
+                       quoi="lobby_closed_notification")
+        print("    notification recue par l'exclu : closure_type=%d" %
+              n.lobby_closed_notification.closure_type)
+        assert n.lobby_closed_notification.closure_type == 2
+        # le salon de l'hote ne contient plus qu'un membre
+        rb = B.wait_for(lambda x: x.HasField("update_lobby_state_response"))
+        ls = rb.update_lobby_state_response.current_state.lobby_state
+        assert len(ls.members) == 1, len(ls.members)
+        print("OK  exclu notifie (KICKED), salon a 1 membre")
+
+        A.drain()
+        B.drain()
+        print("\n--- 6. l'exclu peut revenir (create_lobby_request)")
+        B.drain()
+        creer_salon(A, 1111, "Hote")
+        ra = A.wait_for(lambda x: x.HasField("create_lobby_response"))
+        ls = ra.create_lobby_response.lobby_state.lobby_state
+        assert len(ls.members) == 2, len(ls.members)
+        print("OK  retour dans le salon")
+    finally:
+        A.close()
+        B.close()
+        time.sleep(0.3)
+        if serveur is not None:
+            serveur.stop(0)
+
+    print("\nTEST ACTIONS SALON : OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+

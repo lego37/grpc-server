@@ -1557,10 +1557,46 @@ def lobby_member(handle, role_slot, req=None):
     return m
 
 
+def member_index_by_steam_id(lb, steam_id):
+    """index du membre dont le handle porte ce steam_id (-1 sinon)."""
+    for i, m in enumerate(lb.state.members):
+        if m.player_handle.player_handle.steam_id == steam_id:
+            return i
+    return -1
+
+
+def peer_of_member(lb, steam_id):
+    """connexion front correspondant a un membre du salon."""
+    for p in lb.peers:
+        h = lb.claims.get(p)
+        if h is not None and h.player_handle.steam_id == steam_id:
+            return p
+    for p in lb.peers:
+        s = FRONTS.get(p)
+        if s is not None:
+            if s.steam_id == steam_id:
+                return p
+            if (s.claimed is not None
+                    and s.claimed.player_handle.steam_id == steam_id):
+                return p
+    return None
+
+
+def refresh_host_flags(lb):
+    """is_host depends on host_handle, not on the slot number."""
+    host = lb.state.host_handle.player_handle.steam_id
+    for m in lb.state.members:
+        m.is_host = (m.player_handle.player_handle.steam_id == host)
+
+
 def new_lobby_state(cfg, req, peer=None):
     """common_pb.LobbyState d'un salon personnalise qui vient d'etre cree."""
-    ph = (req.host_player if req.HasField("host_player")
-          else ph_with_name(*peer_identity(cfg, peer)))
+    if peer is not None:
+        ph = landing_claim(cfg, peer, req)
+    elif req.HasField("host_player"):
+        ph = req.host_player
+    else:
+        ph = ph_with_name(*peer_identity(cfg, peer))
     ls = mk("common_pb.LobbyState")
     ls.lobby_status = LOBBY_OPEN
     ls.host_handle.CopyFrom(ph)
@@ -1671,9 +1707,24 @@ def joinable_lobby(peer, game_mode):
 
 
 def landing_claim(cfg, peer, req):
-    """handle que le client annonce pour lui-meme, rendu distinct de l'hote."""
-    ph = (req.host_player if req.HasField("host_player")
-          else ph_with_name(*peer_identity(cfg, peer)))
+    """Handle du client dans le salon, aligne sur son identite de LOGIN.
+
+    Le client annonce son handle Steam (`host_player`). En LAN, deux clients
+    peuvent partager le meme steam_id : `identity_for` decale alors l'un des
+    deux au login. Le handle utilise dans la PARTIE est celui du login (le
+    client le renvoie dans `connect_request`) ; on prefere donc l'identite de
+    login quand elle differe de l'annonce. Sinon, l'hote et l'invite peuvent
+    se retrouver avec le meme steam_id dans le salon et les actions
+    (update_member / promote_host / kick_member) ciblent le mauvais membre.
+    """
+    sid, name = peer_identity(cfg, peer)
+    if not req.HasField("host_player"):
+        return ph_with_name(sid, name)
+    ph = req.host_player
+    if not ph.player_handle.steam_id:
+        return ph_with_name(sid, name)
+    if ph.player_handle.steam_id != sid:
+        return ph_with_name(sid, ph.player_name or name)
     return ph
 
 
@@ -2236,6 +2287,78 @@ def process_front(msg, cfg, peer):
                 lb.state.game_mode = a.change_mode.new_mode
                 lb.state.lobby_status = (LOBBY_OPEN if lb.free_slots()
                                          else LOBBY_FULL)
+            elif k == "update_member":
+                # Changement de role / de slot (equipe en 2v2) ou echange de
+                # deux joueurs. Le client envoie cette action depuis l'ecran du
+                # salon ; sans traitement, l'UI change mais l'etat serveur
+                # reste sur l'ancienne disposition (et le GameData part avec
+                # les mauvais camps).
+                d = a.update_member
+                sid = d.player_to_change.player_handle.steam_id
+                i = member_index_by_steam_id(lb, sid)
+                if i >= 0:
+                    m = lb.state.members[i]
+                    if d.HasField("role"):
+                        m.lobby_role = d.role
+                    if d.HasField("role_slot"):
+                        m.role_slot = d.role_slot
+                    if d.HasField("swap_with_player"):
+                        j = member_index_by_steam_id(
+                            lb, d.swap_with_player.player_handle.steam_id)
+                        if j >= 0 and j != i:
+                            other = lb.state.members[j]
+                            m.role_slot, other.role_slot = (other.role_slot,
+                                                            m.role_slot)
+                            m.lobby_role, other.lobby_role = (other.lobby_role,
+                                                              m.lobby_role)
+                    refresh_host_flags(lb)
+                    log("    update_member : %r role=%s slot=%d%s" %
+                        (m.player_handle.player_name, m.lobby_role,
+                         m.role_slot,
+                         " (echange avec %r)" %
+                         d.swap_with_player.player_name
+                         if d.HasField("swap_with_player") else ""))
+            elif k == "promote_host":
+                # Transfert d'hote : le nouveau host doit etre un membre du
+                # salon ; on met a jour host_handle ET les drapeaux is_host,
+                # sinon le client affiche deux hotes (ou aucun).
+                h = a.promote_host.new_host
+                target = peer_of_member(lb, h.player_handle.steam_id)
+                if target is not None and target != lb.host:
+                    lb.host = target
+                    claim = lb.claims.get(target)
+                    lb.state.host_handle.CopyFrom(claim if claim is not None
+                                                  else h)
+                    refresh_host_flags(lb)
+                    log("    promote_host : %r devient hote" %
+                        lb.state.host_handle.player_name)
+                else:
+                    log("    promote_host : cible inconnue (steam_id=%d)" %
+                        h.player_handle.steam_id)
+            elif k == "kick_member":
+                # Expulsion : seul l'hote peut exclure. Le client exclu doit
+                # recevoir LOBBY_CLOSE_TYPE_KICKED pour sortir de l'ecran du
+                # salon ; les autres recoivent le nouvel etat.
+                h = a.kick_member.player_handle
+                target = peer_of_member(lb, h.player_handle.steam_id)
+                if peer != lb.host:
+                    log("    kick_member refuse : %r n'est pas l'hote" % peer)
+                elif target is None or target == peer:
+                    log("    kick_member : cible inconnue (steam_id=%d)" %
+                        h.player_handle.steam_id)
+                else:
+                    name = lb.claims.get(target)
+                    lb.drop(target)
+                    LOBBIES.pop(target, None)
+                    ts = FRONTS.get(target)
+                    if ts is not None:
+                        ts.lobby = None
+                    n = mk("front_pb.LobbyClosedNotification")
+                    n.front_receiver.steam_id = receiver_id(cfg, target)
+                    n.closure_type = 2             # LOBBY_CLOSE_TYPE_KICKED
+                    push_front(target, "lobby_closed_notification", n)
+                    log("    kick_member : %r exclu du salon (KICKED)" %
+                        (name.player_name if name is not None else target))
             elif k == "ready_to_start":
                 d = a.ready_to_start.deck
                 if len(d.units):
