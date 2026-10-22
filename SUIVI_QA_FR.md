@@ -74,15 +74,34 @@ Derniere mise a jour : 22/10/2026 21:10.
   Detail dans `README_QA_FR.md` (section 22/10/2026 — QA des menus).
 - Le client a ete ferme proprement a 13:27 (fin de session, pas un crash).
 
+### Termine — chaine d'outils Unity (21/10)
+
+- Projet de reference vide cree avec la version exacte du build 37822 :
+  `E:\Battle Aces (Beta)\unity\BattleAces_2022_3_40f1` (log
+  `create_2022_3_40f1.log`, code 0).
+- Migration vers 2022.3.76f1 **impossible sans licence Industry/Enterprise** :
+  Unity refuse ce build Extended LTS (log `migrate_2022_3_76f1.log`, code
+  198). Ne pas contourner la licence.
+- Copie de travail Unity 6.6 (6000.6.7f1) creee depuis la 2022.3.40f1 :
+  `E:\Battle Aces (Beta)\unity\BattleAces_6000_6_7f1`, ouverture batch OK
+  (code 0, aucune erreur CS/shader/prefab).
+- Limite : ces projets sont **vides**. Les assets/prefabs du jeu n'existent
+  pas sous forme de projet Unity importable (les dossiers `battle aces
+  unload` contiennent des scripts decompiles, sprites et videos, pas de
+  prefabs). La chaine d'outils est validee, pas la migration des assets du
+  jeu ; il manque la source du projet Unity d'origine.
+
 ### En cours / a faire
 
 1. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
    une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
-2. App ID : verifier l'integration de l'App ID 480 (en attendant le nouvel ID
-   Steam), notamment le matchmaking et le ticket Steam reel.
-3. Migration Unity : projet de reference en 2022.3.40f1, puis 2022.3.76f1,
-   puis copie de migration vers Unity 6. Ne pas copier de volumes importants
-   sur `C:` ; ne pas reconvertir les prefabs importables tels quels.
+2. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
+   SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
+   documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
+   Steam pour tester le vrai ticket.
+3. Migration Unity : chaine 2022.3.40f1 -> Unity 6 validee sur projet vide ;
+   bloquee pour les assets tant que la source du projet Unity d'origine n'est
+   pas fournie (2022.3.76f1 est de toute facon verrouille par la licence).
 4. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
 

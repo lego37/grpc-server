@@ -636,7 +636,41 @@ on ne peut ni afficher un prix, ni créditer le joueur. Le seul levier
 « propre » est le **`free_unit_rotation`** (bit 8 `InRotation` ci-dessous),
 qui ne demande aucune donnée Steam.
 
-Pour la rotation, la liste des clés du build est extraite :
+### App ID Steam : etat et procedure de bascule (22/10/2026)
+
+Configuration actuelle, verifiee dans le dossier du jeu :
+
+| Fichier | Valeur |
+| --- | --- |
+| `steam_appid.txt` (racine) | `480` |
+| `SmartSteamEmu/steam_appid.txt` | `480` |
+| `SmartSteamEmu/config.xml` | `AppId 480`, `ManualSteamId 76561198000...` |
+| `SmartSteamEmu/SmartSteamEmu.ini` | `AppId = 480` |
+| `SmartSteamEmu/launcher.ini` | `AppId = 480` |
+| `frontconfig-client.toml` | `bypass_steam_auth = true` |
+
+L'App ID 480 (Spacewar) est le seul utilisable tant que la licence beta est en
+pause : Steam refuse de delivrer un ticket pour l'App ID du jeu, et le client
+le journalise (`SteamLoginAsync: Failed to Get Authentication ticket from
+Steam!`) sans bloquer le login, car le FrontEmu accepte un ticket vide.
+
+Procedure de bascule vers le nouvel App ID (des qu'il sera fourni par Steam) :
+
+1. remplacer `480` par le nouvel ID dans `steam_appid.txt` (racine du jeu et
+   dossier `SmartSteamEmu`) ;
+2. `SmartSteamEmu/config.xml` : `<AppId>...</AppId>` ;
+3. `SmartSteamEmu/SmartSteamEmu.ini` et `launcher.ini` : `AppId = ...` ;
+4. relancer SmartSteamLoader (la config est relue au demarrage) ;
+5. garder `bypass_steam_auth = true` tant que la licence n'est pas active,
+   puis passer a `false` pour tester le vrai ticket Steam ;
+6. verifier dans `Player.log` : `Steam Initialized!`, l'App ID, puis l'absence
+   de `SteamLoginAsync: Failed...` ; cote serveur, `login STEAM ... ticket=N
+   octets` doit avoir N > 0.
+
+Limites SSE inchangees : pas d'inventaire/devise Steam, pas de matchmaking
+Steam ; l'App ID ne change que l'identite presentee a Steam.
+
+Pour la rotation, la liste des cles du build est extraite :
 `analysis/UnitTable.asset.raw` + `analysis/hexdump_unit.py` donnent
 `UnitTable { count = 64 }` et les noms dans l'ordre
 (`1 Gunbot, 2 Wasp, 3 HQ, 4 MissileBot, 5 Worker, 6 Bomber, 7 Mortar, …`).
