@@ -470,6 +470,30 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
   un projet de prefabs exploitable) ; la migration actuelle valide donc
   seulement la chaîne d'outils, pas les assets du jeu.
 
+### 22/10/2026 — vraie source d'assets : export AssetRipper
+
+AssetRipper 1.3.14 (GUI Web) est disponible à
+`D:\Users\lego37\Desktop\battle aces\asset ripper`. Il avait déjà servi le
+26/07/2026 : 27 536 assets exportés en **2022.3.40f1** (ScriptExportMode
+`Hybrid`, shaders `Dummy`), mais l'export était sur `C:` et a été supprimé
+depuis.
+
+L'export est relancé en mode **headless** (serveur HTTP local, port 17345) :
+
+- entrée : `E:\Battle Aces (Beta)\Battle Aces (Beta)` (installation propre,
+  la même structure que celle utilisée en juillet) ;
+- sortie : `E:\Battle Aces (Beta)\unity\ripped_2022_3_40f1` — AssetRipper
+  écrit le projet dans le sous-dossier `ExportedProject` ;
+- client : `E:\Battle Aces (Beta)\unity\assetripper_client.py`
+  (`POST /LoadFolder`, puis `POST /Export/UnityProject`) ;
+- journal : `...\asset ripper\AssetRipper_20261022_220607.log` (progression
+  `ExportProgress : (n/27536)`).
+
+Cette source contient les prefabs, scènes, matériaux et scripts exportés par
+AssetRipper : c'est elle qu'il faut ouvrir en 2022.3.40f1, puis migrer en
+copie vers Unity 6. Ne pas convertir les prefabs à la main : vérifier d'abord
+ce que Unity importe tel quel.
+
 ---
 
 ## 6. Journal daté

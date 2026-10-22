@@ -85,8 +85,23 @@ Derniere mise a jour : 22/10/2026 22:05.
   dissolution si le salon precedent devient vide.
 - Validation : nouveau scenario 7 de `smoke_lobby_actions.py` (7/7 OK),
   `smoke_lan.py`, `smoke_lobby_capacity.py` et `test_patches.py` OK.
-- Le FrontEmu 10148 (PID 8848) tourne encore l'ancien code : le redemarrer
-  pour appliquer le correctif a l'UI.
+- FrontEmu 10148 redemarre le 22/10 a 22:10 (PID 24796) avec le correctif ;
+  le client etant ferme, aucun test UI n'a ete interrompu.
+
+### En cours — export AssetRipper du projet Unity (22/10)
+
+- AssetRipper 1.3.14 est disponible :
+  `D:\Users\lego37\Desktop\battle aces\asset ripper\AssetRipper.GUI.Free.exe`.
+- L'export de juillet avait produit 27 536 assets (Unity 2022.3.40f1) mais
+  avait ete supprime de `C:` ; il est relance proprement sur `E:` avec le
+  mode headless (HTTP local, port 17345) :
+  - entree : `E:\Battle Aces (Beta)\Battle Aces (Beta)` (installation propre) ;
+  - sortie : `E:\Battle Aces (Beta)\unity\ripped_2022_3_40f1` ;
+  - client : `E:\Battle Aces (Beta)\unity\assetripper_client.py` ;
+  - journal : `...\asset ripper\AssetRipper_20261022_220607.log`.
+- A suivre : ouverture du projet exporte en 2022.3.40f1, verification des
+  prefabs/scenes, puis copie de migration vers 6000.6.7f1 (sans convertir les
+  prefabs importables tels quels).
 
 ### Termine — chaine d'outils Unity (21/10)
 
@@ -109,15 +124,14 @@ Derniere mise a jour : 22/10/2026 22:05.
 
 1. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
    une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
-2. Redemarrer le FrontEmu 10148 avec le correctif de changement de salon
-   (client ferme, machine a liberer avant de relancer l'UI).
 2. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
    Steam pour tester le vrai ticket.
-3. Migration Unity : chaine 2022.3.40f1 -> Unity 6 validee sur projet vide ;
-   bloquee pour les assets tant que la source du projet Unity d'origine n'est
-   pas fournie (2022.3.76f1 est de toute facon verrouille par la licence).
+3. Migration Unity : export AssetRipper en cours vers
+   `unity\ripped_2022_3_40f1` ; ensuite ouvrir en 2022.3.40f1, verifier les
+   prefabs/scenes, puis migrer une copie vers 6000.6.7f1. 2022.3.76f1 reste
+   verrouille par la licence Industry/Enterprise.
 4. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
 
