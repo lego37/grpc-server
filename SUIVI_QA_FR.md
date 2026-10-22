@@ -6,7 +6,7 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 22/10/2026 04:45.
+Derniere mise a jour : 22/10/2026 21:10.
 
 ## Etat
 
@@ -59,16 +59,31 @@ Derniere mise a jour : 22/10/2026 04:45.
 - Ticket Steam vide = normal (`bypass_steam_auth = true`, App ID 480 via
   SmartSteamEmu) ; a retester avec un ticket reel.
 
+### Termine — QA des menus (partiel, 22/10)
+
+- Ecrans ouverts dans l'UI reelle et captures : INFOS RANGS, CONTRATS,
+  SAISON 0 (Sentier de la guerre), DECK D'UNITES (sauvegarde emplacement
+  occupe et vide), OBJETS COSMETIQUES (banniere equipee), OPTIONS (les 5
+  onglets), dialogue QUITTER/ANNULER.
+- Serveur : `save_deck_request` -> `save_deck[0]`/`save_deck[1]` ->
+  `save_deck_response { save_ok: true }` ; equiper une banniere ->
+  `save_cosmetic_loadout_request { banner { id: 113 } }` + telemetrie.
+- Constats : CONTRATS vide (aucun proto contrat), Top quotidien / Top
+  saisonnier / AMIS sans effet ni requete, onglet TAG inerte, libelles du
+  battle pass qui se superposent en fin de piste (artefact d'affichage).
+  Detail dans `README_QA_FR.md` (section 22/10/2026 — QA des menus).
+- Le client a ete ferme proprement a 13:27 (fin de session, pas un crash).
+
 ### En cours / a faire
 
-1. QA de tous les menus et cas limites (partie personnalisee 1v1/2v2,
-   changement de mode, invitations, groupe, retour au menu, relance).
-3. App ID : verifier l'integration de l'App ID 480 (en attendant le nouvel ID
-   Steam), notamment le matchmaking.
-4. Migration Unity : projet de reference en 2022.3.40f1, puis 2022.3.76f1,
+1. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
+   une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
+2. App ID : verifier l'integration de l'App ID 480 (en attendant le nouvel ID
+   Steam), notamment le matchmaking et le ticket Steam reel.
+3. Migration Unity : projet de reference en 2022.3.40f1, puis 2022.3.76f1,
    puis copie de migration vers Unity 6. Ne pas copier de volumes importants
    sur `C:` ; ne pas reconvertir les prefabs importables tels quels.
-5. Ne rien supprimer des outils existants : les documenter et les archiver
+4. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
 
 ## Comment reprendre

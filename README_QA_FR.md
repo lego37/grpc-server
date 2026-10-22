@@ -713,3 +713,51 @@ connexions. `--count 3 --mode 2` crée les trois invités du test 2v2 (le
 dernier doit voir 4 membres). Les invités n'ont pas de canal partie : leurs
 armées restent inactives ; pour un vrai match à quatre, utiliser quatre
 clients UI sur deux machines.
+
+## 22/10/2026 — QA des menus (client relancé à 06:39)
+
+Client relancé par SmartSteamLoader (PID 27516, loader 24644), login à
+06:39:54 sur le FrontEmu 10148 (PID 8848). Tous les écrans ci-dessous ont été
+ouverts par l'UI réelle, captures locales `serveur/analysis/qa_*.png`.
+
+### Écrans vérifiés
+
+| Écran | Résultat |
+| --- | --- |
+| ACENET (en-tête) | pas un bouton, aucun panneau attendu |
+| INFOS RANGS | panneau OK, ligues FER -> ACE DES ACES et seuils |
+| CONTRATS | panneau OK mais **vide** : « 0 actif(s) / 0 terminé(s) », « Aucun contrat à afficher. » (aucun proto contrat) |
+| Top quotidien | **aucun panneau, aucune requête serveur** |
+| Top saisonnier | **aucun panneau, aucune requête serveur** |
+| SAISON 0 | Sentier de la guerre OK : 40 tuiles (20 paliers x gratuit/premium), 0/1000 XP, récompenses verrouillées ; flèches G/D fonctionnelles |
+| DECK D'UNITÉS | éditeur OK ; sauvegarde sur emplacement occupé -> confirmation puis `save_deck_request` -> `save_deck[0]` ; sur emplacement vide -> `save_deck[1]` sans confirmation ; `save_deck_response { save_ok: true }` |
+| OBJETS COSMÉTIQUES | catégories OK (matrice, base, ouvrier, coup de grâce, camouflage, avatar, bannière, emotes) ; équiper une bannière -> `save_cosmetic_loadout_request { banner { id: 113 } }` + télémétrie ; le client renvoie aussi `save_selected_deck_request` |
+| AMIS | **aucun panneau, aucune requête** (badge « 1 » affiché) ; social Steam indisponible sous SmartSteamEmu |
+| OPTIONS | 5 onglets OK (GRAPHISMES, AUDIO, JOUABILITÉ, RACCOURCIS, GÉNÉRAL) ; réglages persistants ; région : **Europe seule** ; bouton PARAMÈTRES PAR DÉFAUT non cliqué (changerait la résolution) |
+| QUITTER | dialogue « QUITTER / Retour bureau » ; ANNULER ramène au menu |
+
+### Points relevés (à traiter ou à documenter)
+
+1. **Onglet TAG** des cosmétiques inerte (le clic ne change pas la catégorie,
+   aucun élément affiché) ; les autres catégories répondent.
+2. **Top quotidien / Top saisonnier / AMIS** : boutons sans effet et sans
+   requête ; à raccorder au jour où le backend social/classement existera.
+3. **Fin de piste du battle pass** : en scrollant jusqu'au bout, les libellés
+   de paliers se superposent (« 40 » et « 21 » au même endroit, « 29 » sous
+   une tuile vide) — artefact de recyclage des tuiles, sans impact serveur.
+4. **CONTRATS vide** : le protocole front ne contient aucun message contrat ;
+   l'écran restera vide tant qu'un flux dédié n'est pas ajouté.
+5. Le menu n'émet aucune requête pour les écrans purement locaux ; seuls les
+   decks et cosmétiques déclenchent des messages (`save_deck_request`,
+   `save_selected_deck_request`, `save_cosmetic_loadout_request`).
+6. Le client a été fermé proprement à 13:27 (fin de session, pas un crash) ;
+   les tests restants (files de matchmaking, QUITTER -> bureau, didacticiel)
+   demandent un relancement.
+
+### Reste à tester sur les menus
+
+- file 1v1 / 2v2 / 2v1A : entrée en file, partie trouvée (le serveur sert une
+  partie contre IA), annulation/retour ;
+- QUITTER -> Retour bureau (fermeture réelle) ;
+- GÉNÉRAL -> FAIRE LE TUTORIEL et REGARDER LA CINÉMATIQUE ;
+- bascule de région (une seule valeur disponible) et PARAMÈTRES PAR DÉFAUT.
