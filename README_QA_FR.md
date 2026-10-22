@@ -669,8 +669,9 @@ sauvegarde de decks ; `--unanswered` vérifie le contrat requête → réponse
 attendue (table `REPONSES`).
 
 `serveur/frontemu/smoke_lobby_actions.py` : test gRPC des actions de salon
-(`update_member`, `promote_host`, `kick_member`), journal dédié
-`smoke_lobby_actions.log` pour ne pas polluer `front_emu.log`.
+(`update_member`, `promote_host`, `kick_member`, changement de mode direct
+sans `leave_lobby`), journal dédié `smoke_lobby_actions.log` pour ne pas
+polluer `front_emu.log`.
 
 `serveur/frontemu/smoke_lobby_capacity.py` : test des limites de salon
 (1v1 = 2 joueurs, 2v2 = 4), promotion de l'hôte, dissolution et garde
@@ -761,3 +762,32 @@ ouverts par l'UI réelle, captures locales `serveur/analysis/qa_*.png`.
 - QUITTER -> Retour bureau (fermeture réelle) ;
 - GÉNÉRAL -> FAIRE LE TUTORIEL et REGARDER LA CINÉMATIQUE ;
 - bascule de région (une seule valeur disponible) et PARAMÈTRES PAR DÉFAUT.
+
+## 22/10/2026 — Cas limite : nouveau salon sans `leave_lobby` (corrigé)
+
+Reproduit avec `serveur/analysis/qa_lobby_edges.py` (serveur interne, deux
+clients gRPC) :
+
+1. A crée un salon 1v1, B le rejoint (2/2).
+2. B envoie un `create_lobby_request` **2v2 sans quitter** le 1v1.
+3. Avant correctif, `LOBBIES` gardait B dans les deux salons ; A pouvait
+   lancer son 1v1 et B recevait `create_game_response` +
+   `lobby_closed_notification` alors qu'il venait de créer son propre 2v2.
+
+Cause : le chemin `create_lobby_request` ne détachait pas le joueur de son
+salon précédent. La correction ajoute `detach_from_previous_lobby()`, appelée
+avant de créer/rejoindre : elle retire le joueur de l'ancien salon (promotion
+de l'hôte suivant, diffusion du nouvel état, dissolution si vide), sans
+toucher au salon cible si c'est déjà le sien (`keep=`).
+
+Validation :
+
+- `qa_lobby_edges.py` : après le changement, le 1v1 de A ne contient plus que
+  A, le 2v2 de B contient B, et le lancement de A n'envoie plus rien à B ;
+- `smoke_lobby_actions.py` : nouveau scénario 7 (« changement de mode direct
+  sans leave_lobby ») -> OK, les 7 scénarios passent ;
+- `smoke_lan.py`, `smoke_lobby_capacity.py`, `test_patches.py` : OK (aucune
+  régression).
+
+Le FrontEmu en écoute (PID 8848) tourne encore l'ancien code : à redémarrer
+pour appliquer le correctif à l'UI, quand la machine est libre.

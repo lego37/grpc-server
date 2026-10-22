@@ -6,7 +6,7 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 22/10/2026 21:10.
+Derniere mise a jour : 22/10/2026 22:05.
 
 ## Etat
 
@@ -74,6 +74,20 @@ Derniere mise a jour : 22/10/2026 21:10.
   Detail dans `README_QA_FR.md` (section 22/10/2026 — QA des menus).
 - Le client a ete ferme proprement a 13:27 (fin de session, pas un crash).
 
+### Termine — changement de salon sans leave_lobby (22/10)
+
+- Bug reproduit avec `serveur/analysis/qa_lobby_edges.py` : un membre d'un
+  salon 1v1 qui cree un 2v2 sans quitter restait inscrit dans les deux ;
+  l'hote du 1v1 pouvait lancer et le serveur envoyait `create_game_response`
+  a ce joueur, alors qu'il venait de creer son propre salon.
+- Correctif : `detach_from_previous_lobby()` appele au debut de
+  `create_lobby_request` ; promotion de l'hote suivant, diffusion de l'etat,
+  dissolution si le salon precedent devient vide.
+- Validation : nouveau scenario 7 de `smoke_lobby_actions.py` (7/7 OK),
+  `smoke_lan.py`, `smoke_lobby_capacity.py` et `test_patches.py` OK.
+- Le FrontEmu 10148 (PID 8848) tourne encore l'ancien code : le redemarrer
+  pour appliquer le correctif a l'UI.
+
 ### Termine — chaine d'outils Unity (21/10)
 
 - Projet de reference vide cree avec la version exacte du build 37822 :
@@ -95,6 +109,8 @@ Derniere mise a jour : 22/10/2026 21:10.
 
 1. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
    une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
+2. Redemarrer le FrontEmu 10148 avec le correctif de changement de salon
+   (client ferme, machine a liberer avant de relancer l'UI).
 2. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID

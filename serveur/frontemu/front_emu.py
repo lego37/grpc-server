@@ -1910,6 +1910,34 @@ def lobby_broadcast(cfg, lb, exclude=None):
                    lobby_notification(lb.state, lobby_receiver(cfg, lb, p)))
 
 
+def detach_from_previous_lobby(cfg, peer, keep=None, raison="nouveau salon"):
+    """Retire un joueur de son salon precedent avant d'en creer/rejoindre un.
+
+    Le client envoie normalement leave_lobby avant de changer de mode, mais
+    une UI qui enchaine deux create_lobby_request (ou une reconnexion) peut
+    l'oublier. Sans ce nettoyage, l'ancien salon garde le joueur dans
+    `peers`/`members` : son hote peut lancer une partie et le serveur envoie
+    create_game_response a un joueur qui est deja dans un autre salon.
+    """
+    old = LOBBIES.get(peer)
+    if old is None or old is keep:
+        return
+    old.drop(peer)
+    LOBBIES.pop(peer, None)
+    s = FRONTS.get(peer)
+    if s is not None:
+        s.lobby = None
+    if not old.peers:
+        LOBBIES.pop(old.host, None)
+        log("    salon precedent dissous (%s)" % raison)
+    else:
+        lobby_broadcast(cfg, old)
+        log("    joueur retire du salon precedent (%s) -> %d joueur(s) "
+            "restant(s), hote=%r"
+            % (raison, len(old.peers),
+               old.claims[old.host].player_name))
+
+
 def prepare_lobby_game_data(cfg, lb):
     """GameData servi a TOUS les membres : le temoin, une armee par joueur.
 
@@ -2337,6 +2365,10 @@ def process_front(msg, cfg, peer):
     elif msg.HasField("create_lobby_request"):
         req = msg.create_lobby_request
         lb = joinable_lobby(peer, req.game_mode)
+        # Le client peut demander un autre salon sans avoir envoye
+        # leave_lobby (changement de mode direct, reconnexion) : le detacher
+        # de l'ancien AVANT de le compter dans le nouveau.
+        detach_from_previous_lobby(cfg, peer, keep=lb)
         if lb is not None:
             # ---------------------------------------------- 2e client LAN
             # Aucune invitation n'est necessaire (Steam n'est pas implique) :

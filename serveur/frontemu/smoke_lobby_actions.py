@@ -21,7 +21,7 @@ sys.path.insert(0, HERE)
 
 import front_emu as fe                         # noqa: E402
 import front_pb_pb2                            # noqa: E402
-from smoke_lan import Client, login, creer_salon   # noqa: E402
+from smoke_lan import Client, login, creer_salon, lancer  # noqa: E402
 
 # journal separe : les sessions de test ne doivent pas polluer front_emu.log
 fe.LOG_FILE = os.path.join(HERE, "smoke_lobby_actions.log")
@@ -198,6 +198,39 @@ def main():
         ls = ra.create_lobby_response.lobby_state.lobby_state
         assert len(ls.members) == 2, len(ls.members)
         print("OK  retour dans le salon")
+        A.drain()
+        B.drain()
+        print("\n--- 7. changement de mode direct (sans leave_lobby)")
+        m = front_pb_pb2.FrontServerConsumer()
+        m.create_lobby_request.game_mode = 2
+        m.create_lobby_request.rating.league = 1
+        m.create_lobby_request.host_player.player_handle.steam_id = 1111
+        m.create_lobby_request.host_player.player_name = "Invite"
+        B.send(m)
+        rb = B.wait_for(lambda x: x.HasField("create_lobby_response"),
+                        quoi="create_lobby_response (2v2)")
+        lsb = rb.create_lobby_response.lobby_state.lobby_state
+        assert lsb.game_mode == 2, lsb.game_mode
+        assert len(lsb.members) == 1, len(lsb.members)
+        # l'ancien salon 1v1 ne doit plus contenir l'invite
+        na = A.wait_for(lambda x: x.HasField("lobby_state_notification"),
+                        quoi="lobby_state_notification (depart de l'invite)")
+        lsa = na.lobby_state_notification.lobby_state
+        assert len(lsa.members) == 1, len(lsa.members)
+        assert not any(
+            mm.player_handle.player_handle.steam_id == idb
+            for mm in lsa.members), "l'invite est reste dans l'ancien salon"
+        print("OK  B dans un 2v2, l'ancien 1v1 ne garde que l'hote")
+        # l'hote lance : l'invite ne doit plus etre embarque
+        A.drain()
+        B.drain()
+        lancer(A)
+        time.sleep(0.8)
+        with B.lock:
+            recus = [x for x in B.recues
+                     if x.HasField("create_game_response")]
+        assert not recus, "l'invite a recu le lancement du salon qu'il a quitte"
+        print("OK  le lancement du 1v1 ne touche plus l'invite")
     finally:
         A.close()
         B.close()
