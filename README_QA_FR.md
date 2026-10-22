@@ -627,9 +627,29 @@ Plan (à exécuter dans cet ordre, tout sur **E:** pour ne pas remplir C:) :
 - tests : `smoke_lobby_capacity.py` étape 5b (2v2, 4 clients gRPC) ->
   armées `[B, A, C, D]`, alliances `[0, 1, 0, 1]`, puis échange inverse ;
   `smoke_lobby_actions.py` étape 2c (1v1) -> `[invité (slot 0), hôte (slot 1)]` ;
-- restant à valider en UI : le serveur 10148 (PID 11888, démarré à 18:30)
-  tourne encore avec le code d'avant le correctif ; il doit être redémarré
-  pour vérifier à l'écran l'équipe et le point de départ d'un 2v2 4/4.
+- **validation en UI (21/10 23:07-23:12)** : serveur 10148 redémarré avec le
+  code corrigé (PID 8848, 22:54), client reconnecté, salon 2v2 4/4
+  (`smoke_custom_guest.py --count 3 --mode 2 --hold 900`, PID 37348) ;
+  drag de la carte `lego37` de l'Équipe 1 vers l'Équipe 2 (slot 1) ->
+  `update_member : 'lego37' role=1 slot=1 (echange avec 'Invite1')` ;
+  l'UI affiche Équipe 1 = Invite1 + Invite2 / Équipe 2 = lego37 + Invite3
+  (`lobby_2v2_swap_before_start.png`) ;
+- clic sur LANCER UNE PARTIE (le premier clic à 23:10 n'a pas été pris, il a
+  fallu ramener la fenêtre au premier plan puis glisser le curseur avant de
+  cliquer) -> match lancé à 23:12:38, GameData servi (dump
+  `02_20261021-231238_mode2.json`) :
+  armée 0 / slot 0 / alliance 0 = Invite1, armée 1 / slot 1 / alliance 1 =
+  lego37, armée 2 / slot 2 / alliance 0 = Invite2, armée 3 / slot 3 /
+  alliance 1 = Invite3 ; `alliances = [[0, 2], [1, 3]]` ;
+- en jeu (`ingame_2v2_swap_01.png`, `ingame_2v2_swap_tab.png`) : la barre du
+  bas montre `lego37` en vert (soi-même), `Invite1 (2)` et `Invite2 (3)` en
+  rouge (ennemis) — avec l'ancien ordre d'arrivée, l'ennemi aurait été
+  `Invite1` + `Invite3` ; l'en-tête de l'allié `Invite3` est masqué par
+  l'infobulle « SUPER MORTIER » (souris laissée sur une unité), mais la
+  couleur bleue de sa carte et l'absence d'`Invite3` côté ennemi confirment
+  l'équipe. Leçon : parquer la souris hors des cartes avant toute capture ;
+- la partie s'est terminée pendant la nuit (retour au menu à 04:37), sans
+  erreur serveur ; suite QA à reprendre sur les menus et le démarrage.
 
 ---
 

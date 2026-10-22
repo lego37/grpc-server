@@ -1187,6 +1187,8 @@ en jeu (les touches de commandement sont celles qui manquaient) :
 | `Échap` | `CancelButton` | |
 | `Espace` | `Continue` | valider |
 
+Mettre la souris dans un bord de l'écran fera bouger la caméra, sa position peu être
+observé dans la minicarte en bas à droite de l'écran.
 À retenir pour nos tests automatiques : **F3 = abandon immédiat**, c'est le
 chemin le plus court pour atteindre l'écran de résultat (utilisé pour valider le
 correctif du débrief).
@@ -1602,7 +1604,7 @@ mais il ne dois servir que pour créer un nouveau build
 D'autre éditeurs ont été trouvé sur D: et il a été confirmé via unity hub que les 
 dépendances ont été installé "D:\Program Files\Unity\Hub\Editor"
 
-   ### Les replay, une autre source d’analyse ###
+### Les replay, une autre source d’analyse ###
 Il a été noté que l’utilisation de replay archivé pour comparer une situation c’est avéré fructueux à chaque reprise maintenant que le jeu peu jouer les replay
 Les replay archivé ne doivent pas être déplacé ou modifier, il sera préférable d’en faire une copie dans l’espace de travail
 Les replay archivé du build 37822 sont stocké 
