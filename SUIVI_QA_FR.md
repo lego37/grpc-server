@@ -41,11 +41,27 @@ Derniere mise a jour : 22/10/2026 04:45.
   Parquer la souris hors des cartes avant une capture (les infobulles masquent
   les en-tetes de joueurs).
 
+### Termine — audit de la pile de demarrage (22/10)
+
+- Chronologie relevee sur deux demarrages reels (a froid 18:30:49 et
+  reconnexion 22:57:13) : aucun message client avant `steam_login_request`,
+  puis `login_response` + `version_response` + `debug_info_update` dans le
+  meme lot, `get_game_versions` et son acquittement dans la seconde, decks et
+  cosmetiques a +6 s. Detail et couverture complete du proto dans
+  `serveur/analysis/AUDIT_DEMARRAGE_FR.md`.
+- `check_client_version` et `get_filtered_environments` ne sont jamais
+  envoyes par ce build (code mort / config locale) ; le `version_response`
+  pousse par le serveur est bien celui qui debloque le didacticiel.
+- Correctif : `debug_info_update.connected_client_count` etait fige a 1 ;
+  il reflete maintenant `len(FRONTS)` (2 pour `smoke_lan.py`, log
+  `debug_info_update : 2 client(s) connecte(s)`). `test_patches.py` et
+  `smoke_lan.py` passent.
+- Ticket Steam vide = normal (`bypass_steam_auth = true`, App ID 480 via
+  SmartSteamEmu) ; a retester avec un ticket reel.
+
 ### En cours / a faire
 
-1. QA de la pile de demarrage (login -> menu) : verifier l'ordre et le
-   contenu de chaque message, sans raccourci.
-2. QA de tous les menus et cas limites (partie personnalisee 1v1/2v2,
+1. QA de tous les menus et cas limites (partie personnalisee 1v1/2v2,
    changement de mode, invitations, groupe, retour au menu, relance).
 3. App ID : verifier l'integration de l'App ID 480 (en attendant le nouvel ID
    Steam), notamment le matchmaking.

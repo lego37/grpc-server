@@ -2190,9 +2190,14 @@ def process_front(msg, cfg, peer):
         log("    version_response pousse (api_ok/build_ok) -> IsVersionAcceptable")
         emit("version_response", sub)
 
-        # le front pousse aussi l'etat des instances de debug (visible en dev)
+        # le front pousse aussi l'etat des instances de debug (visible en dev).
+        # Le compte doit refleter les connexions REELLES (LAN/2v2) : annoncer 1
+        # en dur faisait croire a une seule instance meme avec quatre clients.
+        with FRONTS_LOCK:
+            n_clients = len(FRONTS)
         di = mk("front_pb.DebugInfoUpdateNotification")
-        di.connected_client_count = 1
+        di.connected_client_count = n_clients
+        log("    debug_info_update : %d client(s) connecte(s)" % n_clients)
         emit("debug_info_update", di)
 
     # ------------------------------------------------------------ profil / decks
