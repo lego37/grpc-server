@@ -6,7 +6,7 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 22/10/2026 22:05.
+Derniere mise a jour : 23/10/2026 (AssetRipper 2.0 / import Unity Level2).
 
 ## Etat
 
@@ -88,20 +88,54 @@ Derniere mise a jour : 22/10/2026 22:05.
 - FrontEmu 10148 redemarre le 22/10 a 22:10 (PID 24796) avec le correctif ;
   le client etant ferme, aucun test UI n'a ete interrompu.
 
-### En cours — export AssetRipper du projet Unity (22/10)
+### En cours — AssetRipper 2.0, correctif DLL et import Unity (23/10)
 
-- AssetRipper 1.3.14 est disponible :
-  `D:\Users\lego37\Desktop\battle aces\asset ripper\AssetRipper.GUI.Free.exe`.
-- L'export de juillet avait produit 27 536 assets (Unity 2022.3.40f1) mais
-  avait ete supprime de `C:` ; il est relance proprement sur `E:` avec le
-  mode headless (HTTP local, port 17345) :
-  - entree : `E:\Battle Aces (Beta)\Battle Aces (Beta)` (installation propre) ;
-  - sortie : `E:\Battle Aces (Beta)\unity\ripped_2022_3_40f1` ;
-  - client : `E:\Battle Aces (Beta)\unity\assetripper_client.py` ;
-  - journal : `...\asset ripper\AssetRipper_20261022_220607.log`.
-- A suivre : ouverture du projet exporte en 2022.3.40f1, verification des
-  prefabs/scenes, puis copie de migration vers 6000.6.7f1 (sans convertir les
-  prefabs importables tels quels).
+- Nouvel outil : AssetRipper 2.0.0 Premium (build 2026-08-24, commit
+  `962aef74f02f24eb17ffc2874155bded22bb8a63`), pilote en headless par l'API
+  HTTP locale (port 10150) :
+  - binaire : `E:\Battle Aces (Beta)\Other Tools\AssetRipper_win_x64\AssetRipper.GUI.Premium.exe` ;
+  - sortie Level3 : `unity\ripped_2026_2_0_0` (55 678 fichiers, 20,82 Go,
+    14 080 `.asset`, 1 635 `.prefab`, 8 `.unity`, 11 424 YAML avec
+    `MonoBehaviour`) ;
+  - sortie Level2 : `unity\ripped_2026_2_0_0_level2` (55 537 fichiers,
+    20,78 Go, memes assets/prefabs/scenes, DLL en stubs) ;
+  - reglages : `ScriptContentLevel=Level2`, `ScriptExportMode=Hybrid`,
+    export des assets illisibles active, separation des meshes statiques.
+- Cause racine du crash de l'ancien export : Unity/Mono ne peut pas construire
+  la vtable des classes concretes derivees d'une base generique
+  (`Uncapped.AlertEventRequirementElement : IntegerElement<,>`). Reproduit
+  isolement dans `unity\test_rgame_2022` :
+  `TypeLoadException: VTable setup of type Uncapped.AlertEventRequirementElement failed`.
+  L'erreur `The class ... could not be instantiated` puis le SIGSEGV de
+  l'import precedent venaient de la deserialisation de `_elements`.
+- Correctif Cecil (`unity\ctor_patch\Program.cs`, rebuild Release) :
+  - rattache les classes concretes "plain" a base generique directement a
+    `System.Object` et copie les champs serialises de la base (`_id`, `_edit`,
+    337 champs au total) ;
+  - supprime les contraintes generiques devenues invalides (les tables
+    `IntTable<,>` restent generiques) ;
+  - reconstruit les `.ctor()` manquants, vides, en `ret`, ou qui levent
+    `Cpp2IlInjected.AnalysisFailedException`, en appelant le constructeur de
+    base ; idem pour les `.cctor` ;
+  - resultat sur le Level2 : `RGame.dll` 144 types reparentes, 150 ctors
+    remplaces, 429 ajoutes ; `RGame.Generated.dll` 11 types, 44 ctors ;
+    `RGame.Collections.dll` 4 types, 7 ctors. References finales `mscorlib`
+    (aucun `System.Private.CoreLib`).
+- DLL patchees dans le projet Level2 (originales sauvegardees dans
+  `AuxiliaryFiles\original_plugins_level2`) : `RGame.dll`,
+  `RGame.Generated.dll`, `RGame.Collections.dll`.
+- Validation Unity 2022.3.40f1 : dans `test_rgame_2022`, creation de
+  `AlertEventRequirementTable` + `AlertEventRequirementElement`, ecriture de
+  `_elements` (`_id`, `EventName`) et rechargement de l'asset sans erreur.
+- Import batch du projet Level2 en cours avec l'editeur exact
+  `2022.3.40f1` (`-disable-assembly-updater`, PID 38468, log
+  `unity\import_level2_2022.log`). Aucune erreur `TypeLoadException`,
+  `VTable`, `could not be instantiated` ni `SIGSEGV` jusqu'ici ; l'import
+  progresse dans les textures (Library ~6 Go).
+- A suivre : fin de l'import, inspection des scenes (`RGameInit`, etc.),
+  prefabs et tables ; puis ouverture d'une copie dans Unity `6000.6.7f1` et
+  evaluation du plugin MCP Unity. Ne pas convertir les prefabs importables
+  tels quels.
 
 ### Termine — chaine d'outils Unity (21/10)
 
@@ -128,10 +162,13 @@ Derniere mise a jour : 22/10/2026 22:05.
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
    Steam pour tester le vrai ticket.
-3. Migration Unity : export AssetRipper en cours vers
-   `unity\ripped_2022_3_40f1` ; ensuite ouvrir en 2022.3.40f1, verifier les
-   prefabs/scenes, puis migrer une copie vers 6000.6.7f1. 2022.3.76f1 reste
-   verrouille par la licence Industry/Enterprise.
+3. Migration Unity : import Level2 AssetRipper 2.0 en cours dans
+   `unity\ripped_2026_2_0_0_level2\ExportedProject` (2022.3.40f1) ; verifier
+   les prefabs/scenes, puis migrer une copie vers 6000.6.7f1. 2022.3.76f1
+   reste verrouille par la licence Industry/Enterprise. L'export Level3
+   `unity\ripped_2026_2_0_0` est conserve pour les assets et l'etude du code,
+   mais ses DLL ne sont pas importables telles quelles (Cecil ne peut pas
+   reecrire certaines signatures de tableaux).
 4. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
 

@@ -494,6 +494,123 @@ AssetRipper : c'est elle qu'il faut ouvrir en 2022.3.40f1, puis migrer en
 copie vers Unity 6. Ne pas convertir les prefabs à la main : vérifier d'abord
 ce que Unity importe tel quel.
 
+### 23/10/2026 — AssetRipper 2.0 Premium, Level2/Level3 et correctif des DLL
+
+AssetRipper 1.3.14 ne suffit pas pour ce build : l'export précédent avait des
+`MonoBehaviour` majoritairement vides et un crash à l'import. La nouvelle
+version **2.0.0 Premium** (build 2026-08-24, commit
+`962aef74f02f24eb17ffc2874155bded22bb8a63`) est installée dans
+`E:\Battle Aces (Beta)\Other Tools\AssetRipper_win_x64`. Elle est pilotée en
+headless par son API HTTP locale (port **10150**), avec
+`AssetRipper.Settings.json` comme source de vérité :
+
+- `ScriptContentLevel=Level2` ou `Level3` ;
+- `ScriptExportMode=Hybrid` ;
+- export des assets illisibles, textures d'origine et séparation des meshes
+  statiques activés.
+
+Deux exports ont été produits depuis l'installation propre
+`E:\Battle Aces (Beta)\default` :
+
+| export | racine | contenu | DLL | usage |
+|--------|--------|---------|-----|-------|
+| Level3 | `unity\ripped_2026_2_0_0` | 55 678 fichiers, 20,82 Go, 14 080 `.asset`, 1 635 `.prefab`, 8 `.unity`, 11 424 YAML avec `MonoBehaviour` | 224 DLL, `RGame.dll` 3,77 Mo | assets, prefabs, scènes et étude du code |
+| Level2 | `unity\ripped_2026_2_0_0_level2` | 55 537 fichiers, 20,78 Go, mêmes assets/prefabs/scènes, 11 424 MonoBehaviours | 86 DLL, `RGame.dll` 1,44 Mo (stubs) | **import Unity** |
+
+Le Level3 est le plus fidèle pour les assets, mais ses DLL ne sont **pas**
+importables telles quelles : Cecil échoue à réécrire certaines signatures de
+tableaux locaux (`ArrayType.get_IsVector`, index hors bornes), et les
+constructeurs reconstruits par Cpp2IL lèvent
+`Cpp2IlInjected.AnalysisFailedException`. Le Level2 conserve les champs et les
+constructeurs de base mais vide les corps de méthode ; c'est acceptable pour
+ouvrir le projet, inspecter les scènes/prefabs et préparer la migration Unity 6.
+
+#### Cause racine du crash Unity
+
+Le crash ne venait pas d'une limite générale de la sérialisation Unity : des
+tests dans `unity\test_generic_2022` (base générique, tableau générique,
+base générique auto-référente à deux paramètres) sérialisent et rechargent
+correctement en 2022.3.40f1. Il est spécifique aux types récupérés de `RGame.dll` :
+
+- `Uncapped.AlertEventRequirementElement` dérive de
+  `Uncapped.IntegerElement<AlertEventRequirementElement, AlertEventRequirementTable>` ;
+- Unity/Mono ne peut pas construire sa vtable :
+  `TypeLoadException: VTable setup of type Uncapped.AlertEventRequirementElement failed` ;
+- l'import de l'asset `AlertEventRequirementTable.asset` affichait
+  `The class 'Uncapped.AlertEventRequirementElement' could not be instantiated!`,
+  puis un `SIGSEGV` en désérialisant `_elements`.
+
+Le même crash a été reproduit de façon minimale dans
+`unity\test_rgame_2022` en chargeant `RGame.dll` comme plugin et en appelant
+`Activator.CreateInstance` sur le type, sans passer par l'import complet.
+
+#### Correctif Cecil (`unity\ctor_patch`)
+
+Le patcher `unity\ctor_patch\Program.cs` a été réécrit pour :
+
+1. rattacher les classes concrètes « plain » (non `UnityEngine.Object`) dont
+   la base immédiate est générique directement à `System.Object` ;
+2. copier dans la classe les champs sérialisés de la base générique, avec
+   substitution des paramètres génériques (`_id`, `_edit`, etc.) ;
+3. supprimer les contraintes génériques devenues invalides : sans cela,
+   `IntTable<AlertEventRequirementElement, AlertEventRequirementTable>` lève
+   `TypeLoadException: Invalid generic instantiation ... IntTable`2` après le
+   reparentage de l'élément ;
+4. reconstruire les `.ctor()` manquants, vides, en simple `ret`, ou qui lèvent
+   `AnalysisFailedException`, en appelant le constructeur de base ; les
+   `.cctor` vides sont également réparés ;
+5. conserver les tables `IntTable<,>` génériques (elles se chargent
+   correctement une fois les contraintes retirées).
+
+Commande type (les DLL d'origine sont sauvegardées hors du dossier importé) :
+
+```
+dotnet unity\ctor_patch\bin\Release\net10.0\ctor_patch.dll `
+  <entree.dll> <sortie.dll> `
+  "...\ExportedProject\Assets\Plugins" `
+  "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Data\Managed" `
+  "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Data\Managed\UnityEngine"
+```
+
+Résultats Level2 :
+
+- `RGame.dll` : 144 types reparentés, 337 champs copiés, 150 constructeurs
+  remplacés, 429 ajoutés, 144 `.cctor` réparés ;
+- `RGame.Generated.dll` : 11 types reparentés, 22 champs, 44 constructeurs
+  remplacés, 1 ajouté, 1 265 `.cctor` ;
+- `RGame.Collections.dll` : 4 types reparentés, 8 champs, 7 constructeurs
+  remplacés, 17 ajoutés, 7 `.cctor` ;
+- les références finales pointent vers `mscorlib` ; aucun
+  `System.Private.CoreLib` (une première version du patcher l'avait introduit
+  via le résolveur .NET 10 et Unity refusait alors de charger l'assembly) ;
+- les DLL patchées remplacent `RGame.dll`, `RGame.Generated.dll` et
+  `RGame.Collections.dll` dans `ExportedProject\Assets\Plugins` ; les
+  originales sont dans `AuxiliaryFiles\original_plugins_level2`. Ne jamais
+  laisser un `*.patched.dll` à côté de l'originale : Unity verrait deux
+  assemblys de même nom.
+
+Validation dans Unity 2022.3.40f1 (`unity\test_rgame_2022`) :
+
+- `ScriptableObject.CreateInstance<AlertEventRequirementTable>()` et
+  `Activator.CreateInstance<AlertEventRequirementElement>()` réussissent ;
+- l'asset créé contient `_elements`, `_id` et `EventName` ;
+- après rechargement du projet, aucun `TypeLoadException`, `VTable` ou
+  `SIGSEGV` ; les champs sont relus.
+
+Limites à documenter :
+
+- le Level2 est un **stub** : les méthodes du jeu sont vides ; le projet sert
+  à l'inspection et à la migration, pas à exécuter le jeu ;
+- le reparentage supprime les interfaces/méthodes héritées de la base
+  générique pour les classes sérialisées ; c'est un compromis de
+  sérialisation, pas une reconstruction fidèle du code ;
+- le Level3 reste la référence pour l'étude du code et des assets ; ne pas
+  copier ses DLL patchées dans le projet Level2 ;
+- l'import Level2 en 2022.3.40f1 est en cours (log
+  `unity\import_level2_2022.log`, `-disable-assembly-updater`). Aucune erreur
+  `could not be instantiated` / `TypeLoadException` / `SIGSEGV` au moment de
+  la rédaction ; l'import progresse dans les textures.
+
 ---
 
 ## 6. Journal daté
