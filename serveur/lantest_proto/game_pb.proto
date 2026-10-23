@@ -1,0 +1,40 @@
+﻿syntax = "proto3";
+import "common_data_pb.proto";
+import "common_errors_pb.proto";
+import "common_pb.proto";
+import "game_messages_pb.proto";
+
+
+package game_pb;
+option csharp_namespace = "LanTest.GamePb";
+
+message GameServerConsumer {
+  // oneof game_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional game_pb.JoinGame join_game                                        = 10;
+  optional game_pb.EndGame end_game                                         = 11;
+  optional game_pb.LeaveGame leave_game                                       = 12;
+  optional game_pb.PlayerInput player_input                                     = 13;
+  optional game_pb.DebugChangeGameInstanceSpeed debug_change_game_instance_speed                 = 14;
+  optional game_pb.ReadyToPlay ready_to_play                                    = 15;
+  optional game_pb.ConnectRequest connect_request                                  = 16;
+  optional common_pb.EndOfGameRequest end_of_game_request                              = 17;
+}
+message GameClientConsumer {
+  // oneof game_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional game_pb.InputActionsEncoded input_actions_encoded                            = 10;
+  optional game_pb.JoinedGame joined_game                                      = 11;
+  optional game_pb.GameStarted game_started                                     = 12;
+  optional game_pb.GameEnded game_ended                                       = 13;
+  optional game_pb.LeftGame left_game                                        = 14;
+  optional game_pb.CreateGameResponse create_game_response                             = 15;
+  optional game_pb.ConnectResponse connect_response                                 = 16;
+  optional common_pb.EndOfGameResponse end_of_game_response                             = 17;
+  optional game_pb.AIPlayerAssignmentNotification ai_assignment_notification                       = 18;
+  optional common_pb.DisconnectNotification disconnect_notification                          = 19;
+}
+service GameService {
+  rpc GameConnection(stream game_pb.GameServerConsumer) returns (stream game_pb.GameClientConsumer);
+}

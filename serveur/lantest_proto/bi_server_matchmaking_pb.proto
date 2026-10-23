@@ -1,0 +1,32 @@
+﻿syntax = "proto3";
+import "common_pb.proto";
+import "common_server_pb.proto";
+
+
+package business_intelligence_pb;
+option csharp_namespace = "LanTest.BusinessIntelligencePb";
+
+message PlayerMatchmakingInfo {
+  optional bool      b_is_ai                                          = 1;
+  optional int32     i_ai_profile_id                                  = 2;
+  optional uint32    i_aliance_id                                     = 3;
+  optional uint32    i_army_id                                        = 4;
+  optional common_pb.MatchmakingLeague i_league                                         = 5;
+  optional double    f_internal_mmr                                   = 6;
+  optional int32     i_external_mmr                                   = 7;
+  optional double    f_variance                                       = 8;
+  optional int32     i_leaderboard_rating                             = 9;
+  optional int64     ts_enter_queue                                   = 10;
+  optional uint32    i_queue_duration_s                               = 11;
+  optional common_pb.AIReason i_ai_reason                                      = 12;
+}
+message MatchmakingEventTable {
+  optional common_pb.Region i_region                                         = 1;
+  optional string    s_server_build_id                                = 2;
+  optional int32     i_event_day                                      = 3;
+  optional common_pb.GameMode i_game_mode                                      = 4;
+  optional string    s_game_id                                        = 5;
+  optional double    f_utility_score                                  = 6;
+  optional bool      b_is_cancelled                                   = 7;
+  optional string    j_players                                        = 8;
+}

@@ -1,0 +1,11 @@
+﻿syntax = "proto3";
+import "common_pb.proto";
+
+
+package common_pb;
+option csharp_namespace = "LanTest.CommonPb";
+
+message DebugResetFulfilledTwitchDropsCommand {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional string    linked_twitch_account_id                         = 2;
+}

@@ -655,6 +655,189 @@ l'éditeur, sans toucher aux assets du jeu.
 
 ---
 
+## 5bis. Client LAN graphique (éditeur et standalone)
+
+### Objectif
+
+Le démarrage complet du jeu reste bloqué par l'IL invalide de
+`RGameInit`/`RGameSingleton` : le menu de secours s'affiche, mais il n'est pas
+utilisable comme client réseau fiable. Un client IMGUI dédié a donc été ajouté
+pour tester FrontEmu en **1v1 et 2v2**, avec un vrai rendu graphique, sans
+dépendre du chemin de démarrage du jeu.
+
+Le client permet de :
+
+- se connecter au flux duplex `/front_pb.FrontService/FrontConnection` ;
+- se connecter avec une identité Steam/SmartSteamEmu et un deck ;
+- créer ou rejoindre un salon 1v1/2v2 ;
+- se déclarer prêt, lancer la partie, quitter le salon ou se déconnecter ;
+- suivre le profil, les membres, l'endpoint de partie et le journal ;
+- masquer/afficher le panneau avec **F2**.
+
+Le code de référence est versionné dans
+[`serveur/lantest_unity/`](serveur/lantest_unity/) ; les projets Unity
+eux-mêmes restent hors du dépôt `work`.
+
+### gRPC et messages protobuf
+
+La pile gRPC récupérée par AssetRipper ne fonctionne pas correctement. Elle a
+été remplacée par les assemblies officielles suivantes :
+
+| assembly | version | taille |
+|----------|---------|--------|
+| `Grpc.Core.dll` | 2.46.6 | 484 632 octets |
+| `Grpc.Core.Api.dll` | 2.46.6 | 59 672 octets |
+| `Google.Protobuf.dll` | 3.15.8 | 390 248 octets |
+| `grpc_csharp_ext.dll` | plugin natif officiel | 12 684 056 octets |
+| `grpc_csharp_ext.x64.dll` | plugin natif officiel | 12 684 056 octets |
+
+Les deux plugins natifs sont dans `Assets/Plugins/x86_64/` et ont **Editor**
+et **Standalone Win64** activés. Leur `.meta` est indispensable : sans
+l'activation Win64, le player échoue avec `DllNotFoundException`. Le plugin
+retail d'origine est archivé dans
+`unity\ripped_2026_2_0_0\_archive\grpc_csharp_ext.retail.dll`.
+
+Les accesseurs de `RGame.Generated` lèvent `InvalidProgramException`
+(confirmé sur `CommonPb.SteamLoginRequestData:set_PlayerName`). Le client
+utilise donc `LanTestMessages.dll`, généré depuis les copies de schémas
+`serveur/lantest_proto` avec les namespaces `LanTest.*`. Les sources et la
+procédure de génération sont dans
+[`serveur/lantest_cs/README_FR.md`](serveur/lantest_cs/README_FR.md). La DLL
+n'est pas versionnée (`.gitignore` exclut les `*.dll`).
+
+Le client n'utilise pas le `FrontServiceClient` généré : il construit
+manuellement la méthode duplex
+`Method<FrontServerConsumer, FrontClientConsumer>` et appelle
+`Channel.CreateCallInvoker().AsyncDuplexStreamingCall`. Cela évite les
+problèmes de marshalling de la pile récupérée.
+
+### Test dans l'éditeur
+
+La sonde `Assets/Editor/PlayProbe.cs` charge `RGameInit` et le préfab
+`MainMenu.prefab`, puis ajoute un ou deux composants `LanTestClient`. Le
+client dessine son propre fond sombre et masque le menu de secours ; celui-ci
+reste chargé pour vérifier l'import. Les variables d'environnement principales
+sont :
+
+| variable | rôle |
+|----------|------|
+| `PLAYPROBE_SCENE` | scène à ouvrir, en général `Assets/RGame/Scenes/System/RGameInit.unity` |
+| `PLAYPROBE_UI` | préfab de fond, en général `Assets/MainMenu.prefab` |
+| `PLAYPROBE_LAN=1` | active le client LAN |
+| `PLAYPROBE_LAN_AUTOCONNECT=1` | connexion automatique après 1 s |
+| `PLAYPROBE_LAN_SEQUENCE=1` | enchaîne login -> salon -> prêt |
+| `PLAYPROBE_LAN_START=1` | lance la partie côté hôte |
+| `PLAYPROBE_LAN_SECOND=1` | crée un second client avec 2 s de délai |
+| `PLAYPROBE_NAME` / `PLAYPROBE_STEAM` | identité du premier client |
+| `PLAYPROBE_NAME2` / `PLAYPROBE_STEAM2` | identité du second client |
+| `PLAYPROBE_MODE` | `1v1` ou `2v2` |
+| `PLAYPROBE_DECK` / `PLAYPROBE_DECK2` | identifiants d'unités du deck |
+| `PLAYPROBE_SHOT_AT` / `PLAYPROBE_DURATION` | instant de capture et durée |
+
+Exemple complet (deux clients 1v1) :
+
+```powershell
+$p = 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject'
+$unity = 'C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Unity.exe'
+$env:PLAYPROBE_SCENE = 'Assets/RGame/Scenes/System/RGameInit.unity'
+$env:PLAYPROBE_UI = 'Assets/MainMenu.prefab'
+$env:PLAYPROBE_SCREENSHOT = 'E:\BattleAces_lan_editor.png'
+$env:PLAYPROBE_DURATION = '40'
+$env:PLAYPROBE_SHOT_AT = '22'
+$env:PLAYPROBE_BUILTIN = '1'
+$env:PLAYPROBE_LAN = '1'
+$env:PLAYPROBE_LAN_AUTOCONNECT = '1'
+$env:PLAYPROBE_LAN_SEQUENCE = '1'
+$env:PLAYPROBE_LAN_START = '1'
+$env:PLAYPROBE_LAN_SECOND = '1'
+$env:PLAYPROBE_NAME = 'EditorOne'
+$env:PLAYPROBE_STEAM = '1111'
+$env:PLAYPROBE_NAME2 = 'EditorTwo'
+$env:PLAYPROBE_STEAM2 = '2222'
+$env:PLAYPROBE_MODE = '1v1'
+$env:PLAYPROBE_DECK = '74,75'
+$env:PLAYPROBE_DECK2 = '76,77'
+& $unity -disable-assembly-updater -projectPath $p `
+  -executeMethod PlayProbe.Run -logFile 'E:\BattleAces_lan_editor.log'
+```
+
+Le journal du client est écrit dans `E:\BattleAces_lan_client.log` (ou le
+chemin passé avec `-lanLog` dans le build autonome).
+
+### Build autonome
+
+Le build du projet principal échoue car `UnityEngine.UI.dll` et
+`Unity.TextMeshPro.dll` sont des assemblies éditeur qui référencent
+`UnityEditor.CoreModule` :
+
+```
+ArgumentException: The Assembly UnityEditor.CoreModule is referenced by
+UnityEngine.UI ('Assets/Plugins/UnityEngine.UI.dll'). But the dll is not
+allowed to be included or could not be found.
+```
+
+Un projet propre a donc été créé :
+`E:\Battle Aces (Beta)\unity\LanTestClient_2022`. Il contient uniquement
+`LanTestClient`, `LanTestMessages`, les DLL gRPC officielles, les plugins
+natifs et la scène `LanTest`. Le build utilise **Mono**, pas IL2CPP :
+
+```powershell
+$p = 'E:\Battle Aces (Beta)\unity\LanTestClient_2022'
+$unity = 'C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Unity.exe'
+& $unity -batchmode -nographics -quit -disable-assembly-updater `
+  -projectPath $p -executeMethod LanTestBuild.Build `
+  -logFile 'E:\BattleAces_lantest_clean_build.log'
+```
+
+Sortie validée :
+`E:\Battle Aces (Beta)\unity\LanTestBuild\BattleAcesLanTest.exe`
+(build Windows x64, environ 94 Mo). Deux instances se lancent avec des logs
+séparés :
+
+```powershell
+$exe = 'E:\Battle Aces (Beta)\unity\LanTestBuild\BattleAcesLanTest.exe'
+& $exe -lanName BuildOne -lanSteam 3333 -lanAuto -lanSequence -lanStart `
+  -lanPort 10148 -lanLog 'E:\BattleAces_lan_build1.log'
+& $exe -lanName BuildTwo -lanSteam 4444 -lanAuto -lanSequence `
+  -lanDelay 2 -lanPort 10148 -lanLog 'E:\BattleAces_lan_build2.log'
+```
+
+Options : `-lanHost`, `-lanPort`, `-lanName`, `-lanSteam`, `-lanDeck`,
+`-lanLog`, `-lanDelay`, `-lanAuto`, `-lanSequence`, `-lanStart`, `-lan2v2`,
+`-lanNoPanel`, `-lanBackground`.
+
+### Validation du 23/10/2026
+
+- **Éditeur** : `EditorOne/1111` + `EditorTwo/2222` -> salon 1v1 à 2 membres
+  -> `GameReadyToStart` -> `GameStarting` ->
+  `GAME CREATED lan-game-1 127.0.0.1:10148 mode=Mode1V1` ;
+- **Build autonome** : `BuildOne/3333` + `BuildTwo/4444` -> même séquence ;
+  login, création/jointure, prêt et départ OK ; le plugin natif gRPC se
+  charge dans le player, aucune `DllNotFoundException` ;
+- `LobbyClosedNotification` est traité pour `GameStart`, `Disbanded` et
+  `Kicked` ; le bouton **Leave lobby** envoie `leave_lobby` (chemin serveur
+  déjà validé par `smoke_lobby_capacity.py` et `test_patches.py`) ;
+- **QA Unity après les changements** : 8 scènes, **0 script manquant**,
+  1 635 prefabs, tables **68 / 63 / 52 / 34** ;
+- captures locales (non versionnées) :
+  `E:\BattleAces_lan_editor_final3.png` (éditeur),
+  `E:\BattleAces_lan_build_one_final.png`,
+  `E:\BattleAces_lan_build_two_final.png`,
+  `E:\BattleAces_lan_build_final_pair.png`.
+
+### Limites
+
+- Le vrai démarrage du jeu (`RGameInit`/`RGameSingleton`) reste non résolu ;
+  le client LAN ne remplace pas le jeu complet.
+- Le menu de secours importé tel quel contient des éléments superposés, des
+  blocs TMP noirs et des sous-menus parasites ; il n'est pas utilisé dans le
+  build autonome.
+- Le projet principal ne peut pas produire de player tant que les assemblies
+  UGUI/TMP éditeur sont présentes ; utiliser le projet propre pour le build.
+- Aucun PNG n'est suivi par git.
+
+---
+
 ## 6. Journal daté
 
 ### 21/10/2026 — audit de démarrage

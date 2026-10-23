@@ -1,0 +1,102 @@
+﻿syntax = "proto3";
+import "common_data_pb.proto";
+import "common_errors_pb.proto";
+import "common_matchmaking_pb.proto";
+import "common_party_pb.proto";
+import "common_pb.proto";
+import "common_server_pb.proto";
+import "front_debug_pb.proto";
+import "front_party_pb.proto";
+import "front_pb.proto";
+import "game_messages_pb.proto";
+
+
+package party_pb;
+option csharp_namespace = "LanTest.PartyPb";
+
+message PartyServerConsumer {
+  // oneof party_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional front_pb.InvitePlayerToPartyRequest invite_player_to_party_request                   = 10;
+  optional front_pb.CancelInviteToPartyRequest cancel_invite_to_party_request                   = 11;
+  optional front_pb.PartyInviteReplyRequest party_invite_reply_request                       = 12;
+  optional game_pb.JoinMatchmakingQueueAsParty join_matchmaking_queue_as_party                  = 13;
+  optional front_pb.DisbandPartyNotification disband_party_notification                       = 14;
+  optional party_pb.PartyTryInviteResponse party_try_invite_response                        = 15;
+  optional common_pb.ConnectedHandshakeNotification connected_handshake_notification                 = 16;
+  optional party_pb.TerminatePreviousSessionRequest terminate_previous_session_request               = 17;
+  optional party_pb.TerminatePreviousSessionResponse terminate_previous_session_reponse               = 18;
+  optional front_pb.CreateLobbyRequest create_lobby_request                             = 19;
+  optional front_pb.UpdateLobbyStateRequest update_lobby_state_request                       = 20;
+  optional front_pb.DebugCommandNotification debug_command_notification                       = 21;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 22;
+  optional party_pb.InventoryCheckRequest inventory_check_request                          = 23;
+  optional party_pb.InventoryCheckResponse inventory_check_response                         = 24;
+  optional front_pb.PlayerShouldCheckForNewQuestsNotification player_should_check_for_new_quests_notification  = 25;
+}
+message PartyClientConsumer {
+  // oneof party_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional front_pb.InvitePlayerToPartyResponse invite_player_to_party_response                  = 10;
+  optional front_pb.CancelInviteToPartyResponse cancel_invite_to_party_response                  = 11;
+  optional front_pb.PartyInviteUpdateNotification party_invite_update_notification                 = 12;
+  optional front_pb.PartyInviteRequestNotification party_invite_request_notification                = 13;
+  optional front_pb.PartyInviteReplyResponse party_invite_reply_response                      = 14;
+  optional front_pb.PartyDisbandedNotification party_disbanded_notification                     = 15;
+  optional party_pb.PartyTryInviteRequest party_try_invite_request                         = 16;
+  optional common_pb.MatchmakingQueueUpdate matchmaking_queue_update                         = 17;
+  optional common_pb.ConnectedHandshakeNotification connected_handshake_notification                 = 18;
+  optional party_pb.TerminatePreviousSessionRequest terminate_previous_session_request               = 19;
+  optional party_pb.TerminatePreviousSessionResponse terminate_previous_session_reponse               = 20;
+  optional front_pb.CustomGameCreatedNotification custom_game_created_notification                 = 21;
+  optional front_pb.CreateLobbyResponse create_lobby_response                            = 22;
+  optional front_pb.UpdateLobbyStateResponse update_lobby_state_response                      = 23;
+  optional front_pb.LobbyStateNotification lobby_state_notification                         = 24;
+  optional front_pb.LobbyClosedNotification lobby_closed_notification                        = 25;
+  optional front_pb.DebugCommandNotification debug_command_notification                       = 26;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 27;
+  optional party_pb.InventoryCheckRequest inventory_check_request                          = 28;
+  optional party_pb.InventoryCheckResponse inventory_check_response                         = 29;
+  optional front_pb.PlayerShouldCheckForNewQuestsNotification player_should_check_for_new_quests_notification  = 30;
+}
+message PartyTryInviteRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.VersionBuild version_build                                    = 2;
+  optional common_pb.DllProfile dll_profile                                      = 3;
+  optional bool      rich_presence_join_request                       = 4;
+  optional common_pb.PlayerHandle rich_presence_join_sender                        = 5;
+  optional common_pb.Region region                                           = 6;
+  optional common_pb.PartyType party_type                                       = 7;
+  optional common_pb.GameMode game_mode                                        = 8;
+}
+message PartyTryInviteResponse {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional bool      can_invite                                       = 2;
+  optional bool      automatic_acceptance                             = 3;
+  optional common_pb.MatchmakingRating rating                                           = 4;
+  optional common_pb.BICommonFields bi_common_fields                                 = 5;
+}
+message TerminatePreviousSessionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle last_known_session_location                      = 2;
+}
+message TerminatePreviousSessionResponse {
+  optional bool      existing_session_kicked                          = 1;
+}
+message InventoryRequirement {
+  optional uint64    def_id                                           = 1;
+  optional uint64    quantity                                         = 2;
+}
+message InventoryCheckRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle service_handle                                   = 2;
+  repeated party_pb.InventoryRequirement requirements                                     = 3;
+}
+message InventoryCheckResponse {
+  optional bool      passed_inventory_requirements                    = 1;
+}
+service PartyService {
+  rpc PartyConnection(stream party_pb.PartyServerConsumer) returns (stream party_pb.PartyClientConsumer);
+}

@@ -1,0 +1,55 @@
+﻿syntax = "proto3";
+import "common_game_pb.proto";
+import "game_config_pb.proto";
+
+
+package game_pb;
+option csharp_namespace = "LanTest.GamePb";
+
+message DebugCommand {
+  // oneof command
+  optional game_pb.DebugModifyPlayerControlCommand modify_player_control                            = 1;
+  optional game_pb.DebugModifyDamageCommand modify_damage                                    = 2;
+  optional game_pb.DebugModifyFogOfWarCommand modify_fog_of_war                                = 3;
+  optional game_pb.DebugKillAllCombatUnitCommand kill_all_combat_unit                             = 4;
+  optional game_pb.DebugAddResourceCommand add_resources                                    = 5;
+  optional game_pb.DebugTeleportCommand teleport                                         = 6;
+  optional game_pb.DebugKillUnitsCommand kill_units                                       = 7;
+  optional game_pb.DebugUpdateGameConfigCommand update_game_config                               = 8;
+  optional game_pb.DebugChangeArmyCommand change_army                                      = 9;
+}
+message DebugModifyPlayerControlCommand {
+  optional uint32    army_id_toggle_all_control                       = 1;
+}
+message DebugModifyDamageCommand {
+  optional bool      enable_damage                                    = 1;
+}
+message DebugModifyFogOfWarCommand {
+  optional bool      enable_fog_of_war                                = 1;
+}
+message DebugKillAllCombatUnitCommand {
+  optional uint32    army_id                                          = 1;
+}
+message DebugKillUnitsCommand {
+  repeated uint32    entity_ids                                       = 2;
+}
+message DebugAddResourceCommand {
+  optional uint32    army_id                                          = 1;
+  optional int32     primary_resource                                 = 2;
+  optional int32     secondary_resource                               = 3;
+}
+message DebugTeleportCommand {
+  optional int64     x                                                = 1;
+  optional int64     y                                                = 2;
+  optional int64     z                                                = 3;
+  repeated uint32    entity_ids                                       = 4;
+}
+message DebugUpdateGameConfigCommand {
+  optional game_pb.GameConfig game_config                                      = 1;
+}
+message DebugChangeArmyCommand {
+  optional uint32    army_id                                          = 1;
+  optional common_pb.Deck deck                                             = 2;
+  optional uint32    banner_id                                        = 3;
+  optional uint32    portrait_id                                      = 4;
+}

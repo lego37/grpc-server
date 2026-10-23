@@ -1,0 +1,39 @@
+﻿syntax = "proto3";
+import "common_pb.proto";
+
+
+package common_pb;
+option csharp_namespace = "LanTest.CommonPb";
+
+message GameHandle {
+  optional string    game_name                                        = 1;
+}
+message GameConnectionInfo {
+  optional string    address                                          = 1;
+  optional int32     port                                             = 2;
+  optional common_pb.GameHandle game_handle                                      = 3;
+  optional common_pb.PlayerHandle spectate_target_handle                           = 4;
+  optional int64     game_creation_time_unix_s                        = 5;
+  optional bool      is_spectator                                     = 6;
+}
+message GameConfigParameters {
+  optional common_pb.VersionConfig game_api_version                                 = 1;
+  optional common_pb.VersionBuild build_version                                    = 2;
+  optional common_pb.DllProfile dll_profile                                      = 3;
+}
+message PlayersQueuedTogether {
+  repeated common_pb.PlayerHandle players                                          = 1;
+}
+message Entitlement {
+  optional uint32    inventory_service_id                             = 1;
+  repeated uint32    cosmetic_asset_keys                              = 3;
+}
+message Deck {
+  repeated uint32    units                                            = 1;
+  repeated uint32    active_ability_groups                            = 2;
+  repeated common_pb.Entitlement entitlements                                     = 3;
+}
+message Alliance {
+  optional uint32    alliance_id                                      = 1;
+  repeated uint32    army_ids                                         = 2;
+}

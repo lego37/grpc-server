@@ -6,9 +6,57 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 23/10/2026 (AssetRipper 2.0 / import Unity Level2).
+Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome).
 
 ## Etat
+
+### Termine — client LAN graphique Unity et build autonome (23/10)
+
+- Pile gRPC remplacee par les assemblies **officielles** : `Grpc.Core.dll`
+  2.46.6 (484 632 octets), `Grpc.Core.Api.dll` 2.46.6 (59 672 octets),
+  `Google.Protobuf.dll` 3.15.8 (390 248 octets). Les plugins natifs
+  `grpc_csharp_ext.dll` / `grpc_csharp_ext.x64.dll` (12 684 056 octets)
+  sont actifs Editor + Win64 ; le plugin retail est archive dans
+  `unity\ripped_2026_2_0_0\_archive\grpc_csharp_ext.retail.dll`.
+- Les accesseurs de `RGame.Generated` levent `InvalidProgramException` :
+  messages generes a part dans `serveur/lantest_cs` (namespaces
+  `LanTest.*`), construits en `LanTestMessages.dll` (2 302 464 octets) et
+  installes dans les deux projets Unity. Procédure :
+  `serveur/lantest_cs/README_FR.md`.
+- Client `LanTestClient` (IMGUI) : connexion/login, salon 1v1/2v2,
+  create/join, ready, start, **leave lobby**, disconnect, statut/profil/
+  endpoint/journal, F2. Fichier de reference versionne :
+  `serveur/lantest_unity/LanTestClient.cs`.
+- Test editeur valide avec `PlayProbe` (`PLAYPROBE_LAN[_SECOND/_SEQUENCE/
+  _START]`) : `EditorOne/1111` + `EditorTwo/2222` -> salon 2 membres ->
+  `GameReadyToStart` -> `GameStarting` ->
+  `GAME CREATED lan-game-1 127.0.0.1:10148 mode=Mode1V1`.
+- Build autonome valide depuis le projet propre
+  `E:\Battle Aces (Beta)\unity\LanTestClient_2022` (Mono, pas IL2CPP) :
+  `E:\Battle Aces (Beta)\unity\LanTestBuild\BattleAcesLanTest.exe`
+  (~94 Mo). Deux instances `BuildOne/3333` + `BuildTwo/4444` terminent la
+  meme sequence ; le plugin natif gRPC se charge dans le player.
+- Le build direct du projet principal reste bloque par les assemblies
+  editeur UGUI/TMP (`UnityEngine.UI.dll` et `Unity.TextMeshPro.dll`
+  referencent `UnityEditor.CoreModule`). Le projet propre est la voie
+  supportee pour le player ; le projet principal reste utilise pour les
+  sondes editeur.
+- QA Unity apres changements : **8 scenes**, **0 script manquant**,
+  **1 635 prefabs**, tables **68 / 63 / 52 / 34**. La scene `LanTest`
+  creee par erreur dans le projet principal a ete archivee dans
+  `unity\ripped_2026_2_0_0\_archive\mainproject_lantest` pour revenir a
+  8 scenes.
+- Captures locales (non versionnees) :
+  `E:\BattleAces_lan_editor_final3.png`,
+  `E:\BattleAces_lan_build_one_final.png`,
+  `E:\BattleAces_lan_build_two_final.png`,
+  `E:\BattleAces_lan_build_final_pair.png`.
+- Documentation detaillee : `README_QA_FR.md` section **5bis**,
+  `serveur/lantest_unity/README_FR.md`,
+  `serveur/lantest_cs/README_FR.md`.
+- Limites : `RGameInit`/`RGameSingleton` toujours invalides ; le menu de
+  secours importe reste bruite (elements superposes/TMP noirs) et n'est pas
+  utilise dans le build autonome ; pas de PNG dans git.
 
 ### Termine — echange de slots 2v2 (GameData)
 
@@ -172,20 +220,25 @@ Derniere mise a jour : 23/10/2026 (AssetRipper 2.0 / import Unity Level2).
 
 ### En cours / a faire
 
-1. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
+1. Utiliser le client LAN pour les campagnes graphiques : 2v2 a 4 clients
+   (builds autonomes et/ou invites gRPC), leave/rejoin, reconnexion,
+   changement de mode et capture de l'endpoint de partie. Le build autonome
+   est la voie de test supportee ; l'editeur reste utilise pour les sondes de
+   scene et `PlayProbe`.
+2. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
    une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
-2. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
+3. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
    Steam pour tester le vrai ticket.
-3. Migration Unity : projet Level2 AssetRipper 2.0 valide dans
+4. Migration Unity : projet Level2 AssetRipper 2.0 valide dans
    `unity\ripped_2026_2_0_0_level2\ExportedProject` (2022.3.40f1, 8 scenes,
    0 script manquant) ; copier vers Unity 6000.6.7f1 et revalider. 2022.3.76f1
    reste verrouille par la licence Industry/Enterprise. L'export Level3
    `unity\ripped_2026_2_0_0` est conserve pour les assets et l'etude du code,
    mais ses DLL ne sont pas importables telles quelles (Cecil ne peut pas
    reecrire certaines signatures de tableaux).
-4. Ne rien supprimer des outils existants : les documenter et les archiver
+5. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
 
 ## Comment reprendre

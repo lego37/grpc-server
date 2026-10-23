@@ -1,0 +1,70 @@
+﻿syntax = "proto3";
+import "common_errors_pb.proto";
+import "common_game_pb.proto";
+import "common_pb.proto";
+import "common_server_pb.proto";
+import "front_matchmaking_pb.proto";
+import "front_pb.proto";
+import "game_messages_pb.proto";
+
+
+package game_manager_pb;
+option csharp_namespace = "LanTest.GameManagerPb";
+
+message GameManagerServerConsumer {
+  // oneof game_manager_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional game_pb.CreateGameRequest create_game_request                              = 10;
+  optional front_pb.GetGameVersions get_game_versions                                = 11;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 12;
+}
+message GameManagerClientConsumer {
+  // oneof game_manager_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional front_pb.DebugGameInstanceListNotification game_instance_list                               = 10;
+  optional game_pb.CreateGameResponse create_game_response                             = 11;
+  optional front_pb.GetGameVersionsResponse get_game_versions_response                       = 12;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 13;
+}
+message GameManagerInternalGameServerConsumer {
+  // oneof game_manager_internal_game_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional game_pb.CreateGameResponse create_game_response                             = 10;
+  optional game_manager_pb.GameShutdownNotification game_shutdown                                    = 11;
+  optional game_pb.GetGameVersionResponse get_game_version_response                        = 12;
+  optional game_manager_pb.GetGameServiceConfigResponse get_game_service_config_response                 = 13;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 14;
+}
+message GameManagerInternalGameClientConsumer {
+  // oneof game_manager_internal_game_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional game_pb.CreateGameRequest create_game_request                              = 10;
+  optional game_manager_pb.GameShutdownNotification game_shutdown                                    = 11;
+  optional game_pb.GetGameVersion get_game_version                                 = 12;
+  optional game_manager_pb.GetGameServiceConfigRequest get_game_service_config_request                  = 13;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 14;
+}
+message GameServiceConfig {
+  optional common_pb.ServiceHandle service_handle                                   = 1;
+  optional string    external_address                                 = 2;
+  optional int32     external_port                                    = 3;
+  optional common_pb.VersionConfig game_version                                     = 4;
+  optional common_pb.Region region                                           = 5;
+}
+message GetGameServiceConfigRequest {
+}
+message GetGameServiceConfigResponse {
+  optional game_manager_pb.GameServiceConfig service_config                                   = 1;
+}
+message GameShutdownNotification {
+  optional common_pb.GameConnectionInfo shutdown_game                                    = 1;
+}
+service GameManagerService {
+  rpc GameManagerConnection(stream game_manager_pb.GameManagerServerConsumer) returns (stream game_manager_pb.GameManagerClientConsumer);
+}
+service GameManagerInternalGameService {
+  rpc GameManagerInternalGameConnection(stream game_manager_pb.GameManagerInternalGameServerConsumer) returns (stream game_manager_pb.GameManagerInternalGameClientConsumer);
+}

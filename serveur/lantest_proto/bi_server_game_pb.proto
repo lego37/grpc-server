@@ -1,0 +1,114 @@
+﻿syntax = "proto3";
+import "common_data_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+
+
+package business_intelligence_pb;
+option csharp_namespace = "LanTest.BusinessIntelligencePb";
+
+message BIPlayerMMRInfo {
+  optional common_pb.MatchmakingLeague i_pre_game_league                                = 1;
+  optional double    f_pre_game_internal_mmr                          = 2;
+  optional int32     i_pre_game_external_mmr                          = 3;
+  optional double    f_pre_game_variance                              = 4;
+  optional int32     i_pre_game_leaderboard_rating                    = 5;
+  optional common_pb.MatchmakingLeague i_post_game_league                               = 6;
+  optional double    f_post_game_internal_mmr                         = 7;
+  optional int32     i_post_game_external_mmr                         = 8;
+  optional double    f_post_game_variance                             = 9;
+  optional int32     i_post_game_leaderboard_rating                   = 10;
+}
+message BIGameAnalyticsStat {
+  optional common_pb.GameAnalyticsStatType i_stat                                           = 1;
+  optional uint32    i_sub_index_id                                   = 2;
+  optional uint64    n_value                                          = 3;
+}
+message BIGameAnalyticsStats {
+  repeated business_intelligence_pb.BIGameAnalyticsStat j_stats                                          = 1;
+}
+message BIPlayerCheatModifiers {
+  optional double    f_resource_multiplier                            = 1;
+  optional double    f_health_multiplier                              = 2;
+  optional double    f_damage_multiplier                              = 3;
+}
+message BIPlayerGameStatistics {
+  optional uint64    n_red_resource_gathered                          = 1;
+  optional uint64    n_red_resource_spent                             = 2;
+  optional uint64    n_red_resource_end                               = 3;
+  optional uint64    n_blue_resource_gathered                         = 4;
+  optional uint64    n_blue_resource_spent                            = 5;
+  optional uint64    n_blue_resource_end                              = 6;
+  optional uint64    n_highest_army_supply                            = 7;
+  optional uint64    n_highest_team_army_supply                       = 8;
+  optional uint64    n_army_supply_end                                = 9;
+  optional uint64    n_expansions_built                               = 10;
+  optional uint64    n_expansions_destroyed                           = 11;
+  optional uint64    n_expansions_lost                                = 12;
+  repeated uint64    a_expansion_created_times                        = 13;
+  repeated uint64    a_expansion_destroyed_times                      = 14;
+  optional uint64    n_workers_killed                                 = 15;
+  optional uint64    n_workers_lost                                   = 16;
+  optional uint64    n_units_built                                    = 17;
+  optional uint64    n_units_killed                                   = 18;
+  optional uint64    n_units_lost                                     = 19;
+  optional uint64    ts_foundry                                       = 20;
+  optional uint64    ts_starforge                                     = 21;
+  optional uint64    ts_adv_foundry                                   = 22;
+  optional uint64    ts_adv_starforge                                 = 23;
+  optional uint32    i_apm                                            = 24;
+  optional uint32    i_eapm                                           = 25;
+  optional uint32    i_rtt_ms                                         = 26;
+  optional uint32    i_fps                                            = 27;
+  optional bool      b_concede                                        = 28;
+  optional business_intelligence_pb.BIGameAnalyticsStats j_units_built                                    = 29;
+  optional business_intelligence_pb.BIGameAnalyticsStats j_units_killed                                   = 30;
+  optional business_intelligence_pb.BIGameAnalyticsStats j_units_lost                                     = 31;
+  optional business_intelligence_pb.BIGameAnalyticsStats j_ability_use                                    = 32;
+  optional common_pb.AnalyticsUIActions j_ui_actions                                     = 33;
+}
+message BIPlayerInfo {
+  optional uint64    n_feature_flags                                  = 1;
+  optional uint32    i_alliance_id                                    = 2;
+  optional uint32    i_army_id                                        = 3;
+  optional uint32    i_placement                                      = 4;
+  optional uint32    i_group_id                                       = 5;
+  optional bool      b_is_ai                                          = 6;
+  optional bool      b_in_ftue                                        = 7;
+  optional bool      b_in_pg                                          = 8;
+  optional bool      b_in_group                                       = 9;
+  optional int32     i_ai_profile_id                                  = 10;
+  repeated uint32    a_deck                                           = 11;
+  repeated uint32    a_cosmetics                                      = 12;
+  optional business_intelligence_pb.BIPlayerMMRInfo j_player_mmr_info                                = 13;
+  optional bool      b_finished_game                                  = 14;
+  optional common_pb.PracticeVsAIInitiation i_practice_vs_ai_init                            = 15;
+  optional business_intelligence_pb.BIPlayerGameStatistics j_player_game_stats                              = 16;
+  optional int32     i_ai_fill_reason                                 = 17;
+  optional string    s_deck_hash                                      = 18;
+  optional business_intelligence_pb.BIPlayerCheatModifiers j_player_cheat_modifiers                         = 19;
+}
+message EndOfGameEventTable {
+  optional common_pb.Region i_region                                         = 1;
+  optional string    s_server_build_id                                = 2;
+  optional common_pb.GameMode i_game_mode                                      = 3;
+  optional string    s_game_id                                        = 4;
+  optional bool      b_is_ai_filled                                   = 5;
+  optional int64     ts_game_start                                    = 6;
+  optional int64     ts_game_end                                      = 7;
+  optional uint32    i_game_duration_seconds                          = 8;
+  optional int32     i_event_day                                      = 9;
+  optional string    j_players                                        = 10;
+  optional bool      b_is_sudden_death                                = 11;
+  optional bool      b_was_zombie_game                                = 12;
+}
+message EndOfSpectateEventTable {
+  optional int64     ts_spectate_start                                = 1;
+  optional int64     ts_spectate_end                                  = 2;
+  optional int32     i_spectate_duration                              = 3;
+  optional uint64    n_spectated_player_id                            = 4;
+  optional string    s_game_id                                        = 5;
+  optional string    s_spectate_session_id                            = 6;
+  optional bool      b_game_ended                                     = 7;
+  optional bool      b_is_direct_friend                               = 8;
+}
