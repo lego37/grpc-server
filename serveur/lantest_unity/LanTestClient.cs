@@ -71,6 +71,8 @@ public sealed class LanTestClient : MonoBehaviour
     private bool _connected;
     private bool _loggedIn;
     private bool _inLobby;
+    private bool _lobbyReady;
+    private bool _gameStarted;
     private string _profileName = "";
     private string _profileId = "";
     private string _frontHandle = "";
@@ -84,6 +86,7 @@ public sealed class LanTestClient : MonoBehaviour
 
     private void Start()
     {
+        Application.runInBackground = true;
         ApplyCommandLine();
         AddLog("LAN test client ready. F2 toggles panel.");
         if (autoConnect)
@@ -118,7 +121,16 @@ public sealed class LanTestClient : MonoBehaviour
         Ready();
         if (autoStart)
         {
-            yield return new WaitForSeconds(2.0f);
+            int needed = twoVTwo ? 4 : 2;
+            float startDeadline = Time.realtimeSinceStartup + 20f;
+            while ((_memberCount < needed || !_lobbyReady) &&
+                   Time.realtimeSinceStartup < startDeadline)
+            {
+                yield return new WaitForSeconds(0.25f);
+            }
+            AddLog("auto sequence: start wait members=" + _memberCount + "/" + needed +
+                " ready=" + _lobbyReady);
+            yield return new WaitForSeconds(0.6f);
             StartMatch();
         }
     }
@@ -375,6 +387,7 @@ public sealed class LanTestClient : MonoBehaviour
 
     public void CreateLobby()
     {
+        _gameStarted = false;
         if (!ulong.TryParse(steamId, NumberStyles.Integer, CultureInfo.InvariantCulture, out ulong steam))
         {
             AddLog("invalid steam id");
@@ -419,9 +432,11 @@ public sealed class LanTestClient : MonoBehaviour
             LeaveLobby = new LeaveLobby(),
         };
         SendLobbyAction(action, "leave");
+        _gameStarted = false;
         Post(() =>
         {
             _inLobby = false;
+            _lobbyReady = false;
             _memberCount = 0;
             _lastStatus = "leaving lobby";
         });
@@ -573,9 +588,14 @@ public sealed class LanTestClient : MonoBehaviour
             if (message.LobbyClosedNotification != null)
             {
                 LobbyClosedNotification closed = message.LobbyClosedNotification;
+                if (closed.ClosureType == LobbyCloseType.GameStart)
+                {
+                    _gameStarted = true;
+                }
                 Post(() =>
                 {
                     _inLobby = false;
+                    _lobbyReady = false;
                     _memberCount = 0;
                     _lastStatus = closed.ClosureType == LobbyCloseType.GameStart && _gameEndpoint.Length > 0
                         ? "game created"
@@ -589,6 +609,7 @@ public sealed class LanTestClient : MonoBehaviour
             }
             if (message.CreateGameResponse != null)
             {
+                _gameStarted = true;
                 GameConnectionInfo game = message.CreateGameResponse.CreatedGame;
                 string name = game != null && game.GameHandle != null ? game.GameHandle.GameName : "?";
                 string endpoint = game == null ? "?" : game.Address + ":" + game.Port;
@@ -624,12 +645,19 @@ public sealed class LanTestClient : MonoBehaviour
             AddLog(source + ": null lobby state");
             return;
         }
+        if (_gameStarted)
+        {
+            AddLog(source + ": ignored stale lobby state after game start (" +
+                lobby.LobbyStatus + ")");
+            return;
+        }
         int count = lobby.Members == null ? 0 : lobby.Members.Count;
         string host = lobby.HostHandle == null ? "?" : lobby.HostHandle.PlayerName;
         Post(() =>
         {
             _inLobby = true;
             _memberCount = count;
+            _lobbyReady = lobby.LobbyStatus == LobbyStatus.GameReadyToStart;
             _gameMode = (int)lobby.GameMode;
             _lastStatus = source + " " + count + " member(s)";
         });
@@ -693,6 +721,8 @@ public sealed class LanTestClient : MonoBehaviour
         _connected = false;
         _loggedIn = false;
         _inLobby = false;
+        _lobbyReady = false;
+        _gameStarted = false;
         _lastStatus = "disconnected";
     }
 

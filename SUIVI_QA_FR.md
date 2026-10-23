@@ -36,6 +36,12 @@ Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome)
   `E:\Battle Aces (Beta)\unity\LanTestBuild\BattleAcesLanTest.exe`
   (~94 Mo). Deux instances `BuildOne/3333` + `BuildTwo/4444` terminent la
   meme sequence ; le plugin natif gRPC se charge dans le player.
+- 2v2 graphique a **4 instances autonomes** valide : `ArenaOne/6001` a
+  `ArenaFour/6004`, salon `Mode2V2` complet (slots 0 a 3), pret, depart et
+  `GAME CREATED ... mode=Mode2V2`. `Application.runInBackground` permet aux
+  quatre fenetres de tourner sans focus ; l'auto-sequence attend
+  `GameReadyToStart` (2 joueurs en 1v1, 4 en 2v2) et ignore les
+  notifications de lobby tardives apres `GameStart`.
 - Le build direct du projet principal reste bloque par les assemblies
   editeur UGUI/TMP (`UnityEngine.UI.dll` et `Unity.TextMeshPro.dll`
   referencent `UnityEditor.CoreModule`). Le projet propre est la voie
@@ -48,9 +54,8 @@ Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome)
   8 scenes.
 - Captures locales (non versionnees) :
   `E:\BattleAces_lan_editor_final3.png`,
-  `E:\BattleAces_lan_build_one_final.png`,
-  `E:\BattleAces_lan_build_two_final.png`,
-  `E:\BattleAces_lan_build_final_pair.png`.
+  `E:\BattleAces_lan_build_final_pair2.png`,
+  `E:\BattleAces_lan_2v2_four_grid_final.png`.
 - Documentation detaillee : `README_QA_FR.md` section **5bis**,
   `serveur/lantest_unity/README_FR.md`,
   `serveur/lantest_cs/README_FR.md`.
@@ -220,11 +225,10 @@ Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome)
 
 ### En cours / a faire
 
-1. Utiliser le client LAN pour les campagnes graphiques : 2v2 a 4 clients
-   (builds autonomes et/ou invites gRPC), leave/rejoin, reconnexion,
-   changement de mode et capture de l'endpoint de partie. Le build autonome
-   est la voie de test supportee ; l'editeur reste utilise pour les sondes de
-   scene et `PlayProbe`.
+1. Poursuivre les campagnes graphiques avec le client LAN : leave/rejoin,
+   reconnexion, changement de mode et capture de l'endpoint de partie. Le
+   2v2 a 4 clients est valide ; le build autonome reste la voie de test
+   supportee, l'editeur servant aux sondes de scene et `PlayProbe`.
 2. Finir la QA des menus : files de matchmaking 1v1/2v2/2v1A (le serveur sert
    une partie contre IA), QUITTER -> bureau, didacticiel, cinematique.
 3. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,

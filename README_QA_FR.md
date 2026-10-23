@@ -806,14 +806,27 @@ Options : `-lanHost`, `-lanPort`, `-lanName`, `-lanSteam`, `-lanDeck`,
 `-lanLog`, `-lanDelay`, `-lanAuto`, `-lanSequence`, `-lanStart`, `-lan2v2`,
 `-lanNoPanel`, `-lanBackground`.
 
+Le client active `Application.runInBackground` : plusieurs instances peuvent
+tourner sur la même machine sans que la fenêtre active soit seule à avancer.
+Avec `-lanSequence -lanStart`, l'hôte attend que le salon soit complet et que
+le serveur passe en `GameReadyToStart` (2 joueurs en 1v1, 4 en 2v2) avant
+d'envoyer `start_game`.
+
 ### Validation du 23/10/2026
 
 - **Éditeur** : `EditorOne/1111` + `EditorTwo/2222` -> salon 1v1 à 2 membres
   -> `GameReadyToStart` -> `GameStarting` ->
   `GAME CREATED lan-game-1 127.0.0.1:10148 mode=Mode1V1` ;
-- **Build autonome** : `BuildOne/3333` + `BuildTwo/4444` -> même séquence ;
-  login, création/jointure, prêt et départ OK ; le plugin natif gRPC se
-  charge dans le player, aucune `DllNotFoundException` ;
+- **Build autonome 1v1** : `BuildOne/3333` + `BuildTwo/4444` -> même
+  séquence ; login, création/jointure, prêt et départ OK ; le plugin natif
+  gRPC se charge dans le player, aucune `DllNotFoundException` ;
+- **Build autonome 2v2 à 4 clients** : `ArenaOne/6001` à `ArenaFour/6004`
+  rejoignent le même salon `Mode2V2` (slots 0 à 3), passent
+  `GameReadyToStart`, puis `GameStarting` et
+  `GAME CREATED lan-game-1 127.0.0.1:10148 mode=Mode2V2` ; les quatre
+  fenêtres restent actives malgré une seule au premier plan ;
+- les notifications de salon tardives après `GameStart` sont ignorées pour
+  éviter de réafficher un lobby déjà fermé ;
 - `LobbyClosedNotification` est traité pour `GameStart`, `Disbanded` et
   `Kicked` ; le bouton **Leave lobby** envoie `leave_lobby` (chemin serveur
   déjà validé par `smoke_lobby_capacity.py` et `test_patches.py`) ;
@@ -821,9 +834,8 @@ Options : `-lanHost`, `-lanPort`, `-lanName`, `-lanSteam`, `-lanDeck`,
   1 635 prefabs, tables **68 / 63 / 52 / 34** ;
 - captures locales (non versionnées) :
   `E:\BattleAces_lan_editor_final3.png` (éditeur),
-  `E:\BattleAces_lan_build_one_final.png`,
-  `E:\BattleAces_lan_build_two_final.png`,
-  `E:\BattleAces_lan_build_final_pair.png`.
+  `E:\BattleAces_lan_build_final_pair2.png` (1v1),
+  `E:\BattleAces_lan_2v2_four_grid_final.png` (2v2, 4 clients).
 
 ### Limites
 

@@ -144,6 +144,15 @@ Options reconnues : `-lanHost`, `-lanPort`, `-lanName`, `-lanSteam`,
 `-lanDeck`, `-lanLog`, `-lanDelay`, `-lanAuto`, `-lanSequence`, `-lanStart`,
 `-lan2v2`, `-lanNoPanel`, `-lanBackground`.
 
+Le client active `Application.runInBackground` pour que plusieurs instances
+continuent a tourner sans focus. En mode `-lanSequence -lanStart`, l'hote
+attend que le salon soit complet et pret (`GameReadyToStart`) : 2 joueurs en
+1v1, 4 en 2v2. Les notifications de salon tardives apres `GameStart` sont
+ignorees.
+
+Pour un 2v2, ajouter `-lan2v2` aux quatre instances et `-lanStart` a une
+seule (celle qui doit lancer) ; les autres attendent dans le salon.
+
 ## Validation du 23/10/2026
 
 - Editeur : `EditorOne/1111` + `EditorTwo/2222`, salon 1v1 a 2 membres,
@@ -152,13 +161,15 @@ Options reconnues : `-lanHost`, `-lanPort`, `-lanName`, `-lanSteam`,
 - Deux instances du build autonome : meme sequence avec
   `BuildOne/3333` + `BuildTwo/4444`; le plugin natif gRPC se charge dans le
   player, aucune `DllNotFoundException`.
+- Quatre instances du build autonome en 2v2 : `ArenaOne/6001` a
+  `ArenaFour/6004`, salon `Mode2V2` complet (slots 0 a 3), pret, depart et
+  `GAME CREATED ... mode=Mode2V2`; les quatre fenetres tournent en arriere-plan.
 - Le client traite aussi `LobbyClosedNotification` (`GameStart`, `Disbanded`,
   `Kicked`) et propose **Leave lobby**.
 - Captures locales (non versionnees, conformement a la consigne) :
   `E:\BattleAces_lan_editor_final3.png`,
-  `E:\BattleAces_lan_build_one_final.png`,
-  `E:\BattleAces_lan_build_two_final.png`,
-  `E:\BattleAces_lan_build_final_pair.png`.
+  `E:\BattleAces_lan_build_final_pair2.png`,
+  `E:\BattleAces_lan_2v2_four_grid_final.png`.
 
 ## Limites connues
 
