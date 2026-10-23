@@ -127,15 +127,31 @@ Derniere mise a jour : 23/10/2026 (AssetRipper 2.0 / import Unity Level2).
 - Validation Unity 2022.3.40f1 : dans `test_rgame_2022`, creation de
   `AlertEventRequirementTable` + `AlertEventRequirementElement`, ecriture de
   `_elements` (`_id`, `EventName`) et rechargement de l'asset sans erreur.
-- Import batch du projet Level2 en cours avec l'editeur exact
+- Import batch du projet Level2 **termine avec succes** dans l'editeur exact
   `2022.3.40f1` (`-disable-assembly-updater`, PID 38468, log
-  `unity\import_level2_2022.log`). Aucune erreur `TypeLoadException`,
-  `VTable`, `could not be instantiated` ni `SIGSEGV` jusqu'ici ; l'import
-  progresse dans les textures (Library ~6 Go).
-- A suivre : fin de l'import, inspection des scenes (`RGameInit`, etc.),
-  prefabs et tables ; puis ouverture d'une copie dans Unity `6000.6.7f1` et
-  evaluation du plugin MCP Unity. Ne pas convertir les prefabs importables
-  tels quels.
+  `unity\import_level2_2022.log`, code 0, « Exiting batchmode successfully
+  now! »). Aucune erreur `TypeLoadException`, `VTable`, `SIGSEGV`,
+  `could not be instantiated` ni script manquant.
+- Validation automatique `QAValidate` (`Assets/Editor/QAValidate.cs`,
+  resultat `unity\qa_validate_level2.txt`) :
+  - 8 scenes chargees : `RGameMenuScene` (1 racine, 82 objets, 11
+    MonoBehaviours), `RGameInit` (42 objets, 91 MonoBehaviours),
+    `RGame1v1` (1 825 objets, 836 MonoBehaviours, 455 renderers),
+    `RGame2v2` (2 243 objets, 1 184 MonoBehaviours, 997 renderers),
+    `RGameManagers` (30 objets, 88 MonoBehaviours), `RGamePlane`,
+    `RGamePlaneLarge`, `RGameTemplate` ;
+  - **0 script manquant** dans les 8 scenes et dans les prefabs testes ;
+  - tables lues par reflection : `AlertEventRequirementTable` 68 elements
+    (`_id=1`, `TechFoundryStarted`), `AIProfileTable` 63 elements,
+    `AlertEventTable` 52, `AbilityTable` 34 ;
+  - 1 635 prefabs, 1 259 materiaux, 2 570 textures, 740 meshes, 467
+    animations.
+  - seul avertissement non bloquant : effet natif d'AudioMixer
+    « Effect Demo Equalizer » introuvable (plugin audio natif non exporte) ;
+    il ne bloque ni l'import ni l'ouverture des scenes.
+- A suivre : copie du projet valide vers Unity `6000.6.7f1` (sans Library),
+  ouverture/migration, validation des memes scenes/tables, puis evaluation du
+  plugin MCP Unity. Ne pas convertir les prefabs importables tels quels.
 
 ### Termine — chaine d'outils Unity (21/10)
 
@@ -162,9 +178,9 @@ Derniere mise a jour : 23/10/2026 (AssetRipper 2.0 / import Unity Level2).
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
    Steam pour tester le vrai ticket.
-3. Migration Unity : import Level2 AssetRipper 2.0 en cours dans
-   `unity\ripped_2026_2_0_0_level2\ExportedProject` (2022.3.40f1) ; verifier
-   les prefabs/scenes, puis migrer une copie vers 6000.6.7f1. 2022.3.76f1
+3. Migration Unity : projet Level2 AssetRipper 2.0 valide dans
+   `unity\ripped_2026_2_0_0_level2\ExportedProject` (2022.3.40f1, 8 scenes,
+   0 script manquant) ; copier vers Unity 6000.6.7f1 et revalider. 2022.3.76f1
    reste verrouille par la licence Industry/Enterprise. L'export Level3
    `unity\ripped_2026_2_0_0` est conserve pour les assets et l'etude du code,
    mais ses DLL ne sont pas importables telles quelles (Cecil ne peut pas

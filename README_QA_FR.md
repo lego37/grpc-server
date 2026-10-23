@@ -606,10 +606,52 @@ Limites à documenter :
   sérialisation, pas une reconstruction fidèle du code ;
 - le Level3 reste la référence pour l'étude du code et des assets ; ne pas
   copier ses DLL patchées dans le projet Level2 ;
-- l'import Level2 en 2022.3.40f1 est en cours (log
-  `unity\import_level2_2022.log`, `-disable-assembly-updater`). Aucune erreur
-  `could not be instantiated` / `TypeLoadException` / `SIGSEGV` au moment de
-  la rédaction ; l'import progresse dans les textures.
+- l'import Level2 en 2022.3.40f1 est terminé (log
+  `unity\import_level2_2022.log`, `-disable-assembly-updater`, code 0).
+
+#### Import 2022.3.40f1 et validation des scènes/tables
+
+L'import du projet Level2 avec l'éditeur exact `2022.3.40f1` s'est terminé
+avec succès : le log contient « Exiting batchmode successfully now! » et le
+code de retour est 0. Aucune des erreurs qui bloquaient l'ancien export
+(`could not be instantiated`, `TypeLoadException`, `VTable setup`, SIGSEGV)
+n'apparaît. Les seuls messages non bloquants sont des avertissements
+AssetRipper « Main Object Name ... does not match filename » et l'effet natif
+d'AudioMixer « Effect Demo Equalizer » introuvable.
+
+Le script `Assets/Editor/QAValidate.cs` (résultat
+`unity\qa_validate_level2.txt`) a ouvert les 8 scènes et compté les composants
+par réflexion, puis rechargé les tables et les prefabs :
+
+| scène | racines | objets | MonoBehaviours | scripts manquants | renderers |
+|-------|---------|--------|----------------|-------------------|-----------|
+| `RGameMenuScene.unity` | 1 | 82 | 11 | 0 | 65 |
+| `RGameInit.unity` | 8 | 42 | 91 | 0 | 0 |
+| `RGame1v1.unity` | 21 | 1 825 | 836 | 0 | 455 |
+| `RGame2v2.unity` | 15 | 2 243 | 1 184 | 0 | 997 |
+| `RGameManagers.unity` | 3 | 30 | 88 | 0 | 0 |
+| `RGamePlane.unity` | 10 | 254 | 165 | 0 | 74 |
+| `RGamePlaneLarge.unity` | 12 | 1 178 | 877 | 0 | 272 |
+| `RGameTemplate.unity` | 17 | 1 674 | 1 184 | 0 | 393 |
+
+Les tables les plus sensibles se désérialisent correctement, avec leurs
+éléments et leurs champs de base copiés :
+
+- `AlertEventRequirementTable` : 68 éléments, premier `_id=1`,
+  `EventName=TechFoundryStarted` ;
+- `AIProfileTable` : 63 éléments, premier `_id=1`, nom
+  « Reserved ID for other native non data driven AI » ;
+- `AlertEventTable` : 52 éléments ; `AbilityTable` : 34 éléments.
+
+Le projet contient 1 635 prefabs ; trois prefabs représentatifs
+(`AlertAdvancedFoundryStarted`, `AbilityButton`, `AdvancedMortar_Idle`) se
+chargent avec 0 script manquant. Comptages AssetDatabase : 1 259 matériaux,
+2 570 textures, 740 meshes, 467 animations.
+
+L'avertissement AudioMixer vient d'un effet natif « Effect Demo Equalizer »
+présent dans le mixer et non exporté par AssetRipper ; il est sans effet sur
+les scènes. Si le bruit dans la console gêne, retirer cet effet du mixer dans
+l'éditeur, sans toucher aux assets du jeu.
 
 ---
 
