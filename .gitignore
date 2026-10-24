@@ -30,6 +30,17 @@ test_2.rep/
 *.dat
 *.gpr
 
+# --- Captures d'ecran / images (96 Mo de PNG, non versionnes) ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# --- Sorties de build .NET (asm_tool) ---
+bin/
+obj/
+
 # --- Logs et sorties ---
 *.log
 *.bak

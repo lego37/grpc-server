@@ -1,0 +1,72 @@
+=== update_member / echange de slots 2v2 (4 joueurs) - 21/10/2026 ===
+
+AVANT CORRECTIF (serveur PID 16284, code sans protection des slots)
+--------------------------------------------------------------------
+Requete client (18:23:40), declenchee par le drag-and-drop de l'UI :
+  update_member {
+    player_to_change { player_name: "lego37" }
+    role: LOBBY_ROLE_PLAYER
+    role_slot: 1
+    swap_with_player { player_name: "Invite1" } }
+
+Handler serveur :
+  'lego37' role=1 slot=1 (echange avec 'Invite1')
+
+Etat client (UpdateLobbyStateResponse) :
+  lego37  slot 1  isHost=true
+  Invite1 slot 1  isHost=false     <-- DEUX membres au slot 1
+  Invite2 slot 2
+  Invite3 slot 3
+
+UI : la carte de l'hote disparait ; Equipe 1 = (vide) + Invite2 ;
+     Equipe 2 = Invite1 + Invite3.
+Captures : shot_member_drag_invite2.png, shot_member_drag_after.png
+
+Cause : le handler faisait m.role_slot = role_slot (1) AVANT l'echange avec
+Invite1, qui etait deja au slot 1. L'echange devenait 1 <-> 1.
+
+APRES CORRECTIF (serveur PID 11888, demarre a 18:30:22)
+--------------------------------------------------------
+Meme requete (18:33:08) :
+  update_member {
+    player_to_change { player_name: "lego37" }
+    role: LOBBY_ROLE_PLAYER
+    role_slot: 1
+    swap_with_player { player_name: "Invite1" } }
+
+Handler serveur :
+  'lego37' role=1 slot=1 (echange avec 'Invite1')
+
+Etat client (UpdateLobbyStateResponse) :
+  lego37  slot 1  isHost=true
+  Invite1 slot 0  isHost=false
+  Invite2 slot 2
+  Invite3 slot 3
+  -> slots uniques 0/1/2/3
+
+UI : Equipe 1 = Invite1 + Invite2 ; Equipe 2 = lego37 (couronne) + Invite3.
+Capture : shot_fix_drag_834.png
+
+Correctif (front_emu.py, branche update_member) :
+  - si swap_with_player est present : echanger directement les role_slot
+    (et les lobby_role) SANS affecter d'abord role_slot ;
+  - sinon : affecter role_slot, et si un autre membre occupe deja ce slot,
+    l'echanger avec l'occupant pour garantir des slots uniques.
+
+Test automatise : smoke_lobby_actions.py, nouveau cas 2b
+  update_member role_slot=1 + swap_with_player=Invite
+  -> 'Hote' slot 1, 'Invite' slot 0, slots [1, 0] uniques
+  -> TEST ACTIONS SALON : OK (7 controles)
+
+Bizarrerie UI a documenter :
+  le drag qui deplace l'hote part de (756,834) (carte visuelle d'Invite2) ;
+  un drag depuis (756,710) (carte visuelle de l'hote) ne declenche aucune
+  requete (capture shot_fix_drag_host.png). La zone de drag de l'UI est
+  donc decalee d'une ligne par rapport aux cartes ; a confirmer/corriger
+  cote client. Le serveur, lui, traite correctement la requete.
+
+Non teste dans cette passe :
+  le demarrage de partie APRES l'echange d'equipes. Les invites gRPC
+  (hold 300 s) ont expire a 18:36:34 avant le clic LANCER ; l'UI a affiche
+  "Pas assez de joueurs" (shot_fix_swap_game.png). A refaire avec
+  --hold 600 et verification des alliances du GameData.

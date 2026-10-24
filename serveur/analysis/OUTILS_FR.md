@@ -1,0 +1,286 @@
+# Outils d'analyse et de test — mode d'emploi
+
+Dernière mise à jour : 24/10/2026.
+
+Ce dossier contient les outils qui ont servi à reconstruire le protocole, à
+comprendre le client et à tester FrontEmu. Le `README_FR.md` de `frontemu/`
+raconte **les correctifs et les preuves** ; ce fichier dit **comment se servir
+des outils** et **ce qu'on peut archiver sans rien perdre**.
+
+## 0. Règles communes
+
+- **Aucun chemin absolu vers le dépôt** dans les scripts récents : ils passent
+  par `analysis/paths.py` (Python) ou `analysis/frida_common.mjs` (Node). Seuls
+  les chemins *extérieurs* (installation du jeu, LocalLow, Frida) restent
+  absolus et sont surchargeables par variable d'environnement :
+  `BA_GAME`, `BA_LOCALLOW`, `BA_FRIDA_HOME`.
+- **Ne pas supprimer un outil ou une note.** S'il ne sert plus, le déplacer
+  dans `analysis/_archive/AAAA-MM-JJ/` (voir § 10).
+- **PowerShell** : pas de heredoc, et `python -c "…"` avec des guillemets
+  imbriqués est mal parsé. Écrire un `.py` puis l'exécuter. Pour les fichiers
+  accentués (README, ce document), utiliser l'éditeur, pas `Set-Content`.
+- **Un outil = un usage.** Les scripts `find_*.py`, `scan_*.py`, `tmp_*.py`,
+  `d_*.txt`, `ba_*.js` sont des **sondes d'enquête** : elles ont produit une
+  preuve à un moment donné. Ils restent utiles comme référence, mais ce ne sont
+  pas des outils à relancer à chaque test.
+
+## 1. Lancer et piloter le jeu
+
+### `launch_test.ps1` — relance à froid
+
+```powershell
+cd serveur\analysis
+powershell -ExecutionPolicy Bypass -File .\launch_test.ps1 -Keep -Wait 40
+```
+
+- tue un éventuel `Battle Aces` / `SmartSteamLoader_x64` resté ouvert ;
+- écrit `CommandLine = -frontoverride 127.0.0.1:10148` dans
+  `SmartSteamEmu.ini` (le seul argument réellement appliqué par ce build) ;
+- efface `Player.log`, lance le loader, attend `-Wait` secondes ;
+- affiche le PID et les lignes utiles du `Player.log` ;
+- `-Keep` laisse le jeu ouvert (sans lui, le script le referme).
+
+Le serveur doit écouter **avant** le lancement :
+
+```powershell
+cd serveur\frontemu
+python front_emu.py --port 10148 --bind 0.0.0.0 `
+  --game-address 127.0.0.1 --game-port 10148 --feature-flags 0
+```
+
+### `autotest.py` — souris, clavier, captures
+
+Coordonnées **écran** (pixels physiques) pour les commandes sans préfixe ;
+fractions 0..1 du client pour les commandes `w*`.
+
+| Commande | Effet |
+| --- | --- |
+| `shot out.png [echelle]` | capture l'écran (0,5 par défaut → 1920×1080) |
+| `info` | fenêtre, rectangle client, premier plan, DPI |
+| `click X Y` / `rclick X Y` | clic gauche / droit |
+| `dclick X Y` | double-clic (deux clics rapides) |
+| `drag X1 Y1 X2 Y2 [s]` | glisser-déposer bouton gauche |
+| `move X Y` | déplace la souris |
+| `key F1 [post]` / `keys F1,F3 [post]` | touche / séquence, avec relâchement |
+| `focus` | met la fenêtre du jeu au premier plan |
+| `wait S` | pause |
+| `wclick fx fy` | clic à `fx`/`fy` du client |
+| `wmove fx fy` / `wdrag …` / `wdclick fx fy` | variantes relatives |
+| `wcrop out.png fx1 fy1 fx2 fy2 [zoom]` | recadre et agrandit une zone |
+
+**Clavier peu fiable en plein écran fenêtré.** `key`/`keys` amènent la fenêtre
+au premier plan, mais le jeu peut ignorer `SendInput` (Raw Input). Ajouter
+`post` poste directement `WM_KEYDOWN`/`WM_KEYUP` à la fenêtre ; c'est ce qui a
+fait apparaître la barre de renseignements du didacticiel 2 (`key SPACE post`).
+Les menus sont **contextuels** : `F1` ouvre le menu, `F3` concède, et il faut
+relâcher la touche entre les deux.
+
+### Mesurer un bouton : `wcrop` puis `wclick`
+
+`shot` réduit l'image de moitié : **1 pixel de capture = 2 pixels écran**.
+`wclick` attend des fractions, ce qui évite la conversion. Procédure :
+
+1. `python autotest.py shot ecran.png` (1920×1080 pour un client 3840×2160) ;
+2. lire la zone du bouton sur la capture, par exemple `x=60..180`, `y=930..990` ;
+3. `python autotest.py wcrop zoom.png 0.031 0.861 0.094 0.917 4` ;
+4. lire le centre dans l'image zoomée, le convertir en fractions
+   (`x/1920`, `y/1080`) et appeler `wclick` avec ces fractions.
+
+**Repères mesurés (24/10/2026, client 3840×2160, DPI 120).**
+
+| Élément | Position capture | Fraction `wclick` |
+| --- | --- | --- |
+| carte « W » du didacticiel 1 | `(105, 990)` | `0.0547 0.9167` |
+| bouton « COMMENCER L'ENTRAÎNEMENT », intro tuto 1 | `y ≈ 962` | — |
+| même bouton, intro tuto 2 | `y ≈ 889` | — |
+| icône de menu en partie | au-dessus de la minimap | — |
+
+Le clic erroné `0.039 0.930` tombait **à gauche** de la carte « W ». Et le même
+bouton d'intro est à **70 px d'écart** entre les deux tutoriels : toujours
+mesurer sur la capture courante, jamais réutiliser les coordonnées d'un autre
+écran.
+
+## 2. Tester le serveur sans lancer le jeu
+
+| Outil | Ce qu'il vérifie | Exemple |
+| --- | --- | --- |
+| `frontemu/selftest.py` | chaque type de message reçoit une réponse valide, sans exception | `python selftest.py` |
+| `frontemu/test_patches.py` | flags FTUE par mode + « l'IA prête en première ne lance pas le sim » | `python test_patches.py` |
+| `frontemu/test_gamedata.py` | `prepare_game_data()` sans le jeu | `python test_gamedata.py` |
+| `frontemu/livetest.py` | vrai handshake gRPC bidi sur un port local | `python livetest.py` |
+| `frontemu/smoke_lobby.py` | création de salon, réponse non vide | `python smoke_lobby.py` |
+| `frontemu/smoke_lobby_actions.py` | `update_member`, `promote_host`, `kick_member` | `python smoke_lobby_actions.py` |
+| `frontemu/smoke_lobby_capacity.py` | limites 1v1, départ de l'hôte, dissolution | `python smoke_lobby_capacity.py` |
+| `frontemu/smoke_party.py` | invitations, groupe de 2/3, disband | `python smoke_party.py` |
+| `frontemu/smoke_lan.py` | deux clients LAN, identités distinctes, partie | `python smoke_lan.py` |
+| `frontemu/smoke_custom_guest.py` | invités simulés dans une partie personnalisée | `python smoke_custom_guest.py` |
+| `qa_lobby_edges.py` | cas limite : créer un salon en étant déjà dans un salon | `python qa_lobby_edges.py` |
+
+Les `smoke_*` parlent au **vrai** serveur : le lancer d'abord sur `10148`.
+`qa_lobby_edges.py` écrit `qa_lobby_edges.log` et pilote le client réel.
+
+## 3. Lire les journaux
+
+| Outil | Usage |
+| --- | --- |
+| `front_timeline.py` | chronologie du canal front depuis `front_emu.log` (`--sessions`, `--session N`, `--types`) |
+| `log_timeline.py` | une ligne par message, sans le corps protobuf : `python log_timeline.py front_emu.log 06:50 07:10` |
+| `trace_summary.py` | résume un journal Frida en sessions (menu, partie 1, partie 2…) : `python trace_summary.py frontemu\frida_load.log` |
+| `ports_probe.py` | relève les ports réellement ouverts par le jeu : `python ports_probe.py --watch 300` |
+| `diff_gamedata.py` | compare deux GameData (`gamedata_dumps/*.json` ou `.pb`) |
+| `check_paths.py` | détecte les chemins absolus fragiles après un déplacement |
+
+`front_emu.log` contient **tout** le protocole ; `Player.log` contient le point
+de vue du client (objectifs, exceptions, crashs) ; `frida_trace.log` et
+`frida_asm.log` contiennent les appels et l'assembleur. Pour un plantage,
+corréler les quatre au même horodatage.
+
+## 4. Reverse IL2CPP (sans Ghidra)
+
+| Outil | Usage |
+| --- | --- |
+| `il2cpp_disasm.py` | désassemble une ou plusieurs VA : `python il2cpp_disasm.py 0x183795520 0x1837957A0` |
+| `find_addr.py` | VA → nom / signature / groupe |
+| `find_group.py` | méthodes d'un type : `python find_group.py SimPlayerHandle` |
+| `find_str_ref.py` | méthode qui référence une chaîne littérale |
+| `json_keys.py` | clés de premier niveau de `il2cpp.json` |
+| `resolve.py` | RVA → symbole le plus proche dans `names_index.tsv` |
+| `build_names_index.py` | reconstruit `names_index.tsv` (~1 min, 414 k méthodes) |
+| `make_asm_hooks.py` | génère `asm_hooks*.json` pour le traceur ASM |
+
+`il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
+entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
+l'en-tête PE (ne pas coder `0x180000000` en dur) et accepte les VA du JSON.
+
+## 5. Frida
+
+Les **agents** JS sont dans le dépôt :
+
+- `frontemu/frida_hooks.js` : trace protocole / VIS / IA (`frida_trace.log`) ;
+- `frontemu/frida_asm.js` : trace assembleur (`frida_asm.log`) ;
+- `frontemu/asm_hooks.json` : liste des hooks ;
+- `analysis/ba_exc.js` : exceptions (type, message, pile managed + native) ;
+- `analysis/ba_probe.js`, `ba_result*.js`, `ba_uiscan.js`… : sondes ciblées.
+
+Les **pilotes** Node ne sont **pas** dans le dépôt (installation lourde) :
+
+```
+C:\Users\lego37\AppData\Local\Temp\opencode\frida-install
+  ba_trace.mjs, ba_trace_asm.mjs, node_modules
+```
+
+`analysis/frida_run.mjs` attache un agent à un jeu déjà lancé :
+
+```powershell
+node analysis\frida_run.mjs analysis\ba_exc.js frontemu\frida_exc.log
+set BA_WAIT_MS=60000 & node analysis\frida_run.mjs analysis\ba_probe.js
+```
+
+Variables : `BA_WAIT_MS`, `BA_RUN_MS`, `BA_UNLOCK=1`, `BA_DUMP_DIR`.
+Frida 17 : `script.message.connect(cb)`, `script.exports.<nom>()`,
+`Stalker.follow` exige `events.call`. **Le Stalker fait planter le jeu**
+(exception single-step) : préférer les hooks `Interceptor` générés par
+`make_asm_hooks.py`.
+
+## 6. Assets Unity
+
+| Outil | Usage |
+| --- | --- |
+| `index_assets.py` | reconstruit `assets_map.json` (18 159 assets → bundle, ~28 s) |
+| `dump_assets.py` | extrait les octets bruts d'un asset du gros bundle et liste ses chaînes |
+| `dump_ftue_assets.py` | décode les ScriptableObjects FTUE dans `ftue_assets/*.json` |
+| `parse_aipt.py` | `AIProfileTable` → `ai_profiles.json` |
+| `hexdump_unit.py` | `UnitTable` → 64 entités nommées |
+
+Les ScriptableObjects sont **sans type tree** (build IL2CPP) :
+`read_typetree()` ne marche pas, on lit les octets bruts et on décode à la main.
+Les tables suivent le format `int32 count`, puis par élément `int32 key` + champs.
+
+## 7. Replays et GameData
+
+| Outil | Usage |
+| --- | --- |
+| `dec_replay.py` | `.rep` (deflate brut) → `game_pb.Replay` |
+| `insp_replay.py` | GlobalConfig, MapConfig, `initial_actions`, frames |
+| `dump_armies.py` | armées / decks / entitlements du GameData servi |
+| `list_replays.py` | liste les replays avec build, carte, date |
+| `replay_launch.py` | lance un `.rep` en jeu (patch Frida, voir README « Replays ») |
+| `insp_own_replay.py` | compare un replay maison au GameData témoin |
+| `frontemu/replay_dec.py` | `build_game_data()` : construit le GameData servi |
+
+Les dumps de `frontemu/gamedata_dumps/` sont la mémoire des parties testées
+(nom = `NN_AAAAMMJJ-HHMMSS_modeX.json`). `diff_gamedata.py` les compare.
+
+## 8. Protocole
+
+- `proto_inventory.py` régénère `proto_inventory.md` + `.tsv` : chaque champ des
+  enveloppes, traité ou non par FrontEmu, et la réponse émise.
+- `extract_protos*.py` : extraction des `.proto` depuis le binaire (versions
+  successives ; garder la dernière qui a produit `frontemu/proto/`).
+- `frontemu/proto/` = schémas de référence ; `frontemu/gen/` = code Python
+  généré. Ne pas éditer `gen/` à la main : régénérer avec `grpc_tools.protoc`.
+
+## 9. Captures et preuves visuelles
+
+Les captures de référence doivent vivre dans `analysis/` (pas seulement dans
+`%TEMP%`), avec un nom explicite :
+
+| Fichier | Contenu |
+| --- | --- |
+| `cold_flags15.png` | menu complet après `--feature-flags 15` (3 tuiles + panneau droit + SAISON 0) |
+| `ftue1_retail.png` | didacticiel 1 avec les valeurs retail (0/0, chrono 3600 s) |
+| `ftue1_placed.png` | carte « W » posée, objectif de construction |
+| `ftue2_ingame.png` | didacticiel 2 avec 400/400 et chrono 3600 s |
+| `ftue2_space.png` | barre de renseignements après `key SPACE post` |
+
+Règle : une capture qui sert de preuve dans le README est copiée dans
+`analysis/` et référencée par son nom. Les captures intermédiaires
+(`ftue1_after_click.png`, `ftue2_now.png`…) peuvent rester dans `%TEMP%` ou
+être archivées.
+
+## 10. Archivage (ne rien détruire)
+
+**Critères.** Un fichier peut être archivé s'il est :
+
+- une sonde `find_*` / `scan_*` / `tmp_*` dont la question est résolue ;
+- un dump `d_*.txt` ou `il_*.txt` remplacé par une version plus récente ;
+- un journal ancien (`main_project_*.log`, `asm*_fix*.log`) sans valeur de
+  comparaison ;
+- une capture intermédiaire ou un doublon.
+
+**Procédure.**
+
+```powershell
+$d = "serveur\analysis\_archive\2026-10-24"
+New-Item -ItemType Directory -Force $d | Out-Null
+Move-Item serveur\analysis\tmp_exemple.py $d\
+```
+
+1. créer `analysis/_archive/AAAA-MM-JJ/` (date de l'archivage) ;
+2. déplacer, **garder le nom d'origine** ;
+3. ajouter une ligne dans `analysis/_archive/README_FR.md` : fichier, raison,
+   date, et ce qu'il faudrait pour le réutiliser ;
+4. si le README ou un autre outil le référençait, mettre le lien à jour.
+
+**À ne jamais archiver sans vérifier :** `paths.py`, `autotest.py`,
+`launch_test.ps1`, `il2cpp_disasm.py`, `frida_common.mjs`, `frida_run.mjs`,
+`names_index.tsv`, `assets_map.json`, `ai_profiles.json`, `ftue_assets/`,
+`proto_inventory.*`, les captures de référence ci-dessus.
+
+## 11. Dette connue / candidats à l'archive
+
+Ces ensembles sont volumineux et largement historiques. Ils ne gênent pas le
+fonctionnement, mais ils peuvent être déplacés par lots lors d'un rangement :
+
+- `d_*.txt` (~90 dumps de désassemblage) : preuves de l'enquête IL2CPP ;
+- `il_cpp2il_patched2*.txt` : neuf variantes du même dump, garder la dernière ;
+- `find_*.py`, `scan_*.py`, `tmp_*.py` : sondes ponctuelles ;
+- `ba_*.js` (sauf `ba_exc.js`, encore utilisé par `frida_run.mjs`) : sondes ;
+- `main_project_*.log`, `asm*_fix*.log`, `stage_fields_noengine.log` :
+  journaux d'itérations anciennes ;
+- `qa_*.png` : captures de la campagne QA du 20-21/10, à garder si le README
+  les cite.
+
+Avant tout déplacement massif : `git status` doit être propre pour distinguer
+les fichiers suivis des fichiers non suivis, et `check_paths.py --strict` doit
+rester silencieux après l'opération.

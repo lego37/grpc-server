@@ -181,6 +181,13 @@ class Cfg:
         # n'est pas fini quand le sim demarre : animations/atterrissage de base
         # ne se jouent pas. Retarder game_started laisse le temps au prechargement.
         self.start_delay_ms = 0
+        # Fenetre de grace accordee a l'hote IA avant la frame 0 (ms). L'hote
+        # IA est un participant a part entiere, mais il peut fermer sa
+        # connexion pendant que le joueur charge la carte (24/10 : parti a
+        # 04:42:09, joueur pret a 04:42:23). Sans cette soupape le serveur
+        # attend un participant disparu et le client reste bloque sur l'ecran
+        # de chargement. 0 = attendre indefiniment (ancien comportement).
+        self.ai_grace_ms = 20000
         # None = automatique : on assigne l'armee IA au client des que le GameData
         # servi contient une armee avec ai_profile_id (cas du tutoriel : "Robot
         # d'entrainement", profil 1). --ai / --no-ai forcent le comportement.
@@ -197,6 +204,13 @@ class Cfg:
         # Drapeaux FTUE du GlobalConfig servi. None = automatique : actives
         # pour les modes FTUE_MODES (cf. FTUE_MODES).
         self.ftue_flags = None
+        # Source des valeurs de GlobalConfig pour les modes FTUE (3 et 100) :
+        #   "playable" = valeurs d'une partie retail jouable (defaut) :
+        #                400/400 ressources, 600 s (10:00)
+        #   "asset"    = valeurs LITTERALES des assets FTUEGame/FTUEGame_II
+        #                (3600 s, didacticiel 1 a 0/0)
+        #   "template" = GlobalConfig du replay temoin (ancien comportement)
+        self.ftue_data = "playable"
         # common_data_pb.AccountData.feature_flags : bitmask des deblocages du
         # compte (common_pb.FeatureUnlockBit). Le client le lit APRES le login
         # ("[Account] - Checking to see if completed Tutorial: <bool>"). Les
@@ -688,8 +702,15 @@ def build_login_response(cfg, req, ident=None):
     # le client teste pour savoir si le didacticiel est termine.
     #   0 = nouveau compte (FTUE force)   15 = PROVING_GROUNDS|TUTO01|TUTO02|ONBOARDING
     pd.account_data.feature_flags = cfg.feature_flags
-    log("    account_data.feature_flags = 0x%x (tutoriel termine : %s)" %
-        (cfg.feature_flags, bool(cfg.feature_flags & 0x02)))
+    # Le client ne teste PAS le bit 1 (Tutorial01Complete) pour decider s'il
+    # doit rejouer le FTUE : dans ce build, IsFeatureUnlocked() est compile en
+    # `feature_flags & 1` (bit 0, ProvingGroundsComplete). Afficher les deux
+    # evite de croire que 0x2 suffit (le client logue alors "completed
+    # Tutorial: False").
+    log("    account_data.feature_flags = 0x%x (bit 0 ProvingGroundsComplete : "
+        "%s ; didacticiels 1/2 : %s/%s)" %
+        (cfg.feature_flags, bool(cfg.feature_flags & 0x01),
+         bool(cfg.feature_flags & 0x02), bool(cfg.feature_flags & 0x04)))
 
     # --- "une partie est en cours" ----------------------------------------
     # ProfileData.last_game_info (champ 17) est la MEMOIRE serveur de la
@@ -1037,6 +1058,95 @@ def ai_count(mode):
     return {1: 1, 2: 3, 4: 1, 5: 2}.get(mode, 0)
 
 
+# Valeurs des didacticiels servies dans le GameData.
+#
+# Source : les ScriptableObjects du client
+#   analysis/ftue_assets/FTUEGame.asset.json      (MODE_FTUE = 3)
+#   analysis/ftue_assets/FTUEGame_II.asset.json   (MODE_TEMP_FTUE_TUTORIAL2 = 100)
+# Chacun contient un FTUEGlobalConfigToProto qui surcharge le GlobalConfig du
+# mode, et un FTUEInitialActionToProto (TotalFundTimeInMin = 60) qui surcharge
+# le fund_source de chaque unite initiale.
+#
+# Le serveur servait jusqu'ici le GlobalConfig du REPLAY TEMOIN (une partie 1v1
+# classique) : 540 s de partie, 400/400 ressources, 200 de supply, 60 s de
+# construction de worker, 480 s de financement, IA auto-jointe. Les manches du
+# didacticiel 1 sont donc injouables (aucune ressource de depart, mais 60 s par
+# worker) et le didacticiel 1 comme le 2 s'arretent au bout de 9 minutes.
+FTUE_GLOBAL_ASSET = {
+    # valeurs LITTERALES des assets (game_length en secondes)
+    3: dict(game_length=3600, ai_auto_join=False,
+            hq_health_increase_per_supply=0,
+            call_for_help_distance=20, max_entity_follow_distance=100,
+            starting_amount_primary_resource=0,
+            starting_amount_secondary_resource=0,
+            supply_capacity=300, worker_build_time=5),
+    100: dict(game_length=3600, ai_auto_join=False,
+              hq_health_increase_per_supply=0,
+              call_for_help_distance=20, max_entity_follow_distance=100,
+              starting_amount_primary_resource=400,
+              starting_amount_secondary_resource=400,
+              supply_capacity=200, worker_build_time=60),
+}
+# Valeurs par DEFAUT : celles d'une manche retail jouable. Les assets laissent
+# le didacticiel 1 a 0/0 en comptant sur le script du client (il envoie
+# debug_command add_resources 400/400 vers la frame 43) et sur un chrono de
+# 60 min qui ne sert qu'a ne jamais interrompre la lecon. Resultat en jeu : le
+# HUD affiche 0/0 pendant ~2 s puis 60:00 au compteur, ce qu'aucune manche de
+# Battle Aces ne fait. On sert donc directement 400/400 et 10:00 (600 s), la
+# duree annoncee par le joueur et compatible avec la fin du didacticiel
+# (objectifs termines en ~3 min 30 dans les replays).
+FTUE_GLOBAL_PLAYABLE = {
+    3: dict(FTUE_GLOBAL_ASSET[3], game_length=600,
+            starting_amount_primary_resource=400,
+            starting_amount_secondary_resource=400),
+    100: dict(FTUE_GLOBAL_ASSET[100], game_length=600),
+}
+FTUE_GLOBAL_SOURCES = {"asset": FTUE_GLOBAL_ASSET,
+                       "playable": FTUE_GLOBAL_PLAYABLE}
+# TotalFundTimeInMin = 60 dans les deux assets -> 3600 s de financement.
+FTUE_TOTAL_FUND_TIME_S = 3600
+
+
+def apply_ftue_gamedata_overrides(gd, mode, source="playable"):
+    """Applique au GameData servi les valeurs du didacticiel `mode`.
+
+    `source` :
+      "playable" (defaut) -> 400/400 et 600 s (manche retail jouable) ;
+      "asset"             -> valeurs litterales des assets (3600 s, 0/0) ;
+      "template"/False    -> ne touche a rien (GameData du replay temoin).
+
+    Les champs entiers de GlobalConfig sont en virgule fixe 32 bits
+    (secondes << 32) ; fund_source.total_funding_time_per_worker aussi.
+    """
+    table = FTUE_GLOBAL_SOURCES.get(source)
+    if table is None:
+        log("    FTUE : GameData du temoin conserve (--ftue-data template)")
+        return
+    vals = table.get(mode)
+    if not vals:
+        return
+    g = getattr(gd.game_config, "global")
+    fixes = sorted(vals.items())
+    for k, v in fixes:
+        setattr(g, k, int(v) << 32 if isinstance(v, int) else v)
+    log("    FTUE : GlobalConfig '%s' du mode %d applique (%s)"
+        % (source, mode, ", ".join("%s=%s" % (k, v) for k, v in fixes)))
+    # Le financement des ouvriers : le replay temoin a 480 s (QG) / 780 s
+    # (extensions), le didacticiel retail 3600 s pour TOUTES les unites
+    # initiales (FTUEInitialActionToProto.TotalFundTimeInMin = 60).
+    n = 0
+    for act in gd.initial_actions:
+        if not act.HasField("create_entity"):
+            continue
+        for usd in act.create_entity.unit_setup_data:
+            if usd.HasField("fund_source"):
+                usd.fund_source.total_funding_time_per_worker = (
+                    FTUE_TOTAL_FUND_TIME_S << 32)
+                n += 1
+    log("    FTUE : fund_source de %d unite(s) initiale(s) porte a %d s"
+        % (n, FTUE_TOTAL_FUND_TIME_S))
+
+
 def fill_matchmaking_armies(cfg, mode, ident=None):
     """Armees d'une partie de MATCHMAKING (le joueur + N IA selon le mode).
 
@@ -1262,6 +1372,12 @@ def prepare_game_data(cfg, req, ident=None):
         api_major=cfg.game_api_major)
     gc = cfg.game_data.game_config
 
+    # --- valeurs RETAIL des didacticiels ----------------------------------
+    # Le Gabarit replay n'est pas une partie de didacticiel : sans surcharge, le
+    # mode 3 demarre sans ressource et les deux didacticiels durent 540 s.
+    apply_ftue_gamedata_overrides(cfg.game_data, gc.game_mode,
+                                  source=cfg.ftue_data)
+
     # --- carte : grille de placement --------------------------------------
     # map.cell_data = la grille de placement de la carte. Elle est ABSENTE des
     # replays des anciens builds (31240 et avant, donc des replays 2v2) : le sim
@@ -1311,19 +1427,45 @@ def prepare_game_data(cfg, req, ident=None):
     # Le client demande lui-meme un profil (tutoriel : 1, TUTO2 : 5) ; on peut
     # le remplacer pour tester un profil qui existe vraiment dans ses tables.
     # Les ids 1 ("Reserved ID for other native non data driven AI") et 8
-    # ("Unused Slot") n'ont NI AIConfig NI AIFuzzyTuning : l'IA reste inerte.
+    # ("Unused Slot") n'ont NI AIConfig NI AIFuzzyTuning : le client logue
+    # "AI profile 1 does not have ai tuning assigned" puis "AI profile for
+    # army 1 does not exist" et le programme IA tourne sans etat.
+    #
+    # En didacticiel, le profil 1 n'est PAS une "IA native" : FTUEGame.asset
+    # (mode 3) utilise FTUEArmyToProto, qui ne declare AUCUN EnemyAIProfile
+    # (seul FTUEGame_II.asset, mode 100, en declare un : id 5). Le laisser
+    # cree un programme IA sans etat qui dereference un pointeur nul des que
+    # la mission active l'ennemi (aiprogram.dll+0xe383 dans GetAIInputAction,
+    # objectifs 2_Expand_2_Built / 2_Expand_3_Explain, 24/10). On le retire
+    # donc : l'ennemi du didacticiel 1 est entierement scripte par la mission.
+    ftue_mode = gc.game_mode in FTUE_MODES
     prof_defaut = ai_profile_for(cfg, req.game_mode)
-    n = 0
+    n = n_kept = n_removed = 0
     for a in gc.armies:
         for p in a.players:
-            if p.HasField("ai_profile_id") and p.ai_profile_id:
-                n += 1
-                if cfg.ai_profile is not None:
-                    p.ai_profile_id = cfg.ai_profile
-                elif p.ai_profile_id in AI_PROFILES_MUETS:
+            if not (p.HasField("ai_profile_id") and p.ai_profile_id):
+                continue
+            n += 1
+            if cfg.ai_profile is not None:
+                p.ai_profile_id = cfg.ai_profile
+                n_kept += 1
+            elif p.ai_profile_id in AI_PROFILES_MUETS:
+                if ftue_mode:
+                    log("    IA : mode FTUE -> profil %d inexistant cote "
+                        "client retire de l'armee %d (didacticiel scripte)"
+                        % (p.ai_profile_id, a.army_id))
+                    p.ClearField("ai_profile_id")
+                    n_removed += 1
+                else:
                     log("    IA : profil %d sans reglage -> remplace par %d"
                         % (p.ai_profile_id, prof_defaut))
                     p.ai_profile_id = prof_defaut
+                    n_kept += 1
+            else:
+                n_kept += 1
+    if ftue_mode and n:
+        log("    IA : mode FTUE -> %d profil(s) conserve(s), %d retire(s)"
+            % (n_kept, n_removed))
     if cfg.ai_profile is not None:
         log("    IA : profil force a %d sur %d armee(s)" % (cfg.ai_profile, n))
 
@@ -2071,6 +2213,21 @@ def refresh_profile(cfg, ident=None):
     return pr
 
 
+def set_feature_flags(cfg, flags):
+    """Met a jour le bitmask de deblocage du compte ET le profil en cache.
+
+    `cfg.profile` est renvoye tel quel par profile_data() : si on ne met a jour
+    que cfg.feature_flags, un profile_request ulterieur re-servirait l'ancien
+    masque. Les deux copies doivent donc avancer ensemble.
+    """
+    old = cfg.feature_flags
+    cfg.feature_flags = int(flags)
+    prof = getattr(cfg, "profile", None)
+    if prof is not None:
+        prof.account_data.feature_flags = cfg.feature_flags
+    return old
+
+
 def apply_debug_command(cfg, dc):
     """Applique une commande de debug envoyee par le client.
 
@@ -2101,10 +2258,10 @@ def apply_debug_command(cfg, dc):
         return "progression remise a zero"
     if dc.HasField("set_feature_flag"):
         b = 1 << int(dc.set_feature_flag.feature_flag)
-        cfg.feature_flags |= b
+        set_feature_flags(cfg, cfg.feature_flags | b)
         return "feature_flags = 0x%x" % cfg.feature_flags
     if dc.HasField("clear_feature_flags"):
-        cfg.feature_flags = 0
+        set_feature_flags(cfg, 0)
         return "feature_flags = 0"
     if dc.HasField("set_external_rating"):
         cfg.rating = int(dc.set_external_rating.external_rating)
@@ -2746,12 +2903,37 @@ def process_front(msg, cfg, peer):
         add_other_client_to_lobby(cfg, peer, "demande de rejoindre")
     elif msg.HasField("tutorial_part_complete_notification"):
         n = msg.tutorial_part_complete_notification
+        # Le message original utilise `oneof tutorial_part` (champs 10 et 11),
+        # mais le .proto extrait les declare en `optional` : WhichOneof leve
+        # ValueError et seul HasField est fiable. C'est ce qui faisait loguer
+        # "part=(?)" et laissait feature_flags bloque a sa valeur de lancement.
         try:
-            part = n.WhichOneof("tutorial_part") or "(?)"
+            part = n.WhichOneof("tutorial_part")
         except ValueError:
-            # le .proto recupere declare ces champs en optionnel (pas en oneof)
-            part = "(?)"
-        log("    tutorial part complete : part=%s" % part)
+            part = None
+        if part is None:
+            if n.HasField("tutorial_01_complete"):
+                part = "tutorial_01_complete"
+            elif n.HasField("tutorial_02_complete"):
+                part = "tutorial_02_complete"
+        bits = {"tutorial_01_complete": 0x2,   # Tutorial01Complete
+                "tutorial_02_complete": 0x4}   # Tutorial02Complete
+        if part not in bits:
+            log("    tutorial part complete : partie inconnue (%s)" % desc(n))
+        else:
+            # Fin du didacticiel 2 = fin du FTUE. On ajoute 0x1
+            # (ProvingGroundsComplete) et 0x8 (OnboardingExperienceComplete) :
+            # dans ce build AccountService.IsFeatureUnlocked(...) est compile
+            # en `flags & 1` (cf. README, section feature flags) et ne teste
+            # QUE le bit 0, quel que soit le GameFeatureFlags demande. Sans
+            # lui, le menu conserve les tuiles 2v2 / parties personnalisees
+            # verrouillees meme apres les deux didacticiels.
+            new = cfg.feature_flags | bits[part]
+            if part == "tutorial_02_complete":
+                new |= 0x1 | 0x8
+            old = set_feature_flags(cfg, new)
+            log("    tutorial part complete : %s -> feature_flags 0x%x -> 0x%x"
+                % (part, old, cfg.feature_flags))
     elif msg.HasField("survey_1_criteria_met_notification"):
         log("    survey 1 criteria met")
     elif msg.HasField("report_pay_notification"):
@@ -2932,11 +3114,22 @@ class GameRoom:
         self.thread = None
         self.ev = None
         self.started = False            # partie lancee (game_started envoye)
+        # Trames deja publiees (bytes InputActions, index = numero de frame).
+        # Elles permettent de rattraper une session qui se connecte apres le
+        # demarrage (l'hote IA arrive souvent 2 a 5 s apres le joueur humain)
+        # au lieu de lui faire rater les create_entity du debut de partie.
+        self.history = []
         # nombre de joueurs humains ATTENDUS avant de lancer (0 = des que tous
         # les humains connectes sont prets). Renseigne par salon LAN : sans ca,
         # le 1er client qui se declare pret lancait la partie AVANT que le 2e
         # client ne se connecte au service de partie.
         self.expected_humans = 0
+        # Un hote IA s'est-il connecte puis deconnecte AVANT la frame 0 ?
+        # Dans ce cas il ne faut plus l'attendre : le client resterait bloque
+        # sur l'ecran de chargement (cf. maybe_start).
+        self.ai_lost = False
+        # Timer du demarrage differe (delai de prechargement ou grace IA).
+        self.start_timer = None
 
     def add(self, s):
         with self.lock:
@@ -2944,9 +3137,16 @@ class GameRoom:
                 self.sessions.append(s)
 
     def remove(self, s):
+        lost_ai = False
         with self.lock:
             if s in self.sessions:
                 self.sessions.remove(s)
+            if s.is_ai and not self.started:
+                self.ai_lost = True
+                lost_ai = True
+        if lost_ai:
+            log("    IA : hote deconnecte avant la frame 0 -> on ne l'attend plus")
+            self.maybe_start("hote IA deconnecte")
 
     def reset_if_empty(self):
         """nouvelle partie : on repart de la frame 0, mais seulement si personne
@@ -2958,7 +3158,45 @@ class GameRoom:
         self.frame = 0
         self.started = False
         self.expected_humans = 0
+        self.history = []
+        self.ai_lost = False
         return True
+
+    def attach_late_session(self, s):
+        """Rattrape une session qui arrive apres le demarrage.
+
+        L'hote IA ouvre sa GameConnection apres le joueur humain : sans
+        rattrapage il demarre sa simulation a la frame courante et ne voit
+        jamais les actions deja publiees (dans le tutoriel 2, les 113
+        create_entity scriptes des frames 41-42). On lui envoie donc
+        game_started puis toutes les trames 0..frame-1 avant de l'ajouter
+        aux destinataires des trames suivantes.
+        """
+        with self.lock:
+            # Deja demarree : soit elle a recu les trames en direct depuis la
+            # frame 0 (broadcast_started), soit le rattrapage a deja eu lieu.
+            # Rejouer l'historique une 2e fois la desynchroniserait.
+            if s.started:
+                return 0
+            if s not in self.sessions:
+                self.sessions.append(s)
+            s.ready = True
+            if not s.started:
+                m = mk("game_pb.GameClientConsumer")
+                if s.ctx is not None:
+                    m.message_context.CopyFrom(s.ctx)
+                gs = mk("game_pb.GameStarted")
+                if s.game_handle is not None:
+                    gs.game_handle.CopyFrom(s.game_handle)
+                gs.server_state = 1                     # SIMULATING
+                m.game_started.CopyFrom(gs)
+                s.out.put(m)
+                s.started = True
+            for raw in self.history:
+                wrap = mk("game_pb.GameClientConsumer")
+                wrap.input_actions_encoded.input_actions = raw
+                s.out.put(wrap)
+            return len(self.history)
 
     def human_state(self):
         """'ready' (tous les joueurs humains attendus sont prets), 'waiting'
@@ -2972,6 +3210,96 @@ class GameRoom:
         if need and len(humans) < need:
             return "waiting"
         return "ready" if all(s.ready for s in humans) else "waiting"
+
+    def ai_state(self):
+        """Etat des hotes IA attendus dans le GameData servi.
+
+        Le serveur ne doit PAS lancer la simulation avant que l'hote IA soit
+        pret : l'hote IA est un participant a part entiere et le vrai serveur
+        attend tout le monde avant la frame 0. Demarrer sans lui oblige a lui
+        rejouer l'historique ; ce rattrapage fonctionne pour une premiere
+        partie, mais dans une deuxieme partie de la meme session l'IA garde
+        l'etat natif de la partie precedente et le rejeu la fait deraper
+        (aiprogram.dll+0xe383). Renvoie 'ready', 'waiting' ou 'none'.
+        """
+        need = len(ai_armies(self.cfg))
+        if not need:
+            return "none"
+        with self.lock:
+            ais = [s for s in self.sessions if s.is_ai and not s.closed]
+        if len(ais) < need:
+            return "waiting"
+        return "ready" if all(s.ready for s in ais) else "waiting"
+
+    def maybe_start(self, why="ready_to_play"):
+        """Lance la frame 0 des que les participants attendus sont prets.
+
+        L'hote IA est attendu, mais avec une soupape : s'il ne s'est jamais
+        connecte on lui laisse `ai_grace_ms` ; s'il s'est deconnecte avant la
+        frame 0 on demarre tout de suite (attach_late_session le rattrapera
+        s'il revient). Sans ca, un hote IA qui ferme sa connexion pendant le
+        chargement du joueur laisse le client bloque sur l'ecran de
+        chargement : 24/10, IA partie a 04:42:09, joueur pret a 04:42:23,
+        plus personne pour lancer la partie.
+        """
+        if self.started:
+            return
+        etat_h = self.human_state()
+        if etat_h == "waiting":
+            log("    demarrage (%s) : en ATTENTE du joueur humain "
+                "(le sim ne doit pas demarrer sans lui)" % why)
+            return
+        etat_ia = self.ai_state()
+        if etat_ia != "waiting":
+            self.schedule_start(why, etat_h, etat_ia)
+            return
+        if self.ai_lost:
+            log("    demarrage (%s) : hote IA absent (deconnecte avant la "
+                "frame 0) -> on demarre, il sera rattrape a sa reconnexion"
+                % why)
+            self.schedule_start(why, etat_h, "absent")
+            return
+        grace = int(getattr(self.cfg, "ai_grace_ms", 0) or 0)
+        if grace <= 0:
+            # Ancien comportement : attendre l'hote IA sans limite.
+            log("    demarrage (%s) : en ATTENTE de l'hote IA "
+                "(le sim ne doit pas demarrer sans lui)" % why)
+            return
+        if self.start_timer is not None and self.start_timer.is_alive():
+            return
+        log("    demarrage (%s) : en ATTENTE de l'hote IA (grace de %d ms)"
+            % (why, grace))
+        self.start_timer = threading.Timer(grace / 1000.0,
+                                           self._ai_grace_expired)
+        self.start_timer.daemon = True
+        self.start_timer.start()
+
+    def _ai_grace_expired(self):
+        if self.started or self.human_state() == "waiting":
+            return
+        etat_ia = self.ai_state()
+        log("    demarrage : grace IA expiree (IA=%s) -> game_started sans "
+            "l'hote IA ; rattrapage s'il se connecte plus tard" % etat_ia)
+        self.schedule_start("grace IA expiree", self.human_state(), etat_ia)
+
+    def schedule_start(self, why, etat_h, etat_ia):
+        """Envoie game_started apres `start_delay_ms` (prechargement client)."""
+        delay = int(getattr(self.cfg, "start_delay_ms", 0) or 0)
+        if self.start_timer is not None:
+            self.start_timer.cancel()
+            self.start_timer = None
+        if delay > 0:
+            log("    %s (humains=%s, IA=%s) -> game_started dans %d ms "
+                "(prechargement des prefabs cote client)"
+                % (why, etat_h, etat_ia, delay))
+            self.start_timer = threading.Timer(delay / 1000.0,
+                                               self.broadcast_started)
+            self.start_timer.daemon = True
+            self.start_timer.start()
+        else:
+            log("    %s (humains=%s, IA=%s) -> game_started"
+                % (why, etat_h, etat_ia))
+            self.broadcast_started()
 
     def broadcast_started(self):
         """Envoie game_started a tous les participants DEJA prets (une seule fois
@@ -3005,11 +3333,15 @@ class GameRoom:
         if self.thread is not None and self.thread.is_alive():
             return
         self.frame = 0
+        self.history = []
         self.ev = threading.Event()
         self.thread = threading.Thread(target=self._run, args=(self.ev,), daemon=True)
         self.thread.start()
 
     def halt(self):
+        if self.start_timer is not None:
+            self.start_timer.cancel()
+            self.start_timer = None
         if self.ev is not None:
             self.ev.set()
         self.thread = None
@@ -3028,7 +3360,12 @@ class GameRoom:
             with self.lock:
                 frame = self.frame
                 self.frame += 1
-                sessions = [s for s in self.sessions if not s.closed]
+                # Ne pas envoyer de trames a une session qui n'a pas encore
+                # recu game_started : sinon l'hote IA, qui se connecte apres
+                # le demarrage, recevrait les trames 100+ AVANT son
+                # game_started et avant le rattrapage des frames 0..99.
+                sessions = [s for s in self.sessions
+                            if not s.closed and s.ready and s.started]
                 # lockstep : les entrees de TOUS les participants doivent etre
                 # diffusees a TOUS (y compris l'IA, qui se connecte avec sa
                 # propre GameConnection -- connect_request.ai_player_conn_info).
@@ -3037,31 +3374,35 @@ class GameRoom:
                     acts = s.take_pending()
                     if acts:
                         pend.append((s, acts))
+                if sessions:
+                    ia = mk("game_pb.InputActions")
+                    ia.game_frame = frame
+                    ia.debug_frames_per_second = fps
+                    ia.debug_game_time_step_ms = step_ms
+                    # Le client lit debug_game_speed dans CHAQUE trame et, si la
+                    # valeur differe de la precedente, poste GameSpeedChangedSignal
+                    # -> TimeSystem.SetTimeScale(valeur). Champ absent = 0 : sur le
+                    # 1er match apres lancement, la 1re trame fait donc passer
+                    # l'horloge de presentation a 0 et, comme toutes les trames
+                    # suivantes valent aussi 0, plus aucun signal n'est poste :
+                    # pod d'atterrissage et animations de spawn restent figes
+                    # (TimeScale 0 pendant tout le match). Envoyer 1.0 = vitesse
+                    # normale, et resynchronise l'horloge si elle a ete mise a 0.
+                    ia.debug_game_speed = 1.0
+                    for src, acts in pend:
+                        byp = ia.player_input_actions.add()
+                        if src.player_handle is not None:
+                            byp.player_handle.CopyFrom(fix_handle(src.player_handle))
+                        for a in acts:
+                            byp.actions.add().CopyFrom(a)
+                    raw = ia.SerializeToString()
+                    # Conserve la trame pour rattraper une session tardive.
+                    self.history.append(raw)
             if not sessions:
                 log("=== partie : plus aucun participant, arret de la boucle")
                 self.halt()
                 break
             for s in sessions:
-                ia = mk("game_pb.InputActions")
-                ia.game_frame = frame
-                ia.debug_frames_per_second = fps
-                ia.debug_game_time_step_ms = step_ms
-                # Le client lit debug_game_speed dans CHAQUE trame et, si la
-                # valeur differe de la precedente, poste GameSpeedChangedSignal
-                # -> TimeSystem.SetTimeScale(valeur). Champ absent = 0 : sur le
-                # 1er match apres lancement, la 1re trame fait donc passer
-                # l'horloge de presentation a 0 et, comme toutes les trames
-                # suivantes valent aussi 0, plus aucun signal n'est poste :
-                # pod d'atterrissage et animations de spawn restent figes
-                # (TimeScale 0 pendant tout le match). Envoyer 1.0 = vitesse
-                # normale, et resynchronise l'horloge si elle a ete mise a 0.
-                ia.debug_game_speed = 1.0
-                for src, acts in pend:
-                    byp = ia.player_input_actions.add()
-                    if src.player_handle is not None:
-                        byp.player_handle.CopyFrom(fix_handle(src.player_handle))
-                    for a in acts:
-                        byp.actions.add().CopyFrom(a)
                 wrap = mk("game_pb.GameClientConsumer")
                 # ATTENTION : dans le flux de frames, input_actions_encoded.input_actions
                 # est du protobuf BRUT (le client fait InputActions.Parser.ParseFrom).
@@ -3069,7 +3410,7 @@ class GameRoom:
                 # (UnityGetInputActionsMessageFromZipStream). Verifie en direct :
                 # avec du gzip le client leve "Protocol message contained a tag with
                 # an invalid wire type" (0x1f = champ 3, wire type 7).
-                wrap.input_actions_encoded.input_actions = ia.SerializeToString()
+                wrap.input_actions_encoded.input_actions = raw
                 s.out.put(wrap)
         log("=== partie : boucle lockstep arretee (frame %d)" % self.frame)
 
@@ -3206,27 +3547,20 @@ def process_game(msg, s):
 
     # ------------------------------------------------------------------ pret
     elif msg.HasField("ready_to_play"):
-        s.ready = True
-        GAME.add(s)
         who = "IA" if s.is_ai else "joueur"
-        etat = GAME.human_state()
         if GAME.started:
-            # partie deja en cours : on confirme au nouveau venu (2e joueur LAN,
-            # client hote de l'IA qui se connecte apres le depart...)
-            log("    ready_to_play (%s) : partie deja lancee -> game_started" % who)
-            GAME.broadcast_started()
-        elif etat == "waiting":
-            log("    ready_to_play (%s) : en ATTENTE du joueur humain "
-                "(le sim ne doit pas demarrer sans lui)" % who)
+            # Partie deja en cours : on confirme au nouveau venu (2e joueur LAN,
+            # client hote de l'IA qui se connecte apres le depart...) et on lui
+            # rejoue les trames deja publiees. Sans ce rattrapage l'hote IA
+            # demarre sa simulation a la frame courante et rate les actions du
+            # debut de partie (create_entity scriptes du tutoriel 2).
+            n = GAME.attach_late_session(s)
+            log("    ready_to_play (%s) : partie deja lancee -> game_started "
+                "+ %d trame(s) de rattrapage" % (who, n))
         else:
-            delay = int(getattr(CFG, "start_delay_ms", 0) or 0)
-            if delay > 0:
-                log("    ready_to_play (%s, humains=%s) -> game_started dans %d ms "
-                    "(prechargement des prefabs cote client)" % (who, etat, delay))
-                threading.Timer(delay / 1000.0, GAME.broadcast_started).start()
-            else:
-                log("    ready_to_play (%s, humains=%s) -> game_started" % (who, etat))
-                GAME.broadcast_started()
+            s.ready = True
+            GAME.add(s)
+            GAME.maybe_start("ready_to_play (%s)" % who)
 
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
@@ -3485,6 +3819,17 @@ def main():
                          "modes FTUE)")
     fg.add_argument("--no-ftue", dest="ftue_flags", action="store_false",
                     help="ne met jamais les drapeaux FTUE")
+    ap.add_argument("--ftue-data", choices=("playable", "asset", "template"),
+                    default="playable", metavar="playable|asset|template",
+                    help="valeurs de GameConfig servies pour les didacticiels "
+                         "(modes 3 et 100). 'playable' (defaut) = manche "
+                         "retail jouable : 400/400 ressources et 600 s "
+                         "(10:00), IA non auto-jointe, financement 60 min, "
+                         "supply 300/200 et worker 5/60 s. 'asset' = valeurs "
+                         "litterales des assets FTUEGame / FTUEGame_II "
+                         "(3600 s, et 0/0 pour le didacticiel 1). 'template' "
+                         "garde le GlobalConfig du replay temoin (ancien "
+                         "comportement).")
     ap.add_argument("--feature-flags", type=lambda s: int(s, 0), default=0,
                     help="common_pb.FeatureUnlockBit servis dans "
                          "AccountData.feature_flags (bitmask, accepte 0x..). "
@@ -3547,6 +3892,13 @@ def main():
                          "declare pret : a froid (1re partie), un delai de "
                          "1500-3000 ms laisse les animations se charger "
                          "(defaut 0)")
+    ap.add_argument("--ai-grace-ms", dest="ai_grace_ms", type=int,
+                    default=20000, metavar="MS",
+                    help="fenetre accordee a l'hote IA avant la frame 0 quand "
+                         "il ne s'est pas encore connecte. S'il s'est "
+                         "deconnecte avant le depart, la partie demarre "
+                         "immediatement sans lui (rattrapage a sa reconnexion). "
+                         "0 = attendre indefiniment (defaut 20000)")
     ap.add_argument("--tls-cert", default=None,
                     help="certificat PEM : active TLS (si le jeu l'exige)")
     ap.add_argument("--tls-key", default=None, help="cle privee PEM")
@@ -3561,11 +3913,13 @@ def main():
     CFG.replay_path = a.replay
     CFG.fps = a.fps
     CFG.start_delay_ms = a.start_delay_ms
+    CFG.ai_grace_ms = a.ai_grace_ms
     CFG.ai_assign = a.ai_assign
     CFG.ai_profile = a.ai_profile
     CFG.ai_difficulty = a.ai_difficulty
     CFG.free_units = a.free_units
     CFG.ftue_flags = a.ftue_flags
+    CFG.ftue_data = a.ftue_data
     CFG.feature_flags = a.feature_flags
     CFG.pg_wins = a.pg_wins
     CFG.pg_items = a.pg_items

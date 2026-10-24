@@ -2,11 +2,15 @@
 # en annotant les references RIP-relatives avec les noms/symboles issus d'il2cpp.json
 # (donc SANS Ghidra). Usage :
 #     python il2cpp_disasm.py 0x183795520 0x1837957A0 ...
-import json, struct, sys, bisect
+#
+# Les chemins viennent de paths.py : le depot peut etre deplace, et
+# BA_GAME peut pointer une autre installation du jeu.
+import json, os, struct, sys, bisect
 
-JSON = r"E:\Battle Aces (Beta)\work\serveur\Il2CppInspector_output\il2cpp.json"
-DLL = r"E:\Battle Aces (Beta)\Battle Aces (Beta)\GameAssembly.dll"
-IMAGE_BASE = 0x180000000
+from paths import GAME, ROOT
+
+JSON = os.path.join(ROOT, "Il2CppInspector_output", "il2cpp.json")
+DLL = os.path.join(GAME, "GameAssembly.dll")
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_OP_MEM, CS_OP_IMM
 from capstone.x86 import X86_REG_RIP
@@ -18,7 +22,13 @@ e_lfanew = struct.unpack_from("<I", DATA, 0x3C)[0]
 assert DATA[e_lfanew:e_lfanew+4] == b"PE\0\0", "pas un PE"
 _nsec = struct.unpack_from("<H", DATA, e_lfanew+6)[0]
 _size_opt = struct.unpack_from("<H", DATA, e_lfanew+20)[0]
-_base = e_lfanew + 24 + _size_opt
+_opt = e_lfanew + 24
+_magic = struct.unpack_from("<H", DATA, _opt)[0]
+if _magic == 0x20B:                                   # PE32+ (x64)
+    IMAGE_BASE = struct.unpack_from("<Q", DATA, _opt + 24)[0]
+else:                                                 # PE32
+    IMAGE_BASE = struct.unpack_from("<I", DATA, _opt + 28)[0]
+_base = _opt + _size_opt
 SECS = []
 for i in range(_nsec):
     b = DATA[_base + i*40: _base + (i+1)*40]
