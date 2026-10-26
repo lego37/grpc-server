@@ -6,10 +6,46 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 26/10/2026 (lanceur unifie, vrai Steam, 1v1 solo et
-replay).
+Derniere mise a jour : 26/10/2026 (identite de salon, slots de reinvitation,
+replay depuis l'UI).
 
 ## Etat
+
+### Termine — identite de salon, slots et reinvitation (26/10)
+
+- **Aliasage protobuf corrige** : `Lobby.claims[peer]`, `FrontSession.claimed`
+  et `LobbyState.host_handle` partageaient le meme objet. Le `CopyFrom` de
+  `promote_host` reecrivait la claim de l'ancien hote : les notifications
+  suivantes partaient avec le mauvais `front_receiver` et l'acceptation d'une
+  invitation ajoutait le nouvel arrivant avec l'identite du chef.
+  `copy_handle()` copie desormais chaque handle stocke.
+- **Slots uniques** : `Lobby.add` utilisait `len(peers)`. Apres une
+  reinvitation, l'hote restant pouvait etre en slot 1 et le revenant prenait
+  aussi le slot 1 ; le GameData loggait
+  `'QAHost' sans slot valide -> armee 0 par defaut`. `Lobby.add` choisit le
+  premier slot libre.
+- **Un seul hote** : `lobby_member` deduisait `is_host` du slot 0. Avec le
+  premier slot libre, l'invite revenait en slot 0 et s'affichait comme hote.
+  Le drapeau suit maintenant `host_handle` (`refresh_host_flags`) et
+  `new_lobby_state` marque explicitement le createur.
+- **Validation UI** (`QAHost/5001` + `QAGuest/5002`, FrontEmu 10148) :
+  promotion de QAGuest, expulsion de QAHost, invitation puis acceptation ->
+  **QAGuest 5002 hote (slot 1)** et **QAHost 5001 invite (slot 0)**, slots
+  uniques et un seul hote. `Ready` + `Start game` ->
+  `GAME CREATED lan-game-1 127.0.0.1:10148 mode=Mode1V1` chez les deux
+  clients ; GameData : `armee 0 (slot 0) -> QAHost (5001)`,
+  `armee 1 (slot 1) -> QAGuest (5002)`, deux decks de 2 unites.
+- **Replay depuis l'onglet Replay** : le lanceur reutilise le FrontEmu en
+  ecoute, copie le dernier `.rep` dans `SmokeTestReplay`, applique le patch
+  Frida (`entree smoke test replay`, `vitesse 1x`) et lance le client retail.
+  Lecture confirmee (chrono 09:42, unites animees) ; FrontEmu et les deux
+  clients LAN restent connectes. `Stop retail` ferme le jeu et laisse
+  FrontEmu actif.
+- **Suites** : `smoke_lobby_actions.py` (dont le nouveau scenario 5b),
+  `smoke_lan.py`, `smoke_lobby_capacity.py`, `selftest.py` (31 branches) et
+  `test_patches.py` passent.
+- `unity\ripped_2026_2_0_0\ExportedProject` compile `LanTestClient.cs` en
+  batchmode 2022.3.40f1 (aucune erreur CS, code 0).
 
 ### Termine — lanceur unifie, vrai Steam, 1v1 solo et replay (26/10)
 

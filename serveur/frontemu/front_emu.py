@@ -1686,6 +1686,24 @@ def ph_with_name(steam_id, name):
     return h
 
 
+def copy_handle(handle):
+    """Copie INDEPENDANTE d'un PlayerHandleWithName (ou None).
+
+    Un handle est stocke a plusieurs endroits : `Lobby.claims`, `s.claimed`
+    et `LobbyState.host_handle`. Sans copie, ces trois emplacements partagent
+    le MEME objet protobuf : le `CopyFrom` de promote_host (qui transfere
+    `host_handle` au nouveau chef) reecrivait aussi la claim de l'ancien hote.
+    Les notifications suivantes partaient alors vers le mauvais client et
+    l'acceptation d'une invitation ajoutait le nouvel arrivant avec
+    l'identite du chef (deux fois le meme joueur dans le salon).
+    """
+    if handle is None:
+        return None
+    out = mk(handle.DESCRIPTOR.full_name)
+    out.CopyFrom(handle)
+    return out
+
+
 def fix_handle(h):
     """Complete un common_pb.PlayerGameHandle pour qu'il soit COMPARABLE.
 
@@ -1725,7 +1743,10 @@ def lobby_member(handle, role_slot, req=None):
     m = mk("common_pb.LobbyMember")
     m.player_handle.CopyFrom(handle)
     m.player_front_handle.handle = "front-1"
-    m.is_host = (role_slot == 0)
+    # is_host N'EST PAS une propriete du slot : apres une reinvitation, le
+    # premier slot libre peut etre 0 alors que l'hote occupe le slot 1.
+    # L'appelant renseigne le drapeau (new_lobby_state) ou refresh_host_flags.
+    m.is_host = False
     m.lobby_role = 1                                   # LOBBY_ROLE_PLAYER
     m.role_slot = role_slot
     if req is not None:
@@ -1783,6 +1804,7 @@ def new_lobby_state(cfg, req, peer=None):
     ls.game_mode = req.game_mode or 1                  # MODE_1V1
     ls.region = req.region or 1                        # REGION_*
     ls.members.add().CopyFrom(lobby_member(ph, 0, req))
+    ls.members[0].is_host = True              # le createur est l'hote initial
     return ls
 
 
@@ -1838,13 +1860,24 @@ class Lobby:
         return max(0, self.size() - len(self.peers))
 
     def add(self, peer, handle, req=None):
-        """ajoute un joueur (2e client LAN) a la suite de la liste."""
+        """ajoute un joueur (2e client LAN) sur le premier slot libre."""
         if peer in self.peers:
             return
-        slot = len(self.peers)
-        self.claims[peer] = handle
+        # Ne pas utiliser len(self.peers) : apres une expulsion/reinvitation,
+        # l'hote restant peut occuper le slot 1 (l'UI echange les slots avant
+        # de promouvoir). Le nouveau venu prenait alors lui aussi le slot 1 :
+        # deux membres sur le meme slot, et le GameData ne savait plus a qui
+        # attribuer l'armee 0 ("sans slot valide -> armee 0 par defaut").
+        used = set(m.role_slot for m in self.state.members)
+        slot = 0
+        while slot in used:
+            slot += 1
+        self.claims[peer] = copy_handle(handle)
         self.state.members.add().CopyFrom(lobby_member(handle, slot, req))
         self.peers.append(peer)
+        # le nouveau venu n'est pas forcement l'hote (rein-vitation) : aligner
+        # is_host sur host_handle plutot que sur le slot occupe.
+        refresh_host_flags(self)
         if self.free_slots() == 0 and self.state.lobby_status < LOBBY_READY_TO_START:
             self.state.lobby_status = LOBBY_FULL
 
@@ -1939,7 +1972,7 @@ def bind_lobby(peer, lb, claim=None):
     if s is not None:
         s.lobby = lb
         if claim is not None:
-            s.claimed = claim
+            s.claimed = copy_handle(claim)
 
 
 # ===========================================================================
@@ -2594,7 +2627,7 @@ def process_front(msg, cfg, peer):
         else:
             ls = new_lobby_state(cfg, req, peer)
             lb = Lobby(peer, ls)
-            lb.claims[peer] = ls.host_handle
+            lb.claims[peer] = copy_handle(ls.host_handle)
             LOBBIES[peer] = lb
             bind_lobby(peer, lb, ls.host_handle)
             log("    create_lobby_request : mode=%d host=%r -> salon cree "

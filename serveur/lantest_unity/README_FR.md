@@ -171,6 +171,56 @@ seule (celle qui doit lancer) ; les autres attendent dans le salon.
   `E:\BattleAces_lan_build_final_pair2.png`,
   `E:\BattleAces_lan_2v2_four_grid_final.png`.
 
+## Correctifs identite et slots (26/10/2026)
+
+Trois defauts decouverts en reproduisant le parcours UI
+promotion -> expulsion -> reinvitation :
+
+- **Aliasage protobuf** : `Lobby.claims[peer]`, `FrontSession.claimed` et
+  `LobbyState.host_handle` partageaient le meme objet. Le `CopyFrom` de
+  `promote_host` reecrivait donc la claim de l'ancien hote et les notifications
+  partaient vers le mauvais client (`front_receiver`). `copy_handle()` fait
+  desormais une copie independante a chaque stockage.
+- **Slot en double** : `Lobby.add` utilisait `len(peers)`. Apres une
+  reinvitation, l'hote restant pouvait occuper le slot 1 et le nouveau venu
+  prenait lui aussi le slot 1 ; le GameData servait alors
+  `'QAHost' sans slot valide -> armee 0 par defaut`. `Lobby.add` choisit
+  maintenant le premier slot libre.
+- **is_host lie au slot 0** : `lobby_member` marquait le slot 0 comme hote,
+  ce qui affichait deux hotes quand l'invite revenait en slot 0. Le drapeau
+  est desormais aligne sur `host_handle` (`refresh_host_flags`), et
+  `new_lobby_state` marque explicitement le createur.
+
+Couverture de regression dans `serveur/frontemu/smoke_lobby_actions.py` :
+apres promotion, l'ancien hote reprend le slot libre 0, l'hote reste en slot 1,
+un seul `is_host`, les `front_receiver` de promotion/kick/invitation sont
+verifies, et le GameData associe l'armee 0 au slot 0 et l'armee 1 au slot 1.
+
+## Validation du 26/10/2026 (UI)
+
+- Deux instances autonomes `QAHost/5001` (gauche) et `QAGuest/5002` (droite)
+  connectees au FrontEmu 10148 : promotion de QAGuest, expulsion de QAHost,
+  invitation de 5001 puis acceptation. Le salon affiche **QAGuest 5002 hote
+  (slot 1)** et **QAHost 5001 invite (slot 0)**, sans doublon de slot ni
+  second hote.
+- Apres `Ready` puis `Start game` : `GAME CREATED lan-game-1
+  127.0.0.1:10148 mode=Mode1V1` chez les deux clients ; le GameData contient
+  `armee 0 (slot 0) -> QAHost (5001)` et `armee 1 (slot 1) -> QAGuest (5002)`,
+  avec deux decks de 2 unites.
+- **Launch replay** depuis l'onglet Replay : le lanceur reutilise le FrontEmu
+  deja en ecoute, copie le dernier `.rep` dans `SmokeTestReplay`, applique le
+  patch Frida (`entree smoke test replay`, `vitesse 1x`) et lance le client
+  retail. Le replay se charge (`Load replay`, `Done Init map`), l'horloge
+  avance en 1x (9:42 affiche) et les unites s'animent. Pendant toute la
+  lecture, FrontEmu et les deux clients LAN restent connectes. Le bouton
+  **Stop retail (+FrontEmu)** ferme le jeu et laisse FrontEmu actif
+  (`frontStarted=false`).
+- Les suites FrontEmu passent apres ces correctifs : `smoke_lobby_actions.py`,
+  `smoke_lan.py`, `smoke_lobby_capacity.py`, `selftest.py` (31 branches),
+  `test_patches.py`.
+- `unity\ripped_2026_2_0_0\ExportedProject` compile la version a jour de
+  `LanTestClient.cs` en batchmode 2022.3.40f1 (aucune erreur CS, code 0).
+
 ## Limites connues
 
 - Le vrai demarrage du jeu reste bloque par `RGameInit`/`RGameSingleton` et

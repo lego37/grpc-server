@@ -11,8 +11,17 @@ Sous-commandes (coordonnees ECRAN, en pixels physiques) :
     python autotest.py move  X Y                deplace la souris
     python autotest.py key   F1 [post]          frappe une touche
     python autotest.py keys  F1,F3 [post]       sequence (relache entre chaque)
+    python autotest.py type  TEXTE              saisit du texte dans la fenetre active
+    python autotest.py clicktype X Y TEXTE      clic puis saisie, sans perdre le focus
     python autotest.py focus                    met la fenetre du jeu au premier plan
     python autotest.py wait  SECONDES           pause
+
+`game_hwnd` reconnait le client retail ("Battle Aces") ET le client LAN
+("Battle Aces LAN Test"). Si plusieurs fenetres correspondent (deux clients
+LAN cote a cote), c'est celle qui a deja le premier plan qui est utilisee :
+`key`/`keys` ne volent donc pas le focus a l'autre client. `clicktype`
+enchaine clic et saisie dans le MEME processus, car le shell/OpenCode reprend
+le premier plan entre deux commandes.
 
 Variantes RELATIVES a la fenetre du jeu (fractions 0..1 du client) :
 
@@ -70,6 +79,7 @@ MOUSEEVENTF_RIGHTDOWN = 0x0008
 MOUSEEVENTF_RIGHTUP = 0x0010
 MOUSEEVENTF_MOVE = 0x0001
 KEYEVENTF_KEYUP = 0x0002
+KEYEVENTF_UNICODE = 0x0004
 KEYEVENTF_SCANCODE = 0x0008
 USER32_MAPVK = getattr(user32, "MapVirtualKeyW", None)
 INPUT_MOUSE = 0
@@ -116,6 +126,16 @@ def _kbd(vk, up, scan=False):
         code = USER32_MAPVK(vk, 0)
         flags |= KEYEVENTF_SCANCODE
     i.ki = KEYBDINPUT(code, 0, flags, 0, None)
+    return i
+
+
+def _kbd_unicode(code, up=False):
+    """Evenement clavier Unicode : c'est ce que Unity lit dans un TextField
+    (WM_CHAR). Les scan codes virtuels n'y produisent aucun caractere."""
+    flags = KEYEVENTF_UNICODE | (KEYEVENTF_KEYUP if up else 0)
+    i = INPUT()
+    i.type = INPUT_KEYBOARD
+    i.ki = KEYBDINPUT(0, code, flags, 0, None)
     return i
 
 
@@ -210,6 +230,25 @@ def keys(seq, hold=0.12, pause=0.6, scan=True, post=False):
         key(name, hold=hold, pause=pause, scan=scan, post=post)
 
 
+def type_text(text, hold=0.03, pause=0.03):
+    """Saisit `text` dans la fenetre ACTIVE, sans toucher au focus.
+
+    Passe par des evenements Unicode (WM_CHAR) : Unity remplit bien les
+    champs IMGUI, alors que les scan codes n'y ecrivent rien. Limite aux
+    caracteres BMP (lettres, chiffres, espaces), ce qui suffit aux champs du
+    banc LAN. Pour saisir dans l'un des deux clients LAN, utiliser
+    `clicktype` (clic + saisie dans le meme processus) : le shell/OpenCode
+    reprend sinon le premier plan entre deux commandes et les touches
+    partent dans l'autre fenetre.
+    """
+    for ch in text:
+        code = ord(ch)
+        _send(_kbd_unicode(code, False))
+        time.sleep(hold)
+        _send(_kbd_unicode(code, True))
+        time.sleep(pause)
+
+
 def postkey(name, to_hwnd=None, hold=0.12, pause=0.15):
     """Poste WM_KEYDOWN/WM_KEYUP directement a la fenetre du jeu.
 
@@ -219,7 +258,7 @@ def postkey(name, to_hwnd=None, hold=0.12, pause=0.15):
     """
     h = to_hwnd or game_hwnd()
     if not h:
-        print("fenetre 'Battle Aces' introuvable")
+        print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return 1
     vk = _vk(name)
     scan = USER32_MAPVK(vk, 0) if USER32_MAPVK else 0
@@ -232,17 +271,45 @@ def postkey(name, to_hwnd=None, hold=0.12, pause=0.15):
     return 0
 
 
-def game_hwnd():
+def _window_title(hwnd):
+    title = ctypes.create_unicode_buffer(512)
+    user32.GetWindowTextW(hwnd, title, 512)
+    return title.value
+
+
+# Titres exacts des deux clients (retail et banc LAN). Surcharge possible par
+# AUTOTEST_TITLE quand une autre variante de fenetre doit etre pilotee.
+GAME_TITLES = ("Battle Aces", "Battle Aces LAN Test")
+
+
+def _game_hwnds():
+    override = os.environ.get("AUTOTEST_TITLE")
+    titles = (override,) if override else GAME_TITLES
     hwnds = []
     @ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
     def cb(hwnd, _):
-        title = ctypes.create_unicode_buffer(512)
-        user32.GetWindowTextW(hwnd, title, 512)
-        if title.value == "Battle Aces":
+        if _window_title(hwnd) in titles:
             hwnds.append(hwnd)
         return True
     user32.EnumWindows(cb, 0)
-    return hwnds[0] if hwnds else None
+    return hwnds
+
+
+def game_hwnd():
+    """HWND du client retail ou du client LAN, en preferant le premier plan.
+
+    Deux clients LAN portent le meme titre. Preferer la fenetre deja active
+    evite que `key`/`keys` ramenent le focus sur l'autre client juste avant
+    une saisie (le shell/OpenCode reprend le premier plan entre deux
+    commandes, d'ou la commande `clicktype`).
+    """
+    hwnds = _game_hwnds()
+    if not hwnds:
+        return None
+    fg = user32.GetForegroundWindow()
+    if fg in hwnds:
+        return fg
+    return hwnds[0]
 
 
 def client_rect(hwnd=None):
@@ -261,7 +328,7 @@ def win_point(fx, fy):
     """Convertit une fraction (0..1) du client en coordonnees ecran."""
     r = client_rect()
     if not r:
-        raise SystemExit("fenetre 'Battle Aces' introuvable")
+        raise SystemExit("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
     x, y, w, h = r
     return int(x + w * float(fx)), int(y + h * float(fy))
 
@@ -299,7 +366,7 @@ def force_foreground(hwnd):
 def ensure_focus(verbose=False):
     h = game_hwnd()
     if not h:
-        print("fenetre 'Battle Aces' introuvable")
+        print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return None
     if not force_foreground(h) and verbose:
         print("impossible de donner le focus a la fenetre", h)
@@ -321,9 +388,17 @@ def info():
     user32.GetWindowTextW(fg, title, 512) if fg else None
     print("premier plan : hwnd=%s titre=%r" % (fg, title.value))
     if not h:
-        print("fenetre 'Battle Aces' introuvable")
+        print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return 1
     print("jeu          : hwnd=%s" % h)
+    matches = _game_hwnds()
+    print("fenetres     : %d" % len(matches))
+    for m in matches:
+        mw = wt.RECT()
+        user32.GetWindowRect(m, ctypes.byref(mw))
+        print("  hwnd=%s titre=%r x=%d y=%d %dx%d" %
+              (m, _window_title(m), mw.left, mw.top,
+               mw.right - mw.left, mw.bottom - mw.top))
     wr = wt.RECT()
     user32.GetWindowRect(h, ctypes.byref(wr))
     print("fenetre      : x=%d y=%d %dx%d" %
@@ -352,7 +427,7 @@ def wcrop(path, fx1, fy1, fx2, fy2, zoom=4.0):
         return 1
     r = client_rect()
     if not r:
-        print("fenetre 'Battle Aces' introuvable")
+        print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return 1
     ox, oy, w, h = r
     x1 = int(ox + w * float(fx1))
@@ -498,6 +573,13 @@ def main():
         hold = float(nums[0]) if len(nums) > 0 else 0.08
         pause = float(nums[1]) if len(nums) > 1 else 0.6
         keys(seq, hold=hold, pause=pause, post=post)
+        return 0
+    if cmd == "type":
+        type_text(sys.argv[2])
+        return 0
+    if cmd == "clicktype":
+        click(int(sys.argv[2]), int(sys.argv[3]))
+        type_text(sys.argv[4])
         return 0
     if cmd == "focus":
         return focus()

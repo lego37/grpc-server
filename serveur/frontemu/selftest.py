@@ -47,6 +47,7 @@ CASES = [
 ]
 
 cfg = front_emu.Cfg()
+front_emu.CFG = cfg      # les helpers de front_emu lisent le global CFG
 ok, ko = 0, 0
 for name, build in CASES:
     m = front_emu.mk("front_pb.FrontServerConsumer")
