@@ -187,6 +187,33 @@ Les offsets changent après chaque `nop`/insertion : reprendre le `dump` après
 chaque passe. Conserver les DLL d'origine dans `MainProjectBuild2_Managed_backup`
 et les sauvegardes ponctuelles dans `uint32_test/`.
 
+### `ilcheck` - vérifier la validité IL d'une DLL reconstruite
+
+`serveur/analysis/ilcheck` force la compilation JIT de **chaque** méthode avec
+le `mono.exe` de Unity 2022.3.40f1, donc avec le runtime exact du jeu. Il
+rapporte les `InvalidProgramException`, `FieldAccessException` et autres
+`TypeLoadException` sans lancer le jeu.
+
+```powershell
+$mono = 'C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Data\MonoBleedingEdge\bin\mono.exe'
+$mcs  = 'C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor\Data\MonoBleedingEdge\lib\mono\4.5\mcs.exe'
+& $mono $mcs -out:serveur\analysis\ilcheck\ilcheck.exe serveur\analysis\ilcheck\ilcheck.cs
+
+# un type précis
+& $mono serveur\analysis\ilcheck\ilcheck.exe `
+  'E:\Battle Aces (Beta)\unity\MainProjectBuild2\BattleAces_Data\Managed' `
+  RGame.dll RGameInit
+
+# balayage complet, relancé automatiquement après un plantage du JIT
+powershell -ExecutionPolicy Bypass -File serveur\analysis\ilcheck\scan.ps1 `
+  -Assembly RGame.dll
+```
+
+Arguments : `<dossier-managed> <dll> [filtre-de-type| -] [skip] [count]`.
+`scan.ps1` écrit `%TEMP%\ba_ilcheck_<dll>.txt` et saute les types qui font
+planter Mono. Mesure du 26/10 et conclusion :
+[`IL_MONO_LIMITES_FR.md`](IL_MONO_LIMITES_FR.md).
+
 ## 5. Frida
 
 Les **agents** JS sont dans le dépôt :

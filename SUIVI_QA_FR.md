@@ -305,10 +305,15 @@ demarrage retail et note Steam).
    reecrire certaines signatures de tableaux).
 5. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
-6. Demarrage retail : reprendre `RGameInit/<Start>d__20.MoveNext` (artefacts
-   pointeur/offset) puis Doozy UI ; sans cela, garder le client IMGUI comme
-   voie supportee. Ne pas confondre `MainProjectBuild2` (build de test) avec
-   `LanTestBuild` (client LAN valide).
+6. Demarrage Mono (`MainProjectBuild2`) : **voie gelee** depuis le 26/10.
+   Mesure avec le runtime exact du jeu (`serveur/analysis/ilcheck`) :
+   `RGame.dll` >= 823 methodes fautives dans les 70 premiers types (sur 2 767,
+   le JIT Mono plante ensuite), `DoozyRuntime.dll` 3 234 methodes fautives.
+   La reparation de `RGameInit/<Start>d__20.MoveNext` ne debloque pas le menu
+   (Doozy porte l'UI). Detail et recommandation :
+   [`serveur/analysis/IL_MONO_LIMITES_FR.md`](serveur/analysis/IL_MONO_LIMITES_FR.md).
+   Garder le client retail/`LanTestBuild` comme voie supportee ; ne pas
+   confondre les deux.
 
 ## Comment reprendre
 
