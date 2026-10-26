@@ -104,7 +104,13 @@ AI_PROFILE_FTUE = 1
 FIXED_POINT = 1 << 32
 FTUE_WAVE_TARGET = (70.10, 44.00)       # centre du cercle (rayon 10)
 FTUE_WAVE_SPAWN = (74.55, 54.66)        # Team_0_Choke
-FTUE_WAVE_INSIDE = 5.0                  # distance au centre apres correction
+# Distance au centre apres correction, par mode. Le tuto 1 a une petite
+# armee : 5 unites suffisent. Au tuto 2, l'armee du joueur occupe tout le
+# cercle ; une vague a 5 unites du centre apparait dans la formation (spawn
+# bloque ou invisible). On la place a 9.5, juste dans le bord du cercle :
+# elle est visible, et 9.5 < minEntityAgroRange (10) donc elle aggro
+# l'armee du joueur au centre.
+FTUE_WAVE_INSIDE = {3: 5.0, 100: 9.5}
 FTUE_WAVE_TYPES = {3: (2,), 100: (75, 76)}   # mode -> types de la vague
 
 
@@ -3563,10 +3569,11 @@ def rewrite_ftue_wave(pi, game_mode):
     (MyChoke_AttackTarget : 70.10, 44.00 ; rayon 10). Avec
     minEntityAgroRange = 10, un attack-move au centre s'arrete 1.55 unite
     avant l'aggro : la vague ne s'engage pas et l'objectif suivant boucle en
-    DependencyFailed. On deplace les create_entity a 5 unites du centre, en
-    direction du choke : la vague est visiblement dans le cercle, l'attaque
-    du centre l'engage, et son origine de retour (2 s d'inactivite) reste
-    dans le cercle.
+    DependencyFailed. On deplace les create_entity dans le cercle, en
+    direction du choke. La distance au centre depend du didacticiel (5
+    unites au tuto 1, 9.5 au tuto 2 ou l'armee du joueur occupe le centre) :
+    la vague est visible, l'attaque du centre l'engage, et son origine de
+    retour (2 s d'inactivite) reste dans le cercle.
 
     Le tuto 1 (mode 3) utilise des Wasps type 2 ; le tuto 2 (mode 100)
     utilise 5 Crabs type 75 et 5 Ballistas type 76. Ne touche que l'armee 1
@@ -3575,15 +3582,16 @@ def rewrite_ftue_wave(pi, game_mode):
     d'actions modifiees.
     """
     types = FTUE_WAVE_TYPES.get(game_mode)
-    if pi is None or not types:
+    inside = FTUE_WAVE_INSIDE.get(game_mode)
+    if pi is None or not types or inside is None:
         return 0
     dx = FTUE_WAVE_SPAWN[0] - FTUE_WAVE_TARGET[0]
     dz = FTUE_WAVE_SPAWN[1] - FTUE_WAVE_TARGET[1]
     dist = math.hypot(dx, dz)
     if dist <= 0.0:
         return 0
-    wx = FTUE_WAVE_TARGET[0] + dx * FTUE_WAVE_INSIDE / dist
-    wz = FTUE_WAVE_TARGET[1] + dz * FTUE_WAVE_INSIDE / dist
+    wx = FTUE_WAVE_TARGET[0] + dx * inside / dist
+    wz = FTUE_WAVE_TARGET[1] + dz * inside / dist
     fx = int(round(wx * FIXED_POINT))
     fz = int(round(wz * FIXED_POINT))
     n = 0
@@ -3603,7 +3611,8 @@ def rewrite_ftue_wave(pi, game_mode):
         n += 1
     if n:
         log("    FTUE mode %d : %d unite(s) de la vague replacee(s) dans "
-            "le cercle (%.2f, %.2f)" % (game_mode, n, wx, wz))
+            "le cercle (%.2f, %.2f), distance %.1f"
+            % (game_mode, n, wx, wz, inside))
     return n
 
 

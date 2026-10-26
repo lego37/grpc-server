@@ -796,19 +796,30 @@ kills finissait en `DependencyFailed` en boucle.
 FrontEmu réécrit maintenant les `create_entity` de la vague, **en mode 3
 (tuto 1) et en mode 100 (tuto 2) uniquement** :
 
-| Didacticiel | Types déplacés | Unités |
-| --- | --- | --- |
-| Tuto 1 (mode 3) | `entity_type: 2` | 15 Wasps |
-| Tuto 2 (mode 100) | `entity_type: 75` et `76` | 5 Crabs + 5 Ballistas |
+| Didacticiel | Types déplacés | Unités | Distance au centre |
+| --- | --- | --- | --- |
+| Tuto 1 (mode 3) | `entity_type: 2` | 15 Wasps | 5.0 |
+| Tuto 2 (mode 100) | `entity_type: 75` et `76` | 5 Crabs + 5 Ballistas | 9.5 |
 
 Seules les unités de l'**armée 1** créées à `Team_0_Choke` sont concernées.
-Elles sont placées à **5 unités du centre du cercle**, en direction du choke,
-soit environ `(72.03, 48.61)`. Toutes les unités de la vague sont alors dans
-le cercle (rayon 10), l'ordre d'attaque au centre les engage, et leur origine
-de retour (`idleTimeBeforeReturningToOrigin` = 2 s) reste elle aussi dans le
-cercle. Elles continuent de poursuivre l'unité qui les attaque (aggro
-normale) puis reviennent à cette origine ; le clic de contournement à 8.5
-unités n'est plus nécessaire.
+Elles sont placées en direction du choke, dans le cercle (rayon 10) : à
+`(72.03, 48.61)` (5 unités du centre) au tuto 1, et à `(73.76, 52.77)`
+(9.5 unités du centre) au tuto 2. L'ordre d'attaque au centre les engage, et
+leur origine de retour (`idleTimeBeforeReturningToOrigin` = 2 s) reste elle
+aussi dans le cercle. Elles continuent de poursuivre l'unité qui les attaque
+(aggro normale) puis reviennent à cette origine ; le clic de contournement à
+8.5 unités n'est plus nécessaire.
+
+La distance de 9.5 au tuto 2 est volontaire : l'armée du joueur occupe tout
+le cercle, et une vague placée à 5 unités du centre apparaît **dans** sa
+formation. Mesure du 26/10 01:33 : la vague était bien réécrite à
+`(72.03, 48.61)`, mais le joueur, déjà au centre avec une trentaine d'unités,
+ne l'a pas vue et ne l'a pas combattue ; `2_7_KillEnemyUnits` a continué à
+boucler en `DependencyFailed` (la manche a été gagnée à 01:42:09 par la
+destruction de la base ennemie, pas par cet objectif). À 9.5 unités du
+centre, la vague est sur le bord intérieur du cercle, visible hors de la
+formation, et **9.5 < `minEntityAgroRange` (10)** : elle aggro l'armée
+immobile au centre et vient au contact.
 
 Au tuto 2, les **110 unités de la base ennemie** (100 Hunters type 74 à
 `(-92.4, -72.1)` et 10 Crabs type 75 à `(-87.09, -65.56)`) sont créées
@@ -816,9 +827,8 @@ ailleurs et ne sont **pas** déplacées : le filtre porte à la fois sur le type
 et sur la position du choke. Mesure du 26/10 01:03-01:07 : la vague
 apparaissait bien à la frame 2624, mais à 11.55 unités du cercle ; le joueur a
 tourné autour du marqueur sans la croiser et `2_7_KillEnemyUnits` a bouclé en
-`DependencyFailed`. Le correctif place cette vague dans le cercle ; le test
-`test_ftue_vague_dans_le_cercle` verrouille les deux modes et l'intégrité des
-110 unités de la base.
+`DependencyFailed`. Le test `test_ftue_vague_dans_le_cercle` verrouille les
+deux modes, les deux distances et l'intégrité des 110 unités de la base.
 
 Au tuto 1, la mesure du 26/10 00:42-00:53 avait validé la manche
 (`tutorial_01_complete` à 00:53:49), mais la vague quittait le cercle en

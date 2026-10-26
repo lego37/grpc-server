@@ -128,7 +128,8 @@ def test_ftue_vague_dans_le_cercle():
     unites du centre du cercle (70.10, 44.00 ; rayon 10). Un attack-move au
     centre s'arretait hors d'aggro (minEntityAgroRange = 10) : l'objectif de
     kills bouclait en DependencyFailed. FrontEmu replace les create_entity
-    de la vague a 5 unites du centre, vers le choke.
+    de la vague dans le cercle, vers le choke : 5 unites du centre au tuto 1,
+    9.5 au tuto 2 (l'armee du joueur occupe le centre).
 
     Tuto 1 (mode 3) : 15 Wasps type 2.
     Tuto 2 (mode 100) : 5 Crabs type 75 + 5 Ballistas type 76 ; les 110
@@ -169,7 +170,7 @@ def test_ftue_vague_dans_le_cercle():
     n = fe.rewrite_ftue_wave(pi, 3)
     moved = [a for a in pi.actions[:first]]
     ok = (n == 15
-          and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE) < 0.01
+          and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE[3]) < 0.01
                   for a in moved)
           and same(pi.actions[first + 0], 74.55, 54.66)
           and same(pi.actions[first + 1], 0.0, 0.0)
@@ -202,7 +203,7 @@ def test_ftue_vague_dans_le_cercle():
     other_ok = (same(pi2.actions[first2 + 110], 74.55, 54.66)
                 and same(pi2.actions[first2 + 111], 74.55, 54.66))
     ok2 = (n2 == 10
-           and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE) < 0.01
+           and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE[100]) < 0.01
                    for a in moved2)
            and base_ok and other_ok)
     x2, z2 = pos(moved2[0])
