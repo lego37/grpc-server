@@ -22,7 +22,8 @@ vrai Steam via proxy relais (App ID de test **480**).
    connexion de partie).
 3. Pour chaque écart : vérifier le contrat dans les `.proto` récupérés
    (`serveur/analysis/proto/`) et, si nécessaire, le code client décompilé
-   (`DiffableCs/`) ou le désassemblage annoté (`serveur/analysis/d_*.txt`).
+   (`DiffableCs/`) ou le désassemblage annoté (`serveur/analysis/d_*.txt`,
+   les anciens dumps étant rangés dans `serveur/analysis/_archive/2026-10-24/`).
 4. Ne jamais conclure « c'est le client » sans preuve : le bug de la première
    partie (`debug_game_speed`) était bien côté serveur.
 
