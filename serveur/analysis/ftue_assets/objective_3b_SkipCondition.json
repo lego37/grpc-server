@@ -1,0 +1,145 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 0,
+  "m_PathID": -2518010729885221238
+ },
+ "m_Name": "3b_AttackEnemy_Stage_1_Step_0_SkipCondition",
+ "Title": {
+  "m_TableReference": {
+   "m_TableCollectionName": ""
+  },
+  "m_TableEntryReference": {
+   "m_KeyId": 0,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": []
+ },
+ "Description": {
+  "m_TableReference": {
+   "m_TableCollectionName": ""
+  },
+  "m_TableEntryReference": {
+   "m_KeyId": 0,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": [
+   {
+    "name": "KilledCount",
+    "variable": {
+     "rid": 2482092699837792265
+    }
+   },
+   {
+    "name": "RequireCount",
+    "variable": {
+     "rid": 2482092699837792266
+    }
+   }
+  ]
+ },
+ "Dependency": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "SkipIfObjectiveComplete": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "CleanUpTaskHistory_OnEnter": 0,
+ "ShouldShowPointer": 0,
+ "MetaDataArray": [
+  {
+   "rid": 2482092699837792310
+  }
+ ],
+ "Conditions": [
+  {
+   "rid": 2482092699837792577
+  },
+  {
+   "rid": 2482092699837792578
+  }
+ ],
+ "references": {
+  "version": 2,
+  "RefIds": [
+   {
+    "rid": 2482092699837792265,
+    "type": {
+     "class": "StringVariable",
+     "ns": "UnityEngine.Localization.SmartFormat.PersistentVariables",
+     "asm": "Unity.Localization"
+    },
+    "data": {
+     "m_Value": "3"
+    }
+   },
+   {
+    "rid": 2482092699837792266,
+    "type": {
+     "class": "StringVariable",
+     "ns": "UnityEngine.Localization.SmartFormat.PersistentVariables",
+     "asm": "Unity.Localization"
+    },
+    "data": {
+     "m_Value": "15"
+    }
+   },
+   {
+    "rid": 2482092699837792310,
+    "type": {
+     "class": "UIElementFlag",
+     "ns": "Uncapped.ObjectiveFramework",
+     "asm": "RGame.ObjectiveFramework"
+    },
+    "data": {
+     "ShowObjective": 0,
+     "ShowHighlight": 0,
+     "ShowPointer": 0,
+     "ShowTutorialTip": 0,
+     "ShowPointerArrows": 0,
+     "ShowKeyboardHelper": 0
+    }
+   },
+   {
+    "rid": 2482092699837792577,
+    "type": {
+     "class": "ObjectiveCondition",
+     "ns": "Uncapped",
+     "asm": "RGame"
+    },
+    "data": {
+     "LogicOperator": 2,
+     "Objective": {
+      "m_FileID": 0,
+      "m_PathID": 3033756228642057607
+     }
+    }
+   },
+   {
+    "rid": 2482092699837792578,
+    "type": {
+     "class": "ObjectiveCondition",
+     "ns": "Uncapped",
+     "asm": "RGame"
+    },
+    "data": {
+     "LogicOperator": 2,
+     "Objective": {
+      "m_FileID": 0,
+      "m_PathID": -4816192682703663326
+     }
+    }
+   }
+  ]
+ }
+}

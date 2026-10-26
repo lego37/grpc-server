@@ -1,0 +1,125 @@
+{
+ "m_GameObject": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "m_Enabled": 1,
+ "m_Script": {
+  "m_FileID": 0,
+  "m_PathID": -2518010729885221238
+ },
+ "m_Name": "2_0_SkipCondition",
+ "Title": {
+  "m_TableReference": {
+   "m_TableCollectionName": ""
+  },
+  "m_TableEntryReference": {
+   "m_KeyId": 0,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": []
+ },
+ "Description": {
+  "m_TableReference": {
+   "m_TableCollectionName": ""
+  },
+  "m_TableEntryReference": {
+   "m_KeyId": 0,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": [
+   {
+    "name": "KilledCount",
+    "variable": {
+     "rid": 2482092699837792299
+    }
+   },
+   {
+    "name": "RequireCount",
+    "variable": {
+     "rid": 2482092699837792300
+    }
+   }
+  ]
+ },
+ "Dependency": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "SkipIfObjectiveComplete": {
+  "m_FileID": 0,
+  "m_PathID": 0
+ },
+ "CleanUpTaskHistory_OnEnter": 0,
+ "ShouldShowPointer": 0,
+ "MetaDataArray": [],
+ "Conditions": [
+  {
+   "rid": 2482092699837792598
+  },
+  {
+   "rid": 2482092699837792599
+  }
+ ],
+ "references": {
+  "version": 2,
+  "RefIds": [
+   {
+    "rid": 2482092699837792299,
+    "type": {
+     "class": "StringVariable",
+     "ns": "UnityEngine.Localization.SmartFormat.PersistentVariables",
+     "asm": "Unity.Localization"
+    },
+    "data": {
+     "m_Value": "10"
+    }
+   },
+   {
+    "rid": 2482092699837792300,
+    "type": {
+     "class": "StringVariable",
+     "ns": "UnityEngine.Localization.SmartFormat.PersistentVariables",
+     "asm": "Unity.Localization"
+    },
+    "data": {
+     "m_Value": "10"
+    }
+   },
+   {
+    "rid": 2482092699837792598,
+    "type": {
+     "class": "ObjectiveCondition",
+     "ns": "Uncapped",
+     "asm": "RGame"
+    },
+    "data": {
+     "LogicOperator": 2,
+     "Objective": {
+      "m_FileID": 0,
+      "m_PathID": 7659085832652734617
+     }
+    }
+   },
+   {
+    "rid": 2482092699837792599,
+    "type": {
+     "class": "ObjectiveCondition",
+     "ns": "Uncapped",
+     "asm": "RGame"
+    },
+    "data": {
+     "LogicOperator": 2,
+     "Objective": {
+      "m_FileID": 0,
+      "m_PathID": -4816192682703663326
+     }
+    }
+   }
+  ]
+ }
+}

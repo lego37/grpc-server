@@ -58,3 +58,9 @@ desktop.ini
 
 # Dumps GameData par partie (analysis/diff_gamedata.py)
 gamedata_dumps/
+
+# Dumps et sorties ponctuels de l'analyse (non versionnes, gardes sur disque)
+serveur/analysis/tmp_*.txt
+serveur/analysis/loadinternal.txt
+serveur/analysis/rgameinit_movenext*.txt
+serveur/analysis/*.out.txt
