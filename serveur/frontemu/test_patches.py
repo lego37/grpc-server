@@ -75,6 +75,182 @@ def test_ai_profile_override():
     assert profs == [5]
 
 
+def test_ftue_profile_natif():
+    """les didacticiels doivent etre servis en profil NATIF 1.
+
+    Le tuto 1 le demande deja ; le tuto 2 declare le profil 5 (bot
+    data-driven), qui dereference une entite morte (SimException 0x3ff8) puis
+    n'emet plus d'inputs. Mesure du 24/10 : les deux tutos se terminent en
+    profil 1. Le profil doit rester present (sinon ai_armies() est vide et le
+    cercle jaune reste vide) mais etre remplace par 1.
+
+    Hors FTUE, les profils du client ne sont pas touches (hors profils muets).
+    """
+    for mode, prof in ((3, 1), (100, 5)):
+        cfg = fe.Cfg()
+        req = fe.mk("game_pb.CreateGameRequest")
+        req.game_mode = mode
+        ov = req.dynamic_game_data.army_config_overrides.add().army_config_overrides
+        ov.army_id = 1
+        ov.players.add().ai_profile_id = prof
+        fe.CFG = cfg
+        fe.prepare_game_data(cfg, req)
+        profs = [p.ai_profile_id for a in cfg.game_data.game_config.armies
+                 for p in a.players if p.HasField("ai_profile_id")]
+        armees = fe.ai_armies(cfg)
+        print("%s mode=%d : profil client=%d -> servi=%s, ai_armies=%d "
+              "(attendu [1]/1)"
+              % ("OK " if profs == [1] and len(armees) == 1 else "ECHEC",
+                 mode, prof, profs, len(armees)))
+        assert profs == [1], "profil FTUE non force au profil natif : %s" % profs
+        assert len(armees) == 1, "ai_armies vide -> pas d'hote IA"
+
+    # hors FTUE : un profil data-driven reste tel quel
+    cfg = fe.Cfg()
+    req = fe.mk("game_pb.CreateGameRequest")
+    req.game_mode = 1
+    ov = req.dynamic_game_data.army_config_overrides.add().army_config_overrides
+    ov.army_id = 1
+    ov.players.add().ai_profile_id = 5
+    fe.CFG = cfg
+    fe.prepare_game_data(cfg, req)
+    profs = [p.ai_profile_id for a in cfg.game_data.game_config.armies
+             for p in a.players if p.HasField("ai_profile_id")]
+    print("%s mode=1 hors FTUE : profil servi=%s (attendu [5])"
+          % ("OK " if profs == [5] else "ECHEC", profs))
+    assert profs == [5], "profil hors FTUE altere : %s" % profs
+
+
+def test_ftue_vague_dans_le_cercle():
+    """La vague du tuto 1 doit apparaitre dans le cercle de l'objectif Step_3.
+
+    Retail : 15 Wasps a Team_0_Choke (74.55, 54.66), soit 11.55 unites du
+    centre du cercle (70.10, 44.00 ; rayon 10). Un attack-move au centre
+    s'arretait hors d'aggro (minEntityAgroRange = 10) : Step_4_KillAny
+    bouclait en DependencyFailed. FrontEmu replace les create_entity de la
+    vague a 5 unites du centre, vers le choke.
+    """
+    def spawn(entity_type, army_id, x, z):
+        a = fe.mk("game_pb.InputAction")
+        ce = a.create_entity
+        ce.entity_type = entity_type
+        ce.army_id = army_id
+        ce.initial_position.x = int(round(x * fe.FIXED_POINT))
+        ce.initial_position.z = int(round(z * fe.FIXED_POINT))
+        return a
+
+    pi = fe.mk("game_pb.PlayerInput")
+    pi.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))   # vague tuto 1
+    pi.actions.add().CopyFrom(spawn(1, 1, 74.55, 54.66))   # Gunbot : intact
+    pi.actions.add().CopyFrom(spawn(2, 1, 0.0, 0.0))       # ailleurs : intact
+    pi.actions.add().CopyFrom(spawn(2, 0, 74.55, 54.66))   # armee 0 : intact
+    n = fe.rewrite_ftue_tutorial1_wave(pi, 3)
+    p = pi.actions[0].create_entity.initial_position
+    x, z = p.x / fe.FIXED_POINT, p.z / fe.FIXED_POINT
+    d = ((x - fe.FTUE_T1_TARGET[0]) ** 2 +
+         (z - fe.FTUE_T1_TARGET[1]) ** 2) ** 0.5
+    ok = (n == 1
+          and abs(d - fe.FTUE_T1_WAVE_INSIDE) < 0.01
+          and pi.actions[1].create_entity.initial_position.x ==
+          int(round(74.55 * fe.FIXED_POINT))
+          and pi.actions[2].create_entity.initial_position.x == 0
+          and pi.actions[3].create_entity.initial_position.x ==
+          int(round(74.55 * fe.FIXED_POINT)))
+    print("%s mode=3 : %d vague(s) -> (%.2f, %.2f), distance centre=%.2f"
+          % ("OK " if ok else "ECHEC", n, x, z, d))
+    assert ok
+
+    # hors tuto 1 (mode 1) : aucune modification
+    pi2 = fe.mk("game_pb.PlayerInput")
+    pi2.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))
+    n2 = fe.rewrite_ftue_tutorial1_wave(pi2, 1)
+    assert n2 == 0
+    assert (pi2.actions[0].create_entity.initial_position.x ==
+            int(round(74.55 * fe.FIXED_POINT)))
+    print("OK  mode=1 : vague intacte")
+
+
+def test_ai_assign_par_partie():
+    """ai_assign doit etre recalcule a chaque partie, pas garde en cache.
+
+    Regression du 24/10 : le tuto 1 sans armee IA laissait ai_assign=False ;
+    les 1v1 suivants ne recevaient plus ai_assignment_notification, le serveur
+    attendait 20 s un hote IA jamais demande puis demarrait sans IA.
+    """
+    cfg = fe.Cfg()
+    cfg.ai_assign = False                  # cache laisse par une partie sans IA
+    gd = cfg.game_data = fe.mk("game_pb.GameData")
+    gc = gd.game_config
+    gc.game_mode = 1
+    a = gc.armies.add()
+    a.army_id = 1
+    p = a.players.add()
+    p.ai_profile_id = 6
+
+    fe.refresh_ai_assign(cfg)
+    print("%s GameData avec IA : ai_assign=%s (attendu True)"
+          % ("OK " if cfg.ai_assign else "ECHEC", cfg.ai_assign))
+    assert cfg.ai_assign is True
+
+    p.ClearField("ai_profile_id")
+    fe.refresh_ai_assign(cfg)
+    print("%s GameData sans IA : ai_assign=%s (attendu False)"
+          % ("OK " if not cfg.ai_assign else "ECHEC", cfg.ai_assign))
+    assert cfg.ai_assign is False
+
+    p.ai_profile_id = 6
+    cfg.ai_assign_force = False            # --no-ai
+    fe.refresh_ai_assign(cfg)
+    print("%s --no-ai prioritaire : ai_assign=%s (attendu False)"
+          % ("OK " if not cfg.ai_assign else "ECHEC", cfg.ai_assign))
+    assert cfg.ai_assign is False
+
+
+def test_ai_reassign_apres_perte():
+    """L'hote IA abandonne au bout de 40 s si la frame 0 n'arrive pas.
+
+    Mesure du 24/10 08:17 : le joueur est reste sur l'ecran « COMMENCER
+    L'ENTRAINEMENT », l'hote IA s'est deconnecte a 08:18:17 (40 s pile) et le
+    serveur a demarre sans armee 1 pilotee -> cercle jaune vide. Un
+    ready_to_play tardif doit renvoyer l'assignation (sequence_id suivant)
+    pour que le client relance un hote.
+    """
+    cfg = fe.Cfg()
+    gd = cfg.game_data = fe.mk("game_pb.GameData")
+    gc = gd.game_config
+    gc.game_mode = 3
+    a = gc.armies.add()
+    a.army_id = 1
+    a.players.add().ai_profile_id = 1
+    fe.CFG = cfg
+    fe.refresh_ai_assign(cfg)               # fait au join_game
+    room = fe.GameRoom(cfg)
+    fe.GAME = room
+    room.ai_lost = True                     # l'hote a expire pendant le briefing
+    s = fe.GameSession("127.0.0.1:1")
+    s.ctx = fe.mk("common_pb.MessageContext")
+    s.ai_sent = True                        # deja assigne au join_game
+    s.ai_seq = 1
+    room.add(s)
+
+    msg = fe.mk("game_pb.GameServerConsumer")
+    msg.ready_to_play.SetInParent()
+    fe.process_game(msg, s)
+
+    notifs = []
+    while not s.out.empty():
+        m = s.out.get_nowait()
+        if m.HasField("ai_assignment_notification"):
+            notifs.append(m.ai_assignment_notification)
+    print("%s ready_to_play apres perte : %d assignation(s), sequence=%s, "
+          "ai_lost=%s (attendu 1/2/False)"
+          % ("OK " if len(notifs) == 1 else "ECHEC", len(notifs),
+             [n.sequence_id for n in notifs], room.ai_lost))
+    assert len(notifs) == 1, "aucune re-assignation -> hote IA perdu"
+    assert notifs[0].sequence_id == 2, "sequence_id doit avancer"
+    assert room.ai_lost is False, "maybe_start demarrerait sans attendre l'IA"
+
+
 def test_feature_flags():
     """les drapeaux de deblocage du compte doivent sortir du login."""
     for valeur, attendu in ((0, 0), (15, 15)):
@@ -816,7 +992,10 @@ def test_template_par_mode():
 if __name__ == "__main__":
     for t in (test_ftue_flags, test_ftue_flags_forces_true,
               test_ftue_flags_forces,
-              test_ai_profile_override, test_feature_flags,
+              test_ai_profile_override, test_ftue_profile_natif,
+              test_ftue_vague_dans_le_cercle,
+              test_ai_assign_par_partie, test_ai_reassign_apres_perte,
+              test_feature_flags,
               test_end_of_game_response, test_pg_wins, test_pg_items,
               test_lobby, test_lan_pairing, test_ftue_flags_off_by_default,
               test_start_gating, test_attente_2e_joueur,

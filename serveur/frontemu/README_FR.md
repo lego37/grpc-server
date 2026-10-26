@@ -3,6 +3,10 @@
 Ce dossier contient un **serveur "front" réimplémenté à partir du protocole réel du jeu**
 (schéma protobuf extrait du binaire, pas deviné depuis Wireshark).
 
+> Guides courts : [fonctionnement du serveur](FONCTIONNEMENT_FR.md) /
+> [how it works](FONCTIONNEMENT_EN.md) et
+> [se connecter au serveur](CONNEXION_FR.md).
+
 ## Contenu
 
 | Fichier | Rôle |
@@ -33,6 +37,9 @@ E:\Battle Aces (Beta)\work\serveur\frontemu\lancer_frontemu.bat
 
 Le serveur écoute sur `0.0.0.0:10148` (l'adresse que le jeu attend déjà d'après
 `frontconfig-client.toml`).
+
+> Guide pas à pas (connexion locale, deuxième PC, VPN, dépannage, sans
+> secrets) : [`CONNEXION_FR.md`](CONNEXION_FR.md).
 
 Options utiles :
 
@@ -549,7 +556,7 @@ serveur remplace automatiquement un profil muet (1 ou 8) par le profil de la
 de 17 (`Easy`, effectivement très passive : elle construit puis ne défend pas)
 à 18 (`Normal`).
 
-### Didacticiel 2 (mode 100) : plantage `aiprogram.dll` - CORRIGÉ (24/10/2026)
+### Didacticiel 2 (mode 100) : plantage `aiprogram.dll` — résolu (24/10/2026)
 
 **Symptôme.** Le didacticiel 2 (`MODE_TEMP_FTUE_TUTORIAL2`, mode 100) plantait
 le client quelques secondes après le début de la mission, à chaque essai :
@@ -610,13 +617,14 @@ vues interroge une grille spatiale qui n'a pas ces entités. Le didacticiel 1
 n'a pas d'armée IA ennemie : son hôte IA se déclare prêt **avant** le joueur
 et attend `game_started` à la frame 0, donc il ne rate rien.
 
-**Correctif final (24/10/2026) : attendre l'hôte IA avant la frame 0.**
-Le rattrapage d'historique corrigeait le premier lancement, mais restait un
-pansement : à la **deuxième partie d'un même processus client**, l'IA native
-garde l'état de la partie précédente et le rejeu la faisait déraper de nouveau
-(`SimException: =>(aiprogram.dll) GetAIInputAction` vers la frame 240). Le vrai
-serveur, lui, n'envoie `game_started` que lorsque **tous** les participants sont
-prêts. `GameRoom` expose donc :
+**Premier correctif (24/10/2026) : attendre l'hôte IA avant la frame 0
+(nécessaire, mais insuffisant).** Le rattrapage d'historique corrigeait le
+premier lancement, mais restait un pansement : à la **deuxième partie d'un même
+processus client**, l'IA native garde l'état de la partie précédente et le rejeu
+la faisait déraper de nouveau (`SimException: =>(aiprogram.dll)
+GetAIInputAction` vers la frame 240). Le vrai serveur, lui, n'envoie
+`game_started` que lorsque **tous** les participants sont prêts. `GameRoom`
+expose donc :
 
 - `human_state()` : `ready` / `waiting` / `none` selon les joueurs humains
   attendus (`expected_humans`, renseigné par les salons LAN) ;
@@ -629,6 +637,13 @@ prêts. `GameRoom` expose donc :
 
 L'hôte IA se connecte même sans `game_started` : l'attente ne crée donc aucun
 interblocage (observé : joueur prêt à 15 s, hôte IA à 20 s, partie lancée à 20 s).
+
+**Reste le profil data-driven.** Ce correctif ne suffit pas : le 24/10 à 15:28
+puis 16:47, le tuto 2 plante encore avec le profil 5, vers la frame 2191
+(`2_2_UpgradeFoundry`). Le `SimException` n'est pas fatal — le jeu continue et
+les objectifs peuvent avancer — mais l'IA cesse ensuite d'émettre des inputs et
+la manche n'est plus jouable normalement. Le correctif définitif est le forçage
+du profil natif 1, documenté plus bas.
 
 Extraits du journal (24/10) :
 
@@ -682,6 +697,29 @@ d'ouvrier et 480 s de financement. Ces écarts n'étaient pas responsables du
 plantage, mais ils rendaient les manches injouables (tuto 1 sans ressource de
 départ, partie coupée à 9 min).
 
+**Correctif définitif (24/10/2026, 18:02) : forcer le profil NATIF 1 en FTUE.**
+Le profil 5 déclaré par `FTUEGame_II.asset` est un bot **data-driven** : il garde
+un handle périmé dans une liste de groupe tactique et lit `SimPositionComponent`
+sur une entité morte, d'où la lecture de `0x3ff8`. L'IA native du didacticiel
+(profil 1, `aiprogram.dll`, pilotée par le script de mission) ne fait pas cette
+lecture. `prepare_game_data` remplace donc tout profil d'IA en mode FTUE par
+`AI_PROFILE_FTUE = 1`, sauf `--ai-profile N` qui reste prioritaire :
+
+```
+IA : mode FTUE -> profil 5 remplace par le profil natif 1
+ai_assignment_notification -> armee 1, joueur "Robot d'entrainement", profil IA 1
+```
+
+Le profil reste **présent** (sinon `ai_armies()` est vide, aucun hôte IA n'est
+demandé et le cercle jaune reste vide). Hors modes 3 et 100, rien ne change :
+les profils du client sont conservés, hors profils muets 1/8.
+
+| Test | Résultat |
+| --- | --- |
+| Tuto 1, profil 1, 17:52-18:01 | manche jouée jusqu'au bout ; `tutorial_01_complete` à 18:01:56 ; `feature_flags` 0x0 → 0x2 |
+| Tuto 2, profil 1, 18:02-18:11 (10 783 frames) | manche jouée jusqu'au bout ; `tutorial_02_complete` à 18:11:21 ; `feature_flags` 0x2 → 0xf |
+| Rejeu tuto 1, 22:34-22:37 | `tutorial_01_complete` renvoyé de nouveau ; aucun blocage serveur |
+
 ### Surcharges retail des didacticiels (`--ftue-data`)
 
 `front_emu.py` applique désormais `FTUE_GLOBAL_RETAIL` au `GlobalConfig` du
@@ -701,8 +739,10 @@ en virgule fixe 32 bits (`secondes << 32`).
 | `MaxEntityFollowDistance` | 100 | 100 |
 | financement initial | 3600 s | 3600 s |
 
-Défaut : `--ftue-data retail`. `--ftue-data template` conserve l'ancien
-comportement (GameData du replay témoin) pour comparer. Les deux modes sont
+Défaut : `--ftue-data playable` (manche retail jouable : 400/400 et 600 s,
+soit 10:00). `--ftue-data asset` sert les valeurs **littérales** des assets
+(3600 s, et 0/0 au didacticiel 1) ; `--ftue-data template` conserve l'ancien
+comportement (GameData du replay témoin) pour comparer. Les trois modes sont
 journalisés :
 
 ```
@@ -720,7 +760,7 @@ Vérifications réelles du 24/10 :
 Captures : `analysis/ftue1_retail.png`, `analysis/ftue1_placed.png`,
 `analysis/ftue2_ingame.png`, `analysis/ftue2_space.png`.
 
-### Profil d'IA des didacticiels : ne pas remplacer le profil demandé
+### Profil d'IA des didacticiels : forcer le profil NATIF 1
 
 Le client demande `ai_profile_id: 1` pour le tuto 1 et `5` pour le tuto 2. Le
 profil 1 s'appelle « Reserved ID for other native non data driven AI »
@@ -729,19 +769,87 @@ remplaçait par le profil 6 (« Normal Bot I ») pour éviter une IA inerte. C'�
 une erreur en didacticiel : le profil 1 est l'**IA native du tuto**, pilotée par
 `aiprogram.dll` et le script de mission.
 
-Avec le profil 6, le tuto 1 devenait un vrai 1v1 : le bot attaquait pendant que
-le joueur apprenait à construire, gagnait la manche, et son `GetAIInputAction`
-finissait par déréférencer `0x3ff8` quand le joueur construisait ses extensions
-(crash du 24/10 à la frame ~1666). Le correctif saute le remplacement quand
-`game_mode in FTUE_MODES` et journalise :
+Le profil 5 du tuto 2, lui, est un bot data-driven : il plantait
+(`SimException` `0x3ff8`) et cessait ensuite d'émettre des inputs. Les deux
+tutos sont donc servis en profil 1, quel que soit le profil envoyé par le
+client :
 
 ```
-IA : mode FTUE -> profil(s) du client conserve(s)
-ai_assignment_notification -> armee 1, joueur "Robot d'entraînement", profil IA 1
+IA : mode FTUE -> profil 5 remplace par le profil natif 1
+IA : mode FTUE -> profil natif 1
 ```
 
-Le profil demandé par le client est donc conservé pour les modes 3 et 100 ; le
-remplacement par `AI_PROFILES_MUETS` reste actif pour les autres modes.
+`--ai-profile N` reste prioritaire (tests et instrumentation). Le remplacement
+automatique des profils muets 1/8 reste actif **hors FTUE** uniquement.
+
+**Didacticiel 1 : la vague est replacée dans le cercle.** Avec l'IA native, la
+vague de 15 Wasps apparaît à `(74.55, 54.66)` (`Team_0_Choke`) et reste
+immobile tant que le joueur ne l'approche pas. `minEntityAgroRange` vaut
+**10 unités** ; le centre du cercle jaune de
+`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` (`MyChoke_AttackTarget`) est à
+`(70.10, 44.00)`, soit **11.55 unités** du centre de la vague. Un attack-move
+pile sur le marqueur s'arrêtait donc **1.55 unité hors de portée** : la vague
+n'engageait pas et `Step_4_KillAny` finissait en `DependencyFailed` en boucle.
+
+FrontEmu réécrit maintenant, **en mode 3 (tuto 1) uniquement**, les 15
+`create_entity` `entity_type: 2` / `army_id: 1` créés à `Team_0_Choke` : ils
+sont placés à **5 unités du centre du cercle**, en direction du choke, soit
+environ `(72.03, 48.61)`. Toutes les Wasps sont alors dans le cercle (rayon
+10), l'ordre d'attaque au centre les engage, et leur origine de retour
+(`idleTimeBeforeReturningToOrigin` = 2 s) reste elle aussi dans le cercle.
+Elles continuent de poursuivre l'unité qui les attaque (aggro normale) puis
+reviennent à cette origine ; le clic de contournement à 8.5 unités n'est plus
+nécessaire. Mesure du 26/10 00:42-00:53 : la vague apparaissait bien et le
+tuto a été validé (`tutorial_01_complete` à 00:53:49), mais elle quittait le
+cercle en poursuivant le dernier Crabe ; d'où ce replacement.
+
+**Régression du 24/10 05:56.** Le commit `8040886` a retiré le profil en FTUE en
+s'appuyant sur une lecture erronée de `FTUEGame.asset` (mode 3 ne déclare aucun
+`EnemyAIProfile`). Conséquence : plus d'`ai_armies()`, plus
+d'`ai_assignment_notification`, armée 1 sans joueur connecté et **cercle jaune
+vide** dans les deux didacticiels (essais de 05:10 et 05:17). Le profil doit
+donc rester présent, mais forcé à 1. `test_ftue_profile_natif` verrouille les
+modes 3 et 100 → `[1]` avec `ai_armies() == 1`, et vérifie qu'un mode hors FTUE
+(mode 1, profil 5) n'est pas altéré.
+
+### Assignation de l'IA : état par partie, pas un cache de session (24/10/2026)
+
+`ai_assign` (faut-il envoyer `ai_assignment_notification` au client pour qu'il
+ouvre l'hôte IA ?) était calculé **une seule fois** puis conservé pour toute la
+vie du serveur. C'était un cache de session alors que la valeur dépend du
+GameData de la partie courante :
+
+| Heure | Partie | GameData | `ai_assign` réel | Effet |
+| --- | --- | --- | --- | --- |
+| 05:10 / 05:17 | tuto 1, profil 1 retiré | 0 armée IA | `False` (mémorisé) | attendu, mais le cache reste |
+| 05:41 | tuto 2, profil 5 conservé | 1 armée IA | `False` (cache) | pas de notification ; grâce de 20 s ; `game_started` à 05:42:02 sans IA |
+| 06:07 | 1v1, profil 6 servi | 1 armée IA | `False` (cache) | `ready_to_play` 06:07:20 → grâce expirée 06:07:40 → partie sans IA |
+| 06:09 | 1v1, profil 6 servi | 1 armée IA | `False` (cache) | `ready_to_play` 06:09:29 → grâce expirée 06:09:49 → partie sans IA |
+
+Les journaux ne montrent ni `IA : assignation ...` ni
+`ai_assignment_notification` à 05:41:34, 06:07:12 et 06:09:20, alors que les
+dumps `03_20261024-054129_mode100.json`, `04_20261024-060707_mode1.json` et
+`05_20261024-060915_mode1.json` contiennent bien une armée avec
+`ai_profile_id` (5 puis 6). Le serveur attendait donc 20 s un hôte IA qu'il
+n'avait jamais demandé, puis démarrait sans IA — d'où l'impression que « l'IA
+met un temps considérable à se déclarer prête » hors didacticiel.
+
+**Correctif.** `refresh_ai_assign(cfg)` recalcule la valeur à **chaque
+`join_game`** :
+
+- `--ai` / `--no-ai` sont mémorisés dans `cfg.ai_assign_force` et restent
+  prioritaires à chaque partie ;
+- sans option, `ai_assign = bool(ai_armies(cfg))` pour le GameData courant ;
+- le journal indique désormais explicitement le calcul :
+
+```
+IA : assignation ACTIVE (GameData = 1 armee(s) avec ai_profile_id)
+ai_assignment_notification -> armee 1, joueur "Robot d'entrainement", profil IA 1
+```
+
+Tests de non-régression : `test_ai_assign_par_partie` (recalcul avec puis sans
+armée IA, priorité `--no-ai`) et `test_ftue_profile_natif` (modes 3 et 100
+forcés au profil natif 1, mode 1 inchangé).
 
 **Constat à surveiller : défaite puis notification de fin.** Le 24/10 à
 03:43:34, avec le profil 6, le bot a gagné (`winning_alliance_id: 1`, frame

@@ -20,6 +20,7 @@ Usage :
 import argparse
 import gzip
 import logging
+import math
 import os
 import queue
 import sys
@@ -80,6 +81,27 @@ AI_PROFILES_PAR_MODE = {m: d["normal"] for m, d in AI_PROFILS.items()}
 # Profils presents dans la table mais SANS AIConfig ni AIFuzzyTuning : l'IA
 # n'a alors aucune regle (elle reste immobile). Releves dans ai_profiles.json.
 AI_PROFILES_MUETS = (1, 8)
+
+# Profil des didacticiels : l'IA NATIVE (aiprogram.dll, pilotee par le script
+# de mission), sans AIConfig. C'est le seul profil qui sait jouer les tutos.
+# Le profil 5 declare par FTUEGame_II.asset (tuto 2) est un bot data-driven :
+# il dereference une entite morte (SimException 0x3ff8) et cesse ensuite
+# d'emettre des inputs. Mesure du 24/10 : tutos 1 et 2 termines en profil 1
+# (tutorial_01_complete 18:01:56, tutorial_02_complete 18:11:21).
+AI_PROFILE_FTUE = 1
+
+# Didacticiel 1 : la vague scriptee apparait a Team_0_Choke. Ce point est a
+# 11.55 unites du centre du cercle jaune de l'objectif Step_3
+# (MyChoke_AttackTarget, rayon 10) : un attack-move au centre s'arrete 1.55
+# unite hors du rayon d'aggro (minEntityAgroRange = 10), la vague ne vient
+# jamais au contact et Step_4_KillAny boucle en DependencyFailed. On replace
+# les create_entity de la vague a 5 unites du centre, en direction du choke :
+# la vague est dans le cercle, l'attaque du centre l'engage, et son origine de
+# retour (idleTimeBeforeReturningToOrigin = 2 s) reste dans le cercle.
+FIXED_POINT = 1 << 32
+FTUE_T1_TARGET = (70.10, 44.00)        # centre du cercle (rayon 10)
+FTUE_T1_WAVE_SPAWN = (74.55, 54.66)    # Team_0_Choke
+FTUE_T1_WAVE_INSIDE = 5.0              # distance au centre apres correction
 
 
 def ai_profile_for(cfg, mode):
@@ -192,6 +214,13 @@ class Cfg:
         # servi contient une armee avec ai_profile_id (cas du tutoriel : "Robot
         # d'entrainement", profil 1). --ai / --no-ai forcent le comportement.
         self.ai_assign = None
+        # Valeur forcee par --ai / --no-ai (None = automatique). Elle est
+        # reappliquee a CHAQUE partie : ai_assign est un etat par partie, pas un
+        # reglage de session. Le cacher laissait False apres un tuto sans armee
+        # IA, et les parties suivantes ne recevaient plus
+        # ai_assignment_notification -> 20 s de grace pour rien puis demarrage
+        # sans hote IA (1v1 du 24/10 06:07 et 06:09).
+        self.ai_assign_force = None
         # Profil IA a servir pour les armees IA du GameData. None = celui que le
         # client demande dans create_game_request (tutoriel : 1, TUTO2 : 5).
         # --ai-profile N le remplace (utile si le profil demande n'existe pas
@@ -1431,16 +1460,22 @@ def prepare_game_data(cfg, req, ident=None):
     # "AI profile 1 does not have ai tuning assigned" puis "AI profile for
     # army 1 does not exist" et le programme IA tourne sans etat.
     #
-    # En didacticiel, le profil 1 n'est PAS une "IA native" : FTUEGame.asset
-    # (mode 3) utilise FTUEArmyToProto, qui ne declare AUCUN EnemyAIProfile
-    # (seul FTUEGame_II.asset, mode 100, en declare un : id 5). Le laisser
-    # cree un programme IA sans etat qui dereference un pointeur nul des que
-    # la mission active l'ennemi (aiprogram.dll+0xe383 dans GetAIInputAction,
-    # objectifs 2_Expand_2_Built / 2_Expand_3_Explain, 24/10). On le retire
-    # donc : l'ennemi du didacticiel 1 est entierement scripte par la mission.
+    # En didacticiel, on force le profil NATIF 1 ("Reserved ID for other native
+    # non data driven AI") : c'est l'IA pilotee par aiprogram.dll et le script
+    # de mission. Le tuto 1 le demande deja ; le tuto 2 declare le profil 5
+    # (FTUEGame_II.asset), un bot data-driven qui dereference une entite morte
+    # (SimException 0x3ff8) puis n'emet plus d'inputs. Mesure du 24/10 : les
+    # deux tutos se terminent en profil 1, alors que le profil 5 bloquait le
+    # tuto 2. Le remplacement des autres profils muets reste actif pour les
+    # modes hors FTUE (`--ai-profile` reste prioritaire partout).
+    #
+    # Ne PAS retirer le profil en FTUE : sans ai_profile_id, ai_armies() est
+    # vide, aucun ai_assignment_notification n'est envoye, l'armee 1 n'a aucun
+    # joueur connecte et le client ne cree/rend pas les unites scriptees par
+    # la mission -> cercle jaune vide (tutos 1 et 2, 24/10).
     ftue_mode = gc.game_mode in FTUE_MODES
     prof_defaut = ai_profile_for(cfg, req.game_mode)
-    n = n_kept = n_removed = 0
+    n = n_kept = 0
     for a in gc.armies:
         for p in a.players:
             if not (p.HasField("ai_profile_id") and p.ai_profile_id):
@@ -1448,24 +1483,17 @@ def prepare_game_data(cfg, req, ident=None):
             n += 1
             if cfg.ai_profile is not None:
                 p.ai_profile_id = cfg.ai_profile
-                n_kept += 1
-            elif p.ai_profile_id in AI_PROFILES_MUETS:
-                if ftue_mode:
-                    log("    IA : mode FTUE -> profil %d inexistant cote "
-                        "client retire de l'armee %d (didacticiel scripte)"
-                        % (p.ai_profile_id, a.army_id))
-                    p.ClearField("ai_profile_id")
-                    n_removed += 1
-                else:
-                    log("    IA : profil %d sans reglage -> remplace par %d"
-                        % (p.ai_profile_id, prof_defaut))
-                    p.ai_profile_id = prof_defaut
-                    n_kept += 1
-            else:
-                n_kept += 1
-    if ftue_mode and n:
-        log("    IA : mode FTUE -> %d profil(s) conserve(s), %d retire(s)"
-            % (n_kept, n_removed))
+            elif ftue_mode and p.ai_profile_id != AI_PROFILE_FTUE:
+                log("    IA : mode FTUE -> profil %d remplace par le profil "
+                    "natif %d" % (p.ai_profile_id, AI_PROFILE_FTUE))
+                p.ai_profile_id = AI_PROFILE_FTUE
+            elif p.ai_profile_id in AI_PROFILES_MUETS and not ftue_mode:
+                log("    IA : profil %d sans reglage -> remplace par %d"
+                    % (p.ai_profile_id, prof_defaut))
+                p.ai_profile_id = prof_defaut
+            n_kept += 1
+    if ftue_mode and n and cfg.ai_profile is None:
+        log("    IA : mode FTUE -> profil natif %d" % AI_PROFILE_FTUE)
     if cfg.ai_profile is not None:
         log("    IA : profil force a %d sur %d armee(s)" % (cfg.ai_profile, n))
 
@@ -3095,6 +3123,7 @@ class GameSession:
         self.n_frames = 0
         self.is_ai = False              # connexion d'une IA (ai_player_conn_info)
         self.ai_sent = False            # assignations IA deja envoyees
+        self.ai_seq = 0                 # dernier sequence_id d'assignation IA
         self.started = False            # game_started deja envoye a CE participant
         self.ctx = None                 # message_context du dernier message recu
 
@@ -3430,6 +3459,71 @@ def ai_armies(cfg):
     return out
 
 
+def send_ai_assignments(s, why="join_game", force=False):
+    """Envoie les ai_assignment_notification a une session HUMAINE.
+
+    Le serveur ne simule pas l'IA : il designe un client hote. En recevant ce
+    message le client appelle OnAddAI puis ouvre une 2e GameConnection
+    (connect_request.ai_player_conn_info) pour envoyer les entrees de l'IA.
+    Sans lui, l'armee 1 n'a aucun joueur connecte : le client ne cree/rend pas
+    les unites scriptees et le cercle du didacticiel reste vide.
+
+    `force` permet de renvoyer l'assignation apres la perte de l'hote IA
+    (cf. ready_to_play) ; `sequence_id` est alors incremente.
+    """
+    if s.is_ai or not CFG.ai_assign:
+        return 0
+    if s.ai_sent and not force:
+        return 0
+    ctx = s.ctx if s.ctx is not None else mk("common_pb.MessageContext")
+    n = 0
+    for ph, army_id, prof in ai_armies(CFG):
+        s.ai_seq += 1
+        notif = mk("game_pb.AIPlayerAssignmentNotification")
+        notif.ai_player_game_handle.CopyFrom(ph)
+        notif.army_id = army_id
+        notif.sequence_id = s.ai_seq
+        m = mk("game_pb.GameClientConsumer")
+        m.message_context.CopyFrom(ctx)
+        m.ai_assignment_notification.CopyFrom(notif)
+        s.out.put(m)
+        log("    ai_assignment_notification (%s) -> armee %d, joueur %r, "
+            "profil IA %d, sequence %d" %
+            (why, army_id, ph.player_handle_with_name.player_name, prof,
+             s.ai_seq))
+        n += 1
+    if n:
+        s.ai_sent = True
+    return n
+
+
+def refresh_ai_assign(cfg):
+    """Recalcule cfg.ai_assign pour la partie COURANTE.
+
+    `ai_assign` ne doit pas etre un cache de session : apres un didacticiel
+    sans armee IA il restait False, et les parties suivantes (1v1 vs IA du
+    24/10 06:07 et 06:09) ne recevaient plus `ai_assignment_notification`.
+    Le serveur attendait alors 20 s un hote IA qui n'avait jamais ete
+    demande, puis lancait la partie sans IA.
+
+    `--ai` / `--no-ai` restent prioritaires (cfg.ai_assign_force). Retourne
+    la liste des armees IA trouvees (pour le journal / les notifications).
+    """
+    found = ai_armies(cfg)
+    if cfg.ai_assign_force is not None:
+        cfg.ai_assign = bool(cfg.ai_assign_force)
+        log("    IA : %s force par --ai/--no-ai (GameData = %d armee(s) "
+            "avec ai_profile_id)" %
+            ("assignation ACTIVE" if cfg.ai_assign else
+             "assignation DESACTIVEE", len(found)))
+    else:
+        cfg.ai_assign = bool(found)
+        log("    IA : %s (GameData = %d armee(s) avec ai_profile_id)" %
+            ("assignation ACTIVE" if cfg.ai_assign else "activee seulement "
+             "si necessaire, aucune armee IA", len(found)))
+    return found
+
+
 def game_state_name(v):
     return {0: "WAITING_TO_START", 1: "SIMULATING", 2: "PAUSED",
             3: "FINISHED"}.get(v, str(v))
@@ -3455,6 +3549,54 @@ def dump_end_of_game(eo):
             % (p, os.path.getsize(p)))
     except Exception as e:                  # jamais bloquant pour la partie
         log("    !! bilan de partie non ecrit : %s" % e)
+
+
+def rewrite_ftue_tutorial1_wave(pi, game_mode):
+    """Replace la vague du tuto 1 dans le cercle de l'objectif Step_3.
+
+    Le script de mission du client cree 15 Wasps (type 2, armee 1) a
+    Team_0_Choke (74.55, 54.66). Ce point est a 11.55 unites du centre du
+    cercle jaune (MyChoke_AttackTarget : 70.10, 44.00 ; rayon 10). Avec
+    minEntityAgroRange = 10, un attack-move au centre s'arrete 1.55 unite
+    avant l'aggro : la vague ne s'engage pas et Step_4_KillAny boucle en
+    DependencyFailed. On deplace les create_entity a 5 unites du centre, en
+    direction du choke : la vague est visiblement dans le cercle, l'attaque
+    du centre l'engage, et son origine de retour (2 s d'inactivite) reste
+    dans le cercle.
+
+    Ne touche que le mode 3 (tuto 1), le type 2, l'armee 1 et la position du
+    choke. Retourne le nombre d'actions modifiees.
+    """
+    if pi is None or game_mode != 3:
+        return 0
+    dx = FTUE_T1_WAVE_SPAWN[0] - FTUE_T1_TARGET[0]
+    dz = FTUE_T1_WAVE_SPAWN[1] - FTUE_T1_TARGET[1]
+    dist = math.hypot(dx, dz)
+    if dist <= 0.0:
+        return 0
+    wx = FTUE_T1_TARGET[0] + dx * FTUE_T1_WAVE_INSIDE / dist
+    wz = FTUE_T1_TARGET[1] + dz * FTUE_T1_WAVE_INSIDE / dist
+    fx = int(round(wx * FIXED_POINT))
+    fz = int(round(wz * FIXED_POINT))
+    n = 0
+    for a in pi.actions:
+        if not a.HasField("create_entity"):
+            continue
+        ce = a.create_entity
+        if ce.entity_type != 2 or ce.army_id != 1:
+            continue
+        p = ce.initial_position
+        if abs(p.x / FIXED_POINT - FTUE_T1_WAVE_SPAWN[0]) > 1.0:
+            continue
+        if abs(p.z / FIXED_POINT - FTUE_T1_WAVE_SPAWN[1]) > 1.0:
+            continue
+        p.x = fx
+        p.z = fz
+        n += 1
+    if n:
+        log("    FTUE tuto 1 : %d Wasp(s) replacees dans le cercle "
+            "(%.2f, %.2f)" % (n, wx, wz))
+    return n
 
 
 def process_game(msg, s):
@@ -3527,23 +3669,13 @@ def process_game(msg, s):
         # l'objectif "3b_AttackEnemy_Stage_1_Step_4_KillAny" (rien a tuer) et
         # les etapes scriptees suivantes (atterrissage de la base principale,
         # vagues) ne se declenchent jamais.
-        if CFG.ai_assign is None:
-            found = ai_armies(CFG)
-            CFG.ai_assign = bool(found)
-            log("    IA : %s (GameData = %d armee(s) avec ai_profile_id)" %
-                ("assignation ACTIVE" if CFG.ai_assign else "activee seulement "
-                 "si necessaire, aucune armee IA", len(found)))
-        if CFG.ai_assign and not s.is_ai and not s.ai_sent:
-            for ph, army_id, prof in ai_armies(CFG):
-                n = mk("game_pb.AIPlayerAssignmentNotification")
-                n.ai_player_game_handle.CopyFrom(ph)
-                n.army_id = army_id
-                n.sequence_id = 1
-                emit("ai_assignment_notification", n)
-                log("    ai_assignment_notification -> armee %d, joueur %r, profil IA %d"
-                    % (army_id,
-                       ph.player_handle_with_name.player_name, prof))
-            s.ai_sent = True
+        # ai_assign est un etat PAR PARTIE : le recalculer a chaque join_game.
+        # Le cache de session (precedent) gardait False apres un tuto sans
+        # armee IA et les parties suivantes ne recevaient plus
+        # ai_assignment_notification -> 20 s de grace pour rien, puis
+        # demarrage sans hote IA (1v1 du 24/10 06:07 et 06:09).
+        refresh_ai_assign(CFG)
+        send_ai_assignments(s, why="join_game")
 
     # ------------------------------------------------------------------ pret
     elif msg.HasField("ready_to_play"):
@@ -3558,6 +3690,17 @@ def process_game(msg, s):
             log("    ready_to_play (%s) : partie deja lancee -> game_started "
                 "+ %d trame(s) de rattrapage" % (who, n))
         else:
+            # L'hote IA n'est pas cree par le serveur : c'est le CLIENT qui le
+            # lance en recevant ai_assignment_notification, puis qui abandonne
+            # au bout de 40 s si la frame 0 n'est pas arrivee
+            # (AIPlayerProcess.TimeOut -> DestroyAI). Un joueur qui lit l'ecran
+            # de briefing plus de 40 s perd donc son IA : le tuto demarre sans
+            # armee 1 pilotee et le cercle jaune reste vide (24/10 08:18).
+            # On renvoie l'assignation juste avant le demarrage : le client
+            # recree un hote, qui aura sa propre fenetre de 40 s.
+            if not s.is_ai and GAME.ai_lost:
+                if send_ai_assignments(s, why="hote IA perdu", force=True):
+                    GAME.ai_lost = False
             s.ready = True
             GAME.add(s)
             GAME.maybe_start("ready_to_play (%s)" % who)
@@ -3565,6 +3708,13 @@ def process_game(msg, s):
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
         pi = msg.player_input
+        # Le script du tuto 1 cree la vague hors du cercle de l'objectif :
+        # on la replace dans le cercle avant de la diffuser (mode 3 only).
+        try:
+            mode = CFG.game_data.game_config.game_mode
+        except Exception:
+            mode = 0
+        rewrite_ftue_tutorial1_wave(pi, mode)
         for a in pi.actions:
             c = mk("game_pb.InputAction")
             c.CopyFrom(a)
@@ -3914,7 +4064,7 @@ def main():
     CFG.fps = a.fps
     CFG.start_delay_ms = a.start_delay_ms
     CFG.ai_grace_ms = a.ai_grace_ms
-    CFG.ai_assign = a.ai_assign
+    CFG.ai_assign_force = a.ai_assign
     CFG.ai_profile = a.ai_profile
     CFG.ai_difficulty = a.ai_difficulty
     CFG.free_units = a.free_units
