@@ -122,13 +122,18 @@ def test_ftue_profile_natif():
 
 
 def test_ftue_vague_dans_le_cercle():
-    """La vague du tuto 1 doit apparaitre dans le cercle de l'objectif Step_3.
+    """Les vagues des tutos 1 et 2 doivent apparaitre dans le cercle.
 
-    Retail : 15 Wasps a Team_0_Choke (74.55, 54.66), soit 11.55 unites du
-    centre du cercle (70.10, 44.00 ; rayon 10). Un attack-move au centre
-    s'arretait hors d'aggro (minEntityAgroRange = 10) : Step_4_KillAny
-    bouclait en DependencyFailed. FrontEmu replace les create_entity de la
-    vague a 5 unites du centre, vers le choke.
+    Retail : la vague apparait a Team_0_Choke (74.55, 54.66), soit 11.55
+    unites du centre du cercle (70.10, 44.00 ; rayon 10). Un attack-move au
+    centre s'arretait hors d'aggro (minEntityAgroRange = 10) : l'objectif de
+    kills bouclait en DependencyFailed. FrontEmu replace les create_entity
+    de la vague a 5 unites du centre, vers le choke.
+
+    Tuto 1 (mode 3) : 15 Wasps type 2.
+    Tuto 2 (mode 100) : 5 Crabs type 75 + 5 Ballistas type 76 ; les 110
+    unites de la base ennemie (-92.4, -72.1 et -87.09, -65.56) sont
+    intactes.
     """
     def spawn(entity_type, army_id, x, z):
         a = fe.mk("game_pb.InputAction")
@@ -139,34 +144,80 @@ def test_ftue_vague_dans_le_cercle():
         ce.initial_position.z = int(round(z * fe.FIXED_POINT))
         return a
 
+    def pos(action):
+        p = action.create_entity.initial_position
+        return p.x / fe.FIXED_POINT, p.z / fe.FIXED_POINT
+
+    def same(action, x, z):
+        px, pz = pos(action)
+        return abs(px - x) < 1e-6 and abs(pz - z) < 1e-6
+
+    def dist_centre(action):
+        x, z = pos(action)
+        return ((x - fe.FTUE_WAVE_TARGET[0]) ** 2 +
+                (z - fe.FTUE_WAVE_TARGET[1]) ** 2) ** 0.5
+
+    # --- tuto 1 : 15 Wasps deplacees, le reste intact --------------------
     pi = fe.mk("game_pb.PlayerInput")
-    pi.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))   # vague tuto 1
+    for _ in range(15):
+        pi.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))
+    first = len(pi.actions)
     pi.actions.add().CopyFrom(spawn(1, 1, 74.55, 54.66))   # Gunbot : intact
     pi.actions.add().CopyFrom(spawn(2, 1, 0.0, 0.0))       # ailleurs : intact
     pi.actions.add().CopyFrom(spawn(2, 0, 74.55, 54.66))   # armee 0 : intact
-    n = fe.rewrite_ftue_tutorial1_wave(pi, 3)
-    p = pi.actions[0].create_entity.initial_position
-    x, z = p.x / fe.FIXED_POINT, p.z / fe.FIXED_POINT
-    d = ((x - fe.FTUE_T1_TARGET[0]) ** 2 +
-         (z - fe.FTUE_T1_TARGET[1]) ** 2) ** 0.5
-    ok = (n == 1
-          and abs(d - fe.FTUE_T1_WAVE_INSIDE) < 0.01
-          and pi.actions[1].create_entity.initial_position.x ==
-          int(round(74.55 * fe.FIXED_POINT))
-          and pi.actions[2].create_entity.initial_position.x == 0
-          and pi.actions[3].create_entity.initial_position.x ==
-          int(round(74.55 * fe.FIXED_POINT)))
-    print("%s mode=3 : %d vague(s) -> (%.2f, %.2f), distance centre=%.2f"
-          % ("OK " if ok else "ECHEC", n, x, z, d))
+    pi.actions.add().CopyFrom(spawn(75, 1, 74.55, 54.66))  # type tuto 2 : intact
+    n = fe.rewrite_ftue_wave(pi, 3)
+    moved = [a for a in pi.actions[:first]]
+    ok = (n == 15
+          and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE) < 0.01
+                  for a in moved)
+          and same(pi.actions[first + 0], 74.55, 54.66)
+          and same(pi.actions[first + 1], 0.0, 0.0)
+          and same(pi.actions[first + 2], 74.55, 54.66)
+          and same(pi.actions[first + 3], 74.55, 54.66))
+    x0, z0 = pos(moved[0])
+    print("%s mode=3 : %d Wasp(s) -> (%.2f, %.2f), distance centre=%.2f"
+          % ("OK " if ok else "ECHEC", n, x0, z0, dist_centre(moved[0])))
     assert ok
 
-    # hors tuto 1 (mode 1) : aucune modification
+    # --- tuto 2 : Crabs + Ballistas deplaces, base ennemie intacte --------
     pi2 = fe.mk("game_pb.PlayerInput")
-    pi2.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))
-    n2 = fe.rewrite_ftue_tutorial1_wave(pi2, 1)
-    assert n2 == 0
-    assert (pi2.actions[0].create_entity.initial_position.x ==
-            int(round(74.55 * fe.FIXED_POINT)))
+    for _ in range(5):
+        pi2.actions.add().CopyFrom(spawn(75, 1, 74.55, 54.66))
+    for _ in range(5):
+        pi2.actions.add().CopyFrom(spawn(76, 1, 74.55, 54.66))
+    first2 = len(pi2.actions)
+    for _ in range(100):
+        pi2.actions.add().CopyFrom(spawn(74, 1, -92.4, -72.1))
+    for _ in range(10):
+        pi2.actions.add().CopyFrom(spawn(75, 1, -87.09, -65.56))
+    pi2.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))   # type tuto 1 : intact
+    pi2.actions.add().CopyFrom(spawn(75, 0, 74.55, 54.66))  # armee 0 : intact
+    n2 = fe.rewrite_ftue_wave(pi2, 100)
+    moved2 = [a for a in pi2.actions[:first2]]
+    base_ok = all(same(a, -92.4, -72.1)
+                  for a in pi2.actions[first2:first2 + 100])
+    base_ok = base_ok and all(same(a, -87.09, -65.56)
+                              for a in pi2.actions[first2 + 100:first2 + 110])
+    other_ok = (same(pi2.actions[first2 + 110], 74.55, 54.66)
+                and same(pi2.actions[first2 + 111], 74.55, 54.66))
+    ok2 = (n2 == 10
+           and all(abs(dist_centre(a) - fe.FTUE_WAVE_INSIDE) < 0.01
+                   for a in moved2)
+           and base_ok and other_ok)
+    x2, z2 = pos(moved2[0])
+    print("%s mode=100 : %d unite(s) -> (%.2f, %.2f), distance centre=%.2f, "
+          "base ennemie intacte=%s"
+          % ("OK " if ok2 else "ECHEC", n2, x2, z2,
+             dist_centre(moved2[0]), base_ok))
+    assert ok2
+
+    # --- hors didacticiel (mode 1) : aucune modification ------------------
+    pi3 = fe.mk("game_pb.PlayerInput")
+    pi3.actions.add().CopyFrom(spawn(2, 1, 74.55, 54.66))
+    n3 = fe.rewrite_ftue_wave(pi3, 1)
+    assert n3 == 0
+    assert same(pi3.actions[0], 74.55, 54.66)
     print("OK  mode=1 : vague intacte")
 
 

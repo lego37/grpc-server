@@ -782,26 +782,47 @@ IA : mode FTUE -> profil natif 1
 `--ai-profile N` reste prioritaire (tests et instrumentation). Le remplacement
 automatique des profils muets 1/8 reste actif **hors FTUE** uniquement.
 
-**Didacticiel 1 : la vague est replacée dans le cercle.** Avec l'IA native, la
-vague de 15 Wasps apparaît à `(74.55, 54.66)` (`Team_0_Choke`) et reste
-immobile tant que le joueur ne l'approche pas. `minEntityAgroRange` vaut
-**10 unités** ; le centre du cercle jaune de
-`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` (`MyChoke_AttackTarget`) est à
-`(70.10, 44.00)`, soit **11.55 unités** du centre de la vague. Un attack-move
-pile sur le marqueur s'arrêtait donc **1.55 unité hors de portée** : la vague
-n'engageait pas et `Step_4_KillAny` finissait en `DependencyFailed` en boucle.
+**Didacticiels 1 et 2 : la vague est replacée dans le cercle.** Avec l'IA
+native, les vagues scriptées apparaissent à `(74.55, 54.66)`
+(`Team_0_Choke`) et restent immobiles tant que le joueur ne les approche pas.
+`minEntityAgroRange` vaut **10 unités** ; le centre du cercle jaune
+(`MyChoke_AttackTarget`, utilisé par
+`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` au tuto 1 et par
+`2_6_Target_Choke` au tuto 2) est à `(70.10, 44.00)`, soit **11.55 unités**
+du centre de la vague. Un attack-move pile sur le marqueur s'arrêtait donc
+**1.55 unité hors de portée** : la vague n'engageait pas et l'objectif de
+kills finissait en `DependencyFailed` en boucle.
 
-FrontEmu réécrit maintenant, **en mode 3 (tuto 1) uniquement**, les 15
-`create_entity` `entity_type: 2` / `army_id: 1` créés à `Team_0_Choke` : ils
-sont placés à **5 unités du centre du cercle**, en direction du choke, soit
-environ `(72.03, 48.61)`. Toutes les Wasps sont alors dans le cercle (rayon
-10), l'ordre d'attaque au centre les engage, et leur origine de retour
-(`idleTimeBeforeReturningToOrigin` = 2 s) reste elle aussi dans le cercle.
-Elles continuent de poursuivre l'unité qui les attaque (aggro normale) puis
-reviennent à cette origine ; le clic de contournement à 8.5 unités n'est plus
-nécessaire. Mesure du 26/10 00:42-00:53 : la vague apparaissait bien et le
-tuto a été validé (`tutorial_01_complete` à 00:53:49), mais elle quittait le
-cercle en poursuivant le dernier Crabe ; d'où ce replacement.
+FrontEmu réécrit maintenant les `create_entity` de la vague, **en mode 3
+(tuto 1) et en mode 100 (tuto 2) uniquement** :
+
+| Didacticiel | Types déplacés | Unités |
+| --- | --- | --- |
+| Tuto 1 (mode 3) | `entity_type: 2` | 15 Wasps |
+| Tuto 2 (mode 100) | `entity_type: 75` et `76` | 5 Crabs + 5 Ballistas |
+
+Seules les unités de l'**armée 1** créées à `Team_0_Choke` sont concernées.
+Elles sont placées à **5 unités du centre du cercle**, en direction du choke,
+soit environ `(72.03, 48.61)`. Toutes les unités de la vague sont alors dans
+le cercle (rayon 10), l'ordre d'attaque au centre les engage, et leur origine
+de retour (`idleTimeBeforeReturningToOrigin` = 2 s) reste elle aussi dans le
+cercle. Elles continuent de poursuivre l'unité qui les attaque (aggro
+normale) puis reviennent à cette origine ; le clic de contournement à 8.5
+unités n'est plus nécessaire.
+
+Au tuto 2, les **110 unités de la base ennemie** (100 Hunters type 74 à
+`(-92.4, -72.1)` et 10 Crabs type 75 à `(-87.09, -65.56)`) sont créées
+ailleurs et ne sont **pas** déplacées : le filtre porte à la fois sur le type
+et sur la position du choke. Mesure du 26/10 01:03-01:07 : la vague
+apparaissait bien à la frame 2624, mais à 11.55 unités du cercle ; le joueur a
+tourné autour du marqueur sans la croiser et `2_7_KillEnemyUnits` a bouclé en
+`DependencyFailed`. Le correctif place cette vague dans le cercle ; le test
+`test_ftue_vague_dans_le_cercle` verrouille les deux modes et l'intégrité des
+110 unités de la base.
+
+Au tuto 1, la mesure du 26/10 00:42-00:53 avait validé la manche
+(`tutorial_01_complete` à 00:53:49), mais la vague quittait le cercle en
+poursuivant le dernier Crabe ; d'où le replacement à 5 unités du centre.
 
 **Régression du 24/10 05:56.** Le commit `8040886` a retiré le profil en FTUE en
 s'appuyant sur une lecture erronée de `FTUEGame.asset` (mode 3 ne déclare aucun

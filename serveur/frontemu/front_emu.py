@@ -90,18 +90,22 @@ AI_PROFILES_MUETS = (1, 8)
 # (tutorial_01_complete 18:01:56, tutorial_02_complete 18:11:21).
 AI_PROFILE_FTUE = 1
 
-# Didacticiel 1 : la vague scriptee apparait a Team_0_Choke. Ce point est a
-# 11.55 unites du centre du cercle jaune de l'objectif Step_3
+# Didacticiels : les vagues scriptees apparaissent a Team_0_Choke. Ce point est
+# a 11.55 unites du centre du cercle jaune des objectifs de choke
 # (MyChoke_AttackTarget, rayon 10) : un attack-move au centre s'arrete 1.55
 # unite hors du rayon d'aggro (minEntityAgroRange = 10), la vague ne vient
-# jamais au contact et Step_4_KillAny boucle en DependencyFailed. On replace
-# les create_entity de la vague a 5 unites du centre, en direction du choke :
-# la vague est dans le cercle, l'attaque du centre l'engage, et son origine de
-# retour (idleTimeBeforeReturningToOrigin = 2 s) reste dans le cercle.
+# jamais au contact et l'objectif de kills boucle en DependencyFailed. On
+# replace les create_entity de la vague a 5 unites du centre, en direction du
+# choke : la vague est dans le cercle, l'attaque du centre l'engage, et son
+# origine de retour (idleTimeBeforeReturningToOrigin = 2 s) reste dans le
+# cercle. Le tuto 1 cree 15 Wasps (type 2) ; le tuto 2 cree 5 Crabs (type 75)
+# et 5 Ballistas (type 76). Les 110 unites de la base ennemie du tuto 2 sont
+# ailleurs et ne doivent pas bouger.
 FIXED_POINT = 1 << 32
-FTUE_T1_TARGET = (70.10, 44.00)        # centre du cercle (rayon 10)
-FTUE_T1_WAVE_SPAWN = (74.55, 54.66)    # Team_0_Choke
-FTUE_T1_WAVE_INSIDE = 5.0              # distance au centre apres correction
+FTUE_WAVE_TARGET = (70.10, 44.00)       # centre du cercle (rayon 10)
+FTUE_WAVE_SPAWN = (74.55, 54.66)        # Team_0_Choke
+FTUE_WAVE_INSIDE = 5.0                  # distance au centre apres correction
+FTUE_WAVE_TYPES = {3: (2,), 100: (75, 76)}   # mode -> types de la vague
 
 
 def ai_profile_for(cfg, mode):
@@ -3551,31 +3555,35 @@ def dump_end_of_game(eo):
         log("    !! bilan de partie non ecrit : %s" % e)
 
 
-def rewrite_ftue_tutorial1_wave(pi, game_mode):
-    """Replace la vague du tuto 1 dans le cercle de l'objectif Step_3.
+def rewrite_ftue_wave(pi, game_mode):
+    """Replace la vague d'un didacticiel dans le cercle de l'objectif.
 
-    Le script de mission du client cree 15 Wasps (type 2, armee 1) a
-    Team_0_Choke (74.55, 54.66). Ce point est a 11.55 unites du centre du
-    cercle jaune (MyChoke_AttackTarget : 70.10, 44.00 ; rayon 10). Avec
+    Le script de mission du client cree la vague a Team_0_Choke
+    (74.55, 54.66). Ce point est a 11.55 unites du centre du cercle jaune
+    (MyChoke_AttackTarget : 70.10, 44.00 ; rayon 10). Avec
     minEntityAgroRange = 10, un attack-move au centre s'arrete 1.55 unite
-    avant l'aggro : la vague ne s'engage pas et Step_4_KillAny boucle en
+    avant l'aggro : la vague ne s'engage pas et l'objectif suivant boucle en
     DependencyFailed. On deplace les create_entity a 5 unites du centre, en
     direction du choke : la vague est visiblement dans le cercle, l'attaque
     du centre l'engage, et son origine de retour (2 s d'inactivite) reste
     dans le cercle.
 
-    Ne touche que le mode 3 (tuto 1), le type 2, l'armee 1 et la position du
-    choke. Retourne le nombre d'actions modifiees.
+    Le tuto 1 (mode 3) utilise des Wasps type 2 ; le tuto 2 (mode 100)
+    utilise 5 Crabs type 75 et 5 Ballistas type 76. Ne touche que l'armee 1
+    et la position du choke : les 110 unites de la base ennemie du tuto 2
+    (-92.4, -72.1 et -87.09, -65.56) restent intactes. Retourne le nombre
+    d'actions modifiees.
     """
-    if pi is None or game_mode != 3:
+    types = FTUE_WAVE_TYPES.get(game_mode)
+    if pi is None or not types:
         return 0
-    dx = FTUE_T1_WAVE_SPAWN[0] - FTUE_T1_TARGET[0]
-    dz = FTUE_T1_WAVE_SPAWN[1] - FTUE_T1_TARGET[1]
+    dx = FTUE_WAVE_SPAWN[0] - FTUE_WAVE_TARGET[0]
+    dz = FTUE_WAVE_SPAWN[1] - FTUE_WAVE_TARGET[1]
     dist = math.hypot(dx, dz)
     if dist <= 0.0:
         return 0
-    wx = FTUE_T1_TARGET[0] + dx * FTUE_T1_WAVE_INSIDE / dist
-    wz = FTUE_T1_TARGET[1] + dz * FTUE_T1_WAVE_INSIDE / dist
+    wx = FTUE_WAVE_TARGET[0] + dx * FTUE_WAVE_INSIDE / dist
+    wz = FTUE_WAVE_TARGET[1] + dz * FTUE_WAVE_INSIDE / dist
     fx = int(round(wx * FIXED_POINT))
     fz = int(round(wz * FIXED_POINT))
     n = 0
@@ -3583,19 +3591,19 @@ def rewrite_ftue_tutorial1_wave(pi, game_mode):
         if not a.HasField("create_entity"):
             continue
         ce = a.create_entity
-        if ce.entity_type != 2 or ce.army_id != 1:
+        if ce.entity_type not in types or ce.army_id != 1:
             continue
         p = ce.initial_position
-        if abs(p.x / FIXED_POINT - FTUE_T1_WAVE_SPAWN[0]) > 1.0:
+        if abs(p.x / FIXED_POINT - FTUE_WAVE_SPAWN[0]) > 1.0:
             continue
-        if abs(p.z / FIXED_POINT - FTUE_T1_WAVE_SPAWN[1]) > 1.0:
+        if abs(p.z / FIXED_POINT - FTUE_WAVE_SPAWN[1]) > 1.0:
             continue
         p.x = fx
         p.z = fz
         n += 1
     if n:
-        log("    FTUE tuto 1 : %d Wasp(s) replacees dans le cercle "
-            "(%.2f, %.2f)" % (n, wx, wz))
+        log("    FTUE mode %d : %d unite(s) de la vague replacee(s) dans "
+            "le cercle (%.2f, %.2f)" % (game_mode, n, wx, wz))
     return n
 
 
@@ -3708,13 +3716,14 @@ def process_game(msg, s):
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
         pi = msg.player_input
-        # Le script du tuto 1 cree la vague hors du cercle de l'objectif :
-        # on la replace dans le cercle avant de la diffuser (mode 3 only).
+        # Les scripts de didacticiel creent leur vague hors du cercle de
+        # l'objectif : on la replace dans le cercle avant de la diffuser
+        # (modes 3 et 100 uniquement).
         try:
             mode = CFG.game_data.game_config.game_mode
         except Exception:
             mode = 0
-        rewrite_ftue_tutorial1_wave(pi, mode)
+        rewrite_ftue_wave(pi, mode)
         for a in pi.actions:
             c = mk("game_pb.InputAction")
             c.CopyFrom(a)
