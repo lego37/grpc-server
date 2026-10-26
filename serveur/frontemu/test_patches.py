@@ -122,20 +122,22 @@ def test_ftue_profile_natif():
 
 
 def test_ftue_vague_dans_le_cercle():
-    """Les vagues des tutos 1 et 2 doivent apparaitre dans le cercle.
+    """Correctif OPTIONNEL : les vagues des tutos 1 et 2 dans le cercle.
 
-    Retail : la vague apparait a Team_0_Choke (74.55, 54.66), soit 11.55
-    unites du centre du cercle (70.10, 44.00 ; rayon 10). Un attack-move au
-    centre s'arretait hors d'aggro (minEntityAgroRange = 10) : l'objectif de
-    kills bouclait en DependencyFailed. FrontEmu replace les create_entity
-    de la vague dans le cercle, vers le choke : 5 unites du centre au tuto 1,
-    9.5 au tuto 2 (l'armee du joueur occupe le centre).
+    Defaut = aucune reecriture (comportement retail intact). Avec
+    --ftue-wave-fix, FrontEmu replace les create_entity de la vague a
+    Team_0_Choke (74.55, 54.66), soit 11.55 unites du centre du cercle
+    (70.10, 44.00 ; rayon 10) et donc hors d'aggro (minEntityAgroRange = 10),
+    dans le cercle vers le choke : 5 unites du centre au tuto 1, 9.5 au
+    tuto 2 (l'armee du joueur occupe le centre).
 
     Tuto 1 (mode 3) : 15 Wasps type 2.
     Tuto 2 (mode 100) : 5 Crabs type 75 + 5 Ballistas type 76 ; les 110
     unites de la base ennemie (-92.4, -72.1 et -87.09, -65.56) sont
     intactes.
     """
+    assert fe.Cfg().ftue_wave_fix is False, "correctif actif par defaut"
+
     def spawn(entity_type, army_id, x, z):
         a = fe.mk("game_pb.InputAction")
         ce = a.create_entity

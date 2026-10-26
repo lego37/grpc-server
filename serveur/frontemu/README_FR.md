@@ -782,57 +782,32 @@ IA : mode FTUE -> profil natif 1
 `--ai-profile N` reste prioritaire (tests et instrumentation). Le remplacement
 automatique des profils muets 1/8 reste actif **hors FTUE** uniquement.
 
-**Didacticiels 1 et 2 : la vague est replacée dans le cercle.** Avec l'IA
-native, les vagues scriptées apparaissent à `(74.55, 54.66)`
-(`Team_0_Choke`) et restent immobiles tant que le joueur ne les approche pas.
-`minEntityAgroRange` vaut **10 unités** ; le centre du cercle jaune
-(`MyChoke_AttackTarget`, utilisé par
-`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` au tuto 1 et par
-`2_6_Target_Choke` au tuto 2) est à `(70.10, 44.00)`, soit **11.55 unités**
-du centre de la vague. Un attack-move pile sur le marqueur s'arrêtait donc
-**1.55 unité hors de portée** : la vague n'engageait pas et l'objectif de
-kills finissait en `DependencyFailed` en boucle.
+**Didacticiel 1 : entrer dans le rayon d'aggro.** Avec l'IA native, la vague de
+15 Wasps apparaît à `(74.55, 54.66)` et reste immobile tant que le joueur ne
+l'approche pas. `minEntityAgroRange` vaut **10 unités** ; le marqueur jaune de
+`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` est à environ **10.9 unités** du
+centre de la vague. Un attack-move pile sur le marqueur (relevé du 24/10
+05:16 : `(69.8, 44.8)`) s'arrête donc juste hors de portée, la vague n'engage
+pas et `Step_4_KillAny` finit en `DependencyFailed` en boucle. Mesure de la
+manche réussie du 24/10 17:52 : un attack-move à `(74.1, 46.1)`, soit **8.5
+unités**, déclenche l'aggro ; la vague vient au contact et les 15 kills sont
+possibles. C'est un défaut du scénario retail (le marqueur est mal placé pour
+une IA native passive), pas du serveur : rien n'est forcé côté FrontEmu.
 
-FrontEmu réécrit maintenant les `create_entity` de la vague, **en mode 3
-(tuto 1) et en mode 100 (tuto 2) uniquement** :
+**Correctif optionnel `--ftue-wave-fix`.** Pour les tests automatisés (pas de
+souris pour viser `(74.1, 46.1)`), FrontEmu sait replacer la vague dans le
+cercle : les `create_entity` de l'armée 1 dont la position est
+`Team_0_Choke` sont déplacés à **5 unités** du centre au tuto 1 et **9.5** au
+tuto 2 (l'armée du joueur occupe le centre), en direction du choke. Le drapeau
+est **désactivé par défaut** : le comportement retail (vague à
+`(74.55, 54.66)`, joueur libre de son attaque) reste intact.
+`test_ftue_vague_dans_le_cercle` verrouille les deux modes, l'armée 1
+uniquement, et l'intégrité de la base ennemie du tuto 2 (`-92.4, -72.1` et
+`-87.09, -65.56`). Utilisation :
 
-| Didacticiel | Types déplacés | Unités | Distance au centre |
-| --- | --- | --- | --- |
-| Tuto 1 (mode 3) | `entity_type: 2` | 15 Wasps | 5.0 |
-| Tuto 2 (mode 100) | `entity_type: 75` et `76` | 5 Crabs + 5 Ballistas | 9.5 |
-
-Seules les unités de l'**armée 1** créées à `Team_0_Choke` sont concernées.
-Elles sont placées en direction du choke, dans le cercle (rayon 10) : à
-`(72.03, 48.61)` (5 unités du centre) au tuto 1, et à `(73.76, 52.77)`
-(9.5 unités du centre) au tuto 2. L'ordre d'attaque au centre les engage, et
-leur origine de retour (`idleTimeBeforeReturningToOrigin` = 2 s) reste elle
-aussi dans le cercle. Elles continuent de poursuivre l'unité qui les attaque
-(aggro normale) puis reviennent à cette origine ; le clic de contournement à
-8.5 unités n'est plus nécessaire.
-
-La distance de 9.5 au tuto 2 est volontaire : l'armée du joueur occupe tout
-le cercle, et une vague placée à 5 unités du centre apparaît **dans** sa
-formation. Mesure du 26/10 01:33 : la vague était bien réécrite à
-`(72.03, 48.61)`, mais le joueur, déjà au centre avec une trentaine d'unités,
-ne l'a pas vue et ne l'a pas combattue ; `2_7_KillEnemyUnits` a continué à
-boucler en `DependencyFailed` (la manche a été gagnée à 01:42:09 par la
-destruction de la base ennemie, pas par cet objectif). À 9.5 unités du
-centre, la vague est sur le bord intérieur du cercle, visible hors de la
-formation, et **9.5 < `minEntityAgroRange` (10)** : elle aggro l'armée
-immobile au centre et vient au contact.
-
-Au tuto 2, les **110 unités de la base ennemie** (100 Hunters type 74 à
-`(-92.4, -72.1)` et 10 Crabs type 75 à `(-87.09, -65.56)`) sont créées
-ailleurs et ne sont **pas** déplacées : le filtre porte à la fois sur le type
-et sur la position du choke. Mesure du 26/10 01:03-01:07 : la vague
-apparaissait bien à la frame 2624, mais à 11.55 unités du cercle ; le joueur a
-tourné autour du marqueur sans la croiser et `2_7_KillEnemyUnits` a bouclé en
-`DependencyFailed`. Le test `test_ftue_vague_dans_le_cercle` verrouille les
-deux modes, les deux distances et l'intégrité des 110 unités de la base.
-
-Au tuto 1, la mesure du 26/10 00:42-00:53 avait validé la manche
-(`tutorial_01_complete` à 00:53:49), mais la vague quittait le cercle en
-poursuivant le dernier Crabe ; d'où le replacement à 5 unités du centre.
+```
+python front_emu.py --ftue --ftue-wave-fix
+```
 
 **Régression du 24/10 05:56.** Le commit `8040886` a retiré le profil en FTUE en
 s'appuyant sur une lecture erronée de `FTUEGame.asset` (mode 3 ne déclare aucun

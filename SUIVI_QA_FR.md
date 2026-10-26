@@ -36,6 +36,24 @@ demarrage retail et note Steam).
 - Note Steam : [`serveur/analysis/STEAM_MATCHMAKING_FR.md`](serveur/analysis/STEAM_MATCHMAKING_FR.md)
   (App ID 480, ticket vide, backend et validation manquants).
 
+### Termine — Steam reel, amis et option FTUE (26/10)
+
+- Proxy relais : `BA_RELAY_STEAM_APPID` (defaut 480) force l'App ID uniquement
+  pendant `SteamAPI_Init`/`InitSafe`; le code manage garde 2820350 pour le
+  filtre « joue a Battle Aces ». DLL reconstruite et installee.
+- Lancement direct de `Battle Aces.exe` (sans SmartSteamLoader) :
+  `Steam Initialized!`, `ilego37` / `76561198090297144`, pays FR, **ticket
+  Valve reel de 234 octets** dans `front_emu.log`, login et profil servis.
+- Panneau AMIS : `2 in game / 4 online`; Bob/Carol (relais) + vrais amis Steam
+  (Ovan, sherpounette en ligne, ~20 hors ligne). Le badge FRIENDS vaut 2.
+- Retour SmartSteamLoader : identite SSE `76561200028960933`, ticket 0,
+  login OK; le proxy continue de fusionner les amis du relais. Chemin LAN/SSE
+  non regressionne.
+- FrontEmu : la reecriture de la vague FTUE redevient une option explicite
+  `--ftue-wave-fix` (defaut desactive, comportement retail intact), avec
+  `test_ftue_vague_dans_le_cercle` restaure et la doc mise a jour.
+- Detail : [`serveur/analysis/STEAM_TEST_REEL_20261026_FR.md`](serveur/analysis/STEAM_TEST_REEL_20261026_FR.md).
+
 ### En cours / blocages connus (26/10)
 
 - Demarrage retail complet : `RGameInit.MoveNext` contient encore des

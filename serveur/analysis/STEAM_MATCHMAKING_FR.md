@@ -29,12 +29,22 @@ point 3. Le point 1 est en attente de Steam (licence beta en pause).
 - Le client sait demander un ticket Steam ; sous SmartSteamEmu / App ID 480
   la demande echoue (`SteamLoginAsync: Failed to Get Authentication ticket
   from Steam!`) et le login continue avec un ticket vide.
+- **Depuis le 26/10, hors SmartSteamEmu**, le client lance directement avec le
+  proxy relais (`steam_api64.dll`) obtient une identite et un **ticket Steam
+  reels** (234 octets pour `ilego37`, App ID 480 force uniquement a
+  `SteamAPI_Init`) et affiche la liste d'amis native fusionnee Steam + relais
+  (`2 in game / 4 online`). Voir
+  [`STEAM_TEST_REEL_20261026_FR.md`](STEAM_TEST_REEL_20261026_FR.md).
 
 ## Pourquoi l'App ID 480 ne suffit pas
 
 - 480 identifie **Spacewar**, pas Battle Aces. Un ticket emis pour 480 ne
   prouve pas la possession du jeu et ne sera pas accepte comme ticket Battle
   Aces par un backend officiel.
+- Le ticket 480 est neanmoins un **vrai ticket Valve** (signe, 234 octets) :
+  il suffit pour un serveur prive qui accepte ce jeu de test, et il permet de
+  valider toute la chaine login/profil/amis. Il ne suffit pas pour une partie
+  officielle Battle Aces.
 - SmartSteamEmu simule l'API Steam : il ne contacte pas les serveurs Steam et
   ne delivre pas de vrai ticket. Il permet de tester l'integration, pas une
   authentification reelle.

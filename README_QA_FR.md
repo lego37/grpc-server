@@ -431,6 +431,16 @@ de preuve pour Battle Aces.
 Conclusion détaillée, limites et plan de test après réception du nouvel App ID :
 [`serveur/analysis/STEAM_MATCHMAKING_FR.md`](serveur/analysis/STEAM_MATCHMAKING_FR.md).
 
+**Mise à jour du 26/10 : le login Steam réel fonctionne hors SmartSteamEmu.**
+Avec le proxy relais installé et `Battle Aces.exe` lancé directement
+(`-frontoverride 127.0.0.1:10148`), le proxy force `SteamAppId=480` uniquement
+pendant `SteamAPI_Init` : le client obtient l'identité `ilego37`
+(`76561198090297144`), un **ticket Valve réel de 234 octets**, et le panneau
+AMIS affiche la liste native fusionnée Steam + relais (`2 in game / 4 online`).
+Le lancement par `SmartSteamLoader_x64.exe` reste inchangé (identité SSE
+`76561200028960933`, ticket 0). Détail, preuves et procédure :
+[`serveur/analysis/STEAM_TEST_REEL_20261026_FR.md`](serveur/analysis/STEAM_TEST_REEL_20261026_FR.md).
+
 ---
 
 ## 5. Unity 6 — préparation de la migration

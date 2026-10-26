@@ -94,22 +94,17 @@ AI_PROFILE_FTUE = 1
 # a 11.55 unites du centre du cercle jaune des objectifs de choke
 # (MyChoke_AttackTarget, rayon 10) : un attack-move au centre s'arrete 1.55
 # unite hors du rayon d'aggro (minEntityAgroRange = 10), la vague ne vient
-# jamais au contact et l'objectif de kills boucle en DependencyFailed. On
-# replace les create_entity de la vague a 5 unites du centre, en direction du
-# choke : la vague est dans le cercle, l'attaque du centre l'engage, et son
-# origine de retour (idleTimeBeforeReturningToOrigin = 2 s) reste dans le
-# cercle. Le tuto 1 cree 15 Wasps (type 2) ; le tuto 2 cree 5 Crabs (type 75)
-# et 5 Ballistas (type 76). Les 110 unites de la base ennemie du tuto 2 sont
-# ailleurs et ne doivent pas bouger.
+# jamais au contact et l'objectif de kills boucle en DependencyFailed.
+# Correctif OPTIONNEL (--ftue-wave-fix) : on replace les create_entity de la
+# vague a 5 unites du centre (tuto 1) ou 9.5 (tuto 2, l'armee du joueur occupe
+# le centre), en direction du choke : la vague est dans le cercle, l'attaque du
+# centre l'engage, et son origine de retour (idleTimeBeforeReturningToOrigin =
+# 2 s) reste dans le cercle. Le tuto 1 cree 15 Wasps (type 2) ; le tuto 2 cree
+# 5 Crabs (type 75) et 5 Ballistas (type 76). Desactive par defaut : sur un
+# client retail correctement scripte, le deplacement n'est pas necessaire.
 FIXED_POINT = 1 << 32
 FTUE_WAVE_TARGET = (70.10, 44.00)       # centre du cercle (rayon 10)
 FTUE_WAVE_SPAWN = (74.55, 54.66)        # Team_0_Choke
-# Distance au centre apres correction, par mode. Le tuto 1 a une petite
-# armee : 5 unites suffisent. Au tuto 2, l'armee du joueur occupe tout le
-# cercle ; une vague a 5 unites du centre apparait dans la formation (spawn
-# bloque ou invisible). On la place a 9.5, juste dans le bord du cercle :
-# elle est visible, et 9.5 < minEntityAgroRange (10) donc elle aggro
-# l'armee du joueur au centre.
 FTUE_WAVE_INSIDE = {3: 5.0, 100: 9.5}
 FTUE_WAVE_TYPES = {3: (2,), 100: (75, 76)}   # mode -> types de la vague
 
@@ -243,6 +238,11 @@ class Cfg:
         # Drapeaux FTUE du GlobalConfig servi. None = automatique : actives
         # pour les modes FTUE_MODES (cf. FTUE_MODES).
         self.ftue_flags = None
+        # Correctif optionnel des vagues scriptees des didacticiels : replace
+        # les create_entity de la vague a Team_0_Choke dans le cercle de
+        # l'objectif (cf. FTUE_WAVE_TARGET). Desactive par defaut ; le jeu
+        # retail n'en a pas besoin. --ftue-wave-fix l'active.
+        self.ftue_wave_fix = False
         # Source des valeurs de GlobalConfig pour les modes FTUE (3 et 100) :
         #   "playable" = valeurs d'une partie retail jouable (defaut) :
         #                400/400 ressources, 600 s (10:00)
@@ -3575,11 +3575,12 @@ def rewrite_ftue_wave(pi, game_mode):
     la vague est visible, l'attaque du centre l'engage, et son origine de
     retour (2 s d'inactivite) reste dans le cercle.
 
-    Le tuto 1 (mode 3) utilise des Wasps type 2 ; le tuto 2 (mode 100)
-    utilise 5 Crabs type 75 et 5 Ballistas type 76. Ne touche que l'armee 1
-    et la position du choke : les 110 unites de la base ennemie du tuto 2
-    (-92.4, -72.1 et -87.09, -65.56) restent intactes. Retourne le nombre
-    d'actions modifiees.
+    Correctif optionnel (--ftue-wave-fix), desactive par defaut : le client
+    retail n'en a pas besoin. Le tuto 1 (mode 3) utilise des Wasps type 2 ;
+    le tuto 2 (mode 100) utilise 5 Crabs type 75 et 5 Ballistas type 76. Ne
+    touche que l'armee 1 et la position du choke : les 110 unites de la base
+    ennemie du tuto 2 (-92.4, -72.1 et -87.09, -65.56) restent intactes.
+    Retourne le nombre d'actions modifiees.
     """
     types = FTUE_WAVE_TYPES.get(game_mode)
     inside = FTUE_WAVE_INSIDE.get(game_mode)
@@ -3725,14 +3726,15 @@ def process_game(msg, s):
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
         pi = msg.player_input
-        # Les scripts de didacticiel creent leur vague hors du cercle de
-        # l'objectif : on la replace dans le cercle avant de la diffuser
-        # (modes 3 et 100 uniquement).
-        try:
-            mode = CFG.game_data.game_config.game_mode
-        except Exception:
-            mode = 0
-        rewrite_ftue_wave(pi, mode)
+        # Correctif optionnel : la vague du didacticiel doit etre dans le
+        # cercle de l'objectif pour que l'attaque du centre l'engage (modes 3
+        # et 100 uniquement, cf. rewrite_ftue_wave).
+        if CFG.ftue_wave_fix:
+            try:
+                mode = CFG.game_data.game_config.game_mode
+            except Exception:
+                mode = 0
+            rewrite_ftue_wave(pi, mode)
         for a in pi.actions:
             c = mk("game_pb.InputAction")
             c.CopyFrom(a)
@@ -3998,6 +4000,13 @@ def main():
                          "(3600 s, et 0/0 pour le didacticiel 1). 'template' "
                          "garde le GlobalConfig du replay temoin (ancien "
                          "comportement).")
+    ap.add_argument("--ftue-wave-fix", dest="ftue_wave_fix",
+                    action="store_true", default=False,
+                    help="replace la vague scriptee des didacticiels (modes 3 "
+                         "et 100) dans le cercle de l'objectif, a Team_0_Choke "
+                         "vers MyChoke_AttackTarget. Desactive par defaut : "
+                         "correctif de l'objectif de kills bloquant en "
+                         "DependencyFailed (11.55 unites > aggro 10).")
     ap.add_argument("--feature-flags", type=lambda s: int(s, 0), default=0,
                     help="common_pb.FeatureUnlockBit servis dans "
                          "AccountData.feature_flags (bitmask, accepte 0x..). "
@@ -4088,6 +4097,7 @@ def main():
     CFG.free_units = a.free_units
     CFG.ftue_flags = a.ftue_flags
     CFG.ftue_data = a.ftue_data
+    CFG.ftue_wave_fix = a.ftue_wave_fix
     CFG.feature_flags = a.feature_flags
     CFG.pg_wins = a.pg_wins
     CFG.pg_items = a.pg_items
