@@ -20,8 +20,8 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 | `front_emu.log` | **journal de toutes les conversations** (ce que le client envoie/reçoit) |
 | `frida_hooks.js` + `ba_trace.mjs` | trace client (`frida_trace.log`) : protocole, VIS, IA |
 | `frida_asm.js` + `ba_trace_asm.mjs` + `asm_hooks.json` | trace assembleur (`frida_asm.log`) : appels horodatés à la ms |
-| `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (patch Frida, voir « Replays ») |
-| `replay_patch.mjs` | patch Frida du replay (exécuté **depuis le dépôt**, chemins relatifs) |
+| `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (délégué au lanceur unifié, voir « Replays ») |
+| `replay_patch.mjs` | patch Frida du replay : entrée smoke test + vitesse 1× (exécuté **depuis le dépôt**, chemins relatifs) |
 | `analysis\ba_exc.js` + `analysis\frida_run.mjs` | trace des **exceptions** (`frida_exc.log`) : type, message, pile managed + pile native. Lancement : `node analysis\frida_run.mjs analysis\ba_exc.js` |
 | `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `rclick X Y`, `drag X1 Y1 X2 Y2`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
 | `analysis\resolve.py` | RVA → méthode (symbole le plus proche dans `names_index.tsv`) |
@@ -34,6 +34,31 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 ```bat
 E:\Battle Aces (Beta)\work\serveur\frontemu\lancer_frontemu.bat
 ```
+
+### Lanceur unifie (recommande)
+
+```bat
+serveur\frontemu\lancer_battle_aces.bat
+serveur\frontemu\lancer_battle_aces.bat -Replay dernier
+serveur\frontemu\lancer_battle_aces.bat -Stop
+```
+
+Le lanceur fait, dans l'ordre :
+
+1. verifie que Steam tourne et **repare**
+   `HKCU\Software\Valve\Steam\ActiveProcess` si SmartSteamEmu y a laisse ses
+   DLL (sauvegarde dans `%TEMP%\steam_activeprocess_backup_*.txt`) ;
+2. verifie le proxy relais et la vraie `steam_api64_o.dll` signee Valve ;
+3. demarre FrontEmu sur `10148` s'il n'ecoute pas deja (journal
+   `front_emu.log`, options `--feature-flags 15`) ;
+4. lance `Battle Aces.exe` en direct avec
+   `-frontoverride 127.0.0.1:10148 -logFile %TEMP%\ba_retail.log`
+   (jamais SmartSteamLoader) ;
+5. `-Stop` ferme le client et FrontEmu **seulement s'il l'a demarre**.
+
+Le detail du piege SmartSteamEmu et la preuve du ticket Valve sont dans
+[`../analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md`](../analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md).
+`-ServeurSeul` lance uniquement le serveur.
 
 Le serveur écoute sur `0.0.0.0:10148` (l'adresse que le jeu attend déjà d'après
 `frontconfig-client.toml`).
@@ -1477,17 +1502,29 @@ qui répond, `Update` sort avant (`[this+0x20] == 0`) et rien ne se passe —
 c'est pour ça qu'un premier essai de patch « sans serveur » semblait sans
 effet.
 
-`RGameReplaySmokeTestState.TransitionIn` (`0x183DF4BD0`) fait ensuite :
+`RGameReplaySmokeTestState.TransitionIn` (`0x183DF4BD0`) lance la coroutine
+`RGameSingleton.RunSmokeTestReplayUpdate`, qui fait :
 
 ```
 Path.Combine(Application.streamingAssetsPath, "SmokeTestReplay") + "*.rep"
 -> "Starting replay smoke test number of files: {0}"
--> Replay.LoadFromStream(FileStream) ; set_PlaybackSpeed(1.0) ; Play ; Seek
+-> Replay.LoadFromStream(FileStream)
+-> vitesse = ProfilingOutput ? 1.0f : 16.0f
+-> set_PlaybackSpeed(vitesse) ; Play(vitesse) ; Seek
 -> "Load replay: ..." puis "Completed replay: ..." puis Application.Quit(2)
 ```
 
-Vitesse vérifiée : constante `1.0` (f32 à `RVA 0x64E44C8`), donc lecture en
-temps réel (12289 frames ≈ 3 min 20 à 60 Hz).
+Le smoke test est **conçu pour aller vite** : la variable
+`VariableRegister.ProfilingOutput` (offset `0x2B0`) vaut `false` par défaut,
+donc le jeu choisit la constante `16.0f` (`RVA 0x64E4A90`, `00 00 80 41`).
+La constante `1.0f` est à `RVA 0x64E44C8` (`00 00 80 3F`). Le saut qui
+choisit entre les deux est à `0x183DF92A7` (`74 05`). C'est la cause du
+lecteur à ×16 observé le 26/10.
+
+`replay_patch.mjs` neutralise ce saut (`90 90`) : le replay démarre donc à
+**1×**, tout en laissant les boutons de vitesse de l'interface
+(`UIInGameReplayController`) utilisables ensuite. Détail et preuves :
+[`../analysis/REPLAY_VITESSE_FR.md`](../analysis/REPLAY_VITESSE_FR.md).
 
 ### 3. Procédure qui marche (patch Frida + dossier)
 
@@ -1497,30 +1534,46 @@ work\frontemu\lancer_replay.bat
 work\frontemu\lancer_replay.bat "C:\...\AutoSaveReplays\mon.rep"
 ```
 
-Ce que fait `replay_launch.py` :
+Ce que fait le lanceur (`lancer_replay.bat` -> `lancer_battle_aces.ps1 -Replay`) :
 
 1. copie le `.rep` (argument, sinon le plus récent de `AutoSaveReplays`) dans
    `Battle Aces_Data\StreamingAssets\SmokeTestReplay\` (le dossier est vidé de
    ses `.rep` avant) ;
-2. remet `Target`/`StartIn`/`SteamClientPath*` de `SmartSteamEmu.ini` sur le
-   dossier courant (l'ini livré pointait vers un ancien `D:\`) ;
-3. lance `SmartSteamLoader_x64.exe` ;
+2. repare le registre Steam et demarre FrontEmu si besoin (voir « Lanceur
+   unifie ») ;
+3. lance `Battle Aces.exe` en direct, sans SmartSteamLoader ;
 4. lance `replay_patch.mjs` (Frida, attache le processus ~2 s après le départ)
-   qui patche 6 octets :
+   qui applique deux patchs, avec vérification des octets d'origine :
 
 ```
 0x183DEC8F6   0F 85 24 03 00 00   jne 0x183DECC20
       devient E9 25 03 00 00 90   jmp 0x183DECC20 ; nop
+
+0x183DF92A7   74 05               je 0x183DF92AE (choix de 16.0f)
+      devient 90 90               nop nop -> chemin 1.0f
 ```
 
-Le patch force la branche « ReplaySmokeTest » : le jeu charge tous les `.rep`
-du dossier, les joue avec la caméra spectateur, puis se ferme à la fin
-(`Application.Quit`). Captures d'écran du 20/10 : le match se rejoue bien
-(score, timer, unités, spectateur).
+Le premier patch force la branche « ReplaySmokeTest » : le jeu charge tous les
+`.rep` du dossier, les joue avec la caméra spectateur, puis se ferme à la fin
+(`Application.Quit`). Le second force la vitesse de départ à 1×.
+
+Revalidation du 26/10/2026 avec le vrai Steam : le replay de la partie 1v1
+solo (`ilego37-vs-Robot...15.06.36.rep`) est relu par ce chemin. Journal
+`%TEMP%\ba_retail_replay.log` : `Starting replay smoke test number of files:
+1`, `Load replay: ...`, `Completed replay: ...`, puis fermeture automatique
+du client. La barre de replay affiche **1x** ; l'horloge de partie passe de
+`09:56` à `08:16` en 100 secondes réelles, et le replay de 12 289 frames
+(≈ 3 min 20 à 60 Hz) se termine après ~3 min 20 de lecture. Il n'y a donc
+plus d'accélération ×16.
+
+`replay_launch.py` ne fait plus que déléguer au lanceur unifié ; l'ancien
+chemin SmartSteamLoader est supprimé (il detournait le registre Steam).
 
 Remarques :
 
-- l'adresse est propre au build **37822** ; à re-vérifier après mise à jour ;
+- les adresses sont propres au build **37822** ; à re-vérifier après mise à
+  jour. `replay_patch.mjs` vérifie les octets avant d'écrire et échoue
+  proprement si le build a changé ;
 - le patch est en mémoire seulement (rien n'est écrit dans le jeu) ;
 - plusieurs `.rep` dans `SmokeTestReplay\` = lus à la suite ;
 - le mode `RGameReplayFileState` (`ReplayFiles`) n'est pas utilisé : impossible

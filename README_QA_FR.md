@@ -5,9 +5,9 @@
 > ce document suit l'avancement de la passe QA (démarrage, menus, parties
 > personnalisées, App ID, Unity 6).
 
-Date de la passe : **21/10/2026**. Environnement : client build **37822**
-(Unity 2022.3.40f1), FrontEmu sur `127.0.0.1:10148`, SmartSteamEmu App ID
-**480**.
+Date de la passe : **21/10/2026** (revalidation 26/10/2026). Environnement :
+client build **37822** (Unity 2022.3.40f1), FrontEmu sur `127.0.0.1:10148`,
+vrai Steam via proxy relais (App ID de test **480**).
 
 ---
 
@@ -385,7 +385,28 @@ Reste à faire :
 
 ## 4. App ID Steam
 
-État actuel :
+### 4.0 Lanceur actuel et identite reelle (26/10/2026)
+
+Le lancement de reference est `serveur/frontemu/lancer_battle_aces.bat` :
+
+1. il verifie que Steam tourne et **repare**
+   `HKCU\Software\Valve\Steam\ActiveProcess` si SmartSteamEmu y a laisse
+   `SteamClientDll(64)` (sauvegarde dans
+   `%TEMP%\steam_activeprocess_backup_*.txt`) ;
+2. il verifie le proxy relais et la vraie `steam_api64_o.dll` signee Valve ;
+3. il demarre FrontEmu sur `10148` si besoin ;
+4. il lance `Battle Aces.exe` en direct avec `-frontoverride`
+   (jamais SmartSteamLoader).
+
+Identite obtenue : `ilego37` / `76561198090297144`, ticket Valve de
+**234 octets**. Detail du piege et preuves :
+[`serveur/analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md`](serveur/analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md).
+`lancer_battle_aces.bat -Stop` ferme le client et le serveur s'il l'a demarre.
+
+Le reste de cette section decrit l'ancien montage SmartSteamEmu : il est
+conserve comme historique et ne doit plus servir au client retail.
+
+État actuel (historique SmartSteamEmu) :
 
 - `SmartSteamEmu/SmartSteamEmu.ini` : `AppId = 480`,
   `SteamIdGeneration = GenerateRandom`, `Personality = AccountName`,
@@ -437,9 +458,24 @@ Avec le proxy relais installé et `Battle Aces.exe` lancé directement
 pendant `SteamAPI_Init` : le client obtient l'identité `ilego37`
 (`76561198090297144`), un **ticket Valve réel de 234 octets**, et le panneau
 AMIS affiche la liste native fusionnée Steam + relais (`2 in game / 4 online`).
-Le lancement par `SmartSteamLoader_x64.exe` reste inchangé (identité SSE
-`76561200028960933`, ticket 0). Détail, preuves et procédure :
+Le lancement par `SmartSteamLoader_x64.exe` (chemin historique, à ne plus
+utiliser) donne l'identité SSE `76561200028960933` et un ticket nul. Détail,
+preuves et procédure :
 [`serveur/analysis/STEAM_TEST_REEL_20261026_FR.md`](serveur/analysis/STEAM_TEST_REEL_20261026_FR.md).
+
+Validation du 26/10 après-midi, avec le lanceur unifié :
+
+- matchmaking **1v1 solo** : clic 1v1 → `matchmaking_game_found` →
+  `join_game` → carte `RGame1v1` / Platform 17 contre un bot FrontEmu
+  (`Robot d'entrainement`, profil 6) ; partie quittée proprement ;
+- replay généré (`ilego37-vs-Robot...15.06.36.rep`) puis relu par
+  `lancer_replay.bat` : `Starting replay smoke test`, `Load replay`,
+  `Completed replay`, fermeture automatique. Le lecteur démarrait en ×16
+  (choix interne du smoke test : `ProfilingOutput ? 1.0f : 16.0f`) ;
+  `replay_patch.mjs` force maintenant le chemin `1.0f` (`0x183DF92A7`,
+  `74 05` → `90 90`). Vérifié à l'écran : barre **1x**, horloge `09:56` →
+  `08:16` en 100 s réelles, fin du replay après ~3 min 20. Détail :
+  [`serveur/analysis/REPLAY_VITESSE_FR.md`](serveur/analysis/REPLAY_VITESSE_FR.md).
 
 ---
 

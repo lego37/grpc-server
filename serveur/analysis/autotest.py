@@ -23,6 +23,10 @@ Variantes RELATIVES a la fenetre du jeu (fractions 0..1 du client) :
     python autotest.py wcrop out.png 0.02 0.87 0.09 0.97 4
                                                 zoom d'une zone (fractions)
 
+Signature exacte de `wcrop` :
+`wcrop out.png fx1 fy1 fx2 fy2 [zoom]` — les quatre fractions sont les coins
+haut-gauche et bas-droit de la zone (x/1920, y/1080), `zoom` vaut 4 par defaut.
+
 `wcrop` sert a MESURER un bouton : on donne la zone lue sur une capture en
 fractions (x/1920, y/1080), le script recadre l'ecran reel et agrandit. On lit
 ensuite le centre du bouton dans l'image zoomee, et on le passe a `wclick`
@@ -57,6 +61,7 @@ import time
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 user32.SetProcessDPIAware()
 
 MOUSEEVENTF_LEFTDOWN = 0x0002
@@ -127,6 +132,7 @@ def click(x, y, button="left", clicks=1, interval=0.09):
     seul clic : Unity ne voyait jamais le double-clic (utile pour equiper un
     cosmétique, ouvrir un deck...).
     """
+    ensure_focus()                  # le shell/OpenCode reprend le premier plan entre deux commandes
     move(x, y)
     down = MOUSEEVENTF_LEFTDOWN if button == "left" else MOUSEEVENTF_RIGHTDOWN
     up = MOUSEEVENTF_LEFTUP if button == "left" else MOUSEEVENTF_RIGHTUP
@@ -269,7 +275,7 @@ def force_foreground(hwnd):
     if user32.GetForegroundWindow() == hwnd:
         return True
     fg = user32.GetForegroundWindow()
-    cur = user32.GetCurrentThreadId()
+    cur = kernel32.GetCurrentThreadId()
     fg_tid = user32.GetWindowThreadProcessId(fg, None) if fg else 0
     attached = False
     if fg_tid and fg_tid != cur:

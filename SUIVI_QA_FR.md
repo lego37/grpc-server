@@ -6,10 +6,44 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 26/10/2026 (validation LAN, build principal, limites du
-demarrage retail et note Steam).
+Derniere mise a jour : 26/10/2026 (lanceur unifie, vrai Steam, 1v1 solo et
+replay).
 
 ## Etat
+
+### Termine — lanceur unifie, vrai Steam, 1v1 solo et replay (26/10)
+
+- **Cause de l'identite Steam factice trouvee** : SmartSteamEmu laissait dans
+  `HKCU\Software\Valve\Steam\ActiveProcess` des chemins vers
+  `SmartSteamEmu.dll` / `SmartSteamEmu64.dll`. Meme la vraie
+  `steam_api64_o.dll` de Valve renvoyait alors `76561200028960933` /
+  `lego37`, sans ticket. Remise des DLL Valve : `76561198090297144` /
+  `ilego37`, ticket FrontEmu de **234 octets**. Detail et correctif :
+  [`serveur/analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md`](serveur/analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md).
+- **Lanceur unique** `serveur/frontemu/lancer_battle_aces.bat` (+ `.ps1`) :
+  verification/reparation du registre (sauvegarde dans
+  `%TEMP%\steam_activeprocess_backup_*.txt`), verification du relais, demarrage
+  de FrontEmu sur 10148 si besoin, lancement direct de `Battle Aces.exe` avec
+  `-frontoverride` (jamais SmartSteamLoader), et `-Stop` pour fermer
+  proprement. Teste a froid : serveur demarre (PID suivi), client connecte,
+  arret des deux.
+- **Matchmaking 1v1 solo valide** : clic 1v1 -> `matchmaking_game_found` ->
+  `join_game` -> carte `RGame1v1` / Platform 17 contre un bot FrontEmu
+  (`Robot d'entrainement`, profil 6). Partie jouee et quittee proprement ;
+  replay genere :
+  `ilego37-vs-Robot d'entrainement-build-37822_2026.10.26-15.06.36.rep`.
+- **Replay revalide et corrige** par `lancer_replay.bat` : `Starting replay
+  smoke test`, `Load replay`, `Completed replay`, fermeture automatique du
+  client. Le lecteur demarrait en ×16 (comportement du smoke test du jeu :
+  `ProfilingOutput ? 1.0f : 16.0f`). `replay_patch.mjs` neutralise desormais
+  ce saut (`0x183DF92A7`, `74 05` -> `90 90`) : la barre affiche **1x** et
+  l'horloge avance en temps reel (100 s de jeu pour 101 s reelles), puis le
+  replay de ~3 min 20 se termine normalement. Detail :
+  [`serveur/analysis/REPLAY_VITESSE_FR.md`](serveur/analysis/REPLAY_VITESSE_FR.md).
+- **Nettoyage relais** : `friends.txt` porte le vrai self
+  `76561198090297144` et ne contient plus Bob/Carol ; ces comptes de test sont
+  conserves dans `relay\state\friends.relais-exemple.txt` pour les essais
+  deux-clients. Le relais reste une solution temporaire.
 
 ### Termine — validation LAN et outillage IL (26/10)
 

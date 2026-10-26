@@ -1,21 +1,22 @@
 @echo off
 rem ============================================================
-rem  Lance un replay Battle Aces (build 37822)
+rem  Joue un replay Battle Aces (build 37822)
 rem
 rem  Usage :  lancer_replay.bat
-rem           lancer_replay.bat "chemin\fichier.rep"
+rem           lancer_replay.bat "C:\...\mon.rep"
 rem
-rem  Prerequis : FrontEmu doit tourner (login obligatoire avant que le
-rem  jeu n'evalue les variables de replay).
+rem  Ce fichier ne passe PLUS par SmartSteamLoader : il delegue au
+rem  lanceur unifie, qui repare le registre Steam, demarre FrontEmu,
+rem  copie le .rep dans StreamingAssets\SmokeTestReplay et applique
+rem  le patch Frida (replay_patch.mjs).
 rem
-rem  Le .rep est copie dans
-rem    Battle Aces_Data\StreamingAssets\SmokeTestReplay\
-rem  le jeu est lance via SmartSteamLoader, puis un petit patch Frida
-rem  force l'etat "RGameReplaySmokeTestState" (les options -replayfiles
-rem  de la ligne de commande sont inertes dans ce build).
+rem  Sans argument : le replay le plus recent de AutoSaveReplays.
 rem ============================================================
+setlocal
 cd /d "%~dp0"
-set PY=C:\Users\lego37\AppData\Local\Programs\Python\Python311\python.exe
-"%PY%" replay_launch.py %*
+set "REP=%~1"
+if "%REP%"=="" set "REP=dernier"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0lancer_battle_aces.ps1" -Replay "%REP%"
 echo.
-pause
+if errorlevel 1 pause
+endlocal
