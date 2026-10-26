@@ -419,6 +419,18 @@ Procédure pour le nouvel App ID (à appliquer quand Steam l'aura attribué) :
 
 Le passage à 480 est donc déjà effectif ; le reste est de la configuration.
 
+### 4.1 Partie Steam réelle : évaluation (26/10/2026)
+
+Une vraie partie Steam ne dépend pas seulement de l'App ID : il faut aussi le
+backend front officiel (matchmaking, salons, allocation d'un serveur de
+partie) et la validation serveur du ticket `AuthenticateUserTicket`. FrontEmu
+accepte aujourd'hui un ticket vide (`bypass_steam_auth = true`) et apparie les
+clients localement ; l'App ID 480 est celui de Spacewar et ne peut pas servir
+de preuve pour Battle Aces.
+
+Conclusion détaillée, limites et plan de test après réception du nouvel App ID :
+[`serveur/analysis/STEAM_MATCHMAKING_FR.md`](serveur/analysis/STEAM_MATCHMAKING_FR.md).
+
 ---
 
 ## 5. Unity 6 — préparation de la migration

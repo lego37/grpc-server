@@ -152,6 +152,41 @@ corréler les quatre au même horodatage.
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
 l'en-tête PE (ne pas coder `0x180000000` en dur) et accepte les VA du JSON.
 
+### `asm_tool` - inspecter et réparer les DLL récupérées (Cecil)
+
+`serveur/analysis/asm_tool` est un petit outil .NET (Mono.Cecil) pour les DLL
+managées du build récupéré. Il ne remplace pas Cpp2IL : il sert à **prouver**
+et **corriger** une méthode précise après une `InvalidProgramException`.
+
+```powershell
+dotnet build serveur\analysis\asm_tool\asm_tool.csproj -c Release
+$tool = 'serveur\analysis\asm_tool\bin\Release\net10.0\asm_tool.dll'
+dotnet $tool inventory <dossier-ou-dll> [out.tsv]
+dotnet $tool dump <dll> <type-complet> <méthode>
+dotnet $tool refs <dll>
+dotnet $tool fix-access <entrée> <sortie>
+```
+
+Commandes de réparation (toujours sur une **copie** ou après sauvegarde) :
+
+| Commande | Effet |
+| --- | --- |
+| `fix-fields` | rend publics des champs (attention : un balayage large corrompt `globalgamemanagers.assets`) |
+| `fix-access` | champs/méthodes ciblés, y compris `mscorlib`/`System.*`/`Unity.*` via allowlists |
+| `fix-null` | corrige les comparaisons `0`/`null` sur une référence (`ldnull`, `cgt.un`) |
+| `fix-current` | remplace les appels `get_CurrentNoFlow` par `get_Current` |
+| `set-local <dll> <type> <méthode> <index[,index]> <type>` | change le type d'un local (accepte les types du module et les génériques déjà référencés) |
+| `stub <dll> <type> <méthode>` | remplace le corps par `ret` (pour isoler un blocage) |
+| `retarget-ctor` | redirige un `newobj` de base abstraite vers le constructeur concret |
+| `fix-singleton` | réécrit `get_Instance` en singleton simple |
+| `nop-range <dll> <type> <méthode> <début> <fin>` | met à `nop` une plage d'offsets IL (hex) |
+| `fix-await-resets` | corrige `ldc.i4.0; stfld` sur un champ struct et `ldc.i8 -1; stfld int32` |
+| `fix-await-blocks` | remplace les faux blocs `NoteDecompilerIssue` autour d'un `await` par `awaiter.GetResult()` |
+
+Les offsets changent après chaque `nop`/insertion : reprendre le `dump` après
+chaque passe. Conserver les DLL d'origine dans `MainProjectBuild2_Managed_backup`
+et les sauvegardes ponctuelles dans `uint32_test/`.
+
 ## 5. Frida
 
 Les **agents** JS sont dans le dépôt :

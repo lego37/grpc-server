@@ -6,9 +6,50 @@ GitHub sans dependre de la session OpenCode. Le detail des tests reste dans
 etapes.
 
 Branche de travail : `dev` (merge sur `main` au retour).
-Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome).
+Derniere mise a jour : 26/10/2026 (validation LAN, build principal, limites du
+demarrage retail et note Steam).
 
 ## Etat
+
+### Termine — validation LAN et outillage IL (26/10)
+
+- Suites FrontEmu revalidees : `test_patches.py`, `smoke_lan.py`,
+  `smoke_lobby_actions.py` et `smoke_lobby_capacity.py` passent (exit 0).
+- Client LAN autonome revalide en 1v1 reel : `QA_Host/3111` +
+  `QA_Guest/3112` -> `GameReadyToStart` -> `GAME CREATED lan-game-1
+  127.0.0.1:10148 mode=Mode1V1` chez les deux clients.
+- Projet principal : UGUI/TMP remplaces par les packages officiels
+  (`com.unity.ugui` 1.0.0, `com.unity.textmeshpro` 3.0.6) ; build player
+  `MainProjectBuild2` genere (7,1 Go, ~1 min 10 s). Les fichiers de donnees
+  sont valides et les DLL natives/configs sont copiees depuis build1.
+- Outil `serveur/analysis/asm_tool` etendu : `set-local`, `stub`,
+  `retarget-ctor`, `fix-singleton`, `nop-range`, `fix-await-resets`,
+  `fix-await-blocks`, en plus de `inventory`, `dump`, `refs`, `fix-access`,
+  `fix-fields`, `fix-null`, `fix-current`.
+- Reparations IL du demarrage retail : `System.UInt32Enum` -> `System.UInt32`,
+  singletons de config, constructeurs des loaders TOML, exposition de champs
+  et methodes cibles, `RGameConfig.Init` passe, `VariableRegister.LoadInternal`
+  et `RGameLocalUserConfigTomlLoader.RegisterReaderWriter` stubs.
+- `RGameInit/<Start>d__20.MoveNext` progresse (locals d'await, blocs
+  `GetResult`, resets d'awaiter) mais reste bloque par des artefacts de
+  decompilation native (`this + offset` utilises comme champs).
+- Note Steam : [`serveur/analysis/STEAM_MATCHMAKING_FR.md`](serveur/analysis/STEAM_MATCHMAKING_FR.md)
+  (App ID 480, ticket vide, backend et validation manquants).
+
+### En cours / blocages connus (26/10)
+
+- Demarrage retail complet : `RGameInit.MoveNext` contient encore des
+  sequences pointeur/offset non reconstruites ; Doozy UI a aussi de l'IL
+  invalide (`ConverterRegistry.AddConverter`, `UIView.Awake`,
+  `UIContainer.OnDisable`, `FlowController.Awake`, etc.). Le client IMGUI
+  `LanTestClient` reste la voie supportee.
+- Les DLL patchees de test sont dans `MainProjectBuild2_Managed` ; la
+  sauvegarde propre est `MainProjectBuild2_Managed_backup`.
+- Ne pas relancer un `fix-fields` large : il corrompt
+  `globalgamemanagers.assets`.
+- Unity 6 : la migration reste a faire ; `2022.3.76f1` est toujours bloque par
+  la licence (code 198). HDRP n'est pas resolu, le pipeline built-in reste la
+  solution de repli.
 
 ### Termine — client LAN graphique Unity et build autonome (23/10)
 
@@ -234,7 +275,9 @@ Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome)
 3. App ID : la configuration 480 est en place (steam_appid.txt, config.xml,
    SmartSteamEmu.ini/launcher.ini, bypass_steam_auth) ; procedure de bascule
    documentee dans `serveur/frontemu/README_FR.md`. En attente du nouvel ID
-   Steam pour tester le vrai ticket.
+   Steam pour tester le vrai ticket. Une partie Steam officielle demande aussi
+   le backend et la validation du ticket : voir
+   `serveur/analysis/STEAM_MATCHMAKING_FR.md`.
 4. Migration Unity : projet Level2 AssetRipper 2.0 valide dans
    `unity\ripped_2026_2_0_0_level2\ExportedProject` (2022.3.40f1, 8 scenes,
    0 script manquant) ; copier vers Unity 6000.6.7f1 et revalider. 2022.3.76f1
@@ -244,6 +287,10 @@ Derniere mise a jour : 23/10/2026 (client LAN graphique Unity et build autonome)
    reecrire certaines signatures de tableaux).
 5. Ne rien supprimer des outils existants : les documenter et les archiver
    s'ils ne servent plus.
+6. Demarrage retail : reprendre `RGameInit/<Start>d__20.MoveNext` (artefacts
+   pointeur/offset) puis Doozy UI ; sans cela, garder le client IMGUI comme
+   voie supportee. Ne pas confondre `MainProjectBuild2` (build de test) avec
+   `LanTestBuild` (client LAN valide).
 
 ## Comment reprendre
 

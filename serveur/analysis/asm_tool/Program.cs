@@ -13,7 +13,7 @@ internal static class Program
     {
         if (args.Length == 0)
         {
-            Console.Error.WriteLine("usage: asm_tool inventory <dir-or-dll> [out.tsv] | dump <dll> <full-type-name> <method-name> | refs <dll>");
+            Console.Error.WriteLine("usage: asm_tool <inventory|refs|fix-fields|fix-access|fix-null|fix-current|dump|set-local|stub|retarget-ctor|fix-singleton|nop-range|fix-await-resets|fix-await-blocks> ...");
             return 2;
         }
 
@@ -44,6 +44,24 @@ internal static class Program
                     return 0;
                 case "set-local":
                     SetLocalType(args[1], args[2], args[3], args[4], args[5]);
+                    return 0;
+                case "stub":
+                    StubMethod(args[1], args[2], args[3]);
+                    return 0;
+                case "retarget-ctor":
+                    RetargetConstructor(args[1], args[2], args[3], args[4]);
+                    return 0;
+                case "fix-singleton":
+                    FixSingleton(args[1], args[2]);
+                    return 0;
+                case "nop-range":
+                    NopRange(args[1], args[2], args[3], args[4], args[5]);
+                    return 0;
+                case "fix-await-resets":
+                    FixAwaitResets(args[1], args[2], args[3]);
+                    return 0;
+                case "fix-await-blocks":
+                    FixAwaitBlocks(args[1], args[2], args[3]);
                     return 0;
                 default:
                     Console.Error.WriteLine("unknown command: " + args[0]);
@@ -235,12 +253,25 @@ internal static class Program
         "Uncapped.ExceptionHandler/ExceptionInterceptionLogHandler::_oldLogHandler",
         "System.String::_stringLength",
         "System.Threading.Thread::internal_thread",
+        "System.Threading.InternalThread::state",
+        "Doozy.Runtime.Nody.FlowController::Flow",
+        "System.Runtime.CompilerServices.AsyncVoidMethodBuilder::m_synchronizationContext",
+        "Uncapped.UnitType::_name",
+        "Uncapped.UnitType::_unitDefinition",
+        "UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1::m_InternalOp",
     };
 
     private static readonly HashSet<string> MethodsToExpose = new(StringComparer.Ordinal)
     {
         "Vuplex.WebView.Internal.WebPluginFactory::_addPlugin",
         "System.Collections.Generic.HashSet`1::AddIfNotPresent",
+        "Uncapped.VariableRegister::LoadInternal",
+        "System.Runtime.CompilerServices.AsyncVoidMethodBuilder::NotifySynchronizationContextOfCompletion",
+        "System.Runtime.CompilerServices.TaskAwaiter::HandleNonSuccessAndDebuggerNotification",
+        "Uncapped.AssetMemoryExtension::LoadUnitAsset_Internal",
+        "Uncapped.RGameInit/<>c::<Start>b__20_0",
+        "Uncapped.RGameInit::StartInitializationRecording",
+        "Uncapped.RGameInit::StopInitializationRecording",
     };
 
     private static void FixAccess(string inputDirectory, string outputDirectory)
@@ -253,7 +284,8 @@ internal static class Program
             bool isUnityCore = name == "UnityEngine.CoreModule";
             bool isMscorlib = name == "mscorlib";
             bool isSystemAssembly = name.StartsWith("System.", StringComparison.Ordinal);
-            if (IsFrameworkAssembly(name) && !isUnityCore && !isMscorlib && !isSystemAssembly)
+            bool isUnityAssembly = name.StartsWith("Unity.", StringComparison.Ordinal);
+            if (IsFrameworkAssembly(name) && !isUnityCore && !isMscorlib && !isSystemAssembly && !isUnityAssembly)
             {
                 if (!string.Equals(input, Path.Combine(outputDirectory, Path.GetFileName(input)), StringComparison.OrdinalIgnoreCase))
                     File.Copy(input, Path.Combine(outputDirectory, Path.GetFileName(input)), true);
@@ -270,7 +302,7 @@ internal static class Program
                 foreach (var field in type.Fields)
                 {
                     bool expose;
-                    if (isUnityCore || isMscorlib || isSystemAssembly)
+                    if (isUnityCore || isMscorlib || isSystemAssembly || isUnityAssembly)
                     {
                         expose = InstanceFieldsToExpose.Contains(type.FullName + "::" + field.Name);
                     }
@@ -570,8 +602,22 @@ internal static class Program
         "System.String" => module.TypeSystem.String,
         "System.Object" => module.TypeSystem.Object,
         "System.IntPtr" => module.TypeSystem.IntPtr,
-        _ => throw new ArgumentException("unsupported type: " + typeName),
+        _ => ResolveModuleType(module, typeName),
     };
+
+    private static TypeReference ResolveModuleType(ModuleDefinition module, string typeName)
+    {
+        var existing = module.GetTypeReferences().FirstOrDefault(t => t.FullName == typeName);
+        if (existing != null) return module.ImportReference(existing);
+
+        var local = module.GetType(typeName);
+        if (local != null) return local;
+
+        int split = typeName.LastIndexOf('.');
+        string ns = split < 0 ? string.Empty : typeName.Substring(0, split);
+        string name = split < 0 ? typeName : typeName.Substring(split + 1);
+        return new TypeReference(ns, name, module, module.TypeSystem.CoreLibrary);
+    }
 
     private static void SetLocalType(string path, string typeName, string methodName, string indexes, string newTypeName)
     {
@@ -599,6 +645,337 @@ internal static class Program
                 method.Body.Variables[index].VariableType = type;
                 Console.WriteLine($"local {index} of {method.DeclaringType.FullName}::{method.Name} -> {newTypeName}");
             }
+        }
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static MethodReference MakeGetResult(TypeReference awaiterType, ModuleDefinition module)
+    {
+        TypeReference returnType;
+        if (awaiterType is GenericInstanceType generic && generic.ElementType.FullName == "System.Runtime.CompilerServices.TaskAwaiter`1")
+            returnType = generic.GenericArguments[0];
+        else
+            returnType = module.TypeSystem.Void;
+
+        var reference = new MethodReference("GetResult", returnType, awaiterType)
+        {
+            HasThis = true,
+        };
+        return reference;
+    }
+
+    private static void FixAwaitBlocks(string path, string typeName, string methodName)
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var matches = AllTypes(assembly.MainModule)
+            .Where(t => t.FullName == typeName || t.FullName.EndsWith("." + typeName, StringComparison.Ordinal))
+            .SelectMany(t => t.Methods.Where(m => m.Name == methodName))
+            .ToList();
+        if (matches.Count == 0)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("method not found");
+        }
+
+        int blocks = 0;
+        foreach (var method in matches)
+        {
+            if (!method.HasBody) continue;
+            var body = method.Body;
+            var calls = body.Instructions
+                .Where(i => i.OpCode == OpCodes.Call && i.Operand is MethodReference mr &&
+                            mr.Name == "HandleNonSuccessAndDebuggerNotification")
+                .ToList();
+
+            foreach (var call in calls)
+            {
+                var instructions = body.Instructions;
+                int callIndex = instructions.IndexOf(call);
+                if (callIndex <= 0) continue;
+                var receiver = instructions[callIndex - 1];
+                if (receiver.OpCode != OpCodes.Ldloc || receiver.Operand is not VariableDefinition local) continue;
+
+                int startIndex = -1;
+                for (int i = callIndex - 2; i >= 0 && i >= callIndex - 60; i--)
+                {
+                    var candidate = instructions[i];
+                    if (candidate.OpCode == OpCodes.Ldstr && candidate.Operand is string text &&
+                        text.Contains("Unmanaged memory load", StringComparison.Ordinal))
+                    {
+                        startIndex = i;
+                        break;
+                    }
+                }
+                if (startIndex < 0)
+                {
+                    Console.WriteLine($"no fake block start for call at IL_{call.Offset:x4}");
+                    continue;
+                }
+
+                var awaiterType = local.VariableType;
+                var getResult = MakeGetResult(awaiterType, assembly.MainModule);
+
+                instructions[startIndex].OpCode = OpCodes.Ldloca;
+                instructions[startIndex].Operand = local;
+
+                var callTarget = instructions[startIndex + 1];
+                callTarget.OpCode = OpCodes.Call;
+                callTarget.Operand = getResult;
+
+                for (int i = startIndex + 2; i <= callIndex; i++)
+                {
+                    instructions[i].OpCode = OpCodes.Nop;
+                    instructions[i].Operand = null;
+                }
+
+                if (getResult.ReturnType.MetadataType != MetadataType.Void)
+                {
+                    var pop = Instruction.Create(OpCodes.Pop);
+                    instructions.Insert(callIndex + 1, pop);
+                }
+
+                blocks++;
+            }
+
+            Console.WriteLine($"fixed {blocks} await block(s) in {method.DeclaringType.FullName}::{method.Name}");
+        }
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static void FixAwaitResets(string path, string typeName, string methodName)
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var matches = AllTypes(assembly.MainModule)
+            .Where(t => t.FullName == typeName || t.FullName.EndsWith("." + typeName, StringComparison.Ordinal))
+            .SelectMany(t => t.Methods.Where(m => m.Name == methodName))
+            .ToList();
+        if (matches.Count == 0)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("method not found");
+        }
+
+        int changed = 0;
+        foreach (var method in matches)
+        {
+            if (!method.HasBody) continue;
+            var instructions = method.Body.Instructions;
+            for (int i = 2; i < instructions.Count; i++)
+            {
+                var store = instructions[i];
+                if (store.OpCode != OpCodes.Stfld || store.Operand is not FieldReference field) continue;
+
+                var load = instructions[i - 2];
+                var value = instructions[i - 1];
+                bool isValueType;
+                try
+                {
+                    isValueType = field.FieldType.IsValueType || field.FieldType.Resolve()?.IsValueType == true;
+                }
+                catch
+                {
+                    isValueType = false;
+                }
+
+                bool isZero = value.OpCode == OpCodes.Ldc_I4_0 ||
+                    (value.OpCode == OpCodes.Ldc_I4 && Convert.ToInt32(value.Operand) == 0);
+                if (load.OpCode == OpCodes.Ldarg_0 && isZero && isValueType)
+                {
+                    value.OpCode = OpCodes.Ldflda;
+                    value.Operand = field;
+                    store.OpCode = OpCodes.Initobj;
+                    store.Operand = field.FieldType;
+                    changed++;
+                    continue;
+                }
+
+                if (load.OpCode == OpCodes.Ldarg_0 && value.OpCode == OpCodes.Ldc_I8 &&
+                    field.FieldType.FullName == "System.Int32" && Convert.ToInt64(value.Operand) == 0xFFFFFFFFL)
+                {
+                    value.OpCode = OpCodes.Ldc_I4_M1;
+                    value.Operand = null;
+                    changed++;
+                }
+            }
+            Console.WriteLine($"fixed {changed} reset instruction(s) in {method.DeclaringType.FullName}::{method.Name}");
+        }
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static int ParseOffset(string value)
+    {
+        value = value.Trim();
+        if (value.StartsWith("0x", StringComparison.OrdinalIgnoreCase)) value = value.Substring(2);
+        return Convert.ToInt32(value, 16);
+    }
+
+    private static void NopRange(string path, string typeName, string methodName, string startText, string endText)
+    {
+        int start = ParseOffset(startText);
+        int end = ParseOffset(endText);
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var matches = AllTypes(assembly.MainModule)
+            .Where(t => t.FullName == typeName || t.FullName.EndsWith("." + typeName, StringComparison.Ordinal))
+            .SelectMany(t => t.Methods.Where(m => m.Name == methodName))
+            .ToList();
+        if (matches.Count == 0)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("method not found");
+        }
+
+        int changed = 0;
+        foreach (var method in matches)
+        {
+            if (!method.HasBody) continue;
+            foreach (var instruction in method.Body.Instructions)
+            {
+                if (instruction.Offset < start || instruction.Offset >= end) continue;
+                instruction.OpCode = OpCodes.Nop;
+                instruction.Operand = null;
+                changed++;
+            }
+            Console.WriteLine($"nop {changed} instruction(s) in {method.DeclaringType.FullName}::{method.Name} [{startText},{endText})");
+        }
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static void FixSingleton(string path, string typeName)
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var type = AllTypes(assembly.MainModule)
+            .FirstOrDefault(t => t.FullName == typeName || t.FullName.EndsWith("." + typeName, StringComparison.Ordinal));
+        if (type == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("type not found: " + typeName);
+        }
+
+        var field = type.Fields.FirstOrDefault(f => f.IsStatic && f.FieldType.FullName == type.FullName && f.Name.Contains("Instance", StringComparison.Ordinal))
+                    ?? type.Fields.FirstOrDefault(f => f.IsStatic && f.FieldType.FullName == type.FullName);
+        if (field == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("static instance field not found on " + type.FullName);
+        }
+
+        var ctor = type.Methods.FirstOrDefault(m => m.IsConstructor && !m.IsStatic && m.Parameters.Count == 0);
+        if (ctor == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("parameterless constructor not found on " + type.FullName);
+        }
+
+        var getter = type.Methods.FirstOrDefault(m => m.IsStatic && m.Name == "get_Instance" && m.Parameters.Count == 0);
+        if (getter == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("get_Instance not found on " + type.FullName);
+        }
+
+        var body = new MethodBody(getter)
+        {
+            MaxStackSize = 1,
+            InitLocals = false,
+        };
+        var loadField = Instruction.Create(OpCodes.Ldsfld, field);
+        var branch = Instruction.Create(OpCodes.Brtrue_S, loadField);
+        var create = Instruction.Create(OpCodes.Newobj, ctor);
+        var store = Instruction.Create(OpCodes.Stsfld, field);
+        var returnField = Instruction.Create(OpCodes.Ldsfld, field);
+        var ret = Instruction.Create(OpCodes.Ret);
+        branch.Operand = returnField;
+        body.Instructions.Add(loadField);
+        body.Instructions.Add(branch);
+        body.Instructions.Add(create);
+        body.Instructions.Add(store);
+        body.Instructions.Add(returnField);
+        body.Instructions.Add(ret);
+        getter.Body = body;
+        Console.WriteLine($"singleton {type.FullName}: field={field.Name}, ctor={ctor.Name}");
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static void RetargetConstructor(string path, string callerTypeName, string callerMethodName, string targetTypeName)
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var targetType = AllTypes(assembly.MainModule)
+            .FirstOrDefault(t => t.FullName == targetTypeName || t.FullName.EndsWith("." + targetTypeName, StringComparison.Ordinal));
+        if (targetType == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("target type not found: " + targetTypeName);
+        }
+
+        var targetCtor = targetType.Methods.FirstOrDefault(m => m.IsConstructor && m.Parameters.Count == 0);
+        if (targetCtor == null)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("parameterless constructor not found on " + targetType.FullName);
+        }
+
+        var callers = AllTypes(assembly.MainModule)
+            .Where(t => t.FullName == callerTypeName || t.FullName.EndsWith("." + callerTypeName, StringComparison.Ordinal))
+            .SelectMany(t => t.Methods.Where(m => m.Name == callerMethodName))
+            .ToList();
+        if (callers.Count == 0)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("caller method not found");
+        }
+
+        int changed = 0;
+        foreach (var caller in callers)
+        {
+            if (!caller.HasBody) continue;
+            foreach (var instruction in caller.Body.Instructions)
+            {
+                if (instruction.OpCode != OpCodes.Newobj) continue;
+                if (instruction.Operand is not MethodReference ctor) continue;
+                if (!ctor.DeclaringType.FullName.Contains("RGameConfigTomlLoaderBase", StringComparison.Ordinal)) continue;
+                instruction.Operand = targetCtor;
+                changed++;
+            }
+            Console.WriteLine($"retargeted {changed} constructor(s) in {caller.DeclaringType.FullName}::{caller.Name} -> {targetType.FullName}");
+        }
+
+        WriteAssembly(assembly, path, path);
+    }
+
+    private static void StubMethod(string path, string typeName, string methodName)
+    {
+        string directory = Path.GetDirectoryName(Path.GetFullPath(path))!;
+        var assembly = ReadAssembly(path, directory);
+        var matches = AllTypes(assembly.MainModule)
+            .Where(t => t.FullName == typeName || t.FullName.EndsWith("." + typeName, StringComparison.Ordinal))
+            .SelectMany(t => t.Methods.Where(m => m.Name == methodName))
+            .ToList();
+        if (matches.Count == 0)
+        {
+            DisposeAssembly(assembly);
+            throw new InvalidOperationException("method not found");
+        }
+
+        foreach (var method in matches)
+        {
+            var body = new MethodBody(method)
+            {
+                MaxStackSize = 0,
+                InitLocals = false,
+            };
+            body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+            method.Body = body;
+            Console.WriteLine($"stubbed {method.DeclaringType.FullName}::{method.Name}");
         }
 
         WriteAssembly(assembly, path, path);
