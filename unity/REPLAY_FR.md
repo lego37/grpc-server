@@ -1,0 +1,203 @@
+# Replay visuel
+
+## Contrainte de depart
+
+`RGame.dll` exporte ne contient que des **stubs** (ex. `Replay.LoadFromStream`
+fait un simple `ret`). Unity ne peut donc pas rejouer la simulation reelle :
+pas d'etat de sante, pas de morts, pas de projectiles.
+
+Le replay est une **reconstruction visuelle** a partir des evenements du
+fichier `.rep` : carte, apparitions, deplacements, attaques, vitesses. C'est
+une validation du projet Unity et de l'UI retail, pas une simulation exacte.
+
+## Pipeline
+
+```
+replay .rep
+   -> serveur/analysis/export_replay.py
+   -> Assets/App/Resources/Replays/sample_replay.json
+   -> ReplayPlayer (Unity, runtime)
+```
+
+### Export
+
+```powershell
+cd 'E:\Battle Aces (Beta)\work'
+py -3.11 serveur/analysis/export_replay.py "chemin\replay.rep" -o "sortie.json"
+```
+
+- Sans argument, exporte le replay d'exemple depuis
+  `%USERPROFILE%\AppData\LocalLow\Uncapped Games\Battle Aces\AutoSaveReplays`
+  vers `Assets/App/Resources/Replays/sample_replay.json`.
+- Le decodeur `.rep` est `serveur/frontemu/replay_dec.py` (protobuf).
+- Les noms d'unites viennent de `Assets/UnitTable.asset`
+  (`entityType` -> `_name`).
+- Les stats viennent des attributs du replay : sante, degats, vitesse, portee,
+  `ATTR_CYCLE_LENGTH`.
+- Les coordonnees fixes sont divisees par `2^32`.
+
+### Schema JSON
+
+```jsonc
+{
+  "version": 1,
+  "source": "fichier.rep",
+  "fps": 20,
+  "frameCount": 5051,
+  "duration": 252.55,
+  "map": { "name": "...", "width": 542, "height": 540, "rle": [valeur, compte, ...] },
+  "armies": [ { "name": "ilego37", "team": 0, "deck": [75, 74, ...] } ],
+  "localTeam": 0,
+  "types": [ { "id": 75, "name": "Crab", "health": ..., "damage": ...,
+               "speed": ..., "cycle": ..., "range": ..., "radius": ... } ],
+  "initial": [ { "f": 0, "type": 3, "team": 0, "x": ..., "z": ... } ],
+  "spawns":  [ { "f": 41, "type": 75, "team": 0, "x": ..., "z": ... } ],
+  "commands":[ { "f": 668, "kind": "move", "type": 75, "team": 0,
+                 "x": ..., "z": ..., "target": 0, "pos": true } ]
+}
+```
+
+`types` est un **tableau** et non un dictionnaire : `JsonUtility` ne sait pas
+deserialiser les dictionnaires.
+
+### Contenu du replay d'exemple
+
+- 5 051 frames, 20 fps, 252,55 s (~4 min 12).
+- Carte `RGame1v1.unity`, 542 x 540, RLE de 2 129 valeurs (0 = vide,
+  2 = sol praticable).
+- 7 types : HQ, ExpansionDormant, Destroyer, Hunter, Crab, Ballista, KingCrab.
+- 10 unites initiales, 128 apparitions, 286 commandes.
+- Commandes : 107 `move`, 62 `attack`, 4 `hold`, 9 `rally`, 8 `build`,
+  92 `train`, 4 `upgrade`.
+- Equipes : les 5 premiers spawns = equipe 0, les 5 suivants = equipe 1.
+  Le signe de X n'est pas fiable (une expansion traverse le centre).
+- Mapping `abilityId` -> type visuel : 12 move, 88 attack, 14 hold, 9 rally,
+  16 build, 34/36/40 train, 3/5 upgrade.
+
+## Rendu
+
+- Carte : texture 760 x 760 generee depuis le RLE. La ligne 0 du fichier est
+  le **Z maximum** (nord) : les lignes sont inversees (`flipY`) pour que les
+  10 spawns initiaux tombent sur du sol praticable.
+- Monde centre en `(0,0)`, bornes x `[-271, 271]`, z `[-270, 270]`.
+- Unites : disques et anneaux proceduraux aux couleurs d'equipe, icone via
+  `UnitIconCatalog` (recherche normalisee, insensible a la casse), repli sur
+  un label `HQ` / `EXP` pour les structures.
+- Apparition : animation d'echelle ; les groupes qui partagent la meme position
+  sont etales en spirale (`radius = 1.0 * sqrt(slot + 1)`), sinon 100 hunters
+  se superposent en une seule icone.
+- Attaque : anneau sur la cible et traceur periodique (toutes les 10 frames)
+  tant que l'unite est en etat `attacking`.
+- Promotion KingCrab : la moitie des crabs de l'equipe 0 est promue au premier
+  ordre de type 80 (frame 1415), log `crabes promus en KingCrab=5`.
+
+## Barre ReplayUI
+
+Le prefab retail `Assets/ReplayUI.prefab` fournit la barre de controle. Elle
+est concue pour un `VerticalLayoutGroup` + `ContentSizeFitter` dont les hauteurs
+exportees sont incompletes (racine 40 px, enfants etales). `ReplayPlayer.LayoutBar`
+desactive ces layouts et place les elements manuellement.
+
+Geometrie finale :
+
+- racine `Replays` : `(55, 60)`, taille `430 x 200`, ancre bas-gauche ;
+- pile `ReplayStackedContainer` : marge 20 -> `390 x 160` ;
+- en-tete `SpectatingPlayerContainer` : `350 x 60`, pivot haut-gauche ;
+- reduction `MinimizeButtonContainer` : `20 x 32`, pivot haut-droit ;
+- scrubber `ScrubberBar` : `350 x 10`, y `-74` ;
+- boutons `ButtonsCheckboxesContainer` : `350 x 60`, y `-96` ;
+- ligne : redemarrer x=0, lecture/pause x=45, vitesses x=90 ;
+- `SpeedText` sort de son conteneur et vient a droite de la ligne ;
+- `Blur` desactive (shader `UI_CustomBlur` factice), `BG` en
+  `UI-dialogBG` sombre.
+
+Labels : `SpectatingText` = `REPLAY`, `PlayerName` = `army0 vs army1`.
+`SpectatingPlayerContainer` et `RestartButtonContainer` etaient inactifs dans
+le prefab : ils sont actives au runtime.
+
+## Controles
+
+- Lecture / pause.
+- Vitesses : `0.25x`, `0.5x`, `1x`, `2x`, `4x`, `8x`.
+- Redemarrage a la frame 0.
+- Scrubber : deplacement direct dans la timeline.
+- Reduction : masque `Replays`, affiche `AppReplayRestore` au meme endroit ;
+  restauration inverse.
+- `F8` bascule replay <-> menu depuis n'importe quel ecran.
+- Bouton `REPLAY` dans le menu principal, en bas a gauche.
+
+### Coordonnees player 1600x900 (build #9)
+
+La fenetre est decalee de `(-7, 2)` par rapport a la capture ; les clics sont
+donnes en coordonnees ecran.
+
+| Controle | Coordonnee |
+| --- | --- |
+| `RETOUR` replay | `(103, 78)` |
+| Scrubber (50 %) | `(197, 759)` |
+| Redemarrer | `(86, 839)` |
+| Lecture / pause | `(122, 839)` |
+| Vitesse - | `(160, 839)` |
+| Vitesse + | `(190, 839)` |
+| Reduire la barre | `(376, 746)` |
+| Restaurer la barre | `(140, 865)` |
+
+Le scrub met la lecture en pause (etat `PAUSE`), puis le bouton lecture
+reprend. A `4x`, 4 secondes reelles font avancer le replay de 16 secondes
+(verifie `01:51` -> `02:07`). La barre continue de jouer quand elle est
+reduite ; la restauration retrouve la position courante.
+
+## Sonde
+
+- `BA_PROBE_SCREEN=ReplayUI` + `BA_REPLAY_FRAME=<n>` rend une frame precise.
+- `BA_PROBE_DUMP=7` : arborescence complete de l'ecran (rects, materiaux).
+- `BA_PROBE_DUMP=8` : test automatique des controles. Sortie attendue :
+
+```
+ReplayUI TEST replays=True restore=False time='00:00  /  04:12' speed='1 x'
+ReplayUI TEST apres lecture: play=False pause=True
+ReplayUI TEST apres pause: play=True pause=False
+ReplayUI TEST vitesse+ '2 x'
+ReplayUI TEST vitesse- '1 x'
+ReplayUI TEST redemarrage '00:00  /  04:12'
+ReplayUI TEST scrub 1500 '01:15  /  04:12'
+ReplayUI TEST reduit replays=False restore=True
+ReplayUI TEST restaure replays=True restore=False
+```
+
+## Erreurs a ne pas repeter
+
+- **Ne pas utiliser `Destroy` en mode editeur pendant une sonde** : la
+  destruction est differee et fausse les mesures. Utiliser `DestroyImmediate`
+  (`ReplayPlayer.DestroyNow`).
+- **Ne pas laisser les `VerticalLayoutGroup` / `ContentSizeFitter` de la barre
+  actifs** : la racine reste a 40 px et les enfants sortent du panneau.
+- **Ne pas ancrer les enfants de la barre en bas-gauche** : ils montent hors du
+  panneau. Pivots haut-gauche / haut-droit.
+- **Ne pas laisser `Blur` actif** : shader factice, rendu blanc.
+- **Ne pas oublier `flipY`** sur la texture de carte : les QG tombent dans le
+  vide.
+- **Ne pas deserialiser `types` en dictionnaire** : `JsonUtility` echoue
+  silencieusement.
+- En batchmode, `Screen.width` vaut 640 x 480 : les raycasts ne sont valides
+  qu'apres `camera.Render()`.
+- Les attaques avec seulement `target` (sans `pos`) ne font qu'illuminer le QG :
+  pas d'etat `attacking`, donc pas de traceur continu.
+- **Ne jamais utiliser le glyphe `\u25b8` (`▸`) dans un label TMP cree par
+  l'application** : la police exportee ne le contient pas et
+  `TMP_FontAsset.TryAddCharacterInternal` leve une `NullReferenceException`
+  qui annule tout le rebuild du texte. Le bouton de restauration devenait
+  alors un rectangle vide. Utiliser du texte ASCII (`REPLAY  >`).
+  Les glyphes `\u2014`, `\u00b7` et `\u25cf` sont presents et fonctionnent.
+
+## Limites connues
+
+- Pas de morts, de degats ni de projectiles reels.
+- Les commandes sont appliquees **par type et par equipe**, pas par entite :
+  les identifiants exacts ne sont pas reconstituables depuis l'ordre des
+  `createEntity`.
+- Le Practice Bot ne donne presque que des ordres `train` / `build` / `rally` :
+  son armee reste a la base, le replay montre surtout les mouvements du joueur
+  local.
+- Pas de fog of war ni de lock camera (cases retail masquees).
+- Le replay est une validation visuelle, pas une preuve de simulation.
