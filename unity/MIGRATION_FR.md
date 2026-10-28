@@ -132,3 +132,9 @@ etre ecrase s'il est encore ouvert.
   affichee. Cas reel : `ShopMainScreen/SeasonEndText` existe sous
   `FeaturedContainer` et sous `LootBoxContainer` ; seul le second est visible.
   Utiliser `SetTextAll` (toutes les occurrences) pour les libelles dupliques.
+- **Le raycast EventSystem n'est pas fiable en batchmode** : la camera rend
+  dans une RenderTexture 1920x1080 alors que `Screen` vaut 640x480 ; les
+  coordonnees `WorldToScreenPoint` ne correspondent pas a celles du
+  `GraphicRaycaster` et le diagnostic renvoie `aucun hit`. La sonde mode 10 a
+  ete retiree ; valider les clics dans le player avec une grille de
+  coordonnees et les logs `[MenuController]`.
