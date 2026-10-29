@@ -1,0 +1,30 @@
+﻿{
+    "status":  "ok",
+    "uptime_s":  127.255,
+    "front":  {
+                  "sessions":  0,
+                  "peers":  [
+
+                            ]
+              },
+    "lobbies":  [
+
+                ],
+    "game":  {
+                 "active":  false,
+                 "started":  false,
+                 "frame":  0,
+                 "sessions":  0,
+                 "expected_humans":  2
+             },
+    "config":  {
+                   "env_name":  "local-namespace-none",
+                   "port":  10151,
+                   "game_address":  "127.0.0.1",
+                   "game_port":  10151,
+                   "client_build":  "37822",
+                   "feature_flags":  15,
+                   "ai_profile_force":  null,
+                   "ai_difficulty":  "normal"
+               }
+}

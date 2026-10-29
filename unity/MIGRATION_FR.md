@@ -51,15 +51,33 @@ compilent mais ne rendent rien.
 
 ## HDRP
 
-Le package HDRP n'est pas installe et les assets de pipeline exportes sont
-invalides. Deux consequences corrigees pour le player :
+HDRP 17.6.0 est installe depuis le 29/10/2026 (voir `3D_HDRP_FR.md`).
+Historique : avant l'installation, `QualitySettings` et `GraphicsSettings`
+pointaient vers des assets HDRP 14 exportes, invalides, et le player plantait
+au demarrage. Ces references avaient ete videes pour le build #14.
 
-1. `QualitySettings` reference des pipeline assets HDRP -> toutes les entrees
-   `customRenderPipeline` ont ete passees a `{fileID: 0}` ;
-2. `GraphicsSettings` contenait une `m_RenderPipelineGlobalSettingsMap` HDRP ->
-   carte videe.
+Desormais :
 
-Sans ces corrections le player Windows plantait au demarrage.
+- `Assets/Settings/HDRP.asset` est un asset HDRP 17.6 neuf, affecte a
+  `GraphicsSettings.defaultRenderPipeline` et aux 4 niveaux de qualite ;
+- `Assets/HDRPDefaultResources/HDRenderPipelineGlobalSettings.asset` est cree
+  et enregistre pour `HDRenderPipeline` ;
+- les DLL retail `Unity.RenderPipelines.*`, `Unity.VisualEffectGraph.*`,
+  `Unity.Burst`, `Unity.Collections`, `Unity.Profiling.Core` et
+  `Unity.Mathematics` ont ete retirees de `Assets/Plugins` (sauvegarde
+  `E:\BattleAces_retail_render_dll_backup`) : Unity 6.7 fournit les memes
+  assemblies, les copies retail provoquaient des erreurs CS0433 ;
+- 1 874 references de script HDRP/Core/VFX ont ete remappees dans 302
+  fichiers par `render_remap.py`.
+
+Ne pas reutiliser les assets retail `Assets/MonoBehaviour/HDRP *.asset`
+(HDRP 14, Unity 2022) : format serialise incompatible.
+
+`RGame.dll` (retail) a ete retire de `Assets/Plugins` vers
+`E:\BattleAces_retail_rgame_dll_backup` : compile contre HDRP 14, il reference
+des types HDRP supprimes/deplaces en 17.6 et fait echouer le constructeur de
+`HDRenderPipeline` (rendu noir). Les builds player excluaient deja les
+`RGame*.dll`.
 
 ## Plugins RGame
 
@@ -178,3 +196,82 @@ les cartes PlayMain `2v2` / `1v1`.
 - **Ne pas oublier de fermer le player avant un build** : l'exe ne peut pas
   etre ecrase s'il est encore ouvert. Build #13 avait ete lance avec le player
   #12c actif ; le processus a ete tue avant la fin de la compilation.
+- **IL2CPP : `Unity.Mathematics` manquant** — le build #15 a echoue a l'etape
+  `ManagedStripped` :
+  `Mono.Cecil.AssemblyResolutionException: Failed to resolve assembly:
+  'Unity.Mathematics, Version=1.0.0.0'`. Trois plugins d'`Assets/Plugins`
+  referencent cette assembly : `ALINE.dll`, `MagicaClothV2.dll`,
+  `Unity.Splines.dll`. Depuis Unity 6.7 le package `com.unity.mathematics`
+  est un shim 1.4.0 (assembly de forwarders vers le module moteur
+  `UnityEngine.MathematicsModule`) : il doit etre declare dans
+  `Packages/manifest.json`. Il ne l'etait pas. Correctif :
+  `"com.unity.mathematics": "1.4.0"`. Sans lui, l'editeur compile mais le
+  linker du player echoue.
+- **`MissingReferenceException: m_AtlasTextures of TMP_FontAsset` pendant le
+  build** : leve par `TMP_PreBuildProcessor` sur les polices de fallback
+  dynamiques dont l'atlas a ete supprime par `SanitizeFonts`. **Non fatal** :
+  le build continue et le player affiche le texte. Ne pas l'interpreter comme
+  la cause d'un echec ; chercher `BUILDAPP player : Failed` et les erreurs
+  `error CS` / `Mono.Cecil` dans le journal.
+
+## Build #16 et player #16
+
+- Build #16 : `BUILDAPP player : Succeeded (2 erreurs, 7 629 427 394 octets)`,
+  journal `E:\BattleAces_build_player16.log`. Les 2 erreurs sont les
+  avertissements TMP de prebuild (voir ci-dessus), pas des erreurs de link.
+- Player #16 valide : menu HDRP (fond navy, cartes `1vAI`, `2v2`, `1V1`),
+  OPTIONS puis `RETOUR`, REPLAY (lecture `00:03 / 04:12`, carte, marqueurs,
+  timeline), bascule japonais puis retour francais. ClickDebug confirme les
+  hits. Aucun `@...` dans l'UI.
+- Le player #16 journalise encore l'exception TMP de `ReplayUI` ; elle est
+  corrigee dans le player #17 (section suivante).
+
+## Correctif TMP ReplayUI (player #17)
+
+- **Symptome** : a l'ouverture de `ReplayUI`, `NullReferenceException` dans
+  `TMP_FontAsset.TryAddCharacterInternal` via
+  `SearchFallbacksForCharacter` (deux niveaux). Le texte s'affichait quand
+  meme ; l'exception etait non fatale mais polluait le journal.
+- **Cause** : `ReplayPlayer` cree ses libelles avec `_font`, charge depuis
+  `Resources/fonts & materials/Tomorrow-Medium SDF`. Cette copie n'est
+  referencee par aucun `TMP_Text` de prefab : `UiLocalization.SanitizeFonts`
+  ne la visitait donc jamais. Sa chaine de secours pointe vers des doublons
+  (`..._0`) des polices Noto dont l'atlas dynamique est absent
+  (`m_AtlasTextures[0] == null`). Les copies valides du catalogue ont, elles,
+  un atlas lisible (JP/SC Medium/Bold).
+- **Correctif** : `UiLocalization.SanitizeFont(TMP_FontAsset)` public ;
+  `MenuController.ShowScreen` nettoie `_font` avant de creer les libelles
+  d'ecran, et `ReplayPlayer.Initialize` le nettoie aussi. Le nettoyage reste
+  limite aux secours dynamiques dont l'atlas est inutilisable ; les secours
+  JP/SC valides sont conserves.
+- **Ne pas nettoyer tout le catalogue dans `ConfigureFonts`** : a ce moment
+  les polices ne sont pas encore initialisees et les doublons valides
+  paraissent sans atlas ; on supprimait alors les secours JP/SC utiles.
+- **Sonde** : `Assets/App/Editor/FontProbe.cs` journalise pour chaque police
+  le mode, les atlas (nom, null, `isReadable`) et la police source. Commande :
+  `Unity.exe -batchmode -quit -projectPath <projet> -executeMethod App.EditorTools.FontProbe.Run -logFile E:\BattleAces_fontprobe.log`.
+- **Exception editor-only a la fermeture** : apres un probe, TMP leve
+  `MissingReferenceException: m_AtlasTextures` dans
+  `TMP_EditorResourceManager` pendant `EditorApplication.Exit`. Elle vient de
+  l'editeur, pas du player ; ne pas la confondre avec l'exception runtime.
+- **Legende replay** : le glyphe `U+25CF` (cercle noir) n'existe ni dans
+  Tomorrow ni dans NotoSans-Symbols ; remplacer par `U+2022` (puce), present
+  dans Tomorrow.
+
+## Build #17 et player #17
+
+- Build #17 : `BUILDAPP player : Succeeded (2 erreurs, 7 629 427 906 octets)`,
+  journal `E:\BattleAces_build_player17.log`. Les 2 erreurs sont toujours les
+  avertissements TMP de prebuild, pas des erreurs de link.
+- Player #17 : menu HDRP, OPTIONS puis `RETOUR`, REPLAY
+  (`00:03 / 04:12`, carte, marqueurs, timeline, legende `U+2022`).
+  `Select-String -Pattern 'Exception'` sur `E:\BattleAces_player17.log` :
+  **0 hit**. Le player #16 en avait 8, toutes dans
+  `TMP_FontAsset.TryAddCharacterInternal`.
+- Les secours retires apparaissent une fois dans le journal :
+  `[UiLocalization] secours retire : <police> (atlas dynamique absent)`.
+  Les doublons valides JP/SC du catalogue ne sont pas retires.
+- Avertissement preexistant conserve : `The character used for Ellipsis is
+  not available in font asset [Tomorrow-Bold SDF] ... Switching Text Overflow
+  mode to Truncate`. Present aussi dans le player #16 ; non bloquant, il
+  remplace juste l'ellipse par une troncature sur un label retail.

@@ -8,6 +8,8 @@ Chaque fichier couvre un sujet precis ; ne pas recreer un document unique.
 | [MIGRATION_FR.md](MIGRATION_FR.md) | Migration Unity 6, UGUI/TMP, shaders, plugins, build player |
 | [UI_REELLE_FR.md](UI_REELLE_FR.md) | UI retail : ecrans, corrections transverses, localisation |
 | [REPLAY_FR.md](REPLAY_FR.md) | Replay visuel : export `.rep`, schema JSON, `ReplayPlayer`, barre ReplayUI |
+| [3D_HDRP_FR.md](3D_HDRP_FR.md) | 3D/HDRP : installation, mesures des shaders, faisabilite |
+| [ASSETRIPPER_SHADERS_FR.md](ASSETRIPPER_SHADERS_FR.md) | AssetRipper : modes d'export shader, niveau 3, limites |
 
 ## Projet
 
@@ -93,7 +95,9 @@ Les captures et logs restent sur `E:` et ne sont pas versionnes.
   laisser le `Blocker` plein ecran actif.
 - PlayMain : cartes `2v2` / `1v1` et change de mode par clic ; `RETOUR` retail
   valide. Voir `UI_REELLE_FR.md`.
-- Pipeline 3D/HDRP non fonctionnel : shaders exportes factices, package HDRP absent.
+- Pipeline 3D/HDRP non fonctionnel : 710 shaders exportes factices sur 728
+  (couleur unie). Le package HDRP 17.6.0 est en revanche **present** dans
+  l'editeur et installable hors ligne. Voir `3D_HDRP_FR.md`.
 - Simulation de partie impossible : `RGame.dll` exporte ne contient que des stubs.
 
 ## Regles de travail

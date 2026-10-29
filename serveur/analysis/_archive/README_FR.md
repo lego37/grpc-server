@@ -9,4 +9,4 @@ sous leur nom d'origine, et une ligne ici pour expliquer pourquoi.
 
 | Date | Fichier(s) | Raison | Pour réutiliser |
 | --- | --- | --- | --- |
-| — | — | (vide pour l'instant) | — |
+| 2026-10-28 | `ba_shop_hook.js`, `ba_shop_activate.js`, `ba_ui_methods.js`, `ba_ui_find_test.js`, `ba_ui_find_names.js` | sondes Frida d'UI abandonnées après échecs IL2CPP et crash de `frida-agent.dll` ; le manifeste documente aussi les restes SmartSteamEmu / CreamAPI, non déplacés | voir [`2026-10-28/README_FR.md`](2026-10-28/README_FR.md) ; ne pas relancer les sondes |

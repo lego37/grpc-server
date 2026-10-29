@@ -1,6 +1,6 @@
 # Outils d'analyse et de test — mode d'emploi
 
-Dernière mise à jour : 24/10/2026.
+Dernière mise à jour : 29/10/2026.
 
 Ce dossier contient les outils qui ont servi à reconstruire le protocole, à
 comprendre le client et à tester FrontEmu. Le `README_FR.md` de `frontemu/`
@@ -26,32 +26,53 @@ des outils** et **ce qu'on peut archiver sans rien perdre**.
 
 ## 1. Lancer et piloter le jeu
 
-### `launch_test.ps1` — relance à froid
+### `lancer_battle_aces.ps1` — lanceur retail actuel
 
 ```powershell
-cd serveur\analysis
-powershell -ExecutionPolicy Bypass -File .\launch_test.ps1 -Keep -Wait 40
+cd serveur\frontemu
+.\lancer_battle_aces.bat
+# ou
+powershell -ExecutionPolicy Bypass -File .\lancer_battle_aces.ps1
 ```
 
-- tue un éventuel `Battle Aces` / `SmartSteamLoader_x64` resté ouvert ;
-- écrit `CommandLine = -frontoverride 127.0.0.1:10148` dans
-  `SmartSteamEmu.ini` (le seul argument réellement appliqué par ce build) ;
-- efface `Player.log`, lance le loader, attend `-Wait` secondes ;
-- affiche le PID et les lignes utiles du `Player.log` ;
-- `-Keep` laisse le jeu ouvert (sans lui, le script le referme).
+- vérifie / répare le registre Steam (DLL Valve) ;
+- vérifie le relais `steam_api64.dll` + `steam_api64_o.dll` ;
+- réutilise FrontEmu s'il écoute déjà, sinon le démarre ;
+- lance `Battle Aces.exe` en direct avec `-frontoverride` et `-logFile` ;
+- `-Stop` ferme le client ; `-ServeurSeul` ne lance que le serveur ;
+- `-Replay`, `-Port`, `-FeatureFlags`, `-LogFile` pour les tests.
 
 Le serveur doit écouter **avant** le lancement :
 
 ```powershell
 cd serveur\frontemu
 python front_emu.py --port 10148 --bind 0.0.0.0 `
-  --game-address 127.0.0.1 --game-port 10148 --feature-flags 0
+  --game-address 127.0.0.1 --game-port 10148 --feature-flags 15
 ```
+
+### `launch_test.ps1` — ancien lanceur (déprécié)
+
+Ne plus l'utiliser pour le retail : il passe par SmartSteamLoader, détourne le
+registre Steam et tue les processus sans distinction. Il est conservé pour
+l'historique. Voir `demarrage/04_pannes_et_pieges_FR.md`.
 
 ### `autotest.py` — souris, clavier, captures
 
 Coordonnées **écran** (pixels physiques) pour les commandes sans préfixe ;
 fractions 0..1 du client pour les commandes `w*`.
+
+**Toujours définir `AUTOTEST_PID` quand plusieurs clients peuvent tourner.**
+Le retail et le client Unity 6 reconstruit portent tous les deux le titre
+« Battle Aces ». Sans cette variable, `autotest.py` peut viser le mauvais
+processus.
+
+```powershell
+$env:AUTOTEST_PID = '32508'
+python autotest.py info
+```
+
+`info` doit afficher la bonne taille de client (par exemple `1600×900`, origine
+`(1, 34)` pour le retail du 28/10).
 
 | Commande | Effet |
 | --- | --- |
@@ -68,12 +89,16 @@ fractions 0..1 du client pour les commandes `w*`.
 | `wmove fx fy` / `wdrag …` / `wdclick fx fy` | variantes relatives |
 | `wcrop out.png fx1 fy1 fx2 fy2 [zoom]` | recadre et agrandit une zone |
 
-**Clavier peu fiable en plein écran fenêtré.** `key`/`keys` amènent la fenêtre
-au premier plan, mais le jeu peut ignorer `SendInput` (Raw Input). Ajouter
-`post` poste directement `WM_KEYDOWN`/`WM_KEYUP` à la fenêtre ; c'est ce qui a
-fait apparaître la barre de renseignements du didacticiel 2 (`key SPACE post`).
-Les menus sont **contextuels** : `F1` ouvre le menu, `F3` concède, et il faut
-relâcher la touche entre les deux.
+**Clavier inopérant sur le retail du 28/10.** `SendInput`, les scan codes et
+`WM_KEYDOWN`/`WM_KEYUP` sont ignorés par le nouvel Input System, même avec
+`post` et la fenêtre au premier plan. Les touches `F1` (`ShowOptions`), `F2`
+(`ShowOptionsMenu`), `F3` (`Concede`) et `Échap` (`CancelButton`) sont bien
+déclarées dans `keybindings.txt`, mais ne produisent aucun effet en partie.
+
+Le 24/10, `key SPACE post` avait fait apparaître la barre de renseignements du
+didacticiel 2 ; c'est un cas isolé, pas une règle générale. **Piloter le retail
+à la souris** : icône de menu en jeu, `CONCEDE`, `CONTINUE`, boutons de replay.
+Détail : [`retail/08_echecs_et_pieges_FR.md`](../../retail/08_echecs_et_pieges_FR.md).
 
 ### Mesurer un bouton : `wcrop` puis `wclick`
 
@@ -85,6 +110,12 @@ relâcher la touche entre les deux.
 3. `python autotest.py wcrop zoom.png 0.031 0.861 0.094 0.917 4` ;
 4. lire le centre dans l'image zoomée, le convertir en fractions
    (`x/1920`, `y/1080`) et appeler `wclick` avec ces fractions.
+
+**Correctif du 28/10.** `wcrop` convertit désormais les quatre fractions en
+`float` et refuse toute valeur hors de `0..1` (message
+`fractions attendues entre 0 et 1`). Si ce message apparaît, c'est que des
+pixels ont été passés au lieu de fractions. La commande affiche le rectangle
+écran et le centre en fractions : relire ce centre avant de cliquer.
 
 **Repères mesurés (24/10/2026, client 3840×2160, DPI 120).**
 
@@ -119,6 +150,10 @@ mesurer sur la capture courante, jamais réutiliser les coordonnées d'un autre
 Les `smoke_*` parlent au **vrai** serveur : le lancer d'abord sur `10148`.
 `qa_lobby_edges.py` écrit `qa_lobby_edges.log` et pilote le client réel.
 
+Le mode `smoke_lan.py --externe` de la copie ignore l'inspection locale du
+GameData : le `CFG` du serveur n'est pas dans le processus de test. Voir
+`demarrage/04_pannes_et_pieges_FR.md`.
+
 ## 3. Lire les journaux
 
 | Outil | Usage |
@@ -127,6 +162,8 @@ Les `smoke_*` parlent au **vrai** serveur : le lancer d'abord sur `10148`.
 | `log_timeline.py` | une ligne par message, sans le corps protobuf : `python log_timeline.py front_emu.log 06:50 07:10` |
 | `trace_summary.py` | résume un journal Frida en sessions (menu, partie 1, partie 2…) : `python trace_summary.py frontemu\frida_load.log` |
 | `ports_probe.py` | relève les ports réellement ouverts par le jeu : `python ports_probe.py --watch 300` |
+| `log_streams.py` | flux gRPC simultanés dans `front_emu.log` : `python log_streams.py front_emu.log --start-line N` |
+| `log_message_sizes.py` | tailles des messages échangés et marge par rapport aux limites |
 | `diff_gamedata.py` | compare deux GameData (`gamedata_dumps/*.json` ou `.pb`) |
 | `check_paths.py` | détecte les chemins absolus fragiles après un déplacement |
 
@@ -244,6 +281,18 @@ Frida 17 : `script.message.connect(cb)`, `script.exports.<nom>()`,
 (exception single-step) : préférer les hooks `Interceptor` générés par
 `make_asm_hooks.py`.
 
+**Sondes d'UI : ne pas répéter sur le retail.** Les appels IL2CPP
+`FindObjectsOfType` / `FindObjectsByType` / `FindObjectsOfTypeAll` échouent en
+`access violation` (`0x2a`, `0xa`, `0x8`), `GameObject.Find` retourne `null`
+pour les noms testés, et les appels IL2CPP dans un hook `GameObject.SetActive`
+donnent `system error`. Le détachement de ce hook a fait crasher le client :
+`frida-agent.dll`, exception `0xc0000409`, offset `0xfa389d`, PID `46528`.
+Les cinq sondes concernées sont archivées dans
+[`_archive/2026-10-28/`](_archive/2026-10-28/README_FR.md) :
+`ba_shop_hook.js`, `ba_shop_activate.js`, `ba_ui_methods.js`,
+`ba_ui_find_test.js`, `ba_ui_find_names.js`. Ne pas les relancer ; les journaux
+sont dans `retail/preuves/2026-10-28/frida_*.log`.
+
 ## 6. Assets Unity
 
 | Outil | Usage |
@@ -257,6 +306,22 @@ Frida 17 : `script.message.connect(cb)`, `script.exports.<nom>()`,
 Les ScriptableObjects sont **sans type tree** (build IL2CPP) :
 `read_typetree()` ne marche pas, on lit les octets bruts et on décode à la main.
 Les tables suivent le format `int32 count`, puis par élément `int32 key` + champs.
+
+### Rendu HDRP (29/10/2026)
+
+| Outil | Usage |
+| --- | --- |
+| `render_remap.py` | remappe les references de scripts HDRP/Core/VFX retail vers les paquets 17.6 (applique : 1 874 refs / 302 fichiers) |
+| `shader_remap.py` | remappe les materiaux des copies exportees `HDRP/Lit`, `HDRP/Unlit`, `HDRP/Decal` vers les shaders du paquet (applique : 225 materiaux) |
+| `hdrp_material_fix.py` | duplique `_MainTex` en `_BaseColorMap` et remappe les familles `SG_ArmyColor*` vers `HDRP/Lit` (applique : 229 materiaux) |
+| `material_inventory.py` | inventaire materiaux / shaders / textures |
+| `material_props_by_shader.py` | proprietes texture/couleur/float par famille de shader d'origine |
+| `fix_volume_params.py` | ajoute les initialiseurs de champs `VolumeParameter` manquants des scripts retail decompiles (applique : 137 champs / 42 fichiers) |
+
+Sondes editeur associees : `Assets/App/Editor/VolumeAudit.cs` (liste les
+`VolumeComponent` dont un champ est nul) et `SceneProbe3D.cs` (rend un prefab
+3D dans un PNG). Sauvegardes : `E:\BattleAces_shader_remap_backup`,
+`E:\BattleAces_hdrp_mat_backup`, `E:\BattleAces_richfx_backup`.
 
 ## 7. Replays et GameData
 
@@ -282,7 +347,46 @@ Les dumps de `frontemu/gamedata_dumps/` sont la mémoire des parties testées
 - `frontemu/proto/` = schémas de référence ; `frontemu/gen/` = code Python
   généré. Ne pas éditer `gen/` à la main : régénérer avec `grpc_tools.protoc`.
 
+### gRPC, DLL natives et flux
+
+| Outil | Usage | Exemple |
+| --- | --- | --- |
+| `grpc_dll_probe.py` | version `grpcsharp_version_string`, exports, options de canal, racines de compilation, SHA-256 et timestamp PE d'une ou plusieurs DLL | `python grpc_dll_probe.py <dll> [<dll> ...]` |
+| `gameassembly_grpc_strings.py` | chaînes gRPC de `GameAssembly.dll` (options réellement présentes, DLL managées) | `python gameassembly_grpc_strings.py` |
+| `log_streams.py` | compte les flux bidi simultanés dans `front_emu.log` et signale les périodes ≥ seuil | `python log_streams.py front_emu.log --start-line 262447 --limit 8` |
+| `log_message_sizes.py` | taille texte des messages entrants/sortants, avec marge par rapport à une limite | `python log_message_sizes.py front_emu.log --start-line 262447` |
+| `grpc_pool_probe.py` | reproduit la saturation du pool (serveur isolé) ou vérifie un serveur déjà lancé (`--attach`) | `python grpc_pool_probe.py --workers 8 --expect blocked` |
+
+`grpc_dll_probe.py` nécessite `pefile`. `log_message_sizes.py` mesure la
+**représentation texte** du message, un majorant de la taille binaire : c'est
+suffisant pour vérifier qu'on reste loin des limites.
+
+`grpc_pool_probe.py` lance son propre serveur sur des ports libres à partir de
+`10161`/`10162` et nettoie les processus à la fin. En mode `--attach`, il vise
+un serveur existant et **ajoute** des `FrontConnection` : ne pas l'utiliser sur
+un serveur de production.
+
+Résultats et interprétation :
+
+- [`GRPC_CSHARP_EXT_FR.md`](GRPC_CSHARP_EXT_FR.md) — DLL retail et reconstruite ;
+- [`FRONTEMU_POOL_THREADS_FR.md`](FRONTEMU_POOL_THREADS_FR.md) — défaut du pool
+  et validation ;
+- [`ECHECS_GRPC_FR.md`](ECHECS_GRPC_FR.md) — pistes écartées.
+
 ## 9. Captures et preuves visuelles
+
+### Outils de démarrage
+
+Les chemins de cette section sont relatifs à la racine `work/`.
+
+- `demarrage/outils/capture_ecran.ps1` : capture PNG de tout l'écran virtuel ;
+- `demarrage/outils/watch_log.ps1` : copie horodatée d'un journal Unity sans
+  timestamps ;
+- `demarrage/README_FR.md` : dossier de référence du démarrage retail ;
+- `demarrage/preuves/AAAA-MM-JJ/` : journaux, captures et statuts datés.
+
+Les preuves de démarrage ne vont pas dans `analysis/` : elles sont regroupées
+par date dans `demarrage/preuves/`.
 
 Les captures de référence doivent vivre dans `analysis/` (pas seulement dans
 `%TEMP%`), avec un nom explicite :
@@ -323,6 +427,10 @@ Move-Item serveur\analysis\tmp_exemple.py $d\
 3. ajouter une ligne dans `analysis/_archive/README_FR.md` : fichier, raison,
    date, et ce qu'il faudrait pour le réutiliser ;
 4. si le README ou un autre outil le référençait, mettre le lien à jour.
+
+Exemple récent : `_archive/2026-10-28/` contient les cinq sondes Frida d'UI
+abandonnées (voir [`_archive/2026-10-28/README_FR.md`](_archive/2026-10-28/README_FR.md)).
+Elles ne sont plus dans `analysis/` et ne doivent pas être relancées.
 
 **À ne jamais archiver sans vérifier :** `paths.py`, `autotest.py`,
 `launch_test.ps1`, `il2cpp_disasm.py`, `frida_common.mjs`, `frida_run.mjs`,

@@ -1,0 +1,52 @@
+Relevés console du 29/10/2026 (Invoke-RestMethod /status | ConvertTo-Json),
+copie FrontEmu PID 58308 sur 10151.
+
+--- Avant le probe, client retail en partie -------------------------------
+{
+  "status": "ok",
+  "uptime_s": 31.001,
+  "streams": {"active": 2, "peak": 2, "workers": 32},
+  "front": {"sessions": 1, "peers": ["ipv4:127.0.0.1:38595#1"]},
+  "lobbies": [],
+  "game": {"active": true, "started": false, "frame": 0,
+           "sessions": 1, "expected_humans": 0},
+  "config": {"env_name": "local-namespace-none", "port": 10151,
+             "game_address": "127.0.0.1", "game_port": 10151,
+             "client_build": "37822", "feature_flags": 0,
+             "ai_profile_force": null, "ai_difficulty": "normal"}
+}
+
+Note : l'IA hôte n'était pas encore connectée ; active=2 (front + joueur).
+
+--- Pendant/après le probe, avant fermeture du client ---------------------
+{
+  "status": "ok",
+  "uptime_s": 91.479,
+  "streams": {"active": 3, "peak": 9, "workers": 32},
+  "front": {"sessions": 1, "peers": ["ipv4:127.0.0.1:38595#1"]},
+  "lobbies": [],
+  "game": {"active": true, "started": true, "frame": 749,
+           "sessions": 2, "expected_humans": 0},
+  "config": {"env_name": "local-namespace-none", "port": 10151,
+             "game_address": "127.0.0.1", "game_port": 10151,
+             "client_build": "37822", "feature_flags": 0,
+             "ai_profile_force": null, "ai_difficulty": "normal"}
+}
+
+Note : active=3 (front + joueur + IA) ; peak=9 = 3 réels + 5 flux de test
++ la requête témoin.
+
+--- Après fermeture du client ---------------------------------------------
+{
+  "status": "ok",
+  "uptime_s": 102.909,
+  "streams": {"active": 0, "peak": 9, "workers": 32},
+  "front": {"sessions": 0, "peers": []},
+  "lobbies": [],
+  "game": {"active": true, "started": true, "frame": 835,
+           "sessions": 0, "expected_humans": 0},
+  "config": {"env_name": "local-namespace-none", "port": 10151,
+             "game_address": "127.0.0.1", "game_port": 10151,
+             "client_build": "37822", "feature_flags": 0,
+             "ai_profile_force": null, "ai_difficulty": "normal"}
+}

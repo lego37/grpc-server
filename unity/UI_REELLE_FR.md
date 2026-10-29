@@ -45,7 +45,9 @@ serialises incomplets, textes non localises).
   **Ne jamais forcer `Graphic.color.a`** : cela ecrase les fonds sombres et
   les etats des boutons.
 - Masquer `BackgroundContainer` pour les menus et utiliser un fond camera
-  sombre a la place du hangar 3D retail (non rendu sans HDRP).
+  sombre a la place du hangar 3D retail. HDRP 17.6 est installe et rend le
+  menu, mais la scene de hangar retail n'est pas reconstruite : le fond sombre
+  reste volontaire (`HDAdditionalCameraData.clearColorMode = Color`).
 - Neutraliser les images dont le materiau est `UIHologram` ou
   `UI_Add_Color_*` : ces shaders factices produisent des aplats blancs,
   notamment au survol. Remplacer par `Default UI Material` et des couleurs
@@ -381,9 +383,32 @@ Modes de dump utiles :
 Le probe rend une seconde fois apres `Dump()` : les PNG montrent donc l'etat
 modifie par le diagnostic (liste ouverte, onglet selectionne).
 
+### Diagnostic de clic (ClickDebug)
+
+`ClickDebug` s'auto-installe avant le chargement de la premiere scene
+(`RuntimeInitializeOnLoadMethod(BeforeSceneLoad)`) et passe en
+`DontDestroyOnLoad`. Il fonctionne donc dans le menu, en partie et en replay,
+sans dependre de `MenuController.BuildEnvironment` (qui peut aussi l'attacher,
+sans doublon). Il repond a la question « le clic etait-il a cote du bouton ? » :
+
+- a chaque clic gauche, un marqueur (croix verte = hit UI, croix rouge = aucun
+  hit) s'affiche 3 s a la position exacte, avec les coordonnees ecran et
+  reference 1920x1080 ;
+- le journal ecrit une ligne `[ClickDebug] clic ecran=(x,y) ref=(x,y)` suivie
+  de `hit=<chemin complet>`, `bouton=<chemin>`, `interactif=oui|non`,
+  `centre=(x,y)` et `ecart=(dx,dy)` en pixels ;
+- sans hit UI, il donne le bouton le plus proche a moins de 160 px et l'ecart,
+  ce qui permet de corriger une coordonnee de test ;
+- `F9` affiche/masque les marqueurs, `F10` liste tous les boutons actifs avec
+  leur centre ecran et reference.
+
+Le marqueur est dessine dans un Canvas `ScreenSpaceOverlay` de sortingOrder
+32000, avec `raycastTarget = false` : il ne bloque aucun clic.
+
 ## Limites
 
-- Pas de hangar 3D ni de rendu HDRP : fond sombre procedural.
+- HDRP 17.6 est installe et le menu est rendu par HDRP. Il n'y a pas encore de
+  hangar 3D jouable : les apercus d'unites sont des images exportees.
 - Les donnees de compte, boutique, classement et amis sont des demonstrations
   locales.
 - Le mode en ligne reel passe par FrontEmu, pas par le backend officiel.

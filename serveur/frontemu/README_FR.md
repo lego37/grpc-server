@@ -992,7 +992,8 @@ parties personnalisées sont présentes et déverrouillées.
 
 **Preuve visuelle (24/10/2026, 03:28).** Serveur relancé avec
 `--feature-flags 15`, puis **client relancé à froid** (`launch_test.ps1 -Keep
--Wait 50`, PID 9616). Menu observé :
+-Wait 50`, PID 9616 — ancien lanceur, déprécié depuis le 28/10/2026). Menu
+observé :
 
 - trois tuiles : **2vIA / 2v2 / 1v1**, toutes cliquables, avec le badge de rang
   `1500` ;
@@ -2125,8 +2126,17 @@ filtre pas sur `front_receiver`. Dumps : `analysis/d_lobby.txt`,
 
 ## Lancer le jeu nous-mêmes (utile pour tester sans embêter)
 
-Le jeu ne démarre pas via `Battle Aces.exe` seul (Steam non initialisé). Le
-lanceur est `SmartSteamEmu\SmartSteamLoader_x64.exe`, qui lit
+> **Mise à jour du 28/10/2026 — méthode actuelle.** Cette section décrit
+> l'ancienne méthode SmartSteamEmu, conservée pour l'historique. Le build
+> retail `Battle Aces (Beta) - free` démarre maintenant **directement** avec le
+> vrai Steam, le relais `steam_api64.dll` et `-frontoverride` ;
+> `SmartSteamLoader` n'est plus utilisé. Voir
+> `demarrage/05_lancement_et_diagnostic_FR.md` et
+> `demarrage/04_pannes_et_pieges_FR.md` (chemins relatifs à la racine `work/`).
+
+À l'époque de cette méthode, le jeu ne démarrait pas via `Battle Aces.exe`
+seul (Steam non initialisé). Le lanceur était
+`SmartSteamEmu\SmartSteamLoader_x64.exe`, qui lit
 `SmartSteamEmu\SmartSteamEmu.ini` (section `[Launcher]` : `Target`, `StartIn`,
 `CommandLine`) et injecte l'émulateur Steam. `SSELauncher.exe` (racine du jeu)
 écrit, lui, `SmartSteamEmu\launcher.ini` — les deux fichiers peuvent diverger
@@ -2154,8 +2164,9 @@ Le jeu est installé à trois emplacements distinct et ne réagissent pas de la 
 manière.
 
 1. E:\Battle Aces (Beta)\Battle Aces (Beta) - free\
-   Installation la plus fiable utilisé, elle nécessite tout de même l'utilisation
-   d'un émulateur steam pour démarrer.
+   Installation la plus fiable. Depuis le 28/10/2026, elle démarre en direct
+   avec le vrai Steam et le relais, sans émulateur (voir
+   `demarrage/05_lancement_et_diagnostic_FR.md`, à la racine `work/`).
 2. E:\Battle Aces (Beta)\default
    Installation qui semble être la moins modifiée, car le jeu demande la licence
    à steam à son ouverture, mais se ferme si elle ne trouve pas de licence active

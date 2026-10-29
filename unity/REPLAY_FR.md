@@ -188,7 +188,17 @@ ReplayUI TEST restaure replays=True restore=False
   `TMP_FontAsset.TryAddCharacterInternal` leve une `NullReferenceException`
   qui annule tout le rebuild du texte. Le bouton de restauration devenait
   alors un rectangle vide. Utiliser du texte ASCII (`REPLAY  >`).
-  Les glyphes `\u2014`, `\u00b7` et `\u25cf` sont presents et fonctionnent.
+  Les glyphes `\u2014` et `\u00b7` sont presents et fonctionnent.
+- **Ne pas utiliser `\u25cf` (cercle noir) dans la legende** : il n'existe ni
+  dans Tomorrow-Medium ni dans NotoSans-Symbols. Utiliser `\u2022` (puce),
+  present dans Tomorrow-Medium. Le glyphe etait a l'origine de l'avertissement
+  « character not found » et forcait TMP a parcourir les secours dynamiques.
+- **Nettoyer la police runtime avant de creer des labels** : `ReplayPlayer`
+  utilise la copie `Resources/fonts & materials/Tomorrow-Medium SDF`, qui
+  n'est referencee par aucun `TMP_Text` de prefab. `SanitizeFonts` ne la
+  visitait pas ; sa chaine contenait des doublons de polices Noto dont
+  l'atlas dynamique est absent. `UiLocalization.SanitizeFont(_font)` est
+  appele dans `ShowScreen` et dans `ReplayPlayer.Initialize`.
 
 ## Limites connues
 
