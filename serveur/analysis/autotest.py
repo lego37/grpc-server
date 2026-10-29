@@ -23,6 +23,10 @@ LAN cote a cote), c'est celle qui a deja le premier plan qui est utilisee :
 enchaine clic et saisie dans le MEME processus, car le shell/OpenCode reprend
 le premier plan entre deux commandes.
 
+Quand le retail et le client Unity 6 sont ouverts en meme temps, les deux
+fenetres s'appellent "Battle Aces". Definir `AUTOTEST_PID=<pid>` pour ne
+piloter que le processus voulu (le PID est affiche par `info`).
+
 Variantes RELATIVES a la fenetre du jeu (fractions 0..1 du client) :
 
     python autotest.py wclick 0.86 0.90         clic a 86 % / 90 % de la zone
@@ -277,6 +281,12 @@ def _window_title(hwnd):
     return title.value
 
 
+def _window_pid(hwnd):
+    pid = wt.DWORD()
+    user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+    return pid.value
+
+
 # Titres exacts des deux clients (retail et banc LAN). Surcharge possible par
 # AUTOTEST_TITLE quand une autre variante de fenetre doit etre pilotee.
 GAME_TITLES = ("Battle Aces", "Battle Aces LAN Test")
@@ -285,10 +295,19 @@ GAME_TITLES = ("Battle Aces", "Battle Aces LAN Test")
 def _game_hwnds():
     override = os.environ.get("AUTOTEST_TITLE")
     titles = (override,) if override else GAME_TITLES
+    # Deux clients retail/Unity 6 peuvent porter le meme titre. AUTOTEST_PID
+    # limite la recherche au processus voulu, sans toucher au code appelant.
+    wanted_pid = os.environ.get("AUTOTEST_PID")
+    try:
+        wanted_pid = int(wanted_pid) if wanted_pid else 0
+    except ValueError:
+        wanted_pid = 0
     hwnds = []
     @ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)
     def cb(hwnd, _):
         if _window_title(hwnd) in titles:
+            if wanted_pid and _window_pid(hwnd) != wanted_pid:
+                return True
             hwnds.append(hwnd)
         return True
     user32.EnumWindows(cb, 0)
@@ -390,14 +409,15 @@ def info():
     if not h:
         print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return 1
-    print("jeu          : hwnd=%s" % h)
+    print("jeu          : hwnd=%s pid=%d" % (h, _window_pid(h)))
     matches = _game_hwnds()
-    print("fenetres     : %d" % len(matches))
+    print("fenetres     : %d (AUTOTEST_PID=%r)" %
+          (len(matches), os.environ.get("AUTOTEST_PID")))
     for m in matches:
         mw = wt.RECT()
         user32.GetWindowRect(m, ctypes.byref(mw))
-        print("  hwnd=%s titre=%r x=%d y=%d %dx%d" %
-              (m, _window_title(m), mw.left, mw.top,
+        print("  hwnd=%s pid=%d titre=%r x=%d y=%d %dx%d" %
+              (m, _window_pid(m), _window_title(m), mw.left, mw.top,
                mw.right - mw.left, mw.bottom - mw.top))
     wr = wt.RECT()
     user32.GetWindowRect(h, ctypes.byref(wr))
@@ -430,10 +450,18 @@ def wcrop(path, fx1, fy1, fx2, fy2, zoom=4.0):
         print("fenetre 'Battle Aces' / 'Battle Aces LAN Test' introuvable")
         return 1
     ox, oy, w, h = r
-    x1 = int(ox + w * float(fx1))
-    y1 = int(oy + h * float(fy1))
-    x2 = int(ox + w * float(fx2))
-    y2 = int(oy + h * float(fy2))
+    fx1, fy1 = float(fx1), float(fy1)
+    fx2, fy2 = float(fx2), float(fy2)
+    aria_ok = 0.0 <= min(fx1, fx2) and max(fx1, fx2) <= 1.0 \
+        and 0.0 <= min(fy1, fy2) and max(fy1, fy2) <= 1.0
+    if not aria_ok:
+        print("fractions attendues entre 0 et 1 : %s %s %s %s"
+              % (fx1, fy1, fx2, fy2))
+        return 2
+    x1 = int(ox + w * fx1)
+    y1 = int(oy + h * fy1)
+    x2 = int(ox + w * fx2)
+    y2 = int(oy + h * fy2)
     img = ImageGrab.grab().crop((x1, y1, x2, y2))
     if zoom != 1.0:
         img = img.resize((int(img.width * zoom), int(img.height * zoom)))

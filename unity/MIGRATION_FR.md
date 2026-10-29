@@ -90,12 +90,15 @@ Consequence dans le log player : de nombreux
 - `BuildWindowsPlayer` : `Prepare()`, `ConfigurePlayerPlugins()`, puis
   `BuildPipeline.BuildPlayer` vers `E:\BattleAcesPlayer\BattleAces.exe` ;
 - `BuildCatalog` : regenere les 13 entrees de `ScreenCatalog.asset` ;
+- `FontCatalogBuilder.Build` : regenere `Assets/App/Resources/LocalizedFonts.asset` ;
 - `BuildScene` : recree `Assets/App/Scenes/BattleAcesMenu.unity`.
 
 Le rapport de build compte 16 erreurs non fatales (resolution de champs
-d'assemblies HDRP) mais le resultat est `Succeeded`. Taille du player ~7,4 Go.
-Fermer le player en cours avant de relancer la compilation : l'exe ne peut pas
-etre ecrase s'il est encore ouvert.
+d'assemblies HDRP) mais le resultat est `Succeeded`. Taille du player ~7,4 Go
+(7 586 458 025 octets pour le build #14). Fermer le player en cours avant de
+relancer la compilation : l'exe ne peut pas etre ecrase s'il est encore ouvert.
+Le build #14 inclut la reparation du dropdown, la fermeture des blockers et
+les cartes PlayMain `2v2` / `1v1`.
 
 ## Erreurs a ne pas repeter
 
@@ -114,6 +117,17 @@ etre ecrase s'il est encore ouvert.
   contient un caractere absent de la police (ex. `\u25b8`) provoque une
   `NullReferenceException` dans `TMP_FontAsset.TryAddCharacterInternal` et
   annule le rebuild de tout le texte. Rester en ASCII pour les libelles neufs.
+- **Polices de secours dynamiques** : les `NotoSans*-Fallback SDF` exportees
+  sont en `AtlasPopulationMode.Dynamic` avec un atlas non charge dans le
+  player. Des qu'un glyphe manque, TMP appelle `TryAddCharacterInternal`, leve
+  `MissingReferenceException` sur `m_AtlasTextures` et le rebuild du texte est
+  annule. `UiLocalization.SanitizeFonts` retire ces polices dynamiques de la
+  chaine de secours ; garder les Noto statiques (`NotoSansJP/KR/SC/TC/RU`).
+  Ne pas remettre les `-Fallback` dans `LocalizedFonts.asset`.
+- **Le catalogue de polices doit etre reconstruit avant le player** : les
+  polices de `Assets/MonoBehaviour` ne sont pas dans `Resources` ; sans
+  `LocalizedFonts.asset`, elles ne sont pas incluses et le texte CJK reste
+  invisible. `BuildApp.Prepare` appelle `FontCatalogBuilder.Build`.
 - Les coordonnees de clic du player se calculent depuis le centre visuel du
   bouton : un clic sur le bord superieur peut sortir de la zone de 40 px.
   Le `RETOUR` d'OPTIONS est centre vers `(940, 776)` en 1600x900.
@@ -138,3 +152,29 @@ etre ecrase s'il est encore ouvert.
   `GraphicRaycaster` et le diagnostic renvoie `aucun hit`. La sonde mode 10 a
   ete retiree ; valider les clics dans le player avec une grille de
   coordonnees et les logs `[MenuController]`.
+- **`TMP_Dropdown` exporte avec un `Viewport` de taille nulle** : le
+  `Template/Viewport` d'`OptionsMenu.prefab` a `anchorMin = anchorMax = (0,0)`
+  et `sizeDelta = (0,0)`, donc le `Content` fait `-4` de large et les items
+  `-6`. La liste s'ouvre mais rien n'est dessine. `FixDropdownTemplate` doit
+  reparer les rects avant la premiere ouverture.
+- **Le `Blocker` de `TMP_Dropdown` survit a la destruction de l'ecran** :
+  `Show()` cree un voile plein ecran sous le canvas racine. Detruire l'ecran
+  sans `Hide()` laisse le voile actif et tous les clics suivants sont avales.
+  `CloseDropdowns` est appele dans `ShowScreen` et `BackToMenu`.
+- **Sonde : ne pas cliquer un dropdown dans la meme frame que sa creation** :
+  `TMP_Dropdown.Start()` n'a pas encore initialise `m_AlphaTweenRunner` ;
+  `Show()` leve `NullReferenceException` dans `AlphaFadeList`. Le probe mode 6
+  appelle `SendMessage("Start")` avant le clic simule.
+- **Sonde : rendre apres `Dump()`** : le PNG etait rendu avant l'ouverture de
+  la liste et montrait donc l'etat precedent. `MenuProbe` fait un second
+  `camera.Render()` apres le dump.
+- **Ne pas reutiliser un mode de dump existant** : le probe des centres de
+  boutons PlayMain a d'abord pris le numero `7`, qui masquait l'arborescence
+  complete. Il utilise maintenant `11`.
+- **Coordonnees de clic du selecteur de langue** : en 1600x900, le champ
+  LANGUE est centre vers `(593, 636)` et la premiere ligne vers `(473, 663)`.
+  Cliquer a `y = 636` touche le champ et referme la liste ; ce n'est pas un
+  chevauchement de la liste.
+- **Ne pas oublier de fermer le player avant un build** : l'exe ne peut pas
+  etre ecrase s'il est encore ouvert. Build #13 avait ete lance avec le player
+  #12c actif ; le processus a ete tue avant la fin de la compilation.

@@ -39,6 +39,12 @@ $env:BA_PROBE_OUT='E:\BattleAces_replay.png'
 $env:BA_PROBE_LOG='E:\BattleAces_replay.txt'
 $env:BA_PROBE_DUMP='0'
 Start-Process $unity -ArgumentList "-batchmode -quit -projectPath `"$proj`" -executeMethod App.EditorTools.MenuProbe.Run -logFile E:\BattleAces_probe.log" -Wait
+
+# Rendu dans une autre langue
+$env:BA_PROBE_LOCALE='ja'
+$env:BA_PROBE_SCREENS=';OptionsMenu'
+$env:BA_PROBE_OUT='E:\BattleAces_ja.png'
+Start-Process $unity -ArgumentList "-batchmode -quit -projectPath `"$proj`" -executeMethod App.EditorTools.MenuProbe.Run -logFile E:\BattleAces_probe_ja.log" -Wait
 ```
 
 ## Lancement du player
@@ -52,17 +58,41 @@ Start-Process 'E:\BattleAcesPlayer\BattleAces.exe' -ArgumentList '-screen-width 
 - Pendant une partie retail la souris est captive : le clavier a l'ecran reste
   le moyen fiable de cliquer.
 
+## Validation automatisee
+
+Scripts dans `E:\Battle Aces (Beta)\work` :
+
+- `BattleAces_click.ps1 -x -y -processId -wait` : clic synthetique avec
+  `SetForegroundWindow` (le focus est indispensable) ;
+- `BattleAces_shot.ps1 -out -processId` : capture de la fenetre du player ;
+- `BattleAces_locales.ps1 -processId` : ouvre OPTIONS > LANGUE et selectionne
+  les 16 locales au clavier, une capture par locale ;
+- `BattleAces_screens.ps1 -processId` : ouvre les 8 ecrans secondaires depuis
+  le menu, capture chacun et revient au menu.
+
+Les captures et logs restent sur `E:` et ne sont pas versionnes.
+
 ## Etat actuel
 
 - 13 ecrans retail instancies depuis leurs prefabs d'origine.
-- Localisation francaise appliquee a l'execution (`App.UiLocalization`).
+- Localisation runtime en 16 langues (`App.UiLocalization`), selecteur
+  OPTIONS > LANGUE, polices de secours CJK/russe via `LocalizedFonts.asset`.
 - Replay visuel jouable (lecture, pause, vitesse, scrubbing, reduction).
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,
   coche verte sur l'objet equipe.
-- Player build #9 valide : 13 ecrans, `SAISON 1` / `Fin de saison : 42 jours`,
+- Player build #14 valide : 13 ecrans, `SAISON 1` / `Fin de saison : 42 jours`,
   navigation et `RETOUR`, replay 2x/4x, reduction/restauration, `F8`, `QUITTER`.
+- Selecteur OPTIONS > LANGUE valide en clic et au clavier sur les **16
+  locales** (fr, en, de, es-419, es-ES, it, ja, ko, nl, pl, pt-BR, pt-PT,
+  ru, sv, zh-CN, zh-HK) : aucune exception TMP, aucun texte `@...` visible.
+  Les tables partielles retombent sur l'anglais (et `zh-HK` sur `zh-CN`).
+- La liste deroulante est reparee a l'execution (`Viewport` exporte de taille
+  nulle) ; les dropdowns sont fermes avant destruction d'un ecran pour ne pas
+  laisser le `Blocker` plein ecran actif.
+- PlayMain : cartes `2v2` / `1v1` et change de mode par clic ; `RETOUR` retail
+  valide. Voir `UI_REELLE_FR.md`.
 - Pipeline 3D/HDRP non fonctionnel : shaders exportes factices, package HDRP absent.
 - Simulation de partie impossible : `RGame.dll` exporte ne contient que des stubs.
 

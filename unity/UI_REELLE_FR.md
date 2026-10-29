@@ -76,15 +76,93 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
 ### Localisation
 
 - Source : 29 tables, 1 503 cles extraites vers
-  `Assets/App/Resources/Localization/localization.json`.
+  `Assets/App/Resources/Localization/localization.json` (16 locales).
+- Generateur : `serveur/analysis/loc_ui_map.py` ecrit un fichier
+  `ui_<locale>.json` par langue : `fr`, `en`, `de`, `es-419`, `es-ES`, `it`,
+  `ja`, `ko`, `nl`, `pl`, `pt-BR`, `pt-PT`, `ru`, `sv`, `zh-CN`, `zh-HK`.
+  Les locales partielles (`it`, `nl`, `pl`, `pt-PT`, `ru`, `sv`, `zh-HK`)
+  retombent sur le texte source pour les cles absentes.
 - Le package Unity Localization n'est pas installe ; tout passe par
   `App.UiLocalization`.
 - `Patch` compare d'abord le texte exact, puis le texte `Trim()` : beaucoup de
   chaines de prefab ont un `\n` final.
-- Fichiers courts : `ui_fr.json` (59 entrees), `ui_en.json` (54),
-  `units_fr.json` / `units_en.json` (53 noms d'unites).
-- Toutes les tables de localisation du jeu devront a terme etre importees pour
-  chaque langue disponible.
+- `LocalizedLabel` memorise pour chaque libelle son texte d'origine
+  (`source`), la derniere valeur appliquee (`applied`) et un drapeau
+  `ignore` pour les libelles pilotes par l'application (legende du dropdown
+  de langue). `Patch` est donc rejouable a chaque changement de langue sans
+  reconstruire les ecrans.
+- OPTIONS > LANGUE : la ligne `RegionContainer` est clonee en
+  `LanguageContainer` ; son `TMP_Dropdown` recoit les 16 locales et appelle
+  `MenuController.ChangeLocale`, qui change `UiLocalization.Locale`,
+  reconfigure les polices puis re-patche le menu et l'ecran courant. La ligne
+  CINEMATIQUE est masquee pour liberer la hauteur du `VerticalLayoutGroup`.
+- Fichiers courts : `ui_<locale>.json` (environ 268 a 284 entrees par locale),
+  plus `units_<locale>.json` (53 noms d'unites).
+- Toutes les tables de localisation du jeu sont importees pour les 16 locales.
+  Les tables partielles (`it`, `nl`, `pl`, `pt-PT`, `ru`, `sv`, `zh-HK`)
+  retombent sur `en-US` pour les cles absentes ; `zh-HK` retombe d'abord sur
+  `zh-CN`, puis sur `en-US`.
+
+#### Libelles stables et cles
+
+- `loc_ui_map.py` n'emet plus seulement des correspondances texte -> texte :
+  les libelles applicatifs sont emis en cles stables `@Table/Cle` (par ex.
+  `@OptionsMenu/General`, `@PlayMain/Leaderboards`, `@App/BackButton`).
+  `UiLocalization.TranslateKey` resout une cle dans les tables de la locale
+  courante, avec repli.
+- `LocalizedLabel.source` memorise la **cle** (et non le texte traduit) :
+  `Patch` peut donc rejouer chaque libelle a chaque changement de langue.
+- `SetTextDeep` / `SetTextAll` signifient desormais « valeur brute pilotee par
+  l'application » et marquent le libelle `ignore = true`. Les libelles
+  localisables passent par `SetKeyDeep` / `SetSourceDeep`.
+- `KEYED_LABELS` couvre les onglets d'OPTIONS, les titres d'ecran, la boutique,
+  le battlepass, le classement, le profil, les categories et filtres de
+  collection, les cosmetiques, les statuts d'amis, les libelles d'equipement,
+  les ligues et les chaines composees.
+- `KEYED_SEPARATORS` assemble les chaines composees (separateur du rating de
+  profil) ; `KEY_PREFIXES` ajoute les prefixes litteraux
+  (`@App/BackButton` -> `<  `) ; `KEY_OVERRIDES` corrige les traductions
+  retail incompletes.
+- `PREFIXED_TABLES` emet chaque cle `Units` en `@Units/<cle>` ;
+  `SetUnitNameDeep` ne retombe sur `entry.displayName` que si la cle est
+  absente.
+- Les cartes de mode (`1v1`, `2v2`, `1vAI`) sont des libelles bruts
+  (`SetRaw`) : le re-patch ne peut plus les remplacer par `GameMode/1v1`.
+  C'est la correction de la regression « toutes les cartes affichent 1vs1 »
+  du player #11.
+- `LANGUE` est un libelle ajoute par l'application ; ses 16 traductions sont
+  dans `APP_LABELS` de `loc_ui_map.py`.
+
+#### Polices
+
+- `Assets/App/Resources/LocalizedFonts.asset` est construit par
+  `App.EditorTools.FontCatalogBuilder` (appele par `BuildApp.Prepare`). Il
+  reference les 20 polices utilisees par les prefabs et les secours Noto
+  JP / KR / SC / TC / RU de `Assets/MonoBehaviour`.
+- `UiLocalization.ConfigureFonts` ajoute le secours de la langue courante a
+  chaque police ; Tomorrow ne contient ni CJK ni cyrillique.
+- Piege majeur : les polices `-Fallback SDF` exportees sont en mode
+  `Dynamic`. Certaines ont un atlas absent du player : TMP appelle alors
+  `TryAddCharacterInternal`, leve `MissingReferenceException` sur
+  `m_AtlasTextures` et annule le rebuild de tout le texte (ecran vide).
+  `UiLocalization.SanitizeFonts` ne retire **que** les secours dynamiques dont
+  l'atlas est inutilisable ; les secours JP/SC exportes valides sont conserves
+  pour ajouter les glyphes absents (par ex. `語`).
+- Etat verifie : les secours dynamiques JP et SC exportes fonctionnent
+  (`TryAddCharacters = True`) ; le secours TC exporte est casse
+  (`readable = 0`).
+- `TMP_FontAsset.CreateFontAsset(Font)` depuis les TTF/OTF complets fonctionne
+  pour JP/KR/SC/TC, y compris en gras.
+- Piege : un `TMP_Text` avec `Tomorrow` en police principale + secours CJK
+  dynamique rend **vide**. Pour le selecteur de langue, la police dynamique
+  CJK doit etre la police **principale**.
+- `LocalizedFontCatalog` stocke `languageSource` (`NotoSansKR-Bold.ttf`) et
+  `languageSimplifiedSource` (`NotoSansSC-Bold.otf`) ;
+  `FontCatalogBuilder` les remplit. `UiLocalization.LanguageFont` cree et met
+  en cache une police dynamique a partir de ces sources, avec le secours SC et
+  la police russe, et reutilise un shader TMP d'un prefab.
+- Le selecteur de langue (champ + items) utilise cette police ; les autres
+  libelles gardent leur police retail et leurs secours par langue.
 
 ## Notes par ecran
 
@@ -117,6 +195,45 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   (`Select a map`). Correction : definir `options[0].text`, `value = 0`,
   `RefreshShownValue()`, **puis** ecrire le label final
   (`PLATEFORME 17 - TERRE`).
+- Ligne LANGUE : `LanguageContainer` est un clone de `RegionContainer` ;
+  le champ est elargi a 360 px pour `Espanol (Latinoamerica)`. Le dropdown
+  contient les 16 locales et applique la police dynamique complete.
+
+#### Gabarit de liste deroulante
+
+- Cause racine de la liste invisible : dans `OptionsMenu.prefab`, le
+  `Template/Viewport` exporte a `anchorMin = anchorMax = (0,0)` et
+  `sizeDelta = (0,0)`. Le `Content` herite d'une largeur de `-4` et chaque
+  `Item` d'une largeur de `-6` : rien n'est dessine.
+- `MenuController.FixDropdownTemplate` repare la geometrie a l'execution :
+  `Viewport` remplit le template moins 10 px (barre de deflexion), `Content`
+  est ancre en haut avec `sizeDelta = (-4, 30)`, les items font 30 px de haut,
+  le template 300 px. Le fond devient opaque, les lignes ont un surlignage
+  bleu lisible et leurs libelles sont marques `ignore` (TMP_Dropdown les
+  remplit depuis `options`).
+- `TMP_Dropdown` cree un `Blocker` plein ecran sous le canvas racine.
+  `MenuController.CloseDropdowns` appelle `Hide()` sur tous les dropdowns
+  avant de detruire un ecran ou de revenir au menu ; sans cela le voile reste
+  actif et avale tous les clics suivants.
+- Geometrie de clic en 1600x900 : le champ LANGUE est centre vers
+  `(593, 636)` ; la liste s'ouvre juste en dessous, la premiere ligne
+  (`Francais`) est centree vers `(473, 663)`. Cliquer a `y = 636` touche le
+  champ et referme la liste ; ce n'est pas un chevauchement. Les lignes
+  suivantes sont espacees de 30 px. Le clavier (`DOWN`/`UP` + `ENTER`)
+  fonctionne aussi et permet d'atteindre les langues hors ecran.
+
+### PlayMain
+
+- Le titre est le placeholder `[PH] TITLE` ; `SetModeTitle` le remplace par
+  le mode brut (`1V1`, `2V2`).
+- Deux cartes : `2v2Button` a gauche, `1v1Button` a droite. Dans l'export,
+  les deux portent le placeholder `[PH] 1v1` ; `PrepareScreen` les etiquette
+  par leur conteneur (`SetCardLabel`) en libelles bruts.
+- Les cartes sont cablees sur `ShowScreen(PlayMainId, "2v2"|"1v1")` : cliquer
+  une carte reconstruit l'ecran avec le bon titre. Validation player #14 :
+  `1V1` -> clic gauche -> `2V2` -> clic droit -> `1V1`.
+- Coordonnees 1600x900 : carte 2v2 `(615, 513)`, carte 1v1 `(984, 513)`,
+  `RETOUR` retail `(1497, 872)`.
 
 ### EditDeck
 
@@ -242,6 +359,7 @@ Variables d'environnement :
 | `BA_PROBE_SCREEN` | id d'ecran a ouvrir (vide = menu) |
 | `BA_PROBE_SCREENS` | liste `;` : rend plusieurs ecrans dans la session |
 | `BA_PROBE_MODE` | mode passe a `ShowScreen` (ex. `1v1`) |
+| `BA_PROBE_LOCALE` | langue de rendu (`fr`, `ja`, `zh-CN`, `de`, `ru`...) |
 | `BA_PROBE_OUT` | PNG de sortie |
 | `BA_PROBE_LOG` | journal texte |
 | `BA_PROBE_DUMP` | `1` textes + images nommees, `2` toutes les images, `3` ... `8` selon la sonde |
@@ -249,12 +367,19 @@ Variables d'environnement :
 
 Modes de dump utiles :
 
+- `6` : diagnostic du selecteur LANGUE (etat du `TMP_Dropdown`, ouverture
+  simulee, rects du template, du viewport, du content et des items) ;
 - `7` : arborescence complete de `UIScreenCanvas` (rects, ancres, pivots,
   couleurs, sprites, materiaux, layouts) ;
 - `8` : test automatique des controles du replay (lecture/pause, vitesse,
   redemarrage, scrubbing, reduction/restauration) ;
 - `9` : test automatique de l'ecran cosmetiques (selection de ligne, clic
-  `EQUIPER`, deplacement de la coche verte, titre de detail).
+  `EQUIPER`, deplacement de la coche verte, titre de detail) ;
+- `11` : centres des boutons de `PlayMainScreen` en pixels de reference
+  1920x1080 (`BackButton`, `1v1Button`, `2v2Button`).
+
+Le probe rend une seconde fois apres `Dump()` : les PNG montrent donc l'etat
+modifie par le diagnostic (liste ouverte, onglet selectionne).
 
 ## Limites
 
