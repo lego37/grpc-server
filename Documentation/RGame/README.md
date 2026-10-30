@@ -135,6 +135,8 @@ pas confondre les deux.
 - Un « stub » désigne un corps de méthode vide dans `RGame.dll` exporté ; il
   ne prouve rien sur l'exécution.
 
+---
+
 ## 7. Corrections récentes (30/10/2026)
 
 - **FSM principale** : les transitions `Initial`, `MainMenu`,
