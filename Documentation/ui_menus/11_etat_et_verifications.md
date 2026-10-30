@@ -75,7 +75,7 @@ Contrôle du 30/10/2026, après le commit `511c791` :
 |---|---|
 | branche | `dev` |
 | HEAD au contrôle | `511c791 docs ui: resout les tables de popups et archive le dump obsolete` |
-| commits effectués pendant la campagne | 2 (`a063032`, `511c791`) |
+| commits effectués pendant la campagne | 2 de contenu (`a063032`, `511c791`), plus les mises à jour de cette fiche |
 | fichiers encore indexés hors commit | 137 |
 | répartition | 128 `serveur/frontemu_correction_test`, 5 `serveur/frontemu`, 3 `serveur/analysis`, 1 `prompt_en_cours.txt` |
 | fichiers non suivis | 0 |
@@ -88,7 +88,8 @@ scripts antérieurs `export_replay.py`, `export_all_replays.py` et
 Le commit `511c791` résout les trois tables de `UIPopupController`, met à jour
 les fiches `05`, `07`, `11`, `12` et `OUTILS_FR.md`, et archive
 `_dialog_script_map_hc.json` avec son manifeste. Les notes des outils externes
-(`Other Tools/.../README_BATTLE_ACES_FR.md`) sont hors de ce dépôt Git.
+(`Other Tools/.../README_BATTLE_ACES_FR.md`) sont hors de ce dépôt Git. Un
+commit de mise à jour de cette fiche suit ces deux commits de contenu.
 
 Les 137 fichiers restants sont des travaux antérieurs ou hors campagne :
 `frontemu_correction_test`, résultats de `frontemu`, `prompt_en_cours.txt`
