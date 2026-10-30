@@ -293,6 +293,32 @@ Les cinq sondes concernées sont archivées dans
 `ba_ui_find_test.js`, `ba_ui_find_names.js`. Ne pas les relancer ; les journaux
 sont dans `retail/preuves/2026-10-28/frida_*.log`.
 
+Deux exports IL2CPP sont absents du binaire retail :
+`il2cpp_method_is_static` et `il2cpp_method_get_pointer`. Les helpers Frida
+qui les appellent échouent avant même d'exécuter la sonde ; ce n'est pas un
+problème de script.
+
+### 5.1 Pièges des outils externes
+
+Notes détaillées, avec les chemins des outils :
+
+- [`Other Tools/UnityPy/README_BATTLE_ACES_FR.md`](../../../Other%20Tools/UnityPy/README_BATTLE_ACES_FR.md)
+  — ne pas parcourir les 95 555 `MonoBehaviour` du bundle `2fa2…` (access
+  violation), `read_typetree()` inutilisable sans type tree, crop par
+  `m_RD.textureRect` ;
+- [`Other Tools/AssetRipper_win_x64/README_BATTLE_ACES_FR.md`](../../../Other%20Tools/AssetRipper_win_x64/README_BATTLE_ACES_FR.md)
+  — level 2 vs level 3, prefabs aplatis, absence de `.spriteatlas`, doublons
+  de pages/sprites ;
+- [`Other Tools/Cpp2IL-dev/README_BATTLE_ACES_FR.md`](../../../Other%20Tools/Cpp2IL-dev/README_BATTLE_ACES_FR.md)
+  — corps de méthodes absents, types génériques mangles, stubs AOT ;
+- [`Other Tools/README_BATTLE_ACES_FR.md`](../../../Other%20Tools/README_BATTLE_ACES_FR.md)
+  — index de ces notes.
+
+Piège PowerShell 5.1 : `python script.py > dump.json` écrit en **UTF-16LE**
+avec BOM. Un `json.load(... encoding='utf-8')` échoue sur `0xff in position 0`.
+Convertir après coup (détecter le BOM, décoder en UTF-16, réécrire en UTF-8)
+ou utiliser `Out-File -Encoding utf8`.
+
 ## 6. Assets Unity
 
 | Outil | Usage |
@@ -309,6 +335,12 @@ sont dans `retail/preuves/2026-10-28/frida_*.log`.
 | `_map_dialog_scripts.py` | candidats de classes C# par recouvrement de champs |
 | `_count_loc_exact.py` | totaux exacts des collections de localisation |
 | `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` |
+
+`_map_dialog_scripts.py` ne donne que des **candidats** de classes, par
+recouvrement de champs. Les noms racines fiables viennent de `type` dans
+`_uiprefab_table.json`. Un ancien dump `_dialog_script_map_hc.json` a été
+archivé le 30/10/2026 : voir
+[`_archive/2026-10-30/README_FR.md`](_archive/2026-10-30/README_FR.md).
 
 Pour la pile UI (canvas, prefabs, Bindy, flow graph), le mode d'emploi
 détaillé est dans

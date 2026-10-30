@@ -81,6 +81,7 @@ retail ; entre parenthèses, l'équivalent ou le nom exact quand il diffère.
 | **`m_TableCollectionName`** | nom logique de la collection, source de vérité (`EditDeck`, `Units`…). Peut différer du nom du dossier. |
 | **`m_TableCollectionNameGuidString`** | GUID logique de la collection, distinct du GUID du fichier `Shared Data`. |
 | **`StringTable`** | asset qui contient les traductions d'une collection pour une locale (`m_TableData`). |
+| **`LocalizedStringTable`** | asset qui mappe un enum (`PopUpType`, `ErrorType`) vers une `LocalizedString`. Exemples : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable`. |
 | **entrée orpheline** | `m_Id` présent dans une table de locale mais absent du `Shared Data` (83 entrées, en-US seulement). |
 | **clé dupliquée** | `m_Key` identique pour deux `m_Id` (`ExpansionBuilt` dans `Units`). |
 | **locale** | langue (`fr-FR`, `en-US`…). 16 locales, dont 7 partielles ou vides. |
@@ -108,7 +109,7 @@ retail ; entre parenthèses, l'équivalent ou le nom exact quand il diffère.
 | **`UIMenuController`** | contrôleur qui affiche et masque le menu principal. |
 | **`MenuFlowController`** | contrôleur qui pilote le `FlowGraph`. |
 | **`UIMenuTutorialController`** | contrôleur des tutoriels de menu (`CheckTutorialTrigger`). |
-| **`UIPopupController`** | contrôleur des popups simples, spinners et dialogues. |
+| **`UIPopupController`** | contrôleur des popups simples, spinners et dialogues. Porte les trois `LocalizedStringTable` de titres et d'erreurs. |
 | **`UIDialogController`** | contrôleur des dialogues. |
 | **`UILoginFlowController`** | contrôleur des modales de connexion (connexion, reconnexion, maintenance…). |
 | **`MenuSceneManager`** | gestionnaire de la scène de menu et des racines UI 3D. |

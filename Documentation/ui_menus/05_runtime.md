@@ -312,9 +312,9 @@ Composant de `UIPopupCanvas`.
 |---|---|
 | `_simpleDialog` | `ShowUIObject` id `89`, canvas `0` |
 | `_spinnerDialog` | `ShowUIObject` id `107`, canvas `0` |
-| `_popupTypeToTilteTable` | GUID `22c2367473bfa8f4d9cfeacc02d2740d` |
-| `_purchaseErrorStringTable` | GUID `88440368dd87c284f914fe6b20237367` |
-| `_serverErrorStringTable` | GUID `aea32c21a87e7394eba5e443537e0f72` |
+| `_popupTypeToTilteTable` | `PopUpTitleTable.asset`, GUID `22c2367473bfa8f4d9cfeacc02d2740d` |
+| `_purchaseErrorStringTable` | `PurchaseErrorStringTable.asset`, GUID `88440368dd87c284f914fe6b20237367` |
+| `_serverErrorStringTable` | `ServerErrorStringTable.asset`, GUID `aea32c21a87e7394eba5e443537e0f72` |
 
 Méthodes et signaux :
 

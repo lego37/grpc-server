@@ -310,13 +310,49 @@ l'`m_Id` n'existe pas dans le `Shared Data` (46 et 37).
 | deck | `EditDeck` | `5444a92bcd14be8449d73651b0d0c062` |
 | boutique | `Shop` | `77a0ecebf57127a4397ccdae648ca44b` |
 | battlepass | `Battlepass` | `99752922669771848b64bea452f3b88b` |
-| titres de popups | table de `UIPopupController` | `22c2367473bfa8f4d9cfeacc02d2740d` |
-| erreurs d'achat | table de `UIPopupController` | `88440368dd87c284f914fe6b20237367` |
-| erreurs serveur | table de `UIPopupController` | `aea32c21a87e7394eba5e443537e0f72` |
 
-Les trois GUID de `UIPopupController` sont des **références d'asset** lues
-dans `RGameManagers.unity`. Les résoudre vers un nom de collection demande
-le catalogue ; ce n'est pas fait ici.
+Trois autres références de `UIPopupController` ne sont **pas** des collections
+mais des assets `LocalizedStringTable` : leurs entrées portent des
+`LocalizedString` qui pointent vers les collections `Shop` ou `GlobalUI`.
+
+| Asset | GUID d'asset | Champ de `UIPopupController` |
+|---|---|---|
+| `PopUpTitleTable.asset` | `22c2367473bfa8f4d9cfeacc02d2740d` | `_popupTypeToTilteTable` |
+| `PurchaseErrorStringTable.asset` | `88440368dd87c284f914fe6b20237367` | `_purchaseErrorStringTable` |
+| `ServerErrorStringTable.asset` | `aea32c21a87e7394eba5e443537e0f72` | `_serverErrorStringTable` |
+
+Les GUID viennent des `.meta` des trois assets, exportés à la racine de
+`ExportedProject\Assets` et présents dans `RGameManagers.unity`. Dans
+`assets_map.json`, leurs basenames (`PopUpTitleTable.asset`, etc.) sont
+rattachés au bundle `22afcd27e427dc74c718d35a50f695e4.bundle`.
+
+Contenu résolu en `en-US` :
+
+| Table | Enum | Table/clé | Valeur |
+|---|---|---|---|
+| `PopUpTitleTable` | `PopUpType 0` | `Shop/PurchaseErrorTitle` | Purchase Error |
+| `PopUpTitleTable` | `PopUpType 1` | `GlobalUI/ServerErrorTitle` | Server Error |
+| `PurchaseErrorStringTable` | `ErrorType 1` | `Shop/PurchaseErrorTooMany` | Cannot purchase this many items at once. |
+| `PurchaseErrorStringTable` | `ErrorType 2` | `Shop/PurchaseErrorMissingDefinition` | The Item is missing a proper Steam Definition. |
+| `PurchaseErrorStringTable` | `ErrorType 3` | `Shop/PurchaseErrorRecipeNotFound` | This item is not properly set up for purchase. |
+| `PurchaseErrorStringTable` | `ErrorType 4` | `Shop/PurchaseErrorRequiredItems` | Do not own enough currency to purchase this item. |
+| `PurchaseErrorStringTable` | `ErrorType 5` | `Shop/PurchaseErrorFailed` | The purchase of this item has failed. Please try again later. |
+| `PurchaseErrorStringTable` | `ErrorType 6` | `Shop/PurchaseErrorFailed` | idem `ErrorType 5` |
+| `PurchaseErrorStringTable` | `ErrorType 7` | `Shop/PurchaseErrorFailed` | idem `ErrorType 5` |
+| `PurchaseErrorStringTable` | `ErrorType 8` | `Shop/PurchaseErrorUnknown` | An unknown purchasing issue has occured. |
+| `ServerErrorStringTable` | `ErrorType 1` | `GlobalUI/ServerErrorTimeOut` | Server Timed Out |
+| `ServerErrorStringTable` | `ErrorType 2` | `GlobalUI/ServerErrorGeneralFailure` | General Failure |
+| `ServerErrorStringTable` | `ErrorType 3` | `GlobalUI/ServerErrorBackOff` | Too many server requests at this time |
+
+Il n'y a **aucune entrée sérialisée** pour `PopUpType` au-delà de `1` ni pour
+`ErrorType` au-delà de `8` (achat) et `3` (serveur). Le comportement de repli
+pour une valeur inconnue n'est pas prouvé.
+
+`PopUpTitleTable` ne contient que deux titres, un pour les popups d'achat et
+un pour les popups serveur. Le contrôleur ne sérialise qu'un seul dialogue
+simple (`_simpleDialog` → `89`) ; l'usage effectif de `89` par
+`HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` reste
+**inféré**, faute de désassemblage de ces deux méthodes.
 
 ### 5.4 Affichage dans les prefabs
 
@@ -453,6 +489,7 @@ Voir `retail/README_FR.md` et `demarrage/`.
 | entrée orpheline | 83 IDs en-US absents du `Shared Data` | `loc_export.py` les ignore ; ne pas les compter comme clés |
 | adresse `.unity` | une seule scène adressée par nom | charger par GUID / `GameSceneSO` |
 | `m_TableCollectionNameGuidString` vs `m_SharedData` | deux GUID pour la même table | le premier est la clé logique, le second la référence Unity |
+| GUID de `UIPopupController` | ce ne sont pas des GUID de collection | assets `LocalizedStringTable` (`PopUpTitleTable`, etc.) à la racine de l'export |
 
 ## 9. Ce qu'il faut retenir pour reconstruire
 

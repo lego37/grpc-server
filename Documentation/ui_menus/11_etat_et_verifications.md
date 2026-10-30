@@ -45,6 +45,7 @@ fiches thématiques : elle donne les points de contrôle.
 | 5 collections exportées | `_loc_ui_menus.json` : `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop`, `Battlepass`, 629 clés | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
 | `-516581233` = `BattlepassFinalRewardVM` | composant `114500795986809160` : `_bindings` + `_battlepassVM` seuls, aucun champ de `ProgressionRewardItemVM` | `BattlepassMainScreen.prefab` |
 | polices Tomorrow | assets `Tomorrow-*.asset` + GUID dans les prefabs | export 2026 |
+| trois tables de popups résolues | `.meta` + `RGameManagers.unity` : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3 |
 
 Les dumps cités sont dans `serveur/analysis/`. Les désassemblages sont des
 fichiers `_dis_*.txt`, produits par `il2cpp_disasm.py` sur les adresses du
@@ -60,7 +61,7 @@ dump IL2CPP.
 | condition exacte de la UI 3D | inférée | test `[+0x30][+0x10]` non décodé | comportement |
 | scène cockpit | absente | GUID introuvable | nul, repli canvas |
 | déclencheurs de 9 dialogues secondaires | inférés | `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` n'ont aucun lien sérialisé hors `UIPrefabTable` | comportement exact |
-| GUID de trois tables de `UIPopupController` | non résolus vers un nom | catalogue non inversé | libellés de popups |
+| usage de `89` par les popups d'achat et serveur | inféré | `HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` non désassemblées | comportement exact du popup |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
 
 Ces points ne bloquent pas la reconstruction structurelle. Ils bloquent une
@@ -68,34 +69,27 @@ fidélité pixel ou un comportement exhaustif.
 
 ## 4. État du dépôt
 
-Contrôle du 30/10/2026 :
+Contrôle du 30/10/2026, après le commit `a063032` :
 
 | Élément | Valeur |
 |---|---|
 | branche | `dev` |
-| HEAD | `75bbb41 Docs et outils : HDRP, replays, demarrage retail, analyse gRPC` |
-| commits effectués pendant la campagne | **aucun** |
-| fichiers dans l'index | 301 (snapshot de session, sans commit) |
-| fichiers indexés puis modifiés | 11 : 10 fiches/README et `serveur/analysis/loc_export.py` |
-| fichiers indexés modifiés avant la campagne | `prompt_en_cours.txt`, `serveur/analysis/export_replay.py`, `serveur/analysis/loc_ui_map.py` |
-| fichiers non suivis | 14 : fiches 14 et 15, 2 outils de dialogues, 7 artefacts de dialogues, 3 artefacts de localisation |
+| HEAD | `a063032 docs ui: dialogues secondaires, localisation et outils d'analyse` |
+| commits effectués pendant la campagne | 1 (`a063032`) |
+| fichiers encore indexés hors commit | 137 |
+| répartition | 128 `serveur/frontemu_correction_test`, 5 `serveur/frontemu`, 3 `serveur/analysis`, 1 `prompt_en_cours.txt` |
+| fichiers suivis modifiés après le commit | 6 : `05`, `07`, `11`, `12`, `OUTILS_FR.md`, `_archive/README_FR.md` |
+| fichiers non suivis avant le commit de mise à jour | 2 : manifeste et dump archivés le 30/10 |
 
-Trois des fichiers indexés modifiés l'étaient **avant** cette campagne :
+Le commit `a063032` contient `Documentation/ui_menus` (fiches 01 à 15 et
+README) et les outils/artefacts de `serveur/analysis`, **sauf** les trois
+scripts antérieurs `export_replay.py`, `export_all_replays.py` et
+`loc_ui_map.py`, volontairement laissés hors commit.
 
-- `prompt_en_cours.txt` ne doit pas être modifié ;
-- `export_replay.py` et `loc_ui_map.py` sont des travaux antérieurs.
-
-`OUTILS_FR.md` a été complété pendant cette campagne : cinq lignes d'outils
-UI et un lien vers [10_outils.md](10_outils.md). `loc_export.py` a reçu
-`--list-tables`, `--table` répétable et le filtrage insensible à la casse.
-
-`Documentation/ui_menus/` est présent dans l'index Git (snapshot de session)
-pour les fiches 01 à 13 et le README ; les fiches 14 et 15 restent non
-suivies, comme les outils et artefacts de dialogues
-(`_dump_dialog_bindings.py`, `_map_dialog_scripts.py`,
-`_bind_dialogs_full.json`, `_dialog_script_map*.json/txt`, `_dialogs_*`) et
-les artefacts de localisation (`_loc_audit.py`, `_loc_audit.json`,
-`_loc_ui_menus.json`). Aucun `git commit` n'a été effectué.
+Les 137 fichiers restants sont des travaux antérieurs ou hors campagne :
+`frontemu_correction_test`, résultats de `frontemu`, `prompt_en_cours.txt`
+(à ne pas modifier) et les trois scripts ci-dessus. `_dialog_script_map_hc.json`
+provient d'une regex erronée ; il est obsolète et ne doit pas être réutilisé.
 
 ```powershell
 cd 'E:\Battle Aces (Beta)\work'
@@ -133,7 +127,7 @@ Get-Process | Where-Object { $_.ProcessName -match 'Battle|steam' }
 | `serveur/frontemu/` original | non modifié |
 | exports Unity | lus seulement |
 | bundles | lus seulement |
-| dépôt Git | aucun commit |
+| dépôt Git | 1 commit sur `dev` (`a063032`), aucun push |
 
 Les scripts de cette campagne écrivent uniquement dans
 `serveur/analysis/` (dumps) et `work/Documentation/ui_menus/` (fiches). Les captures et
@@ -249,6 +243,18 @@ Attendu : `{'prefabs': 22, 'found': 22, 'components': 134, 'bindings': 299,
 'targets': 415}`, puis les 22 lignes du tableau de
 [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 1.
 
+### 7.11 Tables de popups de `UIPopupController`
+
+```powershell
+cd 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets'
+Select-String -Path 'PopUpTitleTable.asset.meta','PurchaseErrorStringTable.asset.meta','ServerErrorStringTable.asset.meta' -Pattern '^guid:'
+Select-String -Path 'RGameManagers.unity' -Pattern '22c2367473bfa8f4d9cfeacc02d2740d|88440368dd87c284f914fe6b20237367|aea32c21a87e7394eba5e443537e0f72'
+```
+
+Attendu : trois GUID, puis les champs `_popupTypeToTilteTable`,
+`_purchaseErrorStringTable`, `_serverErrorStringTable`. Les clés résolues sont
+dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
+
 ## 8. Journal des vérifications
 
 | Date | Vérification | Résultat |
@@ -272,15 +278,18 @@ Attendu : `{'prefabs': 22, 'found': 22, 'components': 134, 'bindings': 299,
 | 30/10/2026 | syntaxe des outils UI | `py_compile` OK |
 | 30/10/2026 | localisation auditée | 29 tables, 1 504 IDs, 1 503 clés, 13 973 entrées, 83 orphelines |
 | 30/10/2026 | export localisation | 5 tables, 629 clés, `_loc_ui_menus.json` |
-| 30/10/2026 | Git | aucun commit, 301 fichiers dans l'index, 14 non suivis |
+| 30/10/2026 | tables de popups | 3 GUID résolus : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` |
+| 30/10/2026 | Git | commit `a063032`, 137 fichiers encore indexés, 1 non suivi |
 
 ## 9. Prochaines étapes utiles
 
 1. Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
    `45` et `75` par un test retail ou un désassemblage ciblé.
-2. Résoudre les trois GUID de tables de `UIPopupController`.
-3. Exporter les 24 collections restantes et réconcilier les 83 entrées
+2. Exporter les 24 collections restantes et réconcilier les 83 entrées
    orphelines (`CosmeticItems`, `Units`) avec le `Shared Data`.
+3. Désassembler `HandleShowPurchaseErrorDialog` et
+   `HandleShowServerErrorDialog` pour confirmer l'usage de `89` et le choix
+   du titre.
 4. Documenter la condition exacte de la UI 3D si un test retail permet de la
    lever.
 5. Documenter les sprites hors atlas (icônes de données, portraits) et les
