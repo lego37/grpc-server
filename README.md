@@ -23,18 +23,26 @@ Repository for the gRPC Server project
 - Copie FrontEmu de correction/test : dossier local non versionne
   (`serveur/frontemu_correction_test/README_AMELIORATIONS_FR.md`).
 
-### Parcours retail documenté (28/10/2026)
+### Menus et UI retail
 
-- [Index du parcours retail](retail/README_FR.md)
-- [Menu principal](retail/01_menu_principal_FR.md)
-- [Unit Deck](retail/02_deck_FR.md)
-- [Cosmétiques](retail/03_cosmetiques_FR.md)
-- [Warpath / Season 0](retail/04_warpath_FR.md)
-- [Boutique — absence et cause](retail/05_boutique_FR.md)
-- [1v1, menu en jeu et concession](retail/06_1v1_et_abandon_FR.md)
-- [Replay local](retail/07_replay_FR.md)
-- [Échecs, pièges et fausses pistes](retail/08_echecs_et_pieges_FR.md)
-- [Preuves du 28/10](retail/preuves/2026-10-28/)
+- [Index des menus retail — 15 fiches](Documentation/ui_menus/README.md)
+- [Boot et chaîne d'affichage](Documentation/ui_menus/02_boot.md)
+- [Canvas et prefabs](Documentation/ui_menus/04_canvas_et_prefabs.md)
+- [Recette d'un nouvel écran](Documentation/ui_menus/08_recette_menu.md)
+- [Échecs et pièges UI](Documentation/ui_menus/09_echecs_et_pieges.md)
+
+### Pile de partie, scènes, unités et HDRP
+
+- [Index HDRP / simulation](Documentation/HDRP/README.md)
+- [Pile du client et démarrage](Documentation/HDRP/01_pile_et_boot.md)
+- [Simulation native (`Simulation.dll`, `aiprogram.dll`)](Documentation/HDRP/02_simulation_native.md)
+- [Scènes et cartes](Documentation/HDRP/03_scenes_et_cartes.md)
+- [Unités et données](Documentation/HDRP/04_unites_et_donnees.md)
+- [Menus et HUD](Documentation/HDRP/05_menus_et_ui.md)
+- [HDRP et rendu](Documentation/HDRP/06_hdrp_et_rendu.md)
+- [Outils d'analyse](Documentation/HDRP/07_outils.md)
+- [Échecs et pièges](Documentation/HDRP/08_echecs_et_pieges.md)
+- [État et limites](Documentation/HDRP/09_etat_et_limites.md)
 
 Le retail se pilote **à la souris** : le clavier synthétique est ignoré par le
 nouvel Input System. La boutique n'est pas accessible dans cet état (bouton

@@ -9,6 +9,11 @@ Date de la passe : **21/10/2026** (revalidation 26/10/2026). Environnement :
 client build **37822** (Unity 2022.3.40f1), FrontEmu sur `127.0.0.1:10148`,
 vrai Steam via proxy relais (App ID de test **480**).
 
+> Documentation complémentaire : menus retail
+> [`Documentation/ui_menus/`](Documentation/ui_menus/README.md) ; pile de
+> partie, scènes, unités et HDRP
+> [`Documentation/HDRP/`](Documentation/HDRP/README.md).
+
 ---
 
 ## 0. Méthode
