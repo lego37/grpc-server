@@ -1459,28 +1459,35 @@ replay ») : le replay est **local**. Le client contient une machine à états
 complète (`RGameSingleton+RGameReplayFileState`, `+RGameReplaySmokeTestState`,
 `Replay.LoadFromStream/Play/Seek`, `AutoSaveReplays`).
 
-### 1. Les options `-replayfiles` / `-replaysmoketest` sont INERTES
+### 1. Les options de replay : variables prouvées, noms d'arguments à retrouver
 
-Vérifié sur le vrai jeu (lancement par `SmartSteamLoader_x64.exe`, chemin
-absolu valide, argv correct) :
+**Correction du 30/10/2026** : l'ancienne conclusion « les options sont
+INERTES » était trop forte. Le désassemblage de `GameAssembly.dll` prouve que
+`ReplayFiles` (`VariableRegister+0x280`), `ReplaySmokeTest` (`+0x298`),
+`ReplayStartFrame` (`+0x288`) et `ReplayEndFrame` (`+0x290`) sont **lues** par
+la FSM (`RGameInitialState.Update`, `RGameReplayFileState`,
+`RunSmokeTestReplayUpdate`).
 
-```
-Command Line Args: ...\Battle Aces.exe -replayfiles C:\BAReplays\test.rep -replaystartframe 0 -replayendframe 1000
-(et aucune ligne "Load replay:" / "Starting replay smoke test" dans Player.log)
-```
+Ce qui est réellement établi :
 
-Cause, dans le binaire :
+- l'essai du 20/10 utilisait la forme `-replayfiles ...` (un seul tiret) ;
+- `ParseVariableArguments` (`0x183795520`) ne retient que les arguments
+  commençant par `--`, retire les deux caractères, et prend l'argument suivant
+  s'il ne commence pas par `-` ;
+- ces invocations n'ont donc jamais rempli le dictionnaire construit par
+  `ParseVariableArguments` ;
+- `ParseAliases` (`0x1837957A0`) ne reconnaît en plus que `-frontoverride` →
+  `Variable.set_Value` ;
+- `ReadVariables` pointe vers `0x6af170`, une adresse **partagée non
+  désassemblable** : on ne peut pas conclure qu'elle est vide, ni prouver le
+  mapping clé → variable.
 
-- `RGameConfigCommandLineLoader.Load` (`0x183795340`) ne fait que **stocker**
-  le dictionnaire (`this+0x10`) et les argv (`this+0x18`), puis appeler
-  `ParseAliases`.
-- `RGameConfigCommandLineLoader.ReadVariables` vaut le stub vide partagé
-  (`RVA 0x6af170`) : **personne n'applique le dictionnaire aux variables**.
-- `ParseAliases` (`0x1837957A0`) ne reconnaît qu'un seul alias :
-  `-frontoverride` → écrit directement `Variable.set_Value`.
-
-D'où : `-frontoverride` fonctionne, tout le reste est ignoré. Inutile de
-chercher un problème de guillemets ou d'antislash.
+Conséquence pratique : `-frontoverride` fonctionne ; pour les replays, il
+faut essayer la forme à double tiret, par exemple
+`--ReplayFiles C:\BAReplays\test.rep`, `--ReplaySmokeTest true`,
+`--ReplayStartFrame 0`, `--ReplayEndFrame 1000`. La casse et le nom exact des
+clés restent **non prouvés** ; un essai négatif ne suffira pas à conclure
+tant que `ReadVariables` n'est pas résolu.
 
 ### 2. Comment le jeu choisit (preuve assembleur)
 

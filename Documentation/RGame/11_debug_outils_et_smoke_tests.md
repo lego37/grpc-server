@@ -340,9 +340,12 @@ pas des outils UI : ils servent à inspecter les règles de `fuzzylogicai.dll`.
 | `PlayModeTest` | `0x2C0` | play mode |
 | `DPSTest` | `0x2C8` | test de DPS |
 
-**Piège** : dans le build `37822`, les options `-replayfiles`,
-`-replaysmoketest`, `-replaystartframe` et `-replayendframe` sont **inertes**.
-Voir [`09_replay.md`](09_replay.md).
+**Prouvé** : ces variables sont lues par les états de smoke test et par la
+coroutine `RunSmokeTestReplayUpdate` (voir [`09_replay.md`](09_replay.md) §6).
+**Inféré** : le nom exact de l'argument de ligne de commande qui alimente
+chaque variable ; `ReadVariables` n'est pas désassemblable. Les messages
+`-replaystartframe` / `-replayendframe` de `ShouldCapture` sont historiques et
+ne prouvent pas que les variables sont inertes.
 
 ### 6.2 `RGameInit.SmokeTestTimeout`
 
@@ -368,7 +371,16 @@ seul mécanisme de sortie exploitable sans UI.
 | `Update` | `0x3DF4F40` |
 | Champ d'état | `_smokeTestHandle` (`CoroutineHandle`, `0x20`) |
 
-Il lance un replay de test, vérifie l'avancement et écrit le résultat.
+`TransitionIn` appelle
+`Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "SmokeTestReplay"), "*.rep")`,
+journalise `Starting replay smoke test number of files: {0}`, puis lance
+`RunCoroutine(RunSmokeTestReplayUpdate(files))`. Si `PerfTest` (`0x2A8`) est
+vrai, il s'abonne en plus à `GamePresentationStartedEvent`. `Update` se
+réduit à `return !IsRunning(_smokeTestHandle)`.
+
+Le build retail `37822` contient un `.rep` dans
+`StreamingAssets/SmokeTestReplay/`, donc ce chemin est exécutable sans
+préparer de fichier.
 
 ### 6.4 `RGameReplayFileState`
 
@@ -379,21 +391,33 @@ Il lance un replay de test, vérifie l'avancement et écrit le résultat.
 | `Update` | `0x3DF4B10` |
 | Champ d'état | `_smokeTestHandle` (`0x20`) |
 
-Même structure, pour la lecture d'un ou plusieurs `.rep` passés en paramètre.
+`TransitionIn` lit `ReplayFiles` (`VariableRegister+0x280`) comme un
+`String[]`, combine chaque entrée avec `Application.streamingAssetsPath` via
+`Path.Combine`, puis lance la même coroutine. `Update` se réduit à
+`return !IsRunning(_smokeTestHandle)`.
 
 ### 6.5 `RGameSingleton.RunSmokeTestReplayUpdate`
 
 `RGameSingleton` porte une coroutine
-`RunSmokeTestReplayUpdate(string[] replayFiles)` (`0x3DEA020`). Elle :
+`RunSmokeTestReplayUpdate(string[] replayFiles)` (`0x3DEA020`), dont le corps
+est dans `<RunSmokeTestReplayUpdate>d__332.MoveNext` (`0x3DF8D30`). Elle a
+**deux appelants prouvés** : `RGameReplayFileState.TransitionIn` et
+`RGameReplaySmokeTestState.TransitionIn`.
 
-- itère sur les fichiers ;
-- ouvre un `FileStream` ;
-- suit `endFrame` ;
-- écrit un journal (`StreamWriter`).
+Séquence :
 
-**Prouvé** : la méthode, ses champs de state machine (`replayFiles`, `rfile`,
-`fileStream`, `endFrame`, `writer`). **Inféré** : son appelant — aucun appel
-n'est visible dans les stubs, et les options de replay sont inertes en retail.
+- tableau vide → `Application.Quit(2)` ;
+- `_forceCrashGame` (`0xC8`) → `throw new Exception("Force Crash for testing what happen when crash")` ;
+- par fichier : log `Load replay: `, `FileStream`, `Replay.LoadFromStream`,
+  lecture de `ReplayStartFrame` / `ReplayEndFrame`, `ShouldCapture` ;
+- si capture : CSV `replay_markers_{0:yyyyMMdd_HHmmss}.csv`, vitesse 1×,
+  `Pause`, `Seek`, marqueurs optionnels, une ligne par frame Unity, fin à
+  `CurrentFrame == endFrame` ou si la FSM de replay quitte l'inactivité ;
+- sinon : `PlaybackSpeed = ProfilingOutput ? 1.0f : 16.0f`, `Play`, boucle
+  jusqu'à `CurrentFrame == endFrame`, puis `Completed replay: `.
+
+**Prouvé** : la coroutine, ses deux appelants et toute la séquence ci-dessus.
+Le détail des bornes est dans [`09_replay.md`](09_replay.md) §6.3–6.4.
 
 ### 6.6 `RGameAiSmokeTestState`
 
@@ -431,16 +455,16 @@ des display classes. **Inféré** : les conditions exactes de succès.
 
 ---
 
-## 7. Ce qui reste inutilisable en retail
+## 7. Ce qui reste inutilisable ou incertain en retail
 
 | Outil | État | Raison |
 |---|---|---|
-| `-replayfiles` | inerte | option déclarée, chemin non déclenché |
-| `-replaysmoketest` | inerte | idem |
+| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; seul le nom d'argument CLI est **inféré** |
+| `RunSmokeTestReplayUpdate` | **prouvé** | deux appelants : états replay fichier et smoke test |
 | `UIDebugController` | vide | aucun contenu compilé |
 | terminal | présent | accessible seulement si le hotkey est connu |
 | `DebugInventoryServiceUIController` | présent | nécessite un prefab de debug |
-| smoke tests | présents | dépendent d'options inertes |
+| smoke tests | présents et déclenchables | dépendent des variables de lancement |
 | `ProfilerTimings` | présent | sortie CSV seulement |
 
 ---
@@ -455,6 +479,9 @@ des display classes. **Inféré** : les conditions exactes de succès.
 - `UIDebugController` est vide : ne pas lui prêter de fonctionnalité.
 - Les smoke tests sont des états de FSM, pas des scripts autonomes ; ils
   dépendent du lanceur (options, environnement, front).
+- Le nom exact des arguments de ligne de commande qui alimentent
+  `ReplayFiles`, `ReplaySmokeTest`, `ReplayStartFrame` et `ReplayEndFrame`
+  reste **inféré** : `ReadVariables` n'est pas désassemblable.
 - Aucun résultat de smoke test n'est archivé dans le dépôt.
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

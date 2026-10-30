@@ -285,13 +285,19 @@ retrouvé).
 - pour chaque entrée, `Path.Combine(Application.streamingAssetsPath, entry)` ;
 - passe la liste à `RunSmokeTestReplayUpdate`.
 
-Cette entrée dépend de la variable `ReplayFiles`. Or
-`RGameConfigCommandLineLoader.ReadVariables` est un **stub vide** dans ce
-build : les options `-replayfiles`, `-replaystartframe`, `-replayendframe` et
-`-replaysmoketest` sont **inertes** (voir
-[`../../serveur/frontemu/README_FR.md`](../../serveur/frontemu/README_FR.md),
-section « Les options sont INERTES »). Seul `-frontoverride` est reconnu par
-`ParseAliases`.
+Cette entrée dépend de la variable `ReplayFiles`. Le parseur de ligne de
+commande (`RGameConfigCommandLineLoader.ParseVariableArguments`, `0x3795520`)
+ne retient que les arguments de forme `--nom valeur` ; `ParseAliases`
+(`0x37957A0`) ne reconnaît en plus que `-frontoverride`. En revanche,
+`ReadVariables` pointe vers `0x6AF170`, une adresse partagée non
+désassemblable : la correspondance exacte entre le nom d'argument et
+`ReplayFiles` reste **inférée**.
+
+Les essais précédents avec `-replayfiles` (un seul tiret) n'alimentaient donc
+pas le dictionnaire de variables. Cela ne prouve pas que la variable est
+inerte : la FSM la lit, et `RGameInitialState.Update` la teste en premier. La
+forme exacte à essayer est `--ReplayFiles <chemin>` (ou une variante de casse),
+sans garantie tant que `ReadVariables` n'est pas résolu.
 
 ### 5.3 Entrée `RGameReplaySmokeTestState`
 
@@ -306,26 +312,34 @@ log "Starting replay smoke test number of files: {0}"
 
 `RunSmokeTestReplayUpdate.MoveNext` (`0x183DF8D30`) parcourt les fichiers :
 
-1. ouvre un `FileStream` ;
-2. `Replay.LoadFromStream` ;
-3. lit `ReplayStartFrame` (`+0x288`) et `ReplayEndFrame` (`+0x290`) ;
-4. si `ShouldCapture(start, end)` est faux, `endFrame = Replay.LastFrame` ;
-5. règle la vitesse, puis `Play` ou `Seek` ;
-6. capture éventuellement les marqueurs de profilage ;
-7. écrit un CSV `replay_markers_{yyyyMMdd_HHmmss}.csv` avec l'en-tête
-   `RenderedFrameCount,FrameCount,SimFrameCount,<markers>` ;
-8. logue `Load replay: ` et `Completed replay: ` ;
-9. peut appeler `Application.Quit(2)` à la fin.
+1. si le tableau est vide, `Application.Quit(2)` ;
+2. logue `Load replay: `, ouvre un `FileStream` ;
+3. `Replay.LoadFromStream` ;
+4. lit `ReplayStartFrame` (`+0x288`) et `ReplayEndFrame` (`+0x290`) ;
+5. `ShouldCapture(start, end)` valide les bornes :
+   - `-1` / `-1` → pas de capture, `endFrame = Replay.FrameCount` ;
+   - `end == -1` → capture jusqu'à `Replay.FrameCount` ;
+   - sinon capture de `start` à `end` ;
+6. chemin capture : vitesse 1×, `Pause`, `Seek(start)`, marqueurs optionnels,
+   CSV `replay_markers_{yyyyMMdd_HHmmss}.csv` avec l'en-tête
+   `RenderedFrameCount,FrameCount,SimFrameCount,<markers>`, une ligne par
+   frame Unity ;
+7. chemin lecture simple : `PlaybackSpeed = ProfilingOutput ? 1.0f : 16.0f`,
+   `Play`, `SpectatorPlayerViewEnabled = true` ;
+8. fin à `CurrentFrame == endFrame`, puis `Completed replay: `.
 
-Vitesse par défaut : `ProfilingOutput ? 1.0f : 16.0f`. Dans le build
-observé, `ProfilingOutput` est faux, donc le smoke test joue à **16×**. Le
-patch `replay_patch.mjs` neutralise le saut `0x183DF92A7` (`je` → `nop nop`)
-pour forcer **1×**, tout en laissant les boutons de vitesse de
+Attention : le CSV de marqueurs n'est écrit **que** si `ShouldCapture` est
+vrai. Avec les valeurs par défaut `-1` / `-1`, le smoke test joue à 16× et
+n'écrit aucun CSV. Dans le build observé, `ProfilingOutput` est faux et
+`ShouldCapture` retourne faux : le smoke test joue donc à **16×**. Le patch
+`replay_patch.mjs` neutralise le saut `0x183DF92A7` (`je` → `nop nop`) pour
+forcer **1×**, tout en laissant les boutons de vitesse de
 `UIInGameReplayController` utilisables.
 
 ### 5.4 Procédure opérationnelle actuelle
 
-Les options CLI étant inertes, le chemin qui fonctionne est :
+Tant que le nom d'argument exact n'est pas prouvé, le chemin qui fonctionne
+est :
 
 ```bat
 rem FrontEmu doit tourner : le login est obligatoire
@@ -343,9 +357,9 @@ Le lanceur :
    - `0x183DF92A7` : force la vitesse 1×.
 
 Le premier patch est nécessaire parce que la branche smoke test n'est
-atteinte qu'après `login_response`, et que la variable `ReplaySmokeTest` n'est
-jamais remplie par la ligne de commande. Le second est nécessaire parce que
-la vitesse par défaut est 16×.
+atteinte qu'après `login_response`, et que le nom d'argument qui remplit
+`ReplaySmokeTest` n'est pas connu. Le second est nécessaire parce que la
+vitesse par défaut est 16×.
 
 Revalidation observée : `Starting replay smoke test number of files: 1`,
 `Load replay: ...`, `Completed replay: ...`, puis fermeture automatique.
@@ -599,7 +613,7 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 
 | Point | Constat |
 |---|---|
-| Options `-replayfiles`, `-replaysmoketest`, `-replaystartframe`, `-replayendframe` | inertes : `ReadVariables` est un stub vide |
+| Options `-replayfiles`, `-replaysmoketest`, `-replaystartframe`, `-replayendframe` | variables **prouvées** (lues par la FSM) ; noms d'arguments **inférés** : `ReadVariables` pointe vers `0x6AF170`, adresse partagée non désassemblable |
 | Navigateur de replays retail | aucun `ReplayBrowser`, aucun appelant à `LoadReplayFromFile` |
 | `ReplayUI` comme sélecteur de fichiers | c'est un overlay in-game |
 | RPC de replay | aucun message dans `front_pb` |
@@ -638,8 +652,8 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
    durée. À vérifier par log.
 3. **`-replayfiles` avec un chemin absolu** : `RGameReplayFileState` fait
    `Path.Combine(streamingAssetsPath, entry)`. En .NET, un second argument
-   absolu remplace le premier ; le comportement réel n'a pas été testé puisque
-   la variable est inerte.
+   absolu remplace le premier ; le comportement réel n'a pas été testé, le
+   nom d'argument exact restant inconnu.
 4. **Le replay live et le replay fichier partagent-ils le même FSM ?** Oui
    pour `Replay`, mais `ProcessJoinedGame` crée la simulation avant
    `Replay.Load` ; le chemin fichier semble passer par `ReadyReplayState`.

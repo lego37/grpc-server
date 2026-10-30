@@ -1,9 +1,9 @@
 # 12 — Échecs, limites et questions ouvertes
 
-**Rôle** : consigner ce qui n'a pas pu être prouvé, ce qui est cassé ou inerte
-dans le build retail, les pièges de lecture du dump, et les questions qui
-restent ouvertes. Cette fiche est **vivante** : elle doit être mise à jour à
-chaque nouvelle preuve.
+**Rôle** : consigner ce qui n'a pas pu être prouvé, ce qui est cassé, absent
+ou incertain dans le build retail, les pièges de lecture du dump, et les
+questions qui restent ouvertes. Cette fiche est **vivante** : elle doit être
+mise à jour à chaque nouvelle preuve.
 
 **Preuves principales** : l'ensemble des fiches `Documentation/RGame/`, les
 dumps `GameAssembly.dll` et `RGame.dll`, les observations du client `37822`,
@@ -60,21 +60,40 @@ managée** ; les adresses `0x18...` sont des **RVA** de `GameAssembly.dll`
 
 ## 3. Chemins inférés
 
-Les enchaînements suivants sont cohérents mais **non prouvés** par
-l'exécution :
+### 3.1 Transitions désormais prouvées
+
+Le désassemblage de `GameAssembly.dll` a établi les enchaînements suivants,
+qui ne sont donc plus des inférences :
+
+| Transition | Preuve |
+|---|---|
+| `RGameInitialState → RGameReplayFileState` | `ReplayFiles` (`0x280`) non vide |
+| `RGameInitialState → RGameReplaySmokeTestState` | sinon `ReplaySmokeTest` (`0x298`) |
+| `RGameInitialState → RGameAiSmokeTestState` | sinon `AISmokeTest` (`0x2A0`) |
+| `RGameInitialState → Tutorial01 / Tutorial02 / MainMenu` | `_buildRelease` puis `HasFeatureFlag(1/2)` |
+| `RGameMainMenuState → RGameTutorial01State` | FTUE `[state+0x21]` |
+| `RGameMainMenuState → RGameJoiningGameState` | `Nullable<int>` en `0x24` écrit par `OnJoiningGame` |
+| `RGameMainMenuState → RGamePredictJoiningGameState` | `Nullable<int>` en `0x2C` écrit par `OnPredictJoiningGame` |
+| `RGamePredictJoiningGameState → RGameJoiningGameState` | `[state+0x28]` rejoint, mode en `0x2C` |
+| `RGamePredictJoiningGameState → RGameMainMenuState` | échec de prédiction |
+| `RGameJoiningGameState → RGameLoadingGameState` | `HasActiveGameConnectionInfo()` et `GameInstanceState == 3` |
+| `RGameLoadingGameState → RGameLoadingGameUIState` | `Simulation_GamePresentationStartedUIFlow` |
+| `RGameLoadingGameUIState → RGameInGameState` | `[state+0x20]` chargé et `UIManager[0x1B0] == 0` |
+| `RGameInGameState → PostGame / MainMenu` | `Simulation_SimulationShutdownUIFlow`, flag des args |
+| `RGamePostGameState → RGameJoiningGameState` | `[state+0x20]` fin, mode en `0x24` |
+
+Le détail des offsets et des branches est dans
+[`02_cycle_de_vie_et_etats.md`](02_cycle_de_vie_et_etats.md) §3–4.
+
+### 3.2 Chemins encore inférés
 
 | Chemin | Ce qui est prouvé | Ce qui manque |
 |---|---|---|
-| `RGameInitialState → RGameMainMenuState` | les deux états et leurs `Update` | la condition exacte de transition |
-| `RGameMainMenuState → RGameJoiningGameState` | les signaux `JoiningGameSignal` | l'ordre signal → transition |
-| `RGameJoiningGameState → RGameLoadingGameState` | test de `GameInstanceState == Finished` | la branche « reste dans l'état » |
-| `RGameLoadingGameUIState → RGameInGameState` | attente HUD + présentation | l'ordre des deux conditions |
-| `RGameInGameState → RGamePostGameState` | `SimulationShutdownEvent` | le déclencheur exact |
 | `FrontServerIntegration.Login → CheckVersion → GetEnvironments` | les trois méthodes | l'ordre des appels |
 | `Replay.Load → ReadyReplayState → CreateReplayGame` | `CreateReplayGame` existe | l'appel exact depuis `ReadyReplayState.Update` |
 | `GameServerIntegration.AutoSaveReplay` | la méthode | le moment de l'appel |
-| `RGameSingleton.RunSmokeTestReplayUpdate` | la coroutine | son appelant |
 | `ServiceManager.Init` | la méthode | l'ordre d'initialisation des runtimes |
+| argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | parseur `--nom valeur` | `ReadVariables` non désassemblable |
 
 **Règle** : ne pas transformer une inférence en fait dans une fiche voisine.
 Si une fiche affirme un enchaînement, elle doit le marquer **inféré**.
@@ -146,25 +165,26 @@ d'état : `RGameTutorialState` (abstraite) et `RGameLegacyTutorial02State`
 
 ---
 
-## 5. Ce qui est cassé ou inerte en retail
+## 5. Ce qui est cassé, absent ou incertain en retail
 
 | Élément | État | Preuve |
 |---|---|---|
-| `-replayfiles` | **inerte** | aucune lecture dans le code managé visible ; option déclarée seulement |
-| `-replaysmoketest` | **inerte** | idem |
-| `-replaystartframe` / `-replayendframe` | **inerte** | idem |
-| `RGameReplayFileState` | présent | état compilé, mais jamais déclenché par les options |
-| `RGameReplaySmokeTestState` | présent | idem |
-| `RunSmokeTestReplayUpdate` | présent | aucun appelant visible |
+| `ReplayFiles` | **prouvé** | lu par `RGameReplayFileState.TransitionIn` ; nom d'argument CLI **inféré** |
+| `ReplaySmokeTest` | **prouvé** | lu par `RGameInitialState.Update` ; nom d'argument CLI **inféré** |
+| `ReplayStartFrame` / `ReplayEndFrame` | **prouvé** | validés par `ShouldCapture`, consommés par `RunSmokeTestReplayUpdate` |
+| `RGameReplayFileState` | **prouvé** | déclenché si `ReplayFiles` est non vide |
+| `RGameReplaySmokeTestState` | **prouvé** | déclenché si `ReplayFiles` est vide et `ReplaySmokeTest` vrai |
+| `RunSmokeTestReplayUpdate` | **prouvé** | deux appelants : états replay fichier et smoke test |
 | `ReplayBrowser` | **absent** | aucun écran de navigation de replays |
 | `UIDebugController` | **vide** | aucun champ, aucune méthode |
 | `-frontoverride` | **prioritaire** | le TOML client ne suffit pas |
 | émulateur Steam | **non requis au boot** | le menu se lance sans Steam |
 | login front | **dépend de Steam** | `AuthTicket` |
 
-**Piège** : une option déclarée dans `VariableRegister` n'est pas une option
-fonctionnelle. Elle peut être lue par du code éditeur, par un ancien chemin
-supprimé, ou par personne.
+**Piège** : distinguer la **variable** (prouvée, lue par la FSM) du **nom
+d'argument** qui l'alimente (inféré, car `ReadVariables` n'est pas
+désassemblable). Les messages `-replaystartframe` de `ShouldCapture` sont
+historiques : ils ne prouvent pas que la variable est inerte.
 
 ---
 
@@ -189,7 +209,7 @@ supprimé, ou par personne.
 | lire le comportement dans `RGame.dll` | corps stubs | désassembler `GameAssembly.dll` |
 | retrouver `Terminal` dans `RGame` | il est dans `CommandTerminal` | chercher dans les assemblys référencés |
 | retrouver `ReplayBrowser` | il n'existe pas | documenter `UIInGameReplayController` |
-| prouver `-replayfiles` | option inerte | documenter l'échec, pas le fonctionnement |
+| prouver le nom d'argument de `ReplayFiles` | `ReadVariables` pointe vers `0x6AF170`, adresse partagée | prouver la variable, marquer le nom CLI comme inféré |
 | énumérer les 154 ViewModels | volume | renvoyer au catalogue `ui_menus` |
 | lire les chemins TOML | tableau statique initialisé dans le constructeur | renvoyer à `demarrage/` |
 | prouver le thread de simulation | pas de trace d'exécution | champs + méthodes + locks |
@@ -199,8 +219,8 @@ supprimé, ou par personne.
 
 **Ce qui n'a pas marché** : tenter de déduire les transitions FSM à partir des
 seuls noms de méthodes. Les noms donnent l'intention, pas l'ordre. Il a fallu
-croiser avec les signaux, les champs et les adresses pour proposer un graphe
-**inféré**.
+désassembler les `Update` et les handlers de signaux dans
+`GameAssembly.dll` pour fixer les branches et les champs `Nullable<int>`.
 
 ---
 
@@ -208,10 +228,11 @@ croiser avec les signaux, les champs et les adresses pour proposer un graphe
 
 ### 8.1 Boot et FSM
 
-1. `RGamePredictJoiningGameState` prédit-il localement ou attend-il le
-   serveur ?
-2. Quelle est la condition exacte de `RGameInitialState.Update` pour passer au
-   menu ?
+1. Qui écrit les indicateurs `[RGamePredictJoiningGameState+0x28]` (rejoint)
+   et `+0x24` (échec de prédiction) ?
+2. `RGameInitialState.TransitionIn` fixe `state+0x20 = 1` quand `AISmokeTest`
+   est vrai : cet indicateur est-il lu ailleurs que pour couper l'abonnement
+   tutoriel ?
 3. `RGameLegacyTutorial02State` est-il encore accessible ?
 4. Pourquoi `RGameTutorial02State` et `RGameLegacyTutorial02State` coexistent-ils ?
 
@@ -235,10 +256,13 @@ croiser avec les signaux, les champs et les adresses pour proposer un graphe
 ### 8.4 Replay
 
 13. Qui appelle `Replay.CreateReplayGame` et dans quel état ?
-14. Qui appelle `RunSmokeTestReplayUpdate` en retail ?
+14. Quel nom d'argument exact alimente `ReplayFiles`, `ReplaySmokeTest`,
+    `ReplayStartFrame` et `ReplayEndFrame` ? (`ReadVariables` non
+    désassemblable.)
 15. Comment les autosaves sont-ils purgés au-delà de 100 ?
 16. `ReadyReplayState` précède-t-il toujours `PlayReplayState` ?
-17. Le replay peut-il être lancé depuis le menu sans option de lancement ?
+17. Existe-t-il un chemin UI (menu, terminal) pour lancer un replay sans
+    variable de lancement ?
 
 ### 8.5 Données
 

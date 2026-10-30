@@ -168,9 +168,20 @@ dédié** : c'est un ancien état conservé pour compatibilité. Les 13 champs
 
 #### `RGameInitialState`
 
-- `TransitionIn` initialise les données statiques et les services.
-- `Update` attend la fin des chargements, puis transite vers
-  `RGameMainMenuState`.
+- `TransitionIn` (`0x3DEC3C0`) appelle `RGameSingleton.Init` (`0x3DE6B00`).
+  Il lit `AISmokeTest` et, si vrai, fixe `state+0x20 = 1` pour court-circuiter
+  l'abonnement tutoriel.
+- `Update` (`0x3DEC5A0`) applique cet ordre de priorité **prouvé** :
+  1. `ReplayFiles` (`0x280`) non vide → `RGameReplayFileState` (`0x308`) ;
+  2. sinon `ReplaySmokeTest` (`0x298`) → `RGameReplaySmokeTestState` (`0x310`) ;
+  3. sinon `AISmokeTest` (`0x2A0`) → `RGameAiSmokeTestState` (`0x318`) ;
+  4. sinon `_buildRelease` (`0x38`) :
+     - `!= 0` : si `!HasFeatureFlag(1)` → `RGameTutorial01State` (`0x2F8`) ;
+       sinon si `!HasFeatureFlag(2)` → `RGameTutorial02State` (`0x300`) avec
+       le log `-- [Account] - Checking to see if completed Tutorial: {0}` ;
+       sinon `RGameMainMenuState` (`0x2C0`) ;
+     - `== 0` : `_ftueForceStart` (`0xD0`) ? `Tutorial01` (log
+       `Forcibly starting FTUE`) : `MainMenu`.
 - `LoginResponseSuccess` (`0x3DEC240`) traite la réponse de login.
 - `ResetReturningPlayerUserSettings` (`0x3DECC90`) réinitialise les options
   d'un joueur qui revient.
@@ -179,28 +190,40 @@ dédié** : c'est un ancien état conservé pour compatibilité. Les 13 champs
 
 - `TransitionIn` (`0x3DECF20`) appelle `UIMenuController.Initialize` et
   raccorde le menu.
+- `Update` (`0x3DED2D0`) teste, dans cet ordre :
+  1. `[state+0x21]` (FTUE) → `RGameTutorial01State` ;
+  2. `Nullable<int>` en `0x24` (rejoindre une partie) → `RGameJoiningGameState`
+     (`0x2D0`), avec le mode stocké en `state+0x20` ;
+  3. `Nullable<int>` en `0x2C` (rejoindre en prédictif) →
+     `RGamePredictJoiningGameState` (`0x2C8`).
+- `OnJoiningGame` (`0x3DED680`) écrit le `Nullable<int>` en `0x24` ;
+  `OnPredictJoiningGame` (`0x3DED620`) écrit celui en `0x2C`.
 - `TransitioningFrom` (`0x3DECE60`) et `TransitionOut` (`0x3DED3F0`) nettoient
   les receivers.
-- `OnJoiningGame` (`0x3DED680`) et `OnPredictJoiningGame` (`0x3DED620`)
-  réagissent aux signaux de matchmaking.
 - `Simulation_GamePresentationStartedUIFlow` (`0x3DED260`) gère le retour
   d'une partie.
 
 #### `RGamePredictJoiningGameState`
 
 - `TransitionIn` (`0x3DED710`) affiche l'écran d'attente prédictif.
-- `Update` (`0x3DED8B0`) attend la confirmation ou l'échec.
+- `Update` (`0x3DED8B0`) est **prouvé** :
+  - `[state+0x28]` (rejoint) → `RGameJoiningGameState` avec le mode lu en
+    `[state+0x2C]` ;
+  - `[state+0x24]` (échec de prédiction) → `RGameMainMenuState` (`0x2C0`)
+    avec `[mainMenu+0x20] = 1`.
 - `OnPredictJoiningGameFailed` (`0x2AF4420`) revient au menu ou enchaîne.
-- `OnJoiningGame` (`0x3DEDB80`) bascule vers l'état de connexion réel.
+- `OnJoiningGame` (`0x3DEDB80`) réagit au signal de connexion réelle.
 
 #### `RGameJoiningGameState`
 
 - `TransitionIn` (`0x3DEDC10`) poste `ShowLoadingScreenSignal(GameMode)`.
 - `Update` (`0x3DEDC90`) vérifie la connexion de partie :
-  - si une connexion est active et que `GameInstanceState == Finished` (valeur
-    `3` à l'offset `0x19C` de `GameServerIntegration`), il reste dans l'état ;
-  - sinon, il va vers `RGameLoadingGameState` ;
-  - sinon, il retourne au menu.
+  - `GameServerIntegration.HasActiveGameConnectionInfo()` vrai **et**
+    `GameInstanceState` (`+0x19C`) `== 3` (`Finished`) →
+    `RGameLoadingGameState` (`0x2D8`) ;
+  - connexion active mais partie non finie → reste dans l'état ;
+  - aucune connexion active → poste un signal et retourne à
+    `RGameMainMenuState`.
 
 **Prouvé** : le passage en jeu dépend de l'état de `GameServerIntegration`,
 pas d'un simple booléen « partie prête ».
@@ -211,17 +234,18 @@ pas d'un simple booléen « partie prête ».
   `GamePresentationStartedEvent` et `SimulationShutdownEvent` dans
   `_essentialListener`.
 - `Simulation_GamePresentationStartedUIFlow` (`0x3DEE140`) transite vers
-  `RGameLoadingGameUIState`.
+  `RGameLoadingGameUIState` (`0x2E0`).
 - `TransitionOut` (`0x3DEE0C0`) dépile le listener set.
+- **Pas d'`Update`** : l'état est piloté par événements.
 
 #### `RGameLoadingGameUIState`
 
 - `TransitionIn` (`0x3DEE2D0`) s'abonne à `SimulationShutdownEvent`, ajoute un
   receiver `UIObjectRequestSignal<object>`, puis déclenche la présentation.
 - `OnLoadedGameUI` (`0x835950`) marque `_isGameUILoaded`.
-- `Update` (`0x3DEE6B0`) attend que le HUD soit chargé **et** que la
-  présentation de la carte soit terminée pour transiter vers
-  `RGameInGameState`.
+- `Update` (`0x3DEE6B0`) teste `[state+0x20]` (UI chargée) **et**
+  `UIManager[0x1B0] == 0` ; les deux conditions vraies →
+  `RGameInGameState` (`0x2E8`).
 - `TransitionOut` (`0x3DEE570`) nettoie le listener set et le receiver.
 
 #### `RGameInGameState`
@@ -230,13 +254,18 @@ pas d'un simple booléen « partie prête ».
   listeners de partie.
 - `TransitionOut` (`0x3DEEA70`) poste un signal via `SignalRouter`, puis
   dépile `_essentialListener`.
-- `Simulation_SimulationShutdownUIFlow` (`0x3DEEB20`) gère l'arrêt de la
-  simulation.
+- `Simulation_SimulationShutdownUIFlow` (`0x3DEEB20`) : si
+  `singleton[0x280]` est vrai, retour immédiat ; sinon poste un signal, puis
+  teste le flag des `SimulationShutdownEventArgs` :
+  - flag `!= 0` → `RGameMainMenuState` (`0x2C0`) ;
+  - sinon → `RGamePostGameState` (`0x2F0`).
+- **Pas d'`Update`** : l'état est piloté par événements.
 
 #### `RGamePostGameState`
 
-- `TransitionIn` (`0x3DEEC00`), `Update` (`0x3DEEEC0`),
-  `TransitionOut` (`0x3DEEF70`).
+- `TransitionIn` (`0x3DEEC00`), `TransitionOut` (`0x3DEEF70`).
+- `Update` (`0x3DEEEC0`) : `[state+0x20]` (fin du débrief) →
+  `RGameJoiningGameState` avec le mode lu en `[state+0x24]`.
 - `UIPostGameFlow_OnEnd` (`0x3DEF0A0`) termine le flux de débrief.
 - `OnJoiningGame` (`0x3DEF110`) permet d'enchaîner une nouvelle partie.
 - `Simulation_GamePresentationStartedUIFlow` (`0x3DEF170`) gère la
@@ -257,16 +286,21 @@ Les deux héritent de `RGameTutorialState`. Elles portent le FTUE :
 
 #### `RGameReplayFileState`
 
-- `TransitionIn` (`0x3DF48B0`) charge un fichier `.rep` et prépare la lecture.
-- `Update` (`0x3DF4B10`) avance la lecture ou attend la fin.
+- `TransitionIn` (`0x3DF48B0`) lit `ReplayFiles` (`0x280`) comme un
+  `String[]`, combine chaque entrée avec `Application.streamingAssetsPath`
+  via `Path.Combine`, puis lance `RunSmokeTestReplayUpdate`.
+- `Update` (`0x3DF4B10`) vaut `return !IsRunning(_smokeTestHandle)`.
 
 Voir [`09_replay.md`](09_replay.md) et
 [`../HDRP/10_replays.md`](../HDRP/10_replays.md).
 
 #### `RGameReplaySmokeTestState`
 
-- `TransitionIn` (`0x3DF4BD0`) lance un replay de test.
-- `Update` (`0x3DF4F40`) vérifie l'avancement et le résultat.
+- `TransitionIn` (`0x3DF4BD0`) liste
+  `StreamingAssets/SmokeTestReplay/*.rep`, journalise le nombre de fichiers,
+  puis lance la même coroutine ; `PerfTest` (`0x2A8`) ajoute un abonnement à
+  `GamePresentationStartedEvent`.
+- `Update` (`0x3DF4F40`) vaut `return !IsRunning(_smokeTestHandle)`.
 
 #### `RGameAiSmokeTestState`
 
@@ -287,36 +321,52 @@ la FSM actuelle, mais le code reste compilé.
 
 ## 4. Graphe de transitions
 
-Le graphe ci-dessous est **inféré** à partir des méthodes `TransitionIn`,
-`Update`, `TransitionOut` et des signaux traités. Les corps IL n'étant pas
-disponibles dans `RGame.dll`, l'ordre exact de certaines branches reste à
-confirmer.
+Le graphe suivant est **prouvé par désassemblage** des `Update` et des
+handlers de signaux. Les conditions sont celles du code, pas des intentions
+déduites des noms.
 
 ```text
 RGameInitialState
-  └─> RGameMainMenuState
-        ├─> RGamePredictJoiningGameState
-        │     ├─> RGameJoiningGameState
-        │     └─> RGameMainMenuState (échec)
-        ├─> RGameJoiningGameState
-        │     ├─> RGameLoadingGameState
-        │     └─> RGameMainMenuState (abandon)
-        ├─> RGameTutorial01State
-        ├─> RGameTutorial02State
-        ├─> RGameReplayFileState
-        ├─> RGameReplaySmokeTestState
-        └─> RGameAiSmokeTestState
+  |-- ReplayFiles non vide ------------> RGameReplayFileState
+  |-- sinon ReplaySmokeTest ------------> RGameReplaySmokeTestState
+  |-- sinon AISmokeTest ----------------> RGameAiSmokeTestState
+  |-- sinon _buildRelease != 0
+  |     |-- !HasFeatureFlag(1) ---------> RGameTutorial01State
+  |     |-- !HasFeatureFlag(2) ---------> RGameTutorial02State
+  |     `-- sinon ----------------------> RGameMainMenuState
+  `-- _buildRelease == 0
+        |-- _ftueForceStart ------------> RGameTutorial01State
+        `-- sinon ----------------------> RGameMainMenuState
+
+RGameMainMenuState
+  |-- FTUE [0x21] ----------------------> RGameTutorial01State
+  |-- Nullable<int> [0x24] -------------> RGameJoiningGameState
+  `-- Nullable<int> [0x2C] -------------> RGamePredictJoiningGameState
+        |-- [0x28] rejoint -------------> RGameJoiningGameState
+        `-- [0x24] echec ---------------> RGameMainMenuState
+
+RGameJoiningGameState
+  |-- connexion active + Finished (3) --> RGameLoadingGameState
+  |-- connexion active, non finie ------> reste dans l'etat
+  `-- aucune connexion -----------------> RGameMainMenuState
 
 RGameLoadingGameState
-  └─> RGameLoadingGameUIState
-        └─> RGameInGameState
-              ├─> RGamePostGameState
-              └─> RGameMainMenuState (shutdown)
-
-RGamePostGameState
-  ├─> RGameMainMenuState
-  └─> RGameJoiningGameState (nouvelle partie)
+  `-- GamePresentationStarted ----------> RGameLoadingGameUIState
+        `-- UI chargee + UIManager[0x1B0] == 0
+                                          > RGameInGameState
+              |-- shutdown, flag != 0 --> RGameMainMenuState
+              `-- shutdown, flag == 0 --> RGamePostGameState
+                    `-- fin debrief [0x20]
+                                          > RGameJoiningGameState
 ```
+
+Le mode de partie transite dans des `Nullable<int>` : `0x24` (rejoindre) et
+`0x2C` (prédictif) côté menu, `0x20` / `0x24` côté états suivants.
+
+`RGameLoadingGameState` et `RGameInGameState` n'ont **pas d'`Update`** : ils
+réagissent aux événements de simulation
+(`Simulation_GamePresentationStartedUIFlow`,
+`Simulation_SimulationShutdownUIFlow`).
 
 Les transitions passent par `FSM<T>` / `FSMState<T>` de `RGame.Util`. Un état
 retourne un `FSMStatus` ; la FSM élit le prochain état selon les transitions
@@ -398,11 +448,9 @@ simulation soient traités même pendant les transitions d'état.
 
 ## 7. Ce qui reste incertain
 
-- L'ordre exact des transitions `Initial → MainMenu` et
-  `Joining → Loading` est **inféré** ; les corps IL ne sont pas dans
-  `RGame.dll`.
-- Le rôle précis de `RGamePredictJoiningGameState` (prédiction locale vs
-  attente serveur) n'est pas tranché.
+- Qui écrit `[RGamePredictJoiningGameState+0x28]` (rejoint) et `+0x24`
+  (échec) n'est pas prouvé : l'`Update` lit ces flags, mais leurs émetteurs
+  restent à identifier.
 - `RGameLegacyTutorial02State` n'a pas de champ : sa présence est un reliquat,
   mais son point d'entrée éventuel n'est pas prouvé.
 - Les transitions des états de tutoriel dépendent de `ObjectiveController` et

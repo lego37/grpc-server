@@ -92,16 +92,16 @@ pas confondre les deux.
 | Fiche | Contenu | État |
 |---|---|---|
 | [01_identite_et_structure.md](01_identite_et_structure.md) | identité du binaire, assemblys, namespaces, types, dépendances | première version |
-| [02_cycle_de_vie_et_etats.md](02_cycle_de_vie_et_etats.md) | `RGameInit`, `RGameSingleton`, FSM à 14 états, arrêt | première version |
+| [02_cycle_de_vie_et_etats.md](02_cycle_de_vie_et_etats.md) | `RGameInit`, `RGameSingleton`, FSM à 14 états, arrêt | FSM prouvée |
 | [03_services_et_composition.md](03_services_et_composition.md) | `ServiceManager`, `ServiceIntegration`, providers, signaux | première version |
 | [04_reseau_front_et_game.md](04_reseau_front_et_game.md) | gRPC, front, matchmaking, connexion de partie, inputs | première version |
 | [05_partie_simulation_et_gameplay.md](05_partie_simulation_et_gameplay.md) | `Simulation`, `RGameInstance`, systèmes, unités, IA | première version |
 | [06_donnees_tables_et_progression.md](06_donnees_tables_et_progression.md) | tables Addressables, `StaticGameData`, progression, inventaire | première version |
-| [07_options_variables_et_config.md](07_options_variables_et_config.md) | `VariableRegister`, TOML, ligne de commande, options | première version |
+| [07_options_variables_et_config.md](07_options_variables_et_config.md) | `VariableRegister`, TOML, ligne de commande, options | variables prouvées, CLI inférée |
 | [08_ui_et_viewmodels.md](08_ui_et_viewmodels.md) | architecture UI, ViewModels, contrôleurs, pools, bindings | première version |
-| [09_replay.md](09_replay.md) | API `Replay`, FSM de lecture, intégration, renvoi HDRP | première version |
+| [09_replay.md](09_replay.md) | API `Replay`, FSM de lecture, intégration, renvoi HDRP | FSM et coroutine prouvées |
 | [10_plateforme_audio_et_telemetrie.md](10_plateforme_audio_et_telemetrie.md) | Steam, audio, télémétrie, crash reporting | première version |
-| [11_debug_outils_et_smoke_tests.md](11_debug_outils_et_smoke_tests.md) | terminal, commandes, smoke tests, profiling | première version |
+| [11_debug_outils_et_smoke_tests.md](11_debug_outils_et_smoke_tests.md) | terminal, commandes, smoke tests, profiling | smoke tests prouvés |
 | [12_echecs_limites_et_questions.md](12_echecs_limites_et_questions.md) | échecs, pièges, questions ouvertes | vivant |
 
 ---
@@ -134,5 +134,36 @@ pas confondre les deux.
   classes managées, tels que produits par le dump.
 - Un « stub » désigne un corps de méthode vide dans `RGame.dll` exporté ; il
   ne prouve rien sur l'exécution.
+
+## 7. Corrections récentes (30/10/2026)
+
+- **FSM principale** : les transitions `Initial`, `MainMenu`,
+  `PredictJoining`, `Joining`, `Loading`, `LoadingGameUI`, `InGame` et
+  `PostGame` sont désormais **prouvées** par désassemblage de
+  `GameAssembly.dll` ; les modes transitent dans des `Nullable<int>`
+  (voir `02`).
+- **Replay** : l'affirmation « options inertes » est **retirée**.
+  `ReplayFiles`, `ReplaySmokeTest`, `ReplayStartFrame`, `ReplayEndFrame`,
+  `PerfTest`, `ProfilingOutput` et `ProfileMarkersInFile` sont lus par le
+  code retail ; `ShouldCapture` valide les bornes, `RunSmokeTestReplayUpdate`
+  écrit un CSV en mode capture et lit à 16× sinon (voir `09`).
+- **Ligne de commande** : `ParseVariableArguments` ne retient que
+  `--nom valeur` ; `ParseAliases` ne reconnaît que `-frontoverride`
+  (voir `07`).
+- **Smoke tests** : `RunSmokeTestReplayUpdate` a deux appelants prouvés
+  (`RGameReplayFileState` et `RGameReplaySmokeTestState`) ; le build livré
+  contient un `.rep` dans `StreamingAssets/SmokeTestReplay/` (voir `11`).
+
+**Ce qui n'a pas marché** :
+
+- `RGameConfigCommandLineLoader.ReadVariables` pointe vers `0x6AF170`, une
+  adresse partagée non désassemblable : le nom exact des arguments de replay
+  reste **inféré**.
+- Ghidra via MCP est trop lent sur `GameAssembly.dll` (timeout 330 s) ; les
+  preuves de code viennent de `serveur/analysis/il2cpp_disasm.py`.
+- Les corps IL de `RGame.dll` exporté restent des stubs : aucune preuve
+  d'exécution ne peut en venir.
+
+---
 
 Dernière mise à jour : **30/10/2026**.

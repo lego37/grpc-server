@@ -32,7 +32,7 @@ Cette fiche ne répète pas les pannes réseau/FrontEmu : elle se limite à la
 | Un texte est invisible | glyphe absent / police fallback dynamique | `UiLocalization.SanitizeFonts` |
 | L'IA crash la partie | `aiprogram.dll` `GetAIInputAction` | `+0xE383` |
 | `aiprogram.dll` introuvable | chemin `?aiprogramDllPathIdxStandAlone` | `AIProgram`, plugins |
-| Un replay ne se lance pas avec `-replayfiles` | option inerte : `ReadVariables` est un stub vide | [10_replays.md](10_replays.md) |
+| Un replay ne se lance pas avec `-replayfiles` | `ReplayFiles` est bien lue par la FSM, mais le nom d'argument exact est inféré ; le parseur attend `--nom valeur` | [10_replays.md](10_replays.md) |
 
 ---
 

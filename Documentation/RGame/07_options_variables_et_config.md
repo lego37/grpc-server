@@ -88,23 +88,30 @@ C'est un `[Flags]` : `All = 1 | 2 | 4`.
 
 ### 1.5 Variables de smoke test et de lancement
 
-| Propriété | Rôle |
-|---|---|
-| `SmokeTimeoutSec` | timeout des smoke tests |
-| `ReplayFiles` | liste de replays |
-| `ReplayStartFrame` / `ReplayEndFrame` | bornes de replay |
-| `ReplaySmokeTest` | mode smoke test replay |
-| `AISmokeTest` | mode smoke test IA |
-| `PerfTest` | test de performance |
-| `ProfilingOutput` / `ProfileMarkersInFile` | profilage |
-| `PlayModeTest` | test en play mode |
-| `DPSTest` | test de DPS |
+| Propriété | Offset | Rôle |
+|---|---:|---|
+| `SmokeTimeoutSec` | `0x278` | timeout des smoke tests |
+| `ReplayFiles` | `0x280` | liste de replays (`String[]`) |
+| `ReplayStartFrame` / `ReplayEndFrame` | `0x288` / `0x290` | bornes de replay |
+| `ReplaySmokeTest` | `0x298` | mode smoke test replay |
+| `AISmokeTest` | `0x2A0` | mode smoke test IA |
+| `PerfTest` | `0x2A8` | test de performance |
+| `ProfilingOutput` / `ProfileMarkersInFile` | `0x2B0` / `0x2B8` | profilage |
+| `PlayModeTest` | `0x2C0` | test en play mode |
+| `DPSTest` | `0x2C8` | test de DPS |
 
-**Attention** : dans le build `37822`, les options `-replayfiles`,
-`-replaysmoketest`, `-replaystartframe` et `-replayendframe` sont **inertes**
-— elles sont déclarées mais ne déclenchent pas le chemin de replay attendu.
-Voir [`09_replay.md`](09_replay.md) et
-[`../HDRP/10_replays.md`](../HDRP/10_replays.md).
+**Prouvé** : les variables de replay (`ReplayFiles`, `ReplaySmokeTest`,
+`ReplayStartFrame`, `ReplayEndFrame`, `PerfTest`, `ProfilingOutput`,
+`ProfileMarkersInFile`) sont réellement consommées par la FSM et par la
+coroutine de replay (voir [`09_replay.md`](09_replay.md) §6). `ReplayFiles`
+est lu comme `String[]`, `ReplayStartFrame` / `ReplayEndFrame` sont validés
+par `ShouldCapture`, et `ProfilingOutput` force la vitesse de lecture à 1×.
+
+**Inféré** : le nom exact de l'argument de ligne de commande qui alimente
+chaque variable. Le parseur lit des arguments `--nom valeur` (§2.3), mais
+`ReadVariables` n'est pas désassemblable ; les messages d'erreur de
+`ShouldCapture` citent pour leur part l'ancienne forme `-replaystartframe`.
+Ne pas conclure de cette forme historique que les variables sont inertes.
 
 ### 1.6 Cycle
 
@@ -161,14 +168,28 @@ C'est ce lecteur qui porte les réglages d'écran persistants.
 
 ### 2.3 `RGameConfigCommandLineLoader`
 
-- `_variableArgsTable` : dictionnaire des arguments ;
+- `_variableArgsTable` : dictionnaire `string` → `string` des arguments ;
 - `_args` : arguments bruts ;
 - `ParseAliases`, `ParseVariableArguments`, `ReadVariables` ;
 - `ResetUserConfig` ;
 - `RegisterReaderWriter`.
 
-Les arguments sont de la forme `-nom valeur`. Les alias sont résolus avant
-lecture.
+`Load` (`0x3795340`) journalise `Command Line Args: ` suivi de
+`Environment.GetCommandLineArgs()`.
+
+`ParseVariableArguments` (`0x3795520`) ne retient que les arguments
+commençant par `--`, retire les deux premiers caractères, puis prend
+l'argument suivant s'il ne commence pas par `-`. Sinon il journalise
+`command line arg '<arg>' should have a value following it` et n'ajoute pas
+l'entrée. Le résultat est un `Dictionary<string,string>`.
+
+`ParseAliases` (`0x37957A0`) ne traite qu'un alias à un seul tiret :
+`-frontoverride` → `VariableRegister[0x140] = args[i+1]`. Aucun autre alias
+n'est reconnu.
+
+**Limite** : `ReadVariables` pointe vers `0x6AF170`, une adresse partagée non
+désassemblable. La conversion clé (`ReplayFiles`) → champ de
+`VariableRegister` reste donc **inférée**.
 
 ### 2.4 `RGameConfigTomlLoaderBase`
 
@@ -291,10 +312,16 @@ ConfigCmdLine  (4)   ligne de commande
 Une variable peut être lue depuis plusieurs sources ; `IDType` indique
 lesquelles. `DefaultWriter` détermine la source d'écriture par défaut.
 
-**Prouvé** : l'existence des trois `IDType` et des trois lecteurs.
-**Inféré** : la règle exacte « la ligne de commande gagne » — elle est
-cohérente avec les observations du démarrage, mais le corps de `Load()` n'est
-pas disponible.
+`VariableRegister.LoadInternal` (`0x3B0DB80`) prouve la séquence :
+`UnregisterCallbacks()`, chargement des `IReaderWriter`, puis
+`RegisterCallbacks()`. En cas d'échec, il journalise
+`error in loading configuration, error: {0}`.
+
+**Prouvé** : l'existence des trois `IDType`, des trois lecteurs, et l'ordre
+« désabonner → charger → réabonner ». **Inféré** : la règle exacte « la
+ligne de commande gagne » — elle est cohérente avec les observations du
+démarrage, mais l'ordre d'itération des lecteurs dans `Load` n'est pas
+désassemblé.
 
 ---
 
@@ -310,8 +337,8 @@ D'après les observations du client retail (voir
 | Environnement | `-targetenvironment` / `VariableRegister` | — |
 | Résolution | config utilisateur | — |
 | Options graphiques | `OptionsTable` | — |
-| Replays | `-replayfiles` | **inerte** dans `37822` |
-| Smoke tests | `-aismoketest`, `-replaysmoketest` | selon le mode |
+| Replays | `ReplayFiles` | **prouvé** (variable) ; nom d'argument **inféré** |
+| Smoke tests | `AISmokeTest`, `ReplaySmokeTest` | **prouvé** ; sélectionnés par `RGameInitialState` si `ReplayFiles` est vide |
 
 **Piège** : `gameconfig-client.toml` ne contrôle pas l'adresse du front. Le
 client peut afficher un menu et échouer au login si l'on modifie le mauvais
@@ -323,14 +350,18 @@ fichier. Voir
 ## 7. Limites
 
 - Les corps de `Load`, `Save` et `ReadVariables` sont des stubs dans
-  `RGame.dll`.
+  `RGame.dll` ; `ReadVariables` pointe en plus vers une adresse partagée
+  (`0x6AF170`) non désassemblable.
 - Les chemins exacts de `ConfigFileLocations` ne sont pas visibles dans le
   dump (tableau statique initialisé dans le constructeur).
 - La liste complète des variables dépasse la centaine ; cette fiche décrit
   les familles, pas chaque variable.
-- Les options de replay sont déclarées mais inertes : ne pas conclure qu'elles
-  fonctionnent parce qu'elles existent.
+- La correspondance argument → variable est **inférée** : le parseur lit des
+  arguments `--nom valeur`, mais on ne peut pas prouver que `--ReplayFiles`
+  alimente exactement `ReplayFiles`.
 - `VariableRegister` est aussi utilisé par le mode éditeur ; certaines
   variables n'ont pas de sens en retail.
+- Les variables de replay ne sont pas inertes : elles sont lues par la FSM.
+  Ne pas confondre « nom d'argument incertain » et « fonctionnalité absente ».
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

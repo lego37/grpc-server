@@ -57,9 +57,10 @@ memoire, avec verification des octets avant ecriture :
       devient 90 90               nop nop          (chemin 1.0f)
 ```
 
-Le premier patch fait entrer dans l'etat « ReplaySmokeTest » (les options
-`-replayfiles` / `-replaysmoketest` sont inertes dans ce build). Le second
-force la vitesse de depart a `1.0f`.
+Le premier patch fait entrer dans l'etat « ReplaySmokeTest » (les variables
+sont bien lues par la FSM, mais le nom d'argument exact qui les remplit n'est
+pas prouve : `ReadVariables` pointe vers une adresse partagee non
+desassemblable). Le second force la vitesse de depart a `1.0f`.
 
 Pourquoi ne pas avoir touche la constante `16.0f` elle-meme ? Parce qu'elle
 peut servir ailleurs dans le binaire. Le saut vise uniquement le choix de

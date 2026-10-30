@@ -130,9 +130,11 @@ Dernière mise à jour : **30/10/2026**.
   (`RGameReplaySmokeTestState.TransitionIn` `0x183DF4BD0`) ;
   `RunSmokeTestReplayUpdate` logue `Load replay:` / `Completed replay:` et
   quitte avec `Application.Quit(2)`.
-- Les options `-replayfiles`, `-replaysmoketest`, `-replaystartframe` et
-  `-replayendframe` sont inertes dans le build 37822
-  (`RGameConfigCommandLineLoader.ReadVariables` est un stub vide).
+- Les variables `ReplayFiles`, `ReplaySmokeTest`, `ReplayStartFrame` et
+  `ReplayEndFrame` sont **lues** par la FSM (`RGameInitialState.Update`,
+  `RGameReplayFileState`, `RunSmokeTestReplayUpdate`) ; le nom exact des
+  arguments CLI reste **inféré** (`ReadVariables` pointe vers `0x6AF170`,
+  adresse partagée non désassemblable).
 - Procédure opérationnelle : `serveur/frontemu/lancer_replay.bat` copie le
   `.rep`, lance le client directement et `replay_patch.mjs` force la branche
   smoke test (`0x183DEC8F6`) et la vitesse 1× (`0x183DF92A7`).

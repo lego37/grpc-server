@@ -243,30 +243,135 @@ Deux états de `RGameSingleton` concernent le replay :
 | `RGameReplayFileState` | `0x308` | `0x3DF48B0` | `0x3DF4B10` |
 | `RGameReplaySmokeTestState` | `0x310` | `0x3DF4BD0` | `0x3DF4F40` |
 
+Ces deux états ne sont **pas inertes** : leur code est prouvé par
+désassemblage, et `RGameInitialState.Update` les sélectionne explicitement.
+Ce qui reste **inféré**, c'est uniquement la correspondance entre un nom
+d'argument de ligne de commande et la variable `VariableRegister`
+(voir §6.5).
+
 ### 6.1 `RGameReplayFileState`
 
 - champ `_smokeTestHandle` (`CoroutineHandle`, offset `0x20`) ;
-- `TransitionIn` (`0x3DF48B0`) prépare la lecture d'un fichier replay ;
-- `Update` (`0x3DF4B10`) avance la lecture ou attend la fin.
+- `TransitionIn` (`0x3DF48B0`) lit `ReplayFiles` (`VariableRegister+0x280`)
+  comme un `String[]`. Chaque entrée est combinée avec
+  `Application.streamingAssetsPath` via `Path.Combine`, puis passée à
+  `RunSmokeTestReplayUpdate` ;
+- `Update` (`0x3DF4B10`) se réduit à
+  `return !IsRunning(_smokeTestHandle)` : l'état reste actif tant que la
+  coroutine tourne.
 
-Le chemin « fichier passé en option » n'est pas déclenché en retail : les
-options de replay sont inertes.
+**Prouvé** : la lecture du tableau, le `Path.Combine` et l'appel à la
+coroutine. **Inféré** : le nom exact de l'argument qui alimente `ReplayFiles`.
 
 ### 6.2 `RGameReplaySmokeTestState`
 
-Même structure, mais piloté par le mode smoke test : `TransitionIn`
-(`0x3DF4BD0`) lit `StreamingAssets/SmokeTestReplay/*.rep`, journalise
-`Load replay:` / `Completed replay:` et quitte avec `Application.Quit(2)`.
-Voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md) et
-[`11_debug_outils_et_smoke_tests.md`](11_debug_outils_et_smoke_tests.md).
+- `TransitionIn` (`0x3DF4BD0`) appelle
+  `Directory.GetFiles(Path.Combine(Application.streamingAssetsPath, "SmokeTestReplay"), "*.rep")`,
+  journalise `Starting replay smoke test number of files: {0}`, puis lance
+  `RunCoroutine(RunSmokeTestReplayUpdate(files))` ; le handle est stocké en
+  `state+0x20` ;
+- si `PerfTest` (`0x2A8`) est vrai, l'état s'abonne en plus à
+  `GamePresentationStartedEvent` ;
+- `Update` (`0x3DF4F40`) se réduit à `return !IsRunning(_smokeTestHandle)`.
 
-### 6.3 Options de lancement
+Le build retail `37822` livré contient bien un fichier dans
+`StreamingAssets/SmokeTestReplay/` (voir
+[`../HDRP/10_replays.md`](../HDRP/10_replays.md)), donc ce chemin peut
+s'exécuter tel quel.
 
-`VariableRegister` déclare `ReplayFiles`, `ReplayStartFrame`, `ReplayEndFrame`,
-`ReplaySmokeTest`. **Piège** : dans le build `37822`, ces options sont
-**inertes** — déclarées mais sans effet observable. Voir
-[`../HDRP/10_replays.md`](../HDRP/10_replays.md) et
+### 6.3 `RunSmokeTestReplayUpdate` : la coroutine de lecture
+
+`RGameSingleton.RunSmokeTestReplayUpdate(string[])` (`0x3DEA020`) a son corps
+dans `<RunSmokeTestReplayUpdate>d__332.MoveNext` (`0x3DF8D30`). Séquence
+prouvée :
+
+1. si le tableau de fichiers est vide → `Application.Quit(2)` ;
+2. si `_forceCrashGame` (`VariableRegister+0xC8`) est vrai →
+   `throw new Exception("Force Crash for testing what happen when crash")` ;
+3. pour chaque fichier : log `Load replay: ` + chemin, ouverture d'un
+   `FileStream`, `Replay.LoadFromStream`, lecture de `ReplayStartFrame`
+   (`0x288`) et `ReplayEndFrame` (`0x290`), mémorisation de `endFrame` en
+   `state+0x48`, puis appel de `ShouldCapture(startFrame, endFrame)` ;
+4. deux chemins selon le retour de `ShouldCapture`.
+
+**Chemin « capture » (`ShouldCapture == true`)** :
+
+- crée `replay_markers_{0:yyyyMMdd_HHmmss}.csv` dans
+  `Path.GetDirectoryName(Application.consoleLogPath)` et journalise
+  `Marker data will be saved to '<path>'.` ;
+- si `endFrame == -1`, le remplace par `Replay.FrameCount` (`Replay+0x6C`) ;
+- force `PlaybackSpeed = 1`, `Pause()`, puis
+  `Seek(startFrame == -1 ? 0 : startFrame)` ;
+- si `ProfileMarkersInFile` (`0x2B8`) est non vide, recharge les marqueurs
+  avec `ReadMarkersFromCsv` puis `SetMarkers` ;
+- écrit l'en-tête
+  `RenderedFrameCount,FrameCount,SimFrameCount,` + `string.Join(",", GetMarkerStatNames())` ;
+- attend que la FSM de replay (`Replay+0x78`) soit inactive, journalise
+  `Start capturing at frame: {0}`, puis `Play(Replay.PlaybackSpeed)` et
+  `Simulation.SpectatorPlayerViewEnabled = true` ;
+- à chaque frame Unity, écrit une ligne `"{0},{1},{2},{3}"` avec
+  `Time.frameCount`, `Replay.FrameCount`, `Replay.CurrentFrame`
+  (`Replay+0x18` = `Simulation`, puis `Simulation+0xAC`) et le CSV des
+  marqueurs (`GetLatestMarkerValuesCsv`) ;
+- s'arrête quand `Replay.CurrentFrame == endFrame` **ou** quand la FSM de
+  replay devient active (un `Seek` ou une navigation interrompt la capture) ;
+  journalise alors `End capturing at frame: {0}`, vide le writer et journalise
+  `Completed replay: `.
+
+**Chemin « lecture simple » (`ShouldCapture == false`)** :
+
+- `endFrame = Replay.FrameCount` ;
+- `PlaybackSpeed = ProfilingOutput ? 1.0f : 16.0f` (constantes lues dans
+  `.rdata`), puis `Play(Replay.PlaybackSpeed)` ;
+- `Simulation.SpectatorPlayerViewEnabled = true` ;
+- boucle jusqu'à `Replay.CurrentFrame == endFrame`, puis
+  `Completed replay: `.
+
+**Prouvé** : toute la séquence ci-dessus, y compris les deux vitesses
+(1× en capture, 16× en lecture simple, 1× si `ProfilingOutput`). **Inféré** :
+le nom de l'argument de ligne de commande qui alimente chaque variable.
+
+### 6.4 `ShouldCapture` : validation des bornes
+
+`RGameSingleton.ShouldCapture(int startFrame, int endFrame)` (`0x3DEA120`)
+valide les deux bornes avant toute lecture :
+
+| Cas | Résultat |
+|---|---|
+| `startFrame` ou `endFrame < -1` | erreur `Invalid command line argument: '-replaystartframe {0}'. Value must be a non-negative integer.` (respectivement `-replayendframe`) |
+| `startFrame > endFrame` | erreur `Invalid command line argument: '-replaystartframe {0} > -replayendframe {1}'` |
+| `endFrame > Replay.FrameCount` | erreur `Invalid command line argument: '-replayendframe {0}'. Value should be less than {1}` |
+| `startFrame == -1 && endFrame == -1` | **pas de capture** (lecture simple) |
+| `endFrame == -1` seul | capture jusqu'à la fin du replay |
+| sinon | capture de `startFrame` à `endFrame` |
+
+Les valeurs par défaut sont donc `-1` / `-1` : sans option explicite, le
+replay est lu à 16× et **aucun CSV n'est écrit**. Les messages d'erreur
+utilisent la forme historique `-replaystartframe` / `-replayendframe`, alors
+que le parseur de variables lit des arguments `--nom valeur` ; c'est un
+**piège de lecture**, pas une preuve que les variables sont inutilisées.
+
+### 6.5 Options de lancement
+
+| Variable | Offset | Consommateur prouvé |
+|---|---:|---|
+| `ReplayFiles` | `0x280` | `RGameReplayFileState.TransitionIn` |
+| `ReplayStartFrame` | `0x288` | `RunSmokeTestReplayUpdate` → `ShouldCapture` |
+| `ReplayEndFrame` | `0x290` | `RunSmokeTestReplayUpdate` → `ShouldCapture` |
+| `ReplaySmokeTest` | `0x298` | `RGameInitialState.Update` |
+| `PerfTest` | `0x2A8` | `RGameReplaySmokeTestState.TransitionIn` |
+| `ProfilingOutput` | `0x2B0` | vitesse de lecture (1× au lieu de 16×) |
+| `ProfileMarkersInFile` | `0x2B8` | `ReadMarkersFromCsv` / `SetMarkers` |
+
+**Prouvé** : ces variables sont lues par le code retail. **Inféré** : la
+correspondance exacte `--ReplayFiles` → `ReplayFiles`, car
+`RGameConfigCommandLineLoader.ReadVariables` pointe vers `0x6AF170`, une
+adresse partagée non désassemblable. Voir
 [`07_options_variables_et_config.md`](07_options_variables_et_config.md).
+
+L'ordre de priorité dans `RGameInitialState.Update` est prouvé :
+`ReplayFiles` d'abord, puis `ReplaySmokeTest`, puis `AISmokeTest`. Un
+`ReplayFiles` non vide court-circuite donc le smoke test replay.
 
 ---
 
@@ -354,12 +459,15 @@ partie vivante.
 
 | Point | État | Détail |
 |---|---|---|
-| `-replayfiles` | **inerte** | déclaré, sans effet observé dans `37822` |
-| `-replaysmoketest` | **inerte** | idem |
-| `-replaystartframe` / `-replayendframe` | **inerte** | idem |
+| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; le nom exact de l'argument CLI reste **inféré** |
+| `ReplayStartFrame` / `ReplayEndFrame` | **prouvé** | validés par `ShouldCapture`, utilisés par la coroutine |
+| `RunSmokeTestReplayUpdate` | **prouvé** | deux appelants : `RGameReplayFileState` et `RGameReplaySmokeTestState` |
+| `Application.Quit(2)` sur tableau vide | **prouvé** | chemin de sortie du smoke test |
+| `Force Crash for testing what happen when crash` | **prouvé** | déclenché par `_forceCrashGame` |
 | `ReplayBrowser` | **absent** | aucun écran de navigation de replays |
 | corps IL de `Replay` | **stub** | comportement lu dans `GameAssembly.dll` |
 | purge des autosaves | **prouvé ailleurs** | `MaxAutoSaveReplays = 100`, purge des plus anciens documentée dans [`../HDRP/10_replays.md`](../HDRP/10_replays.md) |
 | `CreateReplayGame` / `CreateSpectatorGame` | **inféré** | méthodes prouvées, points d'appel non tous lisibles |
+| `ReadVariables` | **non désassemblable** | `0x6AF170` partagé ; mapping argument → variable inféré |
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).
