@@ -1,0 +1,4232 @@
+{
+ "totals": {
+  "tables": 29,
+  "ids": 1504,
+  "raw_ids": 1506,
+  "keys": 1503,
+  "locale_entries": 13973,
+  "orphan_entries": 83,
+  "missing_entries": 10174,
+  "empty_entries": 343
+ },
+ "tables": [
+  {
+   "table": "Abilities",
+   "folder": "AbilitiesLocalization",
+   "shared": "Abilities Shared Data.asset",
+   "ids": 24,
+   "raw_ids": 24,
+   "keys": 24,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 216,
+   "orphan_entries": 0,
+   "missing_entries": 168,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Battlepass",
+   "folder": "BattlepassLocalization",
+   "shared": "Battlepass Shared Data.asset",
+   "ids": 43,
+   "raw_ids": 43,
+   "keys": 43,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 401,
+   "orphan_entries": 0,
+   "missing_entries": 287,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 43,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 2,
+     "orphans": 0,
+     "missing": 41,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "CosmeticItems",
+   "folder": "CosmeticItemsLocalization",
+   "shared": "CosmeticItems Shared Data.asset",
+   "ids": 232,
+   "raw_ids": 232,
+   "keys": 232,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 2134,
+   "orphan_entries": 46,
+   "missing_entries": 1624,
+   "empty_entries": 9,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 278,
+     "orphans": 46,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": [
+      42881182007078912,
+      42881299367899136,
+      42881433422049280
+     ]
+    },
+    {
+     "locale": "es-419",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 232,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 232,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Cosmetics",
+   "folder": "CosmeticsLocalization",
+   "shared": "Cosmetics Shared Data.asset",
+   "ids": 21,
+   "raw_ids": 21,
+   "keys": 21,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 189,
+   "orphan_entries": 0,
+   "missing_entries": 147,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 21,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 21,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "CustomGame",
+   "folder": "CustomGameLocalization",
+   "shared": "CustomGame Shared Data.asset",
+   "ids": 8,
+   "raw_ids": 8,
+   "keys": 8,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 79,
+   "orphan_entries": 0,
+   "missing_entries": 49,
+   "empty_entries": 7,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 7,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 8,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 8,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "EditDeck",
+   "folder": "DeckSlotsLocalization",
+   "shared": "EditDeck Shared Data.asset",
+   "ids": 98,
+   "raw_ids": 98,
+   "keys": 98,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 882,
+   "orphan_entries": 0,
+   "missing_entries": 686,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 98,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 98,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "DeckSlots",
+   "folder": "EditDeckLocalization",
+   "shared": "DeckSlots Shared Data.asset",
+   "ids": 7,
+   "raw_ids": 7,
+   "keys": 7,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 63,
+   "orphan_entries": 0,
+   "missing_entries": 49,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 7,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 7,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "FriendsList",
+   "folder": "FriendsListLocalization",
+   "shared": "FriendsList Shared Data.asset",
+   "ids": 20,
+   "raw_ids": 20,
+   "keys": 20,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 164,
+   "orphan_entries": 0,
+   "missing_entries": 156,
+   "empty_entries": 2,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 20,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 2,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 2,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 20,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "FTUE",
+   "folder": "FTUELocalization",
+   "shared": "FTUE Shared Data.asset",
+   "ids": 138,
+   "raw_ids": 138,
+   "keys": 138,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 1263,
+   "orphan_entries": 0,
+   "missing_entries": 945,
+   "empty_entries": 30,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 138,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 3,
+     "orphans": 0,
+     "missing": 135,
+     "empty": 3,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "GameMode",
+   "folder": "GameModeLocalization",
+   "shared": "GameMode Shared Data.asset",
+   "ids": 11,
+   "raw_ids": 11,
+   "keys": 11,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 99,
+   "orphan_entries": 0,
+   "missing_entries": 77,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 11,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 11,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "GlobalUI",
+   "folder": "GlobalUILocalization",
+   "shared": "GlobalUI Shared Data.asset",
+   "ids": 39,
+   "raw_ids": 39,
+   "keys": 39,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 351,
+   "orphan_entries": 0,
+   "missing_entries": 273,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 39,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 39,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "ImageLocalization",
+   "folder": "ImageLocalization",
+   "shared": "ImageLocalization Shared Data.asset",
+   "ids": 0,
+   "raw_ids": 0,
+   "keys": 0,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 0,
+   "orphan_entries": 0,
+   "missing_entries": 0,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "InGame",
+   "folder": "InGameLocalization",
+   "shared": "InGame Shared Data.asset",
+   "ids": 32,
+   "raw_ids": 32,
+   "keys": 32,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 288,
+   "orphan_entries": 0,
+   "missing_entries": 224,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 32,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 32,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "League",
+   "folder": "LeagueLocalization",
+   "shared": "League Shared Data.asset",
+   "ids": 9,
+   "raw_ids": 9,
+   "keys": 9,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 81,
+   "orphan_entries": 0,
+   "missing_entries": 63,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 9,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 9,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "LoadingHints",
+   "folder": "LoadingHintsLocalization",
+   "shared": "LoadingHints Shared Data.asset",
+   "ids": 18,
+   "raw_ids": 18,
+   "keys": 18,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 162,
+   "orphan_entries": 0,
+   "missing_entries": 126,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 18,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 18,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "MenuLaunch",
+   "folder": "MenuLaunchLocalization",
+   "shared": "MenuLaunch Shared Data.asset",
+   "ids": 5,
+   "raw_ids": 5,
+   "keys": 5,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 45,
+   "orphan_entries": 0,
+   "missing_entries": 35,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Menu",
+   "folder": "MenuLocalization",
+   "shared": "Menu Shared Data.asset",
+   "ids": 50,
+   "raw_ids": 50,
+   "keys": 50,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 450,
+   "orphan_entries": 0,
+   "missing_entries": 350,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 50,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 50,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "OptionsMenu",
+   "folder": "OptionsMenuLocalization",
+   "shared": "OptionsMenu Shared Data.asset",
+   "ids": 230,
+   "raw_ids": 230,
+   "keys": 230,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 2077,
+   "orphan_entries": 0,
+   "missing_entries": 1603,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 230,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 1,
+     "orphans": 0,
+     "missing": 229,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "PlayerProfile",
+   "folder": "PlayerProfileLocalization",
+   "shared": "PlayerProfile Shared Data.asset",
+   "ids": 16,
+   "raw_ids": 16,
+   "keys": 16,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 144,
+   "orphan_entries": 0,
+   "missing_entries": 112,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "PlayMain",
+   "folder": "PlayMainLocalization",
+   "shared": "PlayMain Shared Data.asset",
+   "ids": 130,
+   "raw_ids": 130,
+   "keys": 130,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 1464,
+   "orphan_entries": 0,
+   "missing_entries": 616,
+   "empty_entries": 294,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 130,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 130,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 100,
+     "orphans": 0,
+     "missing": 30,
+     "empty": 100,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 94,
+     "orphans": 0,
+     "missing": 36,
+     "empty": 94,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 100,
+     "orphans": 0,
+     "missing": 30,
+     "empty": 100,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 130,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 130,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 130,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Quests",
+   "folder": "QuestsLocalization",
+   "shared": "Quests Shared Data.asset",
+   "ids": 40,
+   "raw_ids": 40,
+   "keys": 40,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 360,
+   "orphan_entries": 0,
+   "missing_entries": 280,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 40,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 40,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "RarityTable",
+   "folder": "RarityLocalization",
+   "shared": "RarityTable Shared Data.asset",
+   "ids": 5,
+   "raw_ids": 5,
+   "keys": 5,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 45,
+   "orphan_entries": 0,
+   "missing_entries": 35,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 5,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Replays",
+   "folder": "ReplaysLocalization",
+   "shared": "Replays Shared Data.asset",
+   "ids": 24,
+   "raw_ids": 24,
+   "keys": 24,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 216,
+   "orphan_entries": 0,
+   "missing_entries": 168,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 24,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 24,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Shop",
+   "folder": "ShopLocalization",
+   "shared": "Shop Shared Data.asset",
+   "ids": 128,
+   "raw_ids": 128,
+   "keys": 128,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 1152,
+   "orphan_entries": 0,
+   "missing_entries": 896,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 128,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 128,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "SteamRichPresence",
+   "folder": "SteamLocalization",
+   "shared": "SteamRichPresence Shared Data.asset",
+   "ids": 13,
+   "raw_ids": 13,
+   "keys": 13,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 117,
+   "orphan_entries": 0,
+   "missing_entries": 91,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 13,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 13,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "TraitsLocalization",
+   "folder": "TraitsLocalization",
+   "shared": "TraitsLocalization Shared Data.asset",
+   "ids": 16,
+   "raw_ids": 16,
+   "keys": 16,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 144,
+   "orphan_entries": 0,
+   "missing_entries": 112,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 16,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 16,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "UncappedTV",
+   "folder": "UncapptedTVLocalization",
+   "shared": "UncappedTV Shared Data.asset",
+   "ids": 4,
+   "raw_ids": 4,
+   "keys": 4,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 36,
+   "orphan_entries": 0,
+   "missing_entries": 28,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 4,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 4,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Units",
+   "folder": "UnitLocalization",
+   "shared": "Units Shared Data.asset",
+   "ids": 138,
+   "raw_ids": 140,
+   "keys": 137,
+   "duplicate_keys": [
+    "ExpansionBuilt"
+   ],
+   "duplicate_ids": [
+    244223409062977536,
+    246043281036079104
+   ],
+   "locales": 16,
+   "locale_entries": 1271,
+   "orphan_entries": 37,
+   "missing_entries": 974,
+   "empty_entries": 1,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 175,
+     "orphans": 37,
+     "missing": 0,
+     "empty": 1,
+     "orphan_examples": [
+      123542504654999552,
+      123542609537765376,
+      123542718522560512
+     ]
+    },
+    {
+     "locale": "es-419",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 137,
+     "orphans": 0,
+     "missing": 1,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 0,
+     "orphans": 0,
+     "missing": 138,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  },
+  {
+   "table": "Watermark_DoNotLocalize",
+   "folder": "WatermarkLocalization",
+   "shared": "Watermark_DoNotLocalize Shared Data.asset",
+   "ids": 5,
+   "raw_ids": 5,
+   "keys": 5,
+   "duplicate_keys": [],
+   "duplicate_ids": [],
+   "locales": 16,
+   "locale_entries": 80,
+   "orphan_entries": 0,
+   "missing_entries": 0,
+   "empty_entries": 0,
+   "locale_rows": [
+    {
+     "locale": "de-DE",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "en-US",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-419",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "es-ES",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "fr-FR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "it-IT",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ja-JP",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ko-KR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "nl-BE",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pl-PL",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-BR",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "pt-PT",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "ru-RU",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "sv-SE",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-CN",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    },
+    {
+     "locale": "zh-HK",
+     "entries": 5,
+     "orphans": 0,
+     "missing": 0,
+     "empty": 0,
+     "orphan_examples": []
+    }
+   ]
+  }
+ ]
+}

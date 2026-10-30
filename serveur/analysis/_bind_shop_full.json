@@ -1,0 +1,619 @@
+[
+ {
+  "component": "114540037929436357",
+  "go": "GameCurrencyContainer",
+  "script": "1957982039",
+  "bindings": [
+   {
+    "source_variable": "ReleasesInOB",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1302127217294661",
+      "go": "HCButton",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114472485487776518",
+  "go": "SCContainer",
+  "script": "-508172582",
+  "bindings": [
+   {
+    "source_variable": "Count",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114151797847433907",
+      "go": "SCText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114536873717977885",
+  "go": "HCContainer",
+  "script": "-508172582",
+  "bindings": [
+   {
+    "source_variable": "Count",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114703169052324433",
+      "go": "HCText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114463017567856898",
+  "go": "FeaturedBundle",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114881636460547337",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "Price",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114322943160155773",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114334519501022195",
+  "go": "Shop_DealItem_Large",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114652090065644685",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114292503897609378",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114059403147132626",
+  "go": "Shop_DealItem_Large (1)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114726563265672724",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114073286884431169",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114477356736728462",
+  "go": "Shop_DealItem_Small",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114157225796802554",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114439448774498175",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114620280719387133",
+  "go": "Shop_DealItem_Small (1)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114917217801272704",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114171871598486976",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114463815587437239",
+  "go": "Shop_DealItem_Small (2)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114898307595635931",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114044693498259140",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114971710987103285",
+  "go": "Shop_DealItem_Small (3)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114655519695436227",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114704191577506806",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114220885879307658",
+  "go": "Shop_DealItem_Small (4)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114828584753893640",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114366286703556868",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114285372079350371",
+  "go": "Shop_DealItem_Large",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114522483699356065",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114504365323825880",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114396963742632717",
+  "go": "Shop_DealItem_Large (1)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114022927893846794",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114810929974009681",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114397231507416410",
+  "go": "Shop_DealItem_Large (2)",
+  "script": "1112502233",
+  "bindings": [
+   {
+    "source_variable": "IntKey",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114807262945048703",
+      "go": "BundleName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": null
+     }
+    ]
+   },
+   {
+    "source_variable": "HardCurrencyPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114327953948702788",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114508203063796642",
+  "go": "LootBoxContainer",
+  "script": "140981383",
+  "bindings": [
+   {
+    "source_variable": "PurchaseOneLootBoxDisplayPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114595241695221947",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "PurchaseTenLootBoxDisplayPrice",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114341400758269184",
+      "go": "PriceText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SeasonLootBoxCount",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114977247909169898",
+      "go": "CountText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     },
+     {
+      "component": "114689163585402254",
+      "go": "NumLootboxesText",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114759867790606704",
+  "go": "SeasonInfoContainer",
+  "script": "-752997735",
+  "bindings": [
+   {
+    "source_variable": "SeasonId",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114586527601835286",
+      "go": "SeasonNumber",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SeasonRemainingDays",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114906453135521035",
+      "go": "SeasonEndText",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114064336172096072",
+  "go": "LootBoxInfo",
+  "script": "-389431671",
+  "bindings": [
+   {
+    "source_variable": "LegendaryChestShardCount",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114212236246586699",
+      "go": "ProgressText",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "LegendaryChestShardRequirement",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114212236246586699",
+      "go": "ProgressText",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg2",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "LegendaryChestProgress",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114401047691026829",
+      "go": "Fill",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "fillAmount",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ShowClaimLegendaryChest",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1134286944189183",
+      "go": "ClaimPrompt",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "EarnedLegendaryChestCount",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114374201356114400",
+      "go": "ClaimText",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ }
+]

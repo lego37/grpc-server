@@ -1,0 +1,6343 @@
+{
+ "totals": {
+  "prefabs": 22,
+  "found": 22,
+  "components": 134,
+  "bindings": 299,
+  "targets": 415
+ },
+ "prefabs": [
+  {
+   "id": "31",
+   "class": "Uncapped.UI.HCPurchaseVM",
+   "guid": "a9648e27a7498214fbad69d06aa37a83",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_HCPurchaseDialog.prefab",
+   "found": true,
+   "bytes": 728575,
+   "components": 6,
+   "bindings": 11,
+   "targets": 11,
+   "rows": [
+    {
+     "component": "114220697728379336",
+     "go": "HCContainer",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114325787665662832",
+         "go": "HCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114729821067651183",
+     "go": "HC1",
+     "script": "1717395440",
+     "bindings": [
+      {
+       "source_variable": "Price",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114681721672847880",
+         "go": "HCPrice",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114838352681112328",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114173644300073267",
+     "go": "HC2",
+     "script": "1717395440",
+     "bindings": [
+      {
+       "source_variable": "Price",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114365773988297632",
+         "go": "HCPrice",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114616352195932608",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114033903555039309",
+     "go": "HC3",
+     "script": "1717395440",
+     "bindings": [
+      {
+       "source_variable": "Price",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114031343952073922",
+         "go": "HCPrice",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114321515599905260",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114308208021606205",
+     "go": "HC4",
+     "script": "1717395440",
+     "bindings": [
+      {
+       "source_variable": "Price",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114752314372542589",
+         "go": "HCPrice",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114838759962630200",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114038464535041785",
+     "go": "HC5",
+     "script": "1717395440",
+     "bindings": [
+      {
+       "source_variable": "Price",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114293872096801073",
+         "go": "HCPrice",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114495838826320329",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "33",
+   "class": "Uncapped.UI.UILootBoxInfoVM",
+   "guid": "322381ad189659a4689d5dd545a41085",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_LootBoxInfoDialog.prefab",
+   "found": true,
+   "bytes": 270542,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  },
+  {
+   "id": "35",
+   "class": "Uncapped.UI.UIShopOpenLootBoxVM",
+   "guid": "c2022edd944bb9840aee4d2ac88e1453",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_OpenLootBoxDialog.prefab",
+   "found": true,
+   "bytes": 318000,
+   "components": 1,
+   "bindings": 2,
+   "targets": 2,
+   "rows": [
+    {
+     "component": "114217368724061974",
+     "go": "Shop_OpenLootBoxDialog",
+     "script": "847178728",
+     "bindings": [
+      {
+       "source_variable": "SeasonLootBoxCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114611579644537198",
+         "go": "OpenLootBoxText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "LootBoxIntKey",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114611579644537198",
+         "go": "OpenLootBoxText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg2",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "36",
+   "class": "Uncapped.UI.ShopRewardConfirmationVM",
+   "guid": "73a88a5819d9c4943aa0b7395f2d1679",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_RewardConfirmationDialog.prefab",
+   "found": true,
+   "bytes": 268934,
+   "components": 1,
+   "bindings": 1,
+   "targets": 1,
+   "rows": [
+    {
+     "component": "114217368724061974",
+     "go": "Shop_RewardConfirmationDialog",
+     "script": "1447364896",
+     "bindings": [
+      {
+       "source_variable": "IntKey",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114633296557590524",
+         "go": "ItemName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "37",
+   "class": "Uncapped.UI.UIShopRewardSummaryVM",
+   "guid": "53ce2a1366a78584f836b75405b4232d",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_RewardSummaryDialog.prefab",
+   "found": true,
+   "bytes": 274250,
+   "components": 1,
+   "bindings": 4,
+   "targets": 4,
+   "rows": [
+    {
+     "component": "114089843903986396",
+     "go": "Shop_RewardSummaryDialog",
+     "script": "-1073441808",
+     "bindings": [
+      {
+       "source_variable": "HasSeasonItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1336590748365959",
+         "go": "ProgressContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "TotalNumberOfSeasonItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114695600491528212",
+         "go": "ProgressText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg2",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "NumberOfOwnedSeasonItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114695600491528212",
+         "go": "ProgressText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SeasonItemProgress",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114592460329389196",
+         "go": "Fill",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "fillAmount",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "38",
+   "class": "Uncapped.UI.UIShopRewardUnlockVM",
+   "guid": "254159140cc4dd04c8a42d85ed581843",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_RewardUnlockDialog.prefab",
+   "found": true,
+   "bytes": 375670,
+   "components": 3,
+   "bindings": 13,
+   "targets": 13,
+   "rows": [
+    {
+     "component": "114719342369648492",
+     "go": "Shop_RewardUnlockDialog",
+     "script": "2123637490",
+     "bindings": [
+      {
+       "source_variable": "TitleText",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114611579644537198",
+         "go": "Title_Loc",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowSeasonProgress",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1969106005120503",
+         "go": "ProgressContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SeasonProgressCounter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114995682140751655",
+         "go": "ProgressText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowPackageRemaining",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1875609422105747",
+         "go": "PackagesRemainingText",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "PackageRemainingText",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114132299442727904",
+         "go": "PackagesRemainingText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowEquipButton",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1694121525821480",
+         "go": "EquipButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowContinueButton",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1089843903986396",
+         "go": "CancelButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowSkipButton",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1220653531496868",
+         "go": "SkipButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114771092198208730",
+     "go": "CosmeticItem",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Color",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114992816746925483",
+         "go": "PreviewImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Sprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114992816746925483",
+         "go": "PreviewImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114570723408815475",
+     "go": "CosmeticItem",
+     "script": "1112502233",
+     "bindings": [
+      {
+       "source_variable": "Rarity",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114168775426067361",
+         "go": "RarityBorder",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "HasItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1161607090078389",
+         "go": "Locked",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Name",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114294885792020211",
+         "go": "ItemName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "39",
+   "class": "Uncapped.UI.ShopPurchaseItemVM",
+   "guid": "f31287e96a4e73849b7fa077025d56ab",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_PurchaseItemDialog.prefab",
+   "found": true,
+   "bytes": 385572,
+   "components": 7,
+   "bindings": 12,
+   "targets": 21,
+   "rows": [
+    {
+     "component": "114436073260064126",
+     "go": "Shop_PurchaseItemDialog",
+     "script": "-1893645737",
+     "bindings": [
+      {
+       "source_variable": "DisplayPrice",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114407886329842316",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsHardCurrencyPurchase",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1709867586078768",
+         "go": "HC",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1918264173551851",
+         "go": "HCIcon",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1711914853252429",
+         "go": "SCIcon",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "IsSoftCurrencyPurchase",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1099118695303065",
+         "go": "SC",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1711914853252429",
+         "go": "SCIcon",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1918264173551851",
+         "go": "HCIcon",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "InsufficientType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1875609422105747",
+         "go": "ErrorTag",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1017697238300914",
+         "go": "PurchaseButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "114657558218238974",
+         "go": "ErrorText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "114571718729274231",
+         "go": "Shop_PurchaseItemDialog",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "FirstValue",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseMoreThanOne",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1705390221481576",
+         "go": "Title_Loc_One",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1985305603660343",
+         "go": "Title_Loc_Multiple",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Amount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114187454977326620",
+         "go": "Title_Loc_Multiple",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg2",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114693329660128220",
+     "go": "Shop_PurchaseItemDialog",
+     "script": "-2102293368",
+     "bindings": [
+      {
+       "source_variable": "ItemIntKey",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114056248600188076",
+         "go": "Title_Loc_One",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        },
+        {
+         "component": "114187454977326620",
+         "go": "Title_Loc_Multiple",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114000955326284023",
+     "go": "Shop_PurchaseItemDialog",
+     "script": "46744114",
+     "bindings": [
+      {
+       "source_variable": "HasPendingRequest",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114007271993718322",
+         "go": "PurchaseButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114397768327470545",
+     "go": "Shop_PurchaseItemDialog",
+     "script": "1957982039",
+     "bindings": [
+      {
+       "source_variable": "ReleasesInOB",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114571718729274231",
+         "go": "Shop_PurchaseItemDialog",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "SecondValue",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114571718729274231",
+     "go": "Shop_PurchaseItemDialog",
+     "script": "1436145482",
+     "bindings": [
+      {
+       "source_variable": "OutputValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1808113985169905",
+         "go": "PurchaseHCButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114499726237547504",
+     "go": "SC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114231814100211528",
+         "go": "SCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114533803739292891",
+     "go": "HC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114240571728440943",
+         "go": "HCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "41",
+   "class": "Uncapped.UI.UIBattlepassPurchaseLevelsVM",
+   "guid": "c3b7d76a92f660248a72facb35791820",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/Battlepass_PurchaseLevelsDialog.prefab",
+   "found": true,
+   "bytes": 606314,
+   "components": 3,
+   "bindings": 5,
+   "targets": 8,
+   "rows": [
+    {
+     "component": "114436073260064126",
+     "go": "Battlepass_PurchaseLevelsDialog",
+     "script": "1112506397",
+     "bindings": [
+      {
+       "source_variable": "TotalPurchasePrice",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114689224686120706",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "PurchaseLevelCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114948132087033897",
+         "go": "LevelInput",
+         "class": 114,
+         "script": "-1620774994",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "114126508818681447",
+         "go": "Label_loc",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasEnoughCurrency",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1875609422105747",
+         "go": "ErrorTag",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1017697238300914",
+         "go": "PurchaseButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1808113985169905",
+         "go": "PurchaseHCButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114431740505123533",
+     "go": "SC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114703931505913403",
+         "go": "SCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114492842699383957",
+     "go": "HC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114785330607447594",
+         "go": "HCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "43",
+   "class": "Uncapped.UI.UIBattlepassSeasonEndVM",
+   "guid": "3fa0018fe53b2bb4ea6da475fa92af3c",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/Battlepass_SeasonEndDialog.prefab",
+   "found": true,
+   "bytes": 319536,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  },
+  {
+   "id": "44",
+   "class": "Uncapped.UI.UIBattlepassSeasonWelcomeVM",
+   "guid": "fdbd2dab021236a4798be93a80335844",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/Battlepass_SeasonWelcomeDialog.prefab",
+   "found": true,
+   "bytes": 283266,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  },
+  {
+   "id": "45",
+   "class": "Uncapped.UI.UIBattlepassSkipUnitTutorialVM",
+   "guid": "39117956f06a6974591a4a1fa4dca708",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/Battlepass_SkipUnitTutorialDialog.prefab",
+   "found": true,
+   "bytes": 253182,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  },
+  {
+   "id": "70",
+   "class": "Uncapped.UI.UIShopBPPurchaseVM",
+   "guid": "22318cc2f3a9c1b48b705a2910504218",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_PurchaseBattlepassDialog.prefab",
+   "found": true,
+   "bytes": 427122,
+   "components": 5,
+   "bindings": 8,
+   "targets": 11,
+   "rows": [
+    {
+     "component": "114215879266689626",
+     "go": "Shop_PurchaseBattlepassDialog",
+     "script": "35558851",
+     "bindings": [
+      {
+       "source_variable": "BattlePassId",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114589652054545887",
+         "go": "SeasonText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114689364072382846",
+     "go": "Shop_PurchaseBattlepassDialog",
+     "script": "-1893645737",
+     "bindings": [
+      {
+       "source_variable": "DisplayPrice",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114349979204078785",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsHardCurrencyPurchase",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1709867586078768",
+         "go": "HC",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsSoftCurrencyPurchase",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1099118695303065",
+         "go": "SC",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "InsufficientType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1107629493147155",
+         "go": "PurchaseHCButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1672306508523268",
+         "go": "ErrorTag",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1472185465350827",
+         "go": "PurchaseButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "114562080017223558",
+         "go": "ErrorText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114043919389829319",
+     "go": "Shop_PurchaseBattlepassDialog",
+     "script": "-2102293368",
+     "bindings": [
+      {
+       "source_variable": "ItemIntKey",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114570723408815475",
+         "go": "Title_Loc",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114354824845356902",
+     "go": "SC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114167524263268962",
+         "go": "SCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114998874197659892",
+     "go": "HC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114450391854282655",
+         "go": "HCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "71",
+   "class": "Uncapped.UI.BattlePassItemConfirmationVM",
+   "guid": "980a3f8ce4e1ed34bac237432b3b36a7",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/BattlePass_ItemConfirmationDialog.prefab",
+   "found": true,
+   "bytes": 332620,
+   "components": 1,
+   "bindings": 2,
+   "targets": 3,
+   "rows": [
+    {
+     "component": "114060945828524476",
+     "go": "BattlePass_ItemConfirmationDialog",
+     "script": "-180546507",
+     "bindings": [
+      {
+       "source_variable": "LevelPurchased",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114824317463469755",
+         "go": "PurchaseLevelCount",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsSingleItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1313026266067498",
+         "go": "EquipCosmetic",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1969106005120503",
+         "go": "ViewCosmetics",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "74",
+   "class": "Uncapped.UI.BattlepassPostGameVM",
+   "guid": "f7e69e56310503249a159c593a389c47",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Battlepass/PostGame_BattlepassRewardsScreen.prefab",
+   "found": true,
+   "bytes": 3991978,
+   "components": 61,
+   "bindings": 158,
+   "targets": 233,
+   "rows": [
+    {
+     "component": "114504490712063035",
+     "go": "PostGame_BattlepassRewardsScreen",
+     "script": "415048601",
+     "bindings": [
+      {
+       "source_variable": "PreviewItemEntitlementType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1722550256369544",
+         "go": "CosmeticItemPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1393105877652414",
+         "go": "UnitPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1041287186795109",
+         "go": "CurrencyPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowBundleItemList",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1799881864385010",
+         "go": "BundlePreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "CurrentLevelProgress",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114288215054769800",
+         "go": "XPText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "TotalProgressToNextLevel",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114288215054769800",
+         "go": "XPText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg2",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShouldPlayItemClaimAnimation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1574190619683098",
+         "go": "UnitEarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1083485975560739",
+         "go": "SoftCurrencyEarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1992571384066502",
+         "go": "HighlightFill",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1370222726513266",
+         "go": "EarnedItemGlowContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1134286944189183",
+         "go": "Cosmetic3DEarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1845666568172818",
+         "go": "BannerEarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1960797340532990",
+         "go": "PortraitEarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1038464535041785",
+         "go": "Spray_EarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1798711753984921",
+         "go": "Emote_EarnedAnim",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1858286384160668",
+         "go": "Emote_EarnedAnim2",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1962713294667487",
+         "go": "VideoEarnedAnimation",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShouldPlayItemGlitchAnimation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1829625606037309",
+         "go": "Unit3DPreview_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1081524457781149",
+         "go": "Cosmetic3DPreview_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1322008579206753",
+         "go": "SoftCurrencyPreview_Locked",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1268228675734576",
+         "go": "Banner_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1013933698592938",
+         "go": "Portrait_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1536873717977885",
+         "go": "Spray_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1703850765261885",
+         "go": "Emote_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1232720755092366",
+         "go": "VideoPreview_Glitch",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114969120320042352",
+     "go": "PostGame_BattlepassRewardsScreen",
+     "script": "-1721375001",
+     "bindings": [
+      {
+       "source_variable": "IsFirstPage",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114785309168387033",
+         "go": "PrevPageButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "IsLastPage",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114177285873420695",
+         "go": "NextPageButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": null
+        },
+        {
+         "component": "1225286259459049",
+         "go": "TempRewardsGrid",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasPages",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1303608627411522",
+         "go": "PagingContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114686805865082731",
+     "go": "Watermarks",
+     "script": "1230007570",
+     "bindings": [
+      {
+       "source_variable": "Block0",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114764702798633219",
+         "go": "0",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block1",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114828762123815805",
+         "go": "1",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block2",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114806605012442519",
+         "go": "2",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block3",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114894109217530713",
+         "go": "3",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block4",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114020354225312529",
+         "go": "4",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block5",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114201287320396297",
+         "go": "5",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block6",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114338760456887646",
+         "go": "6",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Block7",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114502220180702768",
+         "go": "7",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SteamID64Hex",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114796249050398803",
+         "go": "id3",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SteamID32",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114796249050398803",
+         "go": "id3",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        },
+        {
+         "component": "114147432533205591",
+         "go": "id1",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SteamID32Obfuscated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114047721149020765",
+         "go": "id4",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SteamID32HexObfuscated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114497952748593805",
+         "go": "id5",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SteamID32Hex",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114506113385339371",
+         "go": "id2",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114040491821372589",
+     "go": "UnitPreview",
+     "script": "-518709747",
+     "bindings": [
+      {
+       "source_variable": "SlotSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114555867170877670",
+         "go": "BuildingIcon",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SlotName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114781903693229679",
+         "go": "BuildingText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114569638473308250",
+     "go": "UnitPreview",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114287112347442469",
+         "go": "UnitName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114320573151554799",
+     "go": "UnitDetails",
+     "script": "-1409974244",
+     "bindings": [
+      {
+       "source_variable": "Value",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1561126880652180",
+         "go": "UnitDetailedStatsPanel",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "114049877467402032",
+         "go": "ToggleDetailedStatsButton",
+         "class": 114,
+         "script": "-1725482253",
+         "variable": "IsSelected",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114044693498259140",
+     "go": "AbilityInfo",
+     "script": "-842201044",
+     "bindings": [
+      {
+       "source_variable": "Icon",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114971710987103285",
+         "go": "Icon",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Description",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114111152004272979",
+         "go": "Description",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Name",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114846230825326073",
+         "go": "Name",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasAbility",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1617365563186364",
+         "go": "AbilityInfo",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114030708532681988",
+     "go": "UnitDetailedStatsPanel",
+     "script": "1336253934",
+     "bindings": [
+      {
+       "source_variable": "HasModifiers",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1325787665662832",
+         "go": "AttackModifierTitle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114267666665886709",
+     "go": "UnitStatItem_Health",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114368752629299307",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1528911807818478",
+         "go": "UnitStatItem_Health",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114655519695436227",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114392744385017891",
+         "go": "UnitStatItem_Health",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114154215509322802",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114154164252097822",
+     "go": "UnitStatItem_2v2Health",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114552740997790575",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1570723408815475",
+         "go": "UnitStatItem_2v2Health",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114366108295792786",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114100324985830207",
+         "go": "UnitStatItem_2v2Health",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114384196336767161",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114584164860471701",
+     "go": "UnitStatItem_Speed",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114806980798193366",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1291632710222552",
+         "go": "UnitStatItem_Speed",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114859318193404239",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114898327668674282",
+         "go": "UnitStatItem_Speed",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114366286703556868",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114843565151526147",
+     "go": "UnitStatItem_Cycle",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114012345829978251",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1168775426067361",
+         "go": "UnitStatItem_Cycle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114630324016187669",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114224461390201561",
+         "go": "UnitStatItem_Cycle",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114770847991136696",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114031322694820074",
+     "go": "UnitStatItem_2v2Cycle",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114610630345452049",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1708180620337799",
+         "go": "UnitStatItem_2v2Cycle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114113058623911109",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114379858288473841",
+         "go": "UnitStatItem_2v2Cycle",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114180333903605703",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114335828648905869",
+     "go": "UnitStatItem_Range",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114733917681968259",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1294885792020211",
+         "go": "UnitStatItem_Range",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114482330091005650",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114752948452416421",
+         "go": "UnitStatItem_Range",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114267940748181523",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114231254216790190",
+     "go": "UnitStatItem_SplashRadius",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114199224637939811",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1689010887986514",
+         "go": "UnitStatItem_SplashRadius",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114668525940062132",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114406034059894822",
+         "go": "UnitStatItem_SplashRadius",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114741106252534443",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114303853909541382",
+     "go": "UnitStatItem_2v2SplashRadius",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114435973590157420",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1274303670636188",
+         "go": "UnitStatItem_2v2SplashRadius",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114020401160136567",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114219634780015851",
+         "go": "UnitStatItem_2v2SplashRadius",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114719120084294589",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114810929974009681",
+     "go": "UnitStatItem_Damage",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114017525638644049",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "1095816830470745",
+         "go": "UnitStatItem_Damage",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114449809160870468",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114657062054715584",
+         "go": "UnitStatItem_Damage",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114707272780384150",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114530269016552322",
+     "go": "UnitStatItem_2v2Damage",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114816896691287595",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "1477794280538272",
+         "go": "UnitStatItem_2v2Damage",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114500164168139698",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114842627253948437",
+         "go": "UnitStatItem_2v2Damage",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114311220100902882",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114642681635662726",
+     "go": "ToggleDetailedStatsButton",
+     "script": "-1980566878",
+     "bindings": [
+      {
+       "source_variable": "HotkeyText",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114776281165920521",
+         "go": "Label_Loc",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114719753279318995",
+     "go": "UnitTraitList",
+     "script": "757539775",
+     "bindings": [
+      {
+       "source_variable": "NonDomainTraits",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114720219489767180",
+         "go": "UnitTraitText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitTypeFormattedString",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114226255723907480",
+         "go": "UnitTypeText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "TargetDomains",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114102764124262131",
+         "go": "UnitAttacksText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Description",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114052622027508772",
+         "go": "UnitDescriptionText",
+         "class": 114,
+         "script": "814988327",
+         "variable": "StringReference",
+         "transformer": "0"
+        },
+        {
+         "component": "1729821067651183",
+         "go": "UnitDescription",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1429401810989285",
+         "go": "AntiAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1696919880513765",
+         "go": "AntiBig",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1965908813272002",
+         "go": "Big",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1689224686120706",
+         "go": "Small",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1719897623072781",
+         "go": "Splash",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1133854062310043",
+         "go": "AttacksAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114955616861209028",
+     "go": "UnitDescriptionText",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114076473395180854",
+         "go": "UnitDescriptionText",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114205904596303375",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114030603179468709",
+     "go": "CounterList",
+     "script": "723679504",
+     "bindings": [
+      {
+       "source_variable": "CountersTraits",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114589764629096075",
+         "go": "CounterText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CounteredByTraits",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114625206074764833",
+         "go": "CounteredByText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114755410431760959",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114472547644059995",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114472547644059995",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114009190916378336",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1119337346424409",
+         "go": "Unit1",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114515762305961216",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114307650472651527",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114307650472651527",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114711137901037215",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1000342987746139",
+         "go": "Unit2",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114041321286282553",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114527383642412583",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114527383642412583",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114859950474019752",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1346445019804701",
+         "go": "Unit3",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114347322009988185",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114765676392182036",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114765676392182036",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114278836297130342",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1105912343260855",
+         "go": "Unit1",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114116218329855082",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114846188999301561",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114846188999301561",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114851925877832700",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1964675957374274",
+         "go": "Unit2",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114856436077867231",
+     "go": "UnitView",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114029242283727895",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsRevealed",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114029242283727895",
+         "go": "UnitImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114058737278266971",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsValid",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1934287144746640",
+         "go": "Unit3",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114488440711716643",
+     "go": "UnitTraitList",
+     "script": "757539775",
+     "bindings": [
+      {
+       "source_variable": "NonDomainTraits",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114479477482110938",
+         "go": "UnitTraitText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitTypeFormattedString",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114479828123892769",
+         "go": "UnitTypeText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "TargetDomains",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114159410086334413",
+         "go": "UnitAttacksText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Description",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114814591611502167",
+         "go": "UnitDescriptionText",
+         "class": 114,
+         "script": "814988327",
+         "variable": "StringReference",
+         "transformer": "0"
+        },
+        {
+         "component": "1952320105404285",
+         "go": "UnitDescription",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1510800835404288",
+         "go": "AntiAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1827586244175853",
+         "go": "AntiBig",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1246887588868771",
+         "go": "Big",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1851449666512103",
+         "go": "Small",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1951712121405908",
+         "go": "Splash",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1544837802452058",
+         "go": "AttacksAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114348174749166242",
+     "go": "CurrencyPreview",
+     "script": "-393401270",
+     "bindings": [
+      {
+       "source_variable": "CurrencyType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1290791091168379",
+         "go": "SoftCurrencyContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1754026925822528",
+         "go": "HardCurrencyContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CurrencyAmount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114048202813829300",
+         "go": "CurrencyAmt",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IntKey",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114048202813829300",
+         "go": "CurrencyAmt",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg2",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114409482457463670",
+     "go": "BundlePreview",
+     "script": "1410434979",
+     "bindings": [
+      {
+       "source_variable": "ItemCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114907439154039972",
+         "go": "BundleHeaderText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114549745493720926",
+     "go": "CosmeticItemPreview",
+     "script": "-1684978658",
+     "bindings": [
+      {
+       "source_variable": "Category",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1102543447223915",
+         "go": "Cosmetic3DPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1731059169969419",
+         "go": "UnitCosmetic",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1495838826320329",
+         "go": "ArmyColorParent_PostGameBPPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1610208554618962",
+         "go": "SprayCosmeticParent",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1856321325849650",
+         "go": "CosmeticNameContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1904893950787255",
+         "go": "CosmeticDescription",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1758405882409070",
+         "go": "Divider",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1074230059693626",
+         "go": "Portriat_Generic",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1104119009767140",
+         "go": "BannerContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1493949256727870",
+         "go": "Cosmetic3DPreview_Anims",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CosmeticItemName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114124907907831277",
+         "go": "CosmeticName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "SlotLabel",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114887655443003011",
+         "go": "CosmeticType",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CosmeticItemDesc",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114127518119520939",
+         "go": "CosmeticDescription",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasVideo",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1370081907136253",
+         "go": "VideoPreview",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasEmote",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1428560594236482",
+         "go": "EmotePreviewParent",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114313962080294678",
+     "go": "CosmeticItemPreview",
+     "script": "1112502233",
+     "bindings": [
+      {
+       "source_variable": "Rarity",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114663438663121157",
+         "go": "TagLine",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "114663438663121157",
+         "go": "TagLine",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "color",
+         "transformer": null
+        },
+        {
+         "component": "1600491667411216",
+         "go": "RarityTag",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "IsCBTOnly",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1251666133023005",
+         "go": "ClosedBetaInfoContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114045912148214479",
+     "go": "VideoPreview",
+     "script": "-127999965",
+     "bindings": [
+      {
+       "source_variable": "VideoClip",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "328880860650611933",
+         "go": "VideoPreview",
+         "class": 328,
+         "script": null,
+         "variable": "clip",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsVideoLoaded",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114059717636117328",
+         "go": "VideoPreview",
+         "class": 114,
+         "script": "-98529514",
+         "variable": "enabled",
+         "transformer": "0"
+        },
+        {
+         "component": "1751888446361502",
+         "go": "Spinner",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114040760394222289",
+     "go": "VideoPreview_Glitch",
+     "script": "-127999965",
+     "bindings": [
+      {
+       "source_variable": "VideoClip",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "328586958982738359",
+         "go": "VideoPreview_Glitch",
+         "class": 328,
+         "script": null,
+         "variable": "clip",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsVideoLoaded",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114889612539886022",
+         "go": "VideoPreview_Glitch",
+         "class": 114,
+         "script": "-98529514",
+         "variable": "enabled",
+         "transformer": "0"
+        },
+        {
+         "component": "1401109917237556",
+         "go": "Spinner",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114548570921471049",
+     "go": "EmotePreview",
+     "script": "581111434",
+     "bindings": [
+      {
+       "source_variable": "Dialog",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114479187709185908",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsTypeWriter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114057656900787453",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1458525024",
+         "variable": "typewriterStartsAutomatically",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114100851063720142",
+         "go": "Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114880240085136096",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114880240085136096",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Vfx",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "-3277297808941096153",
+         "go": "?",
+         "class": null,
+         "script": null,
+         "variable": "visualEffectAsset",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114680986593437029",
+     "go": "EmotePreview",
+     "script": "581111434",
+     "bindings": [
+      {
+       "source_variable": "Dialog",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114845933659476238",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsTypeWriter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114614540533888224",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1458525024",
+         "variable": "typewriterStartsAutomatically",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114164856068065759",
+         "go": "Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114388624688300998",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114388624688300998",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Vfx",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "-1416965260354298024",
+         "go": "?",
+         "class": null,
+         "script": null,
+         "variable": "visualEffectAsset",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114052741972434428",
+     "go": "EmotePreview",
+     "script": "581111434",
+     "bindings": [
+      {
+       "source_variable": "Dialog",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114217227319376876",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsTypeWriter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114904187347666062",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1458525024",
+         "variable": "typewriterStartsAutomatically",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114281978580328804",
+         "go": "Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114530756778720613",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114530756778720613",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Vfx",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "-5819790517974361936",
+         "go": "?",
+         "class": null,
+         "script": null,
+         "variable": "visualEffectAsset",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114771639379518482",
+     "go": "EmotePreview",
+     "script": "581111434",
+     "bindings": [
+      {
+       "source_variable": "Dialog",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114883242767475269",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsTypeWriter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114003995972158324",
+         "go": "EmoteText",
+         "class": 114,
+         "script": "1458525024",
+         "variable": "typewriterStartsAutomatically",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114363729238999254",
+         "go": "Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114286887880134630",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114286887880134630",
+         "go": "Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Vfx",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "5708121493753996371",
+         "go": "VFX",
+         "class": 2083052967,
+         "script": null,
+         "variable": "visualEffectAsset",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114478098541796505",
+     "go": "SprayCosmetic",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114591275356344671",
+         "go": "SprayCosmetic",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        },
+        {
+         "component": "114591275356344671",
+         "go": "SprayCosmetic",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Sprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114471826973870641",
+         "go": "Spray_Glitch",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114992663706685683",
+         "go": "White",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114112370037877908",
+         "go": "Scan",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114684519073619210",
+     "go": "EquippedBanner",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114913575135252747",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114095094870069536",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114095094870069536",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114838558756127303",
+     "go": "EquippedBanner",
+     "script": "1112502233",
+     "bindings": [
+      {
+       "source_variable": "Rarity",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114582658521185224",
+         "go": "RarityBorder",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114374290631252523",
+     "go": "Selected Avatar",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114830663744018093",
+         "go": "Selected Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114434932181910069",
+         "go": "Selected Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114434932181910069",
+         "go": "Selected Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CosmeticType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114374290631252523",
+         "go": "Selected Avatar",
+         "class": 114,
+         "script": "-318385883",
+         "variable": "CosmeticType",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Sprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114914963397254657",
+         "go": "Portrait_Glitch",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114968401000980024",
+         "go": "White",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114685920561006242",
+         "go": "Scan",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114205903240376479",
+     "go": "SelectedBanner",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114627107549904161",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114402024391946073",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114402024391946073",
+         "go": "BannerImage",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Sprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114786688379374964",
+         "go": "White",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114720673699668124",
+         "go": "Scan",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114069128204029429",
+         "go": "Banner_Glitch",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114339386296943165",
+         "go": "White (1)",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        },
+        {
+         "component": "114997200209739143",
+         "go": "White (2)",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114105699314255238",
+     "go": "SelectedBanner",
+     "script": "1112502233",
+     "bindings": [
+      {
+       "source_variable": "Rarity",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114511994931000530",
+         "go": "RarityBorder",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "color",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114308474395223197",
+     "go": "Equipped Avatar",
+     "script": "-318385883",
+     "bindings": [
+      {
+       "source_variable": "Material",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114132960368944673",
+         "go": "Equipped Avatar",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "material",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Animation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114065363792395829",
+         "go": "Equipped Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "Clip",
+         "transformer": "0"
+        },
+        {
+         "component": "114065363792395829",
+         "go": "Equipped Avatar",
+         "class": 114,
+         "script": "711105700",
+         "variable": "enabled",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CosmeticType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114308474395223197",
+         "go": "Equipped Avatar",
+         "class": 114,
+         "script": "-318385883",
+         "variable": "CosmeticType",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114737779156444933",
+     "go": "Battlepass_TEMP_ProgressionTrackItem_Final",
+     "script": "-516581233",
+     "bindings": [
+      {
+       "source_variable": "IsSelected",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1742177870120833",
+         "go": "SelectedBorder",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114784674644325872",
+     "go": "ProgressBar",
+     "script": "1910142337",
+     "bindings": [
+      {
+       "source_variable": "FromValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114699170231285419",
+         "go": "ProgressBar",
+         "class": 114,
+         "script": "1045645899",
+         "variable": "fromValue",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ToValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114699170231285419",
+         "go": "ProgressBar",
+         "class": 114,
+         "script": "1045645899",
+         "variable": "toValue",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114282597416116867",
+     "go": "GameCurrencyContainer",
+     "script": "1957982039",
+     "bindings": [
+      {
+       "source_variable": "ReleasesInOB",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1977247909169898",
+         "go": "HCButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114816681282141437",
+     "go": "SCContainer",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114958866802452453",
+         "go": "SCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114693992286740234",
+     "go": "HCContainer",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114748835962521728",
+         "go": "HCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "75",
+   "class": "Uncapped.UI.PostGameLevelUpNoticeVM",
+   "guid": "ea38711449e2db94aac686f160980be7",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/PostGame/PostGame_LootBoxEarnedDialog.prefab",
+   "found": true,
+   "bytes": 261476,
+   "components": 1,
+   "bindings": 2,
+   "targets": 2,
+   "rows": [
+    {
+     "component": "114320256170494724",
+     "go": "PostGame_LootBoxEarnedDialog",
+     "script": "1332166026",
+     "bindings": [
+      {
+       "source_variable": "LevelUpText",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114240571728440943",
+         "go": "DescriptionText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ItemName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114611579644537198",
+         "go": "ItemText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "88",
+   "class": "Uncapped.UI.PurchaseUnitVM",
+   "guid": "6e175363445faf245a3e4bccd6d5cd90",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_PurchaseUnitDetailsDialog.prefab",
+   "found": true,
+   "bytes": 2085889,
+   "components": 40,
+   "bindings": 74,
+   "targets": 99,
+   "rows": [
+    {
+     "component": "114547349145286502",
+     "go": "SC",
+     "script": "-508172582",
+     "bindings": [
+      {
+       "source_variable": "Count",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114321515599905260",
+         "go": "SCText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114712091639049384",
+     "go": "UnitContainer",
+     "script": "-518709747",
+     "bindings": [
+      {
+       "source_variable": "SlotName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114414777701913524",
+         "go": "BuildingText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1719897623072781",
+         "go": "Section_Building",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "SlotSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114871436856263206",
+         "go": "BuildingIcon",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114866108357657329",
+     "go": "UnitContainer",
+     "script": "802719103",
+     "bindings": [
+      {
+       "source_variable": "UnitName",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114238187980253294",
+         "go": "UnitName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "IsInRotation",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1544837802452058",
+         "go": "FreeRotationContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitSprite",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114108722078165427",
+         "go": "UnitIcon",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitFaction",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114022536984984998",
+         "go": "FactionLogo",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114384533402719018",
+     "go": "UnitContainer",
+     "script": "-941901862",
+     "bindings": [
+      {
+       "source_variable": "UnlockSource",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114298545917668003",
+         "go": "UnlockErrorContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "SecondValue",
+         "transformer": null
+        },
+        {
+         "component": "1949593803130734",
+         "go": "PurchaseSCContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "114503677773192454",
+         "go": "LockedSourceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "IsUnlocked",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114298545917668003",
+         "go": "UnlockErrorContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "FirstValue",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114762978392959112",
+     "go": "OverviewContent",
+     "script": "-1409974244",
+     "bindings": [
+      {
+       "source_variable": "Value",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1397768327470545",
+         "go": "UnitDetailedStatsPanel",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "114766875343807881",
+         "go": "ToggleDetailedStatsButton",
+         "class": 114,
+         "script": "-1725482253",
+         "variable": "IsSelected",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114807338725288812",
+     "go": "DetailedStatsContainer",
+     "script": "-1409974244",
+     "bindings": [
+      {
+       "source_variable": "Value",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1397768327470545",
+         "go": "UnitDetailedStatsPanel",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "114766875343807881",
+         "go": "ToggleDetailedStatsButton",
+         "class": 114,
+         "script": "-1725482253",
+         "variable": "IsSelected",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114760841117647324",
+     "go": "UnitDetailedStatsPanel",
+     "script": "1336253934",
+     "bindings": [
+      {
+       "source_variable": "HasModifiers",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1240571728440943",
+         "go": "AttackModifierTitle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114011610930589852",
+         "go": "ToggleDetailedStatsButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114545644887736600",
+     "go": "UnitStatItem_Health",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114388501646553967",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1581786255902400",
+         "go": "UnitStatItem_Health",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114499177476600490",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114562348022089416",
+         "go": "UnitStatItem_Health",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114006563009760818",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114745862618547129",
+     "go": "UnitStatItem_2v2Health",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114125909588503792",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1689364072382846",
+         "go": "UnitStatItem_2v2Health",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114367213189582022",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114909473683147852",
+         "go": "UnitStatItem_2v2Health",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114504490712063035",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114706308911820470",
+     "go": "UnitStatItem_Speed",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114926484194617170",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1279359913592680",
+         "go": "UnitStatItem_Speed",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114996941701857495",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114026881652295167",
+         "go": "UnitStatItem_Speed",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114134808203847945",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114606917515901143",
+     "go": "UnitStatItem_Cycle",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114033822136118296",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1370222726513266",
+         "go": "UnitStatItem_Cycle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114277416570569478",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114475273974413852",
+         "go": "UnitStatItem_Cycle",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114243110385982234",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114349948088409245",
+     "go": "UnitStatItem_2v2Cycle",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114343514521034121",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1574190619683098",
+         "go": "UnitStatItem_2v2Cycle",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114405060243874465",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114406415336663906",
+         "go": "UnitStatItem_2v2Cycle",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114017496272209741",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114031271248971960",
+     "go": "UnitStatItem_Range",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114359389490549736",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1208575754630950",
+         "go": "UnitStatItem_Range",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114420476174160783",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114928127326489887",
+         "go": "UnitStatItem_Range",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114926580033004315",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114567629510638393",
+     "go": "UnitStatItem_SplashRadius",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114380282167279463",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1499726237547504",
+         "go": "UnitStatItem_SplashRadius",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114819519824024668",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114969939494010357",
+         "go": "UnitStatItem_SplashRadius",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114333818484732146",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114527578910776613",
+     "go": "UnitStatItem_2v2SplashRadius",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114488441953001000",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        },
+        {
+         "component": "1085275382694935",
+         "go": "UnitStatItem_2v2SplashRadius",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114825852472270891",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114315371683598585",
+         "go": "UnitStatItem_2v2SplashRadius",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114243116046688445",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114626796401570045",
+     "go": "UnitStatItem_Damage",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114757836356347682",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "1855482821919830",
+         "go": "UnitStatItem_Damage",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114649153637225918",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114418063802667073",
+         "go": "UnitStatItem_Damage",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114750672133102756",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114227315075086252",
+     "go": "UnitStatItem_2v2Damage",
+     "script": "-1344532323",
+     "bindings": [
+      {
+       "source_variable": "StatValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114720693607362998",
+         "go": "StatValue",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        },
+        {
+         "component": "1533803739292891",
+         "go": "UnitStatItem_2v2Damage",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114623711197532406",
+     "go": "StatName",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114766436347142351",
+         "go": "UnitStatItem_2v2Damage",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114659118219802870",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114372509369336894",
+     "go": "ToggleDetailedStatsButton",
+     "script": "-1980566878",
+     "bindings": [
+      {
+       "source_variable": "HotkeyText",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114547471951492601",
+         "go": "Label_Loc",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114111152004272979",
+     "go": "UnitTraitList",
+     "script": "757539775",
+     "bindings": [
+      {
+       "source_variable": "NonDomainTraits",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114030708532681988",
+         "go": "UnitTraitText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitTypeFormattedString",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114077494628032211",
+         "go": "UnitTypeText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "TargetDomains",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114508418958373931",
+         "go": "UnitAttacksText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "Description",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114100324985830207",
+         "go": "UnitDescriptionText",
+         "class": 114,
+         "script": "814988327",
+         "variable": "StringReference",
+         "transformer": "0"
+        },
+        {
+         "component": "1195931274935818",
+         "go": "UnitDescription",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "UnitType",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1407886329842316",
+         "go": "AntiAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1325787665662832",
+         "go": "AntiBig",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1066338149260220",
+         "go": "Big",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1132299442727904",
+         "go": "Small",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1784622213810434",
+         "go": "Splash",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        },
+        {
+         "component": "1932862749439555",
+         "go": "AttacksAir",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114062845094781832",
+     "go": "UnitDescriptionText",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114415560934220821",
+         "go": "UnitDescriptionText",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114203565137776528",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114839144439429755",
+     "go": "Section_Ability",
+     "script": "-842201044",
+     "bindings": [
+      {
+       "source_variable": "Icon",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114718934338795792",
+         "go": "Icon",
+         "class": 114,
+         "script": "-765806418",
+         "variable": "sprite",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Name",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114776817288976005",
+         "go": "Name",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Description",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114806980798193366",
+         "go": "Description",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "HasAbility",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1416529295595857",
+         "go": "Section_Ability",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114040057959000287",
+     "go": "Description",
+     "script": "-2096388861",
+     "bindings": [
+      {
+       "source_variable": "IsTextTruncated",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114156144144747732",
+         "go": "Description",
+         "class": 114,
+         "script": "473981655",
+         "variable": "EnableHover",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114506227100627889",
+         "go": "Text (TMP) Localized",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114285372079350371",
+     "go": "CountersContent",
+     "script": "723679504",
+     "bindings": [
+      {
+       "source_variable": "Filter",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114802775014558767",
+         "go": "BuildingFilterDropDown",
+         "class": 114,
+         "script": "295166606",
+         "variable": "SelectedEnumValue",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "CountersCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114327953948702788",
+         "go": "Strong_HeaderText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        },
+        {
+         "component": "1382656168358062",
+         "go": "Strong_NoItemsContent",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "CounteredByCount",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114266119229805273",
+         "go": "Weak_HeaderText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": "0"
+        },
+        {
+         "component": "1827586244175853",
+         "go": "Weak_NoItemsContent",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "ShouldAutoExpandCounters",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114426100690460965",
+         "go": "Strong_ExpandButton",
+         "class": 114,
+         "script": "1627854322",
+         "variable": "isOn",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "ShouldAutoExpandCounteredBy",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114226255723907480",
+         "go": "Weak_ExpandButton",
+         "class": 114,
+         "script": "1627854322",
+         "variable": "isOn",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114298545917668003",
+     "go": "UnlockErrorContainer",
+     "script": "1436145482",
+     "bindings": [
+      {
+       "source_variable": "OutputValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1510800835404288",
+         "go": "UnlockSourceContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114595241695221947",
+     "go": "PurchaseSCContainer",
+     "script": "-1893645737",
+     "bindings": [
+      {
+       "source_variable": "IsItemOwned",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1785416887765914",
+         "go": "OwnedContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "1616352195932608",
+         "go": "UnitPriceContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": null
+        }
+       ]
+      },
+      {
+       "source_variable": "ShowCurrencyInsufficiency",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1329446674688094",
+         "go": "ErrorTagSC",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "DisplayPrice",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114212431757199615",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "CanPurchaseItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114063714724629582",
+         "go": "PurchaseSCContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "FirstValue",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114502699591146045",
+     "go": "PurchaseSCContainer",
+     "script": "46744114",
+     "bindings": [
+      {
+       "source_variable": "HasPendingRequest",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114063714724629582",
+         "go": "PurchaseSCContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "SecondValue",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114063714724629582",
+     "go": "PurchaseSCContainer",
+     "script": "1436145482",
+     "bindings": [
+      {
+       "source_variable": "OutputValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114452828323872833",
+         "go": "PurchaseSCButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114432026131691887",
+     "go": "PurchaseHCContainer",
+     "script": "-1893645737",
+     "bindings": [
+      {
+       "source_variable": "IsItemOwned",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1688331903957256",
+         "go": "OwnedContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "DisplayPrice",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114029242283727895",
+         "go": "PriceText",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "CanPurchaseItem",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1583788928901705",
+         "go": "UnitPriceContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        },
+        {
+         "component": "114736579049359453",
+         "go": "PurchaseHCContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "FirstValue",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114384633066921451",
+     "go": "PurchaseHCContainer",
+     "script": "46744114",
+     "bindings": [
+      {
+       "source_variable": "HasPendingRequest",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114736579049359453",
+         "go": "PurchaseHCContainer",
+         "class": 114,
+         "script": "1436145482",
+         "variable": "SecondValue",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "component": "114736579049359453",
+     "go": "PurchaseHCContainer",
+     "script": "1436145482",
+     "bindings": [
+      {
+       "source_variable": "OutputValue",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114136533585283593",
+         "go": "PurchaseHCButton",
+         "class": 114,
+         "script": "1102602862",
+         "variable": "interactable",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "89",
+   "class": "Uncapped.UI.SimpleDialogVM",
+   "guid": "3a503981b0d15d2499db3be318f8cdd2",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Common_SimpleDialog.prefab",
+   "found": true,
+   "bytes": 318051,
+   "components": 1,
+   "bindings": 3,
+   "targets": 3,
+   "rows": [
+    {
+     "component": "114217368724061974",
+     "go": "Common_SimpleDialog",
+     "script": "-1923228025",
+     "bindings": [
+      {
+       "source_variable": "Button1Enabled",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1256069497284392",
+         "go": "OkButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Button2Enabled",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1621510681728303",
+         "go": "CancelButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "Button3Enabled",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1711914853252429",
+         "go": "QuitGameButton",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "105",
+   "class": "Uncapped.UI.RewardGrantedDialogVM",
+   "guid": "71e6d8d6ca3173c4ca1fb0da2a367e57",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Play/Play_RewardGrantDialog.prefab",
+   "found": true,
+   "bytes": 325393,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  },
+  {
+   "id": "107",
+   "class": "Uncapped.UI.SpinnerDialogVM",
+   "guid": "d8bd790def124f84e8111e1d5b1ce16f",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Common_SpinnerDialog.prefab",
+   "found": true,
+   "bytes": 260109,
+   "components": 1,
+   "bindings": 1,
+   "targets": 1,
+   "rows": [
+    {
+     "component": "114320256170494724",
+     "go": "Common_SpinnerDialog",
+     "script": "875050371",
+     "bindings": [
+      {
+       "source_variable": "Text",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114354824845356902",
+         "go": "Title_Loc",
+         "class": 114,
+         "script": "814988327",
+         "variable": "StringReference",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "109",
+   "class": "Uncapped.UI.PurchaseProcessingVM",
+   "guid": "ec15a10cd24d75343947fed4229e148a",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Shop/Shop_PurchaseProcessingConfirmDialog.prefab",
+   "found": true,
+   "bytes": 274691,
+   "components": 1,
+   "bindings": 1,
+   "targets": 1,
+   "rows": [
+    {
+     "component": "114089843903986396",
+     "go": "Shop_PurchaseProcessingConfirmDialog",
+     "script": "1089950253",
+     "bindings": [
+      {
+       "source_variable": "Item",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114633296557590524",
+         "go": "ItemName",
+         "class": 114,
+         "script": "1453722849",
+         "variable": "text",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "143",
+   "class": "Uncapped.UI.DailyRewardDialogVM",
+   "guid": "18cedefc6658f8a48abe9e43a8225209",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Menu_DailyRewards_Dialog.prefab",
+   "found": true,
+   "bytes": 318629,
+   "components": 1,
+   "bindings": 2,
+   "targets": 2,
+   "rows": [
+    {
+     "component": "114919942235722503",
+     "go": "Menu_DailyRewards_Dialog",
+     "script": "2083369203",
+     "bindings": [
+      {
+       "source_variable": "HasNextReward",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "1587397909062814",
+         "go": "NextRewardAvailableContainer",
+         "class": null,
+         "script": null,
+         "variable": "active",
+         "transformer": "0"
+        }
+       ]
+      },
+      {
+       "source_variable": "NextRewardCountdown",
+       "source_transformer": "0",
+       "targets": [
+        {
+         "component": "114195931274935818",
+         "go": "NextAvailableText",
+         "class": 114,
+         "script": "-2024187774",
+         "variable": "Arg1",
+         "transformer": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "145",
+   "class": "Uncapped.UI.CBTReturningPlayerDialogVM",
+   "guid": "0cb235ffc2d1f8f4f9b1d9f1d516d412",
+   "addr": "Assets/RGame/Content/UI/Prefabs/Menu/Menu_ReturningPlayerDialog.prefab",
+   "found": true,
+   "bytes": 359100,
+   "components": 0,
+   "bindings": 0,
+   "targets": 0,
+   "rows": []
+  }
+ ]
+}

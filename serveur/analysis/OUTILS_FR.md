@@ -1,6 +1,6 @@
 # Outils d'analyse et de test — mode d'emploi
 
-Dernière mise à jour : 29/10/2026.
+Dernière mise à jour : 30/10/2026.
 
 Ce dossier contient les outils qui ont servi à reconstruire le protocole, à
 comprendre le client et à tester FrontEmu. Le `README_FR.md` de `frontemu/`
@@ -302,6 +302,17 @@ sont dans `retail/preuves/2026-10-28/frida_*.log`.
 | `dump_ftue_assets.py` | décode les ScriptableObjects FTUE dans `ftue_assets/*.json` |
 | `parse_aipt.py` | `AIProfileTable` → `ai_profiles.json` |
 | `hexdump_unit.py` | `UnitTable` → 64 entités nommées |
+| `unity_rect_dump.py` | hiérarchie et géométrie d'un prefab/scène (UI) |
+| `unity_bindy_dump.py` | liaisons Bindy d'un prefab (UI) |
+| `_parse_flow_2026.py` | nœuds, arêtes et `ButtonId` du flow graph 2026 |
+| `_dump_dialog_bindings.py` | liaisons Bindy des 22 dialogues secondaires |
+| `_map_dialog_scripts.py` | candidats de classes C# par recouvrement de champs |
+| `_count_loc_exact.py` | totaux exacts des collections de localisation |
+| `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` |
+
+Pour la pile UI (canvas, prefabs, Bindy, flow graph), le mode d'emploi
+détaillé est dans
+[`ui_menus/10_outils.md`](../../Documentation/ui_menus/10_outils.md).
 
 Les ScriptableObjects sont **sans type tree** (build IL2CPP) :
 `read_typetree()` ne marche pas, on lit les octets bruts et on décode à la main.

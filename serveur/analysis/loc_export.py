@@ -28,6 +28,8 @@ Le JSON produit a la forme :
 Usage :
     python loc_export.py --assets "<projet>\\Assets" --out localization.json
     python loc_export.py --assets ... --report      # statistiques seulement
+    python loc_export.py --assets ... --list-tables # noms des collections
+    python loc_export.py --assets ... --table OptionsMenu --out options.json
 """
 
 from __future__ import annotations
@@ -94,6 +96,10 @@ def main() -> int:
     parser.add_argument("--assets", required=True)
     parser.add_argument("--out", default="")
     parser.add_argument("--report", action="store_true")
+    parser.add_argument("--table", action="append", default=[],
+                        help="collection a exporter (repetable, insensible a la casse)")
+    parser.add_argument("--list-tables", action="store_true",
+                        help="affiche les noms de collections et quitte")
     args = parser.parse_args()
 
     root = Path(args.assets) / "RGame" / "Localization"
@@ -129,6 +135,21 @@ def main() -> int:
             table["keys"].setdefault(key, {})
         tables[name] = table
 
+    if args.list_tables:
+        for name in sorted(tables):
+            print(name)
+        return 0
+
+    if args.table:
+        available = {name.lower(): name for name in tables}
+        unknown = [name for name in args.table if name.lower() not in available]
+        if unknown:
+            print(f"collections inconnues : {', '.join(unknown)}")
+            print(f"disponibles : {', '.join(sorted(tables))}")
+            return 2
+        wanted = {available[name.lower()] for name in args.table}
+        tables = {name: table for name, table in tables.items() if name in wanted}
+
     payload = {
         "tables": tables,
         "locales": sorted(locales),
@@ -142,6 +163,9 @@ def main() -> int:
         print(f"  {name:28s} cles={len(table['keys']):4d} traduites={filled:4d}")
     print(f"total cles : {total_keys}")
     print(f"locales : {', '.join(sorted(locales))}")
+    if args.table:
+        missing = [item for item in missing
+                   if any(item.startswith(name + ":") for name in tables)]
     if missing:
         print(f"entrees sans cle : {len(missing)} (ex. {missing[:5]})")
 

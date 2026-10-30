@@ -1,0 +1,111 @@
+# Menus de Battle Aces (Beta) — documentation fragmentée
+
+**But** : comprendre et documenter la pile retail qui charge, construit et dessine les menus de `Battle Aces (Beta) - free`, afin de pouvoir recréer n'importe quel écran (menu, popup, dialogue) avec une structure et un comportement fidèles.
+
+**Périmètre** : build retail Unity `2022.3.40f1`, IL2CPP, `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces.exe`, build `37822`, HDRP Medium, Direct3D 11.
+
+**Hors périmètre** : le client Unity 6 `E:\BattleAcesPlayer\BattleAces.exe` est un autre build ; le projet Unity 6 du dépôt est une reconstruction, pas une preuve de l'architecture retail.
+
+---
+
+## Par où commencer
+
+| Besoin | Fiche |
+|---|---|
+| Vue d'ensemble des couches | [01_pile_retail.md](01_pile_retail.md) |
+| Comprendre le démarrage et l'apparition du menu principal | [02_boot.md](02_boot.md) |
+| Comprendre la navigation entre écrans | [03_flow_graph.md](03_flow_graph.md) |
+| Savoir quel canvas reçoit quel écran, et quels prefabs existent | [04_canvas_et_prefabs.md](04_canvas_et_prefabs.md) |
+| Comprendre le pooling, le cycle de vie et `ShowUIObject.Show` | [05_runtime.md](05_runtime.md) |
+| Comprendre les ViewModels et les liaisons Bindy | [06_viewmodels_bindy.md](06_viewmodels_bindy.md) |
+| Comprendre les écrans deck, boutique et battlepass | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) |
+| Comprendre les dialogues d'achat, loot box, saison et post-partie | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
+| Addressables, localisation, polices/sprites, données | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
+| Comprendre les atlas et découper les sprites | [13_atlas_et_sprites.md](13_atlas_et_sprites.md) |
+| Recréer un menu pas à pas | [08_recette_menu.md](08_recette_menu.md) |
+| Éviter les chemins déjà cassés | [09_echecs_et_pieges.md](09_echecs_et_pieges.md) |
+| Utiliser ou archiver les outils | [10_outils.md](10_outils.md) |
+| État courant, preuves et questions ouvertes | [11_etat_et_verifications.md](11_etat_et_verifications.md) |
+| Termes techniques | [12_glossaire.md](12_glossaire.md) |
+
+---
+
+## État des fiches
+
+| Fiche | Rôle | État |
+|---|---|---|
+| `01_pile_retail.md` | Cartographie des couches et des types clés | Complet |
+| `02_boot.md` | Chaîne `RGameInit → PersistentManagersSO → RGameManagers → UIMenuController → MainMenu` | Complet |
+| `03_flow_graph.md` | Graphe Doozy, nœuds, ports, `ButtonId`, navigation | Complet |
+| `04_canvas_et_prefabs.md` | Canvas, `CanvasType`, `UIPrefabTable`, anatomie des prefabs | Complet |
+| `05_runtime.md` | Contrôleurs, pooling, cycle de vie, modales | Complet |
+| `06_viewmodels_bindy.md` | ViewModels, modèles, bindings Bindy | Complet |
+| `07_donnees_et_localisation.md` | Addressables, localisation, polices/sprites | Complet pour la structure et l'audit ; 5 collections exportées, 24 restantes ; sprites non addressables partiels |
+| `08_recette_menu.md` | Recette générique + exemples concrets | Complet |
+| `09_echecs_et_pieges.md` | Approches qui n'ont pas fonctionné et pièges | Complet |
+| `10_outils.md` | Outils d'analyse, usage, archive | Complet |
+| `11_etat_et_verifications.md` | Journal d'état, preuves, questions ouvertes | Vivant |
+| `12_glossaire.md` | Définitions | Complet |
+| `13_atlas_et_sprites.md` | Atlas, pages, crop, `settingsRaw`, maillages | Complet (5 atlas, 813 sprites) |
+| `14_ecrans_deck_shop_battlepass.md` | `EditDeckScreen`, `ShopMainScreen`, `BattlepassMainScreen` : structure, Bindy, classes | Complet pour les trois écrans ; dialogues secondaires traités dans la fiche 15 |
+| `15_dialogues_secondaires.md` | 22 dialogues d'achat, loot box, battlepass, post-partie et communs : structure, Bindy, déclencheurs, localisation | Complet pour l'inventaire et les liaisons ; neuf déclencheurs restent inférés |
+
+---
+
+## Niveau de preuve
+
+| Niveau | Signification | Exemples |
+|---|---|---|
+| **Prouvé** | Lu dans un asset, un dump ou un désassemblage | `MainMenu` id `1`, `UIMenuCanvas` 2086,9565 × 1173,913, `ShowUIObject.Show` appelle `TakeByKey` |
+| **Inféré** | Déduit de plusieurs faits, sans symbole explicite | Le cockpit n'est pas chargé dans ce build ; `CanvasType.World*` retombe sur `UIMenuCanvas` |
+| **Reconstruction** | Code du projet Unity 6, utile pour tester mais non retail | `MenuController`, `ScreenCatalog`, prefabs instanciés à la main |
+
+Les fiches signalent explicitement les inférences. En cas de doute, la source retail (asset 2026 ou désassemblage) prime.
+
+---
+
+## Conventions
+
+- `id` : identifiant `UIPrefabTable._id` (entier).
+- `canvas` : valeur de `CanvasType` (`Popup=0`, `Menu=1`, `Dialog=2`, `Notification=3`, `WorldCenter=4`, `WorldLeft=5`, `WorldRight=6`).
+- `ButtonId` : couple `Category/Name` d'un signal Doozy. Exemple : `MainMenu/OptionMenu`.
+- `fileID` de script : identifiant stable du MonoBehaviour dans les exports AssetRipper. Il sert de clé de correspondance entre 2022 et 2026.
+- Les chemins `Assets/...` sont ceux du projet exporté ; les adresses Addressables sont dans `catalog.json`.
+- Les valeurs de RectTransform sont en unités locales du prefab, pas en pixels écran.
+
+---
+
+## Ce qui est prouvé, ce qui reste à faire
+
+**Prouvé** :
+- la chaîne de boot et l'apparition du menu principal ;
+- les 31 nœuds et 35 arêtes du `GlobalMenuFlowGraph`, avec les `ButtonId` exacts ;
+- les 131 entrées de `UIPrefabTable` ;
+- l'anatomie de `MainMenu`, `OptionsMenu` et `PlayMainScreen` ;
+- les liaisons Bindy du menu principal, des options, de `EditDeckScreen`, de `ShopMainScreen` et de `BattlepassMainScreen` ;
+- l'inventaire des 22 dialogues secondaires (134 composants liés, 299 liaisons, 415 cibles), leurs classes racines et leurs liens d'ouverture prouvés ;
+- le repli des canvas `World*` vers `UIMenuCanvas` quand le cockpit est absent ;
+- les polices Tomorrow et les tables de localisation (29 collections, 16 locales, 1 504 IDs, 1 503 clés, 13 973 entrées) ;
+- les 5 atlas de sprites, 18 pages et 813 sprites, dont `MenuSpriteAtlas` (228 sprites, 13 pages) et la formule de découpe.
+
+**Partiel** :
+- le contenu textuel des 24 collections non exportées (5 sont dans `_loc_ui_menus.json`, dont `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop` et `Battlepass`) ;
+- les sprites hors atlas et les matériaux non addressables ;
+- la condition exacte qui empêche `UIMenuController` d'afficher le menu quand la UI 3D est active ;
+- le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
+- les déclencheurs de neuf dialogues secondaires (`33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75`), inférés par les classes et méthodes mais sans lien sérialisé (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md)).
+
+**À ne pas refaire** : les sondes Frida d'UI et la lecture massive des 95 555 MonoBehaviours du bundle `2fa2…` (voir [09_echecs_et_pieges.md](09_echecs_et_pieges.md)).
+
+---
+
+## Sources principales
+
+- `E:\Battle Aces (Beta)\unity\ripped_2022_3_40f1\ExportedProject\Assets\`
+- `E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets\`
+- `E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0_level2_u6\Assets\`
+- `E:\Battle Aces (Beta)\work\DiffableCs\`
+- `E:\Battle Aces (Beta)\work\serveur\analysis\`
+- `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\StreamingAssets\aa\catalog.json`
+
+Dernière mise à jour : 2026-10-30.
