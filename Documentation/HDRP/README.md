@@ -38,6 +38,7 @@ unité dans le projet Unity 6 / HDRP.
 | [07_outils.md](07_outils.md) | Outils d'analyse, commandes, pièges, archivage | Complet |
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | Chemins déjà cassés et fausses pistes | Complet |
 | [09_etat_et_limites.md](09_etat_et_limites.md) | Journal d'état, preuves, questions ouvertes | Vivant |
+| [10_replays.md](10_replays.md) | Format `.rep`, création, stockage, chargement, parsing, playback retail | Complet |
 
 ---
 
@@ -101,6 +102,21 @@ Deux couches à ne pas confondre :
 - Écran ou menu : [05_menus_et_ui.md](05_menus_et_ui.md), section
   « Recette : nouvel écran ».
 
+### « Comment un replay est-il créé et relu ? »
+
+- Création : pendant la partie vivante, `Replay.Load(..., shouldAutoSave:
+  true, inputs: null)` puis `AddReplayInputActions` frame par frame. La
+  sauvegarde se fait dans `AutoSaveReplays` à la fin de partie, au changement
+  de partie ou au quit.
+- Format : DEFLATE brut → protobuf `GamePb.Replay { GameData,
+  repeated InputActions }`.
+- Relecture retail : smoke test `StreamingAssets/SmokeTestReplay/*.rep`
+  (options CLI inertes, patch Frida pour forcer la branche et la vitesse 1×).
+- Aucun navigateur de replays ni RPC de replay n'a été trouvé.
+
+Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
+[`../../unity/REPLAY_FR.md`](../../unity/REPLAY_FR.md).
+
 ---
 
 ## Conventions
@@ -133,6 +149,10 @@ Deux couches à ne pas confondre :
   `GameModeConfig`, `MapMeta`, `GlobalConfigDefinition`.
 - Protobuf `GameData`, `GameConfig`, `MapConfig`, `EntityConfig`.
 - Structure du HUD `UIInGameContent` et des 13 écrans du projet Unity 6.
+- Format `.rep` : DEFLATE brut → protobuf `GamePb.Replay` (`GameData` +
+  `InputActions`) ; auto-save dans `AutoSaveReplays`, purge à 100 fichiers.
+- Appels à `Replay.Load` réellement câblés : `ProcessJoinedGame` (partie live)
+  et le smoke test `StreamingAssets/SmokeTestReplay` (fichier).
 
 **Ouvert**
 
@@ -141,5 +161,10 @@ Deux couches à ne pas confondre :
 - Corps réels de `RGame.dll` retail (stubs dans l'export).
 - 710 des 728 shaders exportés sont factices ; le rendu 3D HDRP reste limité.
 - Certains GUID Addressables ne sont pas résolus dans l'export.
+- Le chemin exact de création de la simulation pour un `.rep` fichier :
+  `Replay.Load` ne l'appelle pas ; `ReadyReplayState.Update` est le candidat
+  prouvé, l'ordonnancement reste inféré.
+- Aucun sélecteur retail de replay local : `ReplayUI` est un overlay, pas un
+  navigateur de fichiers.
 
 Voir [09_etat_et_limites.md](09_etat_et_limites.md).

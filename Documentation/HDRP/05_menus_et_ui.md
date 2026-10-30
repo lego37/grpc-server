@@ -124,7 +124,9 @@ d'éditeur.
 2. applique `UiLocalization.Patch` ;
 3. recâble les boutons connus (Play, Options, Collection, Shop, Battlepass,
    Friends, Replay, Quit) vers `ShowScreen(id, mode)` ;
-4. ajoute un bouton Replay si le catalogue le permet.
+4. ajoute un bouton Replay vers l'overlay `ReplayUI` si le catalogue le
+   permet ; ce n'est pas un navigateur de replays (voir
+   [10_replays.md](10_replays.md)).
 
 Le menu retail reste la **coquille** ; les écrans sont des prefabs séparés
 instanciés par-dessus.
@@ -167,9 +169,15 @@ suivants sont avalés. `CloseDropdowns` existe uniquement pour ça.
 
 ### 3.6 `BackToMenu()` et le cas replay
 
-- si l'écran courant est `ReplayUI` et qu'il a été ouvert depuis le navigateur
-  de replays, le retour rouvre `ReplayBrowser` ;
-- sinon, détruit l'écran, réaffiche le menu, masque le bouton RETOUR.
+- détruit l'écran courant, réaffiche le menu et masque le bouton RETOUR ;
+- **aucun navigateur de replays** n'a été trouvé dans le client : il n'existe
+  pas de `ReplayBrowser`, et `Replay.LoadReplayFromFile` n'a aucun appelant
+  direct ;
+- `ReplayUI` est un **overlay in-game** (lecteur, scrubber, vitesses), pas un
+  sélecteur de fichiers. Le retour depuis cet overlay ne rouvre donc aucun
+  écran de liste.
+
+Voir [10_replays.md](10_replays.md) pour le système de replay retail.
 
 ### 3.7 `Update()`
 

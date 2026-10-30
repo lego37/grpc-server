@@ -249,6 +249,11 @@ Sortie par défaut :
 **Limite** : le JSON décrit des **événements**, pas l'état simulé. Il permet un
 replay visuel, pas de rejouer la simulation déterministe.
 
+Pour le format `.rep`, l'auto-save, le chargement retail et le playback, voir
+[10_replays.md](10_replays.md). Les lanceurs `lancer_replay.bat` et
+`replay_patch.mjs` sont décrits dans
+[`../../serveur/frontemu/README_FR.md`](../../serveur/frontemu/README_FR.md).
+
 ---
 
 ## 7. Données et protobuf

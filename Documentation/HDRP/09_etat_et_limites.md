@@ -22,6 +22,7 @@ Dernière mise à jour : **30/10/2026**.
 | [07_outils.md](07_outils.md) | Complet | scripts, REA, commandes |
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | Complet | pannes et faux diagnostics |
 | `09_etat_et_limites.md` | Vivant | ce fichier |
+| [10_replays.md](10_replays.md) | Complet | `Replay`, `.rep`, smoke test, playback |
 
 ---
 
@@ -98,6 +99,46 @@ Dernière mise à jour : **30/10/2026**.
 - Indices de passes codés en dur dans `CameraController` (0–5).
 - 710 des 728 shaders sont factices ; 18 shaders TMP sont réels.
 
+### 2.7 Replays
+
+- Format `.rep` : `DeflateStream` (DEFLATE brut) → `CodedInputStream` →
+  `GamePb.Replay { GameData game_data = 1; repeated InputActions
+  input_actions = 2; }` (`Replay.LoadFromStream` `0x183DDD390`,
+  `WriteToStream` `0x183DDD5B0`).
+- `Replay.AutoSaveReplay` (`0x183DDDC10`) écrit dans
+  `persistentDataPath/AutoSaveReplays`, nomme
+  `<alliances>-vs-...-build-<build>_yyyy.MM.dd-HH.mm.ss.rep`, purge les plus
+  anciens au-delà de 100 fichiers et ne s'exécute qu'une fois par partie.
+- `GameServerIntegration.AutoSaveReplay` (`0x183E4FE70`) est appelé par
+  `ProcessJoinedGame`, `CleanupGameState` et `HandleApplicationQuit`.
+- `Replay.Load` (`0x183DDBF50`) ne crée pas la simulation : il remplit
+  `_gameData`, `_playerHandle`, `_replayInputActions` et `LastFrame`.
+- `Replay.Play(float)` (`0x183DDCB80`) passe à `PlayReplayState` ;
+  `PlayReplayState.Update` (`0x183DDF3C0`) avance de
+  `1/RecordedSimTickRate/PlaybackSpeed` par frame et appelle `StepTo`
+  (`0x183DDD1C0`) → `Simulation.PresentRecordedFrame`.
+- `RecordedSimTickRate = 20` et `PlaybackSpeed = 1` par défaut (`Reset`,
+  `0x183DDCAD0`).
+- `Replay.FrameCount = _replayInputActions.Count` ; `CurrentFrame =
+  Simulation._currentPresentedFrame` (`+0xAC`) ;
+  `IsInActiveFrames` exclut `-1` et `LastFrame`.
+- `Replay.Seek` borne à `1..FrameCount-1`, passe par `SeekReplayState` ;
+  `StepForward`/`StepBackward` font `Pause` + `Seek(CurrentFrame ± 1)`.
+- `ReplayFrameAllocator` (32 768 octets par frame) est un cache runtime par
+  alliance, pas le format `.rep`.
+- Le smoke test lit `StreamingAssets/SmokeTestReplay/*.rep`
+  (`RGameReplaySmokeTestState.TransitionIn` `0x183DF4BD0`) ;
+  `RunSmokeTestReplayUpdate` logue `Load replay:` / `Completed replay:` et
+  quitte avec `Application.Quit(2)`.
+- Les options `-replayfiles`, `-replaysmoketest`, `-replaystartframe` et
+  `-replayendframe` sont inertes dans le build 37822
+  (`RGameConfigCommandLineLoader.ReadVariables` est un stub vide).
+- Procédure opérationnelle : `serveur/frontemu/lancer_replay.bat` copie le
+  `.rep`, lance le client directement et `replay_patch.mjs` force la branche
+  smoke test (`0x183DEC8F6`) et la vitesse 1× (`0x183DF92A7`).
+- Aucun `ReplayBrowser`, aucun appelant à `LoadReplayFromFile` et aucun RPC
+  de replay dans `front_pb` : `ReplayUI` est un overlay in-game.
+
 ---
 
 ## 3. Ce qui est inféré
@@ -110,6 +151,7 @@ Dernière mise à jour : **30/10/2026**.
 | `fuzzylogicai.dll` est la couche de logique floue de `aiprogram` | sous-ensemble d'exports | pas de trace d'appel |
 | Le hangar 3D explique les fonds translucides | scène `Hangar Scene` + `PrepareScreen` | pas de capture retail comparée |
 | Les variantes `RGame1v1_A/B/C/D/Evening/Night` sont des variantes de lighting | `GameModeConfig.AlternateScenes` | contenu des scènes non comparé |
+| `ReadyReplayState.Update` crée la simulation d'un `.rep` fichier | `CreateGame(_gameData, ..., true)` à `0x183DDF07D` | aucun point d'arrêt pendant le smoke test ; `Load` ne l'appelle pas |
 
 ---
 
@@ -120,7 +162,7 @@ Dernière mise à jour : **30/10/2026**.
 | `MenuController` | [05](05_menus_et_ui.md) | code applicatif, pas retail |
 | `ScreenCatalog` | [05](05_menus_et_ui.md) | 13 écrans choisis, pas exhaustif |
 | `SetupHdrp` | [06](06_hdrp_et_rendu.md) | installation, pas rendu retail |
-| `ReplayBrowser` / `ReplayUI` | [05](05_menus_et_ui.md) | navigation applicative |
+| `ReplayPlayer` / export JSON | [10](10_replays.md), [`../../unity/REPLAY_FR.md`](../../unity/REPLAY_FR.md) | reconstruction visuelle, pas la simulation retail |
 | Recettes carte/unité/écran | [03](03_scenes_et_cartes.md), [04](04_unites_et_donnees.md), [05](05_menus_et_ui.md) | procédures proposées, non testées de bout en bout |
 
 ---
@@ -137,6 +179,7 @@ Dernière mise à jour : **30/10/2026**.
 | Custom passes retail | types `RGame` absents de HDRP 17.6 | réimplémenter `ProgressBarCustomPass`, `BlurCustomPass`, `SceneCameraCopy` |
 | `aiprogram.dll` | crash `GetAIInputAction` `+0xE383` | isolation processus / mode IA désactivée |
 | GUID Addressables | non résolus dans l'export | extraire les groupes Addressables ou se fier aux noms |
+| Sélecteur retail de replay | aucun `ReplayBrowser`, `LoadReplayFromFile` sans appelant | rester sur le smoke test patché |
 
 ### 5.2 Questions à trancher
 
@@ -156,6 +199,11 @@ Dernière mise à jour : **30/10/2026**.
    Aucun consommateur prouvé ; à tester avec une carte sans `MapMarkerList`.
 6. **Le HUD peut-il fonctionner sans `CountdownTimer` ?**
    Le prefab l'assemble, mais le contrôleur peut le masquer.
+7. **Comment la simulation est-elle créée pour un replay fichier ?**
+   `Replay.Load` ne l'appelle pas ; `LoadFromStream` enchaîne `Load` puis
+   `Play`. `ReadyReplayState.Update` (`0x183DDF040`) appelle `CreateGame` avec
+   `_gameData` et `recordFrames: true`, mais l'ordonnancement exact reste à
+   prouver par un point d'arrêt sur `0x183E67540`.
 
 ### 5.3 Prochaines vérifications utiles
 
@@ -196,6 +244,23 @@ Dernière mise à jour : **30/10/2026**.
 | `0x183DBCF80` | `MapManager.LoadCoroutine.MoveNext` |
 | `0x183DBBFE0` | `MapManager.InitMap.MoveNext` |
 | `0x183DB9540` | `Map.Init` |
+| `0x183DDBF50` | `Replay.Load` |
+| `0x183DDC660` | `Replay.AddReplayInputActions` |
+| `0x183DDCAD0` | `Replay.Reset` |
+| `0x183DDCB80` | `Replay.Play(float)` |
+| `0x183DDCE00` | `Replay.Seek` |
+| `0x183DDD1C0` | `Replay.StepTo` |
+| `0x183DDD390` | `Replay.LoadFromStream` |
+| `0x183DDD5B0` | `Replay.WriteToStream` |
+| `0x183DDDC10` | `Replay.AutoSaveReplay` |
+| `0x183DDE500` | `Replay.SaveReplayFile` |
+| `0x183DDF040` | `Replay+ReadyReplayState.Update` |
+| `0x183DDF3C0` | `Replay+PlayReplayState.Update` |
+| `0x183E4FE70` | `GameServerIntegration.AutoSaveReplay` |
+| `0x183E65950` | `Simulation.PresentRecordedFrame` |
+| `0x183DF48B0` | `RGameReplayFileState.TransitionIn` |
+| `0x183DF4BD0` | `RGameReplaySmokeTestState.TransitionIn` |
+| `0x183DF8D30` | `RunSmokeTestReplayUpdate.MoveNext` |
 
 ### 6.2 Exports natifs
 
@@ -226,6 +291,8 @@ Dernière mise à jour : **30/10/2026**.
 | `UIInGameContent.prefab` | `Assets/UIInGameContent.prefab` |
 | `ScreenCatalog.asset` | `Assets/App/Resources/ScreenCatalog.asset` |
 | `HDRP.asset` | `Assets/Settings/HDRP.asset` |
+| `ReplayUI.prefab` | `Assets/ReplayUI.prefab` |
+| `GameplayDebug_ToggleReplayUI.asset` | `Assets/GameplayDebug_ToggleReplayUI.asset` |
 
 ### 6.4 Documentation liée
 
@@ -236,6 +303,8 @@ Dernière mise à jour : **30/10/2026**.
 | Projet Unity 6 | [`../../unity/README_FR.md`](../../unity/README_FR.md) |
 | Outils généraux | [`../../serveur/analysis/OUTILS_FR.md`](../../serveur/analysis/OUTILS_FR.md) |
 | QA | [`../../README_QA_FR.md`](../../README_QA_FR.md) |
+| Replays retail | [10_replays.md](10_replays.md) |
+| Replay visuel Unity 6 | [`../../unity/REPLAY_FR.md`](../../unity/REPLAY_FR.md) |
 
 ---
 
@@ -250,6 +319,8 @@ Dernière mise à jour : **30/10/2026**.
 | 30/10/2026 | inventaire 64 `UnitDefinition`, `GlobalConfigDefinition` |
 | 30/10/2026 | analyse `UIInGameContent`, `RGameManagers`, custom passes |
 | 30/10/2026 | rédaction des fiches HDRP 01–09 |
+| 30/10/2026 | analyse replay : format DEFLATE/protobuf, auto-save, smoke test, FSM de lecture |
+| 30/10/2026 | rédaction de la fiche 10 et mise à jour de l'index |
 
 ---
 

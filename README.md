@@ -43,6 +43,7 @@ Repository for the gRPC Server project
 - [Outils d'analyse](Documentation/HDRP/07_outils.md)
 - [Échecs et pièges](Documentation/HDRP/08_echecs_et_pieges.md)
 - [État et limites](Documentation/HDRP/09_etat_et_limites.md)
+- [Replays retail : création, stockage, chargement, lecture](Documentation/HDRP/10_replays.md)
 
 Le retail se pilote **à la souris** : le clavier synthétique est ignoré par le
 nouvel Input System. La boutique n'est pas accessible dans cet état (bouton
