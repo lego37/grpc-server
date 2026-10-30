@@ -69,27 +69,30 @@ fidélité pixel ou un comportement exhaustif.
 
 ## 4. État du dépôt
 
-Contrôle du 30/10/2026, après le commit `a063032` :
+Contrôle du 30/10/2026, après le commit `511c791` :
 
 | Élément | Valeur |
 |---|---|
 | branche | `dev` |
-| HEAD | `a063032 docs ui: dialogues secondaires, localisation et outils d'analyse` |
-| commits effectués pendant la campagne | 1 (`a063032`) |
+| HEAD au contrôle | `511c791 docs ui: resout les tables de popups et archive le dump obsolete` |
+| commits effectués pendant la campagne | 2 (`a063032`, `511c791`) |
 | fichiers encore indexés hors commit | 137 |
 | répartition | 128 `serveur/frontemu_correction_test`, 5 `serveur/frontemu`, 3 `serveur/analysis`, 1 `prompt_en_cours.txt` |
-| fichiers suivis modifiés après le commit | 6 : `05`, `07`, `11`, `12`, `OUTILS_FR.md`, `_archive/README_FR.md` |
-| fichiers non suivis avant le commit de mise à jour | 2 : manifeste et dump archivés le 30/10 |
+| fichiers non suivis | 0 |
 
 Le commit `a063032` contient `Documentation/ui_menus` (fiches 01 à 15 et
 README) et les outils/artefacts de `serveur/analysis`, **sauf** les trois
 scripts antérieurs `export_replay.py`, `export_all_replays.py` et
 `loc_ui_map.py`, volontairement laissés hors commit.
 
+Le commit `511c791` résout les trois tables de `UIPopupController`, met à jour
+les fiches `05`, `07`, `11`, `12` et `OUTILS_FR.md`, et archive
+`_dialog_script_map_hc.json` avec son manifeste. Les notes des outils externes
+(`Other Tools/.../README_BATTLE_ACES_FR.md`) sont hors de ce dépôt Git.
+
 Les 137 fichiers restants sont des travaux antérieurs ou hors campagne :
 `frontemu_correction_test`, résultats de `frontemu`, `prompt_en_cours.txt`
-(à ne pas modifier) et les trois scripts ci-dessus. `_dialog_script_map_hc.json`
-provient d'une regex erronée ; il est obsolète et ne doit pas être réutilisé.
+(à ne pas modifier) et les trois scripts ci-dessus.
 
 ```powershell
 cd 'E:\Battle Aces (Beta)\work'
@@ -127,7 +130,7 @@ Get-Process | Where-Object { $_.ProcessName -match 'Battle|steam' }
 | `serveur/frontemu/` original | non modifié |
 | exports Unity | lus seulement |
 | bundles | lus seulement |
-| dépôt Git | 1 commit sur `dev` (`a063032`), aucun push |
+| dépôt Git | 2 commits sur `dev` (`a063032`, `511c791`), aucun push |
 
 Les scripts de cette campagne écrivent uniquement dans
 `serveur/analysis/` (dumps) et `work/Documentation/ui_menus/` (fiches). Les captures et
@@ -279,7 +282,7 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 | 30/10/2026 | localisation auditée | 29 tables, 1 504 IDs, 1 503 clés, 13 973 entrées, 83 orphelines |
 | 30/10/2026 | export localisation | 5 tables, 629 clés, `_loc_ui_menus.json` |
 | 30/10/2026 | tables de popups | 3 GUID résolus : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` |
-| 30/10/2026 | Git | commit `a063032`, 137 fichiers encore indexés, 1 non suivi |
+| 30/10/2026 | Git | 2 commits (`a063032`, `511c791`), 137 fichiers encore indexés, 0 non suivi |
 
 ## 9. Prochaines étapes utiles
 
