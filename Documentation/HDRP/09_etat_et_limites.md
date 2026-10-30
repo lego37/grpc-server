@@ -299,6 +299,7 @@ Dernière mise à jour : **30/10/2026**.
 | Sujet | Fiche |
 |---|---|
 | Menus retail | [`../ui_menus/README.md`](../ui_menus/README.md) |
+| Assembly `RGame` (cartographie managée) | [`../RGame/README.md`](../RGame/README.md) |
 | Démarrage / front | [`../../demarrage/README_FR.md`](../../demarrage/README_FR.md) |
 | Projet Unity 6 | [`../../unity/README_FR.md`](../../unity/README_FR.md) |
 | Outils généraux | [`../../serveur/analysis/OUTILS_FR.md`](../../serveur/analysis/OUTILS_FR.md) |
@@ -321,6 +322,7 @@ Dernière mise à jour : **30/10/2026**.
 | 30/10/2026 | rédaction des fiches HDRP 01–09 |
 | 30/10/2026 | analyse replay : format DEFLATE/protobuf, auto-save, smoke test, FSM de lecture |
 | 30/10/2026 | rédaction de la fiche 10 et mise à jour de l'index |
+| 30/10/2026 | cartographie de l'assembly `RGame` en 12 fiches (`Documentation/RGame/`) |
 
 ---
 

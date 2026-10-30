@@ -50,6 +50,7 @@ remplace pas.
 | Dossier | À lire pour |
 |---|---|
 | [`../ui_menus/README.md`](../ui_menus/README.md) | architecture complète des menus retail (15 fiches : boot, flow Doozy, canvas, prefabs, ViewModels, données, recette, échecs) |
+| [`../RGame/README.md`](../RGame/README.md) | cartographie de l'assembly managée `RGame` (FSM, services, réseau, replay, UI, audio, debug) |
 | [`../../unity/README_FR.md`](../../unity/README_FR.md) | projet Unity 6, migration, UI retail, replay, HDRP |
 | [`../../demarrage/README_FR.md`](../../demarrage/README_FR.md) | pile retail, chronologie de démarrage, contrats front, diagnostic |
 | [`../../README_QA_FR.md`](../../README_QA_FR.md) | campagne QA, tests de menus et de parties |

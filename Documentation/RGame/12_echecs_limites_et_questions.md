@@ -1,0 +1,290 @@
+# 12 — Échecs, limites et questions ouvertes
+
+**Rôle** : consigner ce qui n'a pas pu être prouvé, ce qui est cassé ou inerte
+dans le build retail, les pièges de lecture du dump, et les questions qui
+restent ouvertes. Cette fiche est **vivante** : elle doit être mise à jour à
+chaque nouvelle preuve.
+
+**Preuves principales** : l'ensemble des fiches `Documentation/RGame/`, les
+dumps `GameAssembly.dll` et `RGame.dll`, les observations du client `37822`,
+[`../HDRP/09_etat_et_limites.md`](../HDRP/09_etat_et_limites.md) et
+[`../HDRP/10_replays.md`](../HDRP/10_replays.md).
+
+---
+
+## 1. Limite fondatrice : les stubs IL
+
+`serveur/analysis/uint32_test/RGame.dll` est une assembly managée .NET
+(PE32 + en-tête CLR, MSIL, version `0.0.0.0`). Ses **corps de méthodes sont
+des stubs** : chaque méthode a une longueur de 0 à quelques octets et un corps
+vide.
+
+Conséquences :
+
+| Ce qui est fiable | Ce qui ne l'est pas |
+|---|---|
+| noms de types, champs, méthodes | ordre des instructions |
+| signatures et paramètres | valeurs calculées |
+| offsets de champs | branches, boucles, conditions |
+| attributs (`[CompilerGenerated]`, `[PluginAttr]`…) | appels réels |
+| hiérarchie et interfaces | comportement à l'exécution |
+| assemblys référencés | constantes non littérales |
+
+Toute affirmation de **comportement** doit venir :
+
+1. d'un désassemblage de `GameAssembly.dll` (adresses `0x18...`) ;
+2. d'une observation du client retail ;
+3. d'un artefact (`.rep`, log, capture réseau).
+
+Le fait qu'une méthode existe ne prouve pas qu'elle est appelée. Le fait
+qu'un champ existe ne prouve pas qu'il est lu.
+
+---
+
+## 2. Provenance de l'artefact
+
+| Question | Réponse | Statut |
+|---|---|---|
+| D'où vient `RGame.dll` ? | `serveur/analysis/uint32_test/RGame.dll` | prouvé |
+| Est-ce le binaire retail ? | même version d'assembly, mêmes types | inféré |
+| Est-ce le binaire du build `37822` ? | cohérent avec les autres artefacts | inféré |
+| Les corps sont-ils volontairement vidés ? | oui, stubs systématiques | prouvé |
+| Les adresses RVA viennent-elles du même build ? | `serveur/analysis/names_index.tsv` | prouvé pour les noms, inféré pour la correspondance exacte |
+
+**Piège** : un offset de champ lu dans `RGame.dll` n'est pas une adresse
+d'exécution. Les offsets `0x...` des fiches sont des offsets de **classe
+managée** ; les adresses `0x18...` sont des **RVA** de `GameAssembly.dll`
+(base `0x180000000`).
+
+---
+
+## 3. Chemins inférés
+
+Les enchaînements suivants sont cohérents mais **non prouvés** par
+l'exécution :
+
+| Chemin | Ce qui est prouvé | Ce qui manque |
+|---|---|---|
+| `RGameInitialState → RGameMainMenuState` | les deux états et leurs `Update` | la condition exacte de transition |
+| `RGameMainMenuState → RGameJoiningGameState` | les signaux `JoiningGameSignal` | l'ordre signal → transition |
+| `RGameJoiningGameState → RGameLoadingGameState` | test de `GameInstanceState == Finished` | la branche « reste dans l'état » |
+| `RGameLoadingGameUIState → RGameInGameState` | attente HUD + présentation | l'ordre des deux conditions |
+| `RGameInGameState → RGamePostGameState` | `SimulationShutdownEvent` | le déclencheur exact |
+| `FrontServerIntegration.Login → CheckVersion → GetEnvironments` | les trois méthodes | l'ordre des appels |
+| `Replay.Load → ReadyReplayState → CreateReplayGame` | `CreateReplayGame` existe | l'appel exact depuis `ReadyReplayState.Update` |
+| `GameServerIntegration.AutoSaveReplay` | la méthode | le moment de l'appel |
+| `RGameSingleton.RunSmokeTestReplayUpdate` | la coroutine | son appelant |
+| `ServiceManager.Init` | la méthode | l'ordre d'initialisation des runtimes |
+
+**Règle** : ne pas transformer une inférence en fait dans une fiche voisine.
+Si une fiche affirme un enchaînement, elle doit le marquer **inféré**.
+
+---
+
+## 4. Faux amis et doublons
+
+### 4.1 `RGame.FMath`
+
+`DiffableCs/RGame.FMath` (15 fichiers) contient `F32`, `F64`, `Fixed32`,
+`Fixed64`, vecteurs et quaternions en virgule fixe.
+
+**Fait** : `RGame.dll` **ne référence pas** `RGame.FMath`.
+**Conséquence** : ce n'est pas une dépendance runtime du client managé. Il est
+utilisé par la simulation native ou par un autre assembly, ou il s'agit d'un
+reliquat. Ne pas l'inclure dans la chaîne de boot.
+
+### 4.2 `RGame.OdinInspector.Attributes`
+
+`DiffableCs/RGame.OdinInspector.Attributes` (10 fichiers) contient des
+attributs editor (`CaptureParentValues`, `HexNumeric`, `ShowTranslation`…).
+
+**Fait** : `RGame.dll` référence `Sirenix.OdinInspector.Attributes`, pas
+`RGame.OdinInspector.Attributes`.
+**Conséquence** : c'est un **doublon source** ou une assembly editor, pas une
+dépendance runtime.
+
+### 4.3 Deux `Replay`
+
+- `GamePb.Replay` : message protobuf.
+- `Uncapped.Replay` : lecteur/écrivain.
+
+Les deux portent le même nom dans des namespaces différents. Une recherche
+textuelle sur « Replay » renvoie les deux ; vérifier le namespace avant de
+conclure.
+
+### 4.4 Deux `ObjectiveFramework`
+
+- `DiffableCs/RGame/Uncapped/ObjectiveFramework/` : 92 fichiers, compilés
+  dans `RGame.dll`.
+- `DiffableCs/RGame.ObjectiveFramework/` : 24 fichiers, assembly séparée.
+
+Ne pas déduire le contenu de l'un du contenu de l'autre.
+
+### 4.5 Deux `SteamInventory`
+
+- `SteamInventory` (statique, dans `RGame`) : cache et API de haut niveau.
+- `Steamworks.SteamInventory` (package Facepunch) : API native.
+
+Les traces d'appel mélangent les deux.
+
+### 4.6 `RGameLegacyTutorial02State`
+
+`RGameLegacyTutorial02State` existe dans `RGameSingleton.cs` avec
+`TransitionIn` (`0x3DF3560`), `Update` (`0x3DF3F50`) et `TransitionOut`
+(`0x3DF4070`), mais **aucun champ dédié** dans le singleton.
+
+**Fait** : la classe est compilée.
+**Inféré** : elle n'est plus atteinte par la FSM actuelle ; c'est un reliquat.
+**Question** : est-elle référencée par une transition déclarée ailleurs ?
+
+### 4.7 14 états pour 13 champs
+
+`RGameSingleton` a 13 champs `_rgame*State` (`0x2B8`–`0x318`), mais 14 classes
+d'état : `RGameTutorialState` (abstraite) et `RGameLegacyTutorial02State`
+(sans champ) complètent la liste. Le chiffre « 14 états » est un compte de
+**classes**, pas de champs.
+
+---
+
+## 5. Ce qui est cassé ou inerte en retail
+
+| Élément | État | Preuve |
+|---|---|---|
+| `-replayfiles` | **inerte** | aucune lecture dans le code managé visible ; option déclarée seulement |
+| `-replaysmoketest` | **inerte** | idem |
+| `-replaystartframe` / `-replayendframe` | **inerte** | idem |
+| `RGameReplayFileState` | présent | état compilé, mais jamais déclenché par les options |
+| `RGameReplaySmokeTestState` | présent | idem |
+| `RunSmokeTestReplayUpdate` | présent | aucun appelant visible |
+| `ReplayBrowser` | **absent** | aucun écran de navigation de replays |
+| `UIDebugController` | **vide** | aucun champ, aucune méthode |
+| `-frontoverride` | **prioritaire** | le TOML client ne suffit pas |
+| émulateur Steam | **non requis au boot** | le menu se lance sans Steam |
+| login front | **dépend de Steam** | `AuthTicket` |
+
+**Piège** : une option déclarée dans `VariableRegister` n'est pas une option
+fonctionnelle. Elle peut être lue par du code éditeur, par un ancien chemin
+supprimé, ou par personne.
+
+---
+
+## 6. Ce que le client ne fait pas
+
+- Il n'y a **aucun RPC replay** dans `front_pb`. Le replay est local.
+- Il n'y a **pas de navigateur de replays**.
+- Le replay ne contient **pas l'état de la simulation** : seulement
+  `GameData` + les inputs frame par frame.
+- Le client ne dépend pas d'un émulateur Steam pour démarrer.
+- Les services `Matchmaking`, `Party`, `Reward`, `Discovery`, `External` et
+  `GameManager` sont générés mais leur usage runtime n'est pas tous prouvé.
+- Les commandes `Command*` ne sont pas annotées `[RegisterCommand]` dans le
+  dump : leur enregistrement réel n'est pas lisible.
+
+---
+
+## 7. Échecs rencontrés pendant la documentation
+
+| Échec | Cause | Contournement |
+|---|---|---|
+| lire le comportement dans `RGame.dll` | corps stubs | désassembler `GameAssembly.dll` |
+| retrouver `Terminal` dans `RGame` | il est dans `CommandTerminal` | chercher dans les assemblys référencés |
+| retrouver `ReplayBrowser` | il n'existe pas | documenter `UIInGameReplayController` |
+| prouver `-replayfiles` | option inerte | documenter l'échec, pas le fonctionnement |
+| énumérer les 154 ViewModels | volume | renvoyer au catalogue `ui_menus` |
+| lire les chemins TOML | tableau statique initialisé dans le constructeur | renvoyer à `demarrage/` |
+| prouver le thread de simulation | pas de trace d'exécution | champs + méthodes + locks |
+| identifier le type `Replay` | deux types homonymes | qualifier le namespace |
+| trouver `RGameLegacyTutorial02State` dans la FSM | pas de champ | documenter comme reliquat |
+| caster un `RGame.dll` complet | stubs | ne pas s'en servir pour l'exécution |
+
+**Ce qui n'a pas marché** : tenter de déduire les transitions FSM à partir des
+seuls noms de méthodes. Les noms donnent l'intention, pas l'ordre. Il a fallu
+croiser avec les signaux, les champs et les adresses pour proposer un graphe
+**inféré**.
+
+---
+
+## 8. Questions ouvertes
+
+### 8.1 Boot et FSM
+
+1. `RGamePredictJoiningGameState` prédit-il localement ou attend-il le
+   serveur ?
+2. Quelle est la condition exacte de `RGameInitialState.Update` pour passer au
+   menu ?
+3. `RGameLegacyTutorial02State` est-il encore accessible ?
+4. Pourquoi `RGameTutorial02State` et `RGameLegacyTutorial02State` coexistent-ils ?
+
+### 8.2 Réseau
+
+5. Le client utilise-t-il `MatchmakingService`, `PartyService` ou
+   `RewardService` directement, ou seulement via le front ?
+6. Quelle est la politique de retry exacte de `FrontServerIntegration`
+   (`_steamLoginRetryBackoff`) ?
+7. Que contient `DisconnectContext` et comment est-il rempli ?
+8. Le client peut-il se reconnecter à une partie après un crash ?
+
+### 8.3 Simulation
+
+9. Quelle est la cadence réelle de la boucle `SimThread` ?
+10. Comment `CaughtUpFrameDeltaThreshold = 3` est-il appliqué ?
+11. Les checksums couvrent-ils tous les systèmes ou seulement une liste ?
+12. `Simulation.CreateGame` appelle-t-il `SimInit` une fois par processus ou
+    par partie ?
+
+### 8.4 Replay
+
+13. Qui appelle `Replay.CreateReplayGame` et dans quel état ?
+14. Qui appelle `RunSmokeTestReplayUpdate` en retail ?
+15. Comment les autosaves sont-ils purgés au-delà de 100 ?
+16. `ReadyReplayState` précède-t-il toujours `PlayReplayState` ?
+17. Le replay peut-il être lancé depuis le menu sans option de lancement ?
+
+### 8.5 Données
+
+18. Les 50 tables sont-elles toutes chargées au boot ou à la demande ?
+19. Quel est le format exact des éléments de table (`IntegerElement`) ?
+20. Comment `GlobalConfigDefinition` est-il converti en `GameConfig` ?
+
+### 8.6 Plateforme
+
+21. Que se passe-t-il si Steam est absent au login ?
+22. La synchronisation Steam Cloud écrase-t-elle le fichier local ou
+    l'inverse ?
+23. Quels entitlements sont réellement vérifiés côté client ?
+
+### 8.7 Outils
+
+24. Quels hotkeys ouvrent le terminal ?
+25. Les commandes `Command*` sont-elles toutes enregistrées en retail ?
+26. `UIDebugController` a-t-il perdu son contenu à la compilation ou était-il
+    déjà vide ?
+27. Les smoke tests écrivent-ils un journal exploitable sans UI ?
+
+---
+
+## 9. Ce qu'il faudrait pour aller plus loin
+
+| Besoin | Moyen |
+|---|---|
+| prouver une transition FSM | trace d'exécution ou désassemblage ciblé de `Update` |
+| prouver un appel | breakpoint sur l'adresse RVA |
+| prouver le format d'un message | capture réseau + décodage protobuf |
+| prouver le contenu d'un `.rep` | décodage avec `serveur/frontemu/replay_dec.py` |
+| prouver les tables | dump des assets Addressables |
+| prouver l'inventaire | logs Steam + `SteamInventory` |
+| prouver le profiling | CSV de `ProfilerTimings` |
+| prouver le terminal | hotkey + commande `help` |
+
+---
+
+## 10. Règles de mise à jour
+
+1. Toute nouvelle preuve doit être datée et sourcée (fichier, adresse, log).
+2. Une inférence qui devient un fait doit être déplacée de la section 3 vers
+   la fiche concernée, avec sa preuve.
+3. Un échec ne doit pas être supprimé : il doit être conservé comme piège.
+4. Ne pas dupliquer ici ce qui est déjà prouvé ailleurs : renvoyer à la fiche.
+5. Ne pas conclure qu'une option fonctionne parce qu'elle est déclarée.
+
+Dernière mise à jour : **30/10/2026**.

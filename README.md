@@ -51,6 +51,22 @@ inactif, données Steam absentes). Les sondes Frida d'UI abandonnées sont
 archivées dans
 [`serveur/analysis/_archive/2026-10-28/`](serveur/analysis/_archive/2026-10-28/README_FR.md).
 
+### Assembly RGame (client managé)
+
+- [Index RGame — cartographie de l'assembly managée](Documentation/RGame/README.md)
+- [Identité et structure](Documentation/RGame/01_identite_et_structure.md)
+- [Cycle de vie et états](Documentation/RGame/02_cycle_de_vie_et_etats.md)
+- [Services et composition](Documentation/RGame/03_services_et_composition.md)
+- [Réseau front et partie](Documentation/RGame/04_reseau_front_et_game.md)
+- [Partie, simulation et gameplay](Documentation/RGame/05_partie_simulation_et_gameplay.md)
+- [Données, tables et progression](Documentation/RGame/06_donnees_tables_et_progression.md)
+- [Options, variables et configuration](Documentation/RGame/07_options_variables_et_config.md)
+- [UI et ViewModels](Documentation/RGame/08_ui_et_viewmodels.md)
+- [Replay](Documentation/RGame/09_replay.md)
+- [Plateforme, audio et télémétrie](Documentation/RGame/10_plateforme_audio_et_telemetrie.md)
+- [Debug, outils et smoke tests](Documentation/RGame/11_debug_outils_et_smoke_tests.md)
+- [Échecs, limites et questions ouvertes](Documentation/RGame/12_echecs_limites_et_questions.md)
+
 ### Client Unity
 
 - [Index du client Unity](unity/README_FR.md)
