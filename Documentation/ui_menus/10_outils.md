@@ -235,12 +235,15 @@ cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u loc_export.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --list-tables
 python -u loc_export.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --table OptionsMenu --table PlayMain --table EditDeck --table Shop --table Battlepass --out _loc_ui_menus.json
 python -u _loc_audit.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --json _loc_audit.json
+python -u loc_export.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --out _loc_all.json
+python -u _loc_orphans.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --out _loc_orphans.json
 ```
 
 | Script | Résultat |
 |---|---|
 | `loc_export.py` | exporte une ou toutes les tables en JSON ; `--table` est répétable, `--list-tables` liste les noms |
 | `_loc_audit.py` | audite IDs, clés, entrées orphelines et valeurs vides ; `--json` écrit le détail |
+| `_loc_orphans.py` | classe les orphelines en doublons d'une valeur courante et en obsolètes ; `--table` filtre |
 | `_dump_loc_folders.py` | 29 collections, fichiers par dossier ; attention aux dossiers `EditDeck`/`DeckSlots` inversés |
 | `_dump_loc_stats.py` | clés et entrées par collection |
 | `_dump_loc_locales.py` | entrées par locale |
@@ -252,7 +255,15 @@ python -u _loc_audit.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\
 en contient deux en double, d'où 1 504 IDs uniques et 1 503 clés uniques.
 Les anciens `_dump_loc_*` codent la racine
 `unity\ripped_2026_2_0_0\ExportedProject\Assets\RGame\Localization` en dur ;
-`loc_export.py` et `_loc_audit.py` prennent `--assets`.
+`loc_export.py`, `_loc_audit.py` et `_loc_orphans.py` prennent `--assets`.
+
+Sans `--table`, `loc_export.py` exporte les 29 collections dans
+`_loc_all.json` (1 503 clés, 16 locales). `_loc_orphans.py` ne corrige rien :
+il lit `en-US`, compare chaque `m_Id` au `Shared Data` et sépare les valeurs
+qui existent déjà sous une clé courante des valeurs réellement retirées. Les
+`m_Id` viennent de `DistributedUIDGenerator` (12 bits de séquence, 10 bits de
+machine) : ce ne sont pas des hashes, il est inutile de tenter de les inverser.
+Pour retrouver un ancien libellé, partir de la valeur, pas de l'ID.
 
 ### 4.8 Vérifier les liens de la documentation
 
@@ -337,6 +348,9 @@ Détail des dialogues : [15_dialogues_secondaires.md](15_dialogues_secondaires.m
 | `_dialogs_summary.txt` | 37 332 o | extraction | résumé lisible par dialogue |
 | `_loc_ui_menus.json` | 321 069 o | `loc_export.py` | 5 tables, 629 clés, 16 locales |
 | `_loc_audit.json` | 79 449 o | `_loc_audit.py` | 29 tables, 1 506 lignes `m_Id`, 1 504 IDs, 1 503 clés, 13 973 entrées |
+| `_loc_all.json` | 1 384 173 o | `loc_export.py` | 29 tables, 1 503 clés, 16 locales |
+| `_loc_all_export.log` | — | `loc_export.py` (console) | journal local de l'export complet, ignoré par Git (`*.log`) |
+| `_loc_orphans.json` | 19 697 o | `_loc_orphans.py` | 83 orphelines : 80 obsolètes, 3 doublons |
 | `_rect_mainmenu.txt` | — | `unity_rect_dump.py` | géométrie du menu |
 | `_rect_options.txt` | — | `unity_rect_dump.py` | géométrie des options |
 | `_rect_playmain.txt` | — | `unity_rect_dump.py` | géométrie de `PlayMainScreen` |

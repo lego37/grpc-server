@@ -392,6 +392,18 @@ locales absentes : une clé n'a que les locales réellement renseignées.
 `_loc_audit.json` fait 79 449 octets et donne le détail par table et par
 locale (entrées, orphelines, manquantes, vides).
 
+L'export complet, sans `--table`, produit `_loc_all.json` :
+
+| Élément | Valeur |
+|---|---|
+| tables | 29 |
+| clés | 1 503 |
+| locales | 16 |
+| taille | 1 384 173 octets |
+
+`ImageLocalization` est la seule table sans clé. Les 28 autres totalisent les
+1 503 clés ; `_loc_ui_menus.json` n'en couvre que 629 (les cinq tables UI).
+
 Exemples de chaînes réellement extraites :
 
 | Table / clé | `en-US` | `fr-FR` |
@@ -409,6 +421,42 @@ Exemples de chaînes réellement extraites :
 `EditDeck/Loadout` ne dit pas « Loadout » en anglais retail : la clé est un
 nom interne, la valeur est « Unit Deck ». `Battlepass/Battlepass` vaut
 « Warpath » en anglais et « Sentier de la guerre » en français.
+
+### 5.6 Les 83 entrées orphelines
+
+`_loc_audit.py` signale 83 `m_Id` présents dans la table `en-US` mais absents
+du `Shared Data` : 46 dans `CosmeticItems`, 37 dans `Units`. Aucune autre
+locale n'en contient. `_loc_orphans.py` produit `_loc_orphans.json`
+(19 697 octets) et les classe :
+
+| Table | Orphelines | Doublons d'une valeur courante | Obsolètes |
+|---|---:|---:|---:|
+| `CosmeticItems` | 46 | 2 (`Corona Elite` → `HQ_007`) | 44 |
+| `Units` | 37 | 1 (`Guardian Shield`) | 36 |
+| **total** | **83** | **3** | **80** |
+
+Les IDs ne sont **pas des hachages de clé** : Unity Localization les génère
+avec `DistributedUIDGenerator` (12 bits de séquence, 10 bits de machine). On
+ne peut donc pas retrouver le nom d'origine à partir de l'ID. La seule prise
+est la valeur localisée.
+
+Les 80 obsolètes correspondent à du contenu retiré ou renommé :
+
+- `CosmeticItems` : 27 valeurs distinctes, dont les placeholders `HQ_006`,
+  `HQ_008`, `HQ_009`, `HQ_010`, `Worker_005/006`, `ResBase_005/006/007`,
+  `ArmyColor_015`, les anciennes variantes `Twitch Purple`, `Twitch HQ`,
+  `Twitch Reward`, `Corona Elite`, `Senkaishu Elite`, et les libellés
+  `Green Hill Zone`, `Warzone`, `Cloudy with a chance of Kraken` ;
+- `Units` : 28 valeurs distinctes pour 8 anciennes unités — `Flying
+  Destroyer` (3 variantes de description), `Shadow` (5 entrées), `Active
+  Shocker`, `Cyclone`, `Ravager`, `C-Burster`, `Guardian Shield` (description
+  et lore seuls) et `Cannon`.
+
+Ces lignes ne sont ni des traductions manquantes ni des clés à recréer : elles
+n'existent qu'en `en-US`, sans aucune autre locale. Les compter comme des clés
+donnerait 1 586 au lieu de 1 503. `loc_export.py` les ignore, ce qui est
+correct pour la reconstruction ; pour récupérer un ancien libellé, il faut
+partir de sa valeur, pas de son `m_Id`.
 
 ## 6. Polices
 
@@ -486,7 +534,8 @@ Voir `retail/README_FR.md` et `demarrage/`.
 | dossier `EditDeckLocalization` | il contient `DeckSlots Shared Data.asset` | lire `m_TableCollectionName`, pas le dossier |
 | compter les `m_Id` bruts | 1 506 au lieu de 1 504 | `Units` a deux IDs dupliqués |
 | croire qu'une locale partielle est traduite | `PlayMain` `pl`/`ru`/`pt-PT` : entrées présentes mais vides | vérifier `m_Localized`, pas le nombre d'entrées |
-| entrée orpheline | 83 IDs en-US absents du `Shared Data` | `loc_export.py` les ignore ; ne pas les compter comme clés |
+| entrée orpheline | 83 IDs en-US absents du `Shared Data` | `loc_export.py` les ignore ; 80 obsolètes, 3 doublons ; ne pas les compter comme clés |
+| `m_Id` orphelin | ID généré par `DistributedUIDGenerator`, pas un hash | ne pas tenter d'inverser l'ID ; partir de la valeur |
 | adresse `.unity` | une seule scène adressée par nom | charger par GUID / `GameSceneSO` |
 | `m_TableCollectionNameGuidString` vs `m_SharedData` | deux GUID pour la même table | le premier est la clé logique, le second la référence Unity |
 | GUID de `UIPopupController` | ce ne sont pas des GUID de collection | assets `LocalizedStringTable` (`PopUpTitleTable`, etc.) à la racine de l'export |

@@ -43,6 +43,8 @@ fiches thématiques : elle donne les points de contrôle.
 | bindings des 22 dialogues secondaires | `_bind_dialogs_full.json` : 22/22 prefabs, 134 composants, 299 liaisons, 415 cibles | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
 | localisation auditée | `_loc_audit.json` : 29 tables, 1 504 IDs uniques, 1 503 clés, 13 973 entrées, 83 orphelines | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
 | 5 collections exportées | `_loc_ui_menus.json` : `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop`, `Battlepass`, 629 clés | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
+| 29 collections exportées | `_loc_all.json` : 1 503 clés, 16 locales, 1 384 173 octets | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.5 |
+| 83 orphelines classées | `_loc_orphans.json` : 80 obsolètes, 3 doublons, IDs non inversibles | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.6 |
 | `-516581233` = `BattlepassFinalRewardVM` | composant `114500795986809160` : `_bindings` + `_battlepassVM` seuls, aucun champ de `ProgressionRewardItemVM` | `BattlepassMainScreen.prefab` |
 | polices Tomorrow | assets `Tomorrow-*.asset` + GUID dans les prefabs | export 2026 |
 | trois tables de popups résolues | `.meta` + `RGameManagers.unity` : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3 |
@@ -56,7 +58,7 @@ dump IL2CPP.
 | Sujet | État | Pourquoi | Impact |
 |---|---|---|---|
 | `PlayMainScreen` | probablement hérité | id `15`, aucun lien entrant | nul pour le menu actuel |
-| contenu des 29 tables de localisation | audit complet ; 5 collections exportées | 24 collections non exportées en texte | textes et libellés |
+| contenu des 29 tables de localisation | exporté et audité | 1 503 clés, 16 locales, 83 orphelines classées | textes et libellés |
 | sprites et matériaux non addressables | partiellement résolus | pas tous dans l'export | visuel |
 | condition exacte de la UI 3D | inférée | test `[+0x30][+0x10]` non décodé | comportement |
 | scène cockpit | absente | GUID introuvable | nul, repli canvas |
@@ -229,11 +231,15 @@ détaillés dans
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u _loc_audit.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets'
 python -u -c "import json; d=json.load(open('_loc_ui_menus.json',encoding='utf-8')); print(len(d['tables']), sum(len(t['keys']) for t in d['tables'].values()))"
+python -u loc_export.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --out _loc_all.json
+python -u _loc_orphans.py --assets 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets' --out _loc_orphans.json
 ```
 
 Attendu : `tables=29, ids=1504, raw_ids=1506, keys=1503,
-locale_entries=13973, orphan_entries=83`, puis `5 629`. Les détails sont dans
-[07_donnees_et_localisation.md](07_donnees_et_localisation.md).
+locale_entries=13973, orphan_entries=83`, puis `5 629`, puis `tables=29,
+clés=1503`, puis `orphelines=83 doublons=3 obsoletes=80`. Les détails sont
+dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.5
+et § 5.6.
 
 ### 7.10 Bindings des dialogues secondaires
 
@@ -282,6 +288,8 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 | 30/10/2026 | syntaxe des outils UI | `py_compile` OK |
 | 30/10/2026 | localisation auditée | 29 tables, 1 504 IDs, 1 503 clés, 13 973 entrées, 83 orphelines |
 | 30/10/2026 | export localisation | 5 tables, 629 clés, `_loc_ui_menus.json` |
+| 30/10/2026 | export localisation complet | 29 tables, 1 503 clés, 16 locales, `_loc_all.json` |
+| 30/10/2026 | orphelines de localisation | 83 : 80 obsolètes, 3 doublons, `_loc_orphans.json` |
 | 30/10/2026 | tables de popups | 3 GUID résolus : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` |
 | 30/10/2026 | Git | 2 commits (`a063032`, `511c791`), 137 fichiers encore indexés, 0 non suivi |
 
@@ -289,16 +297,14 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 
 1. Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
    `45` et `75` par un test retail ou un désassemblage ciblé.
-2. Exporter les 24 collections restantes et réconcilier les 83 entrées
-   orphelines (`CosmeticItems`, `Units`) avec le `Shared Data`.
-3. Désassembler `HandleShowPurchaseErrorDialog` et
+2. Désassembler `HandleShowPurchaseErrorDialog` et
    `HandleShowServerErrorDialog` pour confirmer l'usage de `89` et le choix
    du titre.
-4. Documenter la condition exacte de la UI 3D si un test retail permet de la
+3. Documenter la condition exacte de la UI 3D si un test retail permet de la
    lever.
-5. Documenter les sprites hors atlas (icônes de données, portraits) et les
+4. Documenter les sprites hors atlas (icônes de données, portraits) et les
    matériaux non addressables.
-6. Archiver les sondes `_peek_*` devenues inutiles, avec manifeste.
+5. Archiver les sondes `_peek_*` devenues inutiles, avec manifeste.
 
 Ne pas reprendre les sondes Frida d'UI ni la lecture intégrale de `2fa2…`.
 

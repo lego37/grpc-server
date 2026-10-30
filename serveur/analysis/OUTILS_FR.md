@@ -334,6 +334,9 @@ ou utiliser `Out-File -Encoding utf8`.
 | `_dump_dialog_bindings.py` | liaisons Bindy des 22 dialogues secondaires |
 | `_map_dialog_scripts.py` | candidats de classes C# par recouvrement de champs |
 | `_count_loc_exact.py` | totaux exacts des collections de localisation |
+| `loc_export.py` | exporte une, plusieurs ou les 29 collections en JSON (`--list-tables`, `--table`, `--out`) |
+| `_loc_audit.py` | audite IDs, clés, orphelines et valeurs vides par table et par locale |
+| `_loc_orphans.py` | classe les orphelines `en-US` en doublons d'une valeur courante et en obsolètes |
 | `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` |
 
 `_map_dialog_scripts.py` ne donne que des **candidats** de classes, par
@@ -341,6 +344,13 @@ recouvrement de champs. Les noms racines fiables viennent de `type` dans
 `_uiprefab_table.json`. Un ancien dump `_dialog_script_map_hc.json` a été
 archivé le 30/10/2026 : voir
 [`_archive/2026-10-30/README_FR.md`](_archive/2026-10-30/README_FR.md).
+
+Les `m_Id` de localisation sont produits par `DistributedUIDGenerator`
+(12 bits de séquence, 10 bits de machine) : ce ne sont **pas** des hashes de
+clé et ils ne sont pas inversibles. Pour retrouver un ancien libellé, partir
+de la valeur localisée (`_loc_orphans.py`), pas de l'ID. L'export complet est
+`_loc_all.json` (29 collections, 1 503 clés) ; le rapport d'orphelines est
+`_loc_orphans.json` (83 : 80 obsolètes, 3 doublons).
 
 Pour la pile UI (canvas, prefabs, Bindy, flow graph), le mode d'emploi
 détaillé est dans
