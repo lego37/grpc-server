@@ -71,13 +71,13 @@ fidélité pixel ou un comportement exhaustif.
 
 ## 4. État du dépôt
 
-Contrôle du 30/10/2026, après le commit `511c791` :
+Contrôle du 30/10/2026, après le commit `1512127` :
 
 | Élément | Valeur |
 |---|---|
 | branche | `dev` |
-| HEAD au contrôle | `511c791 docs ui: resout les tables de popups et archive le dump obsolete` |
-| commits effectués pendant la campagne | 2 de contenu (`a063032`, `511c791`), plus les mises à jour de cette fiche |
+| HEAD au contrôle | `1512127 docs ui: exporte les 29 collections et classe les orphelines` |
+| commits effectués pendant la campagne | 3 de contenu (`a063032`, `511c791`, `1512127`), plus les mises à jour de cette fiche |
 | fichiers encore indexés hors commit | 137 |
 | répartition | 128 `serveur/frontemu_correction_test`, 5 `serveur/frontemu`, 3 `serveur/analysis`, 1 `prompt_en_cours.txt` |
 | fichiers non suivis | 0 |
@@ -90,8 +90,12 @@ scripts antérieurs `export_replay.py`, `export_all_replays.py` et
 Le commit `511c791` résout les trois tables de `UIPopupController`, met à jour
 les fiches `05`, `07`, `11`, `12` et `OUTILS_FR.md`, et archive
 `_dialog_script_map_hc.json` avec son manifeste. Les notes des outils externes
-(`Other Tools/.../README_BATTLE_ACES_FR.md`) sont hors de ce dépôt Git. Un
-commit de mise à jour de cette fiche suit ces deux commits de contenu.
+(`Other Tools/.../README_BATTLE_ACES_FR.md`) sont hors de ce dépôt Git.
+
+Le commit `1512127` ajoute `_loc_orphans.py`, l'export complet
+`_loc_all.json` et le rapport `_loc_orphans.json`, puis met à jour les fiches
+`07`, `10`, `11` et `OUTILS_FR.md`. Un commit de mise à jour de cette fiche
+suit ces trois commits de contenu.
 
 Les 137 fichiers restants sont des travaux antérieurs ou hors campagne :
 `frontemu_correction_test`, résultats de `frontemu`, `prompt_en_cours.txt`
