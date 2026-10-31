@@ -74,6 +74,10 @@ jamais **prouvées par exécution**.
 | **Correctif** | les traiter comme des **indices**, pas comme des preuves |
 | **Leçon** | une chaîne présente n'est pas une chaîne utilisée |
 
+`TangentVisibility` et `Cosines` ont effectivement induit en erreur : elles
+laissaient croire à un test d'angle, alors que le solveur travaille sur des
+**normales** (`(P_B − P_A)·N`) et ne contient aucun cosinus.
+
 ### 2.4 Chercher un `lea` vers `COL`
 
 | | |
@@ -199,6 +203,39 @@ jamais **prouvées par exécution**.
 | **Correctif** | inclure `SystemCollision::` dans le nom hashé |
 | **Leçon** | un type imbriqué se hashe avec son nom complet |
 
+### 4.7 `SystemCollision::Step` pris pour le corps du tick
+
+| | |
+|---|---|
+| **Symptôme** | `Step` décrit comme « très court » (une trentaine d'instructions) alors qu'il doit lancer trois tâches |
+| **Cause** | `0x180175890` est un **wrapper de `0x73` octets** ; le corps réel est `0x180174180` (426 instructions) |
+| **Correctif** | suivre le premier `call` du wrapper et analyser les deux fonctions |
+| **Leçon** | une fonction virtuelle peut n'être qu'un thunk ; vérifier la cible du premier `call` avant de conclure à un corps vide |
+
+### 4.8 `0x87D08F8F` supposé « vue multi-composants »
+
+| | |
+|---|---|
+| **Symptôme** | hash absent de tous les noms de composants testés (FNV-1a et FNV-1) |
+| **Cause** | ce n'est pas un `entt::type_hash` : c'est une **clé de `entt::dense_map`** (pool/context indexé par hash), utilisée dans 4 sites |
+| **Correctif** | le documenter comme « clé de conteneur, type indexé inconnu », pas comme un composant |
+| **Leçon** | tous les hashs 32 bits d'un binaire entt ne sont pas des hashes de type |
+
+### 4.9 Scan de `CalculatePertinence` : zéro candidat
+
+| | |
+|---|---|
+| **Symptôme** | aucun corps candidat après scan de `.pdata` + Capstone |
+| **Contexte** | `fuzzylogicai.dll` (4 932 fonctions), `aiprogram.dll` (12 422), `Simulation.dll` ; filtre ≥2 `divss`, ≥2 `subss`, ≥2 `comiss`, 0 `cvtsi2ss` |
+| **Cause** | motif trop spécifique, calcul inliné, ou absence de division dans la fonction |
+| **Correctif** | ne pas conclure à l'absence ; instrumenter `SystemFuzzyInput` à l'exécution |
+| **Leçon** | un scan négatif est une **absence de preuve**, pas une preuve d'absence |
+
+Un scan plus large (≥2 `divss`, ≥2 comparaisons, sans contrainte sur `subss`)
+donnait 12 candidats dans `fuzzylogicai.dll` et 25 dans `aiprogram.dll`, mais
+tous se sont révélés être des constructeurs de tables de hachage ou du code de
+sérialisation, pas un calcul d'appartenance.
+
 ---
 
 ## 5. Zones d'ombre assumées
@@ -209,12 +246,12 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Sujet | État | Pourquoi |
 |---|---|---|
 | Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **inférée** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
-| Formule de `FuzzySet.CalculatePertinence` | **inférée** (trapèze) | pas de décompilation du corps natif |
-| Pointeur de `PathfindService` dans `SystemPathfind` | **inconnu** | structure de `0x218` octets non mappée |
-| Algorithme de plus court chemin | **reconstruction** | aucun nom, pas de trace |
-| Hash `0x87D08F8F` | **non résolu** | pas un nom de composant simple ; probable vue multi-composants |
+| Formule de `FuzzySet.CalculatePertinence` | **non localisée** ; trapèze **inféré** | scan des 3 DLL sans candidat ; corps peut-être inliné |
+| Pointeur de `PathfindService` dans `SystemPathfind` | **prouvé** : `+0x18` (`dep[0xC0]`) | — |
+| Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
+| Hash `0x87D08F8F` | **type inconnu** ; mécanisme prouvé (clé de `dense_map`) | pas un nom de composant ; 4 sites |
 | Contenu des événements de collision | **inconnu** | payload non documenté |
-| Champs de `CollisionComponent` / `FootprintComponent` | **inconnus** | pas de pendant managé |
+| Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
 
 > **Règle** : toute fiche doit marquer ces points comme « inféré » ou

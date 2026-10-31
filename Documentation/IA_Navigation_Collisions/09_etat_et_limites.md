@@ -20,12 +20,14 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Sous-monde physique (10 systèmes) | **prouvé** (`0x1800F8E80`) | — |
 | Sémantique des 3 couches physiques | **prouvé** (RTTI) | contenu exact des messages |
 | Règles floues (structure YAML) | **prouvé** | formule de pertinence |
-| Sémantique `OperatorMode` / `Arithmetic` | **inféré** | pliage exact, précédence |
+| Sémantique `OperatorMode` / `Arithmetic` | **valeurs prouvées**, pliage **inféré** | ordre exact, précédence |
 | Profils et assets IA | **prouvé** | — |
 | Pipeline carte → `MapFrame` | **prouvé** | — |
 | `CellShape` (masque 4 bits) | **prouvé** | — |
-| Algorithmes de pathfinding | **reconstruction** | solveur exact, sélection des coins |
-| Collisions (3 tâches) | **prouvé** | champs des composants |
+| Algorithmes de pathfinding | **prouvé** : A\* sur graphe de coins (`0x180136F60`) | sémantique des seuils d'arête |
+| Graphe de navigation runtime (nœud `0x30`, arête `0x28`, chunk `0xC`) | **prouvé** | conversion angle → normale, clé de chunk |
+| Collisions (3 tâches) | **prouvé** | sémantique des champs |
+| Layouts `CollidedComponent` (`0x10`) / `CollisionComponent` (`0x38`) | **prouvé** | sens des champs |
 | Flux de commandes IA → sim | **prouvé** | contenu des événements |
 | Comportement runtime de l'IA | **non testé** | `aiprogram.dll` crashe |
 
@@ -50,12 +52,18 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | `SystemPathfind` = `0x218` o, ctor `0x1800F6170`, `Step` `0x1800F6EB0` | allocation + vtable |
 | `SystemPathing` = `0x38` o, ctor `0x1800F8E80`, `Step` `0x1800F9540` | allocation + vtable |
 | 10 sous-systèmes dans `SystemPathing` | corps `0x1800F9100` |
-| `SystemCollision` = `0x1658` o, ctor `0x18016CF50`, `Step` `0x180175890` | allocation + vtable |
+| `SystemCollision` = `0x1658` o, ctor `0x18016CF50`, `Step` wrapper `0x180175890` (corps `0x180174180`) | allocation + vtable + décompilation |
 | 3 tâches de collision | vtables de lambdas + corps |
 | `PathfindService(MapData const&, MapRaycaster const&)` | RTTI |
 | `ConvexCorner = Apex + DualWedge` | flatbuffer |
 | `CellShape` masque 4 bits | enum + cohérence des noms |
 | `SimCellDataHeader` = `(int32, int32, int64)` | struct managé |
+| `PathfindService` = `0x388` o, ctor `0x18009E3D0`, stocké à `SystemPathfind+0x18` | site d'allocation + constructeur `0x1800F6170` |
+| Graphe : nœud `0x30` o, arête `0x28` o, index de chunks `0xC` o | copies `0x18013D3D0`, relaxation `0x1801354D0`, recherche `0x18013C780` |
+| Solveur A\* `0x180136F60` : `g + h` euclidien, tas min, decrease-key | décompilation |
+| Waypoints `0x18` o écrits dans `PathStateComponent` | `0x18009C960`, hash `0x7BDB80E5` |
+| `CollidedComponent` = `0x10` o (3 `u16` + `pad` + `qword`) | `emplace` `0x18016C4F0` |
+| `CollisionComponent` = `0x38` o, booléen en `+0x20` | lecture `0x180175220` |
 
 ### 2.3 Données
 
@@ -90,7 +98,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 | `MinObstacleWidth` = goulet minimal | nom + usage | seuil de passage |
 | `EdgeObstacleMap` = booléen par arête | nom + longueur | indexation |
-| `0x87D08F8F` = vue multi-composants | contexte de `SystemPathfind::Step` | mauvais composant |
+| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | relaxation + `ClearanceCollector` | mauvais seuil de passage |
 
 ---
 
@@ -98,9 +106,6 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 
 | Élément | Statut |
 |---|---|
-| Algorithme de pathfinding (graphe de tangence + plus court chemin) | reconstruction très étayée : coins + wedges + raycasts + composantes connexes |
-| Sélection des coins par cône (`Cosines`) | reconstruction |
-| Lissage du chemin | reconstruction |
 | Pipeline interne de collision (densité → contacts → spéciaux) | reconstruction basée sur les noms et les corps |
 | Résolution des contacts (qui pousse qui, de combien) | reconstruction |
 
@@ -113,11 +118,13 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 
 | Sujet | Pourquoi | Comment le résoudre |
 |---|---|---|
-| Champs de `CollisionComponent`, `FootprintComponent`, `CollidedComponent` | pas de pendant managé, pas de symbole | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
+| Sémantique des champs de `CollisionComponent`, `FootprintComponent`, `CollidedComponent` | tailles prouvées, sens des champs inconnu | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
 | Contenu des 3 événements de collision | payload non documenté | idem |
-| Pointeur de `PathfindService` dans `SystemPathfind` | structure de `0x218` o non mappée | cartographier les `std::array` à `+0x58`, `+0x158`, `+0x1B8` |
-| Solveur de plus court chemin | aucun nom | trace d'exécution sur une carte simple |
-| Hash `0x87D08F8F` | pas un nom simple | énumérer les vues entt du registre |
+| Type indexé par `0x87D08F8F` | clé de `dense_map` identifiée, nom inconnu | énumérer les `dense_map` du registre |
+| Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
+| Clé de l'index de chunks | formule non décodée | comparer les clés aux coordonnées des coins |
+| Drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | présence prouvée, sens inconnu | trace d'exécution |
+| Formule de `CalculatePertinence` | corps non localisé dans les 3 DLL | instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
 | Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
 | `EdgeAirSpace` sémantique exacte | seul le nom | comparer plusieurs cartes custom |
@@ -163,9 +170,10 @@ physique/IA est dans [05_collisions.md](05_collisions.md) §10 et
 
 Les règles, profils, decks et tunings sont entièrement documentés
 ([02_moteur_fuzzy.md](02_moteur_fuzzy.md),
-[03_profils_et_assets_ia.md](03_profils_et_assets_ia.md)). La seule zone
-d'ombre est le **pliage exact** des opérateurs, qui se contourne en n'utilisant
-que `Default` + `And`/`Or` simples.
+[03_profils_et_assets_ia.md](03_profils_et_assets_ia.md)). Les deux zones
+d'ombre sont le **pliage exact** des opérateurs et la **formule
+d'appartenance**, qui se contournent en n'utilisant que `Default` +
+`And`/`Or` simples et des trapèzes explicites dans le tuning.
 
 ---
 
@@ -173,15 +181,17 @@ que `Default` + `And`/`Or` simples.
 
 Par ordre de rentabilité :
 
-1. **Cartographier `SystemPathfind`** (`0x218` o) pour localiser le
-   `PathfindService` et les trois `std::array`. Débloque l'analyse du solveur.
-2. **Instrumenter une collision** (watchpoint sur `CollidedComponent`) pour
-   obtenir la disposition des champs.
+1. **Instrumenter une collision** (watchpoint sur `CollidedComponent` et sur
+   `CollisionComponent+0x20`) pour obtenir la sémantique des champs.
+2. **Instrumenter `SystemFuzzyInput`** pour confirmer le trapèze et localiser
+   le corps de `CalculatePertinence`.
 3. **Isoler `aiprogram.dll`** dans un processus fils avec un `MapFrame` minimal
    valide, pour obtenir une première exécution prouvée.
-4. **Énumérer les vues entt** du registre simulation pour résoudre
-   `0x87D08F8F`.
-5. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
+4. **Identifier le type indexé par `0x87D08F8F`** en énumérant les
+   `entt::dense_map` du registre simulation.
+5. **Décoder la clé de l'index de chunks** en la comparant aux coordonnées des
+   coins d'une carte retail.
+6. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
 
 ---
 

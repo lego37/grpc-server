@@ -18,14 +18,17 @@ chemin sans se traverser.
 - données retail : `RGame1v1_MetaData.asset`, `RGame2v2_MetaData.asset`,
   `RGamePlane*.asset`, `SimCellDataHeader`, `SimMapCellFlag`,
   `RGameConsts.Map` ;
-- décompilation des constructeurs et `Step` (adresses absolues, base
-  `0x180000000`).
+- décompilation des constructeurs, des `Step`, du graphe (`0x18013D1C0`), du
+  solveur A\* (`0x180136F60`) et du worker (`0x18009FBB0`) — adresses absolues,
+  base `0x180000000`.
 
-**Niveau global** : la **structure des données** et l'**ordonnancement** sont
-prouvés. L'**algorithme de recherche de chemin** est une reconstruction
-fortement étayée (voir §4) : le binaire retail ne contient aucun symbole
-`A*`, `Dijkstra` ou `NavMesh`, mais exporte exactement les structures d'un
-graphe de tangence à coins convexes.
+**Niveau global** : la **structure des données**, l'**ordonnancement** et
+l'**algorithme de recherche** sont **prouvés** : le solveur `0x180136F60` est
+un A\* (coût, heuristique euclidienne, tas min, ensemble fermé) exécuté sur un
+graphe de coins préconstruit (§4). Le binaire ne contient aucun symbole
+`A*`/`Dijkstra`/`NavMesh` : la preuve vient du code, pas des noms. Restent
+**inférés** la sémantique exacte des seuils d'arête, la clé d'index de chunks
+et la conversion angle → normale.
 
 ---
 
@@ -279,6 +282,12 @@ ne traverse aucun obstacle.
 composante connexe. Deux coins de composantes différentes ne peuvent jamais
 être reliés : le test est **O(1)** et évite un raycast.
 
+**Représentation runtime (prouvée)** : le flatbuffer stocke deux angles, mais
+`MapData` et le graphe runtime stockent deux **normales** `Vec2` en `Fixed`
+(Q32.32). Un nœud runtime fait `0x30` octets : `Apex` en `+0x00`, normale 1 en
+`+0x10`, normale 2 en `+0x20` (§4.2). Le wedge est donc l'intersection de deux
+demi-plans ; il n'est jamais reconstruit par `cos`/`acos` au moment du test.
+
 `MinObstacleWidth` / `MinObstacleWidthInv` donnent la largeur du plus petit
 obstacle de la carte. En pratique : si le diamètre d'une unité dépasse
 `MinObstacleWidth`, elle ne pourra pas emprunter certains goulets ; l'inverse
@@ -321,16 +330,36 @@ C'est la structure qui permet de répondre à « peut-on passer de la cellule A
 
 ## 4. `PathfindService` — l'algorithme
 
-### 4.1 Ce qui est prouvé
+### 4.1 Le service et son graphe
 
-Le constructeur natif a pour signature RTTI :
+`PathfindService` est un objet de **`0x388` octets**, alloué en `0x180041C97`
+(`mov ecx, 0x388`) et construit par `0x18009E3D0`. Sa signature RTTI est
+`PathfindService::PathfindService(MapData const&, MapRaycaster const&)` ; il
+instancie deux `std::function<void()>` (lambdas `lambda_1`, `lambda_2`).
 
-```
-PathfindService::PathfindService(MapData const&, MapRaycaster const&)
-```
+Disposition observée :
 
-et il instancie deux `std::function<void()>` (lambdas `lambda_1`, `lambda_2`).
-Les types associés au pathfinding sont :
+| Offset | Contenu |
+|---:|---|
+| `+0x000` | objet partagé de `0x90` octets : **graphe préconstruit** (constructeur `0x18009E280`) |
+| `+0x008` | `MapRaycaster*` |
+| `+0x0D8` | booléen d'état (la zone `+0x000..+0x108` est remise à zéro) |
+| `+0x110` | pool de travail |
+| `+0x1D0` | second pool de travail |
+| `+0x200` | `tf::Executor` (constructeur `0x18033D65C`) |
+| `+0x250` | file de requêtes de chemin (`0x38` octets par élément) |
+| `+0x268`, `+0x368` | objets de travail (rôle inféré) |
+
+Le graphe est construit **une seule fois**, à la construction du service :
+`0x18013D1C0(MapData+0x80, MapRaycaster*)` est appelé en `0x18009E5C1`.
+`MapData+0x80` est le tableau de coins déjà converti en représentation
+runtime ; le `MapRaycaster` valide les arêtes.
+
+> **Conséquence** : le graphe ne se met pas à jour tout seul. Modifier la
+> carte après la création du monde impose de recréer le `PathfindService`,
+> donc le monde.
+
+Types RTTI associés :
 
 | Symbole | Rôle |
 |---|---|
@@ -342,69 +371,149 @@ Les types associés au pathfinding sont :
 | `LocalSteeringAnchoredCollector` | variante pour unités ancrées |
 | `MapBoundaryLayer` | couche de collision du contour |
 
-Chaînes présentes dans `.rdata` mais **sans référence** dans le binaire
-shipé (probablement du debug compilé hors build) :
+Chaînes présentes dans `.rdata` mais référencées par **aucune** instruction :
+`Pathfinding`, `ResultingPath`, `TangentVisibility`, `Cosines`, `Entries`.
+Elles proviennent d'une version antérieure du service : le solveur livré ne
+teste pas de cosinus, il fait de l'algèbre linéaire sur des normales (§4.2).
 
-```
-Pathfinding
-ResultingPath
-TangentVisibility
-Cosines
-Entries
-```
+### 4.2 Le graphe : nœuds, arêtes, index
 
-`TangentVisibility` et `Cosines` sont les deux mots qui manquaient pour
-trancher : le service ne fait **pas** un A* sur grille, il construit un
-**graphe de visibilité tangent**.
+**Nœud = `0x30` octets**, copié tel quel depuis `MapData+0x80` par
+`0x18013D3D0` (trois `movups`) :
 
-### 4.2 Reconstruction de l'algorithme
+| Offset | Type | Contenu |
+|---:|---|---|
+| `+0x00` | `Vec2` | `Apex` (position du coin) |
+| `+0x10` | `Vec2` | normale du bord 1 du wedge |
+| `+0x20` | `Vec2` | normale du bord 2 du wedge |
 
-```
-1. Entrée : start (x,z), goal (x,z), rayon de l'agent r.
-2. Si start/goal ne sont pas dans une cellule ouverte :
-      les projeter sur la cellule ouverte la plus proche (SimMap.
-      ClosestContainedPositionTo).
-3. Sélectionner les coins convexes dont le DualWedge intersecte le
-   cône [start→goal] (test d'angle, d'où « Cosines »).
-4. Construire le graphe :
-      - arête start ↔ coin  si le segment ne touche aucune arête
-        (ClosestHitCollector) et si la clearance ≥ r (ClearanceCollector) ;
-      - arête coin ↔ coin   si wedges compatibles, même composante
-        connexe, segment libre et clearance ≥ r ;
-      - arête coin ↔ goal   idem.
-5. Plus court chemin dans le graphe (Dijkstra/A* — non identifié).
-6. Lisser : le chemin final est une polyligne de tangentes, pas une
-   suite de centres de cellules.
-7. Écrire le résultat dans PathStateComponent (waypoints, index courant).
-```
+`fmath::Fixed` fait 8 octets (Q32.32) ; un `Vec2` en fait donc 16, et les
+trois vecteurs remplissent exactement `0x30`.
 
-Points **inférés** : l'usage exact de `MinObstacleWidthInv` (normalisation de
-la clearance ou seuil d'élagage), le critère de sélection des coins
-(`Cosines` suggère un test de cône), et l'algorithme de plus court chemin.
+Le flatbuffer ne stocke que deux **angles** (`DualWedge.FromNormalAngle`,
+`ToNormalAngle`) ; le runtime ne conserve que les deux **normales**
+correspondantes. La conversion angle → normale n'a pas été localisée, mais
+son résultat est certain : le wedge est l'intersection de deux **demi-plans**.
 
-Points **prouvés** : les coins ont un apex + wedge (donc le graphe est
-angulaire), les raycasts renvoient des segments, les composantes connexes
-sont précalculées, et la clearance est mesurée par un collecteur dédié.
+Preuve du sens de lecture : `0x18013F500` calcule `(P_B − P_A)·N` et teste le
+signe avec `0x180014660` (`setg`), c'est-à-dire « du bon côté de la normale ».
+Elle reçoit deux booléens (probablement « tester le wedge de l'origine » et
+« tester le wedge de la destination ») : aucune trace de `cos`, de `acos` ni
+de raycast dans cette fonction.
 
-### 4.3 Pourquoi pas un A* de grille
+**Arête = `0x28` octets**, insérée triée par `0x18013A380` :
 
-Trois faits rendent un A* cellule-par-cellule improbable :
+| Offset | Type | Contenu | Niveau |
+|---:|---|---|---|
+| `+0x00` | `u32` | nœud source | probable |
+| `+0x04` | `u32` | nœud destination | prouvé |
+| `+0x08` | `Fixed` | coût de l'arête | prouvé (relaxation) |
+| `+0x10` | `Fixed` | seuil minimal exigé du prédécesseur | prouvé (test) |
+| `+0x18` | `Fixed` | valeur transportée vers le successeur | prouvé (copie) |
+| `+0x20` | `u32` | drapeaux | prouvé (présence) |
 
-1. aucune chaîne `A*`, `Dijkstra`, `NavMesh`, `OpenSet` ou `ClosedSet` dans
-   le binaire (les occurrences de « A* » sont des octets de code) ;
-2. `ConvexCorner.DualWedge` n'a **aucune utilité** dans un A* de grille ;
-3. `MapRaycaster` + `AllHitsCollector` + `ClearanceCollector` sont des
-   primitives de graphe de visibilité, pas de grille.
+**Index de chunks = `0xC` octets** par entrée :
+`{u32 clé, u32 début, u32 nombre}`. `0x18013C780` fait une recherche binaire
+sur la clé et renvoie la plage d'arêtes `[début, début + nombre)`. C'est ce
+qui évite de parcourir toutes les arêtes à chaque expansion. La formule de la
+clé (quadrant ? cellule grossière ?) n'a pas été décodée.
 
-### 4.4 Conséquences pour l'auteur de carte
+### 4.3 Le solveur : un A* prouvé
 
-- Un couloir plus étroit que `MinObstacleWidth` peut être **declaré
-  infranchissable** même s'il paraît large à l'œil.
-- Les diagonales sont autorisées (le chemin est une polyligne), donc un
-  obstacle en escalier produit un chemin lisse.
-- Les coins sont des **points de passage obligés** : placer un décor purement
-  visuel (sans collider) ne change pas le chemin ; placer un collider crée
-  des coins.
+Point d'entrée `0x180136F60` (thunk `0x18013F7C0`), initialisation
+`0x18013CFD0`, boucle principale `0x180138BC0`, relaxation `0x1801354D0`.
+Le worker `0x18009FBB0` traite les requêtes de pathfinding (le lien direct
+worker → file `+0x250` → solveur est **inféré**).
+
+**État de recherche d'un nœud = `0x28` octets** :
+
+| Offset | Type | Contenu |
+|---:|---|---|
+| `+0x00` | `u32` | index du nœud |
+| `+0x04` | `u32` | index du parent (`0xFFFFFFFF` = racine) |
+| `+0x08` | `Fixed` | `g` — coût depuis le départ |
+| `+0x10` | `Fixed` | `h` — heuristique |
+| `+0x18` | `Fixed` | valeur transportée (recopiée de l'arête `+0x18`) |
+| `+0x24` | `u8` | drapeaux d'état |
+| `+0x25` | `u8` | drapeaux ; le masque `0x18` est testé avant la decrease-key |
+
+Déroulement :
+
+1. **Test du segment direct** start→goal : deux appels à `0x180014980`, qui
+   compare deux `Fixed` avec une tolérance de `0x40000` (1/16384 en Q32.32).
+   Si le trajet direct est accepté, le graphe n'est pas exploré.
+   *(L'interprétation « segment direct accepté » est l'explication la plus
+   simple de ces deux appels ; elle n'est pas prouvée instruction par
+   instruction.)*
+2. `0x18013CFD0` initialise la table d'états, le tas et le bitset de visités.
+3. `0x180138BC0` extrait le minimum du tas, marque le nœud visité (`bts` sur
+   `[out+0x30]`) et relaxe toutes les arêtes de sa plage.
+4. `0x1801354D0` (relaxation) :
+   - `g' = g(parent) + arête[+0x08]` ;
+   - rejet si `g' >= g(destination)` (aucune amélioration) ;
+   - rejet si `état[+0x18] < arête[+0x10]` (seuil non satisfait) ;
+   - `h = sqrt((x_dst − x_goal)² + (y_dst − y_goal)²)` via `0x1800150F0`,
+     calculé sur les `Apex` : heuristique **euclidienne**, pas Manhattan ;
+   - `f = g' + h` ;
+   - écriture du parent, de `g`, de `h` et de la valeur transportée, puis
+     insertion ou **decrease-key** dans le tas binaire min
+     (`0x18013FAA0` / `0x18013FB20`, clés `qword`, identifiants `u32`).
+5. Le résultat est une liste de **waypoints de `0x18` octets** :
+   `{Fixed x, Fixed y, u16 drapeaux}` (deux `qword` + un `u16`, aligné sur
+   `0x18`). `0x18009C960` les copie dans le `PathStateComponent`
+   (`0x7BDB80E5`).
+
+**Conclusion** : coût `g`, heuristique `h` euclidienne, `f = g + h`, tas min
+avec decrease-key, ensemble fermé — c'est un A\* classique. Mais il s'exécute
+sur un **graphe de coins préconstruit**, pas sur la grille de cellules. Les
+arêtes portent un coût et une contrainte de dégagement ; la grille ne sert
+qu'à construire le graphe et à répondre aux raycasts.
+
+### 4.4 Ce qui reste inféré
+
+- la formule de la clé d'index de chunks ;
+- la sémantique exacte des champs `+0x10` / `+0x18` d'une arête : le premier
+  est un minimum exigé, le second une valeur transportée. L'hypothèse la plus
+  cohérente est une **clearance** (largeur libre) : on ne passe que si le
+  prédécesseur apporte assez de dégagement, et l'arête transmet le dégagement
+  du segment. Le lien avec `ClearanceCollector` / `FootprintComponent` n'est
+  pas prouvé ;
+- la signification des drapeaux `+0x20` (arête) et `+0x24` / `+0x25` (état) ;
+- le rôle exact des deux booléens de `0x18013F500` ;
+- la conversion angle → normale lors de la construction de `MapData` ;
+- l'usage de `MinObstacleWidthInv` (élagage ou normalisation) ;
+- la projection de start/goal hors cellule ouverte : la fonction
+  `ClosestContainedPositionTo` existe côté managé, mais son appel dans le
+  solveur n'a pas été tracé.
+
+### 4.5 Pourquoi ce n'est pas un A* de grille
+
+Le solveur **est** un A\*, mais la grille n'est pas son espace de recherche :
+
+1. les nœuds sont des **coins convexes** (apex + deux normales), pas des
+   cellules ;
+2. les arêtes sont **précalculées** et indexées par chunks, pas générées à la
+   volée entre cellules voisines ;
+3. `ConvexCorner.DualWedge` n'a aucune utilité dans un A\* de grille ;
+4. `MapRaycaster` + `AllHitsCollector` + `ClearanceCollector` sont des
+   primitives de visibilité, utilisées à la construction du graphe.
+
+La grille (`CellShape`, `EdgeObstacleMap`, `CellConnectedComponents`) sert à
+**décider où sont les coins et quelles arêtes sont valides**, pas à déplacer
+l'agent cellule par cellule.
+
+### 4.6 Conséquences pour l'auteur de carte
+
+- Un couloir plus étroit que `MinObstacleWidth` peut être **déclaré
+  infranchissable** même s'il paraît large à l'œil (inféré : le seuil exact
+  n'est pas relié à un champ du solveur).
+- Les diagonales sont autorisées : le chemin est une polyligne d'arêtes, donc
+  un obstacle en escalier produit un trajet lissé.
+- Les coins sont des **points de passage obligés** : un décor purement visuel
+  (sans collider) ne change pas le chemin ; un collider crée des coins.
+- Un coin dont le wedge est mal orienté peut rendre une arête théoriquement
+  valide inutilisable : le test est un test de demi-plan, pas un simple
+  « segment libre ».
 
 ---
 
@@ -458,8 +567,9 @@ Séquence observée (956 instructions désassemblées) :
 
 1. `0x1800F6EEB` : `edx = 0x7BDB80E5` → `0x1800BDF90` = accès au storage
    `PathStateComponent` (hash FNV-1a vérifié) ;
-2. construction d'une liste de types avec `0x87D08F8F` (hash **non résolu**,
-   probablement une vue multi-composants) via `0x1800233B0` ;
+2. construction d'une liste de types avec `0x87D08F8F` — clé de
+   `entt::dense_map` (pool/context indexé par hash) dont le type n'a pas pu
+   être nommé — via `0x1800233B0` ;
 3. `0x1800F8570` ×3 = test d'appartenance à un storage (sparse set) ;
 4. `0x1800E7920` ×3 = récupération du composant ;
 5. `0x1800F2A10` = parcours d'une plage d'entités (4 octets par élément) ;
@@ -471,10 +581,13 @@ Séquence observée (956 instructions désassemblées) :
 Autrement dit : **`Step` collecte les demandes de chemin et les met en file**,
 il ne résout pas le chemin lui-même. Le champ `[rsi+0x28]` est le registre.
 
-> Le service de pathfinding est un objet à l'intérieur du `SystemPathfind`
-> (`0x218` octets, avec des `std::array` de 4 éléments construites à
-> `+0x58`, `+0x158`, `+0x1B8`). Le pointeur exact du `PathfindService` n'a pas
-> été identifié ; ne pas coder en dur un offset.
+> Le `PathfindService` est stocké dans `SystemPathfind` à **`+0x18`** : le
+> constructeur `0x1800F6170` y écrit `dep[0xC0]`. C'est un pointeur vers
+> l'objet de `0x388` octets décrit en §4.1. Les autres champs mappés sont
+> `[+0x10] = dep[0x00]`, `[+0x20] = dep[0x28]` (executor taskflow),
+> `[+0x28] = dep[0x18]` et `[+0x30] = dep[0xF0]`. Les `std::array` de 4
+> éléments sont à `+0x58`, `+0x158` et `+0x1B8` ; ne pas coder en dur un
+> offset sans revérifier la build.
 
 ### 5.4 `SystemPathing` et son sous-monde
 
@@ -571,21 +684,23 @@ ensuite `PositionComponent.Y`.
 | `PathStateComponent` | `0x7BDB80E5` | état du chemin (waypoints, index, statut) |
 | `DestinationComponent` | `0x2E6DBF31` | destination demandée |
 | `MovementIntentionComponent` | `0xFB2A2048` | intention de mouvement (vecteur, mode) |
-| `MovementComponent` | ? | paramètres de déplacement (vitesse, accélération) |
-| `FootprintComponent` | ? | empreinte au sol (rayon / forme) |
-| `CollisionComponent` | ? | forme de collision |
-| `CollisionFilterComponent` | ? | masque « qui collisionne qui » |
-| `BoundaryEdgeComponent` | ? | appartenance au bord de carte |
-| `HQPathComponent` | ? | chemin spécial QG (grande taille) |
-| `WaypointComponent` | ? | waypoint courant |
-| `LocalSteeringComponent` | ? | paramètres de steering local |
+| `MovementComponent` | `0x2819A1FA` | paramètres de déplacement (vitesse, accélération) |
+| `FootprintComponent` | `0x0BC75F94` | empreinte au sol (rayon / forme) |
+| `CollisionComponent` | `0x6F37CC7D` | forme de collision |
+| `CollisionFilterComponent` | `0xA6415C77` | masque « qui collisionne qui » |
+| `BoundaryEdgeComponent` | `0xF94A3904` | appartenance au bord de carte |
+| `AnchorComponent` | `0x93E140FA` | unité ancrée |
+| `HQPathComponent` | `0x9904F5A1` | chemin spécial QG (grande taille) |
+| `WaypointComponent` | `0x6A658B3C` | waypoint courant |
+| `LocalSteeringComponent` | `0x43AA0C09` | paramètres de steering local |
 | `CircumventPathRequestComponent` | ? | demande de contournement |
 | `UsingCircumventPathComponent` | ? | marqueur « contournement actif » |
-| `BypassSpatialHashComponent` | ? | exclut l'entité du hash spatial |
+| `BypassSpatialHashComponent` | `0xE4D83805` | exclut l'entité du hash spatial |
 | `BypassReclusteringComponent` | ? | exclut du reclustering |
 | `ClusterComponent` | `0x52AA3BF7` | cluster d'unités |
-| `SpatialClusterComponent` | ? | cluster spatial |
-| `VisibilityComponent` | ? | visibilité (FOW) |
+| `SpatialClusterComponent` | `0x9FE7D027` | cluster spatial |
+| `SystemCollision::CollidedComponent` | `0xB8122282` | résultat du tick de collision |
+| `VisibilityComponent` | `0x6E3D286D` | visibilité (FOW) |
 
 Les hashs manquants sont calculables : `FNV-1a 32` de
 `"struct Uncapped::<Nom>"`. Exemple vérifié :
@@ -598,11 +713,11 @@ def entt_hash(name):
     return h
 ```
 
-### 6.2 Hashs non résolus
+### 6.2 Hash de conteneur non identifié
 
-| Hash | Contexte | Hypothèse |
+| Hash | Contexte | Ce qu'on sait |
 |---:|---|---|
-| `0x87D08F8F` | `SystemPathfind::Step` | vue multi-composants (pas un nom de composant) |
+| `0x87D08F8F` | `SystemPathfind::Step` et 3 autres sites | **clé de `entt::dense_map`** (pool/context indexé par hash). Ce n'est **pas** un hash de composant : aucun nom `struct`/`class Uncapped::…` testé (FNV-1a et FNV-1) ne correspond. Le type indexé reste inconnu. |
 
 ### 6.3 Le cas `FootprintComponent` vs `UnitRadius`
 
@@ -706,13 +821,17 @@ modifier le pathfinding.
 | `CellShape` est un masque 4 bits nommé par coin ouvert | **prouvé** (enum + cohérence nom/valeur) |
 | `UpdateMapFrame` produit `CellShape`, `ConvexCorner`, `EdgeData` | **prouvé** (RTTI des lambdas) |
 | `PathfindService` prend `MapData` + `MapRaycaster` | **prouvé** (RTTI) |
-| Le pathfinding est un graphe de tangence, pas un A* de grille | **reconstruction** (très étayée) |
-| Le chemin est lissé (polyligne) | **reconstruction** |
+| Le pathfinding est un A\* sur un graphe de coins préconstruit | **prouvé** (solveur `0x180136F60`, relaxation `0x1801354D0`) |
+| Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales) | **prouvé** (copie `0x18013D3D0`) |
+| L'arête fait `0x28` octets ; coût en `+0x08`, seuils en `+0x10`/`+0x18` | **prouvé** (relaxation) |
+| L'index de chunks fait `0xC` octets | **prouvé** (recherche `0x18013C780`) |
+| `PathfindService` est à `SystemPathfind+0x18` | **prouvé** (constructeur `0x1800F6170`) |
+| Le chemin est une suite de waypoints de `0x18` octets | **prouvé** (copie `0x18009C960`) |
 | `MinObstacleWidth` = largeur du plus petit goulet | **inféré** (nom + usage) |
 | `EdgeObstacleMap` = booléen par arête | **inféré** (nom) |
 | `SystemPathfind::Step` met les requêtes en file | **prouvé** (décompilation) |
 | Ordre des 10 sous-systèmes | **prouvé** (constructeur) |
-| `0x87D08F8F` = vue multi-composants | **inféré** |
+| `0x87D08F8F` = clé de `entt::dense_map` | **prouvé** (mécanisme) ; type indexé **inconnu** |
 
 ---
 
@@ -737,6 +856,8 @@ modifier le pathfinding.
    avoir le même chemin 2D.
 10. **`MinObstacleWidth` peut être supérieur au diamètre visuel du couloir.**
     Toujours tester avec le rayon réel de l'unité la plus grosse.
+11. **Le graphe est en `Fixed` Q32.32**, pas en `float`. Un nœud fait `0x30`
+    octets, une arête `0x28` : lire un `Vec2` comme 8 octets décale tout.
 
 Voir [05_collisions.md](05_collisions.md) pour la résolution des contacts,
 et [08_echecs_et_pieges.md](08_echecs_et_pieges.md) pour les pièges de

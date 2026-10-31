@@ -679,7 +679,7 @@ dans le code natif (`mov edx, <hash>`).
 | `BypassSpatialHashComponent` | `0xE4D83805` |
 | `AreaModifierComponent` | `0x6AB9A5A9` |
 | `AttackSurroundComponent` | `0xC4B5443F` |
-| `0x87D08F8F` | **non résolu** (probable vue multi-composants) |
+| `0x87D08F8F` | **clé de `entt::dense_map`** (pool/context par hash) ; type indexé inconnu |
 
 ---
 

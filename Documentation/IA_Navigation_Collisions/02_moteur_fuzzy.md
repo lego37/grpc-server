@@ -17,10 +17,13 @@ chiffrée : ensembles flous, règles, opérateurs, sorties crisp, arbitrage.
   `FuzzyLogicAI::SystemFuzzyInput` (`0x18007EED0`) puis
   `SystemDefuzzify` (`0x18007C0E0`).
 
-**Niveau** : structure **prouvée** (assets + schémas + code managé). Sémantique
-numérique exacte (forme de l'appartenance, ordre de pliage des opérateurs,
-arbitrage final) **inférée** : les corps IL sont des stubs et les fonctions
-natives sont strippées. Chaque inférence est signalée.
+**Niveau** : structure **prouvée** (assets + schémas + code managé), y compris
+la liste des champs de `FuzzySet` et les valeurs des enums `OperatorMode` et
+`Arithmetic`. Sémantique numérique exacte (forme de l'appartenance, ordre de
+pliage des opérateurs, arbitrage final) **inférée** : les corps IL sont des
+stubs, les fonctions natives sont strippées et le corps de
+`CalculatePertinence` n'a pas été localisé (§2.2, §9). Chaque inférence est
+signalée.
 
 ---
 
@@ -70,6 +73,20 @@ Un `FuzzySet` **ne porte pas** la variable à laquelle il s'applique : c'est la
 règle qui associe `Input` + `SetId`. Un même set (`FundPrimary_Low` par
 exemple) est réutilisé par plusieurs règles.
 
+Le schéma flatbuffer `FuzzySet`
+(`DiffableCs/RGame.Generated/Uncapped/Flatbuffers/FuzzySet.cs`) confirme
+exactement cinq champs sérialisés :
+
+```csharp
+public struct FuzzySet {          // table flatbuffer
+    public FuzzySetId FuzzySetId; // +0
+    public float A, B, C, D;      // +1..+4
+}
+```
+
+`Visual` (`AnimationCurve`) est un champ d'éditeur : il n'est pas sérialisé
+dans le flatbuffer et n'a aucun effet en build.
+
 ### 2.2 Appartenance (inféré, très fortement étayé)
 
 `FuzzySet.CalculatePertinence(float)` n'a pas de corps IL exploitable, mais la
@@ -102,6 +119,24 @@ Deux conséquences pratiques :
    minerai, `FundPrimary_Low` vaut 1 et `FundPrimary_Medium` vaut 0,33.
 2. **Les singletons servent de tests booléens.** `SetId: 82` (`Zero`) sur
    `HQFuzzyInput.FinishedTechCount` signifie « tech count == 0 ».
+
+**Statut de la preuve** : la formule ci-dessus est une **inférence**, pas une
+décompilation. Le corps de `CalculatePertinence` n'a pas été localisé :
+
+- `fuzzylogicai.dll` ne contient **aucun** RTTI de classe floue (seulement
+  `.?AVWorld@FuzzyLogicAI@Uncapped@@`) et n'exporte que **7** fonctions
+  (`AICreateWorld`, `AIDestroy`, `AIDestroyWorld`, `AIInit`,
+  `AISetLogCallBack`, `AISetLogFlags`, `AIStep`) ;
+- un scan de toutes les fonctions décrites par `.pdata` (Capstone) dans
+  `fuzzylogicai.dll`, `aiprogram.dll` et `Simulation.dll`, filtré sur
+  « au moins 2 `divss`, 2 `subss`, 2 `comiss`/`ucomiss`, aucune conversion
+  `cvtsi2ss` », ne renvoie **aucun candidat** ;
+- aucune chaîne `Pertinence`, `FuzzySet` ou `Membership` dans
+  `fuzzylogicai.dll`.
+
+Conclusion : la forme trapézoïdale est cohérente avec les données et les noms
+des champs, mais elle reste à confirmer par exécution ou par instrumentation de
+`SystemFuzzyInput`.
 
 ### 2.3 Où sont les valeurs
 
@@ -234,6 +269,10 @@ ScriptableObject
 public enum OperatorMode { Default = 0, And = 1, Or = 2, Or_Post = 3, And_Post = 4 }
 ```
 
+Les cinq valeurs sont **prouvées** par le schéma flatbuffer
+(`Flatbuffers/OperatorMode.cs`) ; seule la sémantique de pliage ci-dessous est
+inférée.
+
 Distribution réelle sur les 242 assets (486 entrées de règle) :
 
 | Valeur | Occurrences | HQ | Tactique | Unité | Aptitude |
@@ -357,6 +396,9 @@ dans l'enum mais restent définis dans l'asset — ne pas les réutiliser.
 ```csharp
 public enum Arithmetic { Addition=0, Subtraction=1, Multiplication=2, Division=3, Min=4, Max=5 }
 ```
+
+Les six valeurs sont **prouvées** par le schéma flatbuffer
+(`Flatbuffers/Arithmetic.cs`).
 
 Distribution retail : `Addition` 284, `Subtraction` 14, `Multiplication` 8,
 `Min` 0, `Max` 8, `Division` 0.
@@ -507,12 +549,18 @@ Ce qui est **certain** par les noms et les assets :
 
 | Question | État | Piste |
 |---|---|---|
-| Formule exacte de `CalculatePertinence` | inférée (trapèze) | décompiler le corps natif appelé par `SystemFuzzyInput` |
+| Formule exacte de `CalculatePertinence` | **non localisée** ; trapèze **inféré** | corps absent des 3 DLL au motif attendu ; instrumenter `SystemFuzzyInput` ou retrouver un appel indirect |
+| Localisation du moteur flou | `fuzzylogicai.dll` = 7 exports, aucun RTTI de classe floue (seul `World@FuzzyLogicAI@Uncapped`) | le calcul est peut-être inliné dans `aiprogram.dll` |
+| Valeurs de `OperatorMode` / `Arithmetic` | **prouvées** (schémas flatbuffers) | — |
 | Ordre exact du pliage `OperatorMode` | inféré (gauche→droite) | poser une règle à 2 entrées `Or`/`And` et observer la sortie debug |
 | Sens de `_Post` | inconnu | 3 occurrences seulement, toutes à une entrée |
 | Précédence `Weight`/`CustomWeight` | prouvée par les données | reste à confirmer par exécution |
 | Seuil de sélection des sorties mutuellement exclusives | inféré (argmax) | `SystemIssueCommand` |
-| Rôle de `Visual` (AnimationCurve) | éditeur uniquement | non sérialisé dans le flatbuffer `FuzzyRule` |
+| Rôle de `Visual` (AnimationCurve) | éditeur uniquement | non sérialisé dans le flatbuffer `FuzzySet` |
+
+La DLL `fuzzylogicai.dll` contient un chemin PDB
+(`E:\plastic\RGame_2\game\fuzzylogicai\libs\release\fuzzylogicai.pdb`) mais le
+PDB n'est **pas livré** : il ne peut pas servir de source de symboles.
 
 Voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) et
 [09_etat_et_limites.md](09_etat_et_limites.md).

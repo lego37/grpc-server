@@ -19,16 +19,16 @@ résolus avant l'écriture des positions.
   `EntityBoundaryCollisionEvent`, `EntityAnchoredCollisionEvent` ;
 - noms de composants `entt::internal::stripped_type_name<struct Uncapped::…>`
   (hash FNV-1a vérifiés, voir §4) ;
-- décompilation de `SystemCollision::Step` (`0x180175890`), de son constructeur
-  (`0x18016CF50`) et des trois corps de tâches (`0x18016DF80`, `0x18016EE20`,
-  `0x1801702D0`).
+- décompilation de `SystemCollision::Step` (wrapper `0x180175890`, corps réel
+  `0x180174180`), de son constructeur (`0x18016CF50`) et des trois corps de
+  tâches (`0x18016DF80`, `0x18016EE20`, `0x1801702D0`).
 
-**Niveau global** : la **décomposition en tâches**, les **types de composants**
-et les **trois familles d'événements** sont **prouvés**. La sémantique exacte
-des champs de `CollisionComponent` / `FootprintComponent` et la formule de
-résolution (impulsion, projection, pénétration) sont **inférées** : les
-structures natives n'ont pas de pendant managé et aucun symbole ne nomme les
-champs.
+**Niveau global** : la **décomposition en tâches**, les **types de composants**,
+les **tailles de `CollidedComponent` / `CollisionComponent`** et les **trois
+familles d'événements** sont **prouvés**. La sémantique exacte des champs de
+`CollisionComponent` / `FootprintComponent` et la formule de résolution
+(impulsion, projection, pénétration) sont **inférées** : les structures natives
+n'ont pas de pendant managé et aucun symbole ne nomme les champs.
 
 ---
 
@@ -102,35 +102,47 @@ dans les noms de collecteurs (mais `SystemBroadphase` existe bien, lui).
 | Taille allouée | `0x1658` | `mov ecx, 0x1658` avant `0x18016CF50` |
 | Constructeur | `0x18016CF50` | site d'allocation |
 | Vtable (`COL+8`) | `0x1803932D8` | slot 0 = `0x180173CE0`, slot 1 = `0x180175890` |
-| `Step` | `0x180175890` | `vtable[1]` |
+| `Step` (vtable[1]) | `0x180175890` | **wrapper de `0x73` octets** ; corps réel `0x180174180` |
 | Second virtuel | `0x180174170` | `vtable[2]`, quelques octets |
 
 `0x1658` octets = **5 720** : c'est de loin le plus gros système du sous-monde
 physique (le suivant, `SystemPositionUpdate`, fait `0xB0`). Il embarque ses
 propres buffers de tâches, ses listes de contacts et son état de synchronisation.
 
-### 3.2 `Step` : construire, lancer, attendre
+### 3.2 `Step` : wrapper, corps réel, attente
 
-Le corps de `Step` est **très court** (une trentaine d'instructions hors
-utilitaires). Séquence observée :
+Attention : `0x180175890` n'est **pas** le corps du tick. C'est un wrapper de
+`0x73` octets qui :
+
+1. copie la dépendance monde dans `[rcx+0x88]` ;
+2. appelle le **corps réel** `0x180174180` (426 instructions), qui effectue
+   la préparation du tick et manipule les storages de collision
+   (`CollidedComponent`, `BoundaryEdgeComponent`) ;
+3. appelle `0x180174820` (finalisation de la préparation) ;
+4. soumet le graphe de tâches (`0x180291B10`) après avoir remis le drapeau
+   `[rbx+0x40]` à 0 ;
+5. appelle `0x180175220` (parcours de la vue `CollisionComponent` +
+   `CollidedComponent`), puis `0x1801755D0` et `0x180175040` (helpers de
+   contacts) ;
+6. attend la fin des tâches.
 
 ```asm
-; 0x180175890
+; 0x180175890 — wrapper
 mov  rax, [rdx]          ; dépendance monde
 mov  [rcx+0x88], rax
-call 0x180174180         ; (A) helper de préparation
-call 0x180174820         ; (B) helper de préparation
+call 0x180174180         ; corps réel du Step
+call 0x180174820
 mov  rcx, [rbx+0x18]     ; exécuteur de tâches
 lea  rdx, [rbx+0x48]     ; graphe de tâches
 mov  byte [rbx+0x40], 0  ; flag « travail en cours »
-call 0x180291B10         ; (C) soumission du graphe
-call 0x180175220         ; (D) helper de préparation
-call 0x1801755D0         ; (E) helper de préparation
-call 0x180175040         ; (F) helper de préparation
+call 0x180291B10         ; soumission du graphe
+call 0x180175220         ; vue Collision + Collided
+call 0x1801755D0
+call 0x180175040
 ; boucle d'attente
 0x1801758E0:
     mov  rcx, [rbx+0x18]
-    call 0x180291C00     ; (G) teste/avance l'exécuteur
+    call 0x180291C00     ; teste/avance l'exécuteur
     test al, al
     jne  0x1801758E0
     cmp  byte [rbx+0x40], al
@@ -141,10 +153,14 @@ call 0x180175040         ; (F) helper de préparation
 ret
 ```
 
-Les rôles exacts de (A), (B), (D), (E), (F) ne sont **pas** établis
-individuellement : ce sont les helpers qui construisent les payloads et les
-`std::function` des trois tâches. Ce qui est prouvé, c'est la structure
-globale : **préparation → soumission du graphe → attente active**.
+| Appel | Rôle | Niveau |
+|---|---|---|
+| `0x180174180` | corps réel du tick : préparation, accès aux storages de collision | **prouvé** (taille, hashs `0xB8122282` / `0xF94A3904`) |
+| `0x180174820` | finalisation de la préparation | inféré |
+| `0x180291B10` | soumission du graphe de tâches | **prouvé** (appel + attente qui suit) |
+| `0x180175220` | itère la vue `CollisionComponent` + `CollidedComponent` | **prouvé** (hashs `0x6F37CC7D` / `0xB8122282`) |
+| `0x1801755D0` | helper de contacts | non établi |
+| `0x180175040` | helper de contacts | non établi |
 
 Lecture :
 
@@ -229,23 +245,45 @@ est `Uncapped::SystemCollision::CollidedComponent`, et c'est ce nom complet qui
 entre dans le hash. Un hash calculé sur `Uncapped::CollidedComponent` ne
 correspond à rien.
 
-### 4.2 Ce que l'on sait des champs
+### 4.2 Layouts prouvés
 
 Aucun de ces composants n'a de pendant managé (`DiffableCs` ne contient que
-`MapFrame` côté collision). Les tailles et les champs ne sont donc pas
-documentés par le code C# ; ils le sont seulement par l'usage qu'en fait le
-binaire.
+`MapFrame` côté collision). Les tailles et offsets ci-dessous viennent de la
+décompilation des accesseurs et des `emplace`.
 
-Ce qui est **observé** :
+**`SystemCollision::CollidedComponent` — `0x10` octets**
 
-- `CollisionComponent` est lu par `SystemCollision` **et** par
-  `SystemLocalSteering` / `SystemPositionUpdate` : il contient au minimum une
-  forme et probablement un état « en contact ».
-- `FootprintComponent` est le seul composant dont le nom indique clairement un
-  rayon ; il est consulté par le filtre, le clustering et le steering.
-- `CollidedComponent` est **écrit** par la tâche de contacts et **lu** par les
-  systèmes suivants (steering, position) : c'est le canal de communication
-  intra-tick.
+```c
+struct CollidedComponent {   // 0x10
+    uint16_t a;       // +0x00
+    uint16_t b;       // +0x02
+    uint16_t c;       // +0x04
+    uint16_t pad;     // +0x06
+    uint64_t d;       // +0x08
+};
+```
+
+Deux `emplace` coexistent : `0x18016C4F0` (construit à partir de trois `u16`
+lus chez les voisins) et `0x18016C5A0` (met tout à zéro). Le storage est créé
+**paresseusement** par `0x18016A7D0`, qui alloue `0xB8` octets ; `0x18016A6B0`
+est l'équivalent pour `BoundaryEdgeComponent`, et `0x18016A8F0` teste la
+validité d'une entité (`registry.valid`). La sémantique des champs `a/b/c/d`
+reste **inconnue** (identifiants ? compteurs ? le `qword` suggère une paire de
+`u32` ou un horodatage).
+
+**`CollisionComponent` — `0x38` octets**
+
+| Offset | Contenu | Niveau |
+|---:|---|---|
+| `+0x20` | booléen (état) | **prouvé** (lecture) |
+| autres | inconnus | — |
+
+La vue construite en `0x180175220` itère `CollisionComponent`
+(`0x6F37CC7D`) puis `CollidedComponent` (`0xB8122282`) ; c'est le canal de
+communication intra-tick entre la tâche de contacts et les systèmes suivants.
+
+**`FootprintComponent`** — taille non établie ; seul le rôle (rayon) est
+inféré, voir §4.3.
 
 Ce qui est **inféré** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
@@ -272,8 +310,17 @@ footprint explicitement.
 | `EntityAnchoredCollisionEvent` | une entité touche une entité ancrée | inconnu |
 
 Preuve : les trois `entt::dispatcher::pool_handler<…>` sont instanciés dans le
-binaire. Le **nom** et l'**existence** sont prouvés ; le **contenu** (champs du
-payload) ne l'est pas.
+binaire à partir de `0x1803DCFF0`. Le **nom** et l'**existence** sont prouvés ;
+le **contenu** (champs du payload) ne l'est pas.
+
+Faits supplémentaires :
+
+- un gestionnaire explicitement lié à `BoundaryEdgeComponent` est identifié en
+  `0x180151030` ;
+- les contacts collectés sont stockés dans une file à
+  `SystemCollision+0x1630`, avec des éléments de `0x18` octets. C'est la
+  matière première des événements, mais le mapping contact → payload n'est pas
+  établi.
 
 Précautions :
 
@@ -448,8 +495,9 @@ C'est ainsi que `0x18016DF80` / `0x18016EE20` / `0x1801702D0` ont été trouvés
 2. À l'initialisation, l'entité doit recevoir :
    `PositionComponent`, `VelocityComponent`, `FootprintComponent`,
    `CollisionComponent`, `CollisionFilterComponent`.
-3. Laisser `SystemEntityInitialization` créer `CollidedComponent` (ne pas
-   l'ajouter à la main : il est réinitialisé chaque tick).
+3. Laisser `SystemCollision` créer le storage de `CollidedComponent` à la
+   demande (`0x18016A7D0`, allocation `0xB8`) ; ne pas l'ajouter à la main, il
+   est réinitialisé chaque tick.
 4. Tester : deux unités envoyées l'une contre l'autre doivent se contourner,
    pas se superposer.
 
@@ -486,14 +534,17 @@ C'est ainsi que `0x18016DF80` / `0x18016EE20` / `0x1801702D0` ont été trouvés
 | Affirmation | Niveau |
 |---|---|
 | `SystemCollision` fait `0x1658` octets | **prouvé** (site d'allocation) |
+| `Step` = wrapper `0x180175890` ; corps réel `0x180174180` | **prouvé** (décompilation) |
 | `Step` construit trois tâches puis attend | **prouvé** (décompilation + vtables de lambdas) |
 | Trois tâches : densité, contacts d'entités, contacts spéciaux | **prouvé** (noms RTTI + corps) |
+| `CollidedComponent` fait `0x10` octets (3 `u16` + `pad` + `qword`) | **prouvé** (`emplace` `0x18016C4F0`) |
+| `CollisionComponent` fait `0x38` octets, booléen en `+0x20` | **prouvé** (stride du storage + lecture) |
 | `CollidedComponent` est écrit par la tâche de contacts | **prouvé** (accès storage `0xB8122282`) |
 | Collision 2D par cercles | **inféré** (aucun symbole de capsule/polygone ; `FCircle` présent) |
 | Résolution par steering, pas par impulsion | **inféré** (aucun symbole de solveur ; ordre des systèmes) |
 | Trois événements de collision | **prouvé** (RTTI `pool_handler`) |
 | Contenu des événements | **inconnu** |
-| Champs de `CollisionComponent` / `FootprintComponent` | **inconnus** |
+| Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **inconnus** (seules la taille et la présence du booléen sont établies) |
 | Exécution parallèle | **inféré** (exécuteur + compteur) |
 
 ---

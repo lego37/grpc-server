@@ -316,7 +316,7 @@ L'inventaire complet des valeurs est dans
 | Tentative | Résultat | Pourquoi |
 |---|---|---|
 | Lire les corps IL de `RGame.dll` exporté | **stubs** (`{ }`) | IL2CPP : le code réel est dans `GameAssembly.dll` |
-| Chercher des symboles `A*`, `Dijkstra`, `NavMesh` | aucun | binaire strippé + algorithmes non nommés |
+| Chercher des symboles `A*`, `Dijkstra`, `NavMesh` | aucun | binaire strippé ; l'A\* a été identifié par sa **structure** (`g+h`, tas min) en `0x180136F60` |
 | Lire les chaînes `Pathfinding`, `ResultingPath`, `TangentVisibility` | présentes, **sans xref** | debug compilé hors build |
 | Chercher un `lea` vers `COL` | 0 résultat | il faut viser `COL + 8` (vtable) |
 | Chercher un `qword` absolu `0x1803911B8` dans le fichier | 0 résultat | les adresses sont RIP-relatives, pas absolues |
