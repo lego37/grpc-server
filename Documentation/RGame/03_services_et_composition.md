@@ -23,8 +23,8 @@ RGameSingleton  (composition root)
   │    ├─ ProvingGroundsRuntime
   │    ├─ NewPlayerDailyRewardsRuntime
   │    └─ SocialLinkRewardRuntime
-  ├─ IGameDependenciesProvider       (97 propriétés)
-  ├─ IMenuDependenciesProvider       (64 propriétés)
+  ├─ IGameDependenciesProvider       (48 propriétés)
+  ├─ IMenuDependenciesProvider       (31 propriétés)
   ├─ SignalRouter
   ├─ managers de jeu (Map, Unit, AI, Camera, Input, Audio…)
   └─ contrôleurs UI (Menu, Game, PostGame, Popup, Dialog…)
@@ -61,8 +61,14 @@ services de session.
 | `InitAsAI(PlayerGameHandle, IStaticGameDataProvider, Simulation, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, Cosmetics, uint)` | initialise les services pour un client IA |
 | `HandleApplicationQuit()` | ferme les connexions et nettoie |
 
-**Prouvé** : les signatures et les propriétés. **Inféré** : l'ordre interne
-d'initialisation des runtimes (saison, proving grounds, récompenses).
+**Prouvé** : les signatures et les propriétés. Le début de l'ordre interne de
+`Init` est visible dans `GameAssembly.dll` (`ServiceManager.Init`, RVA
+`0x3E57470`) : construction puis `FrontServerIntegration.Init`,
+`GameServerIntegration.Init`, lecture de tables (`StaticTables.GetElement`),
+`SeasonRuntime.CacheChestItemDropInfo`, puis `ProvingGroundsRuntime.Init`.
+**Non prouvé** : la construction et l'initialisation des autres runtimes
+(`NewPlayerDailyRewardsRuntime`, `SocialLinkRewardRuntime`, `AccountService`) ne
+sont pas toutes identifiables par leurs seuls appels directs.
 
 ---
 
@@ -145,9 +151,14 @@ opérations dans `ProcessUpdate`, les corps IL n'étant pas disponibles.
 
 ## 4. `FrontServerIntegration`
 
-`FrontServerIntegration` est le plus gros service : **156 méthodes publiques**.
+`FrontServerIntegration` est le plus gros service : **155 méthodes métier**
+(181 méthodes publiques si l'on compte les 26 accesseurs `get_`/`set_` générés).
 Il couvre le login, le matchmaking, le lobby, la progression, l'inventaire, la
 télémétrie et le debug.
+
+> **Correction (31/10/2026)** : la valeur « 156 méthodes publiques » annoncée
+> précédemment était fausse. Le comptage source donne 181 déclarations
+> publiques, dont 26 accesseurs ; les 155 restantes sont les méthodes métier.
 
 ### 4.1 Catégories
 
@@ -182,8 +193,8 @@ télémétrie et le debug.
 
 ## 5. `GameServerIntegration`
 
-`GameServerIntegration` gère la connexion à une partie : **48 méthodes
-publiques**.
+`GameServerIntegration` gère la connexion à une partie : **47 méthodes métier**
+(52 méthodes publiques avec les 5 accesseurs générés).
 
 ### 5.1 Constantes
 
@@ -239,25 +250,36 @@ parallèle, ajoutés au replay.
 
 ### 6.1 `IGameDependenciesProvider`
 
-**97 propriétés** exposées par `RGameSingleton`. Elles couvrent :
+**48 propriétés** exposées par `RGameSingleton`. Exemples par domaine :
 
-- UI : `CanvasUIRoot`, `UIMenuController`, `UIGameController`,
-  `UIPostGameController`, `NavigationStack`, `UIPoolManager`.
-- Jeu : `PlayerGameInstance`, `Simulation`, `UnitManager`, `MapManager`,
-  `CameraController`, `PlayerInputHandler`, `AIManager`, `CommandPanel`.
-- Données : `GlobalConfig`, `ClientGlobalConfig`, `StaticGameData`,
-  `GameSettingsController`, `DeckSelector`, `LocalDeckStorage`, `Cosmetics`.
-- Plateforme : `SteamManager`, `AudioManager`, `MusicManager`,
-  `AnnouncerManager`, `TelemetryDataProvider`, `CrashReporter`.
-- Debug : `Terminal`, `MockDataProvider`, `ProfilerTimings`.
+- UI : `CanvasUIRoot`, `GameUIRoot`, `PointerChecker`.
+- Jeu : `Simulation`, `UnitManager`, `UnitSelector`, `MapManager`, `MapSystem`,
+  `FogOfWarManager`, `MinimapManager`, `CameraController`,
+  `PlayerInputHandler`, `AIManager`.
+- Données et session : `GlobalConfig`, `ClientGlobalConfig`, `Cosmetics`,
+  `ServiceManager`, `Replay`, `SignalRouter`, `Scheduler`.
+- Plateforme et rendu : `AudioManager`, `MusicManager`, `AnnouncerManager`,
+  `CrashReporter`, `VisualEffectManager`, `VisualEffectPool`.
+
+> **Correction (31/10/2026)** : l'interface compte **48 propriétés**, pas 97.
+> Les listes précédentes citaient en outre des propriétés absentes de
+> l'interface (`UIMenuController`, `UIGameController`, `UIPostGameController`,
+> `NavigationStack`, `UIPoolManager`, `PlayerGameInstance`, `CommandPanel`,
+> `StaticGameData`, `GameSettingsController`, `DeckSelector`,
+> `LocalDeckStorage`, `SteamManager`, `TelemetryDataProvider`, `Terminal`,
+> `MockDataProvider`, `ProfilerTimings`). Elles ont été retirées : ces objets
+> sont exposés ailleurs (`IMenuDependenciesProvider`, contrôleurs, services).
 
 ### 6.2 `IMenuDependenciesProvider`
 
-**64 propriétés** destinées aux écrans de menu. Elles excluent les objets de
+**31 propriétés** destinées aux écrans de menu. Elles excluent les objets de
 partie qui n'ont pas de sens hors simulation (`Simulation`, `UnitManager`,
 `CommandPanel`) et ajoutent les objets de navigation
 (`IMenuFlowController`, `IMenuSceneManager`, `NavigationStack`,
-`FeatureToggles`).
+`FeatureToggles`), ainsi que `IGameSettingController`, `IStaticGameDataProvider`,
+`DeckSelector`, `LocalDeckStorage`, `SteamManager` et `MockDataProvider`.
+
+> **Correction (31/10/2026)** : l'interface compte **31 propriétés**, pas 64.
 
 ### 6.3 Injection
 

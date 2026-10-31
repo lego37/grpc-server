@@ -218,8 +218,19 @@ filtres dans une sélection.
 
 `CameraController` est un `FSMState`-porteur : il gère les modes de caméra
 (menu, jeu, spectateur, replay), le zoom, le déplacement, le verrouillage sur
-une unité et les cinématiques. Il implémente `ICameraServiceProvider` et
-`ICameraControllerModifier`.
+une unité et les cinématiques. Il implémente `IPlayerInputSubscriber`,
+`ICameraServiceProvider`, `IController<AudioListenerControlContext>`,
+`IController<UICameraTargetControlContext>`, `IInjectGameDependencies`,
+`IInjectMenuDependencies` et `ICreateHandler`.
+
+Il **n'implémente pas** `ICameraControllerModifier` : il détient un champ
+`ICameraControllerModifier _cameraModifier` (`0xA8`). C'est `VariableRegister`
+qui implémente cette interface et fournit les multiplicateurs de vitesse de
+défilement (`ScrollSpeedMul`, `ScrollMousePanSpeedMul`).
+
+> **Correction (31/10/2026)** : la fiche affirmait à tort que
+> `CameraController` implémentait `ICameraControllerModifier`. La source montre
+> une composition, pas une implémentation.
 
 ### 4.2 `PlayerInputHandler`
 
@@ -266,14 +277,29 @@ Elles sont sérialisées en `InputAction` protobuf et envoyées à la simulation
 ### 5.1 `MapManager`
 
 `MapManager` charge la carte (`MapMeta`, `MapConfig`), instancie le terrain,
-les props et les points de départ. Il expose `InitMap`, `LoadCoroutine` et
-l'état de chargement. Il est utilisé par `RGameLoadingGameState`.
+les props et les points de départ. Son API publique est `Init`,
+`Load(AssetReference, Action)`, `IsTrackingLoadedMap`, `CurrentMap`,
+`IsLoading` et le champ `OnLoadMapStarted`. Les coroutines `InitMap` et
+`LoadCoroutine` sont **privées** ; elles sont lancées par `Load`.
+
+> **Correction (31/10/2026)** : `InitMap` et `LoadCoroutine` étaient présentées
+> comme l'API publique. La source les déclare `private` ; l'entrée publique est
+> `Load`.
+
+`MapManager` est utilisé par `RGameLoadingGameState`.
 
 ### 5.2 `FogOfWarManager`
 
 `FogOfWarManager` gère le brouillard de guerre côté présentation :
-visibilité par alliance, révélation, spectateur. Il s'appuie sur
-`VolumetricWarFogRuntime` et sur les labels de simulation.
+visibilité par alliance, révélation, spectateur. Il détient deux chemins de
+rendu : `FogOfWarOverlayPass _overlayFog` (`0x98`) et
+`VolumetricFogOfWar _volumetricFog` (`0xA0`), sélectionnés par
+`_useOverlayFog` / `_useVolumetricFog`. Le calcul de visibilité passe par
+`VisibilityRendererCompute _renderer` (`0x70`) et un `ComputeShader`.
+
+> **Correction (31/10/2026)** : la fiche citait `VolumetricWarFogRuntime`, qui
+> n'existe pas dans ce type. Le champ réel est `VolumetricFogOfWar` ; l'overlay
+> et le renderer de visibilité sont deux composants distincts.
 
 ### 5.3 `MinimapRenderer` / `MinimapManager`
 
@@ -348,9 +374,14 @@ des données statiques chargées depuis `AIProfileTable`.
 
 ### 6.4 `AIFuzzyTuning` et `fuzzylogicai.dll`
 
-`AIFuzzyTuning` expose les paramètres flous utilisés par l'IA
-(`FuzzyLogicAI.Debug` compte 14 fichiers). La DLL `fuzzylogicai.dll` fournit
-les primitives ; `aiprogram.dll` les consomme.
+`AIFuzzyTuning` expose les paramètres flous utilisés par l'IA. Les helpers de
+debug sont dans `RGame/Uncapped/FuzzyLogicAI/Debug` (14 fichiers `.cs`,
+namespace `Uncapped.FuzzyLogicAI.Debug`). La DLL `fuzzylogicai.dll` fournit les
+primitives ; `aiprogram.dll` les consomme.
+
+> **Précision (31/10/2026)** : la notation `FuzzyLogicAI.Debug` désigne le
+> namespace et le sous-dossier `Debug` ; le chemin source exact est
+> `RGame/Uncapped/FuzzyLogicAI/Debug`, qui contient bien 14 fichiers.
 
 ---
 

@@ -123,9 +123,32 @@ public class UnitType : IntegerElement<UnitType, UnitTable> { ... }
 tables et dans le protobuf. `IntegerElement<TElement, TTable>` porte l'id et
 le lien vers sa table.
 
-**Prouvé** : `StaticTables`, `IntegerElement`, `IntKey`. **Inféré** : l'ordre
-de chargement exact des 50 tables (probablement piloté par
-`RGameRequiredTables` et `RGameInit.Start`).
+### 2.3 Ordre et points d'appel
+
+**Prouvé** dans `GameAssembly.dll` :
+
+- `RGameInit.Start` (`RGameInit+<Start>d__20.MoveNext`, RVA `0x3DFE460`)
+  journalise `Start Load Asset Tables`, appelle
+  `AsyncAssetTables.LoadTableInBackground` (`0x1381620`), puis
+  `RGameRequiredTables.LoadAllPreMenuTable` (`0x3E19CD0`) et
+  `RGameRequiredTables.LoadAll` (`0x3E1A340`), puis attend l'ensemble avec
+  `Task.WhenAll` avant de poursuivre sur l'initialisation de la localisation.
+- `LoadAllPreMenuTable` charge **12 tables** avant le menu :
+  `PlayerInputActionTable`, `InputActionPanelMappingTable`,
+  `OptionSettingTable`, `CursorTable`, `UIButtonAudioTable`,
+  `UIContainerAudioTable`, `UIDragAndDropAudioTable`,
+  `UIAnimatorAudioTable`, `PlaySoundNodeAudioTable`, `UIPrefabTable`,
+  `MenuUIStateTable`, `IngameMusicTrackTable`.
+- `LoadAll` parcourt les **50** `AssetReferenceT<>` de
+  `RGameRequiredTables`.
+- `LoadInBackground` (`0x3E19C60`) délègue à
+  `AsyncAssetTables.LoadTableInBackground`.
+
+> **Correction (31/10/2026)** : la fiche indiquait que l'ordre était
+> « probablement piloté par `RGameRequiredTables` et `RGameInit.Start` ». Les
+> deux appels sont maintenant prouvés dans `RGameInit.Start`; il n'y a plus
+> lieu de parler d'ordre probable. La liste exacte des 12 tables pré-menu et
+> les deux entrées `LoadAllPreMenuTable` / `LoadAll` sont documentées ci-dessus.
 
 ---
 
@@ -178,7 +201,8 @@ de `BuildStaticGameConfig` et `BuildDynamicGameData` (voir
 
 ### 4.1 `GlobalConfigDefinition`
 
-`ScriptableObject` de **88 membres** qui porte les règles de gameplay :
+`ScriptableObject` de **43 champs sérialisés** (chacun doté d'un accesseur
+généré, soit 86 membres déclarés). Il porte les règles de gameplay :
 
 - deck (`DeckConfiguration`),
 - types d'unités clés (`_workerUnitType`, `_hqUnitType`,
@@ -196,7 +220,8 @@ de `BuildStaticGameConfig` et `BuildDynamicGameData` (voir
 
 ### 4.2 `ClientGlobalConfigDefinition`
 
-`ScriptableObject` de **59 membres** qui porte la présentation côté client :
+`ScriptableObject` de **55 champs** (dont 2 champs privés sérialisés exposés par
+des accesseurs) qui porte la présentation côté client :
 
 - couleurs d'armée (`AllArmyColors`),
 - barres de progression (`ProgressBarConfig`),
@@ -215,6 +240,11 @@ de `BuildStaticGameConfig` et `BuildDynamicGameData` (voir
 
 **Prouvé** : les champs et leurs offsets. **Inféré** : quels champs sont
 réellement lus par la simulation et lesquels ne servent qu'à l'UI.
+
+> **Correction (31/10/2026)** : les valeurs « 88 membres » et « 59 membres »
+> étaient fausses. `GlobalConfigDefinition` contient 43 champs sérialisés et
+> 43 accesseurs générés ; `ClientGlobalConfigDefinition` contient 55 champs,
+> dont 2 exposés par des accesseurs.
 
 ---
 

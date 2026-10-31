@@ -23,7 +23,7 @@ dans [`../ui_menus/README.md`](../ui_menus/README.md). Cette fiche décrit la
 | `*VM` | 154 |
 | `*Model` | 116 |
 | `*Controller` | 12 |
-| `*Accessor` | 16 |
+| `*Accessor` | 18 |
 | ViewModels (`: ViewModel`) dans tout `RGame` | 163 |
 | Fichiers `Uncapped.UI.Signals` | 10 |
 
@@ -110,7 +110,7 @@ configurer un écran dans l'éditeur sans code.
 
 ### 2.5 Accesseurs
 
-Les `*Accessor` (16 fichiers) sont des composants qui exposent une instance
+Les `*Accessor` (18 fichiers) sont des composants qui exposent une instance
 d'UI à un autre objet :
 
 - `CommandPanelAccessor` : accès au `CommandPanel` ;
@@ -118,6 +118,9 @@ d'UI à un autre objet :
 - `DeckRecommendationButtonAccessor` : accès à un bouton ;
 - `UIObjectInstanceAccessorComponent<T>` : base générique, s'abonne à
   `UIObjectRequestSignal<T>` et expose `_instance`.
+
+> **Correction (31/10/2026)** : le dossier contient 18 fichiers dont le nom
+> contient `Accessor`, pas 16.
 
 ---
 
@@ -188,7 +191,8 @@ Champs :
 
 ### 3.3 `UIPostGameController`
 
-`UIPostGameController` est une FSM à 7 états :
+`UIPostGameController` est une FSM à **6 états concrets**, tous dérivés d'une
+base abstraite `BasePostGameFSMState` (elle-même `FSMState<UIPostGameController>`) :
 
 | État | Rôle |
 |---|---|
@@ -198,7 +202,13 @@ Champs :
 | `BattlepassState` | progression du battle pass |
 | `RankPromotionState` | promotion de rang |
 | `AdditionalRewardsState` | récompenses supplémentaires |
-| `BasePostGameFSMState` | base abstraite |
+
+`BasePostGameFSMState` n'est pas un septième état : elle porte
+`_nextScreen`, l'abonnement à `UIPostGameFlowSignal` et les transitions
+communes.
+
+> **Correction (31/10/2026)** : la fiche annonçait 7 états et comptait la base
+> abstraite comme un état. Il y a 6 états concrets.
 
 Champs : `_showMatchResultContent`, `_showProvingGroundsResultContent`,
 `_showQuestProgressContent`, `_showBattlepassContent`,

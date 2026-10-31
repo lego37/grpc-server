@@ -92,8 +92,23 @@ Le détail des offsets et des branches est dans
 | `FrontServerIntegration.Login → CheckVersion → GetEnvironments` | les trois méthodes | l'ordre des appels |
 | `Replay.Load → ReadyReplayState → CreateReplayGame` | `CreateReplayGame` existe | l'appel exact depuis `ReadyReplayState.Update` |
 | `GameServerIntegration.AutoSaveReplay` | la méthode | le moment de l'appel |
-| `ServiceManager.Init` | la méthode | l'ordre d'initialisation des runtimes |
+| `ServiceManager.Init` | la méthode et le début de l'ordre (`FrontServerIntegration.Init`, `GameServerIntegration.Init`, `SeasonRuntime`, `ProvingGroundsRuntime.Init`) | la construction et l'initialisation des runtimes restants |
 | argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | parseur `--nom valeur` | `ReadVariables` non désassemblable |
+
+### 3.3 Chargement des tables désormais prouvé
+
+`RGameInit.Start` (`RGameInit+<Start>d__20.MoveNext`, RVA `0x3DFE460`) appelle,
+dans cet ordre :
+
+1. `AsyncAssetTables.LoadTableInBackground` (`0x1381620`) ;
+2. `RGameRequiredTables.LoadAllPreMenuTable` (`0x3E19CD0`), qui charge
+   12 tables pré-menu ;
+3. `RGameRequiredTables.LoadAll` (`0x3E1A340`), qui charge les 50 tables ;
+4. `Task.WhenAll` sur les deux listes de tâches.
+
+`RGameRequiredTables.LoadInBackground` (`0x3E19C60`) existe séparément et délègue
+à `AsyncAssetTables.LoadTableInBackground`. Le détail et la liste des 12 tables
+sont dans [`06_donnees_tables_et_progression.md`](06_donnees_tables_et_progression.md) §2.3.
 
 **Règle** : ne pas transformer une inférence en fait dans une fiche voisine.
 Si une fiche affirme un enchaînement, elle doit le marquer **inféré**.
@@ -266,7 +281,12 @@ désassembler les `Update` et les handlers de signaux dans
 
 ### 8.5 Données
 
-18. Les 50 tables sont-elles toutes chargées au boot ou à la demande ?
+18. **Résolu (31/10/2026)** : les 50 tables sont demandées au boot par
+    `RGameInit.Start` via `RGameRequiredTables.LoadAll`; 12 d'entre elles sont
+    en plus demandées plus tôt par `LoadAllPreMenuTable`. `LoadInBackground`
+    reste une entrée séparée pour un chargement à la demande. Preuve :
+    `GameAssembly.dll`, `RGameInit+<Start>d__20.MoveNext` (`0x3DFE460`),
+    `LoadAllPreMenuTable` (`0x3E19CD0`), `LoadAll` (`0x3E1A340`).
 19. Quel est le format exact des éléments de table (`IntegerElement`) ?
 20. Comment `GlobalConfigDefinition` est-il converti en `GameConfig` ?
 
@@ -311,4 +331,34 @@ désassembler les `Update` et les handlers de signaux dans
 4. Ne pas dupliquer ici ce qui est déjà prouvé ailleurs : renvoyer à la fiche.
 5. Ne pas conclure qu'une option fonctionne parce qu'elle est déclarée.
 
-Dernière mise à jour : **30/10/2026**.
+---
+
+## 11. Corrections et précisions d'audit (31/10/2026)
+
+Les affirmations suivantes ont été **retirées, contredites ou précisées** par un
+comptage source ou un désassemblage. Les valeurs corrigées ne doivent pas être
+remplacées par les anciennes.
+
+| Ancienne affirmation | Réalité prouvée | Preuve |
+|---|---|---|
+| `IGameDependenciesProvider` : 97 propriétés | **48 propriétés** | `IGameDependenciesProvider.cs` |
+| `IMenuDependenciesProvider` : 64 propriétés | **31 propriétés** | `UI/IMenuDependenciesProvider.cs` |
+| `FrontServerIntegration` : 156 méthodes publiques | **155 méthodes métier**, 181 déclarations publiques dont 26 accesseurs | comptage `_audit_counts.py` |
+| `GameServerIntegration` : 48 méthodes publiques | **47 méthodes métier**, 52 déclarations publiques dont 5 accesseurs | comptage `_audit_counts.py` |
+| `CameraController` implémente `ICameraControllerModifier` | il **détient** `ICameraControllerModifier _cameraModifier` (`0xA8`) ; c'est `VariableRegister` qui implémente l'interface | `CameraController.cs`, `VariableRegister.cs` |
+| `MapManager` expose `InitMap` / `LoadCoroutine` | ces coroutines sont **privées** ; l'API publique est `Init`, `Load`, `IsTrackingLoadedMap`, `CurrentMap`, `IsLoading` et le champ `OnLoadMapStarted` | `MapManager.cs` |
+| `FogOfWarManager` s'appuie sur `VolumetricWarFogRuntime` | utilise `VolumetricFogOfWar` (`0xA0`) et `FogOfWarOverlayPass` (`0x98`), avec `VisibilityRendererCompute` | `FogOfWar/FogOfWarManager.cs` |
+| `GlobalConfigDefinition` : 88 membres | **43 champs sérialisés** + 43 accesseurs | `GlobalConfigDefinition.cs` |
+| `ClientGlobalConfigDefinition` : 59 membres | **55 champs**, dont 2 exposés par accesseurs | `ClientGlobalConfigDefinition.cs` |
+| `*Accessor` : 16 fichiers | **18 fichiers** | `Uncapped/UI` |
+| `UIPostGameController` : FSM à 7 états | **6 états concrets** + base abstraite `BasePostGameFSMState` | `UIPostGameController.cs` |
+| ordre des tables « probablement piloté par `RGameInit.Start` » | ordre **prouvé** dans `RGameInit.Start` : `LoadAllPreMenuTable` puis `LoadAll`, suivis de `Task.WhenAll` | `0x3DFE460`, `0x3E19CD0`, `0x3E1A340` |
+| `FuzzyLogicAI.Debug` : dossier de 14 fichiers | chemin exact : `RGame/Uncapped/FuzzyLogicAI/Debug` (14 fichiers, namespace `Uncapped.FuzzyLogicAI.Debug`) | arborescence source |
+| `IGameDependenciesProvider` expose `UIMenuController`, `UIGameController`, `UIPostGameController`, `NavigationStack`, `UIPoolManager`, `PlayerGameInstance`, `CommandPanel`, `StaticGameData`, `GameSettingsController`, `DeckSelector`, `LocalDeckStorage`, `SteamManager`, `TelemetryDataProvider`, `Terminal`, `MockDataProvider`, `ProfilerTimings` | ces propriétés **n'existent pas** dans l'interface ; elles sont exposées ailleurs | `IGameDependenciesProvider.cs` |
+
+Ces corrections portent sur la **description** ; elles ne changent pas le
+comportement observé du client `37822`.
+
+---
+
+Dernière mise à jour : **31/10/2026**.

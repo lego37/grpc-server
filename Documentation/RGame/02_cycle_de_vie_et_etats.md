@@ -83,8 +83,8 @@ prouvent l'intention, pas l'ordre exact des `await`.
 `RGameSingleton` hérite de `SimpleMonoBehaviourSingleton<RGameSingleton>` et
 implémente :
 
-- `IGameDependenciesProvider` (97 propriétés)
-- `IMenuDependenciesProvider` (64 propriétés)
+- `IGameDependenciesProvider` (48 propriétés)
+- `IMenuDependenciesProvider` (31 propriétés)
 - `IGameSettingController`
 - `IUIRoot`
 - `IMainStateProvider`
