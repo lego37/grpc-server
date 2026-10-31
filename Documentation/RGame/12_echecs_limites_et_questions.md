@@ -355,6 +355,13 @@ remplacées par les anciennes.
 | ordre des tables « probablement piloté par `RGameInit.Start` » | ordre **prouvé** dans `RGameInit.Start` : `LoadAllPreMenuTable` puis `LoadAll`, suivis de `Task.WhenAll` | `0x3DFE460`, `0x3E19CD0`, `0x3E1A340` |
 | `FuzzyLogicAI.Debug` : dossier de 14 fichiers | chemin exact : `RGame/Uncapped/FuzzyLogicAI/Debug` (14 fichiers, namespace `Uncapped.FuzzyLogicAI.Debug`) | arborescence source |
 | `IGameDependenciesProvider` expose `UIMenuController`, `UIGameController`, `UIPostGameController`, `NavigationStack`, `UIPoolManager`, `PlayerGameInstance`, `CommandPanel`, `StaticGameData`, `GameSettingsController`, `DeckSelector`, `LocalDeckStorage`, `SteamManager`, `TelemetryDataProvider`, `Terminal`, `MockDataProvider`, `ProfilerTimings` | ces propriétés **n'existent pas** dans l'interface ; elles sont exposées ailleurs | `IGameDependenciesProvider.cs` |
+| `RGame` utilise directement « le front, le game, l'account et le data » | seuls `FrontServiceClient` et `GameServiceClient` sont référencés dans `RGame` ; `AccountServiceClient` et `DataServiceClient` ne le sont pas | recherche des `*ServiceClient` hors `RGame.Generated` |
+| namespace généré « `Uncapped` » : 99 fichiers | `Uncapped.Flatbuffers` (89) + `Uncapped.Flatbuffers.Debug` (10) ; 3 fichiers sans namespace | comptage de `RGame.Generated` |
+| `ProtocolUtil.BuildReconcileProgressionRequest` | la méthode existe sous le nom exact `BuildReconileProgressionRequest` (faute de frappe dans la source) | `ProtocolUtil.cs` |
+| tableau des services sans `GameManagerInternalGame` | le flux `GameManagerInternalGameConnection` existe dans `GameManagerPb` et a été ajouté | `GameManagerPb/GameManagerInternalGameService.cs` |
+| chaîne de fin de partie présentée comme un enchaînement prouvé | `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste inféré (signal générique non résolu) | `0x3E50680`, `0x3E54620`, `0x3E51620` |
+| sections Bugsnag « game », « config », « replay » | exemples **inférés** : les valeurs ne sont pas lisibles dans les stubs | `CrashMetadata.cs`, `BugsnagCrashReporter.cs` |
+| callbacks Steam « hors du thread Unity » | file `ConcurrentQueue<object>` prouvée ; provenance exacte du thread **inférée** | `SteamInventory.cs` |
 
 Ces corrections portent sur la **description** ; elles ne changent pas le
 comportement observé du client `37822`.

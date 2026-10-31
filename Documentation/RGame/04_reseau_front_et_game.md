@@ -40,13 +40,24 @@ par identifiant.
 | Discovery | `DiscoveryPb/DiscoveryService.cs` | `DiscoveryConnection` |
 | External | `ExternalPb/ExternalService.cs` | `ExternalConnection` |
 | GameManager | `GameManagerPb/GameManagerService.cs` | `GameManagerConnection` |
+| GameManager interne | `GameManagerPb/GameManagerInternalGameService.cs` | `GameManagerInternalGameConnection` |
 | Matchmaking | `MatchmakingPb/MatchmakingService.cs` | `MatchmakingConnection` |
 | Party | `PartyPb/PartyService.cs` | `PartyConnection` |
 | Reward | `RewardPb/RewardService.cs` | `RewardConnection` |
 
-`RGame` n'utilise directement que le front, le game, l'account et le data ;
-les autres services sont présents dans les assemblys générés et utilisés par
-les serveurs ou par des flux spécialisés.
+`RGame` ne référence directement que les clients gRPC **Front** et **Game**
+(`FrontServiceClient`, `GameServiceClient`). Les services `Account`, `Data`,
+`Discovery`, `External`, `GameManager`, `Matchmaking`, `Party` et `Reward`
+existent dans `RGame.Generated`, mais aucun de leurs clients n'est référencé
+par le code managé de `RGame` ; ils sont utilisés côté serveur ou par des flux
+spécialisés.
+
+> **Correction (31/10/2026)** : la fiche affirmait que `RGame` utilisait
+> directement « le front, le game, l'account et le data ». La recherche des
+> `*ServiceClient` dans `RGame` ne trouve que `FrontServiceClient` et
+> `GameServiceClient` ; `AccountServiceClient` et `DataServiceClient` n'y sont
+> jamais référencés. La ligne `GameManagerInternalGame` manquait aussi dans le
+> tableau.
 
 ---
 
@@ -59,7 +70,7 @@ les serveurs ou par des flux spécialisés.
 | `CommonPb` | 258 |
 | `GamePb` | 145 |
 | `FrontPb` | 101 |
-| `Uncapped` (généré) | 99 |
+| `Uncapped.Flatbuffers` | 89 |
 | `DataPb` | 48 |
 | `BusinessIntelligencePb` | 46 |
 | `AccountPb` | 41 |
@@ -67,9 +78,17 @@ les serveurs ou par des flux spécialisés.
 | `GameManagerPb` | 11 |
 | `PartyPb` | 11 |
 | `Sim` | 10 |
+| `Uncapped.Flatbuffers.Debug` | 10 |
 | `RewardPb` | 9 |
 | `DiscoveryPb` | 6 |
 | `MatchmakingPb` | 4 |
+
+Trois fichiers générés n'ont pas de namespace déclaré. Le total fait 816.
+
+> **Correction (31/10/2026)** : la ligne « `Uncapped` (généré) : 99 » était
+> imprécise. Ces 99 fichiers se répartissent en `Uncapped.Flatbuffers` (89) et
+> `Uncapped.Flatbuffers.Debug` (10) ; aucun namespace généré ne s'appelle
+> simplement `Uncapped`.
 
 ### 2.2 Le motif `ServerConsumer` / `ClientConsumer`
 
@@ -272,19 +291,34 @@ ou de resynchronisation exacte.
 
 ### 4.4 Fin de partie
 
+**Prouvé** dans `GameAssembly.dll` :
+
 ```text
-Simulation.GameCompletedEvent
-  -> GameServerIntegration.EndOfGameRequest(GameCompletedEventArgs)
-       -> EndOfGameRequest protobuf
-  -> EndOfGameResponse
-  -> OnEndOfGameResponse
+GameServerIntegration.SimEvent_GameCompleted   (RVA 0x3E50680)
+  -> GameServerIntegration.EndOfGameRequest    (RVA 0x3E54620)
+       -> ProtocolUtil.BuildEndOfGameRequest
+       -> GameServerConsumer.EndOfGameRequest
+```
+
+**Inféré** : la suite de la chaîne de réception.
+
+```text
+GameClientConsumer.EndOfGameResponse
+  -> GameServerIntegration.ProcessEndOfGameResponse (RVA 0x3E51620)
+  -> OnEndOfGameResponse (champ Action)
   -> MatchDataManager.EndOfGameResponse
   -> RGamePostGameState
 ```
 
+`ProcessEndOfGameResponse` journalise et poste un signal via
+`SignalRouter.PostSignal<T>`, mais l'instanciation générique partage une adresse
+commune non résoluble : le type exact du signal n'est pas prouvé.
+`MatchDataManager.EndOfGameResponse` est privée ; son abonnement à
+`OnEndOfGameResponse` n'est pas visible dans le code managé.
+
 `GameServerIntegration.CleanupGameState(SimulationShutdownReason, bool)` libère
 la connexion et l'instance. `SimulationShutdownReason` vaut `Normal = 0` ou
-`Interrupt = 1`.
+`Interrupt = 1` (`RGame.Const`).
 
 ### 4.5 Reconnexion
 
@@ -306,11 +340,16 @@ requêtes front que les `GameData`.
 ### 5.1 Requêtes front
 
 `BuildClientCheckVersion`, `BuildGetFilteredEnvironmentList`,
-`BuildGetGameVersions`, `BuildDebugLogin`, `BuildReconcileProgressionRequest`,
-`BuildTutorial01Complete`, `BuildTutorial02Complete`,
-`BuildSurvey1CriteriaMet`, `BuildJudgePayRequest`,
+`BuildGetGameVersions`, `BuildDebugLogin`, `BuildReconileProgressionRequest`
+(orthographe exacte dans la source), `BuildTutorial01Complete`,
+`BuildTutorial02Complete`, `BuildSurvey1CriteriaMet`, `BuildJudgePayRequest`,
 `BuildReportPayNotification`, `BuildForceMatchmakingBatch`,
 `BuildValidateJudgeLoginRequest`.
+
+> **Correction (31/10/2026)** : la fiche citait
+> `BuildReconcileProgressionRequest`. La méthode s'appelle en réalité
+> `BuildReconileProgressionRequest` (un seul `c` à « Reconile ») dans
+> `ProtocolUtil.cs`.
 
 ### 5.2 Partie
 
@@ -356,6 +395,11 @@ en protobuf pour la simulation.
 **Prouvé** : les callbacks et les types. **Inféré** : la stratégie de retry
 (backoff, nombre d'essais) selon le service.
 
+> **Précision (31/10/2026)** : `OnConnectionLost`, `GameStateCleanedUp`,
+> `SucceededToJoinGame`, `FailedToJoinGame` et `OnEndOfGameResponse` sont des
+> **champs délégués** (`Action`, `Action<T>`), pas des méthodes. Le tableau
+> ci-dessus les présente par leur signature d'événement.
+
 ---
 
 ## 7. Ce qui n'est pas dans `RGame`
@@ -375,9 +419,10 @@ en protobuf pour la simulation.
 
 - Les corps IL de `RGame.dll` sont des stubs : les enchaînements exacts
   `Login → CheckVersion → GetEnvironments` sont inférés.
-- Les services `Matchmaking`, `Party`, `Reward`, `Discovery`, `External` et
-  `GameManager` sont générés mais leur usage runtime par le client n'est pas
-  tous prouvé.
+- Les services `Account`, `Data`, `Matchmaking`, `Party`, `Reward`,
+  `Discovery`, `External`, `GameManager` et `GameManagerInternalGame` sont
+  générés, mais aucun de leurs clients gRPC n'est référencé par le code managé
+  de `RGame`.
 - Le format exact des `Error` et la politique de retry ne sont pas documentés
   par le code managé seul.
 - Le drain des files et l'ordre des messages dans `ServiceIntegration` sont

@@ -117,6 +117,11 @@ Il sert au panneau social et à l'invitation de party.
 hors du thread Unity, sont mis dans `MessageQueue`, puis `RunCallbacks` les
 dépile côté Unity.
 
+> **Précision (31/10/2026)** : les champs (`MessageQueue` de type
+> `ConcurrentQueue<object>`, `RunCallbacks`) sont prouvés ; l'affectation
+> « hors du thread Unity » est une inférence cohérente avec le modèle Steamworks,
+> pas une lecture du corps IL.
+
 ### 1.4 `SteamRichPresence`
 
 Publie l'état du joueur dans Steam. Les clés sont doublées : une version
@@ -437,7 +442,13 @@ public struct CrashMetadata
 ```
 
 `CrashMetadata.None()` retourne un bloc vide. `Section` regroupe les clés
-dans Bugsnag (par exemple « game », « config », « replay »).
+dans Bugsnag.
+
+> **Précision (31/10/2026)** : les valeurs exactes des sections ne sont pas
+> lisibles dans `RGame.dll` (corps stubs). Les exemples « game », « config » et
+> « replay » sont **inférés** ; seul `Replay.GenerateCrashMetadata()` et
+> `BugsnagCrashReporter.GenerateUserConfigCrashMetadata()` montrent l'usage du
+> type.
 
 ### 4.3 `BugsnagCrashReporter`
 
