@@ -275,3 +275,52 @@ les cartes PlayMain `2v2` / `1v1`.
   not available in font asset [Tomorrow-Bold SDF] ... Switching Text Overflow
   mode to Truncate`. Present aussi dans le player #16 ; non bloquant, il
   remplace juste l'ellipse par une troncature sur un label retail.
+
+## Build #23 et player #23
+
+- Build #23 : `Succeeded (2 erreurs, 7 635 600 066 octets)`, journal
+  `E:\BattleAces_build_player23.log`. Les 2 erreurs restent des shaders
+  exportes factices ; aucune erreur C#.
+- Contenu valide : navigateur de replays (99 entrees), apercu anime, decks,
+  statistiques, `VOIR EN SOLO`, multi grise hors ligne, 16 locales, carte
+  alignee en Y uniquement, secours dynamique complet des polices CJK/RU.
+- Lecture solo verifiee en `ja`, `fr` et `zh-CN` : titre, statut, carte,
+  boutons et retour localises ; QG local en bas a droite, QG ennemi en haut a
+  gauche.
+- Balayage 15 locales du navigateur : aucun tofu ; seul l'avertissement
+  d'ellipse `Tomorrow-Bold SDF` apparait une fois par locale.
+- **Sortie de l'editeur** : apres le `Build succeeded`, Unity se termine sur
+  une pile `Application::Exit` / `EditorApplication_CUSTOM_Exit`. Le player
+  est complet et fonctionnel ; ne pas relancer le build a cause de ce code de
+  sortie.
+- `LocalizedFonts.asset` contient bien les sources `japaneseSource`,
+  `koreanSource`, `simplifiedChineseSource`, `traditionalChineseSource`,
+  `russianSource` utilisees par `LocaleFont`. `FontCatalogBuilder.cs` a ete
+  modifie apres le build #23 mais uniquement pour l'editeur : le player #23
+  utilise deja l'asset construit a 20:27.
+- Build #24 : meme projet, ajout du fond de menu retail retaille
+  (`TuneMenuBackground`) ; voir le journal
+  `E:\BattleAces_build_player24.log`. Premiere version trop sombre : l'aplat
+  et les alphas sortaient presque noirs apres le tonemap HDRP et la fleche
+  basse restait blanche.
+
+## Build #25 et player #25
+
+- Build #25 : `Succeeded (2 erreurs, 7 635 600 574 octets)`, journal
+  `E:\BattleAces_build_player25.log`. Meme taille que #24 ; les 2 erreurs sont
+  toujours les shaders exportes factices.
+- Fond de menu final, fixe apres `NormalizeMaterials` : `AppMenuWash`
+  `(0.055, 0.10, 0.15)`, `Grid` 0.18, `Grid_Crosses` 0.26, `Glow` 0.55,
+  `BottomFlair` 0.90 teinte `(0.22, 0.52, 1)`. `BackgroundContainer` reactive,
+  `Watermarks` et `2DBackground` masques.
+- Player #25 a 1600x900, `fr` : menu capture dans
+  `E:\BattleAces_p25_menu.png`. Moyenne d'image `(21.8, 24.9, 28.2)` contre
+  `(25.3, 27.7, 36.0)` pour la reference retail `qa_menu_deck.png` ; grille,
+  halo et fleche basse bleue visibles, plus de fond noir.
+- Navigateur : `E:\BattleAces_p25_browser.png` (99 replays, apercu anime,
+  decks). `VOIR EN SOLO` : `E:\BattleAces_p25_solo2.png`, titre et statut
+  localises, QG local bleu en bas a droite, QG ennemi rouge en haut a gauche.
+  `RETOUR` revient au navigateur (`E:\BattleAces_p25_return.png`) et `F8`
+  revient au menu (`E:\BattleAces_p25_f8.png`).
+- `ClickDebug` valide sur ce build : `HIT`, `INACTIF`, `MISS` avec et sans UI
+  au-dessus, `BLOQUE` ; details et coordonnees dans `UI_REELLE_FR.md`.

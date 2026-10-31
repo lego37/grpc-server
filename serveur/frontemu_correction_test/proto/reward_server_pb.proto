@@ -1,0 +1,64 @@
+syntax = "proto3";
+import "common_data_pb.proto";
+import "common_errors_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+
+
+package reward_pb;
+
+enum ProgressionAndRewardsEventType {
+  PROGRESSION_AND_REWARDS_EVENT_TYPE_END_OF_GAME = 0;
+  PROGRESSION_AND_REWARDS_EVENT_TYPE_RECONCILE = 1;
+  PROGRESSION_AND_REWARDS_EVENT_TYPE_SERVICE_EVENT = 2;
+}
+message RewardServerConsumer {
+  // oneof reward_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 2;
+  optional common_pb.EndOfGameRequest end_of_game_request                              = 10;
+  optional common_pb.ReconcileProgressionRequest reconcile_progression_request                    = 11;
+  optional reward_pb.ServiceEventRequest service_event_request                            = 12;
+}
+message RewardClientConsumer {
+  // oneof reward_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional reward_pb.EndOfGameResponse end_of_game_response                             = 10;
+  optional common_pb.ReconcileProgressionResponse reconcile_progression_response                   = 11;
+  optional reward_pb.ServiceEventResponse service_event_response                           = 12;
+}
+message PlayerProgressionData {
+  optional common_pb.PlayerGameHandle player_handle                                    = 1;
+  optional common_pb.PlayerProgression player_progression                               = 2;
+  repeated common_pb.GrantedNewReward new_rewards                                      = 3;
+  optional uint64    feature_flags                                    = 4;
+  optional common_pb.Error player_specific_error                            = 5;
+}
+message EndOfGameResponse {
+  repeated reward_pb.PlayerProgressionData progression_data                                 = 1;
+  repeated common_pb.MatchmakingRating player_ratings                                   = 2;
+  optional common_pb.GameMode game_mode                                        = 3;
+  optional uint32    winning_alliance_id                              = 4;
+}
+message ServiceEventRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle front_handle                                     = 2;
+  optional common_pb.Region region                                           = 3;
+  optional int64     time_travel_server_time_unix_seconds             = 4;
+  optional int32     force_daily_grant_quests_count                   = 5;
+  optional int64     time_request_was_initiated_unix_microseconds     = 6;
+  optional bool      force_daily_login_reward_grant                   = 7;
+  optional common_pb.BICommonFields bi_common_fields                                 = 8;
+}
+message ServiceEventResponse {
+  repeated common_pb.QuestRuntimeState daily_quests                                     = 1;
+  repeated common_pb.WeeklyQuestsRuntimeState weekly_quests                                    = 2;
+  optional common_pb.PlayerProgression player_progression                               = 3;
+  repeated common_pb.GrantedNewReward new_rewards                                      = 4;
+  optional uint64    feature_flags                                    = 5;
+  optional common_pb.ServiceEventInformation service_event_information                        = 6;
+}
+service RewardService {
+  rpc RewardConnection(stream reward_pb.RewardServerConsumer) returns (stream reward_pb.RewardClientConsumer);
+}

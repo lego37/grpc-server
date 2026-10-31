@@ -1,0 +1,186 @@
+==============================================================================================================
+### Boolean ShouldCapture(Int32, Int32)   (0x183DEA120, taille max 0x340)
+   0x183DEA120: mov qword ptr [rsp + 0x18], rsi        
+   0x183DEA125: push rbp                               
+   0x183DEA126: push rdi                               
+   0x183DEA127: push r14                               
+   0x183DEA129: lea rbp, [rsp - 0x20]                  
+   0x183DEA12E: sub rsp, 0x120                         
+   0x183DEA135: cmp byte ptr [rip + 0x306fcdb], 0      0x186E59E17
+   0x183DEA13C: mov esi, r8d                           
+   0x183DEA13F: mov edi, edx                           
+   0x183DEA141: mov r14, rcx                           
+   0x183DEA144: jne 0x183dea1b3                        
+   0x183DEA168: lea rcx, [rip + 0x2cdb131]             0x186AC52A0  ;= "Invalid command line argument: '-replayendframe {0}'. Value should be less than {1}"
+   0x183DEA179: lea rcx, [rip + 0x2cdb128]             0x186AC52A8  ;= "Invalid command line argument: '-replaystartframe {0}'. Value must be a non-negative integer."
+   0x183DEA18A: lea rcx, [rip + 0x2cdb11f]             0x186AC52B0  ;= "Invalid command line argument: '-replayendframe {0}'. Value must be a non-negative integer."
+   0x183DEA19B: lea rcx, [rip + 0x2cdb116]             0x186AC52B8  ;= "Invalid command line arguments: '-replaystartframe {0} > -replayendframe {1}'."
+   0x183DEA1AC: mov byte ptr [rip + 0x306fc64], 1      0x186E59E17
+   0x183DEA1B3: mov qword ptr [rsp + 0x140], rbx       
+   0x183DEA1BB: mov al, 1                              
+   0x183DEA1BD: cmp edi, -1                            
+   0x183DEA1C0: jge 0x183dea240                        
+   0x183DEA1C9: lea rdx, [rbp + 0x48]                  
+   0x183DEA1CD: mov dword ptr [rbp + 0x48], edi        
+   0x183DEA1D0: call 0x1806016f0                       
+   0x183DEA1D5: mov rbx, qword ptr [rip + 0x2cdb0cc]   0x186AC52A8  ;= "Invalid command line argument: '-replaystartframe {0}'. Value must be a non-negative integer."
+   0x183DEA1DC: lea rcx, [rsp + 0x20]                  
+   0x183DEA1E1: xorps xmm0, xmm0                       
+   0x183DEA1E4: xor r8d, r8d                           
+   0x183DEA1E7: mov rdx, rax                           
+   0x183DEA1EA: movups xmmword ptr [rsp + 0x20], xmm0  
+   0x183DEA1EF: movups xmmword ptr [rsp + 0x30], xmm0  
+   0x183DEA1F4: call 0x1835a45b0                       0x1835A45B0  ;= ParamsArray(Object)
+   0x183DEA1F9: movups xmm0, xmmword ptr [rsp + 0x20]  
+   0x183DEA1FE: xor r9d, r9d                           
+   0x183DEA201: lea r8, [rbp - 0x60]                   
+   0x183DEA205: movups xmm1, xmmword ptr [rsp + 0x30]  
+   0x183DEA20A: mov rdx, rbx                           
+   0x183DEA20D: xor ecx, ecx                           
+   0x183DEA20F: movaps xmmword ptr [rbp - 0x60], xmm0  
+   0x183DEA213: movaps xmmword ptr [rbp - 0x50], xmm1  
+   0x183DEA217: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183DEA223: mov rbx, rax                           
+   0x183DEA226: cmp dword ptr [rcx + 0xe0], 0          
+   0x183DEA22D: jne 0x183dea234                        
+   0x183DEA22F: call 0x1805ea590                       
+   0x183DEA234: xor edx, edx                           
+   0x183DEA236: mov rcx, rbx                           
+   0x183DEA239: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183DEA23E: xor al, al                             
+   0x183DEA240: cmp esi, -1                            
+   0x183DEA243: jge 0x183dea2c3                        
+   0x183DEA24C: lea rdx, [rbp + 0x48]                  
+   0x183DEA250: mov dword ptr [rbp + 0x48], esi        
+   0x183DEA253: call 0x1806016f0                       
+   0x183DEA258: mov rbx, qword ptr [rip + 0x2cdb051]   0x186AC52B0  ;= "Invalid command line argument: '-replayendframe {0}'. Value must be a non-negative integer."
+   0x183DEA25F: lea rcx, [rsp + 0x40]                  
+   0x183DEA264: xorps xmm0, xmm0                       
+   0x183DEA267: xor r8d, r8d                           
+   0x183DEA26A: mov rdx, rax                           
+   0x183DEA26D: movups xmmword ptr [rsp + 0x40], xmm0  
+   0x183DEA272: movups xmmword ptr [rsp + 0x50], xmm0  
+   0x183DEA277: call 0x1835a45b0                       0x1835A45B0  ;= ParamsArray(Object)
+   0x183DEA27C: movups xmm0, xmmword ptr [rsp + 0x40]  
+   0x183DEA281: xor r9d, r9d                           
+   0x183DEA284: lea r8, [rbp - 0x40]                   
+   0x183DEA288: movups xmm1, xmmword ptr [rsp + 0x50]  
+   0x183DEA28D: mov rdx, rbx                           
+   0x183DEA290: xor ecx, ecx                           
+   0x183DEA292: movaps xmmword ptr [rbp - 0x40], xmm0  
+   0x183DEA296: movaps xmmword ptr [rbp - 0x30], xmm1  
+   0x183DEA29A: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183DEA2A6: mov rbx, rax                           
+   0x183DEA2A9: cmp dword ptr [rcx + 0xe0], 0          
+   0x183DEA2B0: jne 0x183dea2b7                        
+   0x183DEA2B2: call 0x1805ea590                       
+   0x183DEA2B7: xor edx, edx                           
+   0x183DEA2B9: mov rcx, rbx                           
+   0x183DEA2BC: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183DEA2C1: xor al, al                             
+   0x183DEA2C3: cmp edi, -1                            
+   0x183DEA2C6: jne 0x183dea2d0                        
+   0x183DEA2C8: cmp esi, edi                           
+   0x183DEA2CA: je 0x183dea376                         
+   0x183DEA2D0: cmp esi, -1                            
+   0x183DEA2D3: je 0x183dea378                         
+   0x183DEA2D9: cmp esi, edi                           
+   0x183DEA2DB: jge 0x183dea378                        
+   0x183DEA2E8: lea rdx, [rbp + 0x48]                  
+   0x183DEA2EC: mov dword ptr [rbp + 0x48], edi        
+   0x183DEA2EF: call 0x1806016f0                       
+   0x183DEA2FB: lea rdx, [rbp + 0x48]                  
+   0x183DEA2FF: mov rbx, rax                           
+   0x183DEA302: mov dword ptr [rbp + 0x48], esi        
+   0x183DEA305: call 0x1806016f0                       
+   0x183DEA30A: mov rdi, qword ptr [rip + 0x2cdafa7]   0x186AC52B8  ;= "Invalid command line arguments: '-replaystartframe {0} > -replayendframe {1}'."
+   0x183DEA311: lea rcx, [rsp + 0x60]                  
+   0x183DEA316: xorps xmm0, xmm0                       
+   0x183DEA319: xor r9d, r9d                           
+   0x183DEA31C: mov r8, rax                            
+   0x183DEA31F: mov rdx, rbx                           
+   0x183DEA322: movups xmmword ptr [rsp + 0x60], xmm0  
+   0x183DEA327: movups xmmword ptr [rsp + 0x70], xmm0  
+   0x183DEA32C: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183DEA331: movups xmm0, xmmword ptr [rsp + 0x60]  
+   0x183DEA336: xor r9d, r9d                           
+   0x183DEA339: lea r8, [rbp - 0x20]                   
+   0x183DEA33D: movups xmm1, xmmword ptr [rsp + 0x70]  
+   0x183DEA342: mov rdx, rdi                           
+   0x183DEA345: xor ecx, ecx                           
+   0x183DEA347: movaps xmmword ptr [rbp - 0x20], xmm0  
+   0x183DEA34B: movaps xmmword ptr [rbp - 0x10], xmm1  
+   0x183DEA34F: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183DEA35B: mov rbx, rax                           
+   0x183DEA35E: cmp dword ptr [rcx + 0xe0], 0          
+   0x183DEA365: jne 0x183dea36c                        
+   0x183DEA367: call 0x1805ea590                       
+   0x183DEA36C: xor edx, edx                           
+   0x183DEA36E: mov rcx, rbx                           
+   0x183DEA371: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183DEA376: xor al, al                             
+   0x183DEA378: mov rcx, qword ptr [r14 + 0x40]        
+   0x183DEA37C: test rcx, rcx                          
+   0x183DEA37F: je 0x183dea44c                         
+   0x183DEA385: cmp esi, dword ptr [rcx + 0x6c]        
+   0x183DEA388: jle 0x183dea430                        
+   0x183DEA395: lea rdx, [rbp + 0x48]                  
+   0x183DEA399: mov dword ptr [rbp + 0x48], esi        
+   0x183DEA39C: call 0x1806016f0                       
+   0x183DEA3A1: mov rcx, qword ptr [r14 + 0x40]        
+   0x183DEA3A5: mov rdi, rax                           
+   0x183DEA3A8: test rcx, rcx                          
+   0x183DEA3AB: je 0x183dea44c                         
+   0x183DEA3B1: mov eax, dword ptr [rcx + 0x6c]        
+   0x183DEA3B4: lea rdx, [rbp + 0x48]                  
+   0x183DEA3BF: mov dword ptr [rbp + 0x48], eax        
+   0x183DEA3C2: call 0x1806016f0                       
+   0x183DEA3C7: mov rbx, qword ptr [rip + 0x2cdaed2]   0x186AC52A0  ;= "Invalid command line argument: '-replayendframe {0}'. Value should be less than {1}"
+   0x183DEA3CE: lea rcx, [rbp - 0x80]                  
+   0x183DEA3D2: xorps xmm0, xmm0                       
+   0x183DEA3D5: xor r9d, r9d                           
+   0x183DEA3D8: mov r8, rax                            
+   0x183DEA3DB: mov rdx, rdi                           
+   0x183DEA3DE: movups xmmword ptr [rbp - 0x80], xmm0  
+   0x183DEA3E2: movups xmmword ptr [rbp - 0x70], xmm0  
+   0x183DEA3E6: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183DEA3EB: movups xmm0, xmmword ptr [rbp - 0x80]  
+   0x183DEA3EF: xor r9d, r9d                           
+   0x183DEA3F2: lea r8, [rbp]                          
+   0x183DEA3F6: movups xmm1, xmmword ptr [rbp - 0x70]  
+   0x183DEA3FA: mov rdx, rbx                           
+   0x183DEA3FD: xor ecx, ecx                           
+   0x183DEA3FF: movaps xmmword ptr [rbp], xmm0         
+   0x183DEA403: movaps xmmword ptr [rbp + 0x10], xmm1  
+   0x183DEA407: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183DEA413: mov rbx, rax                           
+   0x183DEA416: cmp dword ptr [rcx + 0xe0], 0          
+   0x183DEA41D: jne 0x183dea424                        
+   0x183DEA41F: call 0x1805ea590                       
+   0x183DEA424: xor edx, edx                           
+   0x183DEA426: mov rcx, rbx                           
+   0x183DEA429: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183DEA42E: xor al, al                             
+   0x183DEA430: mov rbx, qword ptr [rsp + 0x140]       
+   0x183DEA438: mov rsi, qword ptr [rsp + 0x150]       
+   0x183DEA440: add rsp, 0x120                         
+   0x183DEA447: pop r14                                
+   0x183DEA449: pop rdi                                
+   0x183DEA44A: pop rbp                                
+   0x183DEA44B: ret                                    
+   0x183DEA44C: call 0x1805e46f0                       
+   0x183DEA451: int3                                   
+   0x183DEA452: int3                                   
+   0x183DEA453: int3                                   
+   0x183DEA454: int3                                   
+   0x183DEA455: int3                                   
+   0x183DEA456: int3                                   
+   0x183DEA457: int3                                   
+   0x183DEA458: int3                                   
+   0x183DEA459: int3                                   
+   0x183DEA45A: int3                                   
+   0x183DEA45B: int3                                   
+   0x183DEA45C: int3                                   
+   0x183DEA45D: int3                                   
+   0x183DEA45E: int3                                   
+   0x183DEA45F: int3                                   

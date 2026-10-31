@@ -1,0 +1,110 @@
+[
+ [
+  "0x186ac52a0",
+  "Invalid command line argument: '-replayendframe {0}'. Value should be less than {1}"
+ ],
+ [
+  "0x186ac52a8",
+  "Invalid command line argument: '-replaystartframe {0}'. Value must be a non-negative integer."
+ ],
+ [
+  "0x186ac52b0",
+  "Invalid command line argument: '-replayendframe {0}'. Value must be a non-negative integer."
+ ],
+ [
+  "0x186ac52b8",
+  "Invalid command line arguments: '-replaystartframe {0} > -replayendframe {1}'."
+ ],
+ [
+  "0x186ac57f0",
+  "Logic error in ReplayFrameAllocator indexer - this should not be possible!"
+ ],
+ [
+  "0x186ac5800",
+  "Adding new replay allocator page '{0}' on frame #{1}"
+ ],
+ [
+  "0x186ac58f0",
+  "ReplayFrameAllocator"
+ ],
+ [
+  "0x186ac5930",
+  "Cannot save a replay because there isn't one available"
+ ],
+ [
+  "0x186ac5950",
+  "replay"
+ ],
+ [
+  "0x186ac59b0",
+  "AutoSaveReplays"
+ ],
+ [
+  "0x186ac5a10",
+  "Replay Spectator"
+ ],
+ [
+  "0x186ac5a20",
+  "Replay Crash: Recorded: {0}"
+ ],
+ [
+  "0x186ac5a28",
+  "Replay Crash: Incoming: {0}"
+ ],
+ [
+  "0x186acdc10",
+  "Completed replay: "
+ ],
+ [
+  "0x186acdc18",
+  "replay_markers_{0:yyyyMMdd_HHmmss}.csv"
+ ],
+ [
+  "0x186acdc20",
+  "Load replay: "
+ ],
+ [
+  "0x186acdf40",
+  "SmokeTestReplay"
+ ],
+ [
+  "0x186acdf48",
+  "Starting replay smoke test number of files: {0}"
+ ],
+ [
+  "0x186adc780",
+  "CreateGame: Server Build mismatch detected! Replay may be inaccurate: Local Build: {0} Server Build: {1}"
+ ],
+ [
+  "0x186ade0d0",
+  "Replay is null in GameServerIntegration.ProcessJoinedGame!"
+ ],
+ [
+  "0x186ae20b0",
+  "ReplayStartFrame"
+ ],
+ [
+  "0x186ae2108",
+  "ReplayEndFrame"
+ ],
+ [
+  "0x186ae2128",
+  "ReplaySmokeTest"
+ ],
+ [
+  "0x186ae2290",
+  "EnableReplaySimLockStep"
+ ],
+ [
+  "0x186ae23b0",
+  "ReplayFiles"
+ ],
+ [
+  "0x186b024d8",
+  "Allow consecutive replay (the last animation can be played again)"
+ ],
+ [
+  "0x186b5e660",
+  "IsReplay"
+ ]
+]

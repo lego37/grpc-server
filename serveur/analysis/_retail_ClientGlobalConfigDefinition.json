@@ -1,0 +1,1280 @@
+{
+ "m_Enabled": 1,
+ "m_GameObject": "PPtr(m_FileID=0, m_PathID=0, assetsfile=<SerializedFile>)",
+ "m_Name": "ClientGlobalConfigDefinition",
+ "m_Script": "PPtr(m_FileID=0, m_PathID=-518960854011863349, assetsfile=<SerializedFile>)",
+ "AllArmyColors": "PPtr(m_FileID=0, m_PathID=-9210224807090738635, assetsfile=<SerializedFile>)",
+ "ProgressBarConfig": {
+  "__node__": {},
+  "<SpawnWorkerRadius>k__BackingField": "Vector2f(0.3499999940395355, 0.3499999940395355)",
+  "<TechColor>k__BackingField": "ColorRGBA(r=0.7641509771347046, g=0.7641509771347046, b=0.7641509771347046, a=1.0)",
+  "<ActivationColor>k__BackingField": "ColorRGBA(r=0.0, g=0.9725490212440491, b=0.9960784316062927, a=1.0)"
+ },
+ "_deathRagdollPercentage": 1.0,
+ "_selectionVisualConfig": {
+  "__node__": {},
+  "_previewCircleRotationSpeed": 120.0,
+  "_previewSelectionCirclePadding": 0.25,
+  "_confirmationCircleRotationSpeed": 360.0,
+  "_confirmationCircleRotationDeceleration": 192.0,
+  "_confirmationPlayDuration": 1.25
+ },
+ "MoveAbilityGroup": "PPtr(m_FileID=1, m_PathID=7168086838841006410, assetsfile=<SerializedFile>)",
+ "RallyPointAbilityGroup": "PPtr(m_FileID=1, m_PathID=-1909094899091142312, assetsfile=<SerializedFile>)",
+ "AttackAbilityGroup": "PPtr(m_FileID=1, m_PathID=-3000917551778349595, assetsfile=<SerializedFile>)",
+ "TransportAbilityGroup": "PPtr(m_FileID=1, m_PathID=3594691130122646974, assetsfile=<SerializedFile>)",
+ "SprayAbilityGroup": "PPtr(m_FileID=0, m_PathID=-479153080180653704, assetsfile=<SerializedFile>)",
+ "MissingAbility": {
+  "__node__": {},
+  "m_TableReference": {
+   "__node__": {},
+   "m_TableCollectionName": "GUID:6168e8e829f021641aa3fbd1779d6618"
+  },
+  "m_TableEntryReference": {
+   "__node__": {},
+   "m_KeyId": 95711943276929024,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": []
+ },
+ "Foundry": "PPtr(m_FileID=1, m_PathID=-4533552861313306111, assetsfile=<SerializedFile>)",
+ "AdvFoundry": "PPtr(m_FileID=1, m_PathID=-7924530557761421041, assetsfile=<SerializedFile>)",
+ "StarForge": "PPtr(m_FileID=1, m_PathID=-135033618482091707, assetsfile=<SerializedFile>)",
+ "AdvStarForge": "PPtr(m_FileID=1, m_PathID=994211069145704, assetsfile=<SerializedFile>)",
+ "EntitlementRarityEnumToColorTransformer": {
+  "__node__": {},
+  "m_AssetGUID": "c14cc645c02a4464aa81e26e79e892bc",
+  "m_SubObjectName": "",
+  "m_SubObjectType": ""
+ },
+ "EntitlementRarityEnumToColorTintTransformer": {
+  "__node__": {},
+  "m_AssetGUID": "2b52be8b474798643a4af8885b6d454a",
+  "m_SubObjectName": "",
+  "m_SubObjectType": ""
+ },
+ "PremadeDecks": [
+  {
+   "__node__": {},
+   "_name": "Gunbot Deck Alpha",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 1
+    },
+    {
+     "__node__": {},
+     "_id": 6
+    },
+    {
+     "__node__": {},
+     "_id": 17
+    },
+    {
+     "__node__": {},
+     "_id": 13
+    },
+    {
+     "__node__": {},
+     "_id": 77
+    },
+    {
+     "__node__": {},
+     "_id": 29
+    },
+    {
+     "__node__": {},
+     "_id": 58
+    },
+    {
+     "__node__": {},
+     "_id": 11
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 1
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_name": "Recall Deck Alpha",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 34
+    },
+    {
+     "__node__": {},
+     "_id": 40
+    },
+    {
+     "__node__": {},
+     "_id": 68
+    },
+    {
+     "__node__": {},
+     "_id": 13
+    },
+    {
+     "__node__": {},
+     "_id": 77
+    },
+    {
+     "__node__": {},
+     "_id": 47
+    },
+    {
+     "__node__": {},
+     "_id": 8
+    },
+    {
+     "__node__": {},
+     "_id": 61
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 8
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_name": "Wasp Deck Alpha",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 2
+    },
+    {
+     "__node__": {},
+     "_id": 25
+    },
+    {
+     "__node__": {},
+     "_id": 8
+    },
+    {
+     "__node__": {},
+     "_id": 70
+    },
+    {
+     "__node__": {},
+     "_id": 77
+    },
+    {
+     "__node__": {},
+     "_id": 30
+    },
+    {
+     "__node__": {},
+     "_id": 80
+    },
+    {
+     "__node__": {},
+     "_id": 73
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_name": "Blink Deck",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 42
+    },
+    {
+     "__node__": {},
+     "_id": 35
+    },
+    {
+     "__node__": {},
+     "_id": 41
+    },
+    {
+     "__node__": {},
+     "_id": 11
+    },
+    {
+     "__node__": {},
+     "_id": 52
+    },
+    {
+     "__node__": {},
+     "_id": 29
+    },
+    {
+     "__node__": {},
+     "_id": 28
+    },
+    {
+     "__node__": {},
+     "_id": 51
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 7
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_name": "Scorpion Deck",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 27
+    },
+    {
+     "__node__": {},
+     "_id": 24
+    },
+    {
+     "__node__": {},
+     "_id": 64
+    },
+    {
+     "__node__": {},
+     "_id": 70
+    },
+    {
+     "__node__": {},
+     "_id": 77
+    },
+    {
+     "__node__": {},
+     "_id": 54
+    },
+    {
+     "__node__": {},
+     "_id": 57
+    },
+    {
+     "__node__": {},
+     "_id": 13
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_name": "Starter",
+   "_units": [
+    {
+     "__node__": {},
+     "_id": 75
+    },
+    {
+     "__node__": {},
+     "_id": 74
+    },
+    {
+     "__node__": {},
+     "_id": 76
+    },
+    {
+     "__node__": {},
+     "_id": 73
+    },
+    {
+     "__node__": {},
+     "_id": 77
+    },
+    {
+     "__node__": {},
+     "_id": 47
+    },
+    {
+     "__node__": {},
+     "_id": 80
+    },
+    {
+     "__node__": {},
+     "_id": 70
+    }
+   ],
+   "_activeAbilities": [
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    },
+    {
+     "__node__": {},
+     "_id": 0
+    }
+   ]
+  }
+ ],
+ "PremadeCosmetics": [
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 6
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 67
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 4
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 11
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 7
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 64
+     }
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 5
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 26
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 4
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 11
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 1
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 1
+     }
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 5
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 21
+     }
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 5
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 30
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 4
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 11
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 1
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 1
+     }
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 5
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 29
+     }
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "_savedItems": [
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 5
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 24
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 4
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 11
+     }
+    },
+    {
+     "__node__": {},
+     "Slot": {
+      "__node__": {},
+      "_id": 1
+     },
+     "Item": {
+      "__node__": {},
+      "_id": 1
+     }
+    }
+   ]
+  }
+ ],
+ "FatalityCosmeticSlot": {
+  "__node__": {},
+  "_id": 4
+ },
+ "ArmyColorCosmeticSlot": {
+  "__node__": {},
+  "_id": 5
+ },
+ "HQSkinCosmeticSlot": {
+  "__node__": {},
+  "_id": 1
+ },
+ "ExpansionSkinCosmeticSlot": {
+  "__node__": {},
+  "_id": 2
+ },
+ "WorkerSkinCosmeticSlot": {
+  "__node__": {},
+  "_id": 3
+ },
+ "PortraitCosmeticSlot": {
+  "__node__": {},
+  "_id": 6
+ },
+ "BannerCosmeticSlot": {
+  "__node__": {},
+  "_id": 7
+ },
+ "EmoteCosmeticSlot1": {
+  "__node__": {},
+  "_id": 9
+ },
+ "EmoteCosmeticSlot2": {
+  "__node__": {},
+  "_id": 10
+ },
+ "EmoteCosmeticSlot3": {
+  "__node__": {},
+  "_id": 11
+ },
+ "EmoteCosmeticSlot4": {
+  "__node__": {},
+  "_id": 12
+ },
+ "SprayCosmeticSlot": {
+  "__node__": {},
+  "_id": 8
+ },
+ "EmoteCosmeticSlotLabelFilter": {
+  "__node__": {},
+  "RequiredLabels": [
+   {
+    "__node__": {},
+    "_id": 5
+   }
+  ],
+  "ExcludedLabels": []
+ },
+ "ProvingGrounds": "PPtr(m_FileID=0, m_PathID=7211574806335133792, assetsfile=<SerializedFile>)",
+ "CurrentSeason": {
+  "__node__": {},
+  "_id": 1
+ },
+ "UnitSlotClientConfig": "PPtr(m_FileID=0, m_PathID=-6347367697611055520, assetsfile=<SerializedFile>)",
+ "UnitCounterClientConfig": "PPtr(m_FileID=0, m_PathID=-1861427986805370616, assetsfile=<SerializedFile>)",
+ "DamageModifierDisplayConfig": "PPtr(m_FileID=0, m_PathID=-7928696873200746549, assetsfile=<SerializedFile>)",
+ "AIName": {
+  "__node__": {},
+  "m_TableReference": {
+   "__node__": {},
+   "m_TableCollectionName": "GUID:64b97d6e26e17484595646df1b708c7a"
+  },
+  "m_TableEntryReference": {
+   "__node__": {},
+   "m_KeyId": 33941311352733696,
+   "m_Key": ""
+  },
+  "m_FallbackState": 0,
+  "m_WaitForCompletion": 0,
+  "m_LocalVariables": []
+ },
+ "EnemyHQMarker": "PPtr(m_FileID=0, m_PathID=-8519509144126882326, assetsfile=<SerializedFile>)",
+ "ReconnectingClientConfig": {
+  "__node__": {},
+  "ShortReconnectingTime": 1.0,
+  "LongReconnectingTime": 5.0
+ },
+ "RepresentativeRadius": 15.0,
+ "RepresentativeAbilityRequirement": [
+  {
+   "__node__": {},
+   "_id": 12
+  },
+  {
+   "__node__": {},
+   "_id": 88
+  }
+ ],
+ "RepresentativeLabel": {
+  "__node__": {},
+  "_id": 32
+ },
+ "ContinuationRepresentativeLabel": {
+  "__node__": {},
+  "_id": 14
+ },
+ "StompFurthestThresholdSqrMag": 5000,
+ "UnitSFXLimitThreshold": 48,
+ "UnitSFXMaxSoundEvents": 32,
+ "UnitSFXLoopLimitThreshold": 16,
+ "SpectatorPlaybackSettings": {
+  "__node__": {},
+  "MinPlaybackSpeed": 0.25,
+  "MaxPlaybackSpeed": 8.0,
+  "SfxPitchPlayback": {
+   "__node__": {},
+   "LogScalar": 0.20000000298023224,
+   "UseTruePlaybackScalingInSloMo": 1
+  },
+  "MusicPitchPlayback": {
+   "__node__": {},
+   "LogScalar": 0.20000000298023224,
+   "UseTruePlaybackScalingInSloMo": 0
+  },
+  "AnimationPlaybackSpeed": {
+   "__node__": {},
+   "LogScalar": 0.20000000298023224,
+   "UseTruePlaybackScalingInSloMo": 1
+  },
+  "VfxPlaybackSpeed": {
+   "__node__": {},
+   "LogScalar": 0.20000000298023224,
+   "UseTruePlaybackScalingInSloMo": 1
+  },
+  "ReplayDistortion": {
+   "__node__": {},
+   "LogScalar": 0.3330000042915344,
+   "UseTruePlaybackScalingInSloMo": 0
+  }
+ },
+ "SpectatorCameraSettings": {
+  "__node__": {},
+  "SecondsToLookAhead": 1.5,
+  "MinSecondsToTween": 2.0,
+  "MaxSecondsToTween": 2.5,
+  "ScreenDisplacementCutThreshold": 0.8999999761581421
+ },
+ "GameSystemSettings": {
+  "__node__": {},
+  "DirectionalSectorSystemSettings": {
+   "__node__": {},
+   "SectorCount": 8,
+   "RepresentativePerSituation": 3,
+   "MaxRepresentativeDistance": 75.0,
+   "InnerRadius": 25.0,
+   "OutterRadius": 75.0,
+   "SampleRate": 0.25,
+   "MinSampleSize": 100,
+   "DebugFontSize": 20.0
+  },
+  "SpraySystemSettings": {
+   "__node__": {},
+   "MaxConcurrentSprayPerPlayer": 3,
+   "SprayRadius": 3.0
+  },
+  "DynamicResolution": {
+   "__node__": {},
+   "ProportionalGain": 0.30000001192092896,
+   "IntegralGain": 0.0,
+   "DerivativeGain": 0.0,
+   "DerivativeFilterCoefficient": 0.0,
+   "TargetGpuFrameTimeReservePercent": 0.0
+  },
+  "RangePreviewSystemSettings": {
+   "__node__": {},
+   "FullScreenDecalCompute": "PPtr(m_FileID=0, m_PathID=-1842566589604241264, assetsfile=<SerializedFile>)",
+   "DecalLayerMask": 2,
+   "RenderingYRange": "Vector2f(-4.0, 1.0)",
+   "StartAngleFade": 0.0,
+   "EndAngleFade": 90.0,
+   "OuterBorderWidth": 0.33000001311302185,
+   "FriendlyDecalColor": "ColorRGBA(r=0.01785719394683838, g=1.0, b=0.0, a=0.21568627655506134)",
+   "EnemyDecalColor": "ColorRGBA(r=1.0, g=0.022567909210920334, b=0.0, a=0.30588236451148987)",
+   "FriendlyBorderColor": "ColorRGBA(r=0.019607843831181526, g=1.0, b=0.0, a=0.43529412150382996)",
+   "EnemyBorderColor": "ColorRGBA(r=1.0, g=0.0235294122248888, b=0.0, a=0.6980392336845398)",
+   "FriendlyInnerCircleColor": "ColorRGBA(r=0.019607843831181526, g=1.0, b=0.0, a=0.30588236451148987)",
+   "EnemyInnerCircleColor": "ColorRGBA(r=1.0, g=0.0235294122248888, b=0.0, a=0.658823549747467)",
+   "InnerCircleWidth": 22.0,
+   "RotationSpeed": 0.03999999910593033,
+   "RadialTiling": 16.0,
+   "InnerRadialTexture": "PPtr(m_FileID=23, m_PathID=8925021610067463143, assetsfile=<SerializedFile>)",
+   "OuterRadialTexture": "PPtr(m_FileID=23, m_PathID=-6261971120436947294, assetsfile=<SerializedFile>)",
+   "GlobalFadeInAnimation": "AnimationCurve(m_Curve=[Keyframe(inSlope=0.0, outSlope=0.0, time=0.0, value=0.0, inWeight=0.0, outWeight=0.3333333432674408, weightedMode=0), Keyframe(inSlope=inf, outSlope=inf, time=7.0, value=0.0, inWeight=0.3333333432674408, outWeight=0.3333333432674408, weightedMode=0), Keyframe(inSlope=0.0, outSlope=0.0, time=8.0, value=0.0, inWeight=0.3333333432674408, outWeight=0.3333333432674408, weightedMode=0), Keyframe(inSlope=0.0, outSlope=0.0, time=9.0, value=1.0, inWeight=0.5795860290527344, outWeight=0.0, weightedMode=0)], m_PostInfinity=2, m_PreInfinity=2, m_RotationOrder=4)"
+  },
+  "UnitFadeSystemSettings": {
+   "__node__": {},
+   "UnitInFogLabel": {
+    "__node__": {},
+    "_id": 27
+   },
+   "FadeFactorDecayPerSimFrame": 0.019999999552965164,
+   "FogFadeOutShaderProperty": {
+    "__node__": {},
+    "_id": 21
+   }
+  }
+ },
+ "TailoredUxConfig": {
+  "__node__": {},
+  "_flashPlayButtonCount": 3
+ },
+ "LoadingTooltips": "PPtr(m_FileID=0, m_PathID=-1521198545919484810, assetsfile=<SerializedFile>)",
+ "UIRender3DUnitConfig": "PPtr(m_FileID=0, m_PathID=1152412883513417151, assetsfile=<SerializedFile>)",
+ "CBTOnlyEntitlements": [
+  {
+   "__node__": {},
+   "_id": 236
+  },
+  {
+   "__node__": {},
+   "_id": 209
+  },
+  {
+   "__node__": {},
+   "_id": 50
+  },
+  {
+   "__node__": {},
+   "_id": 246
+  },
+  {
+   "__node__": {},
+   "_id": 156
+  },
+  {
+   "__node__": {},
+   "_id": 196
+  },
+  {
+   "__node__": {},
+   "_id": 202
+  },
+  {
+   "__node__": {},
+   "_id": 221
+  }
+ ],
+ "RecommendedDecks": [
+  {
+   "__node__": {},
+   "DeckName": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240725661916073984,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Deck": {
+    "__node__": {},
+    "_name": "Defensive",
+    "_units": [
+     {
+      "__node__": {},
+      "_id": 27
+     },
+     {
+      "__node__": {},
+      "_id": 105
+     },
+     {
+      "__node__": {},
+      "_id": 17
+     },
+     {
+      "__node__": {},
+      "_id": 70
+     },
+     {
+      "__node__": {},
+      "_id": 39
+     },
+     {
+      "__node__": {},
+      "_id": 54
+     },
+     {
+      "__node__": {},
+      "_id": 37
+     },
+     {
+      "__node__": {},
+      "_id": 72
+     }
+    ],
+    "_activeAbilities": [
+     {
+      "__node__": {},
+      "_id": 1
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     }
+    ]
+   },
+   "PlayStyleTip": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240725835199549440,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Tips": [
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240725888748228608,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-327885359150253270, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240725963629137920,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-5514134161602783827, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726019555987456,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-1801490938558202650, assetsfile=<SerializedFile>)"
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "DeckName": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240726443281354752,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Deck": {
+    "__node__": {},
+    "_name": "Air",
+    "_units": [
+     {
+      "__node__": {},
+      "_id": 1
+     },
+     {
+      "__node__": {},
+      "_id": 105
+     },
+     {
+      "__node__": {},
+      "_id": 41
+     },
+     {
+      "__node__": {},
+      "_id": 51
+     },
+     {
+      "__node__": {},
+      "_id": 57
+     },
+     {
+      "__node__": {},
+      "_id": 29
+     },
+     {
+      "__node__": {},
+      "_id": 58
+     },
+     {
+      "__node__": {},
+      "_id": 30
+     }
+    ],
+    "_activeAbilities": [
+     {
+      "__node__": {},
+      "_id": 1
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     }
+    ]
+   },
+   "PlayStyleTip": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240726476445716480,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Tips": [
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726548965232640,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-4233391409972447470, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726575418707968,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=7566124541168164255, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726605366038528,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-6089319137253187932, assetsfile=<SerializedFile>)"
+    }
+   ]
+  },
+  {
+   "__node__": {},
+   "DeckName": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240726869338755072,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Deck": {
+    "__node__": {},
+    "_name": "Counter",
+    "_units": [
+     {
+      "__node__": {},
+      "_id": 1
+     },
+     {
+      "__node__": {},
+      "_id": 24
+     },
+     {
+      "__node__": {},
+      "_id": 17
+     },
+     {
+      "__node__": {},
+      "_id": 51
+     },
+     {
+      "__node__": {},
+      "_id": 37
+     },
+     {
+      "__node__": {},
+      "_id": 29
+     },
+     {
+      "__node__": {},
+      "_id": 41
+     },
+     {
+      "__node__": {},
+      "_id": 73
+     }
+    ],
+    "_activeAbilities": [
+     {
+      "__node__": {},
+      "_id": 1
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     },
+     {
+      "__node__": {},
+      "_id": 0
+     }
+    ]
+   },
+   "PlayStyleTip": {
+    "__node__": {},
+    "m_TableReference": {
+     "__node__": {},
+     "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+    },
+    "m_TableEntryReference": {
+     "__node__": {},
+     "m_KeyId": 240726901249019904,
+     "m_Key": ""
+    },
+    "m_FallbackState": 0,
+    "m_WaitForCompletion": 0,
+    "m_LocalVariables": []
+   },
+   "Tips": [
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726938918064128,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=-2680353538615561584, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726963526045696,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=6231098742405787252, assetsfile=<SerializedFile>)"
+    },
+    {
+     "__node__": {},
+     "TipString": {
+      "__node__": {},
+      "m_TableReference": {
+       "__node__": {},
+       "m_TableCollectionName": "GUID:5444a92bcd14be8449d73651b0d0c062"
+      },
+      "m_TableEntryReference": {
+       "__node__": {},
+       "m_KeyId": 240726989371346944,
+       "m_Key": ""
+      },
+      "m_FallbackState": 0,
+      "m_WaitForCompletion": 0,
+      "m_LocalVariables": []
+     },
+     "TipImage": "PPtr(m_FileID=23, m_PathID=3068623784307307464, assetsfile=<SerializedFile>)"
+    }
+   ]
+  }
+ ],
+ "references": {
+  "__node__": {},
+  "version": 2,
+  "RefIds": []
+ }
+}

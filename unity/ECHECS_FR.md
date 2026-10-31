@@ -1,0 +1,111 @@
+# Echecs et faux departs - client Unity
+
+Journal des erreurs rencontrees pendant la restauration Unity 6. Chaque entree
+donne la cause retenue et le fichier corrige ; les captures et logs restent sur
+`E:` et ne sont pas versionnes.
+
+## Build et editeur
+
+- **Build #23** : `Succeeded (2 erreurs, 7 635 600 066 octets)`. Les deux
+  erreurs sont des shaders exportes factices, pas des erreurs C# ; le player
+  demarre et tous les ecrans testes fonctionnent.
+- **Crash Unity a la sortie** apres un build pourtant reussi : la pile se
+  termine par `Application::Exit` / `EditorApplication_CUSTOM_Exit`. Non
+  bloquant, mais il ne faut pas interpreter ce code de sortie comme un echec
+  du build ; verifier la ligne `Build succeeded` et la taille du player.
+- **710 shaders sur 728 sont des factices AssetRipper** : les materiaux
+  additifs rendent souvent un quad blanc. Correctif : retirer le materiau au
+  runtime (`NormalizeMaterials`) et retailler les alphas. Voir
+  `ASSETRIPPER_SHADERS_FR.md`.
+- **`RGame.UI.DoozyRuntime.Bindy.dll`** leve une `TypeLoadException` pendant
+  `CoreUtils.LoadAllAssets`. Le plugin est exclu du player ; les animations
+  Doozy ne tournent pas et les `CanvasGroup` sont forces par
+  `MenuController.ForceVisible`.
+- **`DebugUICanvas.prefab`** conserve 33 references `DebugUIHandler*`
+  introuvables. Le canvas n'est pas instancie par l'application.
+- **`HDCameraUI`** de `RGameManagers.unity` n'a pas d'equivalent runtime ; le
+  HUD retail n'est pas reconstruit.
+
+## UI retail
+
+- **Fond du menu noir** : `MenuController.BuildMenu` desactivait
+  `BackgroundContainer`, et les materiaux additifs exportes rendaient la
+  grille quasi invisible. Le decor retail est reactive et retaille apres
+  `NormalizeMaterials` (voir `UI_REELLE_FR.md`, « Fond du menu »).
+- **Fausse piste atlas pour le fond sombre** : le probleme ne venait pas des
+  decoupes d'atlas `MenuSpriteAtlas` mais de `NormalizeMaterials`, qui
+  remontait les Images additives a alpha 0.9. Premiere correction trop
+  sombre apres tonemap HDRP ; les valeurs finales sont
+  `AppMenuWash (0.055, 0.10, 0.15)`, `Grid 0.18`, `Grid_Crosses 0.26`,
+  `Glow 0.55`, `BottomFlair 0.90` teinte `(0.22, 0.52, 1)`.
+- **Faux positifs ClickDebug** : l'ancien diagnostic cherchait le premier
+  `Selectable` de la liste de raycast, donc un panneau modal au-dessus d'un
+  bouton etait annonce `HIT`. `ClickDebug.Report` ne considere plus que
+  l'objet reellement au-dessus, verifie `isActiveAndEnabled` /
+  `IsInteractable`, et signale le bouton bloque sous le panneau (`BLOQUE`).
+  Verifie sur le player build #24 : `HIT` (OPTIONS), `INACTIF` (VOIR AVEC
+  D'AUTRES), `MISS` (fond vide), `MISS (UI non interactif au-dessus)` avec
+  `bouton derriere=StatsButton` (menu Options ouvert) et `BLOQUE` (voile de la
+  modale Stats). Voir `UI_REELLE_FR.md`, « Diagnostic de clic ».
+- **Croix de clic decalee** : les captures plein cadre incluaient la barre de
+  titre. `BattleAces_shot.ps1` capture la zone cliente et
+  `BattleAces_click.ps1 -space client` convertit depuis cette origine
+  (origine client a 1600 x 900 : `(1128,77)`).
+- **Curseur arc-en-ciel dans les captures** : ce n'est pas un artefact de
+  l'UI. `BattleAces_shot.ps1` dessine le curseur OS a sa position reelle ;
+  l'icone « sablier » arc-en-ciel vient du curseur Windows, pas du jeu.
+- **Cartes de mode toutes en `1v1`** : les cartes partageaient le placeholder
+  `[PH] 1v1`. `LabelModeCards` / `SetCardLabel` ecrivent des libelles bruts
+  (`1v1`, `2v2`, `1vAI`) que le re-patch de langue ne remplace plus.
+- **Liste deroulante invisible** : `Template/Viewport` exporte en taille
+  nulle. `FixDropdownTemplate` repare la geometrie a l'execution.
+
+## Replays
+
+- **Alignement carte a 180 degres** : le premier rendu inversait X et Y. Le
+  test de praticabilite etait ambigu (le terrain est presque symetrique),
+  mais le trou central et la convention d'ecriture de la texture montrent que
+  la grille brute est `col = X`, `row = Z` avec la ligne 0 au Z minimum.
+  `WorldToMap` inverse **uniquement Y** et `BuildMapTexture` ecrit la ligne 0
+  en haut. Voir `REPLAY_FR.md`.
+- **`list index out of range`** a l'export de
+  `lego37-vs-Robot d'entrainement-build-37822_2026.10.24-04.58.14.rep` :
+  evenement de replay non couvert par `export_replay.py`. Le fichier n'entre
+  pas dans le manifeste ; le navigateur ne le liste pas.
+- **Replays 2v2 vides** : beaucoup ne contiennent ni `create_entity` ni
+  `execute_command`. L'apercu et les statistiques restent statiques ; les
+  valeurs unavailable sont affichees `-`.
+- **Practice Bot immobile** : ses ordres sont presque uniquement
+  `train` / `build` / `rally`, sans deplacement d'armee. Le replay montre
+  surtout les mouvements du joueur local.
+- **Pas d'identifiants d'entite fiables** : l'ordre des `createEntity` ne
+  permet pas de rattacher chaque commande a une unite precise. La lecture
+  applique les commandes par type et par equipe ; c'est une reconstruction
+  visuelle, pas la simulation retail.
+- **`RGame.dll`** ne contient que des stubs (`Replay.LoadFromStream` fait un
+  `ret`) : sante, morts, projectiles et fog of war ne sont pas rejoues.
+
+## Localisation et polices
+
+- **Glyphe `温` absent en `zh-CN`** : `NotoSansSC_zhCN-Medium SDF` est un
+  sous-ensemble statique retail. `UiLocalization.LocaleFont` ajoute un secours
+  dynamique complet construit depuis `NotoSansSC-Bold.otf`, en tete de
+  chaine. Le sous-titre `重温你录制的对局` s'affiche correctement.
+- **Secours dynamiques exportes inutilisables** : certains
+  `-Fallback SDF` ont un atlas absent du player et levaient
+  `MissingReferenceException` sur `m_AtlasTextures`, ce qui vidait tout le
+  texte. `SanitizeFont` retire uniquement ces secours casses.
+- **Avertissement d'ellipse** : `Tomorrow-Bold SDF` ne contient pas le glyphe
+  d'ellipse. TMP passe en mode `Truncate` et journalise un avertissement par
+  locale ; il est benin et n'empeche pas l'affichage.
+
+## Outils et captures
+
+- **Fenetre non focalisee** : les clics synthetiques echouent sans
+  `SetForegroundWindow`. `BattleAces_click.ps1` le fait avant chaque clic.
+- **Double ecran** : les coordonnees ecran absolues dependent du moniteur.
+  Utiliser `-space client` (origine haut-gauche de la zone cliente) pour des
+  tests reproductibles.
+- **Screenshot et curseur** : les captures peuvent etre faites sans focus
+  (`-noFocus`) ; le curseur est dessine a sa position reelle, ce qui aide a
+  verifier le decalage de la croix ClickDebug.

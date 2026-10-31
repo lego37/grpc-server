@@ -1,0 +1,127 @@
+# Configuration effective au 31/10/2026
+
+Deux états distincts sont documentés ici :
+
+- **build livré** : `E:\Battle Aces (Beta)\default` (copie quasi pure) ;
+- **montage de test** : `E:\Battle Aces (Beta)\Battle Aces (Beta) - free`.
+
+## 0. Build livré
+
+| Fichier | SHA-256 |
+|---|---|
+| `frontconfig-client.toml` | `E4A6FDE87952F90D3F85E198EE600426FA86380A8F93178B2FE223D47392F916` |
+| `gameconfig-client.toml` | `490EA9EA0554B94F58C723C7A22D1B3D93347A2EF99152760A9C8D42319C0656` |
+| `gameconfig-server.toml` | `0AA616C55DC03EC429F09DC5CB7946AF08B58A96F19431337509D543B3790CD4` |
+
+`frontconfig-client.toml` livré :
+
+```toml
+title = "RGame Front Configuration"
+
+[server]
+#port = 10148                #Local
+port = 31001                 #Prod
+#port = 30000                #Minikube VIP
+
+#address = "127.0.0.1"       #Local
+#address = "10.0.0.108"      #Minikube
+```
+
+Aucune section `[client]`. `address` commentée → adresse vide →
+`BuildFrontAddressFromAPI()` → `front-live.ext.prod.uncapped.games`.
+
+`gameconfig-client.toml` livré : un **seul** `default = true`
+(`minikube-vip`). `local-namespace-none` est à `default = false`.
+
+## 1. `frontconfig-client.toml` du montage
+
+Chemin : `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\frontconfig-client.toml`
+(SHA-256 `3B3F7A11275274C465C35F1CABA235227568FE0815807C4FDCAF249F4C02D72B`)
+
+```toml
+title = "RGame Front Configuration"
+
+[server]
+port = 10148
+address = "127.0.0.1"
+
+[client]
+skip_version_check = true
+bypass_steam_auth = true
+dev_mode = true
+```
+
+> Les clés `[client]` ont été **ajoutées par le montage** ; elles sont absentes
+> du fichier livré. Elles ne sont référencées ni dans `GameAssembly.dll` ni dans
+> les chaînes analysées. Aucun effet client prouvé.
+
+## 2. `gameconfig-client.toml` du montage
+
+Sept environnements, dans cet ordre :
+
+| # | `name` | `isValid` | `default` | Front | Port | Parties |
+|---:|---|---|---|---|---:|---|
+| 1 | `local-namespace-none` | true | **true** | `127.0.0.1` | 10148 | `localhost 127.0.0.1:10148` |
+| 2 | `local-namespace-none-2` | true | false | `127.0.0.1` | 10149 | `localhost 127.0.0.1:10148` |
+| 3 | `minikube` | true | false | `front.dev.local.uncapped.games` | 31001 | — |
+| 4 | `minikube-vip` | true | true | `vip.stage.local.uncapped.games` | 30000 | — |
+| 5 | `minikube-batman` | true | false | `front-batman.stage.local.uncapped.games` | 30101 | — |
+| 6 | `minikube-robin` | true | false | `front-robin.stage.local.uncapped.games` | 31101 | — |
+| 7 | `always-invalid` | false | false | `localhost` | 13337 | — |
+
+Le montage contient **deux** environnements `default = true` parce que
+`local-namespace-none` a été passé de `false` à `true`. Le fichier livré n'en
+contient qu'un (`minikube-vip`). Le premier de la liste gagne dans la pratique ;
+ce n'est pas un mécanisme de priorité documenté.
+
+## 3. `gameconfig-server.toml`
+
+```toml
+title = "RGame Configuration"
+
+[server]
+port = 10148
+
+[http]
+port = 20148
+```
+
+Le client journalise `default port [10148] loaded from server config.toml`
+pendant l'initialisation du service de jeu. Ce port est un repli : l'adresse et
+le port réellement utilisés pour `GameConnection` viennent du
+`GameConnectionInfo` renvoyé par le front (`create_game_response`,
+`matchmaking_game_found_notification`, `joined_game`).
+
+Seule différence avec le fichier livré : une ligne de commentaire
+`#port = 10148` ajoutée avant la valeur active.
+
+## 4. Résolution de l'adresse front
+
+Ordre prouvé :
+
+1. `VariableRegister.Instance.FrontOverride` (rempli par `-frontoverride`) ;
+2. `frontconfig-client.toml`, section `[server]` (`address`, `port`) ;
+3. si `server.address` est absent ou vide : `BuildFrontAddressFromAPI()`, qui
+   retourne la constante `front-live.ext.prod.uncapped.games`.
+
+Le nom `BuildFrontAddressFromAPI` est trompeur : la fonction ne fait aucun appel
+réseau ni DNS ; elle retourne une chaîne codée en dur.
+
+## 5. Fichiers candidats
+
+Ordre de recherche (`GetConfigFileLocation`) :
+
+| Service | 1er candidat | 2e candidat |
+|---|---|---|
+| Front | `../server/src/configs/frontconfig-client.toml` | `frontconfig-client.toml` |
+| Jeu | `../server/src/configs/gameconfig-client.toml` | `gameconfig-client.toml` |
+
+Le premier fichier qui existe gagne. Les chemins sont relatifs au répertoire de
+travail du processus, pas au dossier de l'exécutable. Lancer le jeu depuis un
+autre répertoire change donc le fichier lu.
+
+## 6. Commande de vérification
+
+```powershell
+py -3.11 -c "import tomllib; d=tomllib.load(open(r'E:\Battle Aces (Beta)\default\gameconfig-client.toml','rb')); [print(e['name'], e.get('default')) for e in d['environments']]"
+```

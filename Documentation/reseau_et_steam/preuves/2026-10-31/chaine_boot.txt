@@ -1,0 +1,98 @@
+# Chaîne de boot réseau et preuves d'exécution
+
+## 1. Extraits de `Player.log` (retail, 29/10/2026)
+
+Source : `E:\Battle Aces (Beta)\work\demarrage\preuves\2026-10-29\ba_retail_10151_20261029.log`
+
+```text
+Build Version: 37822
+Steam Initialized!
+> [Steam Client Name]   = ilego37
+> [Steam Client Id]     = 76561198090297144
+Command Line Args: ...\Battle Aces.exe -frontoverride 127.0.0.1:10151 -logFile ...
+...
+Connecting to: 127.0.0.1:10151 Service: front
+New front connection status: Connecting
+...
+[Front] FinalizeLoginResponse Login successful!
+[Account] Loading ProfileCache with new payload.
+New front connection status: Connected
+[Front] requesting game versions from front.
+Front API Version match successful. Server API = { "major": 1 } | Client API = 40
+Build Version match successful. Server Build Allow List = [ ] | Client Build = 37822
+...
+CreateGameRequest AI Match, GameMode: ModeFtue
+ProcessCreateGameResponse: { "createdGame": { "address": "127.0.0.1", "port": 10151, ... } }
+JoinGame Attempt: { "address": "127.0.0.1", "port": 10151, ... }, isSpectator: False, isReconnect: False, frame: -1
+Connecting to: 127.0.0.1:10151 Service: game
+...
+default port [10148] loaded from server config.toml
+JoinGame Attempt: { "address": "127.0.0.1", "port": 10151, ... }
+Connecting to: 127.0.0.1:10151 Service: game
+```
+
+Observations :
+
+- le front est contacté avant le jeu ;
+- l'adresse passée à `-frontoverride` est utilisée pour le front **et** pour le
+  jeu, parce que FrontEmu renvoie la même adresse/port dans
+  `create_game_response` ;
+- `default port [10148] loaded from server config.toml` est une trace du
+  chargement de `gameconfig-server.toml` ; elle ne remplace pas le port reçu
+  dans `GameConnectionInfo` ;
+- le service de jeu peut être ouvert deux fois (reconnexion / seconde
+  connexion de la même session dans ce scénario).
+
+## 2. Adresses des méthodes
+
+| Méthode | Adresse | Preuve |
+|---|---|---|
+| `RGameSingleton.Init` | `0x183DE6B00` | `names_index.tsv`, IL `il_rgamesingleton_init` |
+| `ServiceManager.Init` | `0x183E57470` | `names_index.tsv`, `disasm_servicemanager_init.txt` |
+| `FrontServerIntegration.Init` | `0x183E36630` | `disasm_front_init.txt` |
+| `GameServerIntegration.Init` | `0x183E4CDB0` | `disasm_game_init.txt` |
+| `FrontServerIntegration.ConnectToService` | `0x18256DA30` | `disasm_connect_service.txt` |
+| `GameServerIntegration.ConnectToService` | `0x1825706D0` | `disasm_connect_service.txt` |
+| `ServiceIntegration<T>.ConnectToService` générique | `0x18256DA30` (front) / `0x1825706D0` (jeu) | `disasm_connect_service.txt` |
+| `Grpc.Core.Channel..ctor(string, ChannelCredentials, IEnumerable<ChannelOption>)` | `0x1831CBD30` | `disasm_connect_service.txt` |
+| `ChannelCredentials.get_Insecure` | `0x1831C6630` ; thunk utilisé `0x182583780` | `disasm_insecure.txt`, `disasm_connect_service.txt` |
+| `FrontServerIntegration.NewGrpcConnection` | `0x183E34550` | `disasm_newgrpc.txt` |
+| `GameServerIntegration.NewGrpcConnection` | `0x183E4CC90` | `disasm_game_setup.txt` |
+| `FrontServerIntegration.Login` | `0x183E3CEA0` | `names_index.tsv`, `il_front_login.txt` |
+| `FrontServerIntegration.SteamLoginAsync` | `0x183E3CB70` | `names_index.tsv` |
+| `ProtocolUtil.BuildDebugLogin` | `0x183DCC100` | `disasm_build_debug_login.txt` |
+
+## 3. Ordre de construction (prouvé par IL et désassemblage)
+
+```text
+RGameSingleton.Init
+  └─ new ServiceManager
+       └─ ServiceManager.Init
+            ├─ new FrontServerIntegration
+            ├─ FrontServerIntegration.Init
+            │    ├─ ServiceIntegration<T>.Init        (construit ClientConfig)
+            │    ├─ chargement frontconfig-client.toml
+            │    ├─ BuildFrontAddressFromAPI si adresse vide
+            │    └─ abonnement VariableRegister.OnChanged
+            └─ GameServerIntegration.Init
+                 └─ chargement gameconfig-client.toml / gameconfig-server.toml
+  └─ FrontServerIntegration.ConnectToService   (si les prérequis sont remplis)
+```
+
+`ConnectToService` :
+
+1. vérifie `ConnectionRequirementsMet()` ;
+2. construit `address + ":" + port` ;
+3. journalise `Connecting to: ... Service: ...` ;
+4. crée `new Channel(target, ChannelCredentials.Insecure, null)` ;
+5. crée le client généré (`NewServiceClient`) ;
+6. ouvre le flux bidi (`NewGrpcConnection`) ;
+7. démarre la lecture et l'écriture des files.
+
+## 4. Commande de reproduction
+
+```powershell
+cd "E:\Battle Aces (Beta)\work\serveur\analysis"
+py -3.11 il2cpp_disasm.py 0x18256DA30 0x1825706D0 > disasm_connect_service.txt
+py -3.11 il2cpp_disasm.py 0x183E34550 0x183E4CC90 > disasm_newgrpc.txt
+```

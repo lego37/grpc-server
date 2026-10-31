@@ -1,0 +1,285 @@
+{
+ "m_Enabled": 1,
+ "m_GameObject": "PPtr(m_FileID=0, m_PathID=0, assetsfile=<SerializedFile>)",
+ "m_Name": "GlobalConfigDefinition",
+ "m_Script": "PPtr(m_FileID=0, m_PathID=6869996738404494615, assetsfile=<SerializedFile>)",
+ "_deckConfiguration": {
+  "__node__": {},
+  "_deck": [
+   1,
+   1,
+   4,
+   16,
+   8,
+   32,
+   128,
+   256
+  ]
+ },
+ "_workerUnitType": {
+  "__node__": {},
+  "_id": 7
+ },
+ "_hqUnitType": {
+  "__node__": {},
+  "_id": 3
+ },
+ "_expansionBuiltUnitType": {
+  "__node__": {},
+  "_id": 18
+ },
+ "_expansionDormantUnitType": {
+  "__node__": {},
+  "_id": 19
+ },
+ "_unitHitByAttackLabel": {
+  "__node__": {},
+  "_id": 16
+ },
+ "_delayedCommandTime": 5.0,
+ "_pregameCountdownLength": 6,
+ "_gameLength": 540,
+ "_surrenderCooldownTime": 60,
+ "_balanceOfPowerLength": 60,
+ "_maxQueuedCommands": 20,
+ "_suddenDeathRules": [
+  {
+   "__node__": {},
+   "_balanceOfPowerThreshold": 0.5001000165939331,
+   "_timeUntilDead": 0.0
+  },
+  {
+   "__node__": {},
+   "_balanceOfPowerThreshold": 0.0,
+   "_timeUntilDead": 0.0010000000474974513
+  }
+ ],
+ "_pingCadenceRules": {
+  "__node__": {},
+  "_executionsPerCadence": 3,
+  "_cadenceTime": 8.0
+ },
+ "_pingAdditionalCadenceRules": {
+  "__node__": {},
+  "_executionsPerCadence": 1,
+  "_cadenceTime": 5.0
+ },
+ "_sprayCadenceRules": {
+  "__node__": {},
+  "_executionsPerCadence": 1,
+  "_cadenceTime": 20.0
+ },
+ "_emoteCadenceRules": {
+  "__node__": {},
+  "_executionsPerCadence": 1,
+  "_cadenceTime": 5.0
+ },
+ "_outOfCombat": {
+  "__node__": {},
+  "_modifiers": [
+   {
+    "__node__": {},
+    "_id": 19
+   }
+  ]
+ },
+ "_timeUntilOutOfCombat": 5.0,
+ "_workerBuildTime": 60.0,
+ "_hqHealthIncreasePerSupply": 720,
+ "_supplyCapacity": 200,
+ "_hqResourceBaseMultiplier": 1.0,
+ "_primaryFundPerWorkerPerMinute": 45,
+ "_secondaryFundPerWorkerPerMinute": 18,
+ "_startingAmountPrimaryResource": 400,
+ "_startingAmountSecondaryResource": 400,
+ "_maxEntityFollowDistance": 40.0,
+ "_minEntityAgroRange": 10.0,
+ "_stickyTargetForgetRange": 20.0,
+ "_callForHelpDistance": 10.0,
+ "_fleeDistance": 3.0,
+ "_activationTime": 0.5,
+ "_idleTimeBeforeReturningToOrigin": 2.0,
+ "_idleTimeAfterArrivalAcceptingDisplacement": 2.0,
+ "_visionLingerTime": 3.0,
+ "_inheritLabelsToLingerVision": 0,
+ "_flyingHeight": 4.0,
+ "_hqShockWaveRadius": 10000.0,
+ "_hqShockWaveSpeed": 10000.0,
+ "_hqShockWaveDelay": 0.10000000149011612,
+ "_gameFilters": {
+  "__node__": {},
+  "_engagedLabel": {
+   "__node__": {},
+   "_id": 4
+  },
+  "_cloakedFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 4
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_detectorFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 5
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_immobileFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 6
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_deployedFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 7
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_flyingFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 2
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_hoverFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 18
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_includeInSelectAllArmy": {
+   "__node__": {},
+   "RequiredLabels": [],
+   "ExcludedLabels": [
+    {
+     "__node__": {},
+     "_id": 20
+    },
+    {
+     "__node__": {},
+     "_id": 8
+    }
+   ]
+  },
+  "_revealedFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 21
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_variableBlockerFilter": {
+   "__node__": {},
+   "RequiredLabels": [
+    {
+     "__node__": {},
+     "_id": 24
+    }
+   ],
+   "ExcludedLabels": []
+  },
+  "_hqShockWaveFilter": {
+   "__node__": {},
+   "RequiredLabels": [],
+   "ExcludedLabels": []
+  },
+  "_hqShockwaveArmyFilter": 3,
+  "_inCombatLabel": {
+   "__node__": {},
+   "_id": 22
+  },
+  "_killingBlowLabel": {
+   "__node__": {},
+   "_id": 9
+  },
+  "_teleportOutLabel": {
+   "__node__": {},
+   "_id": 20
+  },
+  "_teleportInLabel": {
+   "__node__": {},
+   "_id": 19
+  },
+  "_activatingFlagLabel": {
+   "__node__": {},
+   "_id": 29
+  },
+  "_unitMoveFlagLabel": {
+   "__node__": {},
+   "_id": 23
+  },
+  "_unitWarmupFlagLabel": {
+   "__node__": {},
+   "_id": 24
+  },
+  "_unitAttackFlagLabel": {
+   "__node__": {},
+   "_id": 25
+  },
+  "_unitCooldownFlagLabel": {
+   "__node__": {},
+   "_id": 26
+  },
+  "_onlyRevealedFlagLabel": {
+   "__node__": {},
+   "_id": 27
+  },
+  "_unitNotMovingFlagLabel": {
+   "__node__": {},
+   "_id": 30
+  },
+  "_unitNoAttackingFlagLabel": {
+   "__node__": {},
+   "_id": 31
+  },
+  "_unitInAttackCycleFlagLabel": {
+   "__node__": {},
+   "_id": 33
+  },
+  "_selfDestructLabel": {
+   "__node__": {},
+   "_id": 13
+  },
+  "_smallLabel": {
+   "__node__": {},
+   "_id": 22
+  },
+  "_bigLabel": {
+   "__node__": {},
+   "_id": 35
+  },
+  "_coreUnitLabel": {
+   "__node__": {},
+   "_id": 34
+  }
+ },
+ "_allowDualResearch": 0
+}

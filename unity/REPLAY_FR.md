@@ -76,10 +76,17 @@ deserialiser les dictionnaires.
 
 ## Rendu
 
-- Carte : texture 760 x 760 generee depuis le RLE. La ligne 0 du fichier est
-  le **Z maximum** (nord) : les lignes sont inversees (`flipY`) pour que les
-  10 spawns initiaux tombent sur du sol praticable.
-- Monde centre en `(0,0)`, bornes x `[-271, 271]`, z `[-270, 270]`.
+- Carte : texture `width x height` (542 x 540) generee depuis le RLE. La
+  grille brute est indexee `col = X`, `row = Z` ; la ligne 0 est le **Z
+  minimum**. `BuildMapTexture` l'ecrit en haut de la texture
+  (`pixelRow = height - 1 - row`).
+- `WorldToMap` inverse donc **uniquement Y** :
+  `x = nx * size`, `y = (1 - nz) * size`. L'ancien rendu inversait aussi X
+  (rotation 180 degres) : le trou central du terrain etait alors du mauvais
+  cote. Validation visuelle build #23 : QG local (bleu) en bas a droite, QG
+  ennemi (rouge) en haut a gauche, conformement a l'identite X/Z brute.
+- Monde centre en `(0,0)`, bornes x `[-271, 271]`, z `[-270, 270]`
+  (`cellSize = 0.5`, `542 x 540` cellules).
 - Unites : disques et anneaux proceduraux aux couleurs d'equipe, icone via
   `UnitIconCatalog` (recherche normalisee, insensible a la casse), repli sur
   un label `HQ` / `EXP` pour les structures.
@@ -90,6 +97,67 @@ deserialiser les dictionnaires.
   tant que l'unite est en etat `attacking`.
 - Promotion KingCrab : la moitie des crabs de l'equipe 0 est promue au premier
   ordre de type 80 (frame 1415), log `crabes promus en KingCrab=5`.
+
+## Navigateur de replays
+
+Ouvre par le bouton `REPLAY` du menu principal ou `F8`. Il est cree par
+l'application (aucun prefab retail dedie) et reutilise les sprites, polices et
+couleurs du menu retail via `ReplayUiCatalog`.
+
+### Donnees
+
+- `serveur/analysis/export_all_replays.py` exporte les `.rep` de
+  `AutoSaveReplays` vers `Assets/App/Resources/Replays/<id>.json` et ecrit
+  `manifest.json` : `id`, fichier, titre, date, build, mode, carte, fps,
+  frames, equipe locale, duree, taille, joueurs et decks.
+- Etat build #23 : **99 replays** dans le manifeste (100 fichiers JSON avec
+  l'ancien `sample_replay.json`), aucun JSON reference manquant.
+- Build #25 : navigateur, `VOIR EN SOLO` (`fr`), `RETOUR` vers le navigateur
+  et `F8` vers le menu revalides apres le reglage final du fond de menu.
+- Un export echoue encore sur
+  `lego37-vs-Robot d'entrainement-build-37822_2026.10.24-04.58.14.rep`
+  (`list index out of range`). Voir `ECHECS_FR.md`.
+
+### Ecran (reference 1920 x 1080)
+
+- En-tete : titre 44 pt, sous-titre 17 pt, regle horizontale.
+- Liste : panneau `520 x 820` a `(60,150)`, lignes `82 px` espacees de
+  `6 px`, scrollbar permanente ; le compteur est localise.
+- Apercu : panneau `640 x 640` a `(620,150)`, carte `530 x 530`, titre et
+  meta joueurs/mode, timeline, boutons retour / lecture-pause / vitesse /
+  statistiques.
+- Decks : panneau `576 x 640` a `(1284,150)`, deux cartes joueur avec les
+  8 slots du deck (icones retail, libelles localises).
+- Actions : `VOIR EN SOLO` (250 x 64) lance le replay selectionne ;
+  `VOIR AVEC D'AUTRES` est **desactive** et grise, avec la mention hors ligne
+  (`@App/ReplayOffline`) ; `PLUS D'OPTIONS`, `STATISTIQUES`, `RETOUR`.
+- La selection d'une ligne recharge l'apercu et les decks sans lancer la
+  simulation complete. `VOIR EN SOLO` appelle `MenuController.OpenReplay`
+  puis l'ecran `ReplayUI` ; le `RETOUR` du lecteur revient au navigateur.
+
+### Statistiques
+
+- Resume : duree, carte, date, build.
+- Par joueur : nom, equipe, deck 8 slots.
+- Joueur local : unites deployees, nombre d'ordres, APM. Les donnees non
+  reconstruisibles (ennemi, replay sans commandes) restent `-`.
+- Modal `1280 x 860` ; fermeture par la croix ou `Echap`. La note
+  `@App/ReplayNoStats` rappelle que la simulation retail n'est pas rejouee.
+
+### Localisation et polices
+
+- Toutes les chaines du navigateur et du lecteur sont des cles `@App/...`
+  presentes dans les 16 `ui_<locale>.json`.
+- Les libelles crees a l'execution utilisent `UiLocalization.LocaleFont` :
+  l'asset retail de la langue (JP/KR/SC/TC/RU) est conserve et recoit en tete
+  de chaine un secours dynamique complet (`AttachDynamicFallback`) construit
+  depuis le TTF/OTF source. Cela corrige les glyphes absents des
+  sous-ensembles retail, par ex. `温` dans `重温你录制的对局`.
+- Balayage build #23 : 15 locales (`ja`, `fr`, `ko`, `zh-HK`, `ru`, `en`,
+  `de`, `es-419`, `es-ES`, `it`, `nl`, `pl`, `pt-BR`, `pt-PT`, `sv`) + le
+  `zh-CN` deja valide, aucun tofu. Lecture solo `ja`, `fr`, `zh-CN` : titres,
+  statut, carte et actions localises. Seul avertissement benin :
+  l'ellipse de `Tomorrow-Bold SDF`, absente de la police retail.
 
 ## Barre ReplayUI
 
@@ -209,5 +277,11 @@ ReplayUI TEST restaure replays=True restore=False
 - Le Practice Bot ne donne presque que des ordres `train` / `build` / `rally` :
   son armee reste a la base, le replay montre surtout les mouvements du joueur
   local.
+- De nombreux replays 2v2 ne contiennent ni `create_entity` ni
+  `execute_command` : l'apercu et les statistiques restent alors statiques ou
+  vides.
+- Un replay ne s'exporte pas encore (`list index out of range`, voir
+  `ECHECS_FR.md`) ; le navigateur ignore simplement les fichiers absents du
+  manifeste.
 - Pas de fog of war ni de lock camera (cases retail masquees).
 - Le replay est une validation visuelle, pas une preuve de simulation.

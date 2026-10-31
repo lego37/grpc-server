@@ -1,0 +1,53 @@
+syntax = "proto3";
+import "common_data_pb.proto";
+import "common_pb.proto";
+
+
+package common_pb;
+
+enum ServiceDeployType {
+  SERVICE_DEPLOY_TYPE_NONE = 0;
+  SERVICE_DEPLOY_TYPE_LOCAL = 1;
+  SERVICE_DEPLOY_TYPE_MINIKUBE = 2;
+  SERVICE_DEPLOY_TYPE_SPINNAKER = 3;
+  SERVICE_DEPLOY_TYPE_ARGO_CD = 4;
+}
+enum AIReason {
+  AI_REASON_NONE = 0;
+  AI_REASON_IN_PG = 1;
+  AI_REASON_FIRST_POST_PG_GAME = 2;
+  AI_REASON_LOSING_STREAK = 3;
+  AI_REASON_FTUE_WIN_RATE_BOOST = 4;
+  AI_REASON_LADDER_WIN_RATE_BOOST = 5;
+  AI_REASON_LONG_QUEUE_TIME = 6;
+}
+enum RewardSourceType {
+  REWARD_SOURCE_TYPE_NONE = 0;
+  REWARD_SOURCE_TYPE_PROVING_GROUNDS = 1;
+  REWARD_SOURCE_TYPE_DAILY_LOGIN_REWARD = 2;
+  REWARD_SOURCE_TYPE_BATTLE_PASS_FREE = 3;
+  REWARD_SOURCE_TYPE_BATTLE_PASS_PAID = 4;
+  REWARD_SOURCE_TYPE_DAILY_QUEST = 5;
+  REWARD_SOURCE_TYPE_WEEKLY_QUEST = 6;
+  REWARD_SOURCE_TYPE_TWITCH_DROP = 7;
+  REWARD_SOURCE_TYPE_GAME_PLAYED = 8;
+}
+message ConnectedHandshakeNotification {
+  optional common_pb.ServiceHandle service_handle                                   = 1;
+}
+message ProbeConnectionNotification {
+}
+message LockProgressionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message LockProgressionResponse {
+}
+message UnlockProgressionNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message SaveAccountSurveysCompletedRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.SurveysCompleted surveys_completed                                = 2;
+}
+message SaveAccountSurveysCompletedResponse {
+}

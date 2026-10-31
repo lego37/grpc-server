@@ -1,0 +1,12 @@
+syntax = "proto3";
+import "common_debug_server_pb.proto";
+
+
+package external_pb;
+
+message DebugCommandRequest {
+  // oneof debug_command
+  optional common_pb.DebugResetFulfilledTwitchDropsCommand reset_fulfilled_twitch_drops                     = 10;
+}
+message DebugCommandResponse {
+}

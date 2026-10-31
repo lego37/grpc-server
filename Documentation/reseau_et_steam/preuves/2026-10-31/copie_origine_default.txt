@@ -1,0 +1,260 @@
+# Copie de référence du build livré — `E:\Battle Aces (Beta)\default`
+
+Relevé du 31/10/2026. Cette copie est présentée par l'utilisateur comme une
+copie quasi pure du jeu, sans shim ni configuration de test. Elle sert de
+référence pour distinguer le **build livré** de l'**installation de travail**
+`E:\Battle Aces (Beta)\Battle Aces (Beta) - free`.
+
+## 1. Inventaire de la racine
+
+```text
+Battle Aces_Data/
+baselib.dll
+Battle Aces.exe
+frontconfig-client.toml
+fuzzylogicai.log          (0 octet)
+GameAssembly.dll
+gameconfig-client.toml
+gameconfig-server.toml
+nvngx_dlss.dll
+NVUnityPlugin.dll
+sim.log                   (0 octet)
+UnityCrashHandler64.exe
+UnityPlayer.dll
+```
+
+Absents de la copie de référence, présents dans l'installation de travail :
+
+```text
+dead server/
+extracted_messages/
+h2_dumps/
+node_modules/
+SmartSteamEmu/
+config.xml
+SSELauncher.exe
+steam_appid.txt
+frontconfig-client.toml.bak
+frontconfig-client.toml.bak_20261025_011614
+steam_api64_o.dll
+```
+
+## 2. Binaires identiques
+
+| Fichier | Taille | SHA-256 | Identique au montage |
+|---|---:|---|---|
+| `Battle Aces.exe` | 666 624 | (identique) | oui |
+| `UnityPlayer.dll` | 30 902 464 | (identique) | oui |
+| `GameAssembly.dll` | 121 248 256 | `E59D08C01479B27404778048D7E13546DBF3771F6B3912744C7C2BDF80C4E758` | oui |
+| `baselib.dll` | 417 984 | (identique) | oui |
+| `UnityCrashHandler64.exe` | 1 112 768 | (identique) | oui |
+| `nvngx_dlss.dll` | 35 385 384 | (identique) | oui |
+| `NVUnityPlugin.dll` | 1 379 008 | (identique) | oui |
+| `Battle Aces_Data\Plugins\x86_64\grpc_csharp_ext.dll` | 10 248 192 | `DDC0E268E9AB7288197FE7841D8ABC5D4B9831E737D9CF4628270312300B1A41` | oui |
+
+Le `GameAssembly.dll` de la copie de référence a **exactement** le même
+SHA-256 que celui du montage : toute l'analyse statique (adresses, constantes,
+contrats) reste valable.
+
+## 3. DLL Steam
+
+| Fichier | Taille | SHA-256 | Rôle |
+|---|---:|---|---|
+| `default\Battle Aces_Data\Plugins\x86_64\steam_api64.dll` | 298 384 | `1DB3FD414039D3E5815A5721925DD2E0A3A9F2549603C6CAB7C49B84966A1AF3` | DLL Valve livrée |
+| `working\Battle Aces_Data\Plugins\x86_64\steam_api64.dll` | 275 968 | `EEDD2ED8872391DE9CF66FBB73C121F66839B08839514BF8638005B2467268B6` | shim du relais |
+| `working\Battle Aces_Data\Plugins\x86_64\steam_api64_o.dll` | 298 384 | `1DB3FD414039D3E5815A5721925DD2E0A3A9F2549603C6CAB7C49B84966A1AF3` | DLL Valve renommée |
+
+La DLL Valve livrée et le `steam_api64_o.dll` du montage ont le même hash :
+le shim n'a pas modifié la DLL d'origine, il l'a renommée.
+
+`steam_appid.txt` est **absent** de la copie de référence. Il est présent dans
+le montage de travail et contient `480`.
+
+## 4. `frontconfig-client.toml`
+
+### 4.1 Fichier livré
+
+SHA-256 : `E4A6FDE87952F90D3F85E198EE600426FA86380A8F93178B2FE223D47392F916`
+
+```toml
+# Temporary file - will be merged with final config file later
+title = "RGame Front Configuration"
+
+[server]
+# External port (LoadBalancer or NodePort in k8s) set up for the Service
+#port = 10148                #Local
+port = 31001                 #Prod
+#port = 30000                #Minikube VIP
+
+# Address for the service - if local dev, use `minikube ip` to supply the IP.
+# By default, if address is left commented out or missing, we will build a connection
+#   string to dev with the format: front-<front_api_major_version>-dev.uncappedtech.com
+
+#address = "127.0.0.1"       #Local
+#address = "10.0.0.108"      #Minikube
+```
+
+Points confirmés :
+
+- aucune section `[client]` ;
+- `address` commentée → `LoadServiceConfigFromFile` renvoie une adresse vide ;
+  `FrontServerIntegration.Init` applique alors
+  `front-live.ext.prod.uncapped.games` via `BuildFrontAddressFromAPI` ;
+- `port = 31001`, marqué `#Prod` ;
+- le commentaire sur `front-<front_api_major_version>-dev.uncappedtech.com` est
+  obsolète : la constante réellement utilisée est
+  `front-live.ext.prod.uncapped.games`.
+
+### 4.2 Fichier du montage de test
+
+SHA-256 : `3B3F7A11275274C465C35F1CABA235227568FE0815807C4FDCAF249F4C02D72B`
+
+```toml
+[server]
+port = 10148
+address = "127.0.0.1"
+
+[client]
+skip_version_check = true
+bypass_steam_auth = true
+dev_mode = true
+```
+
+Les clés `[client]` ont été **ajoutées par le montage de test** ; elles sont
+absentes du fichier livré. Elles restent inertes (non référencées dans
+`GameAssembly.dll`).
+
+## 5. `gameconfig-client.toml`
+
+### 5.1 Fichier livré
+
+SHA-256 : `490EA9EA0554B94F58C723C7A22D1B3D93347A2EF99152760A9C8D42319C0656`
+
+Sept environnements. Un **seul** `default = true` : `minikube-vip`.
+
+| # | `name` | `isValid` | `default` | Front | Port |
+|---:|---|---|---|---|---:|
+| 1 | `local-namespace-none` | true | false | `127.0.0.1` | 10148 |
+| 2 | `local-namespace-none-2` | true | false | `127.0.0.1` | 10149 |
+| 3 | `minikube` | true | false | `front.dev.local.uncapped.games` | 31001 |
+| 4 | `minikube-vip` | true | **true** | `vip.stage.local.uncapped.games` | 30000 |
+| 5 | `minikube-batman` | true | false | `front-batman.stage.local.uncapped.games` | 30101 |
+| 6 | `minikube-robin` | true | false | `front-robin.stage.local.uncapped.games` | 31101 |
+| 7 | `always-invalid` | false | false | `localhost` | 13337 |
+
+### 5.2 Différence avec le montage de test
+
+SHA-256 du montage : `5AD1C4E03CD8FDBD86E1F7217F0EF0A3BF552CD66DA195E45D412A9D89CFF938`
+
+`Compare-Object` sur les lignes des deux fichiers ne renvoie qu'une différence :
+
+```text
+local-namespace-none : default = false  (livré)
+                    → default = true   (montage)
+```
+
+Les deux `default = true` constatés dans le montage viennent donc de cette
+édition locale, pas d'une ambiguïté du build livré.
+
+## 6. `gameconfig-server.toml`
+
+| Version | Taille | SHA-256 |
+|---|---:|---|
+| Livré | 192 | `0AA616C55DC03EC429F09DC5CB7946AF08B58A96F19431337509D543B3790CD4` |
+| Montage | 207 | `0F40F061679C82DB33D37B54C62F44555B1C9E02EB830427DE6A9780B49353DA` |
+
+Seule différence : une ligne de commentaire `#port = 10148` ajoutée avant
+`port = 10148`. Contenu fonctionnel identique :
+
+```toml
+[server]
+port = 10148
+
+[http]
+port = 20148
+```
+
+## 6bis. Autres écarts observés dans le montage
+
+### 6bis.1 `StreamingAssets\aa\settings.json` (Addressables)
+
+| Champ | Livré | Montage |
+|---|---|---|
+| SHA-256 | `BABB6D18E814225304559751391FBE3125ACFF53A3CADAE64819E19DE93B68D1` | `7DBB9EA7A9BE7352B395AB906DCC3A2A6A7FD98DFBC83D9BD8AC506940A80640` |
+| `m_ProfileEvents` | `true` | `false` |
+| `m_DisableCatalogUpdateOnStart` | `true` | `false` |
+| `m_IsLocalCatalogInBundle` | `true` | `false` |
+
+Le catalogue reste local (`{RuntimePath}/catalog.json`), aucune URL `http(s)`
+n'apparaît dans `catalog.json`/`settings.json`, et aucun message
+`Addressables`/`http` n'apparaît dans `Player.log`. L'effet réseau de cet écart
+n'est **pas observé** ; il est signalé pour ne pas être attribué au build
+livré. Date du fichier du montage : 31/10/2025.
+
+### 6bis.2 Artefacts CreamAPI
+
+Le montage contient, dans `Battle Aces_Data\Plugins\x86_64\` :
+
+```text
+cream_api.ini                       (CreamAPI v5.3.0)
+cream_api.log
+steam_api64.dll.new                 (1 958 912 o, 09/05/2023, rôle non identifié)
+steam_api64.dll.bak_20261025_042924 (298 384 o = DLL Valve)
+steam_api64_o.dll                   (298 384 o = DLL Valve)
+steam_api64_relay.ini
+steam_api64_relay_installed.json
+steam_appid.txt                     (480)
+```
+
+`cream_api.ini` : `appid = 480`, `orgapi64 = steam_api64_o.dll`,
+`unlockall = false`, `extraprotection = false`.
+
+`cream_api.log` (extrait) :
+
+```text
+CreamAPI v5.3.0 ...
+[steam] appid 480
+[steam] orgapi64 steam_api64_o.dll
+Original Valve API found and loaded D:/Battle Aces (Beta) - free/Battle Aces_Data/Plugins/x86_64/steam_api64_o.dll
+SteamClient = SteamClient017
+SteamUser = SteamUser021
+```
+
+Le chemin `D:/...` montre que ce log provient d'une copie antérieure. CreamAPI
+n'est **pas** utilisé par le montage actuel : `steam_api64.dll` est le shim du
+relais, et `steam_api64_relay_installed.json` confirme les hashes shim/Valve.
+CreamAPI ne fournit ni les amis du relais ni le forçage d'App ID du shim ; il
+n'est pas non plus présent dans la copie livrée.
+
+### 6bis.3 Autres fichiers de test
+
+- `Battle Aces_Data\StreamingAssets\SmokeTestReplay\...rep` : replay de test ;
+- `steam_appid.txt` à la racine **et** dans `Plugins\x86_64` (les deux `480`) ;
+- `frontconfig-client.toml.bak*` : sauvegardes de config.
+
+## 7. Commandes de reproduction
+
+```powershell
+$d = "E:\Battle Aces (Beta)\default"
+$w = "E:\Battle Aces (Beta)\Battle Aces (Beta) - free"
+
+Get-FileHash "$d\frontconfig-client.toml", "$d\gameconfig-client.toml", `
+             "$d\gameconfig-server.toml", `
+             "$d\Battle Aces_Data\Plugins\x86_64\steam_api64.dll" `
+             -Algorithm SHA256
+
+Compare-Object (Get-Content "$d\gameconfig-client.toml") `
+               (Get-Content "$w\gameconfig-client.toml")
+
+Compare-Object (Get-ChildItem $d -Force | Select-Object -ExpandProperty Name) `
+               (Get-ChildItem $w -Force | Select-Object -ExpandProperty Name)
+```
+
+## 8. Conclusion
+
+Toutes les affirmations de la documentation qui décrivent le **build livré**
+doivent être vérifiées dans `default`. Le dossier
+`Battle Aces (Beta) - free` contient le montage de test (shim Steam,
+`steam_appid.txt`, configs locales, captures, SmartSteamEmu). Les deux dossiers
+partagent le même `GameAssembly.dll`, donc les adresses et contrats analysés
+restent valables ; seules les conditions d'exécution diffèrent.

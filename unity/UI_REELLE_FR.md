@@ -165,6 +165,23 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   la police russe, et reutilise un shader TMP d'un prefab.
 - Le selecteur de langue (champ + items) utilise cette police ; les autres
   libelles gardent leur police retail et leurs secours par langue.
+- Les assets retail JP/KR/SC/TC/RU sont des **sous-ensembles statiques**
+  construits a partir des chaines du jeu. Un libelle cree par l'application
+  peut donc contenir un glyphe absent : `温` manquait dans
+  `NotoSansSC_zhCN-Medium SDF` pour `重温你录制的对局`.
+- `LocalizedFontCatalog` stocke aussi les sources completes
+  `japaneseSource`, `koreanSource`, `simplifiedChineseSource`,
+  `traditionalChineseSource`, `russianSource` (TTF/OTF de
+  `Assets/Fonts`), remplies par `FontCatalogBuilder`.
+- `UiLocalization.LocaleFont(fallback)` retourne l'asset retail de la locale,
+  le nettoie, puis `AttachDynamicFallback` construit une police dynamique
+  depuis la source complete et l'insere **en tete** de
+  `fallbackFontAssetTable`. Le navigateur et le lecteur de replays passent
+  par cette methode ; le libelle `@App/ReplayBrowserSubtitle` affiche donc
+  `重温你录制的对局` sans tofu en `zh-CN`.
+- Le repli de la police dynamique est volontairement place avant les
+  `-Fallback SDF` exportees : certaines ont un atlas absent du player et
+  levaient `MissingReferenceException`.
 
 ## Notes par ecran
 
@@ -187,6 +204,32 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   `CLASSEMENT` ouvre le leaderboard.
 - Badge `FriendsOnline/NumFriends` force a `3` pour correspondre aux amis de
   demonstration.
+
+#### Fond du menu
+
+- Le prefab `MainMenu` contient un decor complet (`BackgroundContainer` :
+  `Grid`, `Grid_Crosses`, `Glow`, `BottomFlair`, `Vignette`), mais
+  `MenuController.BuildMenu` le desactivait : l'export n'a pas la scene 3D du
+  hangar, d'ou un fond noir.
+- Cause de la sous-exposition : les materiaux additifs `UI_AddColor_*` /
+  `UIHologram` sont factices. `NormalizeMaterials` retire le materiau et
+  remonte les Images a alpha 0.9, ce qui ecrase les alphas retail
+  (`Grid` 1/255, `Grid_Crosses` 5/255, `BottomFlair` 10/255).
+- `TuneMenuBackground` reactive le conteneur, masque `Watermarks` et
+  `2DBackground`, ajoute un aplat bleu nuit `AppMenuWash`
+  `(0.055, 0.10, 0.15)` puis fixe **apres** `NormalizeMaterials` :
+  `Grid` 0.18, `Grid_Crosses` 0.26, `Glow` 0.55, `BottomFlair` 0.90 teinte
+  `(0.22, 0.52, 1)`. La `Vignette` (noir alpha 0.615 sur texture en degrade)
+  est reactivee par `ForceVisible`.
+- Deux iterations ont ete necessaires : l'aplat `(0.012, 0.025, 0.045)` et
+  les alphas `0.10 / 0.18 / 0.45 / 0.75` sortaient presque noirs apres le
+  tonemap HDRP, et la fleche basse restait blanche. Mesure de la sonde
+  `MenuProbe` (1920x1080, `fr`) apres correction : haut centre
+  `(4,14,22)` contre `(9,19,33)` pour la reference retail
+  `qa_menu_deck.png`, bas et cotes proches. Captures
+  `E:\BattleAces_probe26_menu.png` et `E:\BattleAces_p25_menu.png`.
+- Reference de comparaison :
+  `serveur/analysis/_archive/2026-10-24/qa_menu_deck.png`.
 
 ### Options
 
@@ -391,12 +434,16 @@ modifie par le diagnostic (liste ouverte, onglet selectionne).
 sans dependre de `MenuController.BuildEnvironment` (qui peut aussi l'attacher,
 sans doublon). Il repond a la question « le clic etait-il a cote du bouton ? » :
 
-- a chaque clic gauche, un marqueur (croix verte = hit UI, croix rouge = aucun
-  hit) s'affiche 3 s a la position exacte, avec les coordonnees ecran et
-  reference 1920x1080 ;
+- a chaque clic gauche, un marqueur s'affiche 3 s a la position exacte, avec
+  les coordonnees ecran et reference 1920x1080 ;
 - le journal ecrit une ligne `[ClickDebug] clic ecran=(x,y) ref=(x,y)` suivie
-  de `hit=<chemin complet>`, `bouton=<chemin>`, `interactif=oui|non`,
-  `centre=(x,y)` et `ecart=(dx,dy)` en pixels ;
+  de `dessus=<objet reellement au-dessus>`, du `selectable=` eventuel et de son
+  etat `interactif=oui|non` ;
+- verdicts : `HIT` (bouton actif atteint), `INACTIF` (bouton present mais
+  desactive), `MISS (UI non interactif au-dessus)` (panneau au-dessus d'un
+  bouton), `BLOQUE` (voile modal couvrant au moins 80 % du canvas) et
+  `aucun hit UI` (fond vide). Le premier bouton sous l'objet du dessus est
+  journalise (`bouton derriere=`) avec son centre et l'ecart du clic ;
 - sans hit UI, il donne le bouton le plus proche a moins de 160 px et l'ecart,
   ce qui permet de corriger une coordonnee de test ;
 - `F9` affiche/masque les marqueurs, `F10` liste tous les boutons actifs avec
@@ -404,6 +451,21 @@ sans doublon). Il repond a la question « le clic etait-il a cote du bouton ? »
 
 Le marqueur est dessine dans un Canvas `ScreenSpaceOverlay` de sortingOrder
 32000, avec `raycastTarget = false` : il ne bloque aucun clic.
+
+Cas valides dans le navigateur de replays, player build #24, 1600x900
+(coordonnees client haut-gauche ; le journal Unity utilise l'origine basse) :
+
+| Cas | Clic client | Verdict journalise |
+| --- | --- | --- |
+| `HIT` | `PLUS D'OPTIONS` `(1151,710)` | `dessus=.../OptionsButton interactif=oui -> HIT centre=(1151,190) ecart=(0,-1)` |
+| `INACTIF` | `VOIR AVEC D'AUTRES` `(917,710)` | `dessus=.../OthersButton interactif=non -> INACTIF` |
+| `MISS` | fond vide `(800,870)` | `aucun hit UI` |
+| panneau sur bouton | menu Options ouvert, `(1300,733)` | `dessus=.../OptionsMenu -> MISS (UI non interactif au-dessus) ; bouton derriere=.../StatsButton interactif=oui centre=(1343,190) ecart=(-43,-24)` |
+| `BLOQUE` | modale Stats ouverte, `(1343,710)` | `dessus=.../StatsOverlay -> BLOQUE ; bouton derriere=.../StatsButton` |
+
+Captures : `E:\BattleAces_cd_hit.png`, `_cd_panel.png`, `_cd_inactif.png`,
+`_cd_miss.png`, `_cd_bloque.png`. Le curseur arc-en-ciel visible dessus est
+celui de Windows, redessine par `BattleAces_shot.ps1`, pas un artefact du jeu.
 
 ## Limites
 

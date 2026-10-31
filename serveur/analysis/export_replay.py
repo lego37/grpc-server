@@ -220,32 +220,43 @@ def main():
     if len(cells) != width * height:
         raise ValueError("taille de carte incoherente: %d != %d" % (
             len(cells), width * height))
+    # La grille du replay est en cellules de 0.5 unite monde (verifie sur la
+    # capture QA ba_replay_01.png : 542 cellules = 271 unites monde). Les
+    # anciennes versions prenaient `width` comme etendue monde, d'ou des
+    # unites deux fois trop petites et regroupees au centre.
+    cell_size = 0.5
     map_json = {
         "width": width,
         "height": height,
+        "cellSize": cell_size,
         "rle": rle(cells),
-        "world": {"minX": -width / 2.0, "minZ": -height / 2.0,
-                  "maxX": width / 2.0, "maxZ": height / 2.0},
+        "world": {"minX": -width * cell_size / 2.0,
+                  "minZ": -height * cell_size / 2.0,
+                  "maxX": width * cell_size / 2.0,
+                  "maxZ": height * cell_size / 2.0},
         "name": map_config.display_name or "",
         "asset": map_config.asset_runtime_key or "",
     }
 
     # --------------------------------------------------------- unites
+    # Les actions initiales sont groupees par armee : 5 entites (QG + 4
+    # expansions) par joueur, puis d'eventuels bloqueurs neutres (types 88/89).
+    # Le regroupement par 5 est verifie sur les replays 1v1 et 2v2.
     initial = []
+    player_initial_count = 5 * len(config.armies)
     for action in game.initial_actions:
         if not action.HasField("create_entity"):
             continue
         create = action.create_entity
         x = fixed(create.initial_position.x)
         z = fixed(create.initial_position.z)
-        # Les 5 premieres entites appartiennent a l'equipe 0, les 5 suivantes
-        # a l'equipe 1. Le signe de X n'est pas fiable : une expansion de
-        # chaque camp traverse le centre de la carte.
+        index = len(initial)
+        team = index // 5 if index < player_initial_count else -1
         initial.append({
             "type": int(create.entity_type),
             "x": round(x, 3),
             "z": round(z, 3),
-            "team": 0 if len(initial) < 5 else 1,
+            "team": team,
         })
 
     # Types controles par l'equipe locale : ils servent a colorer les

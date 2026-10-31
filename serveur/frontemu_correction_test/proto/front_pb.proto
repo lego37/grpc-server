@@ -1,0 +1,208 @@
+syntax = "proto3";
+import "_stub_common_pb.proto";
+import "bi_client_telemetry_pb.proto";
+import "common_data_pb.proto";
+import "common_errors_pb.proto";
+import "common_game_pb.proto";
+import "common_matchmaking_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+import "front_debug_pb.proto";
+import "front_matchmaking_pb.proto";
+import "front_party_pb.proto";
+import "game_config_pb.proto";
+import "game_messages_pb.proto";
+
+
+package front_pb;
+
+message FrontServerConsumer {
+  // oneof front_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional front_pb.ClientCheckVersionRequest check_client_version                             = 10;
+  optional front_pb.GetFilteredEnvironmentsRequest get_filtered_environments                        = 11;
+  optional front_pb.SteamLoginRequest steam_login_request                              = 12;
+  optional front_pb.UpdateDeck update_deck                                      = 13;
+  optional game_pb.JoinMatchmakingQueue join_matchmaking_queue                           = 14;
+  optional common_pb.LeaveMatchmakingQueue leave_matchmaking_queue                          = 15;
+  optional game_pb.CreateGameRequest create_game_request                              = 17;
+  optional common_pb.ForceMatchmakingBatch force_matchmaking_batch                          = 18;
+  optional front_pb.UpdateInGameStatusNotification update_in_game_status_notification               = 19;
+  optional front_pb.ProfileRequest profile_request                                  = 20;
+  optional front_pb.SaveDecksRequest save_decks_request                               = 21;
+  optional front_pb.GetGameVersions get_game_versions                                = 22;
+  optional front_pb.InvitePlayerToPartyRequest invite_player_to_party_request                   = 23;
+  optional front_pb.CancelInviteToPartyRequest cancel_invite_to_party_request                   = 24;
+  optional front_pb.PartyInviteReplyRequest party_invite_reply_request                       = 25;
+  optional game_pb.JoinMatchmakingQueueAsParty join_matchmaking_queue_as_party                  = 26;
+  optional front_pb.DisbandPartyNotification disband_party_notification                       = 27;
+  optional front_pb.SaveDeckRequest save_deck_request                                = 28;
+  optional front_pb.SaveSelectedDeckRequest save_selected_deck_request                       = 29;
+  optional front_pb.SentRichPresenceJoinRequestNotification sent_rich_presence_join_request_notification     = 30;
+  optional business_intelligence_pb.BIClientTelemetryNotification bi_client_telemetry_notification                 = 31;
+  optional front_pb.DebugCommandNotification debug_command_notification                       = 32;
+  optional front_pb.CreateLobbyRequest create_lobby_request                             = 33;
+  optional front_pb.UpdateLobbyStateRequest update_lobby_state_request                       = 34;
+  optional front_pb.TutorialPartCompleteNotification tutorial_part_complete_notification              = 35;
+  optional common_pb.ReconcileProgressionRequest reconcile_progression_request                    = 36;
+  optional common_pb.SaveCosmeticLoadoutRequest save_cosmetic_loadout_request                    = 37;
+  optional front_pb.ClearLastGameConnectionInfoRequest clear_last_game_conn_info_request                = 38;
+  optional common_pb.ValidateJudgeLoginRequest validate_judge_login_request                     = 39;
+  optional common_pb.JudgePayRequest judge_pay_request                                = 40;
+  optional common_pb.ReportPayNotification report_pay_notification                          = 41;
+  optional front_pb.Survey1CriteriaMetNotification survey_1_criteria_met_notification               = 42;
+}
+message FrontClientConsumer {
+  // oneof front_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional front_pb.ClientCheckVersionResponse version_response                                 = 10;
+  optional front_pb.GetFilteredEnvironmentsResponse filtered_environments_response                   = 11;
+  optional front_pb.LoginResponse login_response                                   = 12;
+  optional front_pb.DebugInfoUpdateNotification debug_info_update                                = 13;
+  optional common_pb.MatchmakingQueueUpdate matchmaking_queue_update                         = 14;
+  optional game_pb.CreateGameResponse create_game_response                             = 15;
+  optional front_pb.MatchmakingGameFoundNotification matchmaking_game_found_notification              = 16;
+  optional front_pb.ProfileResponse profile_response                                 = 17;
+  optional front_pb.SaveDecksResponse save_decks_response                              = 18;
+  optional front_pb.GetGameVersionsResponse get_game_versions_response                       = 19;
+  optional front_pb.SaveProfileNotification save_profile_notification                        = 20;
+  optional front_pb.InvitePlayerToPartyResponse invite_player_to_party_response                  = 21;
+  optional front_pb.CancelInviteToPartyResponse cancel_invite_to_party_response                  = 22;
+  optional front_pb.PartyInviteUpdateNotification party_invite_update_notification                 = 23;
+  optional front_pb.PartyInviteRequestNotification party_invite_request_notification                = 24;
+  optional front_pb.PartyInviteReplyResponse party_invite_reply_response                      = 25;
+  optional front_pb.PartyDisbandedNotification party_disbanded_notification                     = 26;
+  optional front_pb.SaveDeckResponse save_deck_response                               = 27;
+  optional front_pb.CustomGameCreatedNotification custom_game_created_notification                 = 28;
+  optional front_pb.CreateLobbyResponse create_lobby_response                            = 29;
+  optional front_pb.UpdateLobbyStateResponse update_lobby_state_response                      = 30;
+  optional front_pb.LobbyStateNotification lobby_state_notification                         = 31;
+  optional front_pb.LobbyClosedNotification lobby_closed_notification                        = 32;
+  optional front_pb.ServiceEventNotification service_event_notification                       = 33;
+  optional common_pb.ReconcileProgressionResponse reconcile_progression_response                   = 34;
+  optional front_pb.FreeUnitRotationChangedNotification free_unit_rotation_changed_notification          = 35;
+  optional common_pb.SaveCosmeticLoadoutResponse save_cosmetic_loadout_request                    = 36;
+  optional front_pb.ClearLastGameConnectionInfoResponse clear_last_game_conn_info_response               = 37;
+  optional common_pb.ValidateJudgeLoginResponse validate_judge_login_response                    = 38;
+  optional common_pb.JudgePayResponse judge_pay_response                               = 39;
+  optional common_pb.JudgeTimingNotification judge_timing_notification                        = 40;
+  optional common_pb.DisconnectNotification disconnect_notification                          = 41;
+}
+message ClientCheckVersionRequest {
+  optional common_pb.ClientConfig client_config                                    = 1;
+}
+message ClientCheckVersionResponse {
+  optional common_pb.VersionResponse front_version_response                           = 1;
+}
+message UpdateDeck {
+  optional common_pb.Deck deck                                             = 1;
+}
+message CustomGameCreatedNotification {
+  optional common_pb.GameConnectionInfo created_game                                     = 1;
+  optional common_pb.PlayerHandle player_handle                                    = 2;
+}
+message UpdateInGameStatusNotification {
+  optional bool      in_game                                          = 1;
+}
+message GetFilteredEnvironmentsRequest {
+  optional common_pb.ClientConfig client_config                                    = 1;
+}
+message GetFilteredEnvironmentsResponse {
+  repeated common_pb.EnvironmentConfig accessible_environments                          = 1;
+  repeated common_pb.EnvironmentConfig inaccessible_environments                        = 2;
+}
+message ServerFlags {
+  optional bool      two_vs_two_enabled                               = 1;
+  optional bool      custom_games_enabled                             = 2;
+  optional bool      spectating_enabled                               = 3;
+  optional bool      eu_region_enabled                                = 4;
+  optional bool      asia_region_enabled                              = 5;
+  optional bool      us_region_enabled                                = 6;
+}
+message LoginRequest {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional common_pb.Deck deck                                             = 2;
+  optional common_pb.ClientConfig client_config                                    = 3;
+}
+message LoginResponse {
+  optional common_pb.ProfileData profile_data                                     = 2;
+  optional common_pb.ServiceHandle front_handle                                     = 3;
+  optional int64     unix_server_time_milliseconds                    = 4;
+  optional string    environment_name                                 = 5;
+  optional common_pb.ProgressionRuntimeState progression_proving_grounds                      = 6;
+  repeated common_pb.StatSourceCollection stat_source_collections                          = 7;
+  optional common_pb.FreeUnitRotationConfig free_unit_rotation                               = 8;
+  optional bool      account_created                                  = 9;
+  optional common_pb.Region matchmaking_region                               = 10;
+  optional front_pb.ServerFlags server_flags                                     = 11;
+  optional common_pb.PlayerSessionHandle front_session_handle                             = 12;
+  optional common_pb.SeasonRuntimeState current_season                                   = 13;
+  repeated common_pb.QuestRuntimeState daily_quests                                     = 14;
+  repeated common_pb.ABetterChoiceExperiment a_better_choice_experiments                      = 15;
+  optional common_pb.CosmeticLoadout cosmetic_loadout                                 = 16;
+  optional common_pb.JudgeLoginData judge_login_data                                 = 17;
+  optional game_pb.GameConfig lobby_game_data                                  = 18;
+  optional common_pb.DailyLoginRewardTrackRuntimeState daily_login_rewards_track                        = 19;
+  optional common_pb.PlayerHandleWithName player_handle                                    = 20;
+  optional bool      name_restricted_region                           = 21;
+}
+message ProfileRequest {
+}
+message ProfileResponse {
+  optional common_pb.ProfileData profile_data                                     = 1;
+}
+message SaveProfileNotification {
+  optional bool      save_ok                                          = 1;
+}
+message SaveDecksRequest {
+  optional common_pb.Deck selected_deck                                    = 1;
+  repeated common_pb.Deck decks                                            = 2;
+}
+message SaveDecksResponse {
+  optional bool      save_ok                                          = 1;
+}
+message SaveDeckRequest {
+  optional common_pb.Deck deck                                             = 1;
+  optional uint32    deck_index                                       = 2;
+}
+message SaveSelectedDeckRequest {
+  optional common_pb.Deck deck                                             = 1;
+}
+message SaveDeckResponse {
+  optional bool      save_ok                                          = 1;
+}
+message FreeUnitRotationChangedNotification {
+  optional common_pb.FreeUnitRotationConfig free_unit_rotation                               = 1;
+}
+message Survey1CriteriaMetNotification {
+}
+message SteamLoginRequest {
+  optional common_pb.SteamLoginRequestData steam_login_request_data                         = 1;
+  optional common_pb.DevLoginData dev_login_data                                   = 2;
+}
+message SteamLoginResponse {
+  optional common_pb.SteamLoginResponseData steam_login_response_data                        = 1;
+}
+message GetGameVersions {
+}
+message GetGameVersionsResponse {
+  repeated common_pb.VersionConfig game_versions                                    = 1;
+}
+message Tutorial01Complete {
+}
+message Tutorial02Complete {
+}
+message TutorialPartCompleteNotification {
+  // oneof tutorial_part
+  optional front_pb.Tutorial01Complete tutorial_01_complete                             = 10;
+  optional front_pb.Tutorial02Complete tutorial_02_complete                             = 11;
+}
+message ClearLastGameConnectionInfoRequest {
+  optional common_pb.GameHandle game_handle                                      = 1;
+}
+message ClearLastGameConnectionInfoResponse {
+}
+service FrontService {
+  rpc FrontConnection(stream front_pb.FrontServerConsumer) returns (stream front_pb.FrontClientConsumer);
+}

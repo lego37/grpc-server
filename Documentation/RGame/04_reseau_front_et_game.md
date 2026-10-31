@@ -13,6 +13,25 @@ sont dans [`../../demarrage/03_contrats_front_FR.md`](../../demarrage/03_contrat
 et [`../../serveur/frontemu/README_FR.md`](../../serveur/frontemu/README_FR.md).
 Cette fiche décrit le **côté client**.
 
+**Complément** : la pile complète (transport en clair, contrats détaillés,
+Steam, sécurité, recettes) est dans
+[`../reseau_et_steam/README.md`](../reseau_et_steam/README.md). Elle corrige
+notamment l'ordre du login : le client envoie `steam_login_request` en premier,
+pas `check_client_version`.
+
+**Contrat exhaustif** : les 596 messages de `RGame.Generated` sont documentés
+dans [`../reseau_et_steam/rgame_generated/README.md`](../reseau_et_steam/rgame_generated/README.md),
+avec les fiches [`01_modele_des_echanges.md`](../reseau_et_steam/rgame_generated/01_modele_des_echanges.md),
+[`02_front.md`](../reseau_et_steam/rgame_generated/02_front.md),
+[`03_game.md`](../reseau_et_steam/rgame_generated/03_game.md),
+[`04_common_et_config.md`](../reseau_et_steam/rgame_generated/04_common_et_config.md),
+[`05_services_serveur_et_bi.md`](../reseau_et_steam/rgame_generated/05_services_serveur_et_bi.md),
+[`06_sim_et_flatbuffers.md`](../reseau_et_steam/rgame_generated/06_sim_et_flatbuffers.md),
+[`07_messages_sans_descripteur.md`](../reseau_et_steam/rgame_generated/07_messages_sans_descripteur.md)
+et [`08_recettes_et_verification.md`](../reseau_et_steam/rgame_generated/08_recettes_et_verification.md).
+Les `.proto` de `serveur/frontemu/proto/` restent des aides de test, pas la
+référence.
+
 ---
 
 ## 1. Le modèle de transport

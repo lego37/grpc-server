@@ -7,9 +7,10 @@ Chaque fichier couvre un sujet precis ; ne pas recreer un document unique.
 | --- | --- |
 | [MIGRATION_FR.md](MIGRATION_FR.md) | Migration Unity 6, UGUI/TMP, shaders, plugins, build player |
 | [UI_REELLE_FR.md](UI_REELLE_FR.md) | UI retail : ecrans, corrections transverses, localisation |
-| [REPLAY_FR.md](REPLAY_FR.md) | Replay visuel : export `.rep`, schema JSON, `ReplayPlayer`, barre ReplayUI |
+| [REPLAY_FR.md](REPLAY_FR.md) | Replay visuel : export `.rep`, schema JSON, navigateur, `ReplayPlayer`, barre ReplayUI |
 | [3D_HDRP_FR.md](3D_HDRP_FR.md) | 3D/HDRP : installation, mesures des shaders, faisabilite |
 | [ASSETRIPPER_SHADERS_FR.md](ASSETRIPPER_SHADERS_FR.md) | AssetRipper : modes d'export shader, niveau 3, limites |
+| [ECHECS_FR.md](ECHECS_FR.md) | Journal des echecs : build, UI, replays, polices, outils |
 
 ## Projet
 
@@ -79,13 +80,23 @@ Les captures et logs restent sur `E:` et ne sont pas versionnes.
 - 13 ecrans retail instancies depuis leurs prefabs d'origine.
 - Localisation runtime en 16 langues (`App.UiLocalization`), selecteur
   OPTIONS > LANGUE, polices de secours CJK/russe via `LocalizedFonts.asset`.
-- Replay visuel jouable (lecture, pause, vitesse, scrubbing, reduction).
+- Replay visuel jouable (lecture, pause, vitesse, scrubbing, reduction) et
+  **navigateur de replays** : liste des 99 replays exportes, apercu anime,
+  decks, statistiques, `VOIR EN SOLO`, multi grise hors ligne. Voir
+  `REPLAY_FR.md`.
+- Carte alignee en **Y uniquement** : QG local (bleu) en bas a droite, QG
+  ennemi (rouge) en haut a gauche ; le trou central n'est plus retourne.
+- Fond du menu retail restaure (grille, halo, vignette, aplat bleu nuit) avec
+  des alphas fixes apres `NormalizeMaterials`. Voir `UI_REELLE_FR.md`.
+- Polices : secours dynamique complet (TTF/OTF) en tete de chaine pour
+  JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
+- Player **build #25** valide : 13 ecrans, 16 locales, navigateur et lecture
+  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 600 574` octets.
+  Menu capture dans `E:\BattleAces_p25_menu.png`.
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,
   coche verte sur l'objet equipe.
-- Player build #14 valide : 13 ecrans, `SAISON 1` / `Fin de saison : 42 jours`,
-  navigation et `RETOUR`, replay 2x/4x, reduction/restauration, `F8`, `QUITTER`.
 - Selecteur OPTIONS > LANGUE valide en clic et au clavier sur les **16
   locales** (fr, en, de, es-419, es-ES, it, ja, ko, nl, pl, pt-BR, pt-PT,
   ru, sv, zh-CN, zh-HK) : aucune exception TMP, aucun texte `@...` visible.
