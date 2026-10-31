@@ -20,6 +20,11 @@ Cette documentation est une **cartographie par sous-systèmes**. Elle dit où
 chercher, ce qui est prouvé, et ce qui reste inféré. Elle ne recopie pas les
 détails déjà établis ailleurs : elle renvoie vers la fiche qui fait autorité.
 
+**Pour approfondir l'IA et la physique** : le moteur de décision
+(`aiprogram.dll`), les règles floues, les profils, le pathfinding et les
+collisions sont documentés dans
+[`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md).
+
 ---
 
 ## 1. Niveaux de preuve

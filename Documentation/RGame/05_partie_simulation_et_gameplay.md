@@ -415,3 +415,7 @@ primitives ; `aiprogram.dll` les consomme.
   `GameModeConfig`, pas dans `RGameInstance`.
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).
+
+**Pour approfondir** : le détail de l'IA (règles floues, profils, décision),
+du pathfinding et des collisions est dans
+[`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md).

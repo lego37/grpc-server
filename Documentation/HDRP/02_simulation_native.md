@@ -444,3 +444,7 @@ Sans `GameData` valide, `SimCreateWorld` échoue ou crée un monde vide. Le
 `GameData` n'est pas optionnel : c'est le contrat d'initialisation.
 
 Suite : [03_scenes_et_cartes.md](03_scenes_et_cartes.md).
+
+**Pour approfondir** : l'IA de combat (`aiprogram.dll`), le pathfinding et les
+collisions sont documentés dans
+[`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md).

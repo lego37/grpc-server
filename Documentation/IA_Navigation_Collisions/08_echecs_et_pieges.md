@@ -1,0 +1,261 @@
+# 08 — Échecs, faux pas et pièges
+
+**Rôle** : journal séparé de tout ce qui a **échoué** ou **induit en erreur**
+pendant l'analyse. Chaque entrée indique le symptôme, la cause, la correction,
+et la leçon à retenir pour la suite.
+
+Ce document est volontairement négatif : il ne décrit pas le fonctionnement du
+jeu, mais les pièges de **mesure** et d'**interprétation**.
+
+---
+
+## 1. Échecs d'exécution
+
+### 1.1 `aiprogram.dll` crashe dans `GetAIInputAction`
+
+| | |
+|---|---|
+| **Symptôme** | crash du processus au didacticiel 2, à l'intérieur de `GetAIInputAction` |
+| **Contexte** | appel de l'export natif avec un buffer de 4096 octets |
+| **Cause** | non déterminée ; probable corruption d'état du monde IA (map frame incomplet, `armyId` invalide, ou race avec `AIStep`) |
+| **Correctif** | ne pas exécuter `aiprogram.dll` dans le processus de l'outil d'analyse ; isoler dans un processus fils avec `try/except` et un timeout |
+| **Leçon** | **aucune** preuve d'exécution de l'IA ne doit dépendre d'un appel direct à `GetAIInputAction` sans isolation |
+
+Tant que ce crash n'est pas élucidé, toutes les affirmations sur le
+comportement **runtime** de l'IA sont marquées **inférées** ou **reconstruites**,
+jamais **prouvées par exécution**.
+
+### 1.2 Tests d'exécution impossibles sur les binaires strippés
+
+| | |
+|---|---|
+| **Symptôme** | impossible de poser un breakpoint symbolique |
+| **Cause** | pas de PDB, pas de symboles exportés |
+| **Correctif** | travailler par adresses absolues, avec `ba_dis_range.py` |
+| **Leçon** | toute adresse est valide **pour une seule build** ; toujours vérifier le SHA-256 |
+
+### 1.3 REA : expiration de session sur les grosses passes
+
+| | |
+|---|---|
+| **Symptôme** | `provider_timeout` sur une décompilation complète |
+| **Cause** | binaires de 3,6–4,7 Mo, passes longues |
+| **Correctif** | plages de `0x300` à `0x900` octets, relancer après nettoyage |
+| **Leçon** | ne pas relancer la même requête inchangée ; découper |
+
+---
+
+## 2. Échecs d'analyse statique
+
+### 2.1 Les corps IL de `RGame.dll` sont des stubs
+
+| | |
+|---|---|
+| **Symptôme** | toutes les méthodes managées ont un corps `{ }` |
+| **Cause** | IL2CPP : le code réel est compilé dans `GameAssembly.dll` |
+| **Correctif** | utiliser `GameAssembly.dll` pour la logique, `DiffableCs` uniquement pour les **signatures, offsets de champs et enums** |
+| **Leçon** | ne jamais conclure « la méthode ne fait rien » à partir du C# exporté |
+
+### 2.2 Chercher des noms d'algorithmes
+
+| | |
+|---|---|
+| **Symptôme** | aucune occurrence de `A*`, `Dijkstra`, `NavMesh`, `OpenSet`, `ClosedSet`, `Mamdani`, `Sugeno`, `Centroid` |
+| **Cause** | symboles strippés + algorithmes écrits à la main |
+| **Correctif** | raisonner par **structures de données** (coins convexes, wedges) et par **composants**, pas par noms |
+| **Leçon** | l'absence d'un nom ne prouve pas l'absence d'un algorithme |
+
+### 2.3 Les chaînes de debug n'ont pas de xref
+
+| | |
+|---|---|
+| **Symptôme** | `Pathfinding`, `ResultingPath`, `TangentVisibility`, `Cosines`, `Entries` présentes dans `.rdata`, aucune `lea` vers elles |
+| **Cause** | code de debug compilé hors build, ou chaînes utilisées par un système de profilage retiré |
+| **Correctif** | les traiter comme des **indices**, pas comme des preuves |
+| **Leçon** | une chaîne présente n'est pas une chaîne utilisée |
+
+### 2.4 Chercher un `lea` vers `COL`
+
+| | |
+|---|---|
+| **Symptôme** | `find_lea_refs` renvoie 0 pour toutes les vtables |
+| **Cause** | le pointeur RTTI est en `vtable-8` ; le code référence `vtable`, pas `COL` |
+| **Correctif** | chercher vers `loc + 8` |
+| **Leçon** | la convention MSVC `COL / vtable` doit être vérifiée **avant** tout scan |
+
+### 2.5 Chercher un `qword` absolu dans le fichier
+
+| | |
+|---|---|
+| **Symptôme** | `d.find(struct.pack('<Q', 0x1803911B8))` renvoie `-1` |
+| **Cause** | les adresses de code sont encodées en RIP-relatif (`lea`), pas en absolu |
+| **Correctif** | désassembler et calculer `insn.address + insn.size + disp` |
+| **Leçon** | un `qword` absolu dans un PE x64 n'existe que dans les tables de données |
+
+### 2.6 `BroadphaseUnitCollector` introuvable
+
+| | |
+|---|---|
+| **Symptôme** | recherche de `Broadphase` dans les noms RTTI : rien |
+| **Cause** | le binaire retail écrit **`BroaphaseUnitCollector`** (faute de frappe) |
+| **Correctif** | chercher `Broaphase` |
+| **Leçon** | toujours chercher les variantes orthographiques dans les binaires |
+
+---
+
+## 3. Faux positifs et erreurs de comptage
+
+### 3.1 Compter les assets par préfixe de nom
+
+| | |
+|---|---|
+| **Symptôme** | `AdvancedBlink_*` (51 assets) comptés comme des règles IA |
+| **Cause** | ces assets sont des **damage modifiers** (`m_Script: -266780545`), pas des règles |
+| **Correctif** | compter par `m_Script`, jamais par nom |
+| **Leçon** | le nom d'un asset est libre ; seul le `m_Script` identifie le type |
+
+### 3.2 Confondre les deux enums `GameMode`
+
+| | |
+|---|---|
+| **Symptôme** | profils IA « introuvables » pour un mode donné |
+| **Cause** | `AIProfile.GameMode` est `CommonPb.GameMode` (`ModeNone=0`, `Mode1V1=1`, `Mode2V2=2`, `ModeFtue=3`, `Mode1Vai=4`, `Mode2Vai=5`), pas `Uncapped.UI.GameMode` |
+| **Correctif** | utiliser les valeurs protobuf |
+| **Leçon** | deux enums de même nom dans deux assemblies différentes n'ont pas les mêmes valeurs |
+
+### 3.3 Confondre `ClusterComponent` et `SpatialClusterComponent`
+
+| | |
+|---|---|
+| **Symptôme** | un scan de hash attribue le mauvais composant à un système |
+| **Cause** | noms proches, hashs différents (`0x52AA3BF7` vs `0x9FE7D027`) |
+| **Correctif** | toujours vérifier le hash calculé, pas le nom deviné |
+| **Leçon** | deux composants « cluster » coexistent : logique (armée) et spatial |
+
+### 3.4 Confondre `FootprintComponent` et `UnitRadius`
+
+| | |
+|---|---|
+| **Symptôme** | une unité buffée en taille traverse les murs |
+| **Cause** | `UnitRadius` est une donnée d'authoring ; `FootprintComponent` est la valeur runtime, non resynchronisée |
+| **Correctif** | mettre à jour le footprint explicitement |
+| **Leçon** | les données d'authoring et les composants runtime sont deux mondes |
+
+---
+
+## 4. Erreurs de structure
+
+### 4.1 Taille de `SystemPathfind` : `0x28` au lieu de `0x218`
+
+| | |
+|---|---|
+| **Symptôme** | une note précédente affirmait `0x28` octets |
+| **Cause** | confusion avec la taille d'un **autre** système (ou avec la taille du `shared_ptr` interne) |
+| **Correctif** | lire le site d'allocation : `mov ecx, 0x218` avant `call 0x1800F6170` dans `0x180094C25` |
+| **Leçon** | la taille d'un objet se lit **au site d'allocation**, pas dans un commentaire |
+
+### 4.2 « 9 systèmes » dans le sous-monde physique
+
+| | |
+|---|---|
+| **Symptôme** | le README annonçait 9 sous-systèmes |
+| **Cause** | `SystemEntityVelocity` avait été oublié |
+| **Correctif** | 10 systèmes, dans l'ordre du constructeur `0x1800F8E80` |
+| **Leçon** | l'ordre d'enregistrement est la seule source fiable ; compter les `call` de constructeurs |
+
+### 4.3 Vtables listées comme des adresses de `Step`
+
+| | |
+|---|---|
+| **Symptôme** | certaines notes donnaient `vtable[0]` comme `Step` |
+| **Cause** | `vtable[0]` est le **destructeur** ; `Step` est `vtable[1]` (`+8`) |
+| **Correctif** | convention `COL+8` / `Step = vtable[1]` |
+| **Leçon** | toujours vérifier les deux premiers slots avant de conclure |
+
+### 4.4 `SimCellDataHeader.CellSize` lu comme un `float`
+
+| | |
+|---|---|
+| **Symptôme** | grille décalée, chemins incohérents |
+| **Cause** | `CellSize` est un **`long`** (8 octets) dans l'en-tête binaire |
+| **Correctif** | lire `(int32 NumVertsX, int32 NumVertsZ, int64 CellSize)` |
+| **Leçon** | un même nom peut avoir un type différent selon la couche (authoring `float`, binaire `long`, flatbuffer `float`) |
+
+### 4.5 Compter les cellules avec `NumVertsX * NumVertsZ`
+
+| | |
+|---|---|
+| **Symptôme** | tableaux trop grands d'une ligne/colonne |
+| **Cause** | `NumVerts` = **sommets**, pas cellules |
+| **Correctif** | `(NumVertsX - 1) * (NumVertsZ - 1)` |
+| **Leçon** | lire le nom du champ, pas son usage supposé |
+
+### 4.6 `CollidedComponent` cherché au mauvais namespace
+
+| | |
+|---|---|
+| **Symptôme** | hash introuvable |
+| **Cause** | le composant est `Uncapped::SystemCollision::CollidedComponent` (imbriqué) |
+| **Correctif** | inclure `SystemCollision::` dans le nom hashé |
+| **Leçon** | un type imbriqué se hashe avec son nom complet |
+
+---
+
+## 5. Zones d'ombre assumées
+
+Ces points ne sont **pas** des erreurs, mais des limites explicites. Ils sont
+repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
+
+| Sujet | État | Pourquoi |
+|---|---|---|
+| Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **inférée** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
+| Formule de `FuzzySet.CalculatePertinence` | **inférée** (trapèze) | pas de décompilation du corps natif |
+| Pointeur de `PathfindService` dans `SystemPathfind` | **inconnu** | structure de `0x218` octets non mappée |
+| Algorithme de plus court chemin | **reconstruction** | aucun nom, pas de trace |
+| Hash `0x87D08F8F` | **non résolu** | pas un nom de composant simple ; probable vue multi-composants |
+| Contenu des événements de collision | **inconnu** | payload non documenté |
+| Champs de `CollisionComponent` / `FootprintComponent` | **inconnus** | pas de pendant managé |
+| `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
+
+> **Règle** : toute fiche doit marquer ces points comme « inféré » ou
+> « inconnu ». Une relecture qui transforme une inférence en certitude est un
+> bug de documentation.
+
+---
+
+## 6. Pièges de méthode (à relire avant chaque session)
+
+1. **Vérifier le SHA-256 avant toute adresse.** Une build différente invalide
+   tout le document.
+2. **La vtable est à `COL+8`.** `Step` est `vtable[1]`.
+3. **La taille d'un système se lit au site d'allocation.**
+4. **L'ordre des systèmes se lit dans le constructeur du monde**, pas dans un
+   README.
+5. **Un hash se calcule, il ne se devine pas.** `FNV-1a 32` sur
+   `"struct Uncapped::<Nom>"`.
+6. **Un type imbriqué inclut son parent** dans le hash.
+7. **Compter les assets par `m_Script`.**
+8. **`m_Script` est un fileID local** : il change si le script est réimporté.
+9. **Ne pas confondre protobuf (`InputAction`) et flatbuffer (`SimFrame`).**
+10. **Ne pas exécuter `aiprogram.dll` sans isolation.**
+11. **Ne pas modifier `prompt_en_cours.txt`.**
+12. **Ne pas committer les fichiers non liés** (`serveur/`, `BattleAces_*.ps1`,
+    etc.).
+
+---
+
+## 7. Ce qui a été préservé
+
+Aucun outil n'a été détruit. Les scripts d'analyse sont archivés dans
+[`outils/`](outils/) avec leur mode d'emploi dans
+[07_outils_et_methodes.md](07_outils_et_methodes.md). Les dumps temporaires
+restent dans `C:\Users\lego37\AppData\Local\Temp\opencode\` :
+
+```
+ba_rtti2.py  ba_dis_va2.py  ba_functor.py  ba_dis_range.py
+all_flat_enums.txt  pf_step2.txt  pathing_step.txt  coll_step.txt
+sim_phys_reg.txt  ai_core_dump.txt
+```
+
+Ils ne sont **pas** versionnés (ce sont des artefacts de travail), mais les
+quatre scripts utiles sont copiés dans `outils/`.

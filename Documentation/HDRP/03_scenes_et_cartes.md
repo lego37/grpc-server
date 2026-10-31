@@ -371,3 +371,7 @@ Ces scènes sont des points de départ, pas des preuves de ce qui est requis en
 production. La liste minimale est celle de l'étape 1.
 
 Suite : [04_unites_et_donnees.md](04_unites_et_donnees.md).
+
+**Pour approfondir** : la structure exacte du `MapFrame` (grille, coins
+convexes, arêtes de bord) et les contraintes de pathfinding sont dans
+[`../IA_Navigation_Collisions/04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md).

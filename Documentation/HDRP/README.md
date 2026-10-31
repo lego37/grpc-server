@@ -39,6 +39,7 @@ unité dans le projet Unity 6 / HDRP.
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | Chemins déjà cassés et fausses pistes | Complet |
 | [09_etat_et_limites.md](09_etat_et_limites.md) | Journal d'état, preuves, questions ouvertes | Vivant |
 | [10_replays.md](10_replays.md) | Format `.rep`, création, stockage, chargement, parsing, playback retail | Complet |
+| [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md) | IA de combat, pathfinding et collisions (10 fiches dédiées) | Complet |
 
 ---
 
