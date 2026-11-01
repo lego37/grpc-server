@@ -294,6 +294,34 @@ Les 10 `UnitStatVM` couvrent `Health`, `2v2Health`, `Speed`, `Cycle`,
 `2v2Damage`. Les 11 `TextMeshProVM` incluent les libellés de ces stats et la
 description d'unité.
 
+### 5.6 RenderTextures de prévisualisation
+
+Les aperçus 3D ne sont pas rendus directement dans le canvas : ils passent par
+deux `RenderTexture` assets, retrouvées par UnityPy le 01/11 dans les bundles
+(elles sont absentes de l'export AssetRipper, d'où l'ancienne note « inconnues »).
+
+| Asset | Taille | Format | AA | Mips | sRGB | Filtre / wrap | GUID catalogue | Adresse |
+|---|---:|---:|---:|---|---:|---|---|
+| `CosmeticPreviewRenderTexture` | `1440 × 1440` | `8` | 1 | non (`m_MipMap: 0`, `m_GenerateMips: 1`) | 0 | bilinéaire / clamp | `962a4f0ab41dc0843829e5f20b6fdc53` | `Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture` |
+| `UnitPreviewRT` | `1024 × 1024` | `52` | 4 | non | 0 | bilinéaire / clamp | `39e9649be8fcbcf47976ba46191872d4` | `Assets/RGame/Scenes/Maps/RGameMenuScene/UnitPreviewRT.renderTexture` |
+
+Les deux sont **linéaires** (`m_SRGB: 0`) et sans mip. `UnitPreviewRT` a un
+anti-aliasing `4` et `m_UseDynamicScale: 1` ; `CosmeticPreviewRenderTexture`
+est en `1440²` sans dynamic scale.
+
+Bundles :
+
+| Asset | Bundle | `path_id` |
+|---|---|---:|
+| `CosmeticPreviewRenderTexture` | `2fa2b6e70fed51f3d26c422052c7443a.bundle` | `5548828476543298448` |
+| `UnitPreviewRT` | `8779b549651992b1586b32e7d7927266.bundle` | `-8407193398643347221` |
+
+Aucune caméra sérialisée ne pointe ces RT par `m_TargetTexture` dans leur
+bundle : l'assignation se fait par code (`MenuSceneManager`/scène de
+prévisualisation), comme pour `MinimapFogOfWar`. Pour une reconstruction :
+créer les RT aux mêmes tailles/formats, les assigner aux caméras de preview, et
+afficher le résultat dans un `RawImage` du canvas.
+
 ### 5.6 Bundle, monnaie et récompense
 
 | Composant | Script | Liaisons / cibles | Propriétés |

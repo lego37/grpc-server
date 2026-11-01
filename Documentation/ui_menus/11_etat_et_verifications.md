@@ -57,6 +57,7 @@ fiches thématiques : elle donne les points de contrôle.
 | 2 pools concrets | `UIObjectModalPool` et `UIObjectCollectionPool` (seules sous-classes de `UIObjectPool`) | [services/06_uipoolmanager_et_pools.md](services/06_uipoolmanager_et_pools.md) |
 | cycle de vie UI | `UILifecycleOwner.TransitionIn` → `UIContainer.InstantHide(false)` + `Show()` ; `UpdateSerializableModel` → `ISerializableModelReceiver` | [services/07_uilifecycleowner_et_viewmodels.md](services/07_uilifecycleowner_et_viewmodels.md) |
 | 131 entrées de catalogue : 82 modales, 49 non modales, 1 debug | `_uiprefab_table_retail_named.json` | [services/05_uiprefabtable_et_catalogue.md](services/05_uiprefabtable_et_catalogue.md) |
+| RenderTextures de prévisualisation retrouvées | UnityPy : `CosmeticPreviewRenderTexture` 1440² (GUID `962a4f0a…`), `UnitPreviewRT` 1024² (GUID `39e9649b…`), `MinimapFogOfWar` 256² ×2 | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) § 5.6 |
 
 Les dumps cités sont dans `serveur/analysis/`. Les désassemblages sont des
 fichiers `_dis_*.txt`, produits par `il2cpp_disasm.py` sur les adresses du

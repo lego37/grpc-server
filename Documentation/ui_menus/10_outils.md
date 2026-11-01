@@ -61,6 +61,7 @@ Les scripts d'UI de cette campagne sont tous dans `serveur/analysis/` :
 | `_ui_animation_inventory.py` | `UIAnimator`, canaux, réglages | oui |
 | `_ui_showuiobject_refs.py` | qui ouvre quel `UIPrefabType` (`_prefabKey`) | oui |
 | `_il2cpp_type_refs.py` | quelles méthodes référencent un `TypeInfo` (déclencheur code-only) | oui, si `il2cpp.json` est présent |
+| `_ui_rendertextures.py` | RenderTexture des bundles (taille, format, mips, sRGB) | oui |
 | `_check_ui_links.py` | liens relatifs de `Documentation/ui_menus/` | oui |
 
 ## 3. Lancer et prouver
@@ -390,6 +391,26 @@ C'est ce qui prouve un `Take<ViewModel>()` sans `_prefabKey` : le modèle
 `45`, `75` sans déclencheur (voir
 [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8).
 
+### 4.13 Retrouver les RenderTextures des bundles
+
+Les `.renderTexture` ne sont **pas** exportés par AssetRipper : il faut les
+lire dans les bundles avec UnityPy.
+
+```powershell
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+python -u _ui_rendertextures.py --filter Preview
+```
+
+Le script parcourt les 133 bundles, ne lit que les objets `RenderTexture`,
+rapporte nom, bundle, `path_id`, taille, format, AA, mips, sRGB et
+`m_TextureSettings`, puis croise avec `_catalog_guid_addr.tsv` pour le GUID et
+l'adresse catalogue. Sortie : `_ui_rendertextures.json`.
+
+**Résultat du 01/11** : `CosmeticPreviewRenderTexture` 1440², `UnitPreviewRT`
+1024², `MinimapFogOfWar` 256² en deux copies. Détail :
+[14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) § 5.6 et
+[shaders/05_sg_ui_minimap.md](shaders/05_sg_ui_minimap.md) § 2.1.
+
 **Limites d'exécution** : ne pas lire en masse les 95 555 `MonoBehaviour` du
 bundle `2fa2…` (crash `access violation`). Cibler par type, `container` ou
 `PathID`. Les dumps PowerShell sont en UTF-16LE : convertir avant
@@ -436,6 +457,7 @@ Services : [services/README.md](services/README.md).
 | `_ui_visual_inventory.json` | 551 802 o | `_ui_visual_inventory.py` | sprites, matériaux, textures, RT |
 | `_ui_animation_inventory.json` | 3 929 305 o | `_ui_animation_inventory.py` | 131 prefabs, 3 043 `UIAnimator` |
 | `_ui_showuiobject_refs.json` | — | `_ui_showuiobject_refs.py` | ouvertures `_prefabKey` par id |
+| `_ui_rendertextures.json` | — | `_ui_rendertextures.py` | RenderTexture des bundles (4 entrées) |
 | `_ui_shader_asm_annotated/*.asm` | 392 fichiers | `_ui_shader_disasm.py` | désassemblage DXBC annoté |
 
 Règle : un dump se régénère, il ne s'édite pas à la main. Si un dump est

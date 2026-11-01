@@ -66,6 +66,8 @@ Les mips sont indispensables : le shader échantillonne trois niveaux (0, 1, 2).
 
 Aucun prefab, scène ou asset sérialisé ne référence le GUID de cette RenderTexture (`23ac192175d0f694f99e50906ca3d24e`) : elle est assignée par code à l'exécution. Le matériau `MinimapFogOfWar.mat` et le shader `Hidden/MinimapFogOfWar` existent séparément ; le shader caché écrit la texture avec `_MinimapFogColor`.
 
+**Vérifié par UnityPy le 01/11** : l'asset existe bien dans les bundles, en **deux copies** identiques — `8e675ab2882c5c16dacec2b050003038.bundle` (`path_id 111`) et `c072a1a956f8f9f33c43dc30422eafb5.bundle` (`path_id -3123105119653790497`). Les deux ont exactement les réglages du tableau (256×256, mips, format `8`, `sRGB: 0`, AA 1, bilinéaire, clamp). L'absence de référence sérialisée vient de l'export AssetRipper, pas d'un asset manquant.
+
 ---
 
 ## 3. Algorithme

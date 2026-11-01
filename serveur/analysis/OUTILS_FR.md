@@ -346,6 +346,7 @@ ou utiliser `Out-File -Encoding utf8`.
 | `_ui_visual_inventory.py` | sprites, matériaux, textures et RenderTextures référencés |
 | `_ui_animation_inventory.py` | `UIAnimator` (Doozy), canaux Move/Rotate/Scale/Fade, réglages |
 | `_ui_showuiobject_refs.py` | qui ouvre quel `UIPrefabType` : scan des `_prefabKey: _id:` dans prefabs/scènes/assets |
+| `_ui_rendertextures.py` | RenderTexture des bundles (taille, format, AA, mips, sRGB) + GUID/adresse catalogue |
 
 `_map_dialog_scripts.py` ne donne que des **candidats** de classes, par
 recouvrement de champs. Les noms racines fiables viennent de `type` dans
