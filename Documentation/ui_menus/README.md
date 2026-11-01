@@ -18,6 +18,8 @@
 | Savoir quel canvas reçoit quel écran, et quels prefabs existent | [04_canvas_et_prefabs.md](04_canvas_et_prefabs.md) |
 | Comprendre le pooling, le cycle de vie et `ShowUIObject.Show` | [05_runtime.md](05_runtime.md) |
 | Comprendre les ViewModels et les liaisons Bindy | [06_viewmodels_bindy.md](06_viewmodels_bindy.md) |
+| Comprendre les shaders, les matériaux et les transitions | [shaders/README.md](shaders/README.md) |
+| Refaire un service (bootstrap, tables, pools, canvas, notifications) | [services/README.md](services/README.md) |
 | Comprendre les écrans deck, boutique et battlepass | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) |
 | Comprendre les dialogues d'achat, loot box, saison et post-partie | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
 | Addressables, localisation, polices/sprites, données | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
@@ -49,6 +51,13 @@
 | `13_atlas_et_sprites.md` | Atlas, pages, crop, `settingsRaw`, maillages | Complet (5 atlas, 813 sprites) |
 | `14_ecrans_deck_shop_battlepass.md` | `EditDeckScreen`, `ShopMainScreen`, `BattlepassMainScreen` : structure, Bindy, classes | Complet pour les trois écrans ; dialogues secondaires traités dans la fiche 15 |
 | `15_dialogues_secondaires.md` | 22 dialogues d'achat, loot box, battlepass, post-partie et communs : structure, Bindy, déclencheurs, localisation | Complet pour l'inventaire et les liaisons ; neuf déclencheurs restent inférés |
+
+### Sous-dossiers
+
+| Dossier | Rôle | État |
+|---|---|---|
+| [`shaders/`](shaders/README.md) | shaders, matériaux, composition HDRP, animations et transitions (12 fiches) | Complet |
+| [`services/`](services/README.md) | services UI : bootstrap, tables, Addressables, localisation, catalogue, pools, cycle de vie, navigation, flow graph, popups, connexion, canvas, notifications (README + 13 fiches) | Complet |
 
 ---
 
@@ -86,7 +95,9 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 - l'inventaire des 22 dialogues secondaires (134 composants liés, 299 liaisons, 415 cibles), leurs classes racines et leurs liens d'ouverture prouvés ;
 - le repli des canvas `World*` vers `UIMenuCanvas` quand le cockpit est absent ;
 - les polices Tomorrow et les tables de localisation (29 collections, 16 locales, 1 504 IDs, 1 503 clés, 13 973 entrées) ;
-- les 5 atlas de sprites, 18 pages et 813 sprites, dont `MenuSpriteAtlas` (228 sprites, 13 pages) et la formule de découpe.
+- les 5 atlas de sprites, 18 pages et 813 sprites, dont `MenuSpriteAtlas` (228 sprites, 13 pages) et la formule de découpe ;
+- la pile de rendu des menus (shaders UI, matériaux, composition HDRP) et les transitions `Doozy.Runtime.Reactor.Animators.UIAnimator` ;
+- les services UI : répartition des 50 tables (`12` pré-menu, `37` complètes, `1` en fond), les 8 buckets d'`AssetMemoryManager`, les 10 canvas, la localisation (`LocalizeStringBindTMP`), le pool `UIPoolManager`, la navigation, les popups et les notifications.
 
 **Partiel** :
 - le contenu textuel des 24 collections non exportées (5 sont dans `_loc_ui_menus.json`, dont `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop` et `Battlepass`) ;
@@ -108,4 +119,4 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 - `E:\Battle Aces (Beta)\work\serveur\analysis\`
 - `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\StreamingAssets\aa\catalog.json`
 
-Dernière mise à jour : 2026-10-30.
+Dernière mise à jour : 2026-11-01.

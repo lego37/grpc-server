@@ -1,6 +1,6 @@
 # 11 — État, preuves et vérifications
 
-Dernière mise à jour : 30/10/2026.
+Dernière mise à jour : 2026-11-01.
 
 Statut : **vivant**. Cette fiche consigne ce qui est prouvé, comment le
 revérifier, ce qui reste ouvert et l'état du dépôt. Elle ne remplace pas les
@@ -20,6 +20,8 @@ fiches thématiques : elle donne les points de contrôle.
 | Comment recréer un écran ? | recette en 4 phases + checklist | [08_recette_menu.md](08_recette_menu.md) |
 | Qu'est-ce qui a échoué ? | Frida UI, UnityPy massif, stubs 2022, SmartSteamEmu, clavier | [09_echecs_et_pieges.md](09_echecs_et_pieges.md) |
 | Quels outils utiliser ? | `unity_rect_dump.py`, `unity_bindy_dump.py`, `_parse_flow_2026.py`, etc. | [10_outils.md](10_outils.md) |
+| Comment le menu est-il dessiné ? | shaders UI, matériaux, composition HDRP, transitions Doozy | [shaders/README.md](shaders/README.md) |
+| Comment refaire un service ? | bootstrap, tables, Addressables, localisation, pools, canvas, notifications | [services/README.md](services/README.md) |
 
 ## 2. Preuves des affirmations majeures
 
@@ -48,6 +50,13 @@ fiches thématiques : elle donne les points de contrôle.
 | `-516581233` = `BattlepassFinalRewardVM` | composant `114500795986809160` : `_bindings` + `_battlepassVM` seuls, aucun champ de `ProgressionRewardItemVM` | `BattlepassMainScreen.prefab` |
 | polices Tomorrow | assets `Tomorrow-*.asset` + GUID dans les prefabs | export 2026 |
 | trois tables de popups résolues | `.meta` + `RGameManagers.unity` : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3 |
+| 12 + 37 + 1 tables | IL de `LoadAllPreMenuTable` (12), `LoadAll` (37), `LoadInBackground` (`LargeGroupAudioTable`) | [services/02_tables_de_donnees.md](services/02_tables_de_donnees.md) |
+| 8 buckets mémoire | `RGameConsts.AssetMemoryBucket` : `Global=0` … `FTUE=7` | [services/03_addressables_et_memoire.md](services/03_addressables_et_memoire.md) |
+| 10 canvas, 9 sorting layers | `RGameManagers.unity` + `TagManager.asset` : render mode, layer, ordre, plane, canaux `25` | [services/12_canvas_et_rendu.md](services/12_canvas_et_rendu.md) |
+| localisation runtime | `LocalizeStringBindTMP`, `LocalizeStringArgumentBindReceiver`, `LocalizationUtilities` | [services/04_localisation_service.md](services/04_localisation_service.md) |
+| 2 pools concrets | `UIObjectModalPool` et `UIObjectCollectionPool` (seules sous-classes de `UIObjectPool`) | [services/06_uipoolmanager_et_pools.md](services/06_uipoolmanager_et_pools.md) |
+| cycle de vie UI | `UILifecycleOwner.TransitionIn` → `UIContainer.InstantHide(false)` + `Show()` ; `UpdateSerializableModel` → `ISerializableModelReceiver` | [services/07_uilifecycleowner_et_viewmodels.md](services/07_uilifecycleowner_et_viewmodels.md) |
+| 131 entrées de catalogue : 82 modales, 49 non modales, 1 debug | `_uiprefab_table_retail_named.json` | [services/05_uiprefabtable_et_catalogue.md](services/05_uiprefabtable_et_catalogue.md) |
 
 Les dumps cités sont dans `serveur/analysis/`. Les désassemblages sont des
 fichiers `_dis_*.txt`, produits par `il2cpp_disasm.py` sur les adresses du
@@ -65,6 +74,9 @@ dump IL2CPP.
 | déclencheurs de 9 dialogues secondaires | inférés | `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` n'ont aucun lien sérialisé hors `UIPrefabTable` | comportement exact |
 | usage de `89` par les popups d'achat et serveur | inféré | `HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` non désassemblées | comportement exact du popup |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
+| mapping `CanvasType → racine` | inféré | corps IL de `RGameSingleton.GetCanvasRoot` illisible (`Invalid instruction: 35`) | résolution par nom de contrôleur |
+| choix du type de pool | inféré | seules deux sous-classes connues ; condition `IsModal` non lisible dans le IL dégradé | comportement modal/collection |
+| affectation concrète des buckets | inférée | constantes inlinées dans le binaire | granularité de libération |
 
 Ces points ne bloquent pas la reconstruction structurelle. Ils bloquent une
 fidélité pixel ou un comportement exhaustif.

@@ -1,0 +1,1245 @@
+{
+ "generated": "2026-11-01T06:14:01",
+ "shaders": {
+  "TextMeshPro/Mobile/Distance Field": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 36,
+   "keywords": 9,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 2839
+  },
+  "TextMeshPro/Bitmap": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 15,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "TextMeshPro/Distance Field (Surface)": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 48,
+   "keywords": 18,
+   "passes": 3,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 3447
+  },
+  "TextMeshPro/Distance Field SSD": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 66,
+   "keywords": 12,
+   "passes": 1,
+   "fallback": "TextMeshPro/Mobile/Distance Field",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "Sprite Shaders Ultimate/Additive GUI SSU": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 483,
+   "keywords": 122,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 35272
+  },
+  "TextMeshPro/Mobile/Bitmap": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 15,
+   "keywords": 6,
+   "passes": 2,
+   "fallback": "",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "TextMeshPro/Mobile/Distance Field (Surface)": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 29,
+   "keywords": 14,
+   "passes": 2,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 2445
+  },
+  "TextMeshPro/Bitmap Custom Atlas": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 16,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "TextMeshPro/Mobile/Distance Field Overlay": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 36,
+   "keywords": 9,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "Sprite Shaders Ultimate/Additive SSU": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 474,
+   "keywords": 120,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 34791
+  },
+  "Sprite Shaders Ultimate/GUI SSU": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 483,
+   "keywords": 122,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 35263
+  },
+  "TextMeshPro/Mobile/Distance Field - Masking": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 41,
+   "keywords": 9,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 3098
+  },
+  "TextMeshPro/Distance Field": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 66,
+   "keywords": 11,
+   "passes": 1,
+   "fallback": "TextMeshPro/Mobile/Distance Field",
+   "export_dummy": true,
+   "export_size": 4405
+  },
+  "TextMeshPro/Mobile/Distance Field SSD": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 41,
+   "keywords": 9,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "TextMeshPro/Sprite": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 11,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 1608
+  },
+  "TextMeshPro/Distance Field Overlay": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 66,
+   "keywords": 11,
+   "passes": 1,
+   "fallback": "TextMeshPro/Mobile/Distance Field",
+   "export_dummy": null,
+   "export_size": null
+  },
+  "UI/Glow": {
+   "bundle": "2fa2b6e70fed51f3d26c422052c7443a",
+   "properties": 11,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 1602
+  },
+  "Shader Graphs/SG_UI_Portrait": {
+   "bundle": "c072a1a956f8f9f33c43dc30422eafb5",
+   "properties": 45,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "Hidden/Shader Graph/FallbackError",
+   "export_dummy": true,
+   "export_size": 3927
+  },
+  "Hidden/VFX/VFX_UI_SparkeTest/System/Output Particle Quad": {
+   "bundle": "c072a1a956f8f9f33c43dc30422eafb5",
+   "properties": 0,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "",
+   "export_dummy": true,
+   "export_size": 769
+  },
+  "Shader Graphs/SG_UIHologram": {
+   "bundle": "c072a1a956f8f9f33c43dc30422eafb5",
+   "properties": 19,
+   "keywords": 6,
+   "passes": 1,
+   "fallback": "Hidden/Shader Graph/FallbackError",
+   "export_dummy": true,
+   "export_size": 2424
+  },
+  "Shader Graphs/SG_UiBlur": {
+   "bundle": "c072a1a956f8f9f33c43dc30422eafb5",
+   "properties": 47,
+   "keywords": 14,
+   "passes": 5,
+   "fallback": "Hidden/Shader Graph/FallbackError",
+   "export_dummy": true,
+   "export_size": 4535
+  },
+  "Shader Graphs/SG_UiMinimap": {
+   "bundle": "c072a1a956f8f9f33c43dc30422eafb5",
+   "properties": 49,
+   "keywords": 14,
+   "passes": 5,
+   "fallback": "Hidden/Shader Graph/FallbackError",
+   "export_dummy": true,
+   "export_size": 4646
+  }
+ },
+ "materials": {
+  "Banner_Ghosts_01": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 472,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Goldman-Regular SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Goldman-Regular SDF Material Ability": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "LiberationSans SDF Material": {
+   "shader": "TextMeshPro/Mobile/Distance Field",
+   "keywords": 0,
+   "floats": 31,
+   "colors": 4,
+   "texenvs": 1,
+   "custom_render_queue": -1
+  },
+  "NotoSans-Bold-GlobalSettings SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans-Medium-GlobalSettings SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans-Medium-GlobalSettings-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans-Symbols SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP-Medium-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP_jaJP-Black-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP_jaJP-Bold-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP_jpJP-Black SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansJP_jpJP-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Black SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Black-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Bold-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansKR_koKR-Medium-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC-Black Atlas Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC_zhCN-Bold-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC_zhCN-Medium-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansSC_zhCN_2-Black-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Black SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Black-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Bold-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSansTC_zhHK-Medium-Fallback SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans_ruRU-Black SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans_ruRU-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "NotoSans_ruRU-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Portrait_001_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_001_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_001_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_001_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_006_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_006_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_006_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_006_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_007_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_007_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_007_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_007_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_009_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_009_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_009_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_009_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_012_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_012_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_012_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_012_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_013_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_013_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_013_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_013_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_014_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_014_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_014_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_014_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_016_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_016_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_016_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_016_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_020_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_020_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_020_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_020_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_022_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_022_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_022_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_022_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_023_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_023_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_023_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_023_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_NP1_Default": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_NP1_Happy": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_NP1_Mad": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "Portrait_NP1_Special": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 476,
+   "colors": 159,
+   "texenvs": 11,
+   "custom_render_queue": 3000
+  },
+  "SG_UIHologram": {
+   "shader": "Shader Graphs/SG_UIHologram",
+   "keywords": 0,
+   "floats": 10,
+   "colors": 4,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "SG_UI_Portrait": {
+   "shader": "Shader Graphs/SG_UI_Portrait",
+   "keywords": 0,
+   "floats": 23,
+   "colors": 11,
+   "texenvs": 11,
+   "custom_render_queue": -1
+  },
+  "SG_UiBlur": {
+   "shader": "Shader Graphs/SG_UiBlur",
+   "keywords": 0,
+   "floats": 39,
+   "colors": 4,
+   "texenvs": 4,
+   "custom_render_queue": -1
+  },
+  "SG_UiMinimap": {
+   "shader": "Shader Graphs/SG_UiMinimap",
+   "keywords": 0,
+   "floats": 40,
+   "colors": 4,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Bold SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Bold SDF Material Ability": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Bold SDF Material Glow": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 1,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Bold SDF Material Glow Dark": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 1,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-BoldItalic SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-ExtraLight SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Medium SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Medium SDF Material Glow": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 1,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-Medium SDF Material Glow Dark": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 1,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "Tomorrow-MediumItalic SDF Material": {
+   "shader": "TextMeshPro/Distance Field",
+   "keywords": 0,
+   "floats": 51,
+   "colors": 10,
+   "texenvs": 5,
+   "custom_render_queue": -1
+  },
+  "UIHologram": {
+   "shader": "Shader Graphs/SG_UIHologram",
+   "keywords": 0,
+   "floats": 143,
+   "colors": 22,
+   "texenvs": 5,
+   "custom_render_queue": 3000
+  },
+  "UI_AddColor_BackgroundWhite": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_Blue": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_BlueTeam": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_ButtonCorners": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_GreenTeam": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_LeagueIcon": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_LeagueIconStarburst": {
+   "shader": "Sprite Shaders Ultimate/Additive SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 18,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_LeagueIcon_Glow": {
+   "shader": "Sprite Shaders Ultimate/Additive SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 18,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_MenuButtonsBg": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_MenuButtonsBorder": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_MenuPortraitBorder": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_Orange": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_OrangeTeam": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_PlayButtonPulse": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 3,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_PlayButtonStatic": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 7,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_ProgressBarGlow": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_RedTeam": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UIGrid": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 7,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockCosmeticPostGame": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockCosmeticShine": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockEmotePostGame": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockIconReward": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockIconShine": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockUnitPostGame": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 7,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_UnlockUnitPostGame_Bright": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 4,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_Victory": {
+   "shader": "Sprite Shaders Ultimate/Additive GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_White": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_WhitePlayButton": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 5,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_AddColor_YellowWin": {
+   "shader": "Sprite Shaders Ultimate/GUI SSU",
+   "keywords": 6,
+   "floats": 343,
+   "colors": 130,
+   "texenvs": 17,
+   "custom_render_queue": -1
+  },
+  "UI_CustomBlur": {
+   "shader": "Shader Graphs/SG_UiBlur",
+   "keywords": 1,
+   "floats": 140,
+   "colors": 20,
+   "texenvs": 4,
+   "custom_render_queue": 3000
+  },
+  "UI_Glow_Menus": {
+   "shader": "UI/Glow",
+   "keywords": 0,
+   "floats": 118,
+   "colors": 17,
+   "texenvs": 2,
+   "custom_render_queue": -1
+  },
+  "UI_MinimapFOW": {
+   "shader": "Shader Graphs/SG_UiMinimap",
+   "keywords": 2,
+   "floats": 115,
+   "colors": 18,
+   "texenvs": 5,
+   "custom_render_queue": 3000
+  }
+ }
+}

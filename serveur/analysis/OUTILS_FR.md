@@ -337,7 +337,13 @@ ou utiliser `Out-File -Encoding utf8`.
 | `loc_export.py` | exporte une, plusieurs ou les 29 collections en JSON (`--list-tables`, `--table`, `--out`) |
 | `_loc_audit.py` | audite IDs, clés, orphelines et valeurs vides par table et par locale |
 | `_loc_orphans.py` | classe les orphelines `en-US` en doublons d'une valeur courante et en obsolètes |
-| `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` |
+| `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` (récursif) |
+| `_ui_shader_inventory.py` | shaders UI : propriétés, mots-clés, passes, valeurs de matériaux |
+| `_ui_shader_disasm.py` | passe → blob → DXBC → `.asm` annoté (`_ui_shader_asm_annotated/`, 392 fichiers) |
+| `_ui_ssu_param_blobs.py` | layouts de constant buffers SSU par variante de mots-clés |
+| `_ui_material_values.py` | valeurs de matériaux UI par famille (`--family`, `--index`) |
+| `_ui_visual_inventory.py` | sprites, matériaux, textures et RenderTextures référencés |
+| `_ui_animation_inventory.py` | `UIAnimator` (Doozy), canaux Move/Rotate/Scale/Fade, réglages |
 
 `_map_dialog_scripts.py` ne donne que des **candidats** de classes, par
 recouvrement de champs. Les noms racines fiables viennent de `type` dans

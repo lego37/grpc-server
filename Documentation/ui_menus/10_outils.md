@@ -53,6 +53,13 @@ Les scripts d'UI de cette campagne sont tous dans `serveur/analysis/` :
 | `_dump_canvas_summary.py` | résumé des composants de canvas | sonde |
 | `_dump_loc_*` | statistiques de localisation | sondes |
 | `_peek_*` | lectures ciblées d'un champ | sondes |
+| `_ui_shader_inventory.py` | shaders, propriétés, mots-clés, passes | oui |
+| `_ui_shader_disasm.py` | DXBC annoté par passe et par variante | oui |
+| `_ui_ssu_param_blobs.py` | layouts SSU par variante de mots-clés | oui |
+| `_ui_material_values.py` | valeurs de matériaux par famille | oui |
+| `_ui_visual_inventory.py` | inventaire sprites / matériaux / textures | oui |
+| `_ui_animation_inventory.py` | `UIAnimator`, canaux, réglages | oui |
+| `_check_ui_links.py` | liens relatifs de `Documentation/ui_menus/` | oui |
 
 ## 3. Lancer et prouver
 
@@ -271,9 +278,9 @@ Pour retrouver un ancien libellé, partir de la valeur, pas de l'ID.
 python serveur\analysis\_check_ui_links.py
 ```
 
-Le script parcourt `work/Documentation/ui_menus/*.md`, ignore les liens
-externes et les ancres, et signale toute cible relative absente. Attendu :
-`broken 0`.
+Le script parcourt **récursivement** `work/Documentation/ui_menus/` (donc
+aussi `shaders/` et `services/`), ignore les liens externes et les ancres, et
+signale toute cible relative absente. Attendu : `checked N`, `broken 0`.
 
 ### 4.9 Lister et extraire les atlas
 
@@ -325,6 +332,42 @@ avec une regex erronée : **ne pas l'utiliser** comme preuve.
 
 Détail des dialogues : [15_dialogues_secondaires.md](15_dialogues_secondaires.md).
 
+### 4.11 Shaders, matériaux et animations
+
+Chaîne d'analyse du rendu UI (détail : [shaders/README.md](shaders/README.md)) :
+
+```powershell
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+python -u _ui_shader_inventory.py                         # shaders, propriétés, mots-clés, passes
+python -u _ui_shader_disasm.py                            # passe -> blob -> DXBC -> .asm annoté
+python -u _ui_ssu_param_blobs.py --index --annotate       # layouts SSU par variante
+python -u _ui_material_values.py                          # valeurs compactes par famille
+python -u _ui_visual_inventory.py                         # sprites, matériaux, textures, RT
+python -u _ui_animation_inventory.py                      # UIAnimator, canaux, réglages
+```
+
+| Outil | Répond à | Piège |
+|---|---|---|
+| `_ui_shader_inventory.py` | quels shaders, propriétés, mots-clés, passes | le `.shader` exporté est un aplat (`DummyShaderTextExporter`) |
+| `_ui_shader_disasm.py` | passe → blob → DXBC → `.asm` annoté | `D3DDisassemble` exige un DXBC de taille exacte ; `_ClipRect` implicite non annoté |
+| `_ui_ssu_param_blobs.py` | layouts SSU par variante | les offsets changent selon les mots-clés ; ne pas lire `m_CommonParameters` |
+| `_ui_material_values.py` | valeurs par famille | un seul layout par shader ; ne pas clamper les couleurs HDR |
+| `_ui_visual_inventory.py` | sprites, matériaux, textures, RT référencés | référence YAML ≠ instance |
+| `_ui_animation_inventory.py` | `UIAnimator`, canaux, réglages | `UIAnimator` ≠ `UIContainer` ; `Doozy.Runtime.Reactor.Animators.UIAnimator` |
+
+Sorties principales : `_ui_shaders_meta.json` (4,3 Mo), `_ui_shader_asm_index.json`
+(627 ko), `_ui_ssu_param_blobs.json` (236 ko), `_ui_material_values.json`
+(1,36 Mo), `_ui_visual_inventory.json` (552 ko), `_ui_animation_inventory.json`
+(3,93 Mo), les 392 `.asm` dans `_ui_shader_asm_annotated/`.
+
+**Limites d'exécution** : ne pas lire en masse les 95 555 `MonoBehaviour` du
+bundle `2fa2…` (crash `access violation`). Cibler par type, `container` ou
+`PathID`. Les dumps PowerShell sont en UTF-16LE : convertir avant
+`json.load(..., encoding='utf-8')`.
+
+Détail des pièges : [shaders/12_pieges_et_limites.md](shaders/12_pieges_et_limites.md).
+Services : [services/README.md](services/README.md).
+
 ## 5. Dumps et leur régénération
 
 | Fichier | Taille | Producteur | Contenu |
@@ -356,6 +399,13 @@ Détail des dialogues : [15_dialogues_secondaires.md](15_dialogues_secondaires.m
 | `_rect_playmain.txt` | — | `unity_rect_dump.py` | géométrie de `PlayMainScreen` |
 | `_canvas_tree.txt` | 12 276 o | `_dump_canvas_tree.py` | arbre des canvas |
 | `_canvas_summary.txt` | 5 448 o | `_dump_canvas_summary.py` | résumé des canvas |
+| `_ui_shaders_meta.json` | 4 290 127 o | `_ui_shader_inventory.py` | shaders, propriétés, mots-clés, passes |
+| `_ui_shader_asm_index.json` | 627 005 o | `_ui_shader_disasm.py` | index des variantes désassemblées |
+| `_ui_ssu_param_blobs.json` | 235 902 o | `_ui_ssu_param_blobs.py` | layouts SSU par variante |
+| `_ui_material_values.json` | 1 360 624 o | `_ui_material_values.py` | valeurs de matériaux par famille |
+| `_ui_visual_inventory.json` | 551 802 o | `_ui_visual_inventory.py` | sprites, matériaux, textures, RT |
+| `_ui_animation_inventory.json` | 3 929 305 o | `_ui_animation_inventory.py` | 131 prefabs, 3 043 `UIAnimator` |
+| `_ui_shader_asm_annotated/*.asm` | 392 fichiers | `_ui_shader_disasm.py` | désassemblage DXBC annoté |
 
 Règle : un dump se régénère, il ne s'édite pas à la main. Si un dump est
 cité dans une fiche, garder le script qui l'a produit. La plupart des dumps
@@ -500,6 +550,7 @@ d'absence de champ. Vérifier la taille avant de conclure.
 | `il_cpp2il_patched2*.txt` | neuf variantes | garder la dernière |
 | `_peek_*` / `_find_*` | sondes | archiver quand la question est close |
 | `_fill_uiprefab_table.py` | à usage unique | ne pas relancer sans marqueur |
+| sondes `_tmp_*` shaders/services (62 fichiers) | archivées le 01/11 dans `_archive/2026-11-01/` | manifeste dans le dossier ; les 4 dumps cités restent |
 | captures intermédiaires | dans `%TEMP%` | garder seulement les preuves citées |
 
 Avant tout déplacement massif : `git status` doit être lisible, et
