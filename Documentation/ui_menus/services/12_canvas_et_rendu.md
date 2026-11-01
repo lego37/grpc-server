@@ -52,11 +52,24 @@ Six contrôleurs implémentent `IUIRoot`, chacun posé sur son canvas. `RGameSin
 | `WorldLeft = 5` | `MenuSceneManager.GetWorldUIRoot(5)` → repli `Menu` |
 | `WorldRight = 6` | `MenuSceneManager.GetWorldUIRoot(6)` → repli `Menu` |
 
-Le corps IL de `RGameSingleton.GetCanvasRoot` est **illisible** (`Invalid instruction: 35 (Jump target not found)`), donc le mapping exact est **inféré** à partir de :
+Le corps IL de `RGameSingleton.GetCanvasRoot` est **illisible** (`Invalid instruction: 35`), mais le **désassemblage natif** tranche : la méthode fait un `switch` sur `CanvasType` (0..6) et retourne directement le champ contrôleur correspondant.
 
-- les six contrôleurs `IUIRoot` que `RGameSingleton` détient ;
-- les noms des canvas et des contrôleurs ;
-- le comportement `World*` prouvé par `MenuSceneManager.GetWorldUIRoot` et le repli `Menu`.
+Preuve (`0x183DEA760`, table de saut à `0x183DEA890`) :
+
+| `CanvasType` | Branche | Champ lu | Contrôleur |
+|---:|---|---:|---|
+| `0` `Popup` | `0x183DEA7AD` | `[this+0xE8]` | `UIPopupController` |
+| `1` `Menu` | `0x183DEA7BF` | `[this+0xC8]` | `UIMenuController` |
+| `2` `Dialog` | `0x183DEA7D1` | `[this+0xD0]` | `UIDialogController` |
+| `3` `Notification` | `0x183DEA7E3` | `[this+0xF0]` | `UINotificationController` |
+| `4` `WorldCenter` | `0x183DEA7F5` | `[this+0xF8]` | `IMenuSceneManager.GetWorldUIRoot(4)` |
+| `5` `WorldLeft` | `0x183DEA80D` | `[this+0xF8]` | `IMenuSceneManager.GetWorldUIRoot(5)` |
+| `6` `WorldRight` | `0x183DEA821` | `[this+0xF8]` | `IMenuSceneManager.GetWorldUIRoot(6)` |
+| `> 6` | `0x183DEA84F` | — | `NotImplementedException` |
+
+Les quatre premiers champs sont exactement ceux de `RGameSingleton` (`0xC8`…`0xF0`). `World*` passe par `IMenuSceneManager` (`0xF8`) ; le repli éventuel vers `Menu` est donc **dans `MenuSceneManager.GetWorldUIRoot`**, pas dans `GetCanvasRoot`.
+
+L'ancienne note « mapping inféré » est donc levée.
 
 ### 2.3 Repli `World*`
 

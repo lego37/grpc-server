@@ -115,14 +115,14 @@ S0  moteur
 - `ShowUIObjectNode` : `Payloads`, `ShowUIObject[]`, `ClearBehaviour`, `SelfClearOnExit`, `CanGoBack`, `SetModel(index, model)` ;
 - `UIPostGameController` : 6 états FSM et 7 `ShowUIObject<T>` sérialisés ;
 - `VideoPlayerCanvasController` : `_cinematicCanvasAsset`, `_uiCamera`, `PlayCinematic`, `ReleaseVideo`, callbacks ;
-- `UIPopupController` : les deux dialogues d'erreur (`achat` et `serveur`) passent par `ShowSimpleDialog` → `_simpleDialog` id `89`, avec `PopupType.PurchaseError = 0` / `PopupType.ServerError = 1`.
+- `UIPopupController` : les deux dialogues d'erreur (`achat` et `serveur`) passent par `ShowSimpleDialog` → `_simpleDialog` id `89`, avec `PopupType.PurchaseError = 0` / `PopupType.ServerError = 1` ;
+- le mapping `CanvasType → IUIRoot` : `switch` natif de `RGameSingleton.GetCanvasRoot` (`Popup=0xE8`, `Menu=0xC8`, `Dialog=0xD0`, `Notification=0xF0`, `World*=IMenuSceneManager`) ;
+- les RenderTextures des bundles : `CosmeticPreviewRenderTexture` 1440², `UnitPreviewRT` 1024², `MinimapFogOfWar` 256² ×2 (UnityPy).
 
 **Reste inféré** :
 
-- le choix exact du type de pool (`IsModal` → `UIObjectModalPool`, sinon `UIObjectCollectionPool`) : les deux seules sous-classes sont connues, la condition n'est pas lisible dans le IL dégradé ;
-- l'implémentation de `RGameSingleton.GetCanvasRoot` : le corps IL est illisible (`Invalid instruction: 35`) ; le mapping est reconstitué par les 6 contrôleurs `IUIRoot` et les noms de canvas ;
-- l'affectation des buckets aux chargements concrets : l'enum est prouvé, les usages sont inlinés dans le binaire ;
-- la résolution exacte des `RenderTexture` de prévisualisation (voir [12](../shaders/12_pieges_et_limites.md) §8).
+- le choix exact du type de pool (`IsModal` → `UIObjectModalPool`, sinon `UIObjectCollectionPool`) : les deux constructeurs et les deux seules sous-classes sont prouvés dans `Init`, la condition exacte reste inférée ;
+- l'affectation des buckets aux chargements concrets : l'enum est prouvé, les usages sont inlinés dans le binaire.
 
 ---
 

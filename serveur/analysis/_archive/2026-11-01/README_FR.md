@@ -96,6 +96,17 @@ Résultat consolidé dans `Documentation/ui_menus/15_dialogues_secondaires.md`
 § 8. Le dump réutilisable `_ui_showuiobject_refs.json` reste dans
 `serveur/analysis/` (cité par `10_outils.md`).
 
+## Canvas et pools (01/11/2026)
+
+- `_dis_getcanvasroot.txt` : `switch` natif de `RGameSingleton.GetCanvasRoot`
+  (`Popup→0xE8`, `Menu→0xC8`, `Dialog→0xD0`, `Notification→0xF0`,
+  `World*→IMenuSceneManager 0xF8`) ;
+- `_dis_getpool.txt`, `_dis_getpool_type.txt`, `_dis_pool_init.txt` :
+  messages `UIPoolConfig does not exist for ...` et création des deux pools
+  dans `UIPoolManager.Init`.
+
+Consolidé dans `Documentation/ui_menus/services/06_...` et `12_...`.
+
 Règle : un dump cité par une fiche garde son producteur (voir
 `ui_menus/10_outils.md` §5). C'est pourquoi ces quatre-là restent dans
 `serveur/analysis/`.

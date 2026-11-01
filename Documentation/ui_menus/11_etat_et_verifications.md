@@ -75,8 +75,8 @@ dump IL2CPP.
 | déclencheurs des dialogues secondaires | **prouvés** pour `33`, `35`, `37`, `41` (modèle/type unique, désassemblage) ; **absents** pour `38`, `43`, `44`, `45`, `75` | scan `_prefabKey` + `TypeInfo` IL2CPP + modèles uniques | comportement exact : les 5 restants ne s'ouvrent jamais dans ce build |
 | usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
-| mapping `CanvasType → racine` | inféré | corps IL de `RGameSingleton.GetCanvasRoot` illisible (`Invalid instruction: 35`) | résolution par nom de contrôleur |
-| choix du type de pool | inféré | seules deux sous-classes connues ; condition `IsModal` non lisible dans le IL dégradé | comportement modal/collection |
+| mapping `CanvasType → racine` | **prouvé** (01/11) | `switch` natif de `RGameSingleton.GetCanvasRoot` : `Popup→[+0xE8]`, `Menu→[+0xC8]`, `Dialog→[+0xD0]`, `Notification→[+0xF0]`, `World*→IMenuSceneManager[+0xF8]`, `>6→NotImplementedException` | — |
+| choix du type de pool | création **prouvée** dans `UIPoolManager.Init` ; condition `IsModal` inférée | `Init` construit `UIObjectCollectionPool` et `UIObjectModalPool` ; seules deux sous-classes | comportement modal/collection |
 | affectation concrète des buckets | inférée | constantes inlinées dans le binaire | granularité de libération |
 
 Ces points ne bloquent pas la reconstruction structurelle. Ils bloquent une

@@ -57,15 +57,20 @@ TakeByKey(key, Transform parent)
 
 Pour `WorldCenter`/`WorldLeft`/`WorldRight`, `GetCanvasRoot` passe par `IMenuSceneManager.GetWorldUIRoot`. Sans cockpit, repli sur `CanvasType.Menu`. Détail : [12_canvas_et_rendu.md](12_canvas_et_rendu.md).
 
-### 1.4 Message d'erreur réel
+### 1.4 Messages d'erreur réels
 
-Le IL de `GetPool(Type)` contient la chaîne :
+Le désassemblage de `UIPoolManager.GetPool(Type)` (`0x183D5D030`) et
+`GetPool(IntKey)` (`0x183D5D130`) donne deux chaînes distinctes :
 
 ```text
-UIPoolConfig does not exist for type {0}.
+UIPoolConfig does not exist for type {0}.            // GetPool(Type), type absent du cache
+UIPoolConfig does not exist for prefab type {0}.     // GetPool(IntKey), clé absente de _pools
 ```
 
-C'est le diagnostic émis quand `_uiPrefabTypeCache` ne contient pas le type demandé. Dans une reconstruction, lever la même erreur explicite plutôt qu'un `null` silencieux.
+`GetPool(Type)` fait un `TryGetValue` dans `_uiPrefabTypeCache` puis **tail-call**
+vers `GetPool(IntKey)`. `GetPool(IntKey)` fait un `TryGetValue` dans `_pools` et
+lève l'exception si la clé manque. **Aucun des deux ne crée le pool** : la
+création est faite dans `Init`.
 
 ### 1.5 `Take<T>()` : la voie par type
 
@@ -120,7 +125,21 @@ ouvert.
 | `UIObjectModalPool` | un seul objet actif | `PoolInfo.IsModal = true` |
 | `UIObjectCollectionPool` | collection d'objets simultanés | `PoolInfo.IsModal = false` |
 
-Le type de pool est choisi d'après `PoolInfo.IsModal`. **Inféré** : la condition exacte n'est pas lisible dans le IL dégradé de `GetPool(IntKey)`, mais l'absence de toute autre sous-classe et la sémantique de `_modalObject` rendent l'attribution quasi certaine.
+Le type de pool est choisi d'après `PoolInfo.IsModal`, **à l'initialisation** :
+`UIPoolManager.Init` (`0x183D5C410`) parcourt `UIPrefabTable` (via
+`StaticTables`) et construit un `UIObjectCollectionPool`
+(`0x183D5C6F3`) ou un `UIObjectModalPool` (`0x183D5C71E`) par entrée.
+`Init` journalise aussi deux erreurs de configuration :
+
+```text
+UIObject Pool config is trying to prewarm {0} prefabs than max pool size {1} for type <{2}> ...
+Multiple prefabs specified for UIObject type <{0}>. Duplicate prefab type <{1}>
+```
+
+La première signale `PrewarmAmount > MaxSize` ; la seconde un type partagé par
+plusieurs entrées (ce qui rend `Take<T>()` ambigu). Le branchement exact entre
+les deux constructeurs est **inféré** de `IsModal`, mais les deux `newobj` et
+les deux seules sous-classes sont prouvés.
 
 ### 2.2 `UIObjectPool` (base)
 
@@ -193,13 +212,19 @@ public class UIObjectLocalPool
 ## 3. Séquence d'une prise
 
 ```text
+Init(gameDeps, menuDeps)                       // une fois, au démarrage
+  ├─ UIPrefabTable ← StaticTables.GetTable<UIPrefabTable>()
+  ├─ pour chaque entrée :
+  │    ├─ new UIObjectCollectionPool  ou  new UIObjectModalPool  (selon IsModal)
+  │    └─ _pools[key] = pool ; _uiPrefabTypeCache[type] = key
+  └─ Debug.LogError si PrewarmAmount > MaxSize ou type dupliqué
+
 TakeByKey(key, CanvasType)
   ├─ GetCanvasRoot(layer) → IUIRoot → Root (Transform)
   └─ TakeByKey(key, parent)
        ├─ GetPool(key)
-       │    ├─ _pools.TryGetValue(key)  ─ hit ─► pool existant
-       │    └─ miss ─► new UIObjectModalPool / UIObjectCollectionPool
-       │               (d'après PoolInfo.IsModal)
+       │    └─ _pools.TryGetValue(key)  ─ hit ─► pool existant
+       │       (miss ⇒ exception « UIPoolConfig does not exist for prefab type »)
        └─ pool.Take(parent)
             ├─ _initializeToParent ??= parent
             ├─ instance disponible ?
