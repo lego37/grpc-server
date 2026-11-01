@@ -184,6 +184,7 @@ corréler les quatre au même horodatage.
 | `resolve.py` | RVA → symbole le plus proche dans `names_index.tsv` |
 | `build_names_index.py` | reconstruit `names_index.tsv` (~1 min, 414 k méthodes) |
 | `make_asm_hooks.py` | génère `asm_hooks*.json` pour le traceur ASM |
+| `_il2cpp_type_refs.py` | quelles méthodes référencent un `TypeInfo` : `python _il2cpp_type_refs.py LootBoxInfoModel` (option `--filter REGEX`) |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
@@ -344,6 +345,7 @@ ou utiliser `Out-File -Encoding utf8`.
 | `_ui_material_values.py` | valeurs de matériaux UI par famille (`--family`, `--index`) |
 | `_ui_visual_inventory.py` | sprites, matériaux, textures et RenderTextures référencés |
 | `_ui_animation_inventory.py` | `UIAnimator` (Doozy), canaux Move/Rotate/Scale/Fade, réglages |
+| `_ui_showuiobject_refs.py` | qui ouvre quel `UIPrefabType` : scan des `_prefabKey: _id:` dans prefabs/scènes/assets |
 
 `_map_dialog_scripts.py` ne donne que des **candidats** de classes, par
 recouvrement de champs. Les noms racines fiables viennent de `type` dans

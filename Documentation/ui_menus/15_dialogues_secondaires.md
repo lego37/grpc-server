@@ -1,12 +1,13 @@
 # 15 — Dialogues secondaires
 
-Dernière mise à jour : 30/10/2026.
+Dernière mise à jour : 01/11/2026.
 
-Statut : **complet** pour l'inventaire, les classes racines et les liaisons
-Bindy des 22 dialogues d'achat, de loot box, de battlepass, de post-partie et
-des dialogues communs. **Partiel** pour les déclencheurs de neuf dialogues
-qui n'ont aucun lien sérialisé (`33`, `35`, `37`, `38`, `41`, `43`, `44`,
-`45`, `75`) et pour le contenu dynamique de six coquilles sans bindings.
+Statut : **complet** pour l'inventaire, les classes racines, les liaisons
+Bindy et les déclencheurs. Les déclencheurs de `33`, `35`, `37` et `41` sont
+**prouvés par modèle unique et par désassemblage** ; ceux de `38`, `43`, `44`,
+`45` et `75` n'existent **ni en sérialisé ni dans le code** de ce build
+(assets de catalogue non ouverts). Le contenu dynamique de six coquilles sans
+bindings reste décrit par ses tables.
 
 ## 1. Périmètre
 
@@ -209,11 +210,14 @@ du flux Steam.
 Le texte est un format localisé à deux arguments : nombre de coffres de la
 saison et clé de l'objet. `UIShopOpenLootBoxVM.OpenOneLootBox()` et
 `OpenAllLootBoxes()` déclenchent l'ouverture ; `OnCraftChestGenerator` et
-`OnGenratorDuplicatesToCurrency` traitent les résultats Steam. Aucun lien
-sérialisé ne prouve l'ouverture depuis la boutique ; les méthodes
-`ShopLootBoxVM.OnClickOpenNormalLootBox()` et
-`ShopLootBoxVM.OnClickPurchaseOneLootBox()` en sont la source la plus
-probable.
+`OnGenratorDuplicatesToCurrency` traitent les résultats Steam.
+
+**Déclencheur prouvé** : `ShopLootBoxVM.OnClickOpenNormalLootBox()` et
+`OnClickClaimLegendaryLootBox()` construisent un `ShopOpenLootBoxModel`. Ce
+modèle n'a **qu'un seul consommateur** dans tout l'assembly :
+`UIShopOpenLootBoxVM` (`ViewModel<ShopOpenLootBoxModel>`), donc l'id `35`.
+Preuve : `ShopOpenLootBoxModel..ctor` et le `TypeInfo:ShopOpenLootBoxModel`
+apparaissent uniquement dans ces deux méthodes (scan `_il2cpp_type_refs.py`).
 
 ### 3.6 `37` — `Shop_RewardSummaryDialog` / `UIShopRewardSummaryVM`
 
@@ -228,6 +232,12 @@ Le modèle est `OpenChestItemCollectionModel` ; `UIShopRewardSummaryVM` crée
 une liste de `ShopRewardSummaryItemVM` dans `_rewardSummaryContainer`. C'est
 le récapitulatif d'ouverture de plusieurs coffres, avec la progression des
 objets de saison.
+
+**Déclencheur prouvé** : `UIShopOpenLootBoxVM.ShowChestOpenResultUI()` est la
+seule méthode qui référence `TypeInfo:OpenChestItemCollectionModel`. Ce modèle
+n'a qu'un consommateur, `UIShopRewardSummaryVM` (`ViewModel<
+OpenChestItemCollectionModel>`), donc l'id `37`. L'ouverture réelle des coffres
+(`OpenOneLootBox`/`OpenAllLootBoxes`) précède cet affichage.
 
 ### 3.7 `38` — `Shop_RewardUnlockDialog` / `UIShopRewardUnlockVM`
 
@@ -246,6 +256,13 @@ aperçu, rareté, bouton équiper, continuer ou passer. Le modèle
 `OnEquipButtonClicked`, `OnContinueButtonClicked` et `OnSkipButtonClicked`
 les consomment.
 
+**Pas de déclencheur identifié** : `UIShopRewardUnlockModel` n'est construit
+par aucune méthode de l'assembly (aucune référence hors de son propre fichier),
+les signaux `UIShopRewardUnlockContinueSignal` / `UIShopRewardUnlockEquipSignal`
+n'ont aucun abonné, et aucun `ShowUIObject` ne pointe l'id `38`. Le prefab est
+catalogue mais **jamais ouvert** dans ce build. À traiter comme un écran
+hérité, au même titre que `PlayMainScreen`.
+
 ### 3.8 `33` — `Shop_LootBoxInfoDialog` / `UILootBoxInfoVM`
 
 Aucune liaison Bindy. La racine `UILootBoxInfoVM` ne sérialise que
@@ -254,6 +271,12 @@ Aucune liaison Bindy. La racine `UILootBoxInfoVM` ne sérialise que
 `ShopProbabilityItemVM` (catégorie, chances commune/rare/épique/légendaire,
 chance de catégorie). C'est une coquille statique + grille code-driven, pas un
 prefab cassé.
+
+**Déclencheur prouvé** : `ShopLootBoxVM.OnClickNormalLootBoxDropInfo()` et
+`OnClickLegendaryLootBoxDropInfo()` construisent un `LootBoxInfoModel`. Ce
+modèle n'a qu'un consommateur, `UILootBoxInfoVM` (`ViewModel<LootBoxInfoModel>`),
+donc l'id `33`. Ce sont les boutons « info de drop » des coffres dans la
+boutique (coffre normal et coffre légendaire).
 
 ## 4. Battlepass
 
@@ -273,10 +296,13 @@ Le ViewModel expose `PurchaseLevelCount`, `TotalPurchasePrice`,
 `FinalizePurchase()` et `CancelLevelPurchase()`. `_rewardItemContainer`
 reçoit les `RewardItemVM` des niveaux achetés.
 
-Le déclencheur est inféré : `BattlepassMainScreenVM` n'a qu'une méthode
-`OnPurchaseLevelClicked()`, sans champ `IntKey` sérialisé. Le bouton
-« acheter des niveaux » du battlepass est la source fonctionnelle évidente,
-mais aucun asset ne le relie à `41`.
+**Déclencheur prouvé** : `BattlepassMainScreenVM.OnPurchaseLevelClicked()`
+appelle le `Take<T>` du pool (`IUIObjectPool`, slot d'interface) puis
+`UIBattlepassPurchaseLevelsVM.PurchaseOneMoreLevel()` sur l'instance obtenue
+(adresse `0x183C9A060`). Les locals de la méthode contiennent
+`IUIObjectPool` et `UIBattlepassPurchaseLevelsVM`. Le bouton « acheter des
+niveaux » du battlepass ouvre donc l'id `41` **par type**, sans `IntKey`
+sérialisé.
 
 ### 4.2 `71` — `BattlePass_ItemConfirmationDialog` / `BattlePassItemConfirmationVM`
 
@@ -344,10 +370,14 @@ d'unité :
 | `Battlepass` | `RevealAllUnitsNow` |
 | `GlobalUI` | `Cancel`, `BackTooltip` |
 
-Les déclencheurs de `43`, `44` et `45` ne sont pas sérialisés. Les noms et les
-modèles (`SeasonRuntime`, `BattlePassRuntime`) suggèrent un enchaînement
-`fin de saison → accueil de la nouvelle saison → proposition de sauter le
-tutoriel`, mais ce n'est pas prouvé par un asset.
+**Pas de déclencheur identifié** pour `43`, `44` et `45`. Les trois classes
+partagent le même constructeur vide replié (`0x2273FE0`) et n'ont **aucune
+méthode** ; leur nom n'apparaît que dans `UIPrefabTable.asset` (champ
+`UIObjectType._typeName`), jamais dans un `ShowUIObject`, un `UILink` ou un
+`ShowUIObjectComponent`. Aucune méthode du binaire ne les référence. Les noms
+et les modèles (`SeasonRuntime`, `BattlePassRuntime`) suggèrent un enchaînement
+`fin de saison → accueil → saut du tutoriel`, mais **cet enchaînement n'est pas
+implémenté dans ce build** : ce sont des prefabs de catalogue non ouverts.
 
 ## 5. Post-partie
 
@@ -405,8 +435,12 @@ La seule différence notable est la présence de
 Le nom du prefab est trompeur : il ne contient **aucun** VM de loot box. La
 racine est `PostGameLevelUpNoticeVM`, avec `LevelUpText`, `ItemName`,
 `OnOk()` et `OnCancel()`. C'est une notification de niveau ou d'objet obtenu
-en post-partie. Aucun lien sérialisé ne prouve son ouverture ; le
-`UIPostGameController` ne le référence pas directement.
+en post-partie.
+
+**Pas de déclencheur identifié** : `PostGameLevelUpNoticeModel` n'est construit
+par aucune méthode, `BattlepassPostGameVM.OnProgressionLevelUp()` ne fait que
+lancer l'animation de glitch, et `UIPostGameController` ne référence pas l'id
+`75`. Le prefab est catalogue mais **jamais ouvert** dans ce build.
 
 ### 5.3 `105` — `Play_RewardGrantDialog` / `RewardGrantedDialogVM`
 
@@ -567,6 +601,10 @@ Ouverture prouvée : `MainMenu.prefab`, `UIMainMenuEntryPopupFlow`, champ
 | `105` | `RGameManagers.unity` | `UIPostGameController._showAdditionalRewardsGranted` | parent `UIPostGameCanvas` (`_overrideCanvasLayer: 1`, `_parent: 80`) |
 | `143` | `MainMenu` | `UIMainMenuEntryPopupFlow._showDailyLoginReward` | `Popup` |
 | `145` | `MainMenu` | `UIMainMenuEntryPopupFlow._showReturningPlayerDialog` | `Popup` |
+| `33` | `ShopLootBoxVM` | `OnClickNormalLootBoxDropInfo()` / `OnClickLegendaryLootBoxDropInfo()` → `LootBoxInfoModel` | `Popup` |
+| `35` | `ShopLootBoxVM` | `OnClickOpenNormalLootBox()` / `OnClickClaimLegendaryLootBox()` → `ShopOpenLootBoxModel` | `Popup` |
+| `37` | `UIShopOpenLootBoxVM` | `ShowChestOpenResultUI()` → `OpenChestItemCollectionModel` | `Popup` |
+| `41` | `BattlepassMainScreenVM` | `OnPurchaseLevelClicked()` → `Take<UIBattlepassPurchaseLevelsVM>()` puis `PurchaseOneMoreLevel()` | `Popup` |
 
 `36` n'est pas un lien d'ouverture mais une **clé de suite** :
 `PurchaseProcessingVM._rewardConfirmationKey: 36` dans
@@ -576,25 +614,26 @@ Les 16 liens vers `31` expliquent pourquoi ce dialogue est le plus
 « générique » de la famille : tous les boutons HC de l'interface passent par
 lui, y compris dans les écrans de collection et de post-partie.
 
-### 8.2 Liens d'ouverture inférés
+### 8.2 Dialogues sans déclencheur dans ce build
 
-| Cible | Déclencheur probable | Indice |
+| Cible | Constat | Preuve |
 |---:|---|---|
-| `33` | `ShopLootBoxVM.OnClickNormalLootBoxDropInfo()` / `OnClickLegendaryLootBoxDropInfo()` | méthodes nommées « DropInfo » ; modèle `LootBoxInfoModel` |
-| `35` | `ShopLootBoxVM.OnClickOpenNormalLootBox()` / `OnClickPurchaseOneLootBox()` | méthodes d'ouverture ; modèle `ShopOpenLootBoxModel` |
-| `37` | fin de `UIShopOpenLootBoxVM.OpenAllLootBoxes()` | modèle `OpenChestItemCollectionModel` |
-| `38` | réclamation d'une récompense de coffre | modèle `UIShopRewardUnlockModel`, boutons équiper/continuer/passer |
-| `41` | `BattlepassMainScreenVM.OnPurchaseLevelClicked()` | seule méthode du VM, aucun champ `IntKey` sérialisé |
-| `43` | fin de saison (`SeasonRuntime`) | classe vide, textes de fin de saison |
-| `44` | début de saison (`SeasonRuntime`) | classe vide, textes d'accueil |
-| `45` | première révélation d'unité / tutoriel | classe vide, textes « Skip Unit Reveal » |
-| `75` | montée de niveau en post-partie | `PostGameLevelUpNoticeVM`, aucun champ dans `UIPostGameController` |
+| `38` | jamais ouvert | `UIShopRewardUnlockModel` n'est construit par aucune méthode ; signaux `Continue`/`Equip` sans abonné ; aucun `ShowUIObject` vers l'id `38` |
+| `43` | jamais ouvert | `UIBattlepassSeasonEndVM` n'a aucune méthode ; type référencé seulement par `UIPrefabTable.asset` |
+| `44` | jamais ouvert | `UIBattlepassSeasonWelcomeVM` n'a aucune méthode ; type référencé seulement par `UIPrefabTable.asset` |
+| `45` | jamais ouvert | `UIBattlepassSkipUnitTutorialVM` n'a aucune méthode ; type référencé seulement par `UIPrefabTable.asset` |
+| `75` | jamais ouvert | `PostGameLevelUpNoticeModel` n'est construit par aucune méthode ; `BattlepassPostGameVM.OnProgressionLevelUp()` ne fait que lancer l'animation de glitch |
 
-Ces neuf dialogues n'ont **aucune** référence sérialisée hors
-`UIPrefabTable.asset` : ni `ShowUIObjectComponent`, ni champ
-`IntKey<UIPrefabType>`, ni `UILink.PrefabKey`. Les GUID des prefabs
-n'apparaissent que dans `UIPrefabTable.asset`. C'est un fait vérifié, pas un
-oubli de recherche.
+Ces cinq prefabs sont **catalogueés mais non utilisés** dans ce build : ni
+`ShowUIObjectComponent`, ni champ `IntKey<UIPrefabType>`, ni `UILink.PrefabKey`,
+ni méthode de code ne les atteint. Ce n'est pas un oubli de recherche : les
+GUID d'export des cinq prefabs n'apparaissent dans aucun `.prefab`, `.unity`
+ou `.asset` hors `UIPrefabTable.asset`, et les noms de leurs ViewModels
+n'apparaissent nulle part dans le binaire hors constructeurs.
+
+> Ne pas les confondre avec les dialogues **prouvés mais non sérialisés**
+> (`33`, `35`, `37`, `41`) : ceux-là sont ouverts par **type de ViewModel**
+> (voir §8.5), pas par `id`.
 
 ### 8.3 Canvas et parenté
 
@@ -624,6 +663,49 @@ au-dessus de n'importe quel écran.
 active : une deuxième modale remplace ou masque la première. `109` échappe à
 cette règle, ce qui est cohérent avec son rôle d'écran d'attente non bloquant
 pendant que la boutique reste visible.
+
+### 8.5 Mécanisme `Take<T>()` : pourquoi il n'y a pas d'`IntKey`
+
+Les dialogues `33`, `35`, `37`, `41` n'ont **aucun** lien sérialisé parce que
+le code les ouvre **par type de ViewModel**, pas par `id` :
+
+```text
+_pool.Take<UIBattlepassPurchaseLevelsVM>(canvas)
+  → IUIObjectPool.Take<T>(CanvasType)
+  → UIPoolManager.GetPool(Type)
+  → _uiPrefabTypeCache[typeof(T)]        // Dictionary<Type, IntKey<UIPrefabType>>
+  → TakeByKey(key, parent)
+```
+
+`_uiPrefabTypeCache` est construit à `UIPoolManager.Init` en parcourant les 131
+entrées de `UIPrefabTable` et en indexant `UIPrefabType.UIObjectType` (champ
+`_typeName`, par exemple `Uncapped.UI.UIBattlepassPurchaseLevelsVM`).
+
+Conditions pour que cela fonctionne :
+
+1. l'entrée doit avoir `TakeByType = 1` ;
+2. le type doit être **unique** dans la table.
+
+Sur les 131 entrées, 93 types sont uniques ; 13 types sont partagés :
+
+| Occurrences | Type |
+|---:|---|
+| 15 | `UIMenuTutorialText` |
+| 6 | `QuestItemVM` |
+| 5 | `SelectCosmeticItemVM` |
+| 3 | `ModalConfirmVM`, `CosmeticItemVM`, `UnitVM`, `CurrencyPreviewVM`, `LobbyMemberVM` |
+| 2 | `SelectArmyColorPreviewUnitVM`, `RewardItemVM`, `ProgressionRewardItemVM`, `UIIntelligenceBar`, `UnitAttackModifierVM` |
+
+Les neuf cibles de ce document (`33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`,
+`75`) ont chacune un type **unique** et `TakeByType = 1` : `Take<T>()` les
+résout sans ambiguïté. C'est la raison pour laquelle un scan des `_prefabKey`
+ne trouve rien — et pourquoi il ne faut pas conclure que le dialogue est
+inutilisé.
+
+**Conséquence pour une reconstruction** : si on remplace les `Take<T>()` par
+des `id` explicites, il faut conserver la correspondance type → id dans un
+catalogue unique, sinon deux écrans partageant un type (par exemple
+`SelectCosmeticItemVM`) deviennent indiscernables.
 
 ## 9. Coquilles sans bindings et contenu statique
 
@@ -740,6 +822,8 @@ suivant, avec un `fileID` négatif ou positif distinct.
 | croire que `43`/`44`/`45`/`145` sont cassés | aucun binding | classes vides, textes statiques de localisation |
 | confondre `BattlepassFinalRewardVM` et `ProgressionRewardItemVM` | les deux exposent `IsSelected` | `-516581233` sérialise `_battlepassVM` seul ; c'est `BattlepassFinalRewardVM` |
 | prendre `_dialog_script_map*.json/txt` pour une preuve | candidats faux (`-180546507` proposé comme `UIShopBPPurchaseVM`) | les noms racines viennent du champ `type` de `_uiprefab_table.json` ; la carte n'est qu'une heuristique de recouvrement de champs |
+| conclure qu'un dialogue est inutilisé parce qu'aucun `_prefabKey` ne le référence | `33`, `35`, `37`, `41` n'ont aucun lien sérialisé | ils sont ouverts par `Take<ViewModelType>()` ; chercher le modèle unique et le type, pas l'`id` |
+| conclure qu'un dialogue est utilisé parce qu'il est dans `UIPrefabTable` | `38`, `43`, `44`, `45`, `75` sont catalogués | vérifier qu'une méthode construit le modèle ou prend le type ; sinon c'est un asset hérité |
 
 ### 11.1 Ce qui n'a pas fonctionné
 
@@ -749,11 +833,18 @@ suivant, avec un `fileID` négatif ou positif distinct.
   explicitement (`_purchaseDialogLinkPrefab`, `_rewardConfirmationKey`,
   `_showPurchaseUnitVM`, `_showDailyLoginReward`,
   `_showReturningPlayerDialog`).
+- **Recherche par `_prefabKey` seule** : elle rate les quatre dialogues ouverts
+  par `Take<T>()` (`33`, `35`, `37`, `41`). Il faut croiser avec le **modèle**
+  (`ViewModel<TModel>`) et scanner les références `TypeInfo` dans
+  `GameAssembly.dll` (`_il2cpp_type_refs.py`).
 - **Recherche par GUID de prefab hors `UIPrefabTable.asset`** : les 22 GUID
   n'apparaissent que dans `UIPrefabTable.asset`. Un scan de tous les
   `.prefab`, `.unity` et `.asset` ne trouve aucune autre référence.
 - **Recherche d'un `PrefabType` de conteneur** : les composants
   `UIElementContainer<T>` ne sérialisent pas `PrefabType` pour ces dialogues.
+- **`psycopg`/scan de 95 555 `MonoBehaviour`** : inutile ici ; l'export YAML
+  contient déjà les `_prefabKey`, et les quatre liens code-only se prouvent par
+  type, pas par UnityPy.
 - **Premier `_dump_dialog_bindings.py`** : il cherchait
   `Assets/RGame/Content/UI/Prefabs/Menu/...`, chemin absent de l'export
   aplati. Corrigé par basename + `rglob`.
@@ -784,6 +875,10 @@ suivant, avec un `fileID` négatif ou positif distinct.
 | liens vers `39` | 5 (1 champ + 4 `ShowUIObject`) |
 | liens vers `71` | 2 (dont 1 auto-référence) |
 | liens vers `88` | 1 |
+| déclencheurs prouvés par modèle unique | 4 (`33`, `35`, `37`, `41`) |
+| déclencheurs prouvés par type pris au pool | 1 (`41`, `Take<UIBattlepassPurchaseLevelsVM>`) |
+| dialogues catalogués mais non ouverts | 5 (`38`, `43`, `44`, `45`, `75`) |
+| types uniques dans `UIPrefabTable` | 93 types pour 131 entrées |
 | liens prouvés vers `89`, `107`, `74`, `105`, `143`, `145` | 1 chacun |
 | dialogues sans aucun lien sérialisé | 9 (`33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75`) |
 

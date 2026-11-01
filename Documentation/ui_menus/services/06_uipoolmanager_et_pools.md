@@ -67,6 +67,46 @@ UIPoolConfig does not exist for type {0}.
 
 C'est le diagnostic émis quand `_uiPrefabTypeCache` ne contient pas le type demandé. Dans une reconstruction, lever la même erreur explicite plutôt qu'un `null` silencieux.
 
+### 1.5 `Take<T>()` : la voie par type
+
+Beaucoup d'écrans ne sont pas ouverts par un `id` sérialisé mais par le
+**type de leur ViewModel** :
+
+```csharp
+_pool.Take<UIBattlepassPurchaseLevelsVM>(CanvasType.Popup);
+```
+
+Résolution :
+
+```text
+IUIObjectPool.Take<T>(CanvasType)
+  → UIPoolManager.GetPool(Type)
+  → _uiPrefabTypeCache[typeof(T)]        // Dictionary<Type, IntKey<UIPrefabType>>
+  → TakeByKey(key, parent)
+```
+
+`_uiPrefabTypeCache` est construit par `UIPoolManager.Init` en indexant
+`UIPrefabType.UIObjectType` (`_typeName`) des 131 entrées. Le message
+`UIPoolConfig does not exist for type {0}.` est levé quand le type n'est pas
+indexé.
+
+Conditions :
+
+1. `TakeByType = 1` sur l'entrée ;
+2. le type doit être **unique** dans le catalogue.
+
+Sur 131 entrées, **93 types** sont uniques et 13 sont partagés
+(`UIMenuTutorialText` ×15, `QuestItemVM` ×6, `SelectCosmeticItemVM` ×5,
+`ModalConfirmVM`/`CosmeticItemVM`/`UnitVM`/`CurrencyPreviewVM`/`LobbyMemberVM`
+×3, etc.). Pour un type partagé, `Take<T>()` est ambigu : il faut un
+`ShowUIObject` explicite.
+
+**Conséquence** : un écran peut n'avoir **aucun** `_prefabKey` sérialisé et
+être parfaitement utilisé. C'est le cas des dialogues `33`, `35`, `37` et `41`
+(voir [`../15_dialogues_secondaires.md`](../15_dialogues_secondaires.md) § 8.5).
+Inversement, être présent dans `UIPrefabTable` ne prouve pas qu'un écran est
+ouvert.
+
 ---
 
 ## 2. Les pools

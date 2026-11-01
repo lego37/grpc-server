@@ -78,6 +78,24 @@ erreurs passent par `ShowSimpleDialog` → id `89`, prouvé).
 |---|---|
 | `_ui_shader_asm/` (53 fichiers) | première passe de désassemblage, remplacée par `_ui_shader_asm_annotated/` (392 fichiers, annotés). Aucune fiche ne cite le dossier non annoté. |
 
+## Déclencheurs de dialogue (01/11/2026)
+
+Désassemblages et dumps IL qui ont servi à prouver `33`, `35`, `37`, `41` et à
+établir que `38`, `43`, `44`, `45`, `75` ne sont pas ouverts :
+
+- `_dis_dlg_shop.txt`, `_dis_dlg2.txt`, `_dis_lootbox.txt`,
+  `_dis_purchaselevel.txt`, `_dis_levelup.txt` ;
+- `_tmp_dlg_OnClickLegendaryLootBoxDropInfo.txt`,
+  `_tmp_dlg_OnClickNormalLootBoxDropInfo.txt`, `_tmp_dlg_OnClickOpenNormalLootBox.txt`,
+  `_tmp_dlg_OnClickViewAllSeasonItems.txt`, `_tmp_dlg_OnPurchaseLevelClicked.txt`,
+  `_tmp_dlg_ShowChestOpenResultUI.txt`, `_tmp_dlg_OpenOneLootBox.txt`,
+  `_tmp_dlg_OpenAllLootBoxes.txt`, `_tmp_dlg_OnSkipButtonClicked.txt`,
+  `_tmp_dlg_OnOk.txt`.
+
+Résultat consolidé dans `Documentation/ui_menus/15_dialogues_secondaires.md`
+§ 8. Le dump réutilisable `_ui_showuiobject_refs.json` reste dans
+`serveur/analysis/` (cité par `10_outils.md`).
+
 Règle : un dump cité par une fiche garde son producteur (voir
 `ui_menus/10_outils.md` §5). C'est pourquoi ces quatre-là restent dans
 `serveur/analysis/`.

@@ -50,7 +50,7 @@
 | `12_glossaire.md` | Définitions | Complet |
 | `13_atlas_et_sprites.md` | Atlas, pages, crop, `settingsRaw`, maillages | Complet (5 atlas, 813 sprites) |
 | `14_ecrans_deck_shop_battlepass.md` | `EditDeckScreen`, `ShopMainScreen`, `BattlepassMainScreen` : structure, Bindy, classes | Complet pour les trois écrans ; dialogues secondaires traités dans la fiche 15 |
-| `15_dialogues_secondaires.md` | 22 dialogues d'achat, loot box, battlepass, post-partie et communs : structure, Bindy, déclencheurs, localisation | Complet pour l'inventaire et les liaisons ; neuf déclencheurs restent inférés |
+| `15_dialogues_secondaires.md` | 22 dialogues d'achat, loot box, battlepass, post-partie et communs : structure, Bindy, déclencheurs, localisation | Complet pour l'inventaire, les liaisons et les déclencheurs (4 prouvés, 5 non ouverts dans ce build) |
 
 ### Sous-dossiers
 
@@ -104,7 +104,7 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 - les sprites hors atlas et les matériaux non addressables ;
 - la condition exacte qui empêche `UIMenuController` d'afficher le menu quand la UI 3D est active ;
 - le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
-- les déclencheurs de neuf dialogues secondaires (`33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75`), inférés par les classes et méthodes mais sans lien sérialisé (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md)).
+- les cinq dialogues catalogués mais jamais ouverts (`38`, `43`, `44`, `45`, `75`) : aucun déclencheur sérialisé ni code identifié (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.2).
 
 **À ne pas refaire** : les sondes Frida d'UI et la lecture massive des 95 555 MonoBehaviours du bundle `2fa2…` (voir [09_echecs_et_pieges.md](09_echecs_et_pieges.md)).
 

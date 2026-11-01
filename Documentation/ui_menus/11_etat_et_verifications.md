@@ -71,7 +71,7 @@ dump IL2CPP.
 | sprites et matériaux non addressables | partiellement résolus | pas tous dans l'export | visuel |
 | condition exacte de la UI 3D | inférée | test `[+0x30][+0x10]` non décodé | comportement |
 | scène cockpit | absente | GUID introuvable | nul, repli canvas |
-| déclencheurs de 9 dialogues secondaires | inférés | `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` n'ont aucun lien sérialisé hors `UIPrefabTable` | comportement exact |
+| déclencheurs des dialogues secondaires | **prouvés** pour `33`, `35`, `37`, `41` (modèle/type unique, désassemblage) ; **absents** pour `38`, `43`, `44`, `45`, `75` | scan `_prefabKey` + `TypeInfo` IL2CPP + modèles uniques | comportement exact : les 5 restants ne s'ouvrent jamais dans ce build |
 | usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
 | mapping `CanvasType → racine` | inféré | corps IL de `RGameSingleton.GetCanvasRoot` illisible (`Invalid instruction: 35`) | résolution par nom de contrôleur |
@@ -311,8 +311,11 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 
 ## 9. Prochaines étapes utiles
 
-1. Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
-   `45` et `75` par un test retail ou un désassemblage ciblé.
+1. ~~Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
+   `45` et `75`~~ — fait le 01/11 : `33`/`35`/`37`/`41` prouvés par modèle
+   unique et désassemblage ; `38`/`43`/`44`/`45`/`75` n'ont aucun déclencheur
+   (assets de catalogue non ouverts). Voir
+   [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.
 2. ~~Désassembler `HandleShowPurchaseErrorDialog` et
    `HandleShowServerErrorDialog`~~ — fait le 01/11 : les deux appellent
    `ShowSimpleDialog` (`_simpleDialog` id `89`) avec
@@ -322,6 +325,9 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 4. Documenter les sprites hors atlas (icônes de données, portraits) et les
    matériaux non addressables.
 5. Archiver les sondes `_peek_*` devenues inutiles, avec manifeste.
+6. Rejouer les 5 dialogues « catalogueés mais non ouverts » (`38`, `43`, `44`,
+   `45`, `75`) sur un build plus récent : soit ils ont été câblés depuis, soit
+   ils restent des assets hérités.
 
 Ne pas reprendre les sondes Frida d'UI ni la lecture intégrale de `2fa2…`.
 

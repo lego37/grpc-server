@@ -63,6 +63,18 @@ Les 49 non-modaux sont des **items de liste** (unités, cosmétiques, quêtes, a
 
 `PrewarmAmount = 0` partout est cohérent avec `DebugLoadAllUI` : tous les prefabs sont chargés en **assets** au boot, mais aucune instance n'est pré-instanciée.
 
+### 2.3 Types uniques et `Take<T>()`
+
+Les 131 entrées portent **93 types uniques**. Les 13 types partagés sont
+`UIMenuTutorialText` (×15), `QuestItemVM` (×6), `SelectCosmeticItemVM` (×5),
+`ModalConfirmVM`, `CosmeticItemVM`, `UnitVM`, `CurrencyPreviewVM`,
+`LobbyMemberVM` (×3), `SelectArmyColorPreviewUnitVM`, `RewardItemVM`,
+`ProgressionRewardItemVM`, `UIIntelligenceBar`, `UnitAttackModifierVM` (×2).
+
+Quand `TakeByType = 1`, `UIObjectType` sert de clé à `Take<T>()` : le pool
+résout l'`id` par le type, sans `IntKey` sérialisé. Détail et conséquences :
+[06_uipoolmanager_et_pools.md](06_uipoolmanager_et_pools.md) § 1.5.
+
 ### 2.2 Capacités des listes
 
 Les plus grandes :
