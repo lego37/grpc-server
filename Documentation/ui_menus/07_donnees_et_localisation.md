@@ -348,11 +348,12 @@ Il n'y a **aucune entrée sérialisée** pour `PopUpType` au-delà de `1` ni pou
 `ErrorType` au-delà de `8` (achat) et `3` (serveur). Le comportement de repli
 pour une valeur inconnue n'est pas prouvé.
 
-`PopUpTitleTable` ne contient que deux titres, un pour les popups d'achat et
-un pour les popups serveur. Le contrôleur ne sérialise qu'un seul dialogue
-simple (`_simpleDialog` → `89`) ; l'usage effectif de `89` par
-`HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` reste
-**inféré**, faute de désassemblage de ces deux méthodes.
+`PopUpTitleTable` ne contient que deux titres : `PopupType.PurchaseError` (`0`)
+et `PopupType.ServerError` (`1`). Le contrôleur ne sérialise qu'un seul
+dialogue simple (`_simpleDialog` → `89`) et les deux handlers y passent par
+`ShowSimpleDialog` : l'usage de `89` par `HandleShowPurchaseErrorDialog` et
+`HandleShowServerErrorDialog` est **prouvé** par désassemblage (voir
+[services/10_uipopupcontroller_et_dialogues.md](services/10_uipopupcontroller_et_dialogues.md)).
 
 ### 5.4 Affichage dans les prefabs
 

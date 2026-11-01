@@ -114,7 +114,8 @@ S0  moteur
 - `UIPoolManager` : deux seules implémentations concrètes (`UIObjectModalPool`, `UIObjectCollectionPool`) et le message d'erreur `UIPoolConfig does not exist for type {0}.` ;
 - `ShowUIObjectNode` : `Payloads`, `ShowUIObject[]`, `ClearBehaviour`, `SelfClearOnExit`, `CanGoBack`, `SetModel(index, model)` ;
 - `UIPostGameController` : 6 états FSM et 7 `ShowUIObject<T>` sérialisés ;
-- `VideoPlayerCanvasController` : `_cinematicCanvasAsset`, `_uiCamera`, `PlayCinematic`, `ReleaseVideo`, callbacks.
+- `VideoPlayerCanvasController` : `_cinematicCanvasAsset`, `_uiCamera`, `PlayCinematic`, `ReleaseVideo`, callbacks ;
+- `UIPopupController` : les deux dialogues d'erreur (`achat` et `serveur`) passent par `ShowSimpleDialog` → `_simpleDialog` id `89`, avec `PopupType.PurchaseError = 0` / `PopupType.ServerError = 1`.
 
 **Reste inféré** :
 

@@ -148,7 +148,13 @@ Il n'y a **aucune entrée sérialisée** pour `PopUpType > 1`, `ErrorType > 8` (
 
 > Ces trois GUID sont des assets `LocalizedStringTable`, pas des GUID de collection. Ne pas les chercher dans les 29 collections.
 
-**Limite** : l'usage effectif de l'id `89` par `HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` est **inféré**. Les deux méthodes n'ont pas pu être désassemblées. Un dialogue `89` unique est cohérent avec le fait que le contrôleur ne sérialise qu'un seul `_simpleDialog`.
+**Prouvé par désassemblage** : `HandleShowPurchaseErrorDialog` appelle
+`GetTitle(PopupType.PurchaseError = 0)` puis lit `_purchaseErrorStringTable` ;
+`HandleShowServerErrorDialog` appelle `GetTitle(PopupType.ServerError = 1)`
+puis lit `_serverErrorStringTable`. Les deux finissent dans `ShowSimpleDialog`,
+qui prend `_simpleDialog` (id `89`) via `ShowUIObject.Show(pool)` puis
+`GetComponent<SimpleDialogVM>()`. Les deux dialogues simples d'erreur
+partagent donc l'unique prefab `89`.
 
 ---
 

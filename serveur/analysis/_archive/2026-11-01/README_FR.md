@@ -57,7 +57,11 @@ fichiers.
 `_tmp_pjg.txt`, `_tmp_siminit.txt`, `_tmp_simthread.txt`,
 `_tmp_parseform.json`, `_tmp_ssu_layouts.txt`, `_tmp_ssu_layout_tables.md`,
 `_tmp_tables.md`, `_tmp_portrait_clip.json`, `_tmp_portrait_ps.dxbc`,
-`_tmp_one.dxbc`, `_tmp_uiblur.blob`, `_tmp_special_anim.txt`.
+`_tmp_one.dxbc`, `_tmp_uiblur.blob`, `_tmp_special_anim.txt`,
+`_tmp_popup_ShowSimpleDialog.txt`, `_tmp_popup_HandleShowSimpleDialog.txt`,
+`_tmp_popup_HandleShowPurchaseErrorDialog.txt`,
+`_tmp_popup_HandleShowServerErrorDialog.txt` (désassemblage du 01/11 : les deux
+erreurs passent par `ShowSimpleDialog` → id `89`, prouvé).
 
 ## Conservés (sortie citée par une fiche)
 

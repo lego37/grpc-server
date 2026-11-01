@@ -72,7 +72,7 @@ dump IL2CPP.
 | condition exacte de la UI 3D | inférée | test `[+0x30][+0x10]` non décodé | comportement |
 | scène cockpit | absente | GUID introuvable | nul, repli canvas |
 | déclencheurs de 9 dialogues secondaires | inférés | `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` n'ont aucun lien sérialisé hors `UIPrefabTable` | comportement exact |
-| usage de `89` par les popups d'achat et serveur | inféré | `HandleShowPurchaseErrorDialog` et `HandleShowServerErrorDialog` non désassemblées | comportement exact du popup |
+| usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
 | mapping `CanvasType → racine` | inféré | corps IL de `RGameSingleton.GetCanvasRoot` illisible (`Invalid instruction: 35`) | résolution par nom de contrôleur |
 | choix du type de pool | inféré | seules deux sous-classes connues ; condition `IsModal` non lisible dans le IL dégradé | comportement modal/collection |
@@ -313,9 +313,10 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 
 1. Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
    `45` et `75` par un test retail ou un désassemblage ciblé.
-2. Désassembler `HandleShowPurchaseErrorDialog` et
-   `HandleShowServerErrorDialog` pour confirmer l'usage de `89` et le choix
-   du titre.
+2. ~~Désassembler `HandleShowPurchaseErrorDialog` et
+   `HandleShowServerErrorDialog`~~ — fait le 01/11 : les deux appellent
+   `ShowSimpleDialog` (`_simpleDialog` id `89`) avec
+   `PopupType.PurchaseError (0)` / `PopupType.ServerError (1)`.
 3. Documenter la condition exacte de la UI 3D si un test retail permet de la
    lever.
 4. Documenter les sprites hors atlas (icônes de données, portraits) et les

@@ -278,7 +278,7 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 | 8 | Le corps IL de `CommandPanel` qui joue `_fadeInTechAnimations` / `_fadeOutTechAnimations` n'est pas récupéré | sens de `FadeOut` inféré | `PlayReverse()` pour sortir | autre découpage IL |
 | 9 | Trois `RenderTexture` de prévisualisation (aperçus d'unité/cosmétique) ne sont ni dans l'export ni dans le catalogue | nom et contenu inconnus | rendre l'aperçu en direct | dump du catalogue complet |
 | 10 | Les déclencheurs des dialogues `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` sont inférés | enchaînement non prouvé | suivre `UIPrefabTable` et les clés de suite | désassembler les handlers |
-| 11 | L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est inféré | deux handlers non désassemblés | traiter `89` comme dialogue d'erreur | désassembler les deux méthodes |
+| 11 | ~~L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est inféré~~ **résolu le 01/11** | désassemblage des deux méthodes : `GetTitle(PurchaseError = 0)` / `GetTitle(ServerError = 1)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | 12 | La scène cockpit `b0e7222a4cba37e4db5597f48c5ec133` est introuvable | les canvas `World*` retombent sur `UIMenuCanvas` | utiliser `UIMenuCanvas` | aucun besoin pour les menus |
 | 13 | Le statut réel de `PlayMainScreen` reste incertain | écran hérité | utiliser `MainMenu` | preuve d'un chargement runtime |
 
