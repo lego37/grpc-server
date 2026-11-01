@@ -16,6 +16,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import struct
 import sys
 
 import UnityPy
@@ -47,13 +48,48 @@ def catalog_lookup():
     return out
 
 
+def scan_refs(env, pid):
+    """Reference PPtr dans le meme fichier serialise (MonoBehaviour/Camera)."""
+    by = {o.path_id: o for o in env.objects}
+    pat = struct.pack("<q", pid)
+    out = []
+    for obj in env.objects:
+        if obj.type.name not in ("MonoBehaviour", "Camera"):
+            continue
+        try:
+            raw = obj.get_raw_data()
+        except Exception:
+            continue
+        if pat not in raw:
+            continue
+        info = {"type": obj.type.name, "path_id": obj.path_id}
+        if obj.type.name == "MonoBehaviour":
+            try:
+                go_pid = struct.unpack_from("<q", raw, 4)[0]
+                sc_pid = struct.unpack_from("<q", raw, 20)[0]
+                info["game_object"] = by[go_pid].read().m_Name
+                info["script"] = by[sc_pid].read().m_Name
+            except Exception:
+                pass
+        else:
+            try:
+                info["game_object"] = obj.read().m_Name
+            except Exception:
+                pass
+        out.append(info)
+    return out
+
+
 def main():
     name_filter = None
+    refs = False
     args = sys.argv[1:]
     while args:
         a = args.pop(0)
         if a == "--filter":
             name_filter = args.pop(0)
+        elif a == "--refs":
+            refs = True
 
     catalog = catalog_lookup()
     found = []
@@ -84,6 +120,8 @@ def main():
             meta = catalog.get(name)
             if meta:
                 entry.update(meta)
+            if refs:
+                entry["refs"] = scan_refs(env, obj.path_id)
             found.append(entry)
 
     found.sort(key=lambda e: (e["name"], e["bundle"]))
@@ -91,10 +129,16 @@ def main():
         json.dump(found, f, ensure_ascii=False, indent=1)
 
     for e in found:
-        print("%-32s %-46s %5sx%-5s fmt=%-3s aa=%s mips=%s sRGB=%s" % (
+        extra = ""
+        if e.get("refs"):
+            names = ", ".join(
+                sorted({f"{r.get('script','?')}@{r.get('game_object','?')}"
+                        for r in e["refs"]}))
+            extra = "  refs: " + names[:120]
+        print("%-32s %-46s %5sx%-5s fmt=%-3s aa=%s mips=%s sRGB=%s%s" % (
             e["name"], e["bundle"], e.get("m_Width"), e.get("m_Height"),
             e.get("m_ColorFormat"), e.get("m_AntiAliasing"),
-            e.get("m_MipMap"), e.get("m_SRGB")))
+            e.get("m_MipMap"), e.get("m_SRGB"), extra))
     print("wrote", OUT, len(found), "entrees")
 
 

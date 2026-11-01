@@ -399,15 +399,20 @@ lire dans les bundles avec UnityPy.
 ```powershell
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u _ui_rendertextures.py --filter Preview
+python -u _ui_rendertextures.py --refs          # + PPtr vers GameObject/script
 ```
 
 Le script parcourt les 133 bundles, ne lit que les objets `RenderTexture`,
 rapporte nom, bundle, `path_id`, taille, format, AA, mips, sRGB et
 `m_TextureSettings`, puis croise avec `_catalog_guid_addr.tsv` pour le GUID et
-l'adresse catalogue. Sortie : `_ui_rendertextures.json`.
+l'adresse catalogue. Avec `--refs`, il scanne les `MonoBehaviour`/`Camera` du
+**même bundle** pour les `PPtr` vers la RT et rapporte script + GameObject
+(les références cross-bundle ne sont pas résolues). Sortie :
+`_ui_rendertextures.json`.
 
-**Résultat du 01/11** : `CosmeticPreviewRenderTexture` 1440², `UnitPreviewRT`
-1024², `MinimapFogOfWar` 256² en deux copies. Détail :
+**Résultat du 01/11** : `CosmeticPreviewRenderTexture` 1440² (8 `RawImage`
+`VideoPreview`/`VideoPreview_Glitch`), `UnitPreviewRT` 1024², `MinimapFogOfWar`
+256² en deux copies. Détail :
 [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) § 5.6 et
 [shaders/05_sg_ui_minimap.md](shaders/05_sg_ui_minimap.md) § 2.1.
 

@@ -24,7 +24,57 @@
   "m_EnableRandomWrite": false,
   "m_Dimension": 2,
   "guid": "962a4f0ab41dc0843829e5f20b6fdc53",
-  "address": "Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture"
+  "address": "Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture",
+  "refs": [
+   {
+    "type": "MonoBehaviour",
+    "path_id": -6284437302406555137,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": -2624958574193568563,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 3276641698032284813,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 4702178079254942603,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 5508814150040224994,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 6177683323795214030,
+    "game_object": "VideoPreview_Glitch",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 6927264458211944797,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 8947769748627853487,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   }
+  ]
  },
  {
   "name": "MinimapFogOfWar",
@@ -49,7 +99,21 @@
   "m_SRGB": false,
   "m_UseDynamicScale": false,
   "m_EnableRandomWrite": false,
-  "m_Dimension": 2
+  "m_Dimension": 2,
+  "refs": [
+   {
+    "type": "MonoBehaviour",
+    "path_id": 113,
+    "game_object": "RGame",
+    "script": "UINotificationCanvas"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 159,
+    "game_object": "RGame",
+    "script": "AlertManager"
+   }
+  ]
  },
  {
   "name": "MinimapFogOfWar",
@@ -74,7 +138,8 @@
   "m_SRGB": false,
   "m_UseDynamicScale": false,
   "m_EnableRandomWrite": false,
-  "m_Dimension": 2
+  "m_Dimension": 2,
+  "refs": []
  },
  {
   "name": "UnitPreviewRT",
@@ -101,6 +166,7 @@
   "m_EnableRandomWrite": false,
   "m_Dimension": 2,
   "guid": "39e9649be8fcbcf47976ba46191872d4",
-  "address": "UnitPreviewRT"
+  "address": "UnitPreviewRT",
+  "refs": []
  }
 ]

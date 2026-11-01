@@ -296,18 +296,26 @@ description d'unité.
 
 ### 5.6 RenderTextures de prévisualisation
 
-Les aperçus 3D ne sont pas rendus directement dans le canvas : ils passent par
-deux `RenderTexture` assets, retrouvées par UnityPy le 01/11 dans les bundles
-(elles sont absentes de l'export AssetRipper, d'où l'ancienne note « inconnues »).
+Les aperçus utilisent deux `RenderTexture` assets, retrouvées par UnityPy le
+01/11 dans les bundles (elles sont absentes de l'export AssetRipper, d'où
+l'ancienne note « inconnues »).
 
 | Asset | Taille | Format | AA | Mips | sRGB | Filtre / wrap | GUID catalogue | Adresse |
 |---|---:|---:|---:|---|---:|---|---|
 | `CosmeticPreviewRenderTexture` | `1440 × 1440` | `8` | 1 | non (`m_MipMap: 0`, `m_GenerateMips: 1`) | 0 | bilinéaire / clamp | `962a4f0ab41dc0843829e5f20b6fdc53` | `Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture` |
 | `UnitPreviewRT` | `1024 × 1024` | `52` | 4 | non | 0 | bilinéaire / clamp | `39e9649be8fcbcf47976ba46191872d4` | `Assets/RGame/Scenes/Maps/RGameMenuScene/UnitPreviewRT.renderTexture` |
 
-Les deux sont **linéaires** (`m_SRGB: 0`) et sans mip. `UnitPreviewRT` a un
-anti-aliasing `4` et `m_UseDynamicScale: 1` ; `CosmeticPreviewRenderTexture`
-est en `1440²` sans dynamic scale.
+Rôles précis :
+
+| Asset | Rôle | Preuve |
+|---|---|---|
+| `CosmeticPreviewRenderTexture` | **aperçu vidéo** d'un cosmétique : le `VideoPlayer` écrit dans la RT, affichée par 8 `RawImage` (`VideoPreview`, `VideoPreview_Glitch`) | scan des PPtr dans `2fa2…bundle` : `RawImage@VideoPreview`, `RawImage@VideoPreview_Glitch` |
+| `UnitPreviewRT` | aperçu 3D d'unité, rendu par une caméra de la scène de menu | nom, adresse `RGameMenuScene`, format `52` (HDR), AA 4 |
+| `MinimapFogOfWar` | brouillard de guerre (voir [shaders/05](shaders/05_sg_ui_minimap.md)) | 256², mips, `sRGB: 0` |
+
+Les deux RT de preview sont **linéaires** (`m_SRGB: 0`) et sans mip.
+`UnitPreviewRT` a un anti-aliasing `4` et `m_UseDynamicScale: 1` ;
+`CosmeticPreviewRenderTexture` est en `1440²` sans dynamic scale.
 
 Bundles :
 
@@ -319,8 +327,9 @@ Bundles :
 Aucune caméra sérialisée ne pointe ces RT par `m_TargetTexture` dans leur
 bundle : l'assignation se fait par code (`MenuSceneManager`/scène de
 prévisualisation), comme pour `MinimapFogOfWar`. Pour une reconstruction :
-créer les RT aux mêmes tailles/formats, les assigner aux caméras de preview, et
-afficher le résultat dans un `RawImage` du canvas.
+créer les RT aux mêmes tailles/formats, brancher le `VideoPlayer` sur
+`CosmeticPreviewRenderTexture`, la caméra d'unité sur `UnitPreviewRT`, et
+afficher le résultat dans les `RawImage` correspondants.
 
 ### 5.6 Bundle, monnaie et récompense
 
