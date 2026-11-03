@@ -355,10 +355,30 @@ Ces deux formules sont **prouvées** : le code lit
 `CollisionFilterComponent(other)` (hash `0xA6415C77`, accesseur `0x1800BA7D0`)
 et appelle l'accesseur `VelocityComponent` (`0x180103250`).
 
-Les cinq `fmath::Fixed` (`Q32.32`) sont **prouvés** en taille et en position ;
-leur **sémantique** n'est pas établie (candidats : point de contact, normale,
-pénétration). Seuls `v0`, `v2` et `v3` sont relus par le consommateur ancré
-(§5.5) ; `v1` et `v4` ne le sont pas dans ce chemin.
+Les cinq `fmath::Fixed` (`Q32.32`) sont **prouvés** en taille et en position.
+Seuls `v0`, `v2` et `v3` sont relus par le consommateur ancré (§5.5) ; `v1` et
+`v4` ne le sont pas dans ce chemin.
+
+#### Ce que la décompilation de `0x18016EE20` établit
+
+- `v0..v2` sont les trois premiers `fmath::Fixed` de
+  `PositionComponent(other)` (élément de `0x48` o, hash `0x4FD5B184`).
+- Si `b0 == 0` **et** `b1 == 0`, le code ajoute
+  `VelocityComponent(other) * [payload+0x18]` à `v0..v2` : ce sont donc les
+  composantes d'une **position prédite**. Le facteur `[payload+0x18]` est très
+  probablement le pas de temps (`dt`, **inféré**).
+- `v3` est le champ `+0x18` d'une entrée de `0x210` octets indexée par l'entité
+  (`0x18029CD90` puis `0x18029FC50`). Le même champ est lu pour l'entité
+  courante, puis les deux valeurs sont **additionnées** : c'est très
+  probablement le **rayon** (`UnitRadius`), ce qui recoupe §4.3.
+- `v4 = (champ_self + champ_other) - sqrt(scalaire)`. Si `v4 > 0x40000`
+  (epsilon `Q32.32` = `6.1e-5`), le contact est **rejeté** (`0x180014660`).
+  Si un contact pour la même entité existe déjà, `v4` est **accumulé** dans
+  l'enregistrement existant (`0x180014890` fait `*dest += src`).
+
+**Reste inféré** : la formule exacte du scalaire intermédiaire (distance
+projetée ?) et l'interprétation géométrique de `v4` (pénétration signée ou
+gap). Les champs sont donc *documentés* mais pas encore *nommés*.
 
 L'événement ancré **embarque** ce `Contact` à `+8`, après l'entité ancre :
 
@@ -723,7 +743,8 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | Payloads : `{Entity,Entity}`, `{Entity}`, `{Entity,Contact}` | **prouvés** (copies dans `0x18016C640/C790/C880`) |
 | `Contact` = `0x30` o, stride `0x30`, cinq `Fixed` en `+8…+0x28` | **prouvés** (tâche `0x18016EE20`) |
 | `Contact.b0` / `b1` décrivent `other` | **prouvé** (accès `VelocityComponent` + `CollisionFilterComponent(other)`) |
-| Sémantique des cinq `Fixed` du `Contact` | **inférée / inconnue** (seuls `v0`, `v2`, `v3` relus) |
+| Flux des cinq `Fixed` : `v0..v2` lus dans `PositionComponent(other)` (+ `Velocity×dt`), `v3` = champ `+0x18`, `v4` = différence accumulée | **prouvé** (décompilation `0x18016EE20`) |
+| Interprétation « position / rayon / profondeur » des cinq `Fixed` | **inférée** (fortement étayée) |
 | Publication par helpers + `pool_handler` paresseux de `0x38` o | **prouvé** (`0x18016C640/C790/C880`) |
 | Dispatchers `D0 = *(world+0x38)` et `D0+0x48` | **prouvé** (sites d'appel) |
 | Publication hors des corps de tâches | **prouvé** (aucun `call` dans `0x18016EE20`/`0x1801702D0`) |

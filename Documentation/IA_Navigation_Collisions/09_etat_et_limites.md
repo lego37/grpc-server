@@ -123,7 +123,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Sujet | Pourquoi | Comment le résoudre |
 |---|---|---|
 | Sémantique des champs de `CollisionComponent`, `FootprintComponent`, `CollidedComponent` | tailles prouvées, sens des champs inconnu | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
-| Sémantique des cinq `Fixed` du `Contact` (événement ancré) | positions et tailles prouvées ; rôle de `v0`/`v2`/`v3` inféré, `v1`/`v4` inconnus | watchpoint sur `0x180159F80` et comparaison position/normale |
+| Sémantique des cinq `Fixed` du `Contact` (événement ancré) | **flux prouvé** : `v0..v2` = position prédite de `other` (`Position` + `Velocity`×dt), `v3` = rayon probable, `v4` = profondeur signée accumulée ; formule exacte du scalaire et nommage géométrique **inférés** | watchpoint sur `0x180159F80` et comparaison position/normale |
 | Routage exact tâche → région de publication (`0x1801710A0`, `0x180171260`, `0x180172594`) | entrées trouvées uniquement via des tables de données | trace d'exécution ou xref dynamique |
 | Type indexé par `0x87D08F8F` | clé de `dense_map` identifiée, nom inconnu | énumérer les `dense_map` du registre |
 | Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |

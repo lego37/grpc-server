@@ -278,7 +278,7 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
 | Hash `0x87D08F8F` | **type inconnu** ; mécanisme prouvé (clé de `dense_map`) | pas un nom de composant ; 4 sites |
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
-| Sémantique des cinq `Fixed` du `Contact` | **inférée / inconnue** : `v0`/`v2`/`v3` relus, `v1`/`v4` non | rôle exact non documenté |
+| Sémantique des cinq `Fixed` du `Contact` | **partiellement prouvée** : `v0..v2` = position prédite, `v3` = rayon probable, `v4` = profondeur accumulée ; formule du scalaire **inférée** | nommage géométrique non établi |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
 
