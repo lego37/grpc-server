@@ -64,6 +64,10 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Waypoints `0x18` o écrits dans `PathStateComponent` | `0x18009C960`, hash `0x7BDB80E5` |
 | `CollidedComponent` = `0x10` o (3 `u16` + `pad` + `qword`) | `emplace` `0x18016C4F0` |
 | `CollisionComponent` = `0x38` o, booléen en `+0x20` | lecture `0x180175220` |
+| 3 événements : hashes `0x7323E51E`/`0x08`, `0xF6F10D6B`/`0x04`, `0xB9E6FB45`/`0x38` | helpers `0x18016C640/C790/C880` |
+| `Contact` = `0x30` o, stride `0x30`, `b0`/`b1` décrivent `other` | tâche `0x18016EE20` |
+| Publication via `pool_handler` paresseux (`0x38` o) et `D0`/`D0+0x48` | helpers + sites d'appel |
+| Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | thunks `0x180143780/90/A0` |
 
 ### 2.3 Données
 
@@ -119,7 +123,8 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Sujet | Pourquoi | Comment le résoudre |
 |---|---|---|
 | Sémantique des champs de `CollisionComponent`, `FootprintComponent`, `CollidedComponent` | tailles prouvées, sens des champs inconnu | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
-| Contenu des 3 événements de collision | payload non documenté | idem |
+| Sémantique des cinq `Fixed` du `Contact` (événement ancré) | positions et tailles prouvées ; rôle de `v0`/`v2`/`v3` inféré, `v1`/`v4` inconnus | watchpoint sur `0x180159F80` et comparaison position/normale |
+| Routage exact tâche → région de publication (`0x1801710A0`, `0x180171260`, `0x180172594`) | entrées trouvées uniquement via des tables de données | trace d'exécution ou xref dynamique |
 | Type indexé par `0x87D08F8F` | clé de `dense_map` identifiée, nom inconnu | énumérer les `dense_map` du registre |
 | Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
 | Clé de l'index de chunks | formule non décodée | comparer les clés aux coordonnées des coins |

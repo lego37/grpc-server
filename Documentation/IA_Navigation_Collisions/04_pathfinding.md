@@ -304,7 +304,8 @@ carte. Elle est consommée par :
 
 - `MapBoundaryLayer` (RTTI) — le layer de collision des bords ;
 - `SystemCollision` — via `BoundaryEdgeComponent` et l'événement
-  `EntityBoundaryCollisionEvent` (RTTI) ;
+  `EntityBoundaryCollisionEvent` (hash `0xF6F10D6B`, payload `{ Entity }`,
+  voir [05_collisions.md](05_collisions.md) §5) ;
 - les raycasts de clearance, pour arrêter un segment au bord.
 
 `MapEdge::EdgeData` est aussi le type élément des collecteurs

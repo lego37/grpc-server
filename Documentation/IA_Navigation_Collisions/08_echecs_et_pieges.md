@@ -236,6 +236,33 @@ donnait 12 candidats dans `fuzzylogicai.dll` et 25 dans `aiprogram.dll`, mais
 tous se sont révélés être des constructeurs de tables de hachage ou du code de
 sérialisation, pas un calcul d'appartenance.
 
+### 4.10 `allrtti.py` : offset de fichier au lieu de RVA
+
+| | |
+|---|---|
+| **Symptôme** | les vtables `pool_handler` des trois événements étaient annoncées `0x1803DCFF0`, `0x1803DD070`, `0x1803DD0F0` |
+| **Cause** | le script imprimait `base + offset_fichier` ; dans `.rdata`, l'offset dépasse la RVA de `0x1600` pour cette build |
+| **Correctif** | convertir l'offset en RVA (`RVA = offset - PointerToRawData + VirtualAddress`) avant d'ajouter la base ; voir `outils/rtti_fix.py` |
+| **Vérification** | rechercher le `qword` égal à l'adresse du COL : `0x1803DE5E8` est référencé en `0x180393120` ⇒ vtable `0x180393128` |
+| **Leçon** | un script RTTI doit manipuler des **RVA** ; un décalage constant qui « marche pour les noms » peut corrompre toutes les adresses |
+
+Les vraies tables sont :
+
+| Événement | COL | vtable |
+|---|---:|---:|
+| `EntityEntityCollisionEvent` | `0x1803DE5E8` | `0x180393128` |
+| `EntityBoundaryCollisionEvent` | `0x1803DE668` | `0x180393150` |
+| `EntityAnchoredCollisionEvent` | `0x1803DE6E8` | `0x180393178` |
+
+### 4.11 `Contact+5` attribué à `AreaModifierComponent`
+
+| | |
+|---|---|
+| **Symptôme** | une note antérieure faisait de `Contact+5` un drapeau d'`AreaModifierComponent` |
+| **Cause** | confusion entre le filtre de collision de l'entité **other** et les modificateurs de zone |
+| **Correctif** | `Contact+5 = (CollisionFilterComponent(other).flags >> 7) & 1` ; `Contact+4` est vrai si `VelocityComponent(other)==null` **ou** si `(flags & 0x55C)!=0` |
+| **Leçon** | les deux octets décrivent l'entité **other**, pas self ; toujours vérifier quel storage est chargé avant d'attribuer un champ |
+
 ---
 
 ## 5. Zones d'ombre assumées
@@ -250,7 +277,8 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Pointeur de `PathfindService` dans `SystemPathfind` | **prouvé** : `+0x18` (`dep[0xC0]`) | — |
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
 | Hash `0x87D08F8F` | **type inconnu** ; mécanisme prouvé (clé de `dense_map`) | pas un nom de composant ; 4 sites |
-| Contenu des événements de collision | **inconnu** | payload non documenté |
+| Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
+| Sémantique des cinq `Fixed` du `Contact` | **inférée / inconnue** : `v0`/`v2`/`v3` relus, `v1`/`v4` non | rôle exact non documenté |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
 
@@ -278,6 +306,10 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 11. **Ne pas modifier `prompt_en_cours.txt`.**
 12. **Ne pas committer les fichiers non liés** (`serveur/`, `BattleAces_*.ps1`,
     etc.).
+13. **Convertir les offsets de fichier en RVA** avant de conclure une adresse
+    RTTI ; vérifier par la référence au COL.
+14. **Un octet de `Contact` décrit `other`** : ne pas l'attribuer à l'entité
+    courante sans relire le storage chargé.
 
 ---
 

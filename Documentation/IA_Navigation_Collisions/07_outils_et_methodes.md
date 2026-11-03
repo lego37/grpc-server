@@ -20,9 +20,12 @@ E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\
 ```
 
 Les scripts archivés sont dans [`outils/`](outils/). Ils ne dépendent que de
-`capstone` (et `pefile` pour les exports). Tous prennent le chemin de la DLL en
-argument : ils fonctionnent aussi bien sur `Simulation.dll` que sur
-`aiprogram.dll`.
+`capstone` (et `pefile` pour les exports). `ba_*` prennent le chemin de la DLL
+en argument et fonctionnent aussi bien sur `Simulation.dll` que sur
+`aiprogram.dll`. Les scripts de la campagne « événements » (`evhash.py`,
+`evcallers.py`, `pdfunc.py`, `rtti_fix.py`) ont le chemin retail **codé en dur**
+en tête de fichier (`p = r'E:\...\Simulation.dll'`) : les éditer pour une autre
+build.
 
 ---
 
@@ -205,6 +208,56 @@ DestinationComponent               0x2E6DBF31
 ClusterComponent                   0x52AA3BF7
 SystemCollision::CollidedComponent 0xB8122282
 ```
+
+### 4.2 Retrouver un événement, son payload et ses abonnés
+
+La chaîne complète, reproductible avec les scripts archivés :
+
+1. **Hash → sites d'écriture.** `evhash.py` cherche les trois constantes
+   (`0x7323E51E`, `0xF6F10D6B`, `0xB9E6FB45`) dans `.text` et désassemble
+   `0x38` octets autour de chaque occurrence. On trouve deux familles de sites :
+   `mov dword ptr [rsp+…], <hash>` en tête de `0x18016C640/C790/C880`. La fonction d'enregistrement
+   `0x180151EC0` écrit la même constante en `mov dword ptr [rbp+0x40], <hash>`.
+
+   ```powershell
+   python outils\evhash.py
+   ```
+
+2. **Helper → appelants.** `evcallers.py` parcourt tout `.text` et liste les
+   `call` immédiats vers `0x18016C640` / `0x18016C790` / `0x18016C880`.
+
+   ```powershell
+   python outils\evcallers.py
+   ```
+
+   Résultat attendu : `anchored [0x1801716A1, 0x1801716B4]`,
+   `boundary [0x180173476, 0x180173486]`,
+   `entity [0x180171E62, 0x180171E75, 0x180172172, 0x180172185, 0x18017239D, 0x1801723B0]`.
+
+3. **Appelant → fonction conteneuse.** `pdfunc.py` lit `.pdata` (triplets
+   begin/end/unwind) et renvoie les bornes de la fonction qui contient une VA.
+
+   ```powershell
+   python outils\pdfunc.py 1801716A1 180171E62 180173476
+   ```
+
+   Cela évite de conclure qu'un site d'appel est « dans la tâche » alors qu'il
+   est dans une région voisine (`0x1801710A0`, `0x180171260`, `0x180172594`).
+
+4. **RTTI → vtable/COL.** `rtti_fix.py` corrige le bug d'offset de fichier
+   (voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) §4.10) et
+   `vtdump.py` lit une table de pointeurs :
+
+   ```powershell
+   python outils\rtti_fix.py pool_handler
+   python outils\vtdump.py "<dll>" 180393120 4
+   ```
+
+5. **Payload.** Copier les tailles depuis le helper : `0x04` (frontière),
+   `0x08` (entité-entité), `0x30` (le `Contact`) + `8` (ancre) = `0x38`.
+
+> **Piège** : `pdfunc.py` et `evhash.py` travaillent sur des **VA absolues**
+> (base `0x180000000`). Ne pas leur passer des offsets de fichier.
 
 ---
 

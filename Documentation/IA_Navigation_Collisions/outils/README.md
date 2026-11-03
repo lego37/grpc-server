@@ -130,6 +130,76 @@ le composant. Confirmer avec le contexte (appel à `0x18016AA30` ou
 
 ---
 
+## `evhash.py` — trouver les sites d'un hash d'événement
+
+```powershell
+python evhash.py
+```
+
+Le chemin de la DLL est codé en dur. Le script cherche les trois constantes
+`0x7323E51E`, `0xF6F10D6B`, `0xB9E6FB45` dans `.text` et désassemble `0x38`
+octets autour de chaque occurrence. Les vrais sites sont des
+`mov dword ptr [rsp+…], <hash>` en tête des helpers de publication.
+
+---
+
+## `evcallers.py` — appels aux helpers de publication
+
+```powershell
+python evcallers.py
+```
+
+Liste les `call` immédiats vers `0x18016C640` (ancré), `0x18016C790`
+(frontière) et `0x18016C880` (entité-entité). Chemin de DLL codé en dur.
+
+---
+
+## `pdfunc.py` — bornes `.pdata` d'une VA
+
+```powershell
+python pdfunc.py 1801716A1 180171E62 180173476
+```
+
+Lit les triplets `begin/end/unwind` de `.pdata` et affiche la fonction qui
+contient chaque VA. Indispensable pour ne pas confondre un site d'appel avec le
+corps de la tâche voisine.
+
+---
+
+## `rtti_fix.py` — RTTI corrigée (RVA, pas offset de fichier)
+
+```powershell
+python rtti_fix.py pool_handler
+```
+
+Corrige le bug d'`allrtti.py` (`base + offset_fichier`, décalage `0x1600` dans
+`.rdata`). Le motif est un sous-mot du nom décoré. Chemin de DLL codé en dur.
+
+Sortie réelle :
+
+```
+COL=1803DE5E8 VT=1803DE5F0 .?AU?$pool_handler@UEntityEntityCollisionEvent@Uncapped@@@dispatcher@entt@@
+```
+
+> Le `VT` affiché par le script est `COL+8` ; ce n'est **pas** la vtable (c'est
+> l'intérieur du COL). La vraie vtable est l'emplacement qui **référence** le
+> COL : `0x180393120` contient `0x1803DE5E8`, donc la vtable commence à
+> `0x180393128`. Vérifier avec `vtdump.py`.
+
+---
+
+## `vtdump.py` — lire une table de pointeurs
+
+```powershell
+python vtdump.py "<dll>" 180393120 4
+```
+
+Affiche `count` qwords à partir de la VA, avec la section et la chaîne ASCII
+pointée s'il y en a une. Sert à vérifier qu'un slot `vtable-8` pointe bien vers
+le COL attendu.
+
+---
+
 ## 5. Lister les exports (hors script)
 
 ```python

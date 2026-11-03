@@ -303,26 +303,169 @@ footprint explicitement.
 
 ## 5. Les trois événements de collision
 
-| Événement | Émis quand | Consommateur retail |
+### 5.1 Identité et payload (prouvés)
+
+| Événement | Hash | Taille | Payload |
+|---|---:|---:|---|
+| `EntityEntityCollisionEvent` | `0x7323E51E` | `0x08` | `Entity a` en `+0`, `Entity b` en `+4` |
+| `EntityBoundaryCollisionEvent` | `0xF6F10D6B` | `0x04` | `Entity entity` en `+0` |
+| `EntityAnchoredCollisionEvent` | `0xB9E6FB45` | `0x38` | `Entity anchor` en `+0`, `Contact` en `+8` |
+
+Les trois `entt::dispatcher::pool_handler<...>` correspondants sont prouvés par
+la RTTI **corrigée** (voir §9.4 et
+[08_echecs_et_pieges.md](08_echecs_et_pieges.md) §4.10) :
+
+| `pool_handler` de | slot `vtable-8` | COL | vtable |
+|---|---:|---:|---:|
+| `EntityEntityCollisionEvent` | `0x180393120` | `0x1803DE5E8` | `0x180393128` |
+| `EntityBoundaryCollisionEvent` | `0x180393148` | `0x1803DE668` | `0x180393150` |
+| `EntityAnchoredCollisionEvent` | `0x180393170` | `0x1803DE6E8` | `0x180393178` |
+
+> **Correction** : une première passe (`allrtti.py`) avait produit
+> `0x1803DCFF0` / `0x1803DD070` / `0x1803DD0F0`. Ces valeurs sont **fausses** ;
+> le script imprimait `base + offset_fichier` au lieu de `base + RVA`. Cet
+> écart de `0x1600` ne concernait que les tables de `.rdata`.
+
+### 5.2 `Contact` — l'enregistrement de contact (`0x30` octets)
+
+Les contacts d'**entité** sont produits par la tâche `0x18016EE20` sous la
+forme d'enregistrements de `0x30` octets, dans un tableau de stride `0x30`
+(indexé par `lea reg,[reg+reg*2] ; shl reg,4`) :
+
+```c
+struct Contact {            // 0x30
+    Entity          other;   // +0x00
+    uint8_t         b0;      // +0x04
+    uint8_t         b1;      // +0x05
+    uint8_t         pad[2];  // +0x06
+    fmath::Fixed    v0;      // +0x08
+    fmath::Fixed    v1;      // +0x10
+    fmath::Fixed    v2;      // +0x18
+    fmath::Fixed    v3;      // +0x20
+    fmath::Fixed    v4;      // +0x28
+};
+```
+
+`b0` et `b1` décrivent l'entité **`other`**, pas l'entité courante :
+
+- `b0 = (VelocityComponent(other) == null) || ((CollisionFilterComponent(other).flags & 0x55C) != 0)` ;
+- `b1 = (CollisionFilterComponent(other).flags >> 7) & 1`.
+
+Ces deux formules sont **prouvées** : le code lit
+`CollisionFilterComponent(other)` (hash `0xA6415C77`, accesseur `0x1800BA7D0`)
+et appelle l'accesseur `VelocityComponent` (`0x180103250`).
+
+Les cinq `fmath::Fixed` (`Q32.32`) sont **prouvés** en taille et en position ;
+leur **sémantique** n'est pas établie (candidats : point de contact, normale,
+pénétration). Seuls `v0`, `v2` et `v3` sont relus par le consommateur ancré
+(§5.5) ; `v1` et `v4` ne le sont pas dans ce chemin.
+
+L'événement ancré **embarque** ce `Contact` à `+8`, après l'entité ancre :
+
+```c
+struct EntityAnchoredCollisionEvent { // 0x38
+    Entity   anchor;   // +0x00
+    uint32_t pad;      // +0x04
+    Contact  contact;  // +0x08
+};
+```
+
+Le helper `0x18016C640` copie en effet `[rdx]` (ancre) puis `0x30` octets lus
+en `[rsi+0]` … `[rsi+0x28]` (le `Contact`) dans un tampon local de `0x38`
+octets avant de dispatcher.
+
+### 5.3 Publication (prouvée)
+
+Chaque famille possède un helper de publication dédié :
+
+| Helper | Événement | Constante écrite |
 |---|---|---|
-| `EntityEntityCollisionEvent` | deux entités se touchent | inconnu (RTTI seul) |
-| `EntityBoundaryCollisionEvent` | une entité touche le bord de carte | inconnu |
-| `EntityAnchoredCollisionEvent` | une entité touche une entité ancrée | inconnu |
+| `0x18016C640` | `EntityAnchoredCollisionEvent` | `0xB9E6FB45` |
+| `0x18016C790` | `EntityBoundaryCollisionEvent` | `0xF6F10D6B` |
+| `0x18016C880` | `EntityEntityCollisionEvent` | `0x7323E51E` |
 
-Preuve : les trois `entt::dispatcher::pool_handler<…>` sont instanciés dans le
-binaire à partir de `0x1803DCFF0`. Le **nom** et l'**existence** sont prouvés ;
-le **contenu** (champs du payload) ne l'est pas.
+Les trois helpers suivent **le même squelette** (extrait de `0x18016C880`) :
 
-Faits supplémentaires :
+```asm
+mov  dword ptr [rsp+0x68], 0x7323e51e   ; hash de l'événement
+call 0x1800233b0                        ; accès au pool_handler (out-param)
+mov  rdi, [rsp+0x30]                    ; dispatcher
+mov  rbx, [rdi+0x10]                    ; pool_handler déjà créé ?
+test rbx, rbx
+jne  .iter
+lea  ecx, [rbx+0x38]                    ; 0x38 octets
+call 0x180288a90                        ; operator new
+...
+mov  [rdi+0x10], rbx                    ; installation paresseuse
+.iter:
+mov  rbx, [rbx+8]                       ; début de la liste de listeners
+mov  rdi, [rbx+0x10]                    ; fin
+.loop:
+mov  rcx, [rbx+8]                       ; listener
+lea  rdx, [rsp+0x60]                    ; &payload
+call qword ptr [rbx]                    ; listener(payload)
+add  rbx, 0x10                          ; pas de 0x10
+cmp  rbx, rdi
+jne  .loop
+```
 
-- un gestionnaire explicitement lié à `BoundaryEdgeComponent` est identifié en
-  `0x180151030` ;
-- les contacts collectés sont stockés dans une file à
-  `SystemCollision+0x1630`, avec des éléments de `0x18` octets. C'est la
-  matière première des événements, mais le mapping contact → payload n'est pas
-  établi.
+Le **dispatcher** est `D0 = *(world+0x38)` et `D1 = D0 + 0x48` : chaque helper
+est appelé **deux fois**, d'abord avec `rcx = D0`, puis avec `rcx = D0+0x48`.
+Les deux appels portent le même payload (deux bus d'événements distincts, par
+exemple simulation et présentation — le rôle exact de `+0x48` est **inféré**).
 
-Précautions :
+Sites d'appel (prouvés) :
+
+| Événement | Sites |
+|---|---|
+| ancré | `0x1801716A1`, `0x1801716B4` |
+| frontière | `0x180173476`, `0x180173486` |
+| entité-entité | `0x180171E62`, `0x180171E75`, `0x180172172`, `0x180172185`, `0x18017239D`, `0x1801723B0` |
+
+Conditions du site frontière : `[rbp+0x480] == 0` **et** `[r14+0x30] == 1`.
+
+> **Correction** : les helpers ne sont **pas** appelés depuis les corps des
+> tâches `0x18016EE20` / `0x1801702D0` (vérifié : aucun `call` vers
+> `0x18016C640` / `0x18016C790` / `0x18016C880` dans ces plages). Les appels
+> sont dans trois régions de traitement par paire — `0x1801710A0`,
+> `0x180171260`, `0x180172594` — dont l'entrée n'est référencée que par des
+> **tables de données**. Le routage exact tâche → région reste **inféré**.
+
+### 5.4 Enregistrement des listeners (prouvé)
+
+La fonction `0x180151EC0` enregistre les trois abonnés ; elle écrit
+successivement les trois hashes `0x7323E51E`, `0xF6F10D6B`, `0xB9E6FB45` et
+crée (paresseusement) les trois `pool_handler` de `0x38` octets. Thunks
+d'abonnement et gestionnaires :
+
+| Thunk | Gestionnaire | Événement | Lit |
+|---|---|---|---|
+| `0x180143780` | `0x18015ADE0` | entité-entité | `event+0`, `event+4` |
+| `0x180143790` | `0x18015A640` | frontière | `event+0` |
+| `0x1801437A0` | `0x180159F80` | ancré | `event+0`, `+8`, `+0x10`, `+0x20`, `+0x28` |
+
+- le gestionnaire entité-entité valide les **deux** entités (helper
+  `0x1801439A0`) avant de traiter ;
+- le gestionnaire frontière teste `BoundaryEdgeComponent` (`0xF94A3904`) sur
+  l'entité reçue ;
+- le gestionnaire ancré teste `AttackSurroundComponent` (`0xC4B5443F`) sur
+  l'ancre et sort si le composant est absent.
+
+### 5.5 Consommateur ancré (prouvé, sémantique partielle)
+
+`0x180159F80` :
+
+1. lit `event+0` (l'ancre), vérifie qu'elle est valide, puis qu'elle porte
+   `AttackSurroundComponent` (`0xC4B5443F`) ;
+2. lit `event+8` (l'autre entité) et la valide ;
+3. lit `PositionComponent` (`0x4FD5B184`) des deux entités ;
+4. lit `WaypointComponent` (`0x6A658B3C`) de l'ancre (élément de `0x38` octets) ;
+5. combine les `Fixed` du contact `event+0x10` (`v0`), `event+0x20` (`v2`) et
+   `event+0x28` (`v3`) avec les positions ;
+6. écrit une structure de **`0x28` octets** (probablement une intention de
+   mouvement / correction de position ; **inféré**).
+
+### 5.6 Précautions
 
 1. **Ne pas supposer un ordre** entre les trois familles : elles sont produites
    par des tâches différentes, potentiellement parallèles.
@@ -332,6 +475,8 @@ Précautions :
 3. Un événement `EntityBoundaryCollisionEvent` **n'est pas** une sortie de
    carte : le pathfinding borne déjà les destinations ; c'est un contact avec
    un segment de `MapBoundaryEdges`.
+4. Les cinq `Fixed` du `Contact` n'ont **pas** de sémantique prouvée : ne pas
+   les interpréter comme position/normale sans instrumentation runtime.
 
 ---
 
@@ -422,13 +567,22 @@ qui doivent rester introuvables par le broadphase.
 2. EntityContacts: pour chaque paire candidate
                      - test cercle/cercle
                      - si pénétration → écrire CollidedComponent
-                     - publier EntityEntityCollisionEvent
 3. SpecialContacts: bords de carte + entités ancrées
-                     - BoundaryEdgeComponent → EntityBoundaryCollisionEvent
-                     - AnchoredLayer        → EntityAnchoredCollisionEvent
-4. Step attend la fin des trois tâches
-5. LocalSteering / PositionUpdate consomment CollidedComponent
+4. Traitement par paire (régions 0x1801710A0 / 0x180171260 / 0x180172594)
+                     - EntityEntityCollisionEvent      (helper 0x18016C880)
+                     - EntityBoundaryCollisionEvent    (helper 0x18016C790)
+                     - EntityAnchoredCollisionEvent    (helper 0x18016C640)
+                     - chaque helper est appelé deux fois : D0 puis D0+0x48
+5. Step attend la fin des trois tâches
+6. LocalSteering / PositionUpdate consomment CollidedComponent
 ```
+
+> **Niveau** : les étapes 1–3 et 5–6 sont prouvées par les corps et l'ordre des
+> systèmes. L'étape 4 est **prouvée** quant à son contenu (helpers, payloads,
+> sites d'appel) mais son **rattachement exact** aux tâches reste inféré : les
+> régions concernées ne sont référencées que par des tables de données. En
+> particulier, la publication **n'est pas** dans les corps `0x18016EE20` /
+> `0x1801702D0`.
 
 ### 8.2 Ce qui n'est **pas** fait
 
@@ -484,6 +638,28 @@ exactement cela.
    cible du `jmp`.
 
 C'est ainsi que `0x18016DF80` / `0x18016EE20` / `0x1801702D0` ont été trouvés.
+
+### 9.4 Corriger les adresses RTTI (`allrtti.py`)
+
+`allrtti.py` mélangeait **offset de fichier** et **RVA** : il imprimait
+`base + offset_fichier`, soit un décalage constant de `0x1600` dans `.rdata`
+pour cette build. Deux conséquences :
+
+- les « vtables » annoncées `0x1803DCFF0` / `0x1803DD070` / `0x1803DD0F0`
+  étaient fausses ;
+- la RTTI restait correcte pour les **noms** (le `TypeDescriptor` est lu à
+  partir du RVA), ce qui masquait le bug.
+
+Le script corrigé (`rtti_fix.py`, archivé dans `outils/`) convertit l'offset en
+RVA avant d'ajouter la base. Vérification indépendante : rechercher dans le
+fichier le `qword` égal à l'adresse du COL ; le slot trouvé est `vtable-8`.
+Pour les trois événements :
+
+```
+COL 0x1803DE5E8  -> référencé en 0x180393120  -> vtable 0x180393128
+COL 0x1803DE668  -> référencé en 0x180393148  -> vtable 0x180393150
+COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
+```
 
 ---
 
@@ -542,8 +718,18 @@ C'est ainsi que `0x18016DF80` / `0x18016EE20` / `0x1801702D0` ont été trouvés
 | `CollidedComponent` est écrit par la tâche de contacts | **prouvé** (accès storage `0xB8122282`) |
 | Collision 2D par cercles | **inféré** (aucun symbole de capsule/polygone ; `FCircle` présent) |
 | Résolution par steering, pas par impulsion | **inféré** (aucun symbole de solveur ; ordre des systèmes) |
-| Trois événements de collision | **prouvé** (RTTI `pool_handler`) |
-| Contenu des événements | **inconnu** |
+| Trois événements de collision | **prouvé** (RTTI `pool_handler` corrigée) |
+| Hashes et tailles des trois événements | **prouvés** (`0x7323E51E`/8, `0xF6F10D6B`/4, `0xB9E6FB45`/0x38) |
+| Payloads : `{Entity,Entity}`, `{Entity}`, `{Entity,Contact}` | **prouvés** (copies dans `0x18016C640/C790/C880`) |
+| `Contact` = `0x30` o, stride `0x30`, cinq `Fixed` en `+8…+0x28` | **prouvés** (tâche `0x18016EE20`) |
+| `Contact.b0` / `b1` décrivent `other` | **prouvé** (accès `VelocityComponent` + `CollisionFilterComponent(other)`) |
+| Sémantique des cinq `Fixed` du `Contact` | **inférée / inconnue** (seuls `v0`, `v2`, `v3` relus) |
+| Publication par helpers + `pool_handler` paresseux de `0x38` o | **prouvé** (`0x18016C640/C790/C880`) |
+| Dispatchers `D0 = *(world+0x38)` et `D0+0x48` | **prouvé** (sites d'appel) |
+| Publication hors des corps de tâches | **prouvé** (aucun `call` dans `0x18016EE20`/`0x1801702D0`) |
+| Routage exact tâche → région `0x1801710A0/0x180171260/0x180172594` | **inféré** (entrées en tables de données) |
+| Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | **prouvés** (thunks `0x180143780/90/A0`) |
+| Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **inconnus** (seules la taille et la présence du booléen sont établies) |
 | Exécution parallèle | **inféré** (exécuteur + compteur) |
 
@@ -570,6 +756,13 @@ C'est ainsi que `0x18016DF80` / `0x18016EE20` / `0x1801702D0` ont été trouvés
 9. **`FootprintComponent` n'est pas mis à jour par les buffs de taille.**
 10. **La collision ignore Y** : deux unités à des hauteurs différentes mais aux
     mêmes X/Z se collisionnent si elles sont dans les mêmes layers.
+11. **Les cinq `Fixed` du `Contact` ne sont pas documentés sémantiquement.** Leur
+    position et leur taille sont prouvées ; leur sens (point, normale,
+    pénétration) ne l'est pas. Seuls `v0`, `v2`, `v3` sont consommés par le
+    handler ancré.
+12. **Les adresses RTTI issues d'`allrtti.py` sont décalées de `0x1600`** dans
+    `.rdata` pour la build `37822`. Utiliser `rtti_fix.py` ou vérifier par
+    recherche du `qword` du COL.
 
 Voir [06_flux_commandes_et_authoring.md](06_flux_commandes_et_authoring.md) pour
 le chemin d'une commande jusqu'à la simulation, et

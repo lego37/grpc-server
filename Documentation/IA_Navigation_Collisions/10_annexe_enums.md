@@ -681,6 +681,26 @@ dans le code natif (`mov edx, <hash>`).
 | `AttackSurroundComponent` | `0xC4B5443F` |
 | `0x87D08F8F` | **clé de `entt::dense_map`** (pool/context par hash) ; type indexé inconnu |
 
+### 5.1 Hashs d'événements (prouvés)
+
+Même fonction (`FNV-1a 32` de `"struct Uncapped::<Nom>"`), mais ce sont des
+**types d'événements** (`entt::dispatcher::pool_handler<T>`), pas des
+composants.
+
+| Événement | Hash | Taille du payload |
+|---|---:|---:|
+| `EntityEntityCollisionEvent` | `0x7323E51E` | `0x08` |
+| `EntityBoundaryCollisionEvent` | `0xF6F10D6B` | `0x04` |
+| `EntityAnchoredCollisionEvent` | `0xB9E6FB45` | `0x38` |
+
+Vérification :
+
+```python
+assert entt_hash("EntityEntityCollisionEvent")   == 0x7323E51E
+assert entt_hash("EntityBoundaryCollisionEvent") == 0xF6F10D6B
+assert entt_hash("EntityAnchoredCollisionEvent") == 0xB9E6FB45
+```
+
 ---
 
 ## 6. Couverture retail (rappel)
