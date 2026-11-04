@@ -335,14 +335,12 @@ forme d'enregistrements de `0x30` octets, dans un tableau de stride `0x30`
 ```c
 struct Contact {            // 0x30
     Entity          other;   // +0x00
-    uint8_t         b0;      // +0x04
-    uint8_t         b1;      // +0x05
+    uint8_t         b0;      // +0x04  (velocity nulle ou filtre & 0x55C)
+    uint8_t         b1;      // +0x05  ((filter >> 7) & 1)
     uint8_t         pad[2];  // +0x06
-    fmath::Fixed    v0;      // +0x08
-    fmath::Fixed    v1;      // +0x10
-    fmath::Fixed    v2;      // +0x18
-    fmath::Fixed    v3;      // +0x20
-    fmath::Fixed    v4;      // +0x28
+    fmath::Fixed    pos[3];  // +0x08  X, Y, Z prédits de other
+    fmath::Fixed    radius;  // +0x20  rayon de other
+    fmath::Fixed    depth;   // +0x28  r_self + r_other - distance (X/Z)
 };
 ```
 
@@ -355,30 +353,29 @@ Ces deux formules sont **prouvées** : le code lit
 `CollisionFilterComponent(other)` (hash `0xA6415C77`, accesseur `0x1800BA7D0`)
 et appelle l'accesseur `VelocityComponent` (`0x180103250`).
 
-Les cinq `fmath::Fixed` (`Q32.32`) sont **prouvés** en taille et en position.
-Seuls `v0`, `v2` et `v3` sont relus par le consommateur ancré (§5.5) ; `v1` et
-`v4` ne le sont pas dans ce chemin.
+La décompilation de `0x18016EE20` établit la **sémantique complète** des cinq
+`fmath::Fixed` (notés `v0..v4` dans la suite, soit `pos[0..2]`, `radius`,
+`depth`) :
 
-#### Ce que la décompilation de `0x18016EE20` établit
+- `v0`, `v1`, `v2` = **position prédite de `other`** : les trois premiers
+  `fmath::Fixed` de `PositionComponent(other)` (élément de `0x48` o, `[0]/[1]/[2]`
+  = X/Y/Z), auxquels s'ajoute `VelocityComponent(other) * dt` si `b0 == 0` **et**
+  `b1 == 0` (`VelocityComponent` a un élément de `0x90` o). `dt` est le premier
+  qword du payload de tâche (`param_1[3]`, **inféré** comme pas de temps).
+- `v3` = **rayon de collision de `other`** : champ `+0x18` d'une entrée de
+  `0x210` o indexée par l'entité (`0x18029CD90` puis `0x18029FC50`), homologue
+  de `UnitRadius` (cf. `../HDRP/04_unites_et_donnees.md` §1).
+- `v4` = **profondeur de pénétration** :
+  `v4 = UnitRadius(self) + UnitRadius(other) - distance(self, other)`, la
+  distance étant euclidienne en **X/Z** (`sqrt(dX² + dZ²)`, Y ignoré (hauteur)). Le
+  contact n'est conservé que si `v4 >= 0x40000` (epsilon `Q32.32` = `6.1e-5`) ;
+  sinon il est rejeté (`0x180014640`).
+- La profondeur est également **accumulée** dans un enregistrement par entité de
+  `0x18` o (vecteur à `+0x30` du contexte) via `0x180014890` (`*dest += v4`) ;
+  le `Contact` de `0x30` o porte, lui, la profondeur **instantanée**.
 
-- `v0..v2` sont les trois premiers `fmath::Fixed` de
-  `PositionComponent(other)` (élément de `0x48` o, hash `0x4FD5B184`).
-- Si `b0 == 0` **et** `b1 == 0`, le code ajoute
-  `VelocityComponent(other) * [payload+0x18]` à `v0..v2` : ce sont donc les
-  composantes d'une **position prédite**. Le facteur `[payload+0x18]` est très
-  probablement le pas de temps (`dt`, **inféré**).
-- `v3` est le champ `+0x18` d'une entrée de `0x210` octets indexée par l'entité
-  (`0x18029CD90` puis `0x18029FC50`). Le même champ est lu pour l'entité
-  courante, puis les deux valeurs sont **additionnées** : c'est très
-  probablement le **rayon** (`UnitRadius`), ce qui recoupe §4.3.
-- `v4 = (champ_self + champ_other) - sqrt(scalaire)`. Si `v4 > 0x40000`
-  (epsilon `Q32.32` = `6.1e-5`), le contact est **rejeté** (`0x180014660`).
-  Si un contact pour la même entité existe déjà, `v4` est **accumulé** dans
-  l'enregistrement existant (`0x180014890` fait `*dest += src`).
-
-**Reste inféré** : la formule exacte du scalaire intermédiaire (distance
-projetée ?) et l'interprétation géométrique de `v4` (pénétration signée ou
-gap). Les champs sont donc *documentés* mais pas encore *nommés*.
+Seuls `v0`, `v2` et `v3` sont relus par le consommateur ancré (§5.5) ; `v1` (Y)
+et `v4` ne le sont pas dans ce chemin.
 
 L'événement ancré **embarque** ce `Contact` à `+8`, après l'entité ancre :
 
@@ -444,12 +441,28 @@ Sites d'appel (prouvés) :
 
 Conditions du site frontière : `[rbp+0x480] == 0` **et** `[r14+0x30] == 1`.
 
-> **Correction** : les helpers ne sont **pas** appelés depuis les corps des
-> tâches `0x18016EE20` / `0x1801702D0` (vérifié : aucun `call` vers
-> `0x18016C640` / `0x18016C790` / `0x18016C880` dans ces plages). Les appels
-> sont dans trois régions de traitement par paire — `0x1801710A0`,
-> `0x180171260`, `0x180172594` — dont l'entrée n'est référencée que par des
-> **tables de données**. Le routage exact tâche → région reste **inféré**.
+> **Routage (prouvé)** : les helpers ne sont **pas** appelés depuis les corps
+> des tâches `0x18016EE20` / `0x1801702D0` (aucun `call` dans ces plages). La
+> chaîne est :
+>
+> ```
+> Step 0x180175890
+>   └─ 0x180174180   (corps : construit/soumet les tâches, attend)
+>   └─ 0x180175040   (dispatch des vues)
+>        └─ une des 5 variantes 0x18016AE00 / B350 / B8B0 / BBB0 / BEA0
+>             └─ 0x1801710A0  (traitement par entité)
+>                  ├─ 0x180171260  → helpers 0x18016C880 (entité-entité)
+>                  │                  et 0x18016C640 (ancré)
+>                  └─ 0x180172594  → helper 0x18016C790 (frontière)
+> ```
+>
+> `0x180175040` choisit la **plus petite** des cinq storages de la vue
+> (`PositionComponent`, `TypeComponent`, `CollisionComponent`,
+> `CollisionFilterComponent`, `CollidedComponent`) et appelle la variante
+> correspondante. Les plages `0x1801710A0` / `0x180171260` / `0x180172594` sont
+> des **découpages `.pdata` d'une même fonction** (le `jae` de `0x180171256`
+> saute à `0x180172594`, et le `jb` de `0x180172586` reboucle sur
+> `0x180171270`) : ce ne sont pas trois fonctions distinctes.
 
 ### 5.4 Enregistrement des listeners (prouvé)
 
@@ -480,8 +493,8 @@ d'abonnement et gestionnaires :
 2. lit `event+8` (l'autre entité) et la valide ;
 3. lit `PositionComponent` (`0x4FD5B184`) des deux entités ;
 4. lit `WaypointComponent` (`0x6A658B3C`) de l'ancre (élément de `0x38` octets) ;
-5. combine les `Fixed` du contact `event+0x10` (`v0`), `event+0x20` (`v2`) et
-   `event+0x28` (`v3`) avec les positions ;
+5. combine les `Fixed` du contact `event+0x10` (`pos.X`), `event+0x20`
+   (`pos.Z`) et `event+0x28` (`radius`) avec les positions ;
 6. écrit une structure de **`0x28` octets** (probablement une intention de
    mouvement / correction de position ; **inféré**).
 
@@ -588,21 +601,24 @@ qui doivent rester introuvables par le broadphase.
                      - test cercle/cercle
                      - si pénétration → écrire CollidedComponent
 3. SpecialContacts: bords de carte + entités ancrées
-4. Traitement par paire (régions 0x1801710A0 / 0x180171260 / 0x180172594)
-                     - EntityEntityCollisionEvent      (helper 0x18016C880)
-                     - EntityBoundaryCollisionEvent    (helper 0x18016C790)
-                     - EntityAnchoredCollisionEvent    (helper 0x18016C640)
-                     - chaque helper est appelé deux fois : D0 puis D0+0x48
-5. Step attend la fin des trois tâches
+4. 0x180174180   : soumet les trois tâches et attend leur fin (0x180291C00)
+5. 0x180175040   : choisit la plus petite des 5 storages de la vue et appelle
+                   une des variantes 0x18016AE00 / B350 / B8B0 / BBB0 / BEA0
+   └ 0x1801710A0 (par entité) publie :
+        - EntityEntityCollisionEvent      (helper 0x18016C880)
+        - EntityAnchoredCollisionEvent    (helper 0x18016C640)
+        - EntityBoundaryCollisionEvent    (helper 0x18016C790)
+        - chaque helper est appelé deux fois : D0 puis D0+0x48
 6. LocalSteering / PositionUpdate consomment CollidedComponent
 ```
 
-> **Niveau** : les étapes 1–3 et 5–6 sont prouvées par les corps et l'ordre des
-> systèmes. L'étape 4 est **prouvée** quant à son contenu (helpers, payloads,
-> sites d'appel) mais son **rattachement exact** aux tâches reste inféré : les
-> régions concernées ne sont référencées que par des tables de données. En
-> particulier, la publication **n'est pas** dans les corps `0x18016EE20` /
-> `0x1801702D0`.
+> **Niveau** : les étapes 1–4 et 6 sont prouvées par les corps et l'ordre des
+> systèmes ; l'étape 5 est prouvée par le graphe d'appels
+> (`Step → 0x180175040 → variantes → 0x1801710A0`). La publication **n'est
+> pas** dans les corps `0x18016EE20` / `0x1801702D0`. Le wrapper soumet un
+> **second** graphe avant `0x180175040` ; son rôle n'est pas identifié
+> (probablement debug/présentation), ce qui ne change pas le routage des
+> événements.
 
 ### 8.2 Ce qui n'est **pas** fait
 
@@ -743,12 +759,14 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | Payloads : `{Entity,Entity}`, `{Entity}`, `{Entity,Contact}` | **prouvés** (copies dans `0x18016C640/C790/C880`) |
 | `Contact` = `0x30` o, stride `0x30`, cinq `Fixed` en `+8…+0x28` | **prouvés** (tâche `0x18016EE20`) |
 | `Contact.b0` / `b1` décrivent `other` | **prouvé** (accès `VelocityComponent` + `CollisionFilterComponent(other)`) |
-| Flux des cinq `Fixed` : `v0..v2` lus dans `PositionComponent(other)` (+ `Velocity×dt`), `v3` = champ `+0x18`, `v4` = différence accumulée | **prouvé** (décompilation `0x18016EE20`) |
-| Interprétation « position / rayon / profondeur » des cinq `Fixed` | **inférée** (fortement étayée) |
+| `Contact` : `pos[3]` = position prédite de `other`, `radius` = rayon, `depth` = `r_self + r_other - dist(X/Z)` | **prouvé** (décompilation `0x18016EE20`) |
+| Seuil de conservation : `depth >= 0x40000` (epsilon `Q32.32`) | **prouvé** (`0x180014640`) |
+| Facteur `dt` = premier qword du payload de tâche | **inféré** (multiplication vitesse × facteur) |
 | Publication par helpers + `pool_handler` paresseux de `0x38` o | **prouvé** (`0x18016C640/C790/C880`) |
 | Dispatchers `D0 = *(world+0x38)` et `D0+0x48` | **prouvé** (sites d'appel) |
 | Publication hors des corps de tâches | **prouvé** (aucun `call` dans `0x18016EE20`/`0x1801702D0`) |
-| Routage exact tâche → région `0x1801710A0/0x180171260/0x180172594` | **inféré** (entrées en tables de données) |
+| Routage `Step → 0x180175040 → variantes → 0x1801710A0` | **prouvé** (graphe d'appels Ghidra) |
+| `0x1801710A0/0x180171260/0x180172594` = une seule fonction découpée en `.pdata` | **prouvé** (`jae`/`jb` de boucle) |
 | Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | **prouvés** (thunks `0x180143780/90/A0`) |
 | Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **inconnus** (seules la taille et la présence du booléen sont établies) |

@@ -243,6 +243,14 @@ La chaîne complète, reproductible avec les scripts archivés :
 
    Cela évite de conclure qu'un site d'appel est « dans la tâche » alors qu'il
    est dans une région voisine (`0x1801710A0`, `0x180171260`, `0x180172594`).
+   Ces trois plages sont d'ailleurs **une seule fonction** découpée par
+   `.pdata` (le `jae` de `0x180171256` saute à `0x180172594`, le `jb` de
+   `0x180172586` reboucle sur `0x180171270`).
+
+   Pour le graphe d'appels complet, préférer REA/Ghidra
+   (`procedure_callers` / `procedure_callees`) : il donne
+   `Step 0x180175890 → 0x180175040 → variantes → 0x1801710A0`, chaîne
+   invisible dans une simple recherche de pointeurs de données.
 
 4. **RTTI → vtable/COL.** `rtti_fix.py` corrige le bug d'offset de fichier
    (voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) §4.10) et

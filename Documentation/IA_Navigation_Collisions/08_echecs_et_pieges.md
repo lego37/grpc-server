@@ -263,6 +263,15 @@ Les vraies tables sont :
 | **Correctif** | `Contact+5 = (CollisionFilterComponent(other).flags >> 7) & 1` ; `Contact+4` est vrai si `VelocityComponent(other)==null` **ou** si `(flags & 0x55C)!=0` |
 | **Leçon** | les deux octets décrivent l'entité **other**, pas self ; toujours vérifier quel storage est chargé avant d'attribuer un champ |
 
+### 4.12 Routage de publication supposé « par tables de données »
+
+| | |
+|---|---|
+| **Symptôme** | une note concluait que `0x1801710A0` / `0x180171260` / `0x180172594` n'étaient référencées que par des tables de données, donc que le routage depuis les tâches était inféré |
+| **Cause** | la recherche ne portait que sur des `lea` RIP-relatives et des `qword` de pointeurs ; les appelants sont des `call` **directs** depuis cinq variantes (`0x18016AE00`, `B350`, `B8B0`, `BBB0`, `BEA0`) |
+| **Correctif** | graphe d'appels Ghidra : `Step 0x180175890 → 0x180175040 → variantes → 0x1801710A0` ; `0x180175040` choisit la plus petite des 5 storages |
+| **Leçon** | ne jamais conclure « pas d'appelant » depuis une recherche de données ; croiser avec les `call` directs et les bornes `.pdata`. Un découpage `.pdata` peut représenter **une seule** fonction (le `jae`/`jb` de boucle le prouve) |
+
 ---
 
 ## 5. Zones d'ombre assumées
@@ -278,7 +287,7 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
 | Hash `0x87D08F8F` | **type inconnu** ; mécanisme prouvé (clé de `dense_map`) | pas un nom de composant ; 4 sites |
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
-| Sémantique des cinq `Fixed` du `Contact` | **partiellement prouvée** : `v0..v2` = position prédite, `v3` = rayon probable, `v4` = profondeur accumulée ; formule du scalaire **inférée** | nommage géométrique non établi |
+| Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` (facteur de prédiction) reste inféré |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
 
