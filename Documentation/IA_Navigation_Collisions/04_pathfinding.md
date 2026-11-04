@@ -406,12 +406,23 @@ de raycast dans cette fonction.
 
 | Offset | Type | Contenu | Niveau |
 |---:|---|---|---|
-| `+0x00` | `u32` | nœud source | probable |
-| `+0x04` | `u32` | nœud destination | prouvé |
+| `+0x00` | `u32` | état source | probable |
+| `+0x04` | `u32` | état destination | prouvé (recherche de l'état) |
 | `+0x08` | `Fixed` | coût de l'arête | prouvé (relaxation) |
-| `+0x10` | `Fixed` | seuil minimal exigé du prédécesseur | prouvé (test) |
-| `+0x18` | `Fixed` | valeur transportée vers le successeur | prouvé (copie) |
+| `+0x10` | `Fixed` | seuil minimal exigé de l'état courant | prouvé (test) |
+| `+0x18` | `Fixed` | valeur transportée vers l'état successeur | prouvé (copie) |
 | `+0x20` | `u32` | drapeaux | prouvé (présence) |
+
+Le champ `+0x10` n'est pas un simple filtre par arête : il est comparé au
+champ `+0x18` de l'**état courant**. Si `courant < seuil`, `0x1801354D0`
+**retourne immédiatement** et abandonne les arêtes restantes du chunk
+(`0x180014640`, `setl`). Le champ `+0x18` est ensuite recopié dans l'état
+successeur `+0x18`. Les arêtes d'un chunk sont donc triées par seuil
+décroissant, ce qui rend ce `return` sûr.
+
+L'interprétation « clearance » (`+0x10` = largeur minimale requise, `+0x18` =
+largeur disponible après le passage) est **inférée** ; le mécanisme de
+propagation, lui, est prouvé.
 
 **Index de chunks = `0xC` octets** par entrée :
 `{u32 clé, u32 début, u32 nombre}`. `0x18013C780` fait une recherche binaire
@@ -430,13 +441,20 @@ worker → file `+0x250` → solveur est **inféré**).
 
 | Offset | Type | Contenu |
 |---:|---|---|
-| `+0x00` | `u32` | index du nœud |
-| `+0x04` | `u32` | index du parent (`0xFFFFFFFF` = racine) |
+| `+0x00` | `u32` | identifiant d'état (nœud + variante) |
+| `+0x04` | `u32` | identifiant du parent (`0xFFFFFFFF` = racine) |
 | `+0x08` | `Fixed` | `g` — coût depuis le départ |
 | `+0x10` | `Fixed` | `h` — heuristique |
 | `+0x18` | `Fixed` | valeur transportée (recopiée de l'arête `+0x18`) |
-| `+0x24` | `u8` | drapeaux d'état |
+| `+0x20` | `u32` | identifiant du nœud (coin) |
+| `+0x24` | `u8` | drapeau copié depuis `nœud+0x24` |
 | `+0x25` | `u8` | drapeaux ; le masque `0x18` est testé avant la decrease-key |
+
+`0x18013CFD0` crée **plusieurs états par nœud** : il lit un tableau
+`{u32 nœud, u32 état_de_base, u32 nombre}` à `param_1+0x18` et initialise
+`nombre` états consécutifs. `g`, `h` et la valeur transportée sont initialisés
+au sentinelle `0x7FFFFFFF_FFFFFFFF` (« infini »). C'est ce qui permet de
+représenter plusieurs côtés de wedge pour un même coin.
 
 Déroulement :
 
@@ -452,9 +470,12 @@ Déroulement :
 4. `0x1801354D0` (relaxation) :
    - `g' = g(parent) + arête[+0x08]` ;
    - rejet si `g' >= g(destination)` (aucune amélioration) ;
-   - rejet si `état[+0x18] < arête[+0x10]` (seuil non satisfait) ;
-   - `h = sqrt((x_dst − x_goal)² + (y_dst − y_goal)²)` via `0x1800150F0`,
-     calculé sur les `Apex` : heuristique **euclidienne**, pas Manhattan ;
+   - si `nœud_courant+0x18 < arête[+0x10]`, la relaxation **retourne** et
+     abandonne le reste du chunk (seuil non satisfait ; arêtes triées par
+     seuil décroissant) ;
+   - `h = sqrt((x_dst − x_goal)² + (y_dst − y_goal)²)` via `0x1800155C0`
+     (racine `Fixed`, `0x1800154E0`), calculé sur les `Apex` : heuristique
+     **euclidienne**, pas Manhattan ;
    - `f = g' + h` ;
    - écriture du parent, de `g`, de `h` et de la valeur transportée, puis
      insertion ou **decrease-key** dans le tas binaire min
@@ -473,13 +494,13 @@ qu'à construire le graphe et à répondre aux raycasts.
 ### 4.4 Ce qui reste inféré
 
 - la formule de la clé d'index de chunks ;
-- la sémantique exacte des champs `+0x10` / `+0x18` d'une arête : le premier
-  est un minimum exigé, le second une valeur transportée. L'hypothèse la plus
-  cohérente est une **clearance** (largeur libre) : on ne passe que si le
-  prédécesseur apporte assez de dégagement, et l'arête transmet le dégagement
-  du segment. Le lien avec `ClearanceCollector` / `FootprintComponent` n'est
-  pas prouvé ;
-- la signification des drapeaux `+0x20` (arête) et `+0x24` / `+0x25` (état) ;
+- l'**interprétation** « clearance » des champs `+0x10` / `+0x18` : le
+  mécanisme est prouvé (comparaison au nœud courant, `return` si insuffisant,
+  copie vers le successeur), mais le lien avec `ClearanceCollector` /
+  `FootprintComponent` / `MinObstacleWidth` n'est pas établi ;
+- la signification des **bits** de drapeaux : arête `+0x20` ; état `+0x24`
+  (copié depuis `nœud+0x24`) et `+0x25` (le masque `0x18` conditionne la
+  decrease-key) ;
 - le rôle exact des deux booléens de `0x18013F500` ;
 - la conversion angle → normale lors de la construction de `MapData` ;
 - l'usage de `MinObstacleWidthInv` (élagage ou normalisation) ;

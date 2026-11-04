@@ -122,6 +122,21 @@ suivre un appel, relancer l'outil sur la cible.
 | `lea rax,[rip+…]` + `mov [rcx],rax` en tête de fonction | affectation de vtable dans un constructeur |
 | `test al,al` / `jne` en fin de `Step` | attente d'un exécuteur de tâches |
 
+### 2.2 Quand le désassemblage ne suffit pas
+
+Pour une fonction de plusieurs centaines d'instructions (relaxation A\*
+`0x1801354D0`, contact `0x18016EE20`, Step de collision `0x180174180`), passer
+par le décompilateur REA/Ghidra :
+
+- `procedure_pseudo_code` — pseudo-C d'une procédure ;
+- `analyze_function` — dossier (instructions, blocs, callers, callees) ;
+- `procedure_callers` / `procedure_callees` — graphe d'appels direct ;
+- `read_function_instructions` — instructions brutes.
+
+Toujours confronter les bornes au `.pdata` (`pdfunc.py`) : Ghidra peut fusionner
+des plages contiguës, et inversement `.pdata` peut découper **une seule**
+fonction logique (cas de `0x1801710A0` / `0x180171260` / `0x180172594`).
+
 ---
 
 ## 3. Retrouver le corps d'une tâche (`std::function`)

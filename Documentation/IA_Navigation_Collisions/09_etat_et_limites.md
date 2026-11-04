@@ -102,7 +102,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 | `MinObstacleWidth` = goulet minimal | nom + usage | seuil de passage |
 | `EdgeObstacleMap` = booléen par arête | nom + longueur | indexation |
-| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | relaxation + `ClearanceCollector` | mauvais seuil de passage |
+| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | mécanisme **prouvé** (test sur `nœud+0x18`, `return`, copie vers le successeur) ; interprétation « clearance » inférée | mauvais seuil de passage |
 
 ---
 
@@ -128,7 +128,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Type indexé par `0x87D08F8F` | clé de `dense_map` identifiée, nom inconnu | énumérer les `dense_map` du registre |
 | Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
 | Clé de l'index de chunks | formule non décodée | comparer les clés aux coordonnées des coins |
-| Drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | présence prouvée, sens inconnu | trace d'exécution |
+| Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié du nœud ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé dans les 3 DLL | instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
 | Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
