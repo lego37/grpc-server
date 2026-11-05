@@ -19,11 +19,10 @@ chiffrée : ensembles flous, règles, opérateurs, sorties crisp, arbitrage.
 
 **Niveau** : structure **prouvée** (assets + schémas + code managé), y compris
 la liste des champs de `FuzzySet` et les valeurs des enums `OperatorMode` et
-`Arithmetic`. Sémantique numérique exacte (forme de l'appartenance, ordre de
-pliage des opérateurs, arbitrage final) **inférée** : les corps IL sont des
-stubs, les fonctions natives sont strippées et le corps de
-`CalculatePertinence` n'a pas été localisé (§2.2, §9). Chaque inférence est
-signalée.
+`Arithmetic`. La **forme de l'appartenance** est **prouvée** (trapèze,
+`CalculatePertinence` décompilé, §2.2) ; l'ordre de pliage des opérateurs et
+l'arbitrage final restent **inférés** (corps IL stubs, natif strippé). Chaque
+inférence est signalée.
 
 ---
 
@@ -87,16 +86,30 @@ public struct FuzzySet {          // table flatbuffer
 `Visual` (`AnimationCurve`) est un champ d'éditeur : il n'est pas sérialisé
 dans le flatbuffer et n'a aucun effet en build.
 
-### 2.2 Appartenance (inféré, très fortement étayé)
+### 2.2 Appartenance (prouvé — `FuzzySet::CalculatePertinence`)
 
-`FuzzySet.CalculatePertinence(float)` n'a pas de corps IL exploitable, mais la
-forme `A ≤ B ≤ C ≤ D` et les valeurs retail imposent un trapèze :
+`Uncapped.FuzzySet::CalculatePertinence(float)` est **managé** (`RGame.dll`) et
+compilé en IL2CPP dans `GameAssembly.dll` à **`0x183B16900`** (groupe
+`RGame.dll/Uncapped/FuzzySet` dans `il2cpp.json`). Layout du struct :
+
+```c
+struct FuzzySet {          // DiffableCs/RGame/Uncapped/FuzzySet.cs
+    FuzzySetId SetId;      // +0x00 (u32)
+    float A;               // +0x04
+    float B;               // +0x08
+    float C;               // +0x0C
+    float D;               // +0x10
+    AnimationCurve Visual; // +0x18 (éditeur, hors build)
+};
+```
+
+La décompilation du corps donne **exactement** le trapèze :
 
 ```
-μ(x) = 0                          si x ≤ A ou x ≥ D
-     = (x-A)/(B-A)                si A < x < B     (épaule gauche, 0 si A==B)
+μ(x) = 0                          si x < A ou x > D
+     = (x-A)/(B-A)                si A ≤ x < B     (calculé 1 + (x-B)/(B-A))
      = 1                          si B ≤ x ≤ C     (plateau)
-     = (D-x)/(D-C)                si C < x < D     (épaule droite, 0 si C==D)
+     = (D-x)/(D-C)                si C < x ≤ D     (calculé 1 + (x-C)/(C-D))
 ```
 
 Vérification sur `FuzzySetTuning_Normal.asset` :
@@ -120,23 +133,20 @@ Deux conséquences pratiques :
 2. **Les singletons servent de tests booléens.** `SetId: 82` (`Zero`) sur
    `HQFuzzyInput.FinishedTechCount` signifie « tech count == 0 ».
 
-**Statut de la preuve** : la formule ci-dessus est une **inférence**, pas une
-décompilation. Le corps de `CalculatePertinence` n'a pas été localisé :
+**Pourquoi la formule avait été manquée** : les scans précédents ne couvraient
+que `fuzzylogicai.dll`, `aiprogram.dll` et `Simulation.dll`. La méthode est
+**managée** (`RGame.dll`, `Uncapped.FuzzySet`) et compilée dans
+**`GameAssembly.dll`** (section `il2cpp`) ; elle a été retrouvée via la table
+`addressMap` de `il2cpp.json` (entrée `CalculatePertinence`).
 
-- `fuzzylogicai.dll` ne contient **aucun** RTTI de classe floue (seulement
-  `.?AVWorld@FuzzyLogicAI@Uncapped@@`) et n'exporte que **7** fonctions
-  (`AICreateWorld`, `AIDestroy`, `AIDestroyWorld`, `AIInit`,
-  `AISetLogCallBack`, `AISetLogFlags`, `AIStep`) ;
-- un scan de toutes les fonctions décrites par `.pdata` (Capstone) dans
-  `fuzzylogicai.dll`, `aiprogram.dll` et `Simulation.dll`, filtré sur
-  « au moins 2 `divss`, 2 `subss`, 2 `comiss`/`ucomiss`, aucune conversion
-  `cvtsi2ss` », ne renvoie **aucun candidat** ;
-- aucune chaîne `Pertinence`, `FuzzySet` ou `Membership` dans
-  `fuzzylogicai.dll`.
+Détails de la décompilation (`0x183B16900`) :
 
-Conclusion : la forme trapézoïdale est cohérente avec les données et les noms
-des champs, mais elle reste à confirmer par exécution ou par instrumentation de
-`SystemFuzzyInput`.
+- `A` lu en `+4`, `B` en `+8`, `C` en `+0xC`, `D` en `+0x10` ;
+- rampe montante calculée `1 + (x-B)/(B-A)` (constante `1.0` en `0x1864E44C8`) ;
+- rampe descendante calculée `1 + (x-C)/(C-D)` ;
+- les épaules `A==B` / `C==D` et les singletons `A==B==C==D` passent par des
+  branches dégénérées (comportement exact à vérifier si l'on author des sets
+  non trapézoïdaux).
 
 ### 2.3 Où sont les valeurs
 
@@ -549,8 +559,8 @@ Ce qui est **certain** par les noms et les assets :
 
 | Question | État | Piste |
 |---|---|---|
-| Formule exacte de `CalculatePertinence` | **non localisée** ; trapèze **inféré** | corps absent des 3 DLL au motif attendu ; instrumenter `SystemFuzzyInput` ou retrouver un appel indirect |
-| Localisation du moteur flou | `fuzzylogicai.dll` = 7 exports, aucun RTTI de classe floue (seul `World@FuzzyLogicAI@Uncapped`) | le calcul est peut-être inliné dans `aiprogram.dll` |
+| Formule exacte de `CalculatePertinence` | **prouvée** : trapèze, `GameAssembly.dll+0x3B16900` (IL2CPP managé, §2.2) | — |
+| Localisation du moteur flou | **prouvée** : managé `RGame.dll` (`Uncapped.FuzzySet`) compilé en IL2CPP dans `GameAssembly.dll` ; `fuzzylogicai.dll` n'est **pas chargée** en partie | — |
 | Valeurs de `OperatorMode` / `Arithmetic` | **prouvées** (schémas flatbuffers) | — |
 | Ordre exact du pliage `OperatorMode` | inféré (gauche→droite) | poser une règle à 2 entrées `Or`/`And` et observer la sortie debug |
 | Sens de `_Post` | inconnu | 3 occurrences seulement, toutes à une entrée |

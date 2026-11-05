@@ -229,20 +229,23 @@ laissaient croire à un test d'angle, alors que le solveur travaille sur des
 |---|---|
 | **Symptôme** | aucun corps candidat après scan de `.pdata` + Capstone |
 | **Contexte** | `fuzzylogicai.dll` (4 932 fonctions), `aiprogram.dll` (12 422), `Simulation.dll` ; filtre ≥2 `divss`, ≥2 `subss`, ≥2 `comiss`, 0 `cvtsi2ss` |
-| **Cause** | motif trop spécifique, calcul inliné, ou absence de division dans la fonction |
-| **Correctif** | ne pas conclure à l'absence ; instrumenter `SystemFuzzyInput` à l'exécution |
-| **Leçon** | un scan négatif est une **absence de preuve**, pas une preuve d'absence |
+| **Cause** | **la méthode est managée** (`RGame.dll` → IL2CPP `GameAssembly.dll`), hors du périmètre des 3 DLL scannées |
+| **Correctif** | chercher dans la table `addressMap` de `il2cpp.json` : `CalculatePertinence` → `GameAssembly.dll+0x3B16900` |
+| **Leçon** | un scan négatif est une **absence de preuve**, pas une preuve d'absence ; vérifier d'abord **quelle DLL** contient le code managé |
 
 Un scan plus large (≥2 `divss`, ≥2 comparaisons, sans contrainte sur `subss`)
 donnait 12 candidats dans `fuzzylogicai.dll` et 25 dans `aiprogram.dll`, mais
 tous se sont révélés être des constructeurs de tables de hachage ou du code de
 sérialisation, pas un calcul d'appartenance.
 
-Une passe complémentaire par **décompilation** de `SystemFuzzyInput::Step`
-(`0x18007EED0`, corps `0x18007EEE0` dans `aiprogram.dll`) ne montre aucun appel
-à une fonction `CalculatePertinence` : le calcul est **inliné** dans le Step, au
-milieu de l'évaluation des règles. La formule reste donc non isolée sous forme
-de fonction ; il faudrait suivre le flot de données des `Fixed` dans le Step.
+Une passe par décompilation de `SystemFuzzyInput::Step` ne montrait aucun appel
+à `CalculatePertinence` — normal : **la méthode n'est pas dans `aiprogram.dll`**.
+**Résolution** : `Uncapped.FuzzySet::CalculatePertinence(float)` est **managé**
+(`RGame.dll`) et compilé en IL2CPP dans **`GameAssembly.dll` à `0x183B16900`**
+(entrée `CalculatePertinence` de `il2cpp.json`, groupe
+`RGame.dll/Uncapped/FuzzySet`). La formule est le **trapèze standard** (cf.
+[02_moteur_fuzzy.md](02_moteur_fuzzy.md) §2.2). Le scan initial ne couvrait pas
+`GameAssembly.dll`.
 
 Une passe **runtime** (hook des opérations `Fixed` de `aiprogram.dll` en partie)
 a cherché l'appelant qui calcule une pente `(x−A)/(B−A)` :
