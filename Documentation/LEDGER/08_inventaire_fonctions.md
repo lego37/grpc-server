@@ -105,6 +105,7 @@ des observations runtime ; les fiches indiquent le niveau de preuve.
 | ViewModels / Bindy | [`../ui_menus/06_viewmodels_bindy.md`](../ui_menus/06_viewmodels_bindy.md) |
 | Données / localisation / atlas | [`../ui_menus/07_donnees_et_localisation.md`](../ui_menus/07_donnees_et_localisation.md), [`13_atlas_et_sprites.md`](../ui_menus/13_atlas_et_sprites.md) |
 | 13 services UI | [`../ui_menus/services/README.md`](../ui_menus/services/README.md) |
+| Fonctions runtime UI (pools, lifecycle, navigation, popups, login) | [`../ui_menus/fonctions/README.md`](../ui_menus/fonctions/README.md) |
 | Shaders (12 fiches + recettes) | [`../ui_menus/shaders/README.md`](../ui_menus/shaders/README.md) |
 
 ---

@@ -12,7 +12,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | 3 | Détail par service (backend 11) | **COMPLETED** | `reseau_et_steam/services/01..11` + §10 dépendances/entrées/contraintes |
 | 4 | Détail par service (UI 13) | **COMPLETED** | `ui_menus/services/01..13` + section dépendances/entrées/contraintes |
 | 5 | Comportement des fonctions natives (pas seulement l'adresse) | **COMPLETED** | `IA_Navigation_Collisions/fonctions/` : 00 (primitives Fixed) + 01–13 (14 systèmes + IA native), chacun avec rôle, E/S, algorithme, effets, pseudo-code, pièges, preuves. |
-| 5b | Comportement des fonctions managées `RGame` | **COMPLETED** | `RGame/fonctions/` : boot/init, FSM, pont `Simulation`, carte, réseau client, gameplay, replay, données, plateforme (désassemblage annoté). |
+| 5b | Comportement des fonctions managées (`RGame` + runtime UI) | **COMPLETED** | `RGame/fonctions/` (9 fiches) + `ui_menus/fonctions/` (3 fiches) : désassemblage annoté. |
 | 6 | Recettes pour reproduire n'importe quel shader | **COMPLETED** | `ui_menus/shaders/01..12` + checklist ; 8 familles, DXBC annoté |
 | 7 | Documentation fragmentée avec avancement | **COMPLETED** | index par domaine + `fonctions/README.md` + cette checklist |
 | 8 | Ne pas répéter les erreurs entre sessions | **COMPLETED** | `LEDGER/00..08` (contrat, journal, erreurs, preuves, points ouverts, cartographie, matrice, plan, inventaire) |

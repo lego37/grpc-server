@@ -17,6 +17,7 @@
 | Comprendre la navigation entre écrans | [03_flow_graph.md](03_flow_graph.md) |
 | Savoir quel canvas reçoit quel écran, et quels prefabs existent | [04_canvas_et_prefabs.md](04_canvas_et_prefabs.md) |
 | Comprendre le pooling, le cycle de vie et `ShowUIObject.Show` | [05_runtime.md](05_runtime.md) |
+| **Comportement méthode par méthode** (pools, lifecycle, navigation, popups, login) | [fonctions/README.md](fonctions/README.md) |
 | Comprendre les ViewModels et les liaisons Bindy | [06_viewmodels_bindy.md](06_viewmodels_bindy.md) |
 | Comprendre les shaders, les matériaux et les transitions | [shaders/README.md](shaders/README.md) |
 | Refaire un service (bootstrap, tables, pools, canvas, notifications) | [services/README.md](services/README.md) |
@@ -58,6 +59,7 @@
 |---|---|---|
 | [`shaders/`](shaders/README.md) | shaders, matériaux, composition HDRP, animations et transitions (12 fiches) | Complet |
 | [`services/`](services/README.md) | services UI : bootstrap, tables, Addressables, localisation, catalogue, pools, cycle de vie, navigation, flow graph, popups, connexion, canvas, notifications (README + 13 fiches) | Complet |
+| [`fonctions/`](fonctions/README.md) | comportement méthode par méthode : pools/prefabs, lifecycle/navigation, popups/login (3 fiches, désassemblage annoté) | Complet |
 
 ---
 
@@ -102,7 +104,6 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 **Limites de méthode** (détail dans [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md)) :
 - le contenu textuel des 24 collections non exportées (5 sont dans `_loc_ui_menus.json`, dont `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop` et `Battlepass`) ;
 - les sprites hors atlas et les matériaux non addressables ;
-- la condition exacte qui empêche `UIMenuController` d'afficher le menu quand la UI 3D est active ;
 - le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
 - les cinq dialogues catalogués mais jamais ouverts (`38`, `43`, `44`, `45`, `75`) : **non utilisés en retail** ; aucun déclencheur sérialisé ni code identifié (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.2).
 
@@ -119,4 +120,4 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 - `E:\Battle Aces (Beta)\work\serveur\analysis\`
 - `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\StreamingAssets\aa\catalog.json`
 
-Dernière mise à jour : 2026-11-01.
+Dernière mise à jour : 2026-11-05.

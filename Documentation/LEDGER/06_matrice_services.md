@@ -48,6 +48,8 @@ Contrats générés exhaustifs : [`reseau_et_steam/rgame_generated/annexes/`](..
 | Canvas / rendu | [`…/12_canvas_et_rendu.md`](../ui_menus/services/12_canvas_et_rendu.md) | complet |
 | Notifications / postgame | [`…/13_notifications_et_postgame.md`](../ui_menus/services/13_notifications_et_postgame.md) | complet |
 
+**Fonctions runtime UI** (méthode par méthode) : [`ui_menus/fonctions/README.md`](../ui_menus/fonctions/README.md) — pools/prefabs, lifecycle/navigation, popups/login.
+
 ---
 
 ## 3. Shaders (12 fiches + recettes)
