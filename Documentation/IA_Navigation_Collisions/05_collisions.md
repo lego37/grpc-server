@@ -326,9 +326,14 @@ capsule, de polygone convexe ou d'OBB dans les noms : la collision retail est
 
 Rappel de [04_pathfinding.md](04_pathfinding.md) §6.3 : `UnitDefinition.UnitRadius`
 et `EntityConfig.UnitRadius` sont des données d'authoring ; `FootprintComponent`
-est la valeur runtime utilisée par la physique. Elles sont initialisées ensemble
-mais **jamais resynchronisées**. Un modificateur de taille doit mettre à jour le
+est une valeur runtime distincte. Elles sont initialisées ensemble mais
+**jamais resynchronisées**. Un modificateur de taille doit mettre à jour le
 footprint explicitement.
+
+Nuance prouvée : le **test de densité** (`0x18016DF80`) utilise le rayon de la
+config (`UnitRadius`, champ `+0x18`), pas `FootprintComponent`. Le champ
+`FootprintComponent+0x00` sert de rayon/offset dans d'autres tests
+(`0x1801580C0`). Les deux valeurs ne sont donc pas interchangeables.
 
 ---
 

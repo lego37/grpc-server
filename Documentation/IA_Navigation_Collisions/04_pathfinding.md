@@ -146,9 +146,13 @@ Le type natif `MapData` et le builder sont prouvés par les RTTI de lambdas :
 .?AV<lambda_6>@?1??UpdateMapFrame@MapFrameBuilder@Uncapped@@QEAAXXZ@X_KPEAUEdgeData@Flatbuffers@4@@std@@
 ```
 
-Lecture : `UpdateMapFrame()` remplit, dans cet ordre, des tableaux de
-`CellShape`, d'entiers, de `ConvexCorner` et d'`EdgeData`. C'est **la preuve**
-que le `MapFrame` est dérivé de la grille, et non l'inverse.
+Lecture : les six lambdas sont des **visiteurs de sérialisation** ;
+`MapFrameBuilder::UpdateMapFrame()` lit le `MapData` **natif** et écrit le
+flatbuffer `MapFrame` (dans l'ordre : `CellShape`, entiers, `ConvexCorner`,
+`EdgeData`). C'est **la preuve** que le `MapFrame` est dérivé de la grille, et
+non l'inverse. Le chemin **inverse** (grille `.cells.bytes` / `.height.bytes` →
+`MapData` natif, avec conversion angle → normale) est le **loader**, non
+localisé ici ; cf. §3.4 pour l'export `ConvexCorner`.
 
 ### 2.6 API runtime
 
