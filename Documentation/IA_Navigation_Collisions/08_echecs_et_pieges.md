@@ -236,6 +236,12 @@ donnait 12 candidats dans `fuzzylogicai.dll` et 25 dans `aiprogram.dll`, mais
 tous se sont révélés être des constructeurs de tables de hachage ou du code de
 sérialisation, pas un calcul d'appartenance.
 
+Une passe complémentaire par **décompilation** de `SystemFuzzyInput::Step`
+(`0x18007EED0`, corps `0x18007EEE0` dans `aiprogram.dll`) ne montre aucun appel
+à une fonction `CalculatePertinence` : le calcul est **inliné** dans le Step, au
+milieu de l'évaluation des règles. La formule reste donc non isolée sous forme
+de fonction ; il faudrait suivre le flot de données des `Fixed` dans le Step.
+
 ### 4.10 `allrtti.py` : offset de fichier au lieu de RVA
 
 | | |

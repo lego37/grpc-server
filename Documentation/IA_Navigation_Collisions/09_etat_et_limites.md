@@ -131,7 +131,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
 | ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
 | Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
-| Formule de `CalculatePertinence` | corps non localisé dans les 3 DLL | instrumenter `SystemFuzzyInput` |
+| Formule de `CalculatePertinence` | corps non localisé ; calcul **inliné** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) | suivre le flot `Fixed` dans le Step ou instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
 | Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
 | `EdgeAirSpace` sémantique exacte | seul le nom | comparer plusieurs cartes custom |

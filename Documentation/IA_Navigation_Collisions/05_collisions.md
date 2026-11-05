@@ -391,7 +391,7 @@ La décompilation de `0x18016EE20` établit la **sémantique complète** des cin
   `fmath::Fixed` de `PositionComponent(other)` (élément de `0x48` o, `[0]/[1]/[2]`
   = X/Y/Z), auxquels s'ajoute `VelocityComponent(other) * dt` si `b0 == 0` **et**
   `b1 == 0` (`VelocityComponent` a un élément de `0x90` o). `dt` est le premier
-  qword du payload de tâche (`param_1[3]`, **inféré** comme pas de temps).
+  qword de la structure pointée par `param_1[3]` (**inféré** comme pas de temps).
 - `v3` = **rayon de collision de `other`** : champ `+0x18` d'une entrée de
   `0x210` o indexée par l'entité (`0x18029CD90` puis `0x18029FC50`), homologue
   de `UnitRadius` (cf. `../HDRP/04_unites_et_donnees.md` §1).
