@@ -126,6 +126,24 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-05 — Revalidation build #25 et renvois de documentation (session 6)
+- Revalidation du client Unity : `E:\BattleAcesPlayer` est bien le build #25
+  (`BattleAces_Data/globalgamemanagers` du 31/10/2026 22:04, `7 635 600 574`
+  octets). Menu, navigateur (99 replays, `VOIR AVEC D'AUTRES` grisé) et
+  `VOIR EN SOLO` rejoués à 1600x900 `fr` : aucune régression
+  (`E:\BattleAces_verify5_menu.png`, `_verify5_browser.png`,
+  `_verify5b_solo.png`). Carte alignée en Y uniquement : QG lan bleu en bas à
+  droite, QG rouge en haut à gauche.
+- Correction : trois commentaires de code renvoyaient vers
+  `work/unity/replay/ECHECS_FR.md` et `work/unity/replay/ALIGNEMENT_CARTE_FR.md`,
+  dossier inexistant. Renvois recâblés vers `work/unity/REPLAY_FR.md` et
+  `work/unity/ECHECS_FR.md`.
+- Outil : le premier clic après lancement peut être décalé ; lire
+  `[ClickDebug] clic ecran=(...) -> HIT|MISS ... ecart=(dx,dy)` avant de
+  conclure qu'un bouton ne répond pas (`work/unity/ECHECS_FR.md`).
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

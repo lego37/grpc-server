@@ -324,3 +324,19 @@ les cartes PlayMain `2v2` / `1v1`.
   revient au menu (`E:\BattleAces_p25_f8.png`).
 - `ClickDebug` valide sur ce build : `HIT`, `INACTIF`, `MISS` avec et sans UI
   au-dessus, `BLOQUE` ; details et coordonnees dans `UI_REELLE_FR.md`.
+
+## Revalidation 2026-11-05 (build #25, meme binaire)
+
+- Le player installe dans `E:\BattleAcesPlayer` est bien le build #25 :
+  `BattleAces_Data/globalgamemanagers` date du 31/10/2026 22:04, taille
+  `7 635 600 574` octets.
+- Relance a 1600x900, `fr` : menu `E:\BattleAces_verify5_menu.png` (fond
+  retail, cartes `1vAI` / `2v2` / `1v1`, colonnes gauche et droite),
+  navigateur `E:\BattleAces_verify5_browser.png` (99 rediffusions, apercu
+  anime, decks, `VOIR AVEC D'AUTRES` grise), `VOIR EN SOLO`
+  `E:\BattleAces_verify5b_solo.png` (lecture `00:12 / 00:41`, QG local bleu en
+  bas a droite, QG ennemi rouge en haut a gauche, trou central non retourne).
+  Aucune regression depuis la premiere validation #25.
+- Script de revalidation : `work/BattleAces_verify5.ps1` (menu + navigateur +
+  solo, un seul passage). Voir aussi la note de calibration du clic dans
+  `ECHECS_FR.md`.

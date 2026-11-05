@@ -103,6 +103,14 @@ donne la cause retenue et le fichier corrige ; les captures et logs restent sur
 
 - **Fenetre non focalisee** : les clics synthetiques echouent sans
   `SetForegroundWindow`. `BattleAces_click.ps1` le fait avant chaque clic.
+- **Correspondance clic/curseur variable au premier clic** : sur ce poste, le
+  premier clic apres le lancement peut atterrir decale (observe `(-75,+26)`
+  puis `(0,+1)` sur le clic suivant). Ne jamais conclure qu'un bouton ne
+  repond pas sans lire le journal `[ClickDebug] clic ecran=(...) ... -> HIT|
+  MISS|INACTIF|BLOQUE ... ecart=(dx,dy)`. Exemple : `VOIR EN SOLO` reste un
+  `HIT` avec `ecart=(74,22)` car le bouton fait 250 px de large ; un clic
+  « manque » surtout quand `dessus=` designe le panneau parent
+  (`ActionBar`) au lieu du bouton (`ActionBar/SoloButton`).
 - **Double ecran** : les coordonnees ecran absolues dependent du moniteur.
   Utiliser `-space client` (origine haut-gauche de la zone cliente) pour des
   tests reproductibles.

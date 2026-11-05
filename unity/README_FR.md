@@ -71,9 +71,15 @@ Scripts dans `E:\Battle Aces (Beta)\work` :
 - `BattleAces_locales.ps1 -processId` : ouvre OPTIONS > LANGUE et selectionne
   les 16 locales au clavier, une capture par locale ;
 - `BattleAces_screens.ps1 -processId` : ouvre les 8 ecrans secondaires depuis
-  le menu, capture chacun et revient au menu.
+  le menu, capture chacun et revient au menu ;
+- `BattleAces_verify5.ps1` : revalidation du build #25 en un passage (menu,
+  navigateur, `VOIR EN SOLO`), relance le player et capture trois PNG ;
+- `BattleAces_sweep23.ps1` (archive) : balayage des 16 locales sur le build
+  #23, conserve pour reference.
 
 Les captures et logs restent sur `E:` et ne sont pas versionnes.
+Toujours lire `[ClickDebug] clic ecran=... -> HIT|MISS` dans le log du player
+avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
 
 ## Etat actuel
 
@@ -92,7 +98,10 @@ Les captures et logs restent sur `E:` et ne sont pas versionnes.
   JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
 - Player **build #25** valide : 13 ecrans, 16 locales, navigateur et lecture
   solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 600 574` octets.
-  Menu capture dans `E:\BattleAces_p25_menu.png`.
+  Menu capture dans `E:\BattleAces_p25_menu.png`. **Revalide le 2026-11-05**
+  (menu, navigateur, `VOIR EN SOLO`) : captures
+  `E:\BattleAces_verify5_menu.png`, `_verify5_browser.png`,
+  `_verify5b_solo.png`, aucune regression.
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,
