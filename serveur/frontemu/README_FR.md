@@ -1587,7 +1587,11 @@ Remarques :
 - le mode `RGameReplayFileState` (`ReplayFiles`) n'est pas utilisé : impossible
   de remplir un `string[]` sans passer par Frida, alors que le dossier suffit.
 
-## Points ouverts (à itérer)
+## Limites (registre : ../../Documentation/LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../../Documentation/LEDGER/04_points_ouverts.md).
+
+
 
 - **Animations / atterrissage** : ⚠️ mesuré le 21/10 — le QG **ne se pose
   jamais** sur la 1ʳᵉ partie d'une session, quel que soit `--start-delay-ms`
