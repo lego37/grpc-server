@@ -145,3 +145,21 @@ effets, pseudo-code de réimplémentation, pièges, preuves).
 [`04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md) et
 [`05_collisions.md`](../IA_Navigation_Collisions/05_collisions.md) (algorithmes,
 graines, layouts, événements).
+
+---
+
+## 9. Fonctions managées `RGame`
+
+Comportement méthode par méthode : [`RGame/fonctions/README.md`](../RGame/fonctions/README.md).
+
+| Fiche | Sous-système | État |
+|---|---|---|
+| `01_boot_et_init.md` | boot, `RGameSingleton.Init`, `ServiceManager` | **complet** |
+| `02_fsm_etats.md` | 14 états FSM | **complet** |
+| `03_pont_simulation.md` | `Simulation`, thread, frames | **complet** |
+| `04_carte.md` | `MapManager`, `Map` | **complet** |
+| `05_reseau_client.md` | front/game integration | **complet** |
+| `06_gameplay.md` | 30 systèmes, unités, FOW, sélection, IA | **complet** |
+| `07_replay.md` | `Replay`, smoke tests | **complet** |
+| `08_donnees_et_progression.md` | `StaticGameData`, tables | **complet** |
+| `09_plateforme.md` | Steam, audio, télémétrie | **complet** |

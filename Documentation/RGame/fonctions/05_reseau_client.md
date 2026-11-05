@@ -78,7 +78,7 @@ NewGrpcConnection(client):
 | `UpdateMatchmakingStatus` | `0x3E35CD0` | état file. |
 | `GetConfigFileLocation` | `0x3E36430` | chemin TOML. |
 | `BuildFrontAddressFromAPI` | `0x3E36530` | repli `front-live...`. |
-| `ShouldDeleteProfileBeforeLogin` | `0x2AF4420`? | flag de profil. |
+| `ShouldDeleteProfileBeforeLogin` | `0x6D5BA0` | flag de profil. |
 | `CommandSetPlayerName` / `CommandReconnectToService` | `0x3E34840` / `0x3E34A00` | commandes terminal. |
 
 ---

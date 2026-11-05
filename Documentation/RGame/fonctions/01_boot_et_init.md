@@ -52,7 +52,7 @@ Aucune logique de jeu.
 
 ### 3.2 `RGameInit.Start` (RVA `0x3DFCC50`)
 
-`Start` **ne fait pas le travail** : c'est un `IEnumerator<float]` (coroutine
+`Start` **ne fait pas le travail** : c'est un `IEnumerator<float>` (coroutine
 `RGameInit+<Start>d__20`). Le corps réel est
 `RGameInit+<Start>d__20.MoveNext` (RVA `0x3DFE460`), qui :
 
@@ -273,7 +273,7 @@ void Boot(GameMode mode) {
 |---|---|
 | Ordre d'init | décompilation annotée `0x3DE6B00` (`il2cpp_disasm.py`) |
 | Noms des cibles | `names_index.tsv` (RVA → signature) |
-| `RGameInit.Start` coroutine | `IEnumerator<float]`, `RGameInit+<Start>d__20.MoveNext` `0x3DFE460` |
+| `RGameInit.Start` coroutine | `IEnumerator<float>`, `RGameInit+<Start>d__20.MoveNext` `0x3DFE460` |
 | `ServiceManager.Init` | `0x3E57470` |
 
 ```powershell

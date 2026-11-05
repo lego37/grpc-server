@@ -196,7 +196,6 @@ Convertissent la visibilité en textures (écran + minimap).
 
 | Méthode | RVA | Comportement |
 |---|---:|---|
-| `Init(CadenceManager, SignalRouter, ServiceManager, UnitManager, MapManager, ClientGlobalConfigDefinition, CameraController, IGameSettingController)` | `0x3E63BF0`? | non — voir `Simulation.Init` ; le vrai `CameraController.Init` est appelé en ligne. |
 | `ProcessUpdate()` | `0x3E9F020` | met à jour la caméra (position, zoom) selon les entrées et les indices de custom passes. |
 | `OnApplicationFocus(bool)` | `0x3E9F070` | suspend/reprend. |
 
