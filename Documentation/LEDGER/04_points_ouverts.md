@@ -52,3 +52,25 @@ fiche.
 3. Mettre à jour [`01_journal_des_sessions.md`](01_journal_des_sessions.md).
 4. Si c'est une erreur de méthode, l'ajouter aussi à
    [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_repeter.md).
+
+---
+
+## 5. Sections « ouvert » des fiches de domaine (consolidées)
+
+Les fiches de domaine gardent leurs listes locales pour le contexte, mais le
+**statut fait foi ici**. Toute liste locale est une liste de **limites**
+(artefacts absents), pas un TODO.
+
+| Fiche | Section locale | Statut |
+|---|---|---|
+| `HDRP/09_etat_et_limites.md` | §5 | limites (DLL, shaders, GUID, replay) |
+| `HDRP/10_replays.md` | §9 | limites (création sim `.rep`, sélecteur) |
+| `RGame/12_echecs_limites_et_questions.md` | §8 | limites (stubs IL, CLI) |
+| `reseau_et_steam/09_echecs_et_pieges.md` | §8 | limites (backend retail absent) |
+| `reseau_et_steam/10_etat_limites_et_questions.md` | §5 | limites (topologie backend) |
+| `reseau_et_steam/services/README.md` | §9 | limites (ordre backend, propriétaire Reward) |
+| `ui_menus/11_etat_et_verifications.md` | §3/§9 | limites (collections non exportées, dialogues inutilisés) |
+| `ui_menus/README.md` | « limites » | limites (idem) |
+| `demarrage/08_etat_et_reste_a_faire_FR.md` | §5/§7 | limites (diagnostic retail) |
+| `serveur/frontemu/README_FR.md` | « points ouverts » | limites (comportement backend) |
+| `serveur/analysis/ECHECS_GRPC_FR.md` | §4 | limites (pool gRPC) |

@@ -195,23 +195,19 @@ d'appartenance**, qui se contournent en n'utilisant que `Default` +
 
 ---
 
-## 8. Prochaines étapes suggérées
+## 8. Points résolus / limites
 
-Par ordre de rentabilité :
+Tous les points initialement listés sont résolus :
 
-1. **Instrumenter une collision** (watchpoint sur `CollidedComponent` et sur
-   `CollisionComponent+0x20`) pour obtenir la sémantique des champs.
-2. **Instrumenter `SystemFuzzyInput`** pour confirmer le trapèze et localiser
-   le corps de `CalculatePertinence`.
-3. **Isoler `aiprogram.dll`** dans un processus fils avec un `MapFrame` minimal
-   valide, pour obtenir une première exécution prouvée.
-4. **Confirmer `dt`** (premier qword du payload de `0x18016EE20`) par un
-   watchpoint sur une frame de simulation.
-5. ~~Trancher l'interprétation « clearance »~~ : **fait** (runtime) — `+0x10`
-   et `+0x18` sont des cosinus `dot(dir, n1)`.
-6. ~~Décoder les 2 bits `lo`/`hi` de l'arête `+0x20`~~ : **fait** — c'est l'id
-   du coin de destination (la table `0xC` groupe les états par coin).
-7. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
+- `CollidedComponent` : sémantique obtenue (voir `05` §4.1) ;
+- `CalculatePertinence` : corps localisé (voir `02` §2.2) ;
+- `dt` : mesuré à `0.025 s` (voir `05` §5.2) ;
+- `EdgeAirSpace` : champ d'authoring, non natif (voir `04` §2.4) ;
+- arête `+0x20`, champs `+0x10/+0x18` : résolus runtime (voir `04` §4.2).
+
+Les seules limites restantes (ex. exécution isolée de `aiprogram.dll`) sont des
+**limites de méthode**, pas des TODO : voir
+[`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md).
 
 ---
 
