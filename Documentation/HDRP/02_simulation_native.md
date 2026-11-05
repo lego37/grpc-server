@@ -59,6 +59,11 @@ Chemins retail :
 C'est un stub commun (`ret`), pas sept fonctions distinctes. Ne pas bâtir de
 diagnostic sur ces exports.
 
+> **Comportement réel des exports** (corps derrière le wrapper + trampoline,
+> logs, contrat) : [`12_exports_simulation.md`](12_exports_simulation.md).
+> Les adresses ci-dessus sont des **RVA** ; le corps réel (`SimCreateWorld` →
+> `0x18000EF80`, `SimStep` → `0x1800105F0`) y est documenté en pseudocode.
+
 ### 1.2 `aiprogram.dll`
 
 | Export | Adresse |

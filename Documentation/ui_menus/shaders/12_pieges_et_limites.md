@@ -48,6 +48,7 @@ Chaque ligne est une valeur qui a été écrite fausse dans une version précéd
 | 16 | `Ease 15` dans les tableaux d'animations | `OutQuint` | `OutQuart` | IL | 1 161 canaux mal nommés |
 | 17 | TMP bold 2022 | `texcoord0.w` (source U6) | `texcoord1.y` / `v4.y` | DXBC 2022 | bold et échelle faux |
 | 18 | `UIAnimator` / `UIContainer` | types interchangeables | l'un anime, l'autre ouvre/ferme | IL de `UIContainer.Show()` | transitions cherchées au mauvais endroit |
+| 19 | Formule `Spring` | `1 - exp(-6t)·cos(10t)` (approximation) | `(sin((2.5·t³+0.2)·π·t)·(1-t)^2.2 + t)·(1.2·(1-t)+1)` | désassemblage `SpringEasing.Calculate` `0x180934510` (`powf` + `sinf`) | ressort visuellement faux |
 
 > **Leçon** : une valeur de matériau n'est jamais une preuve d'état de rendu. L'état vient de `m_ParsedForm` ; la valeur vient de `m_SavedProperties` ; l'algorithme vient du DXBC. Les trois doivent concorder.
 

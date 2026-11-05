@@ -110,7 +110,7 @@ python -u _ui_animation_inventory.py   # 5 s
 | `09_materiaux_et_valeurs.md` | Complet | 124 assets, 31 référencés, valeurs SSU par module actif, 49 portraits, index TMP |
 | `10_recettes_hlsl_et_shadergraph.md` | Complet | squelette HLSL, assemblages, `BlurCustomPass`, protocole de validation |
 | `11_animations_et_transitions.md` | Complet | 3 043 `UIAnimator`, 3 383 canaux ; cycle de vie IL, enums, presets `MainMenu`/`LoadingScreen`, recette C# |
-| `12_pieges_et_limites.md` | Complet | 18 corrections, 5 erreurs de méthode, 12 approches abandonnées, 13 limites |
+| `12_pieges_et_limites.md` | Complet | 18 corrections, 5 erreurs de méthode, 12 approches abandonnées, 13 limites (dont `Spring` résolue) |
 
 Dernière mise à jour : 2026-11-01.
 
