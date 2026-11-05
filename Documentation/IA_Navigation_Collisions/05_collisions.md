@@ -278,6 +278,7 @@ métier de `b/c/d` reste **inconnu**.
 
 | Offset | Contenu | Niveau |
 |---:|---|---|
+| `+0x18` | `u32` remis à `0` lors d'une collision | **prouvé** (écriture `0x18016EE20`) |
 | `+0x1C` | `u32` état (`0xFFFFFFFF` ou `0`) | **prouvé** (écriture `0x18016EE20`) |
 | `+0x20` | `u8` drapeau « collisionné » | **prouvé** (lecture/écriture) |
 | `+0x21` | `u8` second drapeau | **prouvé** (écriture) |

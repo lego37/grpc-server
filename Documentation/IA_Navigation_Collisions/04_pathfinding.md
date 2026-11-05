@@ -28,7 +28,8 @@ un A\* (coût, heuristique euclidienne, tas min, ensemble fermé) exécuté sur 
 graphe de coins préconstruit (§4). Le binaire ne contient aucun symbole
 `A*`/`Dijkstra`/`NavMesh` : la preuve vient du code, pas des noms. Restent
 **inférés** la sémantique exacte des seuils d'arête et la conversion
-angle → normale. L'indexation est un simple tableau trié par état source
+**inverse** flatbuffer → runtime (l'export native → flatbuffer est localisé en
+`0x180017470`). L'indexation est un simple tableau trié par état source
 (§4.2), pas un index spatial de chunks.
 
 ---
@@ -394,10 +395,16 @@ stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **inféré** 
 `fmath::Fixed` fait 8 octets (Q32.32) ; un `Vec2` en fait donc 16, et les
 trois vecteurs remplissent exactement `0x30`.
 
-Le flatbuffer ne stocke que deux **angles** (`DualWedge.FromNormalAngle`,
-`ToNormalAngle`) ; le runtime ne conserve que les deux **normales**
-correspondantes. La conversion angle → normale n'a pas été localisée, mais
-son résultat est certain : le wedge est l'intersection de deux **demi-plans**.
+Le flatbuffer stocke deux scalaires (`DualWedge.FromNormalAngle`,
+`ToNormalAngle`) ; le runtime conserve deux **normales**. La conversion
+**native → flatbuffer** est localisée en `0x180017470` (lambda_4 de
+`MapFrameBuilder::UpdateMapFrame`) : elle lit les six `Fixed` du nœud et écrit
+quatre `float` `{Apex.x, Apex.y, n1.y, n2.y}` via `0x180015610`
+(`Fixed → float`, multiplication par `2^-32`). Les composantes **X** des
+normales ne sont **pas** exportées : le flatbuffer ne transporte donc que leur
+composante **Y** (le sinus de l'angle), pas la normale complète. La conversion
+**inverse** (flatbuffer → runtime) n'est pas dans cette lambda ; elle reste à
+localiser, probablement dans le loader de carte.
 
 Preuve du sens de lecture : `0x18013F500` calcule `(P_B − P_A)·N` et teste le
 signe avec `0x180014660` (`setg`), c'est-à-dire « du bon côté de la normale ».
@@ -511,7 +518,10 @@ qu'à construire le graphe et à répondre aux raycasts.
   (copié depuis `nœud+0x24`) et `+0x25` (le masque `0x18` conditionne la
   decrease-key) ;
 - le rôle exact des deux booléens de `0x18013F500` ;
-- la conversion angle → normale lors de la construction de `MapData` ;
+- la conversion **inverse** flatbuffer → runtime : l'export native → flatbuffer
+  est localisé (`0x180017470`, `{x, y, n1.y, n2.y}`), mais le chemin qui
+  reconstruit les deux normales complètes depuis ces deux scalaires reste à
+  trouver (loader de carte) ;
 - l'usage de `MinObstacleWidthInv` (élagage ou normalisation) ;
 - la projection de start/goal hors cellule ouverte : la fonction
   `ClosestContainedPositionTo` existe côté managé, mais son appel dans le

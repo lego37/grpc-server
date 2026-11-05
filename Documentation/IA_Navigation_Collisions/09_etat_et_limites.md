@@ -25,7 +25,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Pipeline carte → `MapFrame` | **prouvé** | — |
 | `CellShape` (masque 4 bits) | **prouvé** | — |
 | Algorithmes de pathfinding | **prouvé** : A\* sur graphe de coins (`0x180136F60`) | sémantique des seuils d'arête |
-| Graphe de navigation runtime (nœud `0x30`, arête `0x28`, table nœud → états `0xC`) | **prouvé** | conversion angle → normale |
+| Graphe de navigation runtime (nœud `0x30`, arête `0x28`, table nœud → états `0xC`) | **prouvé** | conversion inverse flatbuffer → runtime |
 | Collisions (3 tâches) | **prouvé** | sémantique des champs |
 | Layouts `CollidedComponent` (`0x10`) / `CollisionComponent` (`0x38`) | **prouvé** | sens des champs |
 | Flux de commandes IA → sim | **prouvé** | contenu des événements |
@@ -128,7 +128,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Sémantique des cinq `Fixed` du `Contact` (événement ancré) | **prouvée** : `pos[3]` = position prédite de `other`, `radius` = rayon de `other`, `depth` = `r_self + r_other - distance(X/Z)` ; seul `dt` reste inféré | watchpoint sur `0x180159F80` pour confirmer `dt` |
 | Rôle du second graphe soumis par `0x180175890` (avant `0x180175040`) | non identifié | trace d'exécution ; n'affecte pas le routage des événements |
 | ~~Type indexé par `0x87D08F8F`~~ | **résolu** : `ClassPool<std::vector<Entity>>` (pool de vecteurs d'entités, non composant ; voir [04_pathfinding.md](04_pathfinding.md) §6.2) | — |
-| Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
+| Conversion **inverse** flatbuffer → runtime du wedge | l'export native → flatbuffer est localisé (`0x180017470`, `{x, y, n1.y, n2.y}`) ; le retour aux deux normales complètes reste à trouver | décompiler le loader de carte (`MapFrameBuilder` / entrée `SimUpdateMapFrame`) |
 | ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
 | Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé ; calcul **inliné** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) | suivre le flot `Fixed` dans le Step ou instrumenter `SystemFuzzyInput` |
