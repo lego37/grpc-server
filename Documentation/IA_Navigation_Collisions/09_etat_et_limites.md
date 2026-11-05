@@ -125,7 +125,8 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 
 | Sujet | Pourquoi | Comment le résoudre |
 |---|---|---|
-| Sémantique des champs de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`) et `CollidedComponent` | `CollisionComponent+0x00..0x17` : **aucun lecteur/écrivain observé** (réserve, initialisée) ; `CollidedComponent.a` = index de tâche, `b` = côté de paire, `c` = 1, `d` = valeur partagée décroissante (rôles mesurés, nommage non confirmé) | watchpoints |
+| Sémantique des champs de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`) | `CollisionComponent+0x00..0x17` : **aucun lecteur/écrivain observé** (réserve, initialisée) | watchpoints |
+| ~~`CollidedComponent.a/b/c/d`~~ | **résolu** : `a` = index de tâche, `b` = index du tableau de contacts (inféré), `c` = **nombre de contacts** (`+=1`), `d` = **profondeur accumulée** (`+=`), cf. [05_collisions.md](05_collisions.md) §4.1 | — |
 | ~~Champs de `FootprintComponent`~~ | **résolu** : `+0x00` rayon `Fixed`, `+0x10..+0x1C` = carré `±⌊(rayon+0.25)·4+1⌋`, `+0x20` échelle `= 4` (**dérivés du rayon**) ; `+0x08` et `+0x24..+0x2F` = **résidus** jamais écrits — cf. [05_collisions.md](05_collisions.md) §4.1 | — |
 | Sémantique des cinq `Fixed` du `Contact` (événement ancré) | **prouvée** : `pos[3]` = position prédite de `other`, `radius` = rayon de `other`, `depth` = `r_self + r_other - distance(X/Z)` ; `dt` de prédiction = **`0.025 s`** (Fixed `0x06666666`, mesuré runtime) | relation exacte au tick managé (demi-tick ?) |
 | Rôle du « second graphe » soumis par `SystemCollision::Step` | **précisé** : c'est le **graphe de tâches** (taskflow `[rbx+0x48]`, soumis par `0x180291B10`, attendu par `0x180291C00`), distinct du graphe du corps `0x180174180` ; ni un graphe de pathfinding ni une donnée de collision, le détail des tâches reste non nommé | trace d'exécution |

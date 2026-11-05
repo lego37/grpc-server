@@ -270,17 +270,23 @@ et `0x18016C5A0` (met tout à zéro). Le storage est créé **paresseusement** p
 (`registry.valid`).
 
 Le premier `u16` (`a`) est l'**index de la tâche/worker** (`iVar16` dans
-`0x180174180`). `b` et `c` sont deux `u16` lus dans un enregistrement de
-contact de **`0x18` octets** (octets `+8` et `+0xA`) et `d` un `qword` lu à
-`+0x10`. En l'absence de contact, `0x18016C5A0` pose `a = iVar16`, `b = 0xFFFF`
-et zéro ailleurs. Le sens métier de `b/c/d` reste **inconnu** (résumé par
-entité, parallèle à la table de contacts).
+`0x180174180`). `b`, `c` et `d` proviennent d'un **résumé de collisions par
+entité** de `0x18` octets, construit par la tâche `0x18016EE20` dans un vecteur
+(stride `0x18`) :
 
-**Relevé runtime** (`0x16C4F0`, 24 appels sur une partie) : `a = 0` (index de
-tâche), `b ∈ {0,1}` (distingue les deux entités d'une paire), `c = 1`, et `d`
-est une valeur 64 bits **partagée par les deux entités d'une paire**,
-décroissant d'environ `×0.40` à chaque tick (cohérent avec une
-profondeur/impulsion résiduelle, non confirmé).
+| Champ record | Offset | Sens | Niveau |
+|---|---:|---|---|
+| `entity` | `+0x00` | clé entité | prouvé |
+| `b` | `+0x08` (`u16`) | index/compteur du tableau de contacts (stride `0x30`) à la création du résumé | inféré |
+| `c` | `+0x0A` (`u16`) | **nombre de contacts** de l'entité (`+= 1` par contact, `0x18016EE20`) | **prouvé** |
+| `d` | `+0x10` (`Fixed`) | **profondeur de pénétration accumulée** (`+=` via `0x180014890`) | **prouvé** |
+
+En l'absence de contact, `0x18016C5A0` pose `a = iVar16`, `b = 0xFFFF` et zéro
+ailleurs.
+
+**Relevé runtime** (`0x16C4F0`) : `a = 0`, `b ∈ {0,1}`, `c = 1` (un contact par
+entité), `d` = profondeur **égale pour les deux entités d'une paire** et
+décroissant d'environ `×0.40`/tick (les unités se séparent).
 
 **`CollisionComponent` — `0x38` octets**
 
