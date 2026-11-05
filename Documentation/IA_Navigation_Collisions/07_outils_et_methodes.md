@@ -137,6 +137,30 @@ Toujours confronter les bornes au `.pdata` (`pdfunc.py`) : Ghidra peut fusionner
 des plages contiguës, et inversement `.pdata` peut découper **une seule**
 fonction logique (cas de `0x1801710A0` / `0x180171260` / `0x180172594`).
 
+### 2.3 Vérification runtime (Frida)
+
+Les grandeurs du graphe (longueur d'arête, cosinus des normales, drapeaux) se
+vérifient en attachant Frida au client **en partie**. L'agent archivé
+`outils/frida_graph_dump.js` se pose sur trois points de `Simulation.dll` :
+
+| RVA | Fonction |
+|---|---|
+| `0x1354D0` | relaxation A\* — dump du tableau d'arêtes et des états |
+| `0x13CFD0` | initialisation d'état |
+| `0x13D1C0` | constructeur du graphe |
+
+Au premier calcul A\*, il émet via `send()` : `E` (arêtes
+`src,dst,cost,thr,val,flags`), `N` (nœuds `x,y,n1x,n1y,n2x,n2y`), des
+histogrammes et des instantanés d'états. Résultat sur une carte retail :
+**786 nœuds, 5106 arêtes** ; `+0x08` = longueur, `+0x10`/`+0x18` = cosinus,
+`+0x20` = 4 bits de table.
+
+Chargement : le pilote du dépôt (`serveur/frontemu/ba_trace_asm.mjs`) accepte
+`ASM_AGENT=<agent>`, `ASM_CONFIG` (JSON vide) et `ASM_PID` (pid du client).
+Lancer le client avec le front emulator, puis **donner un ordre de déplacement**
+pour déclencher le dump. L'agent lit par indirection : `param_1[0]` = pointeur
+de pointeur vers le tableau d'états, `param_2` = `{begin, end}` des arêtes.
+
 ---
 
 ## 3. Retrouver le corps d'une tâche (`std::function`)

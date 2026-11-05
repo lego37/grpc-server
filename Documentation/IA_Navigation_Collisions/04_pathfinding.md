@@ -423,10 +423,16 @@ de raycast dans cette fonction.
 |---:|---|---|---|
 | `+0x00` | `u32` | état source (clé du tri) | prouvé (`equal_range`) |
 | `+0x04` | `u32` | état destination | prouvé (recherche de l'état) |
-| `+0x08` | `Fixed` | coût de l'arête | prouvé (relaxation) |
-| `+0x10` | `Fixed` | seuil minimal exigé de l'état courant | prouvé (test) |
-| `+0x18` | `Fixed` | valeur transportée vers l'état successeur | prouvé (copie) |
-| `+0x20` | `u32` | drapeaux | prouvé (présence) |
+| `+0x08` | `Fixed` | **longueur** : distance entre les apex source et destination | **prouvé runtime** (5106/5106) |
+| `+0x10` | `Fixed` | **`dot(dir, n1(src))`** (`dir` = direction unitaire src→dst) | **prouvé runtime** (5106/5106) |
+| `+0x18` | `Fixed` | **`dot(dir, n1(dst))`** | **prouvé runtime** (5106/5106) |
+| `+0x20` | `u32` | valeur 4 bits issue de la table de construction (deux champs de 2 bits `lo`/`hi`) | **prouvé runtime** ; **jamais lue par l'A\*** |
+| `+0x24` | `u32` | non écrit par l'insert (padding résiduel) | **prouvé runtime** (constante `0x01B9`) |
+
+Mesures **runtime** (Frida, carte retail) : **786 nœuds** et **5106 arêtes**
+pour la carte testée. Chaque nœud porte deux normales **unitaires** quantifiées
+sur les 8 octants (`0/45/90/…/315°`) et `n2 = n1 + 45°` (784/786 nœuds).
+L'arête est toujours à 90–135° de `n1(src)` et de `n1(dst)`.
 
 Le champ `+0x10` n'est pas un simple filtre par arête : il est comparé au
 champ `+0x18` de l'**état courant**. Si `état+0x18 < seuil`, `0x1801354D0`
@@ -435,9 +441,11 @@ champ `+0x18` de l'**état courant**. Si `état+0x18 < seuil`, `0x1801354D0`
 successeur `+0x18`. Les arêtes d'une plage (même source) sont **probablement**
 triées par seuil décroissant : c'est la condition de sûreté du `return`.
 
-L'interprétation « clearance » (`+0x10` = largeur minimale requise, `+0x18` =
-largeur disponible après le passage) est **inférée** ; le mécanisme de
-propagation, lui, est prouvé.
+L'interprétation géométrique est maintenant **prouvée** : `+0x10` et `+0x18`
+sont des **cosinus** (`dot(dir, n1)`). La contrainte
+`état+0x18 < arête+0x10` est donc une **continuité angulaire de wedge** le long
+du chemin (le cosinus entrant doit rester ≥ le cosinus sortant), et **non** une
+clearance. L'ancienne hypothèse « clearance » est **abandonnée**.
 
 **Index d'adjacence** : le tableau d'arêtes est trié par `+0x00` (état
 source). `0x18013C780` est un `equal_range` (lower_bound + upper_bound) sur ce
@@ -514,11 +522,12 @@ qu'à construire le graphe et à répondre aux raycasts.
 - ~~la formule de la clé d'index de chunks~~ : **résolu** — il n'y a pas
   d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées
   par état source ;
-- l'**interprétation** « clearance » des champs `+0x10` / `+0x18` : le
-  mécanisme est prouvé (comparaison au nœud courant, `return` si insuffisant,
-  copie vers le successeur), mais le lien avec `ClearanceCollector` /
-  `FootprintComponent` / `MinObstacleWidth` n'est pas établi ;
-- la signification des **bits** de drapeaux : arête `+0x20` ; état `+0x24`
+- ~~l'interprétation « clearance » des champs `+0x10` / `+0x18`~~ : **résolu
+  runtime** — ce sont des cosinus `dot(dir, n1(src))` et `dot(dir, n1(dst))` ;
+- la signification exacte des deux champs de 2 bits (`lo`/`hi`) de l'arête
+  `+0x20` : la valeur provient de la table de construction (`0xC`), mais son
+  décodage (index de wedge/portail ?) n'est pas établi ;
+- la signification des **bits** de drapeaux d'état : arête `+0x20` ; état `+0x24`
   (copié depuis `nœud+0x24`) et `+0x25` (le masque `0x18` conditionne la
   decrease-key) ;
 - le rôle exact des deux booléens de `0x18013F500` ;
@@ -874,8 +883,9 @@ modifier le pathfinding.
 | `UpdateMapFrame` produit `CellShape`, `ConvexCorner`, `EdgeData` | **prouvé** (RTTI des lambdas) |
 | `PathfindService` prend `MapData` + `MapRaycaster` | **prouvé** (RTTI) |
 | Le pathfinding est un A\* sur un graphe de coins préconstruit | **prouvé** (solveur `0x180136F60`, relaxation `0x1801354D0`) |
-| Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales) | **prouvé** (bloc de copie `0x18013D3D0`) |
-| L'arête fait `0x28` octets ; coût en `+0x08`, seuils en `+0x10`/`+0x18` | **prouvé** (relaxation) |
+| Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales unitaires à 45°) | **prouvé** (bloc `0x18013D3D0` + **runtime**) |
+| L'arête fait `0x28` octets ; `+0x08` = longueur, `+0x10` = `dot(dir,n1src)`, `+0x18` = `dot(dir,n1dst)` | **prouvé runtime** (5106/5106) |
+| `+0x20` = 4 bits issus de la table de construction, non lus par l'A\* | **prouvé runtime** |
 | La table nœud → états fait `0xC` octets (`{nœud, base, nombre}`) | **prouvé** (`0x18013CFD0`) |
 | Recherche d'adjacence = `equal_range` sur les arêtes triées par source | **prouvé** (`0x18013C780`, stride `0x28`) |
 | `PathfindService` est à `SystemPathfind+0x18` | **prouvé** (constructeur `0x1800F6170`) |

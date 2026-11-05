@@ -104,7 +104,8 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 | `MinObstacleWidth` = goulet minimal | nom + usage | seuil de passage |
 | `EdgeObstacleMap` = booléen par arête | nom + longueur | indexation |
-| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | mécanisme **prouvé** (test sur `état+0x18`, `return`, copie vers le successeur) ; interprétation « clearance » inférée | mauvais seuil de passage |
+| Arête : `+0x08` = longueur, `+0x10` = `dot(dir,n1src)`, `+0x18` = `dot(dir,n1dst)` | **prouvé runtime** (Frida, 5106/5106) ; la contrainte est une continuité angulaire, pas une clearance | — |
+| Nœuds : normales unitaires quantifiées à 45°, `n2 = n1 + 45°` | **prouvé runtime** | — |
 
 ---
 
@@ -130,7 +131,8 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | ~~Type indexé par `0x87D08F8F`~~ | **résolu** : `ClassPool<std::vector<Entity>>` (pool de vecteurs d'entités, non composant ; voir [04_pathfinding.md](04_pathfinding.md) §6.2) | — |
 | Conversion **inverse** flatbuffer → runtime du wedge | l'export native → flatbuffer est localisé (`0x180017470`, `{x, y, n1.y, n2.y}`) ; le retour aux deux normales complètes reste à trouver | décompiler le loader de carte (`MapFrameBuilder` / entrée `SimUpdateMapFrame`) |
 | ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
-| Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
+| Sens exact des deux champs de 2 bits de l'arête `+0x20` | **prouvé** : valeur issue de la table de construction (`0xC`), jamais lue par l'A\* ; le décodage (wedge/portail) reste ouvert | dump de la table `0xC` du constructeur `0x18013D1C0` |
+| Bits des drapeaux d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé ; calcul **inliné** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) | suivre le flot `Fixed` dans le Step ou instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
 | Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
@@ -196,10 +198,11 @@ Par ordre de rentabilité :
    valide, pour obtenir une première exécution prouvée.
 4. **Confirmer `dt`** (premier qword du payload de `0x18016EE20`) par un
    watchpoint sur une frame de simulation.
-5. **Trancher l'interprétation « clearance »** des champs d'arête `+0x10` /
-   `+0x18` en comparant les valeurs du graphe aux largeurs de couloir d'une
-   carte retail.
-6. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
+5. ~~Trancher l'interprétation « clearance »~~ : **fait** (runtime) — `+0x10`
+   et `+0x18` sont des cosinus `dot(dir, n1)`.
+6. **Décoder les 2 bits `lo`/`hi` de l'arête `+0x20`** en dumpant la table `0xC`
+   du constructeur `0x18013D1C0` (indices de wedge/portail).
+7. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
 
 ---
 
