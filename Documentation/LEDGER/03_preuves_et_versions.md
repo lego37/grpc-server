@@ -1,0 +1,79 @@
+# Preuves, versions et conventions
+
+## 1. Build de référence
+
+| Élément | Valeur | Source |
+|---|---|---|
+| Build | `37822` | build retail |
+| Moteur | Unity `2022.3.40f1`, IL2CPP | `globalgamemanagers` / logs |
+| Rendu | HDRP Medium, D3D11 | build retail |
+| Projet de reconstruction | Unity `6000.6.7f1`, HDRP `17.6` | `unity/ripped_2026_2_0_0_level2_u6` |
+| `RGame.dll` exporté | corps IL **stubs** | `serveur/analysis/uint32_test/RGame.dll` |
+
+## 2. Hashes et tailles vérifiés (2026-11-05)
+
+| Fichier | Taille (o) | SHA-256 |
+|---|---:|---|
+| `GameAssembly.dll` | 121 248 256 | `E59D08C01479B27404778048D7E13546DBF3771F6B3912744C7C2BDF80C4E758` |
+| `Simulation.dll` | 4 751 872 | `107BB83DC416A16492277392C50104660E34C48911345AE2E0D5AFE3929A07FB` |
+| `aiprogram.dll` | 3 616 256 | `14B504D4946FE60D0D62E1E8B8A641B4C1BBD07277D1BBCA09E0151512FF19CA` |
+| `fuzzylogicai.dll` | 1 545 216 | `C02FB29F538F584AF841D8C1F4695DDC33B34D8E552555D908CFAC158DE2ECCA` |
+
+> Toute adresse d'une fiche n'est valide que pour **ce** build. Vérifier le hash
+> avant de réutiliser une VA.
+
+## 3. Conventions d'adresses
+
+- `GameAssembly.dll`, `Simulation.dll`, `aiprogram.dll` sont chargés à
+  `0x180000000`.
+- Les fiches `HDRP` et `IA_Navigation_Collisions` utilisent des **VA absolues**
+  (`0x18...`, `0x183...`).
+- Les fiches `RGame` utilisent des **RVA** (`0x3...`) : absolu =
+  `0x180000000 + RVA`.
+- Les offsets `+0x...` sont des offsets de champ managé (dump `DiffableCs`).
+- Ne jamais mélanger VA, RVA et offset de fichier.
+
+## 4. Outils et emplacements
+
+| Outil | Usage | Emplacement |
+|---|---|---|
+| REA (Ghidra MCP) | dossiers de fonctions, pseudocode, xrefs, RTTI | MCP `rea` / `rea-wsl` |
+| `ba_rtti2.py` | vtables RTTI (COL / vtable) | `IA_Navigation_Collisions/outils/` |
+| `ba_dis_range.py` | désassembler une plage | idem |
+| `ba_hash_scan.py` | trouver les composants par hash EnTT | idem |
+| `pdfunc.py` | bornes `.pdata` | idem |
+| `vtdump.py` | lire une table de pointeurs | idem |
+| pilotes Frida | dump runtime (graphe, composants, tick) | idem + `serveur/frontemu/ba_trace_asm.mjs` |
+| FrontEmu | front gRPC de test | `serveur/frontemu/` |
+| `il2cpp.json` | `addressMap` du code managé IL2CPP | `serveur/Il2CppInspector_output/` |
+
+## 5. Niveaux de preuve
+
+| Niveau | Sens |
+|---|---|
+| **prouvé** | lu dans un binaire/asset/dump, ou observé en exécution |
+| **observé** | journal, capture, test |
+| **inféré** | déduction concordante, sans observation directe |
+| **reconstruction** | code Unity 6 / FrontEmu, pas le retail |
+
+## 6. Reproductibilité
+
+Toute preuve doit citer :
+1. le **fichier** (chemin exact) ;
+2. la **commande** ou l'outil qui l'a produite ;
+3. le **hash** du binaire si c'est du code natif.
+
+Exemple :
+
+```
+python Documentation/IA_Navigation_Collisions/outils/ba_dis_range.py \
+  "…/Simulation.dll" 180175890 0x300
+```
+
+## 7. Artefacts absents (limites)
+
+- Le **player retail complet** n'est pas dans le dépôt ; certaines preuves de
+  chargement (ordre des DLL, `RGame.dll`) ne sont pas observables.
+- Pas de **PDB** pour les DLL natives (noms issus de la RTTI/strings).
+- Les **710/728 shaders** exportés sont factices.
+- Certains **GUID Addressables** ne résolvent pas dans l'export.

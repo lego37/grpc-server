@@ -214,7 +214,7 @@ Chaque canal (`Move`, `Rotate`, `Scale`, `Fade`) répète la même structure :
 | Valeur | Nom | Effet |
 |---:|---|---|
 | 0 | `Normal` | une passe `From → To` |
-| 1 | `PingPong` | aller-retour ; la progression est repliée par `p' = 1 - |2p - 1|` |
+| 1 | `PingPong` | aller-retour ; la progression est repliée par `p' = 1 - \|2p - 1\|` |
 | 2 | `Spring` | progression ressort (formule exacte non récupérée) |
 | 3 | `Shake` | secousse ; **jamais utilisé** dans le retail |
 

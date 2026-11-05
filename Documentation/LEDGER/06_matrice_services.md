@@ -1,0 +1,117 @@
+# Matrice des services, modules et systèmes
+
+**Colonnes** : `Fiche` = documentation de référence ; `État` = `complet`
+(fiche détaillée + recette) / `cartographie` (vue d'ensemble) ; `Template` =
+présence des rubriques demandées (C=cartographie, F=flux, D=dépendances,
+E=points d'entrée, X=contraintes, T=exemples techniques, R=recette).
+
+Les fiches de domaine restent la **référence** ; cette matrice sert à trouver la
+bonne fiche et à voir ce qui manque.
+
+---
+
+## 1. Backend gRPC (11 services)
+
+| Service | Fiche | État | Template |
+|---|---|---|---|
+| `FrontService` | [`reseau_et_steam/services/01_front_service.md`](../reseau_et_steam/services/01_front_service.md) | complet | C F D E X T R |
+| `GameService` | [`…/02_game_service.md`](../reseau_et_steam/services/02_game_service.md) | complet | C F D E X T R |
+| `AccountService` | [`…/03_account_service.md`](../reseau_et_steam/services/03_account_service.md) | complet | C F D E X T R |
+| `DataService` | [`…/04_data_service.md`](../reseau_et_steam/services/04_data_service.md) | complet | C F D E X T R |
+| `DiscoveryService` | [`…/05_discovery_service.md`](../reseau_et_steam/services/05_discovery_service.md) | complet | C F D E X T R |
+| `ExternalService` | [`…/06_external_service.md`](../reseau_et_steam/services/06_external_service.md) | complet | C F D E X T R |
+| `GameManagerService` | [`…/07_game_manager_service.md`](../reseau_et_steam/services/07_game_manager_service.md) | complet | C F D E X T R |
+| `GameManagerInternalGameService` | [`…/08_game_manager_internal_game_service.md`](../reseau_et_steam/services/08_game_manager_internal_game_service.md) | complet | C F D E X T R |
+| `MatchmakingService` | [`…/09_matchmaking_service.md`](../reseau_et_steam/services/09_matchmaking_service.md) | complet | C F D E X T R |
+| `PartyService` | [`…/10_party_service.md`](../reseau_et_steam/services/10_party_service.md) | complet | C F D E X T R |
+| `RewardService` | [`…/11_reward_service.md`](../reseau_et_steam/services/11_reward_service.md) | complet | C F D E X T R |
+
+Contrats générés exhaustifs : [`reseau_et_steam/rgame_generated/annexes/`](../reseau_et_steam/rgame_generated/annexes/README.md).
+
+---
+
+## 2. Services UI (13)
+
+| Service | Fiche | État |
+|---|---|---|
+| Bootstrap / ordre de chargement | [`ui_menus/services/01_bootstrap_et_ordre_de_chargement.md`](../ui_menus/services/01_bootstrap_et_ordre_de_chargement.md) | complet |
+| Tables de données | [`…/02_tables_de_donnees.md`](../ui_menus/services/02_tables_de_donnees.md) | complet |
+| Addressables / mémoire | [`…/03_addressables_et_memoire.md`](../ui_menus/services/03_addressables_et_memoire.md) | complet |
+| Localisation | [`…/04_localisation_service.md`](../ui_menus/services/04_localisation_service.md) | complet |
+| `UIPrefabTable` / catalogue | [`…/05_uiprefabtable_et_catalogue.md`](../ui_menus/services/05_uiprefabtable_et_catalogue.md) | complet |
+| `UIPoolManager` / pools | [`…/06_uipoolmanager_et_pools.md`](../ui_menus/services/06_uipoolmanager_et_pools.md) | complet |
+| `UILifecycleOwner` / ViewModels | [`…/07_uilifecycleowner_et_viewmodels.md`](../ui_menus/services/07_uilifecycleowner_et_viewmodels.md) | complet |
+| `UIMenuController` / navigation | [`…/08_uimenucontroller_et_navigation.md`](../ui_menus/services/08_uimenucontroller_et_navigation.md) | complet |
+| Flow graph | [`…/09_flow_graph_service.md`](../ui_menus/services/09_flow_graph_service.md) | complet |
+| `UIPopupController` / dialogues | [`…/10_uipopupcontroller_et_dialogues.md`](../ui_menus/services/10_uipopupcontroller_et_dialogues.md) | complet |
+| `UILoginFlowController` | [`…/11_uiloginflowcontroller.md`](../ui_menus/services/11_uiloginflowcontroller.md) | complet |
+| Canvas / rendu | [`…/12_canvas_et_rendu.md`](../ui_menus/services/12_canvas_et_rendu.md) | complet |
+| Notifications / postgame | [`…/13_notifications_et_postgame.md`](../ui_menus/services/13_notifications_et_postgame.md) | complet |
+
+---
+
+## 3. Shaders (12 fiches + recettes)
+
+| Famille / sujet | Fiche | État | Recette |
+|---|---|---|---|
+| Pipeline / compositing | [`shaders/01_pipeline_et_compositing.md`](../ui_menus/shaders/01_pipeline_et_compositing.md) | complet | oui |
+| `SG_UiBlur` | [`…/02_sg_ui_blur.md`](../ui_menus/shaders/02_sg_ui_blur.md) | complet | oui |
+| `SG_UIHologram` | [`…/03_sg_ui_hologram.md`](../ui_menus/shaders/03_sg_ui_hologram.md) | complet | oui |
+| `SG_UI_Portrait` | [`…/04_sg_ui_portrait.md`](../ui_menus/shaders/04_sg_ui_portrait.md) | complet | oui |
+| `SG_UiMinimap` | [`…/05_sg_ui_minimap.md`](../ui_menus/shaders/05_sg_ui_minimap.md) | complet | oui |
+| `Sprite Shaders Ultimate` | [`…/06_ssu_sprite_shaders.md`](../ui_menus/shaders/06_ssu_sprite_shaders.md) | complet | oui |
+| `UI/Glow` | [`…/07_ui_glow.md`](../ui_menus/shaders/07_ui_glow.md) | complet | oui |
+| `TMP SDF` | [`…/08_tmp_sdf.md`](../ui_menus/shaders/08_tmp_sdf.md) | complet | oui |
+| Matériaux / valeurs | [`…/09_materiaux_et_valeurs.md`](../ui_menus/shaders/09_materiaux_et_valeurs.md) | complet | valeurs |
+| Recettes HLSL / ShaderGraph | [`…/10_recettes_hlsl_et_shadergraph.md`](../ui_menus/shaders/10_recettes_hlsl_et_shadergraph.md) | complet | **générique** |
+| Animations / transitions | [`…/11_animations_et_transitions.md`](../ui_menus/shaders/11_animations_et_transitions.md) | complet | oui |
+| Pièges / limites | [`…/12_pieges_et_limites.md`](../ui_menus/shaders/12_pieges_et_limites.md) | complet | — |
+
+---
+
+## 4. Systèmes de simulation / IA
+
+| Système / module | Fiche | État |
+|---|---|---|
+| `SystemPathValidation` | [`IA_Navigation_Collisions/04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md) | complet |
+| `SystemPathfind` / `PathfindService` / A* | idem | complet |
+| `SystemPathing` + sous-monde (10) | idem | complet |
+| `SystemCollision` / composants / événements | [`…/05_collisions.md`](../IA_Navigation_Collisions/05_collisions.md) | complet |
+| `SystemLocalSteering` / `PositionUpdate` | `05` + `04` | complet |
+| IA native (`AIStep`, `SystemFuzzyInput`) | [`…/01_architecture_ia.md`](../IA_Navigation_Collisions/01_architecture_ia.md) | complet |
+| Moteur flou / trapèze | [`…/02_moteur_fuzzy.md`](../IA_Navigation_Collisions/02_moteur_fuzzy.md) | complet |
+| Profils / assets IA | [`…/03_profils_et_assets_ia.md`](../IA_Navigation_Collisions/03_profils_et_assets_ia.md) | complet |
+| Commandes / authoring | [`…/06_flux_commandes_et_authoring.md`](../IA_Navigation_Collisions/06_flux_commandes_et_authoring.md) | complet |
+
+---
+
+## 5. HDRP / scènes / unités / replays
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Pile et boot | [`HDRP/01_pile_et_boot.md`](../HDRP/01_pile_et_boot.md) | complet |
+| Simulation native | [`…/02_simulation_native.md`](../HDRP/02_simulation_native.md) | complet |
+| Scènes et cartes | [`…/03_scenes_et_cartes.md`](../HDRP/03_scenes_et_cartes.md) | complet |
+| Unités et données | [`…/04_unites_et_donnees.md`](../HDRP/04_unites_et_donnees.md) | complet |
+| Menus et HUD | [`…/05_menus_et_ui.md`](../HDRP/05_menus_et_ui.md) | complet |
+| HDRP et rendu | [`…/06_hdrp_et_rendu.md`](../HDRP/06_hdrp_et_rendu.md) | complet |
+| Outils | [`…/07_outils.md`](../HDRP/07_outils.md) | complet |
+| Replays | [`…/10_replays.md`](../HDRP/10_replays.md) | complet |
+
+---
+
+## 6. Assembly RGame (12 fiches)
+
+`RGame/01` → `12` : identité, cycle de vie/FSM, services, réseau, partie,
+données, options, UI, replay, plateforme, debug, échecs/limites. Voir
+[`RGame/README.md`](../RGame/README.md).
+
+---
+
+## 7. Synthèse
+
+- **Aucun service sans fiche** dans les 11 services backend et les 13 services UI.
+- **Aucune famille de shader sans recette** : 12 fiches + recette générique.
+- Les modules IA/pathfinding/collisions sont couverts par 10 fiches + outils.
+- Les points non actionnables sont dans
+  [`04_points_ouverts.md`](04_points_ouverts.md) (statut `limite`).

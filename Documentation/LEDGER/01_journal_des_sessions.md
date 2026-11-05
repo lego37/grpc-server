@@ -1,0 +1,57 @@
+# Journal des sessions
+
+Format : `date — objectif — décisions/artefacts — erreurs`. Les erreurs
+détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_repeter.md).
+
+---
+
+## 2026-10-28 — UI retail / sondes Frida
+- Tentatives de sondes Frida sur l'UI retail ; abandonnées (input synthétique).
+- Archive : `serveur/analysis/_archive/2026-10-28/`.
+- Décision : piloter le retail **à la souris**, pas au clavier synthétique.
+
+## 2026-10-29 — Validation gRPC
+- Preuves de validation du 29/10 : `demarrage/preuves/2026-10-29/`.
+- Analyse `grpc_csharp_ext.dll`, saturation du pool gRPC.
+- Décision : ne pas remplacer la DLL retail ; corriger le pool côté serveur.
+
+## 2026-10-30 — HDRP / RGame / ui_menus
+- Création des dossiers `HDRP/`, `RGame/`, `ui_menus/`.
+- FSM principale (14 états) prouvée par désassemblage `GameAssembly.dll`.
+- Replay : options lues par le code retail (plus « inertes »).
+- Erreurs : `RGame.dll` exporté = stubs ; shaders exportés factices.
+
+## 2026-10-31 — Réseau / Steam / backend
+- Création de `reseau_et_steam/` (10 fiches) + `rgame_generated/` (annexes
+  protobuf exhaustives) + `services/` (11 contrats).
+- Décision : FrontEmu monolithe = mode de référence qui fonctionne.
+- Erreurs : ne pas attendre `check_client_version` ; ne pas gzipper les inputs ;
+  `GameData` doit être gzippé.
+
+## 2026-11-01 — Services UI + shaders
+- Création de `ui_menus/services/` (13 fiches) et `ui_menus/shaders/` (12 fiches).
+- Recettes HLSL/ShaderGraph, matériaux, transitions.
+- Erreurs : GUID Addressables non résolus ; polices/TMP.
+
+## 2026-11-03 → 2026-11-05 — IA / navigation / collisions
+- Création de `IA_Navigation_Collisions/` (10 fiches + outils).
+- Preuves runtime Frida : graphe de coins, collisions, composants, `dt`.
+- Résolutions : formule floue (trapèze, IL2CPP), `FootprintComponent`,
+  `CollidedComponent`, `dt`/tick, `EdgeAirSpace`, `0x87D08F8F`.
+
+## 2026-11-05 — Hub + LEDGER (cette session)
+- Audit des 5 domaines ; création de [`../README.md`](../README.md) (hub) et du
+  `LEDGER/`.
+- Décision : un seul endroit pour les points ouverts (`04_points_ouverts.md`),
+  un seul endroit pour les pièges (`02_erreurs_a_ne_pas_repeter.md`).
+- Décision : template obligatoire (`00_contrat_de_documentation.md`).
+- Aucun nouveau point ouvert actionnable ; les limites restantes sont des
+  **limites de méthode** (artefacts absents), listées dans `04_points_ouverts.md`.
+
+---
+
+## Prochaine session — checklist
+1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
+2. Vérifier le build/hash avant toute adresse.
+3. Choisir une fiche « partiel » dans `06_matrice_services.md`.
+4. Mettre à jour le journal et le point ouvert en fin de session.

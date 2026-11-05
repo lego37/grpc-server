@@ -139,7 +139,7 @@ Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
 
 ---
 
-## Ce qui est prouvé, ce qui reste ouvert
+## Ce qui est prouvé, ce qui est une limite
 
 **Prouvé**
 
@@ -157,7 +157,7 @@ Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
 - Appels à `Replay.Load` réellement câblés : `ProcessJoinedGame` (partie live)
   et le smoke test `StreamingAssets/SmokeTestReplay` (fichier).
 
-**Ouvert**
+**Limites de méthode** (détail : [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md))
 
 - Emplacement exact de chargement de `RGame.dll` et `Simulation.dll` dans le
   player (absents de `Managed` et `Plugins` du player reconstruit).

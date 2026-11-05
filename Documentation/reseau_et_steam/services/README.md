@@ -387,7 +387,7 @@ protocole l'exige.
 
 ---
 
-## 9. Ce qui reste inféré
+## 9. Limites (inférées)
 
 - L'ordre exact des appels backend du retail : aucune capture des flux
   `Account`, `Data`, `Party`, `Matchmaking`, `Reward`, `External`,
@@ -402,3 +402,4 @@ protocole l'exige.
 Ces limites n'empêchent pas d'implémenter : les contrats de messages sont
 prouvés, et les séquences client → front / client → jeu sont observées. Pour
 les flux backend, les fiches décrivent un montage cohérent, pas une capture.
+Registre : [`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md).

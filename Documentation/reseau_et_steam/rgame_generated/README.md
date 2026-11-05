@@ -79,6 +79,7 @@ Les 813 fichiers des namespaces incluent les 39 classes `*Reflection` et
 | [`03_game.md`](03_game.md) | les 8 + 10 cas du jeu, connexion, `GameData`, lockstep, checksums, fin de partie, IA, reconnexion |
 | [`04_common_et_config.md`](04_common_et_config.md) | `CommonPb`, identité, profil, progression, `ServiceDataConfig` et l'arbre des 55 configs |
 | [`05_services_serveur_et_bi.md`](05_services_serveur_et_bi.md) | `Account`, `Data`, `Party`, `Matchmaking`, `Reward`, `External`, `GameManager`, `Discovery`, télémétrie BI |
+| [`../services/README.md`](../services/README.md) | contrats opérationnels par service : qui ouvre le flux, séquences, messages à envoyer/recevoir, minimum implémentable |
 | [`06_sim_et_flatbuffers.md`](06_sim_et_flatbuffers.md) | enums `Sim`, structures, tables FlatBuffers, debug de simulation |
 | [`07_messages_sans_descripteur.md`](07_messages_sans_descripteur.md) | les 56 messages sans `.proto`, noms dérivés, arbre de config, portée réelle |
 | [`08_recettes_et_verification.md`](08_recettes_et_verification.md) | régénérer l'inventaire, vérifier un message, décoder une trame, ajouter un champ |
@@ -104,7 +105,7 @@ type sont prouvés**, son **nom proto est dérivé** du nom C#.
 
 ---
 
-## 5. Ce qui est prouvé, ce qui reste ouvert
+## 5. Ce qui est prouvé, ce qui est une limite
 
 **Prouvé** :
 
@@ -115,15 +116,15 @@ type sont prouvés**, son **nom proto est dérivé** du nom C#.
 - les 56 messages sans descripteur et leurs champs ;
 - les enums, y compris ceux dont les libellés C# ont perdu le préfixe proto.
 
-**Ouvert** :
+**Limites de méthode** (pas des TODO ; détail dans
+[`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md)) :
 
 - les noms proto exacts des 56 messages (`common_service_data_pb.proto`,
-  `bi_server_common_pb.proto`) ;
-- la sémantique métier exacte de certains champs de config (les noms C# sont
-  explicites, mais les unités ou les plages ne sont pas dans le code généré) ;
-- les messages effectivement exercés par le retail : le code généré prouve la
-  capacité, pas l'usage. Les captures et le code appelant donnent l'usage
-  observé.
+  `bi_server_common_pb.proto`) ne sont pas dans le code généré ;
+- les unités/plages de certains champs de config ne sont pas dans le code
+  généré ;
+- le code généré prouve la **capacité**, pas l'**usage** ; l'usage observé vient
+  des captures et du code appelant.
 
 ---
 

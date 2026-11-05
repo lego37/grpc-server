@@ -301,7 +301,7 @@ Les aperçus utilisent deux `RenderTexture` assets, retrouvées par UnityPy le
 l'ancienne note « inconnues »).
 
 | Asset | Taille | Format | AA | Mips | sRGB | Filtre / wrap | GUID catalogue | Adresse |
-|---|---:|---:|---:|---|---:|---|---|
+|---|---:|---:|---:|---|---:|---|---|---|
 | `CosmeticPreviewRenderTexture` | `1440 × 1440` | `8` | 1 | non (`m_MipMap: 0`, `m_GenerateMips: 1`) | 0 | bilinéaire / clamp | `962a4f0ab41dc0843829e5f20b6fdc53` | `Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture` |
 | `UnitPreviewRT` | `1024 × 1024` | `52` | 4 | non | 0 | bilinéaire / clamp | `39e9649be8fcbcf47976ba46191872d4` | `Assets/RGame/Scenes/Maps/RGameMenuScene/UnitPreviewRT.renderTexture` |
 

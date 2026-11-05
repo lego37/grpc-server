@@ -3,6 +3,8 @@ Repository for the gRPC Server project
 
 ## Documentation
 
+- [**Hub global** (cartographie, flux, dépendances, points d'entrée)](Documentation/README.md)
+- [**Registre inter-session** (preuves, erreurs à ne pas répéter, points ouverts)](Documentation/LEDGER/README.md)
 - [Fonctionnement de FrontEmu](serveur/frontemu/FONCTIONNEMENT_FR.md) / [How FrontEmu works](serveur/frontemu/FONCTIONNEMENT_EN.md)
 - [Se connecter à FrontEmu - guide court](serveur/frontemu/CONNEXION_FR.md)
 - [FrontEmu - documentation technique](serveur/frontemu/README_FR.md)

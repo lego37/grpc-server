@@ -1,0 +1,98 @@
+# Erreurs à ne pas répéter (consolidé, tous domaines)
+
+Chaque entrée : **symptôme → cause → correctif**. À relire avant de conclure quoi
+que ce soit. Les détails longs restent dans les `08/09/12_echecs...` de chaque
+domaine ; ici on garde ce qui coûte cher.
+
+---
+
+## A. Méthode d'analyse (tous domaines)
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| Une méthode « ne fait rien » | `RGame.dll` exporté a des **corps IL vides** (stubs) | chercher la preuve dans `GameAssembly.dll` désassemblé ou au runtime |
+| Adresse fausse de `0x1600` | `allrtti.py` imprimait `base + offset_fichier` au lieu de `base + RVA` | utiliser `rtti_fix.py` / `vtdump.py` |
+| `COL` pris pour la vtable | la vtable réelle commence à `COL+8` ; `vtable[0]` = dtor, `vtable[1]` = `Step` | vérifier le slot avant de conclure |
+| Un `mov reg, [rip+…]` ne matche pas | chaîne en UTF-16, ou xref par données | chercher ASCII **et** UTF-16 ; vérifier le descripteur |
+| Comptage d'assets faux | compter par préfixe de nom | compter par `m_Script`/GUID |
+| Rôle d'un champ faux | deux types homonymes | vérifier le **namespace** complet (ex. `SystemCollision::CollidedComponent`) |
+| Un `call` mène à une fonction « tronquée » | fonction découpée en `.pdata` | utiliser `pdfunc.py`, traiter comme un seul corps |
+| Scan `CalculatePertinence` = 0 candidat | la méthode est **managée** (`GameAssembly.dll`) | chercher dans `il2cpp.json` → `addressMap` |
+| REA expire sur une grosse passe | timeout de session | travailler par plages courtes (`0x300`–`0x900`) |
+| Un dump JSON est illisible | UTF-16LE / redirection PowerShell | convertir en UTF-8 avant lecture |
+
+## B. IA / navigation / collisions
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| `aiprogram.dll` crashe dans `GetAIInputAction` | appel **hors partie** (monde IA non initialisé) | n'appeler qu'en partie |
+| `fuzzylogicai.dll` introuvable | **non chargée** en partie | ne pas y chercher le moteur flou ; il est managé + `aiprogram.dll` |
+| `SystemPathfind` taille `0x28` | taille lue au mauvais endroit | taille réelle `0x218` (`mov ecx, 0x218`) |
+| « 9 systèmes » dans le sous-monde | comptage incomplet | il y en a **10** (avec `SystemEntityVelocity`) |
+| `CellSize` décale tout | lu comme `float` | c'est un `long` dans `SimCellDataHeader` |
+| Cellules = `NumVertsX*NumVertsZ` | ce sont des **sommets** | cellules = `(N-1)*(M-1)` |
+| `CollidedComponent` introuvable | mauvais namespace | `Uncapped::SystemCollision::CollidedComponent`, hash `0xB8122282` |
+| `SystemCollision::Step` = corps du tick | c'est un wrapper | corps réel `0x180174180` |
+| `0x87D08F8F` = vue multi-composants | c'est une clé `dense_map` | type = `ClassPool<std::vector<Entity>>` |
+| `+0x20` d'arête = drapeaux | c'est l'id du coin de destination | 5106/5106 |
+| `0x18013D3D0` = fonction | c'est un bloc interne | appartient à `0x18013D1C0` |
+| `FootprintComponent` = `UnitRadius` | valeurs distinctes | `+0x00` est une copie runtime de `UnitRadius`, non resynchronisée |
+| `Contact+5` = `AreaModifierComponent` | offset mal attribué | `b1 = (filter.flags >> 7) & 1` |
+| bits 3-4 de `+0x25` = fermeture | jamais posés en retail | garde `& 0x18` toujours vraie |
+
+## C. HDRP / scènes / unités
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| `RGame.dll` importé mais rendu noir | retail + HDRP 17.6 | ne pas mélanger ; le retail est HDRP Medium 2022 |
+| `MapManager.Load` sans appelant | appel inliné | ne pas conclure à l'absence |
+| `_sceneType` faux | sérialisation | vérifier l'asset, pas le champ managé |
+| `StartingEntities` vide | mauvais prefab/scène | vérifier `MapMarkerList` |
+| Positions 2v2 ≠ rotation 1v1 | hypothèse fausse | lire les positions réelles |
+| GUID `AssetReference` non résolu | entrée Addressables non extraite | ne pas conclure que l'asset manque |
+| Assets de config en stubs 404 o | export incomplet | utiliser le build retail |
+| 710/728 shaders factices | export | ne pas s'appuyer dessus pour le rendu 3D |
+
+## D. UI / menus / shaders
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| `MainMenu` absent du flow graph | ce n'est pas le menu principal | `PlayMainScreen` non plus ; vérifier le flow réel |
+| Pool modal à 1 objet | pool mal dimensionné | prévoir la taille |
+| `TMP_Dropdown` invisible | `Viewport` de taille nulle | forcer la taille |
+| Clics avalés | `Blocker` TMP | désactiver le blocker |
+| Texte invisible | glyphe/police absent | vérifier le catalogue de polices |
+| Recherche de nœuds par nom instable | noms dupliqués | utiliser un chemin stable |
+| Clics synthétiques ignorés | Input System | piloter à la souris |
+| Raycast EventSystem en batchmode | pas de caméra/écran | tester en play mode |
+| HUD absent de la scène de carte | il est dans une scène additive | charger le HUD |
+
+## E. Réseau / Steam / backend
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| Login bloqué | attendre `check_client_version` | le client ne l'envoie pas ; pousser `version_response` |
+| `GameData` illisible | non gzippé | `joined_game.game_data_encoded` = **gzip** |
+| Inputs illisibles | gzippés à tort | `input_actions_encoded` = protobuf **brut** |
+| Partie qui ne démarre pas | `ready_to_play`/`debug_game_speed` oublié | respecter la séquence |
+| `joined_game` avant `connect_request` | ordre inversé | `connect_request` d'abord |
+| Deux environnements `default` | édition locale | un seul `default = true` |
+| `profile_id` court | champ tronqué | longueur attendue |
+| Slot cosmétique `id=0` | id réservé | utiliser un id valide |
+| Attente infinie de l'hôte IA | l'hôte doit être fourni | `ai_assignment_notification` |
+| TLS direct | pas de TLS sur ce transport | HTTP/2 clair |
+| Émulateur Steam comme source | ce n'est pas le retail | ticket Steam réel |
+
+## F. RGame / Unity 6
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| Chemin FSM inféré | transitions non observées | croiser désassemblage + runtime |
+| Doublon `Replay`/`ObjectiveFramework`/`SteamInventory` | deux assemblies | vérifier le namespace |
+| Reconstruction prise pour preuve | c'est du code Unity 6 | marquer `reconstruction` |
+| Options CLI « inertes » | affirmation périmée | elles sont lues par le code retail |
+
+## G. Règle finale
+
+Si une erreur **non listée** est rencontrée : l'ajouter ici **avant** de
+continuer, avec le symptôme exact et la commande qui l'a révélée.

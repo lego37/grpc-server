@@ -84,7 +84,7 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 
 ---
 
-## Ce qui est prouvé, ce qui reste à faire
+## Ce qui est prouvé, ce qui est une limite
 
 **Prouvé** :
 - la chaîne de boot et l'apparition du menu principal ;
@@ -99,12 +99,12 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 - la pile de rendu des menus (shaders UI, matériaux, composition HDRP) et les transitions `Doozy.Runtime.Reactor.Animators.UIAnimator` ;
 - les services UI : répartition des 50 tables (`12` pré-menu, `37` complètes, `1` en fond), les 8 buckets d'`AssetMemoryManager`, les 10 canvas, la localisation (`LocalizeStringBindTMP`), le pool `UIPoolManager`, la navigation, les popups et les notifications.
 
-**Partiel** :
+**Limites de méthode** (détail dans [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md)) :
 - le contenu textuel des 24 collections non exportées (5 sont dans `_loc_ui_menus.json`, dont `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop` et `Battlepass`) ;
 - les sprites hors atlas et les matériaux non addressables ;
 - la condition exacte qui empêche `UIMenuController` d'afficher le menu quand la UI 3D est active ;
 - le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
-- les cinq dialogues catalogués mais jamais ouverts (`38`, `43`, `44`, `45`, `75`) : aucun déclencheur sérialisé ni code identifié (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.2).
+- les cinq dialogues catalogués mais jamais ouverts (`38`, `43`, `44`, `45`, `75`) : **non utilisés en retail** ; aucun déclencheur sérialisé ni code identifié (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.2).
 
 **À ne pas refaire** : les sondes Frida d'UI et la lecture massive des 95 555 MonoBehaviours du bundle `2fa2…` (voir [09_echecs_et_pieges.md](09_echecs_et_pieges.md)).
 

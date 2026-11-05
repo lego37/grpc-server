@@ -1,0 +1,166 @@
+# Documentation Battle Aces (retail 37822) — hub global
+
+**But** : une porte d'entrée unique vers une documentation **fragmentée**, qui
+permet d'**écrire du code** (pas seulement de décrire). Chaque domaine a son
+propre index ; ce fichier donne la vue d'ensemble (cartographie, flux,
+dépendances, points d'entrée, contraintes) et renvoie au détail.
+
+**Mémoire inter-session** : [`LEDGER/`](LEDGER/README.md) est la source de
+vérité persistante (preuves, erreurs à ne pas répéter, points ouverts, journal
+des sessions). **Lire le LEDGER avant toute nouvelle session.**
+
+---
+
+## 1. Cartographie de la stack
+
+Du plus bas (moteur) au plus haut (services/outils) :
+
+| Couche | Composant | Emplacement | Documentation |
+|---|---|---|---|
+| Moteur | Unity `2022.3.40f1`, IL2CPP, HDRP Medium, D3D11 | build retail | [`HDRP/01_pile_et_boot.md`](HDRP/01_pile_et_boot.md) |
+| Runtime managé | `GameAssembly.dll` (IL2CPP) ; assemblies `RGame`, `RGame.Generated`, `RGame.Collections`, `RGame.Util`, `RGame.UI.DoozyRuntime.Bindy`, `RGame.ObjectiveFramework`, `RGame.Interfaces`, `RGame.VariableRegister`, `RGame.ConfigLoader`, `RGame.Const`, `RGame.Instrumentation` | `Battle Aces_Data` / `DiffableCs` | [`RGame/README.md`](RGame/README.md) |
+| Simulation native | `Simulation.dll` (monde, ECS, pathfinding, collisions, sérialisation carte) | `Battle Aces_Data/Plugins/x86_64` | [`HDRP/02_simulation_native.md`](HDRP/02_simulation_native.md) |
+| IA native | `aiprogram.dll` (`AIStep`, `SystemFuzzyInput`, `GetAIInputAction`) ; `fuzzylogicai.dll` (non chargée en partie) | idem | [`IA_Navigation_Collisions/`](IA_Navigation_Collisions/README.md) |
+| Données de jeu | protobuf `GamePb.GameData`/`GameConfig` ; flatbuffers `MapFrame` ; tables Addressables ; assets ScriptableObject | assets retail | [`reseau_et_steam/rgame_generated/`](reseau_et_steam/rgame_generated/README.md), [`HDRP/04_unites_et_donnees.md`](HDRP/04_unites_et_donnees.md) |
+| Réseau client | gRPC sur HTTP/2 : `FrontService`, `GameService` | client → backend | [`reseau_et_steam/03_transport_grpc.md`](reseau_et_steam/03_transport_grpc.md) |
+| Backend | 11 services (front, game, account, data, discovery, external, game manager ×2, matchmaking, party, reward) | non livré (à reconstruire) | [`reseau_et_steam/services/`](reseau_et_steam/services/README.md) |
+| Steam | `steam_api64.dll` + shim ; tickets, inventaire, rich presence | client | [`reseau_et_steam/06_steam_et_relais.md`](reseau_et_steam/06_steam_et_relais.md) |
+| UI | menus retail (Doozy/Bindy), canvas, prefabs, ViewModels, shaders | `ui_menus/` | [`ui_menus/README.md`](ui_menus/README.md) |
+| Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
+
+**Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
+`37822`, Unity `2022.3.40f1`, `GameAssembly.dll` SHA-256
+`E59D08C0…4C7C2BDF80C4E758`.
+
+---
+
+## 2. Flux d'exécution global
+
+```
+[1] Boot moteur + GameAssembly (IL2CPP)
+      └─ RGameInit : tables Addressables, services, FSM (14 états)
+[2] Login
+      └─ FrontService (gRPC) : steam_login → login_response / version_response
+      └─ Account/Data/External/Reward (backend découpé ou FrontEmu monolithe)
+[3] Menu
+      └─ UIMenuController + UIPrefabTable + Canvas + ViewModels/Bindy
+      └─ Flow graph Doozy (navigation)
+[4] Matchmaking
+      └─ MatchmakingService → GameManagerService → created_game (adresse/port)
+[5] Entrée en partie
+      └─ RGameJoiningGameState → GameServerIntegration.ProcessJoinedGame
+      └─ Simulation.CreateGame :
+           GameData (protobuf) ← GlobalConfigDefinition + MapMeta + GameModeConfig
+           MapManager.Load → scène de carte en additif
+           SimInit / SimCreateWorld → monde ECS natif
+           SimGetMapFrame → tampon carte pour l'IA
+           Simulation.StartSimThread
+[6] Partie
+      └─ boucle : SimStep (pas 25 ms) → systèmes ECS (Pathfind, Pathing, Collision, …)
+      └─ aiprogram.dll : AIStep / SystemFuzzyInput / GetAIInputAction
+      └─ HUD : UIInGameContent
+[7] Fin de partie
+      └─ game_ended → end_of_game_request/response → CommonPb.EndOfGameResponse
+[8] Replay (optionnel)
+      └─ GamePb.Replay (GameData + InputActions) → Replay.Load → playback
+```
+
+Détails par étape : [`LEDGER/05_cartographie_et_flux.md`](LEDGER/05_cartographie_et_flux.md)
+et les fiches de chaque domaine.
+
+---
+
+## 3. Dépendances entre domaines
+
+| De | Vers | Nature |
+|---|---|---|
+| `RGame` | `RGame.Generated` | protobuf/gRPC générés |
+| `RGame` | `RGame.Collections`, `RGame.Util`, `RGame.VariableRegister`, `RGame.ConfigLoader` | services internes |
+| `RGame` | `Simulation.dll` | P/Invoke (`Simulation.cs` : `SimCreateWorld`, `SimStep`, `SimGetMapFrame`, …) |
+| `RGame` | `aiprogram.dll` | P/Invoke IA (`AIStep`, `GetAIInputAction`) |
+| `Simulation.dll` | `aiprogram.dll` | IA native (monde IA) |
+| `Simulation.dll` | `fuzzylogicai.dll` | chargement dynamique, **non chargée en partie** |
+| client | `FrontService` | gRPC bidirectionnel |
+| client | `GameService` | gRPC bidirectionnel (une connexion par partie) |
+| front | 9 services backend | gRPC (topologie inférée, non capturée) |
+| UI | services UI | bootstrap, tables, localisation, pools, canvas, notifications |
+| HDRP | shaders/matériaux | HDRP 17.6 (Unity 6) vs retail 2022 |
+
+Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matrice_services.md).
+
+---
+
+## 4. Points d'entrée (où intervenir)
+
+| Objectif | Point d'entrée | Fiche |
+|---|---|---|
+| Reconstruire le backend | `serveur/frontemu` (front monolithe) + `services/` | [`reseau_et_steam/services/README.md`](reseau_et_steam/services/README.md) |
+| Ajouter/étendre un service gRPC | `rgame_generated/annexes/` (contrats) + `services/` | [`reseau_et_steam/services/README.md`](reseau_et_steam/services/README.md) |
+| Modifier le boot / la FSM | `RGameInit`, `RGameSingleton` | [`RGame/02_cycle_de_vie_et_etats.md`](RGame/02_cycle_de_vie_et_etats.md) |
+| Ajouter un écran / menu | `UIMenuController`, `UIPrefabTable`, flow Doozy | [`ui_menus/08_recette_menu.md`](ui_menus/08_recette_menu.md) |
+| Ajouter une unité | `UnitDefinition`/`EntityConfig` | [`HDRP/04_unites_et_donnees.md`](HDRP/04_unites_et_donnees.md) |
+| Ajouter une carte | `MapMeta`, scène, `.cells.bytes` | [`HDRP/03_scenes_et_cartes.md`](HDRP/03_scenes_et_cartes.md) |
+| Modifier l'IA / le pathfinding / les collisions | `Simulation.dll`, `aiprogram.dll` | [`IA_Navigation_Collisions/`](IA_Navigation_Collisions/README.md) |
+| Modifier un shader | `ui_menus/shaders/` | [`ui_menus/shaders/README.md`](ui_menus/shaders/README.md) |
+| Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
+
+---
+
+## 5. Contraintes
+
+1. **Unity 2022.3.40f1** pour le retail ; le projet cible Unity 6 / HDRP 17.6
+   n'est **pas** une preuve du retail.
+2. **IL2CPP** : `RGame.dll` exporté a des **corps IL vides** (stubs) ; les
+   preuves d'exécution viennent de `GameAssembly.dll` désassemblé ou du runtime.
+3. **Pas de PDB** : les noms viennent de la RTTI, des chaînes et du metadata.
+4. **Build unique** `37822` : les VA changent à chaque mise à jour.
+5. **Simulation en `Fixed` Q32.32**, pas en float ; pas de collision 3D.
+6. **Steam** : ne pas utiliser un émulateur Steam comme source retail ; le
+   client exige un ticket réel.
+7. **gRPC** : enveloppes `ClientConsumer`/`ServerConsumer`, `MessageContext`,
+   tags numériques ; ne pas réutiliser un tag.
+8. **Assets** : 710/728 shaders exportés sont factices ; les GUID Addressables
+   ne résolvent pas toujours.
+
+---
+
+## 6. Index des domaines
+
+| Domaine | Index | État | Contenu |
+|---|---|---|---|
+| UI / menus | [`ui_menus/README.md`](ui_menus/README.md) | complet + services + shaders | 15 fiches, 13 services, 12 fiches shaders |
+| HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 11 fiches |
+| Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie | 12 fiches |
+| Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + annexes protobuf |
+| IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + outils |
+| Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
+| Reconstruction Unity 6 | [`../unity/README_FR.md`](../unity/README_FR.md) | — | migration, UI, replay |
+
+---
+
+## 7. Registre inter-session
+
+[`LEDGER/README.md`](LEDGER/README.md) :
+
+| Fichier | Rôle |
+|---|---|
+| `00_contrat_de_documentation.md` | template obligatoire de chaque fiche + règles anti-répétition |
+| `01_journal_des_sessions.md` | journal daté des sessions et décisions |
+| `02_erreurs_a_ne_pas_repeter.md` | pièges consolidés (tous domaines) |
+| `03_preuves_et_versions.md` | build, hashes, adresses, conventions d'outils |
+| `04_points_ouverts.md` | **seul** endroit où vit un point ouvert (statut : résolu / limite) |
+| `05_cartographie_et_flux.md` | cartographie et flux détaillés |
+| `06_matrice_services.md` | matrice service → fiche → état |
+
+---
+
+## 8. Règle de mise à jour
+
+1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré /
+   reconstruction.
+2. Toute preuve pointe vers un fichier ou une commande reproductible.
+3. Un point non résolu est **inscrit dans `LEDGER/04_points_ouverts.md`** avec
+   un statut ; il ne doit pas rester implicite dans une fiche.
+4. Une erreur déjà rencontrée est **ajoutée à `LEDGER/02_erreurs_a_ne_pas_repeter.md`**
+   avant de continuer.
+5. Les fiches restent **courtes** ; on fragmente plutôt que d'allonger.
