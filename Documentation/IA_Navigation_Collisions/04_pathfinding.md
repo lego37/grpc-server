@@ -494,8 +494,13 @@ représenter plusieurs côtés de wedge pour un même coin.
 (la variable `local_34` de `0x18013CFD0` n'est jamais affectée) ; il ne reçoit
 une valeur que lors de la relaxation (recopie depuis l'état parent) ou de
 l'insertion dans le tas. Les `185`/`186` observés sur les états non visités sont
-donc du **résidu mémoire**, pas une donnée. `+0x25` est écrit par le tas
-(`0x18013FAA0` / `0x18013FB20`).
+donc du **résidu mémoire**, pas une donnée.
+
+`+0x25` : les **deux branches d'insertion** de `0x180138BC0` initialisent la
+valeur à `0` puis font `|= 1` — le **bit 0 = « état présent dans le tas »**.
+Les bits `3` et `4` (masque `0x18`) sont posés ailleurs et **bloquent la
+decrease-key** dans `0x1801354D0` (état fermé / type d'arête) ; leur sens exact
+reste **inféré**.
 
 Déroulement :
 
