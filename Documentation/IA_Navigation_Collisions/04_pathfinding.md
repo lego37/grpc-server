@@ -27,9 +27,10 @@ l'**algorithme de recherche** sont **prouvés** : le solveur `0x180136F60` est
 un A\* (coût, heuristique euclidienne, tas min, ensemble fermé) exécuté sur un
 graphe de coins préconstruit (§4). Le binaire ne contient aucun symbole
 `A*`/`Dijkstra`/`NavMesh` : la preuve vient du code, pas des noms. Restent
-**inférés** la sémantique exacte des seuils d'arête et la conversion
-**inverse** flatbuffer → runtime (l'export native → flatbuffer est localisé en
-`0x180017470`). L'indexation est un simple tableau trié par état source
+**inférés** la sémantique exacte des seuils d'arête et la **dérivation client**
+grille → normales (l'export native → flatbuffer est localisé en `0x180017470` ;
+le natif travaille depuis `CellData`, cf. §3.4). L'indexation est un simple
+tableau trié par état source
 (§4.2), pas un index spatial de chunks.
 
 ---
@@ -127,11 +128,13 @@ pas documentés dans le code managé ; ne pas les interpréter.
 `CellSize = 0.5` m est la **résolution de navigation** : chaque cellule fait
 50 cm de côté. Une unité de rayon 1 m occupe donc ~4 cellules de large.
 
-`EdgeAirSpace` est un `Vector2` : la marge appliquée entre le bord de la carte
-et la zone jouable. Les cartes 1v1/2v2 utilisent `(5.5, 28)` — probablement
-`(marge latérale, marge des bases)` ; les cartes de test utilisent `(10, 10)`.
-Sémantique exacte **inférée** : c'est le seul champ nommé « air space » et il
-varie avec le type de carte.
+`EdgeAirSpace` est un `Vector2` de `MapMeta` (`+0x58`) : les cartes 1v1/2v2
+utilisent `(5.5, 28)`, les cartes de test `(10, 10)`. **Preuve runtime/statique** :
+il est **absent du protobuf `MapConfig`** (qui ne porte que `AssetRuntimeKey`,
+`DisplayName`, `CheckSum`, `CellData`, `Alliances`), donc il **n'est pas
+consommé par la simulation native** ; c'est un paramètre d'authoring
+managé/éditeur (cadrage, spawn, caméra). L'interprétation « marge entre le bord
+et la zone jouable » reste **inférée** et sans effet sur la physique.
 
 ### 2.5 `MapData` → `MapFrame`
 
@@ -406,9 +409,11 @@ Le flatbuffer stocke deux scalaires (`DualWedge.FromNormalAngle`,
 quatre `float` `{Apex.x, Apex.y, n1.y, n2.y}` via `0x180015610`
 (`Fixed → float`, multiplication par `2^-32`). Les composantes **X** des
 normales ne sont **pas** exportées : le flatbuffer ne transporte donc que leur
-composante **Y** (le sinus de l'angle), pas la normale complète. La conversion
-**inverse** (flatbuffer → runtime) n'est pas dans cette lambda ; elle reste à
-localiser, probablement dans le loader de carte.
+composante **Y** (le sinus de l'angle), pas la normale complète.
+**La conversion inverse n'existe pas côté natif** : `SimCreateWorld` parse le
+protobuf `game_pb::GameData` et `MapConfig` ne transporte que `CellData` (octets
+de grille), pas d'angles. Le `MapData` natif dérive donc ses nœuds de la
+**grille** ; le flatbuffer `MapFrame` est une sérialisation **client**.
 
 Preuve du sens de lecture : `0x18013F500` calcule `(P_B − P_A)·N` et teste le
 signe avec `0x180014660` (`setg`), c'est-à-dire « du bon côté de la normale ».
@@ -541,10 +546,11 @@ qu'à construire le graphe et à répondre aux raycasts.
   (non initialisé, cf. §4.3) et `+0x25` (le masque `0x18` conditionne la
   decrease-key) ;
 - le rôle exact des deux booléens de `0x18013F500` ;
-- la conversion **inverse** flatbuffer → runtime : l'export native → flatbuffer
-  est localisé (`0x180017470`, `{x, y, n1.y, n2.y}`), mais le chemin qui
-  reconstruit les deux normales complètes depuis ces deux scalaires reste à
-  trouver (loader de carte) ;
+- ~~la conversion inverse flatbuffer → runtime~~ : **résolu (native)** — le
+  natif dérive ses nœuds de `MapConfig.CellData` (grille), pas des angles ; le
+  flatbuffer `MapFrame` (`{x, y, n1.y, n2.y}`, export `0x180017470`) n'est
+  qu'une sérialisation **client**. Reste, côté client uniquement, la dérivation
+  exacte grille → normales ;
 - l'usage de `MinObstacleWidthInv` (élagage ou normalisation) ;
 - la projection de start/goal hors cellule ouverte : la fonction
   `ClosestContainedPositionTo` existe côté managé, mais son appel dans le

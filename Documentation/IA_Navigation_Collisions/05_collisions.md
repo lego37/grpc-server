@@ -283,7 +283,12 @@ métier de `b/c/d` reste **inconnu**.
 | `+0x20` | `u8` drapeau « collisionné » | **prouvé** (lecture/écriture) |
 | `+0x21` | `u8` second drapeau | **prouvé** (écriture) |
 | `+0x28` | `qword` remis à 0 | **prouvé** (écriture) |
+| `+0x00…+0x17` | **aucun lecteur ni écrivain observé** (réserve, initialisée) | **prouvé négatif** (23 sites de hash examinés) |
 | autres | inconnus | — |
+
+> Le checksum `0x1801697B0` hashe pourtant les **`0x38` octets** entiers (FNV-1a) :
+> les champs `+0x00…+0x17` sont donc initialisés (probablement à zéro) mais ne
+> portent pas de données lues par la simulation.
 
 **`CollisionFilterComponent` — `0x08` octets**
 
