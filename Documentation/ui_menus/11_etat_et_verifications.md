@@ -74,7 +74,7 @@ dump IL2CPP.
 | `PlayMainScreen` | probablement hérité | id `15`, aucun lien entrant | nul pour le menu actuel |
 | contenu des 29 tables de localisation | exporté et audité | 1 503 clés, 16 locales, 83 orphelines classées | textes et libellés |
 | sprites et matériaux non addressables | partiellement résolus | pas tous dans l'export | visuel |
-| condition exacte de la UI 3D | inférée | test `[+0x30][+0x10]` non décodé | comportement |
+| condition exacte de la UI 3D | **résolue** | `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) teste le handle de scène cockpit (`+0x40` → `[+0x10] != null`) ; le booléen `[+0x30][+0x10]` d'`UIMenuController` est ce handle | — |
 | scène cockpit | absente | GUID introuvable | nul, repli canvas |
 | déclencheurs des dialogues secondaires | **prouvés** pour `33`, `35`, `37`, `41` (modèle/type unique, désassemblage) ; **absents** pour `38`, `43`, `44`, `45`, `75` | scan `_prefabKey` + `TypeInfo` IL2CPP + modèles uniques | comportement exact : les 5 restants ne s'ouvrent jamais dans ce build |
 | usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |

@@ -901,7 +901,19 @@ public bool UIVisibility { get; set; }
 protected void Update() { UpdateUIVisibility(); }
 ```
 
-Une seule occurrence dans les prefabs : `OptionsMenu/BindConfirmationTag`, `_uiFadeSpeed: 0.1`. Il fait un fondu alpha piloté par `Update` (probablement `Mathf.Lerp`/`MoveTowards` vers 0 ou 1 ; corps IL non récupéré). Ce n'est pas le mécanisme principal : ne pas le généraliser.
+Une seule occurrence dans les prefabs : `OptionsMenu/BindConfirmationTag`, `_uiFadeSpeed: 0.1`. **Comportement prouvé** (`UpdateUIVisibility`, RVA `0x3D4EE50`) : pas de `Lerp`/`MoveTowards`, mais un **pas linéaire par frame** :
+
+```csharp
+void UpdateUIVisibility() {
+    var cg = _canvasGroup ?? GetComponent<CanvasGroup>();
+    float target = _uiVisibility ? 1f : 0f;
+    if (cg.alpha == target) return;
+    float step = _uiVisibility ? _uiFadeSpeed : -_uiFadeSpeed;
+    cg.alpha = cg.alpha + step;   // CanvasGroup clampe à [0,1]
+}
+```
+
+Ce n'est pas le mécanisme principal : ne pas le généraliser.
 
 ### 12.4 Ce qui n'existe pas
 

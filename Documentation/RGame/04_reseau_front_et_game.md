@@ -337,9 +337,13 @@ GameClientConsumer.EndOfGameResponse
   -> RGamePostGameState
 ```
 
-`ProcessEndOfGameResponse` journalise et poste un signal via
-`SignalRouter.PostSignal<T>`, mais l'instanciation générique partage une adresse
-commune non résoluble : le type exact du signal n'est pas prouvé.
+`ProcessEndOfGameResponse` (`0x3E51620`) écrit l'erreur dans le champ
+`+0xC0` (`mov dword ptr [rsi+0xC0], edi`), journalise
+`ProcessEndOfGameResponse: error: {0}`, puis — si `error != 0` et si le champ
+`OnEndOfGameResponse` (`+0x138`) est non nul — invoque ce délégué. C'est ce
+délégué qui relaie vers `MatchDataManager.EndOfGameResponse` ; le type générique
+exact du signal est une instanciation IL2CPP partagée (même adresse pour
+plusieurs `T`), donc non distinguable par le seul code natif.
 `MatchDataManager.EndOfGameResponse` est privée ; son abonnement à
 `OnEndOfGameResponse` n'est pas visible dans le code managé.
 

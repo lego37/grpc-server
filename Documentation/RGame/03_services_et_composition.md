@@ -61,14 +61,25 @@ services de session.
 | `InitAsAI(PlayerGameHandle, IStaticGameDataProvider, Simulation, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, Cosmetics, uint)` | initialise les services pour un client IA |
 | `HandleApplicationQuit()` | ferme les connexions et nettoie |
 
-**Prouvé** : les signatures et les propriétés. Le début de l'ordre interne de
-`Init` est visible dans `GameAssembly.dll` (`ServiceManager.Init`, RVA
-`0x3E57470`) : construction puis `FrontServerIntegration.Init`,
-`GameServerIntegration.Init`, lecture de tables (`StaticTables.GetElement`),
-`SeasonRuntime.CacheChestItemDropInfo`, puis `ProvingGroundsRuntime.Init`.
-**Non prouvé** : la construction et l'initialisation des autres runtimes
-(`NewPlayerDailyRewardsRuntime`, `SocialLinkRewardRuntime`, `AccountService`) ne
-sont pas toutes identifiables par leurs seuls appels directs.
+**Prouvé (ordre exact, `ServiceManager.Init`, RVA `0x3E57470`)** :
+
+```text
+1. new FrontServerIntegration()                                 0x3E48DA0
+2. FrontServerIntegration.Init(menuDeps, gameDeps, telemetry)   0x3E36630
+3. GameServerIntegration.Init(FrontServerIntegration, AccountService,
+      SignalRouter, Simulation, Replay, GlobalConfigDefinition,
+      ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics,
+      CameraController, AIManager, TelemetryDataProvider, uint) 0x3E4CDB0
+4. RewardService.CacheChestItemDropInfo(...) x2                 0x3E26CA0
+5. ProvingGroundsRuntime.Init(menuDeps)                         0x3DD56C0
+6. AccountService.Init(menuDeps)                                0x3E29900
+```
+
+Les runtimes `NewPlayerDailyRewardsRuntime` et `SocialLinkRewardRuntime` sont
+exposés par `AccountService`/`RewardService` ; ils n'ont **pas** de méthode
+`Init` propre dans l'index IL2CPP (créés/initialisés par le service de compte
+au login). `SeasonRuntime.Init(AccountService)` (`0x3E26BE0`) est appelé par le
+flux de compte.
 
 ---
 
