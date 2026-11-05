@@ -97,6 +97,21 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-05 — Fonctions UI runtime et serveur de référence (session 4)
+- Création de `ui_menus/fonctions/` (3 fiches) : pools/prefabs
+  (`UIPoolManager`, `UIObjectPool`, `UIPrefabTable`), lifecycle/navigation
+  (`UILifecycleOwner`, `UIMenuController`, `NavigationStack`, `ShowUIObject`),
+  popups/login (`UIPopupController`, `UILoginFlowController`) — désassemblage
+  annoté.
+- Création de `reseau_et_steam/services/12_serveur_de_reference.md` :
+  architecture FrontEmu (3 services), `FrontConnection`, `GameConnection`,
+  `process_game` (connect/join/ready/input/end), `GameRoom.maybe_start`,
+  boucle lockstep 20 fps (protobuf brut, `debug_game_speed=1.0`), IA désignée,
+  `EndOfGameResponse`. Handler par handler + code Python/C#.
+- Vérification : 217 fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
