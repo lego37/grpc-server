@@ -37,7 +37,8 @@ fichier .rep
   -> GamePb.Replay.ReadRawMessage
   -> Replay.Load(gameData, null, null, false, replay.InputActions)
   -> Replay.Play(PlaybackSpeed)
-       FSM : ReadyReplayState -> PlayReplayState (ordre inféré)
+       FSM : Play(speed) -> ChangeState(PlayReplayState)   (prouvé)
+             PlayReplayState.Update -> StepTo(frame) + LockStepAdvanceFrame
        -> Simulation.PresentRecordedFrame(inputActions, frame)
 ```
 
@@ -399,13 +400,17 @@ Elle réinitialise l'état, remplit `_replayInputActions` et positionne
 | `Replay+ReadyReplayState.Update` | `0x183DDF040` | `CreateGame(_gameData, callback, recordFrames: true)` |
 | `GameServerIntegration.ProcessJoinedGame` | `0x183E50EBE`, `0x183E50F2E` | partie live / replay serveur |
 
-`CreateReplayGame` et `CreateSpectatorGame` n'ont **aucun appelant direct**
-trouvé. Le chemin exact qui crée la simulation pour un `.rep` chargé par le
-smoke test reste donc **partiellement inféré** : `ReadyReplayState.Update`
-appelle bien `CreateGame` avec `_gameData` et `recordFrames: true`, mais
-l'ordonnancement entre `LoadFromStream` → `Load` → `Play` et l'état `Ready`
-n'est pas prouvé frame par frame. À vérifier par un point d'arrêt sur
-`0x183E67540` pendant un smoke test.
+`CreateReplayGame` et `CreateSpectatorGame` ont des **corps prouvés** :
+`Simulation.CreateGame(_gameData, callback, recordFrames: false)`. Aucun
+appelant direct n'est trouvé dans ce build ; `BeginSpectate` (`0x3DDCCB0`)
+appelle directement `CreateGame` → `Play(speed)` → `GoLive()`.
+
+Le chemin d'un `.rep` fichier est **prouvé** :
+`LoadFromStream` → `Load` → `Play(speed)` → `ChangeState(PlayReplayState)` ;
+`ReadyReplayState.Update` appelle `CreateGame(_gameData, callback,
+recordFrames: true)` à `0x3DDF07D`. `PlayReplayState.Update` fait
+`StepTo(frame)` + `LockStepAdvanceFrame()` (→ `Simulation.PushSimMessage`).
+Voir [`../RGame/fonctions/07_replay.md`](../RGame/fonctions/07_replay.md).
 
 ---
 
@@ -622,7 +627,7 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 | `ReplayUI` comme sélecteur de fichiers | c'est un overlay in-game |
 | RPC de replay | aucun message dans `front_pb` |
 | État complet dans le `.rep` | absent : seulement `GameData` + `InputActions` |
-| Création de la simulation pour un `.rep` fichier | `Load` ne l'appelle pas ; `ReadyReplayState.Update` est le candidat prouvé, l'ordonnancement reste inféré |
+| Création de la simulation pour un `.rep` fichier | **prouvé** : `LoadFromStream` → `Load` → `Play` → `ChangeState(PlayReplayState)` ; `ReadyReplayState.Update` → `CreateGame(recordFrames: true)` à `0x3DDF07D` ; `Play`/`Seek.Update` → `StepTo` + `LockStepAdvanceFrame` |
 
 ### 8.3 Pièges
 
@@ -650,21 +655,24 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 
 
 
-1. **Quel état déclenche exactement `ReadyReplayState.Update` après
-   `LoadFromStream` ?** `Load` ne crée pas la simulation ; `Play` passe
-   directement à `PlayReplayState`. Un point d'arrêt sur `Simulation.CreateGame`
-   (`0x183E67540`) pendant le smoke test trancherait.
-2. **`LastFrame` après chargement d'un fichier** : `Load` l'écrit depuis
-   `Simulation._currentPresentedFrame`. Si aucune simulation n'existe encore,
-   la valeur initiale peut être `0` ; `FrameCount` reste la référence pour la
-   durée. À vérifier par log.
-3. **`-replayfiles` avec un chemin absolu** : `RGameReplayFileState` fait
-   `Path.Combine(streamingAssetsPath, entry)`. En .NET, un second argument
-   absolu remplace le premier ; le comportement réel n'a pas été testé, le
-   nom d'argument exact restant inconnu.
-4. **Le replay live et le replay fichier partagent-ils le même FSM ?** Oui
-   pour `Replay`, mais `ProcessJoinedGame` crée la simulation avant
-   `Replay.Load` ; le chemin fichier semble passer par `ReadyReplayState`.
+1. ~~Quel état déclenche exactement `ReadyReplayState.Update` après
+   `LoadFromStream` ?~~ **Résolu** : `Play(speed)` appelle
+   `ChangeState(PlayReplayState)` ; `ReadyReplayState.Update` crée la
+   simulation (`CreateGame`, `recordFrames: true`). Le détail est dans
+   [`../RGame/fonctions/07_replay.md`](../RGame/fonctions/07_replay.md).
+2. **`LastFrame` après chargement d'un fichier** : **prouvé** — `Load` écrit
+   `LastFrame = inputs.Count - 1` ; `FrameCount` reste la référence pour la
+   durée.
+3. **`--ReplayFiles` avec un chemin absolu** : **prouvé** — l'argument est
+   `--ReplayFiles` (casse exacte) ; `RGameReplayFileState` fait
+   `Path.Combine(streamingAssetsPath, entry)`, et en .NET un second chemin
+   absolu remplace le premier.
+4. **Le replay live et le replay fichier partagent-ils le même FSM ?** Oui pour
+   `Replay` (`Play` → `ChangeState(PlayReplayState)`) ; l'**ordre de création**
+   diffère : live = `ProcessJoinedGame` → `CreateGame` → `Replay.Load` →
+   `Play`/`GoLive` ; fichier = `LoadFromStream` → `Load` → `Play`, et
+   `ReadyReplayState.Update` → `CreateGame(recordFrames: true)`. Les deux
+   partagent `StepTo` + `LockStepAdvanceFrame`.
 5. **Un replay peut-il être rejoué sans simulation native ?** Non pour le
    client retail. La reconstruction Unity 6 contourne le problème en
    reconstruisant les événements, pas en rejouant la simulation.
@@ -678,6 +686,11 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 | `0x183DDB470` | `Replay.get_FrameCount` |
 | `0x183DDB4C0` | `Replay.get_CurrentFrame` |
 | `0x183DDBF50` | `Replay.Load` |
+| `0x183DDBC80` | `Replay.Init` |
+| `0x183DDC640` | `Replay.OnSimulationShutdown` |
+| `0x183DDCFF0` | `Replay.ChangeState` |
+| `0x183DDD2E0` | `Replay.LockStepAdvanceFrame` |
+| `0x183DDE6D0` | `Replay.GenerateCrashMetadata` |
 | `0x183DDC660` | `Replay.AddReplayInputActions` |
 | `0x183DDC960` | `Replay.CreateReplayGame` |
 | `0x183DDCA20` | `Replay.CreateSpectatorGame` |
@@ -696,6 +709,7 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 | `0x183DDF040` | `Replay+ReadyReplayState.Update` |
 | `0x183DDF310` | `Replay+PlayReplayState.TransitionIn` |
 | `0x183DDF3C0` | `Replay+PlayReplayState.Update` |
+| `0x183DDF170` | `Replay+SeekingLiveReplayState.Update` |
 | `0x183DDF5A0` | `Replay+SeekReplayState.Update` |
 | `0x183E4FE70` | `GameServerIntegration.AutoSaveReplay` |
 | `0x183E50DF1` | appel `Replay.Load` dans `ProcessJoinedGame` |

@@ -102,8 +102,11 @@ elles résument l'état de la FSM sans exposer les états internes.
 | `LockStepAdvanceFrame()` | `0x3DDD2E0` | avance lockstep |
 | `GenerateCrashMetadata()` | `0x3DDE6D0` | contexte de crash pour Bugsnag |
 
-**Prouvé** : signatures et adresses. **Inféré** : le corps de chaque méthode
-(stub dans `RGame.dll`), notamment la politique exacte de purge des autosaves.
+**Prouvé** : signatures et adresses. **Corps prouvés** : voir
+[`fonctions/07_replay.md`](fonctions/07_replay.md) (désassemblage annoté de
+`Load`, `Play`, `Seek`, `StepTo`, `LoadFromStream`, `WriteToStream`,
+`AutoSaveReplay`, `SaveReplayFile`, `AddReplayInputActions`, `ChangeState`,
+`LockStepAdvanceFrame`, `GenerateCrashMetadata`).
 
 ---
 
@@ -128,9 +131,20 @@ ReadyReplayState
   └─> SeekReplayState          (saut initial)
 ```
 
-**Prouvé** : les états, leurs méthodes et les getters `SeekTo` /
-`PauseAfterSeek`. **Inféré** : l'ordre exact des transitions, les corps IL
-n'étant pas disponibles.
+**Prouvé (corps désassemblés)** :
+
+- `PlayReplayState.Update` (`0x3DDF3C0`) → `StepTo(frame)` (`0x3DDD1C0`) puis
+  `LockStepAdvanceFrame()` (`0x3DDD2E0`) → `Simulation.PushSimMessage(inputs)`.
+- `SeekReplayState.Update` (`0x3DDF5A0`) → `StepTo(frame)` puis
+  `LockStepAdvanceFrame()`.
+- `SeekingLiveReplayState.Update` (`0x3DDF170`) → `StepTo(frame)` seulement.
+- `Play(speed)` (`0x3DDCB80`), `Seek` (`0x3DDCE00`), `GoLive` (`0x3DDCD80`),
+  `BeginSpectate` (`0x3DDCCB0`) → `ChangeState(<état>)`.
+- `ChangeState` (`0x3DDCFF0`) bascule la `FSM<Replay>` et vérifie
+  `HasActiveGameConnectionInfo()`.
+
+L'ordre `ReadyReplayState → PlayReplayState → (Seek|SeekingLive)` est donc
+**prouvé** par les `ChangeState` et les `Update`.
 
 ### 3.1 `ReadyReplayState`
 
@@ -140,10 +154,11 @@ désassemblage : `ReadyReplayState.Update` (`0x3DDF040`) appelle
 `0x3DDF07D` (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md) et
 [`../HDRP/09_etat_et_limites.md`](../HDRP/09_etat_et_limites.md)).
 
-`Replay` porte aussi une méthode dédiée `CreateReplayGame` (`0x3DDC960`) et
-`CreateSpectatorGame` (`0x3DDCA20`). Elles servent aux chemins « replay » et
-« spectateur » ; leur point d'appel exact n'est pas tous lisible dans les
-stubs.
+`Replay` porte aussi `CreateReplayGame` (`0x3DDC960`) et
+`CreateSpectatorGame` (`0x3DDCA20`) : leurs corps appellent
+`Simulation.CreateGame(_gameData, callback, recordFrames: false)`. Le chemin
+spectateur passe en plus par `BeginSpectate` (`0x3DDCCB0`) :
+`CreateGame` → `Play(speed)` → `GoLive()`.
 
 ### 3.2 `PlayReplayState`
 
@@ -228,8 +243,12 @@ partie vivante
     -> Replay.AutoSaveReplay(nom)
 ```
 
-**Prouvé** : les méthodes et leurs adresses. **Inféré** : le moment exact de
-l'appel à `AutoSaveReplay` (fin de partie, changement de partie, quit) — voir
+**Prouvé** : les méthodes, leurs adresses et les moments d'appel.
+`GameServerIntegration.AutoSaveReplay` (`0x3E4FE70`) est appelé par
+`ProcessJoinedGame` (`0x3E506B0`), `CleanupGameState` (`0x3E51BA0`) et
+`GameServerIntegration.HandleApplicationQuit` (`0x3E4F920`). `Replay.AutoSaveReplay`
+(`0x3DDDC10`) construit le nom (`-vs-`, `-build-`), crée `AutoSaveReplays`,
+purge au-delà de 100, puis `SaveReplayFile` (`0x3DDE500`). Voir
 [`../HDRP/10_replays.md`](../HDRP/10_replays.md).
 
 ---
@@ -245,9 +264,8 @@ Deux états de `RGameSingleton` concernent le replay :
 
 Ces deux états ne sont **pas inertes** : leur code est prouvé par
 désassemblage, et `RGameInitialState.Update` les sélectionne explicitement.
-Ce qui reste **inféré**, c'est uniquement la correspondance entre un nom
-d'argument de ligne de commande et la variable `VariableRegister`
-(voir §6.5).
+La correspondance argument → variable est **prouvée** (littéraux
+`global-metadata.dat` + `ParseAliases` case-sensitive, voir §6.5).
 
 ### 6.1 `RGameReplayFileState`
 
@@ -260,8 +278,8 @@ d'argument de ligne de commande et la variable `VariableRegister`
   `return !IsRunning(_smokeTestHandle)` : l'état reste actif tant que la
   coroutine tourne.
 
-**Prouvé** : la lecture du tableau, le `Path.Combine` et l'appel à la
-coroutine. **Inféré** : le nom exact de l'argument qui alimente `ReplayFiles`.
+**Prouvé** : la lecture du tableau, le `Path.Combine`, l'appel à la coroutine,
+et le nom d'argument (`--ReplayFiles`, littéral metadata 13952, casse exacte).
 
 ### 6.2 `RGameReplaySmokeTestState`
 
@@ -328,8 +346,9 @@ prouvée :
   `Completed replay: `.
 
 **Prouvé** : toute la séquence ci-dessus, y compris les deux vitesses
-(1× en capture, 16× en lecture simple, 1× si `ProfilingOutput`). **Inféré** :
-le nom de l'argument de ligne de commande qui alimente chaque variable.
+(1× en capture, 16× en lecture simple, 1× si `ProfilingOutput`) et le nom
+d'argument (`--ReplayFiles` / `--ReplaySmokeTest` / `--ReplayStartFrame` /
+`--ReplayEndFrame`, casse exacte).
 
 ### 6.4 `ShouldCapture` : validation des bornes
 
@@ -443,8 +462,10 @@ le libellé (`_goLiveText`, `_seekingLiveText`, `_currentlyLiveText`,
 
 **Prouvé** : tous les champs et toutes les méthodes, avec adresses
 (`Initialize` `0x3B56970`, `Release` `0x3B56A80`, `EvaluateLiveState`
-`0x3B56AF0`, `ProcessLateUpdate` `0x3B56CE0`). **Inféré** : le rendu exact
-des barres de progression.
+`0x3B56AF0`, `ProcessLateUpdate` `0x3B56CE0`). La **barre de progression** est
+`fillAmount = CurrentFrame / FrameCount` (coroutine
+`<ProcessLateUpdate>d__48.MoveNext`, `divss` à `0x183B58D66`) et le **libellé de
+vitesse** est `"{0} x"` (`SetText`, `0x183B58C45`).
 
 ### 7.5 Ce que l'overlay ne fait pas
 
@@ -471,7 +492,7 @@ partie vivante.
 | `ReplayBrowser` | **absent** | aucun écran de navigation de replays |
 | corps IL de `Replay` | **stub** | comportement lu dans `GameAssembly.dll` |
 | purge des autosaves | **prouvé ailleurs** | `MaxAutoSaveReplays = 100`, purge des plus anciens documentée dans [`../HDRP/10_replays.md`](../HDRP/10_replays.md) |
-| `CreateReplayGame` / `CreateSpectatorGame` | **inféré** | méthodes prouvées, points d'appel non tous lisibles |
+| `CreateReplayGame` / `CreateSpectatorGame` | **prouvé (corps)** | `Simulation.CreateGame(_gameData, cb, recordFrames: false)` ; `BeginSpectate` → `CreateGame` + `Play` + `GoLive` |
 | `ReadVariables` | **stub partagé** | `0x6AF170` (`ret 0`) ; mapping prouvé par `global-metadata.dat` + `ParseAliases` |
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

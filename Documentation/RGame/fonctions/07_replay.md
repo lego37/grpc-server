@@ -191,6 +191,96 @@ C'est **l'appel prouvé** qui crée la simulation d'un `.rep` fichier.
 
 ---
 
+### 4.14 `Replay.Init(IGameDependenciesProvider)` — `0x3DDBC80`
+
+```text
+Init(deps):
+  Simulation.SimulationShutdownEvent += OnSimulationShutdown   # 0x3E60230
+  Reset()                                                       # 0x3DDCAD0
+```
+
+### 4.15 `Replay.OnSimulationShutdown()` — `0x3DDC640`
+
+```text
+OnSimulationShutdown(): Pause() ; Reset()
+```
+
+### 4.16 `Replay.AddReplayInputActions(InputActions)` — `0x3DDC660`
+
+Enregistrement frame par frame pendant la partie vivante :
+
+```text
+AddReplayInputActions(ia):
+  si ia.frame < LastFrame:
+      throw ArgumentException(
+        "Received out-of-sequence input action for frame '{0}' but the last recorded frame was {1}'")
+  si ia.frame == LastFrame et contenu différent:
+      LogWarning("Replay Crash: Recorded: {0}") ; LogWarning("Replay Crash: Incoming: {0}")
+      throw ArgumentException(
+        "Received input action for frame '{0}' that differs from the one that is already recorded.")
+  _replayInputActions.Add(ia) ; LastFrame = ia.frame
+```
+
+### 4.17 `Replay.ChangeState(FSMState<Replay>)` — `0x3DDCFF0`
+
+Bascule la `FSM<Replay>` (`_replayRunner`, `+0x78`) vers l'état donné ; vérifie
+`GameServerIntegration.HasActiveGameConnectionInfo()`.
+
+### 4.18 `Replay.LockStepAdvanceFrame()` — `0x3DDD2E0`
+
+```text
+LockStepAdvanceFrame():
+  Simulation.PushSimMessage(_replayInputActions[CurrentFrame])   # 0x3E61810
+```
+
+C'est la **poussée de l'input enregistré** dans la simulation, par frame.
+
+### 4.19 `Replay.BeginSpectate()` — `0x3DDCCB0`
+
+```text
+BeginSpectate():
+  Simulation.CreateGame(_gameData, callback, recordFrames: false)   # 0x3E67540
+  Play(PlaybackSpeed)                                              # 0x3DDCB80
+  GoLive()                                                         # 0x3DDCD80
+```
+
+### 4.20 `Replay.LoadReplayFromFile(string path)` — `0x3DDDAB0`
+
+```text
+LoadReplayFromFile(path):
+  using fs = new FileStream(path, Open, Read, ...):
+      LoadFromStream(fs)          # 0x3DDD390
+  return true
+  # sur exception: LogError puis false
+```
+
+### 4.21 `Replay.GenerateCrashMetadata()` — `0x3DDE6D0`
+
+```text
+GenerateCrashMetadata():
+  ms = new MemoryStream()
+  crypto = new CryptoStream(ms, transform, Write, true)
+  WriteToStream(crypto)                 # 0x3DDD5B0
+  b64 = Convert.ToBase64String(ms.ToArray())
+  return new CrashMetadata("replay", { "base64": b64 }, ...)   # 0x3CC7510
+```
+
+### 4.22 FSM de lecture (corps prouvés)
+
+| Méthode | RVA | Corps |
+|---|---:|---|
+| `Replay+PlayReplayState.TransitionIn` | `0x3DDF310` | initialise le pointeur de frame / timer. |
+| `Replay+PlayReplayState.Update` | `0x3DDF3C0` | `StepTo(frame)` + `LockStepAdvanceFrame()`. |
+| `Replay+SeekReplayState.Update` | `0x3DDF5A0` | `StepTo(frame)` + `LockStepAdvanceFrame()`. |
+| `Replay+SeekingLiveReplayState.TransitionIn` | `0x3DDF0C0` | bascule « direct ». |
+| `Replay+SeekingLiveReplayState.Update` | `0x3DDF170` | `StepTo(frame)` (pas de poussée). |
+| `Replay+SeekingLiveReplayState.TransitionOut` | `0x3DDF250` | quitte le direct. |
+
+`StepTo` (`0x3DDD1C0`) → `Simulation.PresentRecordedFrame(inputs, frame)` ;
+`LockStepAdvanceFrame` (`0x3DDD2E0`) → `Simulation.PushSimMessage`.
+
+---
+
 ## 5. Smoke tests
 
 ### 5.1 `RGameSingleton.ShouldCapture(int start, int end)` — `0x3DEA120`
