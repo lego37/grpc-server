@@ -877,7 +877,7 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | `Contact.b0` / `b1` décrivent `other` | **prouvé** (accès `VelocityComponent` + `CollisionFilterComponent(other)`) |
 | `Contact` : `pos[3]` = position prédite de `other`, `radius` = rayon, `depth` = `r_self + r_other - dist(X/Z)` | **prouvé** (décompilation `0x18016EE20`) |
 | Seuil de conservation : `depth >= 0x40000` (epsilon `Q32.32`) | **prouvé** (`0x180014640`) |
-| Facteur `dt` = premier qword du payload de tâche | **inféré** (multiplication vitesse × facteur) |
+| Facteur `dt` = premier qword du payload de tâche | **prouvé runtime** = `0.025 s` (demi-tick ; tick mesuré à 50 ms) |
 | Publication par helpers + `pool_handler` paresseux de `0x38` o | **prouvé** (`0x18016C640/C790/C880`) |
 | Dispatchers `D0 = *(world+0x38)` et `D0+0x48` | **prouvé** (sites d'appel) |
 | Publication hors des corps de tâches | **prouvé** (aucun `call` dans `0x18016EE20`/`0x1801702D0`) |
@@ -885,8 +885,9 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | `0x1801710A0/0x180171260/0x180172594` = une seule fonction découpée en `.pdata` | **prouvé** (`jae`/`jb` de boucle) |
 | Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | **prouvés** (thunks `0x180143780/90/A0`) |
 | Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
-| `FootprintComponent` = `0x30` o, `+0x00` = rayon/offset (`Fixed`) | **prouvé** (accesseur `0x180088CB0`, usage `0x1801580C0`) |
-| Champs sémantiques de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`) et de `FootprintComponent` (hors `+0x00`) | **inconnus** |
+| `FootprintComponent` = `0x30` o : `+0x00` rayon `Fixed`, `+0x10..+0x1C` carré local `±⌊(rayon+0.25)·4+1⌋`, `+0x20` échelle `4` | **prouvé** (setter `0x1800BA9F0`, `0x180296BB0`/`D30`, runtime) |
+| `FootprintComponent+0x08` et `+0x24..+0x2F` | **résidus** (jamais écrits) |
+| Champs sémantiques de `CollisionComponent+0x00..0x17` | **aucun lecteur/écrivain** (réserve) |
 | Exécution parallèle | **inféré** (exécuteur + compteur) |
 
 ---

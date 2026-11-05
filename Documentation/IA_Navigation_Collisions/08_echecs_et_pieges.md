@@ -341,8 +341,8 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
 | Hash `0x87D08F8F` | **résolu** : `ClassPool<std::vector<Entity>>` (clé de `dense_map`, 4 sites) | pas un nom de composant |
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
-| Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` (facteur de prédiction) reste inféré |
-| Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
+| Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` mesuré = `0.025 s` (demi-tick, tick 50 ms) |
+| Champs sémantiques de `CollisionComponent` / `FootprintComponent` | `Footprint` **résolu** (rayon → carré dérivé, scale=4 ; `+0x08/+0x24..` résidus) ; `CollisionComponent+0x00..0x17` = réserve | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **résolu** : présents dans `global-metadata.dat` (champs de `Uncapped.AI.AIFuzzyTuning`, offsets `0x28`/`0x30`/`0x38`) ; l'« absence » venait du dump `DiffableCs`, pas du jeu | — |
 
 > **Règle** : toute fiche doit marquer ces points comme « inféré » ou
