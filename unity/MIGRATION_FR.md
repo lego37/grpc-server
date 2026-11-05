@@ -337,6 +337,23 @@ les cartes PlayMain `2v2` / `1v1`.
   `E:\BattleAces_verify5b_solo.png` (lecture `00:12 / 00:41`, QG local bleu en
   bas a droite, QG ennemi rouge en haut a gauche, trou central non retourne).
   Aucune regression depuis la premiere validation #25.
-- Script de revalidation : `work/BattleAces_verify5.ps1` (menu + navigateur +
-  solo, un seul passage). Voir aussi la note de calibration du clic dans
-  `ECHECS_FR.md`.
+- Script de revalidation : `work/BattleAces_verify5.ps1 -Tag verify5` (menu +
+  navigateur + solo, un seul passage). Voir aussi la note de calibration du
+  clic dans `ECHECS_FR.md`.
+
+## Build #26 et player #26
+
+- Build #26 : `Succeeded (2 erreurs, 7 635 871 090 octets)`, journal
+  `E:\BattleAces_build_buttons2.log`. Les 2 erreurs sont toujours les shaders
+  exportes factices. `BattleAces_Data/globalgamemanagers` date du 06/11/2026
+  00:42 ; l'`.exe` et les DLL du player n'ont pas change (meme binaire Unity).
+- Contenu : habillage retail des boutons (`StyleRetailFrames`,
+  `AppButtonSkin`), badge de gain des cartes (banniere + insigne + `1500`),
+  suppression du libelle « LIEU : » duplique sur les cartes.
+- Revalidation 2026-11-06, 1600x900, `fr` :
+  `E:\BattleAces_verify6_menu.png` (cadres cyan sur les 10 entrees, badges
+  `1500`, `REPLAY` identique a `OPTIONS`),
+  `E:\BattleAces_verify6_browser.png` (boutons retail, `VOIR EN SOLO` orange),
+  `E:\BattleAces_verify6_solo.png` (lecture, `Retour` retail).
+  `ClickDebug` : `HIT` sur `ActionBar/SoloButton` (`ecart=(74,22)`, bouton de
+  300 px).

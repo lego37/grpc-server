@@ -72,8 +72,10 @@ Scripts dans `E:\Battle Aces (Beta)\work` :
   les 16 locales au clavier, une capture par locale ;
 - `BattleAces_screens.ps1 -processId` : ouvre les 8 ecrans secondaires depuis
   le menu, capture chacun et revient au menu ;
-- `BattleAces_verify5.ps1` : revalidation du build #25 en un passage (menu,
-  navigateur, `VOIR EN SOLO`), relance le player et capture trois PNG ;
+- `BattleAces_verify5.ps1 -Tag verifyN` : revalidation en un passage (menu,
+  navigateur, `VOIR EN SOLO`), relance le player et capture trois PNG
+  suffixes par le tag (`-Tag verify5` = build #25, `-Tag verify6` = build
+  #26) ;
 - `BattleAces_sweep23.ps1` (archive) : balayage des 16 locales sur le build
   #23, conserve pour reference.
 
@@ -94,14 +96,22 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   ennemi (rouge) en haut a gauche ; le trou central n'est plus retourne.
 - Fond du menu retail restaure (grille, halo, vignette, aplat bleu nuit) avec
   des alphas fixes apres `NormalizeMaterials`. Voir `UI_REELLE_FR.md`.
+- Boutons du menu alignes sur le retail : les cadres cyan des entrees
+  (SAISON, DECK, OBJETS, AMIS, BOUTIQUE, CLASSEMENTS, CONTRATS, PLANS) sont
+  retablis par `StyleRetailFrames`; `REPLAY`, `RETOUR` et la barre d'action du
+  navigateur de replays utilisent les vrais sprites `UI-commonButton_*` via
+  `AppButtonSkin`; les cartes de mode affichent le badge de gain retail
+  (banniere, insigne, `1500`). Voir `UI_REELLE_FR.md`.
 - Polices : secours dynamique complet (TTF/OTF) en tete de chaine pour
   JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
-- Player **build #25** valide : 13 ecrans, 16 locales, navigateur et lecture
-  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 600 574` octets.
-  Menu capture dans `E:\BattleAces_p25_menu.png`. **Revalide le 2026-11-05**
-  (menu, navigateur, `VOIR EN SOLO`) : captures
-  `E:\BattleAces_verify5_menu.png`, `_verify5_browser.png`,
-  `_verify5b_solo.png`, aucune regression.
+- Player **build #26** valide : 13 ecrans, 16 locales, navigateur et lecture
+  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 871 090` octets
+  (`BattleAces_Data/globalgamemanagers` du 06/11/2026 00:42). Boutons habilles
+  retail, badge de gain des cartes retabli. Captures
+  `E:\BattleAces_verify6_menu.png`, `_verify6_browser.png`, `_verify6_solo.png`
+  (`ClickDebug` -> `HIT` sur `ActionBar/SoloButton`). Build #25 (taille
+  `7 635 600 574`) reste la reference precedente : captures
+  `E:\BattleAces_verify5_*.png`.
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,

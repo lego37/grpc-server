@@ -22,6 +22,7 @@ les points **non résolus**, avec la raison exacte.
 | **Primitives `fmath::Fixed`** | `mul/add/sub/div/sqrt/rsqrt/recip/square/near` prouvées | [`../IA_Navigation_Collisions/fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) |
 | **Corps réel des exports `Sim*`** | wrapper → lambda → corps | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |
 | **Arguments CLI replay** | `--ReplayFiles` etc., casse exacte | littéraux metadata 13952/13954/13955/13951 + `ParseAliases` case-sensitive |
+| **Badges de gain des cartes de mode** | `RatingRankContainer` activé, bannière opaque, valeur `1500` ; insigne importé depuis le PNG brut (`BuildApp.ImportRetailBadgeIcon`) car la copie d'atlas est en `0x0` | `unity/UI_REELLE_FR.md` § « Badge de gain » |
 
 ---
 

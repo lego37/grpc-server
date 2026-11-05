@@ -160,9 +160,47 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - `HDRP/10` et `RGame/09` ne contiennent plus d'inférence replay (hors légende).
 - Vérification : 217 fichiers, 0 lien cassé, 0 tableau irrégulier.
 
+
 ---
 
-## Prochaine session — checklist
+## 2026-11-06 - Boutons retail du menu (session 7)
+- Retour utilisateur : « les boutons ne sont pas les memes que dans la version
+  retail », seuls `OPTIONS` et `QUITTER` etaient corrects.
+- Diagnostic (`MenuProbe BA_PROBE_DUMP=7` sur le menu, plus la capture retail
+  `demarrage/preuves/2026-10-28/accueil_retail_20261028_1947.png`) : les cadres
+  des boutons du menu sont des lignes `TopBorder`/`LeftBorder`/`RightBorder`/
+  `BottomBorder` colorees par un materiau additif factice
+  (`UI_AddColor_MenuButtonsBorder`). Une fois le materiau neutralise
+  (`NormalizeMaterials`), ces lignes recevaient `(0.04, 0.09, 0.145, 0.35)` :
+  invisibles sur le fond du menu. `OPTIONS`/`QUITTER` avaient survecu car leur
+  fond est le sprite `UI-commonButton_Base`, sans materiau additif.
+- Correction : `MenuController.StyleRetailFrames` (appele au menu et sur chaque
+  ecran) remet cadre cyan `(0, 0.60, 1, 0.24)`, separateurs `0.12`, accents de
+  cartes `(0.70, 0.85, 1, 0.30)`, fonds translucides `(0.03, 0.08, 0.14, 0.35)`
+  et accent de survol eteint au repos. Deux pieges corriges : les entrees
+  BATTLEPASS / SAISON 1 portent leurs cadres en enfants directs (pas de groupe
+  `Borders`) et leur fond s'appelle `Hover` ; et `FindDeep` renvoyait la racine,
+  si bien que le `LeftBorder` du `HighlightBorder` etait double sur le bord
+  gauche (utiliser `Transform.Find`).
+- Mesure : le rendu HDRP melange en espace lineaire. Un alpha 0.66 donnait un
+  cadre `(25,157,216)` pour une reference retail `(2,72,134)` ; l'alpha 0.24
+  donne `(0,72,141)`.
+- Boutons applicatifs : `REPLAY`, `RETOUR` et la barre d'action du navigateur
+  de replays etaient des aplats bleu nuit. Nouveau `AppButtonSkin`
+  (sprites `UI-commonButton_Base`/`Hover`/`Pressed`/`Disabled`/`shadow` et
+  `secondary` orange pour `VOIR EN SOLO`), avec ombre portee et transitions.
+- Reste ouvert : badge de gain des cartes de mode **retabli** (banniere,
+  insigne importe depuis le PNG brut, valeur `1500`). L'insigne depend de
+  `BuildApp.ImportRetailBadgeIcon` : sans cet import, le badge s'affiche sans
+  icone.
+- Fichiers : `Assets/App/Runtime/MenuController.cs`,
+  `Assets/App/Runtime/AppButtonSkin.cs`,
+  `Assets/App/Runtime/ReplayBrowser.cs`, `Assets/App/Runtime/ReplayPlayer.cs` ;
+  docs `work/unity/UI_REELLE_FR.md`, `ECHECS_FR.md`, `README_FR.md`.
+
+---
+
+## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
 3. Choisir une fiche « partiel » dans `06_matrice_services.md`.

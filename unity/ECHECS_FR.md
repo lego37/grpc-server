@@ -59,6 +59,36 @@ donne la cause retenue et le fichier corrige ; les captures et logs restent sur
   (`1v1`, `2v2`, `1vAI`) que le re-patch de langue ne remplace plus.
 - **Liste deroulante invisible** : `Template/Viewport` exporte en taille
   nulle. `FixDropdownTemplate` repare la geometrie a l'execution.
+- **Boutons sans cadre (sauf OPTIONS / QUITTER)** : les cadres des boutons du
+  menu viennent de lignes colorees par un materiau additif factice
+  (`UI_AddColor_MenuButtonsBorder`). `NormalizeMaterials` les passait au bleu
+  nuit `(0.04, 0.09, 0.145, 0.35)` : invisibles. `OPTIONS`/`QUITTER` avaient
+  survecu parce que leur fond est un sprite (`UI-commonButton_Base`) sans
+  materiau additif. Corrige par `StyleRetailFrames` (cadre `(0,0.60,1,0.24)`,
+  separateurs `0.12`, accents de cartes `(0.70,0.85,1,0.30)`). Premiere
+  tentative a alpha 0.66 : cadre deux fois trop lumineux, le rendu HDRP
+  melange en espace lineaire. Voir `UI_REELLE_FR.md`.
+- **Fond des entrees BATTLEPASS / SAISON 1 clair** : ces deux boutons portent
+  leurs `Borders` en enfants directs (pas de groupe `Borders`) et leur fond
+  s'appelle `Hover`. `StyleRetailFrames` ne traitait le fond que dans la
+  branche `Borders` : les deux entrees gardaient le glow blanc
+  `UI-mainMenuButton_Highlight` a alpha 1. Corrige en traitant aussi les
+  cadres poses directement sur le bouton.
+- **Boutons applicatifs sans habillage** : `REPLAY`, `RETOUR` et la barre
+  d'action du navigateur de replays etaient des aplats bleu nuit. Habilles
+  avec les sprites retail par `AppButtonSkin` (standard + orange
+  `secondary`).
+- **Badge de gain des cartes de mode** : `RatingRankContainer` et
+  `LeagueRankContainer` sont inactifs dans l'export, et le sprite
+  `UI-Icon-League-Iron` de l'atlas a une `textureRect` de `0x0`. Le PNG brut
+  `Assets/UI-Icon-League-Iron.png` est donc copie dans
+  `Assets/App/Resources/` et importe en Sprite par
+  `BuildApp.ImportRetailBadgeIcon` ; le badge affiche banniere + insigne +
+  `1500`. Sans cet import, l'insigne manque (le reste du badge s'affiche).
+- **Banniere de badge translucide** : `RankBanner` a un alpha d'environ 0.8,
+  l'art de la carte restait visible au travers. Deuxieme passe du meme sprite
+  dans un enfant `AppRankBannerFill` place en premier sibling (sinon il
+  recouvre l'insigne).
 
 ## Replays
 

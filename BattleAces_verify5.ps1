@@ -1,7 +1,10 @@
 param(
     [string]$Player = 'E:\BattleAcesPlayer\BattleAces.exe',
     [int]$Width = 1600,
-    [int]$Height = 900
+    [int]$Height = 900,
+    # Suffixe des captures/journaux : un par build verifie
+    # (ex. -Tag verify5 pour le build #25, -Tag verify6 pour le build #26).
+    [string]$Tag = 'verify5'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -32,11 +35,11 @@ $captures = @()
 Stop-Player
 $env:BA_START_LOCALE = 'fr'
 Remove-Item Env:\BA_START_SCREEN -ErrorAction SilentlyContinue
-$log = 'E:\BattleAces_verify5_menu.log'
+$log = "E:\BattleAces_${Tag}_menu.log"
 $proc = Start-Process $exe -ArgumentList "-screen-width $Width -screen-height $Height -screen-fullscreen 0 -logFile `"$log`"" -PassThru
 $proc = Wait-Client 40
 Start-Sleep -Seconds 9
-$out = 'E:\BattleAces_verify5_menu.png'
+$out = "E:\BattleAces_${Tag}_menu.png"
 $info = & "$work\BattleAces_shot.ps1" -out $out -processId $proc.Id
 $captures += "menu: $out | $info"
 Stop-Player
@@ -44,11 +47,11 @@ Stop-Player
 # --- 2. Navigateur de replays ---
 $env:BA_START_LOCALE = 'fr'
 $env:BA_START_SCREEN = 'ReplayBrowser'
-$log = 'E:\BattleAces_verify5_browser.log'
+$log = "E:\BattleAces_${Tag}_browser.log"
 $proc = Start-Process $exe -ArgumentList "-screen-width $Width -screen-height $Height -screen-fullscreen 0 -logFile `"$log`"" -PassThru
 $proc = Wait-Client 40
 Start-Sleep -Seconds 10
-$out = 'E:\BattleAces_verify5_browser.png'
+$out = "E:\BattleAces_${Tag}_browser.png"
 $info = & "$work\BattleAces_shot.ps1" -out $out -processId $proc.Id
 $captures += "browser: $out | $info"
 
@@ -59,11 +62,11 @@ $captures += "browser: $out | $info"
 # dessus=ActionBar (sans /SoloButton), relancer la capture.
 & "$work\BattleAces_click.ps1" -x 731 -y 687 -processId $proc.Id -space client -wait 3000 | Out-Null
 Start-Sleep -Seconds 9
-$out = 'E:\BattleAces_verify5_solo.png'
+$out = "E:\BattleAces_${Tag}_solo.png"
 $info = & "$work\BattleAces_shot.ps1" -out $out -processId $proc.Id
 $captures += "solo: $out | $info"
 Stop-Player
 
 $captures | ForEach-Object { Write-Output $_ }
 Write-Output "--- dernier clic (ClickDebug) ---"
-Select-String -Path 'E:\BattleAces_verify5_browser.log' -Pattern '\[ClickDebug\] clic' -ErrorAction SilentlyContinue | Select-Object -Last 1 | ForEach-Object { $_.Line }
+Select-String -Path "E:\BattleAces_${Tag}_browser.log" -Pattern '\[ClickDebug\] clic' -ErrorAction SilentlyContinue | Select-Object -Last 1 | ForEach-Object { $_.Line }

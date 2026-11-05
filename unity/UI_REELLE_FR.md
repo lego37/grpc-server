@@ -75,6 +75,70 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
 `ignoreLayout = true` ; pour la boutique, le hook vise directement
 `ShopButton`.
 
+#### Cadres retail (`StyleRetailFrames`)
+
+- Symptome : seuls `OPTIONS` et `QUITTER` avaient l'air des boutons du jeu ;
+  les entrees du menu (SAISON, DECK, OBJETS, AMIS, BOUTIQUE, CLASSEMENTS,
+  CONTRATS, PLANS D'UNITE) n'etaient que du texte sans cadre.
+- Cause : ces boutons tirent leur cadre de lignes nommees
+  `TopBorder`/`LeftBorder`/`RightBorder`/`BottomBorder` dont la couleur
+  (0, 0.66, 1) etait animee par un materiau **additif** factice
+  (`UI_AddColor_MenuButtonsBorder`). Apres `NormalizeMaterials` ces lignes
+  recevaient le bleu nuit `(0.04, 0.09, 0.145, 0.35)` : invisibles sur le
+  fond du menu. Les boutons `OPTIONS`/`QUITTER` n'ont pas ce probleme : leur
+  fond est le sprite `UI-commonButton_Base`, sans materiau additif.
+- `StyleRetailFrames` (appele depuis `BuildMenu` et `PrepareScreen`) retablit :
+  - cadre des boutons a cadre = `(0, 0.60, 1, 0.24)` ;
+  - separateurs de section (`PlayerInfo`, `TitleSection`) et piste de
+    progression = `(0, 0.60, 1, 0.12)` ;
+  - crochets/coins/lignes des cartes de mode (`Brackets`, `Corners`,
+    `LinesContainer`) = `(0.70, 0.85, 1, 0.30)` ;
+  - fond translucide (`Background`/`Hover`/`BG` portant le sprite
+    `UI-mainMenuButton_Highlight`) = `(0.03, 0.08, 0.14, 0.35)`, ce qui rend
+    le fond legible sans masquer la grille ;
+  - trait d'accent `HighlightBorder/LeftBorder` = alpha 0 au repos (sinon le
+    bord gauche serait dessine deux fois).
+- Les alphas sont volontairement faibles : le rendu HDRP melange en espace
+  **lineaire**, un alpha 0.66 donnait un cadre deux fois plus lumineux que la
+  reference. Valeur cible mesuree sur la capture retail : cadre `(2,72,134)`.
+- Aucun bouton a sprite `UI-commonButton_*` n'est touche : `OPTIONS` et
+  `QUITTER` gardent leur apparence d'origine.
+- `Update` rallume le cadre au survol (recherche par `EventSystem.RaycastAll`,
+  lecture seule) : les presets d'animation Doozy du survol ne tournent pas.
+
+#### Badge de gain des cartes de mode
+
+- La capture retail montre, en haut a droite de chaque carte, une banniere
+  biseautee avec un insigne et la valeur `1500`.
+- Le conteneur `RatingRankContainer` (et sa banniere `LeagueRankContainer`) est
+  **inactif** dans l'export : `ShowCardRatings` l'active, recale la banniere
+  dans le coin (certaines cartes l'exportent a `(150,-17)`), place la valeur
+  `1500` au-dessus du chevron et dessine le sprite `RankBanner` une seconde
+  fois (il est translucide, alpha ~0.8) pour un fond opaque.
+- L'insigne (`UI-Icon-League-Iron`) n'existe qu'en PNG brut
+  (`Assets/UI-Icon-League-Iron.png`) : la copie Sprite de l'atlas a une
+  `textureRect` de `0x0`. `BuildApp.ImportRetailBadgeIcon` copie le PNG dans
+  `Assets/App/Resources/` et l'importe en Sprite ; `MenuController.BadgeIcon`
+  le charge par `Resources.Load<Sprite>`. Sans cet import, le badge reste
+  affiche sans insigne.
+- Le style du chiffre est force (`UiLocalization.SetRaw`, taille 20, blanc
+  bleute) pour ne pas dependre des libelles retail.
+
+#### Boutons ajoutes par l'application (`AppButtonSkin`)
+
+- `REPLAY`, `RETOUR`, la barre d'action du navigateur de replays et ses menus
+  n'existent pas dans les prefabs : ils etaient dessines en aplats bleu nuit
+  sans cadre.
+- `AppButtonSkin` leur applique les vrais sprites retail :
+  `UI-commonButton_Base`/`_Hover`/`_Pressed`/`_Disabled` + `_shadow` pour les
+  boutons standards, `UI-commonButton_secondary_*` (orange) pour l'action
+  principale (`VOIR EN SOLO`). Les transitions passent en `SpriteSwap` et une
+  ombre `AppButtonShadow` est ajoutee, comme sur `OPTIONS`.
+- Couleur de libelle des boutons standards : `(0.72, 0.75, 0.78)` (relevee sur
+  `OPTIONS`) ; `(0.05, 0.06, 0.08)` sur le bouton orange.
+- Les sprites viennent de `Resources/ReplayUiCatalog.asset`, qui pointe les
+  copies racine `Assets/UI-*.asset` (voir `ECHECS_FR.md`).
+
 ### Localisation
 
 - Source : 29 tables, 1 503 cles extraites vers
@@ -204,6 +268,9 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   `CLASSEMENT` ouvre le leaderboard.
 - Badge `FriendsOnline/NumFriends` force a `3` pour correspondre aux amis de
   demonstration.
+- Les cartes de mode affichent le badge de gain retail (banniere + insigne +
+  `1500`) ; le libelle « LIEU : » exporte est masque, seul le nom de carte
+  reste.
 
 #### Fond du menu
 

@@ -131,6 +131,12 @@ couleurs du menu retail via `ReplayUiCatalog`.
 - Actions : `VOIR EN SOLO` (250 x 64) lance le replay selectionne ;
   `VOIR AVEC D'AUTRES` est **desactive** et grise, avec la mention hors ligne
   (`@App/ReplayOffline`) ; `PLUS D'OPTIONS`, `STATISTIQUES`, `RETOUR`.
+- Tous ces boutons, ainsi que la barre de lecture, utilisent les sprites
+  retail via `AppButtonSkin` : `UI-commonButton_Base`/`_Hover`/`_Pressed`/
+  `_Disabled` + ombre pour les boutons standards (meme rendu que `OPTIONS`),
+  `UI-commonButton_secondary_*` (orange) pour `VOIR EN SOLO`. Geometrie
+  inchangee (le clic de validation `VOIR EN SOLO` reste a `(731,687)` en
+  1600 x 900).
 - La selection d'une ligne recharge l'apercu et les decks sans lancer la
   simulation complete. `VOIR EN SOLO` appelle `MenuController.OpenReplay`
   puis l'ecran `ReplayUI` ; le `RETOUR` du lecteur revient au navigateur.
