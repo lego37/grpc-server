@@ -28,6 +28,9 @@ bonne fiche et à voir ce qui manque.
 
 Contrats générés exhaustifs : [`reseau_et_steam/rgame_generated/annexes/`](../reseau_et_steam/rgame_generated/annexes/README.md).
 
+**Comportement du serveur de référence** (FrontEmu, handler par handler, avec
+code) : [`services/12_serveur_de_reference.md`](../reseau_et_steam/services/12_serveur_de_reference.md).
+
 ---
 
 ## 2. Services UI (13)

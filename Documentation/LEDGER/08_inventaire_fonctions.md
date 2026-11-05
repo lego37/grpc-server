@@ -121,6 +121,7 @@ des observations runtime ; les fiches indiquent le niveau de preuve.
 | Sécurité | [`../reseau_et_steam/07_securite_et_modele_de_confiance.md`](../reseau_et_steam/07_securite_et_modele_de_confiance.md) |
 | Recettes d'implémentation | [`../reseau_et_steam/08_recettes_implementation.md`](../reseau_et_steam/08_recettes_implementation.md) |
 | 11 services (rôle, flux, dépendances, entrées, contraintes, recettes) | [`../reseau_et_steam/services/README.md`](../reseau_et_steam/services/README.md) |
+| Comportement du serveur de référence (FrontEmu, handler par handler) | [`../reseau_et_steam/services/12_serveur_de_reference.md`](../reseau_et_steam/services/12_serveur_de_reference.md) |
 | Messages / enums protobuf | [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
 
 ---
