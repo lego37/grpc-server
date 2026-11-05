@@ -180,9 +180,25 @@ Tout est disponible : scène, `MapMeta`, `InitialState`, `ScriptGraphAsset`,
 
 ### 7.2 Écrire une carte
 
-Tout est disponible sauf l'outil de génération `.cells.bytes` /
-`.height.bytes` (outil éditeur, non documenté ici). Voir §6 de la même fiche
-et [04_pathfinding.md](04_pathfinding.md) §2.
+**Recette prouvée** (le client génère les cellules, il ne lit pas de fichier
+binaire pré-calculé) :
+
+1. Créer une `Texture2D` **readable** `PathfindTexture` (une couleur par
+   sommet ; canal → `SimMapCellFlag`, bit 0 = `Pathable`).
+2. `MapMeta.LoadMapData` (`0x3DBF660`) :
+   - si `PathfindTexture == null` → `LogWarning("No pathfind texture in map metadata!")` ;
+   - si `!isReadable` → `LogError("Map texture is not readable, please set import settings accordingly!")` ;
+   - écrit `SimCellDataHeader { NumVertsX, NumVertsZ, (long)(CellSize * 2^32) }`
+     via `ToBytes<SimCellDataHeader>` ;
+   - parcourt les pixels (`GetPixel`) et écrit un octet de flag par cellule ;
+   - stocke le tout dans `_cellData` (`+0x70`).
+3. `BuildGameData` copie `_cellData` dans `GameData.MapConfig.CellData` ;
+   `SimCreateWorld` (`0x18000EF80`) → `0x180033120` le lit.
+
+`.height.bytes` **n'est pas lu par le client** : `MapMeta` n'a aucun champ
+hauteur ; `HeightExtension` est une constante d'outil éditeur, et `SystemHeight`
+reçoit sa hauteur d'un composant runtime (`0xBBFF0DB`). Voir
+[04_pathfinding.md](04_pathfinding.md) §2.1–2.2.
 
 ### 7.3 Écrire une unité
 

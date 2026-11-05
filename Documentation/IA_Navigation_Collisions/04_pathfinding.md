@@ -82,6 +82,14 @@ de l'IA (distances, obstacles, bases).
 `MapMeta` les charge via `LoadMapData()` et expose
 `ReadOnlySpan<byte> CellData` (champ privé `_cellData`, offset `0x70`).
 
+> **Preuve (résolu)** : le client **ne lit pas** `.height.bytes`.
+> `MapMeta.LoadMapData` (RVA `0x3DBF660`) **génère** `_cellData` depuis
+> `PathfindTexture` (`GetPixel` + `BinaryWriter`) ; il n'existe **aucun champ
+> hauteur** dans `MapMeta` (seul `_cellData` à `+0x70`). `HeightExtension` est
+> une constante d'**outil éditeur** (`RGameConsts.HeightExtension`), et
+> `SystemHeight` reçoit sa hauteur d'un composant runtime (`0xBBFF0DB`), pas de
+> ce fichier. Voir `09_etat_et_limites.md` §7.2.
+
 ### 2.2 En-tête binaire
 
 ```csharp
@@ -103,6 +111,13 @@ Trois pièges :
 3. Le fichier n'a **pas** de magic/version : c'est un dump brut, produit par
    l'éditeur. Un fichier d'une autre build peut être silencieusement
    incompatible.
+
+> **Génération prouvée** : `MapMeta.LoadMapData` (RVA `0x3DBF660`) écrit ce
+> header via `ToBytes<SimCellDataHeader>` ; `CellSize` y est converti en
+> **Q32.32** (`float * 2^32`, constante `4294967296.0`) — donc `0.5` devient
+> `0x0000000080000000`. Les cellules sont ensuite produites une par une depuis
+> `PathfindTexture.GetPixel(x, z)` (canal → `SimMapCellFlag`, bit 0 =
+> `Pathable`).
 
 ### 2.3 Le flag de cellule
 

@@ -60,11 +60,49 @@ def FrontConnection(self, request_iterator, context):
   aucun message entrant n'est en cours.
 - À la fermeture : `sess.closed = True`, `sess.out.put(None)`.
 
-`process_front` (dispatch) couvre les 32 cas de
-[`01_front_service.md`](01_front_service.md) §3.1. Chaque cas :
-1. lit `msg.<champ>` ;
-2. construit le `FrontClientConsumer` avec `message_context` copié ;
-3. `sess.out.put(r)`.
+`process_front` (dispatch) couvre les cas de
+[`01_front_service.md`](01_front_service.md) §3.1. Chaque cas lit
+`msg.<champ>`, construit le `FrontClientConsumer` avec `message_context` copié,
+puis `sess.out.put(r)`.
+
+### 2.1 Dispatch `process_front` — 30 branches (ordre observé)
+
+| Reçu | Réponse(s) émise(s)/poussée(s) |
+|---|---|
+| `check_client_version` | `version_response` |
+| `get_filtered_environments` | `filtered_environments_response` |
+| `steam_login_request` | `login_response`, `version_response`, `debug_info_update` |
+| `profile_request` | `profile_response` |
+| `debug_command_notification` | `profile_response` |
+| `save_decks_request` | `save_decks_response` |
+| `save_deck_request` | `save_deck_response` |
+| `save_selected_deck_request` | `save_deck_response` |
+| `update_deck` | (traité, sans réponse dédiée) |
+| `get_game_versions` | `get_game_versions_response` |
+| `create_game_request` | `create_game_response` |
+| `join_matchmaking_queue` | `matchmaking_queue_update`, `matchmaking_game_found_notification` |
+| `leave_matchmaking_queue` | `matchmaking_queue_update` |
+| `create_lobby_request` | `create_lobby_response` |
+| `update_lobby_state_request` | `update_lobby_state_response`, `lobby_closed_notification` (push) |
+| `clear_last_game_conn_info_request` | `clear_last_game_conn_info_response` |
+| `validate_judge_login_request` | `validate_judge_login_response` |
+| `judge_pay_request` | `judge_pay_response` |
+| `reconcile_progression_request` | `reconcile_progression_response` |
+| `save_cosmetic_loadout_request` | (traité) |
+| `invite_player_to_party_request` | `invite_player_to_party_response`, `party_invite_request_notification` |
+| `cancel_invite_to_party_request` | `cancel_invite_to_party_response`, `party_invite_update_notification` |
+| `party_invite_reply_request` | `party_invite_reply_response`, `party_invite_update_notification` |
+| `disband_party_notification` | (traité) |
+| `update_in_game_status_notification` | `matchmaking_queue_update` |
+| `sent_rich_presence_join_request_notification` | (traité) |
+| `tutorial_part_complete_notification` | (traité) |
+| `survey_1_criteria_met_notification` | (traité) |
+| `report_pay_notification` | (traité) |
+| `bi_client_telemetry_notification` | (traité) |
+
+> 30 branches dans le serveur de référence ; les 2 cas restants de l'enveloppe
+> (tags 10–41) ne sont pas exercés par ce montage. Chaque réponse reprend le
+> `message_context` du message reçu.
 
 ---
 

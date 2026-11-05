@@ -53,8 +53,10 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
    `45`, `75`) : assets présents, aucun déclencheur câblé dans ce build ;
 5. branches dégénérées de l'évaluateur flou (`IA/02`) : n'apparaissent pas
    dans l'authoring retail ;
-6. format binaire `.height.bytes` : produit par l'outil éditeur (non livré) ;
-   le loader natif le lit, mais le format n'est pas exposé par le code managé ;
+6. ~~format binaire `.height.bytes`~~ **résolu le 2026-11-05** : le client ne le
+   lit pas. `MapMeta` n'a aucun champ hauteur ; `MapMeta.LoadMapData`
+   (`0x3DBF660`) génère `_cellData` depuis `PathfindTexture`, et `SystemHeight`
+   reçoit sa hauteur d'un composant runtime (`0xBBFF0DB`) ;
 7. texture `_Hologram_Noise` (`UIHologram`) : absente des trois bundles
    extraits (voir `ui_menus/shaders/12`) ;
 8. scène cockpit (`b0e7222a…`) : GUID introuvable dans l'export (repli
