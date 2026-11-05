@@ -451,7 +451,11 @@ La décompilation de `0x18016EE20` établit la **sémantique complète** des cin
   `fmath::Fixed` de `PositionComponent(other)` (élément de `0x48` o, `[0]/[1]/[2]`
   = X/Y/Z), auxquels s'ajoute `VelocityComponent(other) * dt` si `b0 == 0` **et**
   `b1 == 0` (`VelocityComponent` a un élément de `0x90` o). `dt` est le premier
-  qword de la structure pointée par `param_1[3]` (**inféré** comme pas de temps).
+  qword de la structure pointée par `param_1[3]` : **mesuré runtime à `0.025 s`**
+  (Fixed `0x06666666`, constant sur la partie). C'est le pas de la prédiction
+  `pos + vel·dt`. Sa relation exacte au tick managé (`GameServerIntegration.
+  DefaultSimTickRate = 20`, 50 ms) n'est **pas tranchée** : `0.025 s` vaut
+  exactement un **demi-tick**.
 - `v3` = **rayon de collision de `other`** : champ `+0x18` d'une entrée de
   `0x210` o indexée par l'entité (`0x18029CD90` puis `0x18029FC50`), homologue
   de `UnitRadius` (cf. `../HDRP/04_unites_et_donnees.md` §1).
@@ -716,8 +720,9 @@ qui doivent rester introuvables par le broadphase.
 - Pas de résolution **par impulsion physique** (aucun symbole `RigidBody`,
   `ContactSolver`, `Friction`, `Restitution` dans le binaire).
 - Pas de **continuous collision detection** : les unités rapides peuvent
-  traverser un mur fin entre deux ticks. Le pas de simulation est de 50 ms
-  (`GameServerIntegration.DefaultSimTickRate = 20`), soit 2 m à 40 m/s.
+  traverser un mur fin entre deux ticks. Le pas de prédiction natif mesuré est
+  de **25 ms** (`dt = 0.025 s`, §5.2) — la moitié du tick managé annoncé
+  (50 ms) — soit **1 m** à 40 m/s.
 - Pas de **collision 3D** : tout est en X/Z ; la hauteur est décorative.
 
 ### 8.3 Comment une unité est « poussée »

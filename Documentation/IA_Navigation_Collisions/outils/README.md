@@ -233,6 +233,16 @@ décroissant ~`×0.40`/tick ; défaut `b = 0xFFFF`.
 
 ---
 
+## `frida_dt_dump.js` — lire le `dt` de la prédiction de contact
+
+Se pose sur la tâche de contacts d'entités `Simulation.dll+0x16EE20` et lit le
+premier qword de `*(param_1[3])` (contexte `+0x18`), soit le `dt` (Fixed Q32.32)
+de la prédiction `pos + vel·dt`.
+
+Résultat vérifié : `dt = 0.025 s` (Fixed `0x06666666`), constant sur la partie.
+
+---
+
 ## `vtdump.py` — lire une table de pointeurs
 
 ```powershell

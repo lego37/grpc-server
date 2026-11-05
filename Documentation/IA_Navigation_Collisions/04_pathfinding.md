@@ -498,9 +498,14 @@ donc du **résidu mémoire**, pas une donnée.
 
 `+0x25` : les **deux branches d'insertion** de `0x180138BC0` initialisent la
 valeur à `0` puis font `|= 1` — le **bit 0 = « état présent dans le tas »**.
-Les bits `3` et `4` (masque `0x18`) sont posés ailleurs et **bloquent la
-decrease-key** dans `0x1801354D0` (état fermé / type d'arête) ; leur sens exact
-reste **inféré**.
+Un scan exhaustif des écritures byte/word/dword à `+0x24`/`+0x25` dans la zone
+A\* ne trouve que : l'initialisation `= 0` (`0x18013D18E`), l'insertion
+`0` puis `|= 1`, et des **copies** d'état (`0x180139570`, `0x180139A19`,
+`0x18013A8CE`, …). **Aucun site de la retail ne pose les bits `3`-`4`** : le test
+`(état[+0x25] & 0x18) == 0` qui garde la decrease-key dans `0x1801354D0` est
+donc **toujours vrai** en pratique — une **garde héritée/inutilisée**, pas un
+marqueur de fermeture actif. `+0x24`, lui, est bien recopié depuis l'état parent
+(`0x180135414`, `0x180135714`).
 
 Déroulement :
 
