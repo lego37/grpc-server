@@ -25,7 +25,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Pipeline carte → `MapFrame` | **prouvé** | — |
 | `CellShape` (masque 4 bits) | **prouvé** | — |
 | Algorithmes de pathfinding | **prouvé** : A\* sur graphe de coins (`0x180136F60`) | sémantique des seuils d'arête |
-| Graphe de navigation runtime (nœud `0x30`, arête `0x28`, chunk `0xC`) | **prouvé** | conversion angle → normale, clé de chunk |
+| Graphe de navigation runtime (nœud `0x30`, arête `0x28`, table nœud → états `0xC`) | **prouvé** | conversion angle → normale |
 | Collisions (3 tâches) | **prouvé** | sémantique des champs |
 | Layouts `CollidedComponent` (`0x10`) / `CollisionComponent` (`0x38`) | **prouvé** | sens des champs |
 | Flux de commandes IA → sim | **prouvé** | contenu des événements |
@@ -59,7 +59,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | `CellShape` masque 4 bits | enum + cohérence des noms |
 | `SimCellDataHeader` = `(int32, int32, int64)` | struct managé |
 | `PathfindService` = `0x388` o, ctor `0x18009E3D0`, stocké à `SystemPathfind+0x18` | site d'allocation + constructeur `0x1800F6170` |
-| Graphe : nœud `0x30` o, arête `0x28` o, index de chunks `0xC` o | copies `0x18013D3D0`, relaxation `0x1801354D0`, recherche `0x18013C780` |
+| Graphe : nœud `0x30` o, arête `0x28` o, table nœud → états `0xC` o | copies `0x18013D3D0`, relaxation `0x1801354D0`, `equal_range` `0x18013C780`, init `0x18013CFD0` |
 | Solveur A\* `0x180136F60` : `g + h` euclidien, tas min, decrease-key | décompilation |
 | Waypoints `0x18` o écrits dans `PathStateComponent` | `0x18009C960`, hash `0x7BDB80E5` |
 | `CollidedComponent` = `0x10` o (3 `u16` + `pad` + `qword`) | `emplace` `0x18016C4F0` |
@@ -102,7 +102,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 | `MinObstacleWidth` = goulet minimal | nom + usage | seuil de passage |
 | `EdgeObstacleMap` = booléen par arête | nom + longueur | indexation |
-| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | mécanisme **prouvé** (test sur `nœud+0x18`, `return`, copie vers le successeur) ; interprétation « clearance » inférée | mauvais seuil de passage |
+| Seuil d'arête `+0x10` / valeur `+0x18` = clearance | mécanisme **prouvé** (test sur `état+0x18`, `return`, copie vers le successeur) ; interprétation « clearance » inférée | mauvais seuil de passage |
 
 ---
 
@@ -127,8 +127,8 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Rôle du second graphe soumis par `0x180175890` (avant `0x180175040`) | non identifié | trace d'exécution ; n'affecte pas le routage des événements |
 | Type indexé par `0x87D08F8F` | clé de `dense_map` identifiée, nom inconnu | énumérer les `dense_map` du registre |
 | Conversion angle → normale du wedge | non localisée | décompiler la construction de `MapData+0x80` |
-| Clé de l'index de chunks | formule non décodée | comparer les clés aux coordonnées des coins |
-| Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié du nœud ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
+| ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
+| Bits des drapeaux d'arête `+0x20` et d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé dans les 3 DLL | instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
 | Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
@@ -194,8 +194,9 @@ Par ordre de rentabilité :
    valide, pour obtenir une première exécution prouvée.
 4. **Identifier le type indexé par `0x87D08F8F`** en énumérant les
    `entt::dense_map` du registre simulation.
-5. **Décoder la clé de l'index de chunks** en la comparant aux coordonnées des
-   coins d'une carte retail.
+5. **Trancher l'interprétation « clearance »** des champs d'arête `+0x10` /
+   `+0x18` en comparant les valeurs du graphe aux largeurs de couloir d'une
+   carte retail.
 6. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
 
 ---

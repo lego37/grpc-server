@@ -272,6 +272,15 @@ Les vraies tables sont :
 | **Correctif** | graphe d'appels Ghidra : `Step 0x180175890 → 0x180175040 → variantes → 0x1801710A0` ; `0x180175040` choisit la plus petite des 5 storages |
 | **Leçon** | ne jamais conclure « pas d'appelant » depuis une recherche de données ; croiser avec les `call` directs et les bornes `.pdata`. Un découpage `.pdata` peut représenter **une seule** fonction (le `jae`/`jb` de boucle le prouve) |
 
+### 4.13 « Index de chunks » confondu avec la table nœud → états
+
+| | |
+|---|---|
+| **Symptôme** | la fiche annonçait un index spatial de chunks de `0xC` octets `{clé, début, nombre}` et une clé spatiale non décodée |
+| **Cause** | `0x18013C780` opère sur des éléments de **`0x28`** octets (le tableau d'arêtes) et compare leur premier `u32` (l'état source) ; la structure `0xC` vient de `0x18013CFD0` et décrit `{nœud, état_de_base, nombre}` |
+| **Correctif** | l'indexation est un `equal_range` sur les arêtes **triées par état source** ; la table `0xC` est la table **nœud → états** (plusieurs états par coin) |
+| **Leçon** | lire le stride et le champ comparé dans le corps de la recherche, pas seulement le nom supposé de la structure |
+
 ---
 
 ## 5. Zones d'ombre assumées

@@ -27,8 +27,9 @@ l'**algorithme de recherche** sont **prouvés** : le solveur `0x180136F60` est
 un A\* (coût, heuristique euclidienne, tas min, ensemble fermé) exécuté sur un
 graphe de coins préconstruit (§4). Le binaire ne contient aucun symbole
 `A*`/`Dijkstra`/`NavMesh` : la preuve vient du code, pas des noms. Restent
-**inférés** la sémantique exacte des seuils d'arête, la clé d'index de chunks
-et la conversion angle → normale.
+**inférés** la sémantique exacte des seuils d'arête et la conversion
+angle → normale. L'indexation est un simple tableau trié par état source
+(§4.2), pas un index spatial de chunks.
 
 ---
 
@@ -402,11 +403,12 @@ Elle reçoit deux booléens (probablement « tester le wedge de l'origine » et
 « tester le wedge de la destination ») : aucune trace de `cos`, de `acos` ni
 de raycast dans cette fonction.
 
-**Arête = `0x28` octets**, insérée triée par `0x18013A380` :
+**Arête = `0x28` octets** ; le tableau est trié par `+0x00` (source) et
+`0x18013A380` n'est qu'une insertion générique de vecteur :
 
 | Offset | Type | Contenu | Niveau |
 |---:|---|---|---|
-| `+0x00` | `u32` | état source | probable |
+| `+0x00` | `u32` | état source (clé du tri) | prouvé (`equal_range`) |
 | `+0x04` | `u32` | état destination | prouvé (recherche de l'état) |
 | `+0x08` | `Fixed` | coût de l'arête | prouvé (relaxation) |
 | `+0x10` | `Fixed` | seuil minimal exigé de l'état courant | prouvé (test) |
@@ -414,21 +416,24 @@ de raycast dans cette fonction.
 | `+0x20` | `u32` | drapeaux | prouvé (présence) |
 
 Le champ `+0x10` n'est pas un simple filtre par arête : il est comparé au
-champ `+0x18` de l'**état courant**. Si `courant < seuil`, `0x1801354D0`
-**retourne immédiatement** et abandonne les arêtes restantes du chunk
+champ `+0x18` de l'**état courant**. Si `état+0x18 < seuil`, `0x1801354D0`
+**retourne immédiatement** et abandonne les arêtes restantes de la plage
 (`0x180014640`, `setl`). Le champ `+0x18` est ensuite recopié dans l'état
-successeur `+0x18`. Les arêtes d'un chunk sont donc triées par seuil
-décroissant, ce qui rend ce `return` sûr.
+successeur `+0x18`. Les arêtes d'une plage (même source) sont **probablement**
+triées par seuil décroissant : c'est la condition de sûreté du `return`.
 
 L'interprétation « clearance » (`+0x10` = largeur minimale requise, `+0x18` =
 largeur disponible après le passage) est **inférée** ; le mécanisme de
 propagation, lui, est prouvé.
 
-**Index de chunks = `0xC` octets** par entrée :
-`{u32 clé, u32 début, u32 nombre}`. `0x18013C780` fait une recherche binaire
-sur la clé et renvoie la plage d'arêtes `[début, début + nombre)`. C'est ce
-qui évite de parcourir toutes les arêtes à chaque expansion. La formule de la
-clé (quadrant ? cellule grossière ?) n'a pas été décodée.
+**Index d'adjacence** : le tableau d'arêtes est trié par `+0x00` (état
+source). `0x18013C780` est un `equal_range` (lower_bound + upper_bound) sur ce
+tableau (stride `0x28`) : il renvoie la plage `[début, fin)` des arêtes dont la
+source est l'état courant. Il n'y a **pas** d'index spatial de chunks ici.
+
+La structure `0xC` (`{u32 nœud, u32 état_de_base, u32 nombre}`) est une table
+**nœud → états** utilisée par `0x18013CFD0` (plusieurs états par coin, un par
+côté de wedge), et non un index de chunks.
 
 ### 4.3 Le solveur : un A* prouvé
 
@@ -447,7 +452,7 @@ worker → file `+0x250` → solveur est **inféré**).
 | `+0x10` | `Fixed` | `h` — heuristique |
 | `+0x18` | `Fixed` | valeur transportée (recopiée de l'arête `+0x18`) |
 | `+0x20` | `u32` | identifiant du nœud (coin) |
-| `+0x24` | `u8` | drapeau copié depuis `nœud+0x24` |
+| `+0x24` | `u8` | drapeau copié depuis l'état parent |
 | `+0x25` | `u8` | drapeaux ; le masque `0x18` est testé avant la decrease-key |
 
 `0x18013CFD0` crée **plusieurs états par nœud** : il lit un tableau
@@ -470,8 +475,8 @@ Déroulement :
 4. `0x1801354D0` (relaxation) :
    - `g' = g(parent) + arête[+0x08]` ;
    - rejet si `g' >= g(destination)` (aucune amélioration) ;
-   - si `nœud_courant+0x18 < arête[+0x10]`, la relaxation **retourne** et
-     abandonne le reste du chunk (seuil non satisfait ; arêtes triées par
+   - si `état_courant+0x18 < arête[+0x10]`, la relaxation **retourne** et
+     abandonne le reste de la plage (seuil non satisfait ; arêtes triées par
      seuil décroissant) ;
    - `h = sqrt((x_dst − x_goal)² + (y_dst − y_goal)²)` via `0x1800155C0`
      (racine `Fixed`, `0x1800154E0`), calculé sur les `Apex` : heuristique
@@ -493,7 +498,9 @@ qu'à construire le graphe et à répondre aux raycasts.
 
 ### 4.4 Ce qui reste inféré
 
-- la formule de la clé d'index de chunks ;
+- ~~la formule de la clé d'index de chunks~~ : **résolu** — il n'y a pas
+  d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées
+  par état source ;
 - l'**interprétation** « clearance » des champs `+0x10` / `+0x18` : le
   mécanisme est prouvé (comparaison au nœud courant, `return` si insuffisant,
   copie vers le successeur), mais le lien avec `ClearanceCollector` /
@@ -514,8 +521,8 @@ Le solveur **est** un A\*, mais la grille n'est pas son espace de recherche :
 
 1. les nœuds sont des **coins convexes** (apex + deux normales), pas des
    cellules ;
-2. les arêtes sont **précalculées** et indexées par chunks, pas générées à la
-   volée entre cellules voisines ;
+2. les arêtes sont **précalculées** et indexées par état source (tableau trié,
+   `0x18013C780`), pas générées à la volée entre cellules voisines ;
 3. `ConvexCorner.DualWedge` n'a aucune utilité dans un A\* de grille ;
 4. `MapRaycaster` + `AllHitsCollector` + `ClearanceCollector` sont des
    primitives de visibilité, utilisées à la construction du graphe.
@@ -846,7 +853,8 @@ modifier le pathfinding.
 | Le pathfinding est un A\* sur un graphe de coins préconstruit | **prouvé** (solveur `0x180136F60`, relaxation `0x1801354D0`) |
 | Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales) | **prouvé** (copie `0x18013D3D0`) |
 | L'arête fait `0x28` octets ; coût en `+0x08`, seuils en `+0x10`/`+0x18` | **prouvé** (relaxation) |
-| L'index de chunks fait `0xC` octets | **prouvé** (recherche `0x18013C780`) |
+| La table nœud → états fait `0xC` octets (`{nœud, base, nombre}`) | **prouvé** (`0x18013CFD0`) |
+| Recherche d'adjacence = `equal_range` sur les arêtes triées par source | **prouvé** (`0x18013C780`, stride `0x28`) |
 | `PathfindService` est à `SystemPathfind+0x18` | **prouvé** (constructeur `0x1800F6170`) |
 | Le chemin est une suite de waypoints de `0x18` octets | **prouvé** (copie `0x18009C960`) |
 | `MinObstacleWidth` = largeur du plus petit goulet | **inféré** (nom + usage) |
