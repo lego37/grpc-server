@@ -244,6 +244,22 @@ Une passe complémentaire par **décompilation** de `SystemFuzzyInput::Step`
 milieu de l'évaluation des règles. La formule reste donc non isolée sous forme
 de fonction ; il faudrait suivre le flot de données des `Fixed` dans le Step.
 
+Une passe **runtime** (hook des opérations `Fixed` de `aiprogram.dll` en partie)
+a cherché l'appelant qui calcule une pente `(x−A)/(B−A)` :
+
+- les appelants de la **division** (`0x18000E3A0`) sont peu nombreux (≈100
+  fonctions) et correspondent à des formules de **stat** (`0x18004C390`) ou de
+  **min/max** (`0x18006F5E0`), pas à un trapèze ; les opérandes ne sont pas des
+  différences `x−A` / `B−A` de même magnitude ;
+- les appelants les plus chauds des **comparaisons** sont géométriques
+  (distances au carré `0x1800AE8B0`, agrégation min/max `0x18006F5E0`).
+
+**Conclusion** : la fuzzification **n'utilise pas de division** ; elle emploie
+des comparaisons et probablement des **pentes pré-calculées** (multiplications).
+La formule exacte reste **non isolée** ; il faudrait retrouver la structure
+d'entrée de règle (offset de `A/B/C/D`) et suivre le flot, ou instrumenter le
+`SystemFuzzyInput` avec un dump des entrées brutes.
+
 ### 4.10 `allrtti.py` : offset de fichier au lieu de RVA
 
 | | |
