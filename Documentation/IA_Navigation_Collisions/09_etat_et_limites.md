@@ -98,12 +98,8 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 |---|---|---|
 | `OperatorMode` se plie de gauche à droite | 202 `Default` + 144 `And` + 97 `Or` | une règle composée change de sens |
 | `Default` = assignation (première entrée) | idem | idem |
-| `Or_Post` / `And_Post` = opérateur appliqué après agrégation | 43 occurrences | règles de fin de liste |
-| Collision = cercles 2D | `fmath::FCircle`, absence de capsule/polygone | unités non circulaires |
+| `Or_Post` / `And_Post` = opérateur appliqué après agrégation | 43 occurrences, majoritairement 1 entrée | règles de fin de liste |
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
-| `EdgeObstacleMap` = booléen par arête | schéma flatbuffer `MapFrame` | indexation |
-| Arête : `+0x08` = longueur, `+0x10` = `dot(dir,n1src)`, `+0x18` = `dot(dir,n1dst)` | **prouvé runtime** (Frida, 5106/5106) ; la contrainte est une continuité angulaire, pas une clearance | — |
-| Nœuds : normales unitaires quantifiées à 45°, `n2 = n1 + 45°` | **prouvé runtime** | — |
 
 ---
 
