@@ -64,6 +64,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Waypoints `0x18` o écrits dans `PathStateComponent` | `0x18009C960`, hash `0x7BDB80E5` |
 | `CollidedComponent` = `0x10` o (3 `u16` + `pad` + `qword`) | `emplace` `0x18016C4F0` |
 | `CollisionComponent` = `0x38` o, booléen en `+0x20` | lecture `0x180175220` |
+| `FootprintComponent` = `0x30` o, rayon `Fixed` en `+0x00` | accesseur `0x180088CB0`, usage `0x1801580C0` |
 | 3 événements : hashes `0x7323E51E`/`0x08`, `0xF6F10D6B`/`0x04`, `0xB9E6FB45`/`0x38` | helpers `0x18016C640/C790/C880` |
 | `Contact` = `0x30` o, stride `0x30`, `b0`/`b1` décrivent `other` | tâche `0x18016EE20` |
 | `CollisionFilterComponent` = `{u32 flags; u32 mask}` ; test `(mask(self) & flags(other))` | `0x18016EE20` |
@@ -123,7 +124,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 
 | Sujet | Pourquoi | Comment le résoudre |
 |---|---|---|
-| Sémantique des champs de `CollisionComponent`, `FootprintComponent`, `CollidedComponent` | tailles prouvées, sens des champs inconnu | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
+| Sémantique des champs de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`), `FootprintComponent` (hors `+0x00`) et `CollidedComponent` | tailles prouvées ; `Footprint` = `0x30` avec un rayon `Fixed` en `+0x00` | instrumentation runtime (watchpoints) ou décompilation complète des accesseurs |
 | Sémantique des cinq `Fixed` du `Contact` (événement ancré) | **prouvée** : `pos[3]` = position prédite de `other`, `radius` = rayon de `other`, `depth` = `r_self + r_other - distance(X/Z)` ; seul `dt` reste inféré | watchpoint sur `0x180159F80` pour confirmer `dt` |
 | Rôle du second graphe soumis par `0x180175890` (avant `0x180175040`) | non identifié | trace d'exécution ; n'affecte pas le routage des événements |
 | ~~Type indexé par `0x87D08F8F`~~ | **résolu** : `ClassPool<std::vector<Entity>>` (pool de vecteurs d'entités, non composant ; voir [04_pathfinding.md](04_pathfinding.md) §6.2) | — |

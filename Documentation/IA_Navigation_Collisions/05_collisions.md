@@ -263,13 +263,16 @@ struct CollidedComponent {   // 0x10
 };
 ```
 
-Deux `emplace` coexistent : `0x18016C4F0` (construit à partir de trois `u16`
-lus chez les voisins) et `0x18016C5A0` (met tout à zéro). Le storage est créé
-**paresseusement** par `0x18016A7D0`, qui alloue `0xB8` octets ; `0x18016A6B0`
-est l'équivalent pour `BoundaryEdgeComponent`, et `0x18016A8F0` teste la
-validité d'une entité (`registry.valid`). La sémantique des champs `a/b/c/d`
-reste **inconnue** (identifiants ? compteurs ? le `qword` suggère une paire de
-`u32` ou un horodatage).
+Deux `emplace` coexistent : `0x18016C4F0` (construit à partir de trois `u16`)
+et `0x18016C5A0` (met tout à zéro). Le storage est créé **paresseusement** par
+`0x18016A7D0`, qui alloue `0xB8` octets ; `0x18016A6B0` est l'équivalent pour
+`BoundaryEdgeComponent`, et `0x18016A8F0` teste la validité d'une entité
+(`registry.valid`).
+
+Le premier `u16` (`a`) est l'**index de la tâche/worker** (`iVar16` dans
+`0x180174180`) ; `b` et `c` sont deux `u16` lus dans l'enregistrement de
+contact spécial (offsets `-2` et `+0`), et `d` un `qword` lu à `+6`. Le sens
+métier de `b/c/d` reste **inconnu**.
 
 **`CollisionComponent` — `0x38` octets**
 
@@ -299,8 +302,18 @@ La vue construite en `0x180175220` itère `CollisionComponent`
 (`0x6F37CC7D`) puis `CollidedComponent` (`0xB8122282`) ; c'est le canal de
 communication intra-tick entre la tâche de contacts et les systèmes suivants.
 
-**`FootprintComponent`** — taille non établie ; seul le rôle (rayon) est
-inféré, voir §4.3.
+**`FootprintComponent` — `0x30` octets**
+
+L'accesseur `0x180088CB0` crée un storage de `0xB8` octets et renvoie
+`(index & 0x3FF) * 0x30 + packed_array` : l'élément fait **`0x30` octets**.
+
+| Offset | Contenu | Niveau |
+|---:|---|---|
+| `+0x00` | `fmath::Fixed` utilisé comme rayon/offset dans un test cercle (`0x1801580C0`, additionné à un autre rayon) | **prouvé** (usage) |
+| `+0x08…+0x2F` | inconnus | — |
+
+Le rôle exact du rayon (rayon de sélection, demi-largeur, clearance) reste
+**inféré**, voir §4.3.
 
 Ce qui est **inféré** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
@@ -786,7 +799,8 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | `0x1801710A0/0x180171260/0x180172594` = une seule fonction découpée en `.pdata` | **prouvé** (`jae`/`jb` de boucle) |
 | Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | **prouvés** (thunks `0x180143780/90/A0`) |
 | Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
-| Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **inconnus** (seules la taille et la présence du booléen sont établies) |
+| `FootprintComponent` = `0x30` o, `+0x00` = rayon/offset (`Fixed`) | **prouvé** (accesseur `0x180088CB0`, usage `0x1801580C0`) |
+| Champs sémantiques de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`) et de `FootprintComponent` (hors `+0x00`) | **inconnus** |
 | Exécution parallèle | **inféré** (exécuteur + compteur) |
 
 ---
