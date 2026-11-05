@@ -474,8 +474,8 @@ La décompilation de `0x18016EE20` établit la **sémantique complète** des cin
   qword de la structure pointée par `param_1[3]` : **mesuré runtime à `0.025 s`**
   (Fixed `0x06666666`, constant sur la partie). C'est le pas de la prédiction
   `pos + vel·dt`, soit **un demi-tick** : le pas de simulation est bien de
-  **50 ms / 20 Hz** (`SystemCollision::Step` est mesuré à ~50 ms
-  d'intervalle ; `GameServerIntegration.DefaultSimTickRate = 20`).
+  **50 ms / 20 Hz** (`SystemCollision::Step` est appelé par paires espacées de
+  ~50 ms ; `GameServerIntegration.DefaultSimTickRate = 20`).
 - `v3` = **rayon de collision de `other`** : champ `+0x18` d'une entrée de
   `0x210` o indexée par l'entité (`0x18029CD90` puis `0x18029FC50`), homologue
   de `UnitRadius` (cf. `../HDRP/04_unites_et_donnees.md` §1).
