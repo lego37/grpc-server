@@ -152,8 +152,8 @@ vérifient en attachant Frida au client **en partie**. L'agent archivé
 Au premier calcul A\*, il émet via `send()` : `E` (arêtes
 `src,dst,cost,thr,val,flags`), `N` (nœuds `x,y,n1x,n1y,n2x,n2y`), des
 histogrammes et des instantanés d'états. Résultat sur une carte retail :
-**786 nœuds, 5106 arêtes** ; `+0x08` = longueur, `+0x10`/`+0x18` = cosinus,
-`+0x20` = 4 bits de table.
+**786 états (13 coins), 5106 arêtes** ; `+0x08` = longueur, `+0x10`/`+0x18` =
+cosinus, `+0x20` = id du **coin** de destination.
 
 Chargement : le pilote du dépôt (`serveur/frontemu/ba_trace_asm.mjs`) accepte
 `ASM_AGENT=<agent>`, `ASM_CONFIG` (JSON vide) et `ASM_PID` (pid du client).

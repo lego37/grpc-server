@@ -426,13 +426,16 @@ de raycast dans cette fonction.
 | `+0x08` | `Fixed` | **longueur** : distance entre les apex source et destination | **prouvé runtime** (5106/5106) |
 | `+0x10` | `Fixed` | **`dot(dir, n1(src))`** (`dir` = direction unitaire src→dst) | **prouvé runtime** (5106/5106) |
 | `+0x18` | `Fixed` | **`dot(dir, n1(dst))`** | **prouvé runtime** (5106/5106) |
-| `+0x20` | `u32` | valeur 4 bits issue de la table de construction (deux champs de 2 bits `lo`/`hi`) | **prouvé runtime** ; **jamais lue par l'A\*** |
-| `+0x24` | `u32` | non écrit par l'insert (padding résiduel) | **prouvé runtime** (constante `0x01B9`) |
+| `+0x20` | `u32` | **id du coin (nœud) de destination** | **prouvé runtime** (5106/5106) ; non lu par l'A\* |
+| `+0x24` | `u32` | non écrit par l'insert (padding résiduel) | **prouvé runtime** |
 
-Mesures **runtime** (Frida, carte retail) : **786 nœuds** et **5106 arêtes**
-pour la carte testée. Chaque nœud porte deux normales **unitaires** quantifiées
-sur les 8 octants (`0/45/90/…/315°`) et `n2 = n1 + 45°` (784/786 nœuds).
-L'arête est toujours à 90–135° de `n1(src)` et de `n1(dst)`.
+Mesures **runtime** (Frida, carte retail) : **5106 arêtes**, **786 états** de
+recherche répartis sur **13 coins** (nœuds `2..14`). Chaque **état** porte un
+enregistrement de `0x30` o (apex + deux normales **unitaires** quantifiées sur
+les 8 octants, `n2 = n1 + 45°`). Les `src`/`dst` d'arête sont des **ids
+d'état** ; le champ `+0x20` donne le **coin** de l'état destination, via la
+table `0xC` `{coin, état_de_base, nombre}`. L'arête est toujours à 90–135° de
+`n1(src)` et de `n1(dst)`.
 
 Le champ `+0x10` n'est pas un simple filtre par arête : il est comparé au
 champ `+0x18` de l'**état courant**. Si `état+0x18 < seuil`, `0x1801354D0`
@@ -531,11 +534,11 @@ qu'à construire le graphe et à répondre aux raycasts.
   par état source ;
 - ~~l'interprétation « clearance » des champs `+0x10` / `+0x18`~~ : **résolu
   runtime** — ce sont des cosinus `dot(dir, n1(src))` et `dot(dir, n1(dst))` ;
-- la signification exacte des deux champs de 2 bits (`lo`/`hi`) de l'arête
-  `+0x20` : la valeur provient de la table de construction (`0xC`), mais son
-  décodage (index de wedge/portail ?) n'est pas établi ;
-- la signification des **bits** de drapeaux d'état : arête `+0x20` ; état `+0x24`
-  (copié depuis `nœud+0x24`) et `+0x25` (le masque `0x18` conditionne la
+- ~~les deux champs de 2 bits (`lo`/`hi`) de l'arête `+0x20`~~ : **résolu
+  runtime** — ce n'est pas un champ de drapeaux mais l'**id du coin de
+  destination** (5106/5106) ;
+- la signification des **bits** de drapeaux d'état : état `+0x24`
+  (non initialisé, cf. §4.3) et `+0x25` (le masque `0x18` conditionne la
   decrease-key) ;
 - le rôle exact des deux booléens de `0x18013F500` ;
 - la conversion **inverse** flatbuffer → runtime : l'export native → flatbuffer
@@ -892,7 +895,7 @@ modifier le pathfinding.
 | Le pathfinding est un A\* sur un graphe de coins préconstruit | **prouvé** (solveur `0x180136F60`, relaxation `0x1801354D0`) |
 | Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales unitaires à 45°) | **prouvé** (bloc `0x18013D3D0` + **runtime**) |
 | L'arête fait `0x28` octets ; `+0x08` = longueur, `+0x10` = `dot(dir,n1src)`, `+0x18` = `dot(dir,n1dst)` | **prouvé runtime** (5106/5106) |
-| `+0x20` = 4 bits issus de la table de construction, non lus par l'A\* | **prouvé runtime** |
+| `+0x20` = id du **coin** de destination | **prouvé runtime** (5106/5106) |
 | La table nœud → états fait `0xC` octets (`{nœud, base, nombre}`) | **prouvé** (`0x18013CFD0`) |
 | Recherche d'adjacence = `equal_range` sur les arêtes triées par source | **prouvé** (`0x18013C780`, stride `0x28`) |
 | `PathfindService` est à `SystemPathfind+0x18` | **prouvé** (constructeur `0x1800F6170`) |

@@ -201,8 +201,9 @@ Il se pose sur `Simulation.dll` (`0x1354D0` relaxation, `0x13CFD0` init état,
 `0x13D1C0` constructeur) et, au premier calcul A\*, émet `E` (arêtes),
 `N` (nœuds), des histogrammes de drapeaux et des instantanés d'états.
 
-Résultat vérifié : 786 nœuds, 5106 arêtes, `cost` = longueur, `+0x10`/`+0x18` =
-`dot(dir, n1(src|dst))`.
+Résultat vérifié : 786 états (13 coins), 5106 arêtes, `cost` = longueur,
+`+0x10`/`+0x18` = `dot(dir, n1(src|dst))`, `+0x20` = id du **coin** de
+destination.
 
 ---
 

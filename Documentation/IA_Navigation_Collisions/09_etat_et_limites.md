@@ -131,7 +131,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | ~~Type indexé par `0x87D08F8F`~~ | **résolu** : `ClassPool<std::vector<Entity>>` (pool de vecteurs d'entités, non composant ; voir [04_pathfinding.md](04_pathfinding.md) §6.2) | — |
 | Conversion **inverse** flatbuffer → runtime du wedge | l'export native → flatbuffer est localisé (`0x180017470`, `{x, y, n1.y, n2.y}`) ; le retour aux deux normales complètes reste à trouver | décompiler le loader de carte (`MapFrameBuilder` / entrée `SimUpdateMapFrame`) |
 | ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
-| Sens exact des deux champs de 2 bits de l'arête `+0x20` | **prouvé** : valeur issue de la table de construction (`0xC`), jamais lue par l'A\* ; le décodage (wedge/portail) reste ouvert | dump de la table `0xC` du constructeur `0x18013D1C0` |
+| ~~Sens de l'arête `+0x20`~~ | **résolu runtime** : ce n'est pas un champ de drapeaux mais l'**id du coin de destination** (5106/5106) | — |
 | Bits des drapeaux d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé ; calcul **inliné** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) | suivre le flot `Fixed` dans le Step ou instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
@@ -200,8 +200,8 @@ Par ordre de rentabilité :
    watchpoint sur une frame de simulation.
 5. ~~Trancher l'interprétation « clearance »~~ : **fait** (runtime) — `+0x10`
    et `+0x18` sont des cosinus `dot(dir, n1)`.
-6. **Décoder les 2 bits `lo`/`hi` de l'arête `+0x20`** en dumpant la table `0xC`
-   du constructeur `0x18013D1C0` (indices de wedge/portail).
+6. ~~Décoder les 2 bits `lo`/`hi` de l'arête `+0x20`~~ : **fait** — c'est l'id
+   du coin de destination (la table `0xC` groupe les états par coin).
 7. **Comparer deux cartes custom** pour trancher `EdgeAirSpace`.
 
 ---

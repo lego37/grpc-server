@@ -296,6 +296,15 @@ Les vraies tables sont :
 | **Correctif** | parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste inféré |
 | **Leçon** | vérifier les bornes `.pdata` avant de nommer une adresse « fonction » |
 
+### 4.15 Arête `+0x20` prise pour des « drapeaux 4 bits »
+
+| | |
+|---|---|
+| **Symptôme** | on a décrit `edge+0x20` comme un champ de drapeaux à deux sous-champs de 2 bits (`lo`/`hi`), non lu par l'A\* |
+| **Cause** | sur la carte testée, la valeur prenait 2..14, ce qui *ressemblait* à un champ 4 bits ; c'était en fait l'**id du coin de destination**, et la carte n'avait que 13 coins |
+| **Correctif** | `edge+0x20` = `st2node[dst]`, vérifié **5106/5106** après dump de la table `0xC` `{coin, base, count}` |
+| **Leçon** | ne pas interpréter un petit entier comme une bitmask sans connaître la cardinalité du domaine (ici : 13 coins, pas 16 valeurs) |
+
 ---
 
 ## 5. Zones d'ombre assumées
