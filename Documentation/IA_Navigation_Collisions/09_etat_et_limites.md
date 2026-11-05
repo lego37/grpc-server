@@ -101,6 +101,11 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | `Or_Post` / `And_Post` = opérateur appliqué après agrégation | 43 occurrences, majoritairement 1 entrée | règles de fin de liste |
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 
+Ces quatre conventions sont **documentées comme telles** (la méthodologie exige
+de distinguer prouvé / inféré) ; ce ne sont **pas** des points à faire. Elles ne
+peuvent être tranchées sans exécution instrumentée (jeu fermé) et n'ont pas
+d'effet sur l'authoring décrit dans les fiches 01–08.
+
 ---
 
 ## 4. Ce qui est reconstruction
