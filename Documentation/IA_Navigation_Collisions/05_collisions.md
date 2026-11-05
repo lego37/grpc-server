@@ -329,10 +329,8 @@ L'accesseur `0x180088CB0` crée un storage de `0xB8` octets et renvoie
 | `+0x18` | `int32` — coin 2.x | **prouvé** |
 | `+0x1C` | `int32` — coin 2.y | **prouvé** |
 | `+0x20` | `int32` — **échelle** (`= 4` observé ; partie entière d'un `Fixed` : `n << 32`) | **prouvé** (code + runtime) |
-| `+0x08` | 8 octets opaques (`0`, petit entier, ou adresse de tas) | observé, type **inconnu** |
-| `+0x24` | `u32` (`= 443` observé) | observé, **inconnu** |
-| `+0x28` | `u32` (`= 0x6D4FCAC0` observé) | observé, **inconnu** |
-| `+0x2C` | `u32` (`= 443` observé) | observé, **inconnu** |
+| `+0x08` | **jamais écrit** par le constructeur (`0x18008A020`) ni par le setter (`0x1800BA9F0`), jamais lu → **réserve / résidu** | **prouvé négatif** |
+| `+0x24..+0x2F` | **non écrit** (le buffer de sortie `0x180296D30` ne remplit que 5 `int32` = `+0x10..+0x23`) → **résidu de pile** | **prouvé négatif** |
 
 Preuve du rectangle : `0x1801421E0` (collecteur ancré) lit le footprint puis
 appelle `0x180297070(out, footprint + 0x10, position)` ; cette fonction
@@ -346,29 +344,45 @@ out[3] = (int32)fp[+0x1C] + offy;
 out[4] = (int32)fp[+0x20];
 ```
 
-Le rectangle `+0x10` est donc une empreinte **locale** (référentiel de l'unité,
+Le rectangle `+0x10` est une empreinte **locale** (référentiel de l'unité,
 coordonnées entières) translatée par `échelle × position` au moment de la
 requête. `position` provient d'un composant `0x4FD5B184` (élément `0x48` o,
 deux `Fixed` en `+0x00` et `+0x10`), présent aux côtés de `FootprintComponent`
 dans les tests d'appartenance (`0x180089A20` / `0x180089B80`).
 
+**Dérivation (prouvée)** : le setter `0x1800BA9F0` écrit le rayon en `+0x00`,
+puis remplit `+0x10..+0x23` avec la sortie de `0x180296BB0` → `0x180296D30`.
+Ce dernier convertit quatre `Fixed` en `int32` :
+
+```c
+d = (int)( (rayon + 1/4) * 4 + 1.0 )   // troncature vers zéro ; 1/4 = 1/échelle
+fp[+0x10] = -d;  fp[+0x14] = +d;
+fp[+0x18] = +d;  fp[+0x1C] = -d;
+fp[+0x20] = 4;                         // échelle (cellules par mètre)
+```
+
+Le footprint est donc un **carré** de demi-extension `rayon + 0.25 m`, stocké en
+**cellules de 0.25 m** (`échelle = 4`). La constante de base de `0x180296BB0`
+(`DAT_180460598`, un `Fixed2` initialisé au runtime) vaut `(0, 0)` pour ces
+unités. `+0x08` et `+0x24..+0x2F` ne sont **pas** remplis ici : ce sont des
+résidus (cf. table).
+
+**Relevé runtime** (partie 1v1, 48 footprints via `Simulation.dll+0x88CB0`) —
+la formule `d = ⌊(rayon + 0.25)·4 + 1⌋` reproduit exactement les valeurs :
+
+| Rayon `+0x00` | Rectangle `+0x10` | `d` attendu |
+|---:|---|---:|
+| 0.80 | `{-5, 5, 5, -5}` | 5 |
+| 1.30 | `{-7, 7, 7, -7}` | 7 |
+| 3.25 | `{-15, 15, 15, -15}` | 15 |
+
+Les valeurs `+0x24/+0x28/+0x2C` observées (`443`, `0x6D4FCAC0`, `443`) sont
+**constantes** sur toute la partie : c'est un **artéfact de pile** (zone de
+sortie de `0x180296D30` partiellement écrite), pas une référence de carte.
+
 Le rôle exact du rayon (`+0x00`) reste **inféré** (rayon de sélection,
 demi-largeur, clearance) ; il est lu comme un `Fixed` seul dans `0x180158590`
 et `0x18015A640` (`× 2`), et comme base d'addition en `0x180141E70`.
-
-**Relevé runtime** (partie 1v1, 48 footprints distincts capturés via
-`Simulation.dll+0x88CB0`) :
-
-| Rayon `+0x00` | Rectangle `+0x10` | Échelle `+0x20` |
-|---:|---|---:|
-| 0.80 | `{-5, 5, 5, -5}` | 4 |
-| 1.30 | `{-7, 7, 7, -7}` | 4 |
-| 3.25 | `{-15, 15, 15, -15}` | 4 |
-
-Le rectangle est **symétrique** (centré sur l'origine) et croît avec le rayon.
-Les champs `+0x24/+0x28/+0x2C` sont **identiques sur toute la partie** (`443`,
-`0x6D4FCAC0`, `443`) — probablement une référence de carte/navmesh (non
-confirmé) ; `+0x08` reste un champ opaque de 8 octets.
 
 Ce qui est **inféré** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
