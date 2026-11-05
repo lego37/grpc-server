@@ -243,6 +243,16 @@ Résultat vérifié : `dt = 0.025 s` (Fixed `0x06666666`), constant sur la parti
 
 ---
 
+## `frida_tick_dump.js` — mesurer la cadence du tick de simulation
+
+Se pose sur `SystemCollision::Step` (`Simulation.dll+0x175890`) et émet
+l'intervalle médian entre appels (`TICKSTAT`).
+
+Résultat vérifié : appels par paires espacées de ~**50 ms** → tick de simulation
+= **20 Hz**, donc `dt = 0.025 s` = **un demi-tick**.
+
+---
+
 ## `vtdump.py` — lire une table de pointeurs
 
 ```powershell
