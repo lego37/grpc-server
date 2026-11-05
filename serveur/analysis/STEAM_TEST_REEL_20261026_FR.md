@@ -10,9 +10,9 @@ Voir aussi :
 
 - [`STEAM_MATCHMAKING_FR.md`](STEAM_MATCHMAKING_FR.md) : faisabilite d'une
   partie Steam officielle ;
-- [`../../relay/docs/AMIS_PHASE2D_FR.md`](../../relay/docs/AMIS_PHASE2D_FR.md) :
+- [`../../../relay/docs/AMIS_PHASE2D_FR.md`](../../../relay/docs/AMIS_PHASE2D_FR.md) :
   architecture du proxy d'amis ;
-- [`../../relay/shim/README_FR.md`](../../relay/shim/README_FR.md) : build et
+- [`../../../relay/shim/README_FR.md`](../../../relay/shim/README_FR.md) : build et
   installation du proxy.
 
 ## 1. Montage

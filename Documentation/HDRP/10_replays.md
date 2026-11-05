@@ -640,7 +640,11 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 
 ---
 
-## 9. Questions ouvertes
+## 9. Limites (registre : ../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 1. **Quel état déclenche exactement `ReadyReplayState.Update` après
    `LoadFromStream` ?** `Load` ne crée pas la simulation ; `Play` passe

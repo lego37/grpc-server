@@ -63,7 +63,11 @@ Les dumps cités sont dans `serveur/analysis/`. Les désassemblages sont des
 fichiers `_dis_*.txt`, produits par `il2cpp_disasm.py` sur les adresses du
 dump IL2CPP.
 
-## 3. Ce qui est partiel ou ouvert
+## 3. Limites (registre : ../../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 | Sujet | État | Pourquoi | Impact |
 |---|---|---|---|
@@ -310,7 +314,11 @@ dans [07_donnees_et_localisation.md](07_donnees_et_localisation.md) § 5.3.
 | 30/10/2026 | tables de popups | 3 GUID résolus : `PopUpTitleTable`, `PurchaseErrorStringTable`, `ServerErrorStringTable` |
 | 30/10/2026 | Git | 2 commits (`a063032`, `511c791`), 137 fichiers encore indexés, 0 non suivi |
 
-## 9. Prochaines étapes utiles
+## 9. Limites (registre : ../../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 1. ~~Prouver les déclencheurs de `33`, `35`, `37`, `38`, `41`, `43`, `44`,
    `45` et `75`~~ — fait le 01/11 : `33`/`35`/`37`/`41` prouvés par modèle

@@ -551,7 +551,11 @@ Le ticket et tout le profil transitent en clair. À proscrire.
 
 ---
 
-## 8. Ce qu'il reste à tester
+## 8. Limites (registre : ../../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 - deux comptes Steam réels dans un même salon ;
 - validation d'un ticket 480 par la Steam Web API ;

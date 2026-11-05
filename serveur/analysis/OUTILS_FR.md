@@ -98,7 +98,7 @@ déclarées dans `keybindings.txt`, mais ne produisent aucun effet en partie.
 Le 24/10, `key SPACE post` avait fait apparaître la barre de renseignements du
 didacticiel 2 ; c'est un cas isolé, pas une règle générale. **Piloter le retail
 à la souris** : icône de menu en jeu, `CONCEDE`, `CONTINUE`, boutons de replay.
-Détail : [`retail/08_echecs_et_pieges_FR.md`](../../retail/08_echecs_et_pieges_FR.md).
+Détail : [`retail/08_echecs_et_pieges_FR.md`](../../Documentation/reseau_et_steam/09_echecs_et_pieges.md).
 
 ### Mesurer un bouton : `wcrop` puis `wclick`
 

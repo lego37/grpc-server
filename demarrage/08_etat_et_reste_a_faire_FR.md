@@ -1,4 +1,6 @@
-# 08 — État courant et reste à faire
+# 08 — État courant et limites
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../Documentation/LEDGER/04_points_ouverts.md).
 
 Dernière mise à jour : 28/10/2026, 20:15.
 
@@ -126,7 +128,11 @@ archiver, redémarrer. La copie montre le comportement attendu avec
 | Ticket Steam copié | fuite de secret | masquer dans les extraits |
 | Original modifié par erreur | régression du serveur de travail | tests dans la copie uniquement |
 
-## 7. Prochaines étapes concrètes
+## 7. Limites et vérifications
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../Documentation/LEDGER/04_points_ouverts.md).
+
+
 
 1. **Fait** : `work/README.md` et `serveur/analysis/OUTILS_FR.md` pointent vers
    ce dossier et marquent `launch_test.ps1` comme déprécié.

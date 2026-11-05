@@ -200,7 +200,11 @@ de la liste gagne.
 
 ---
 
-## 5. Questions ouvertes
+## 5. Limites (registre : ../../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 ### 5.1 Steam
 

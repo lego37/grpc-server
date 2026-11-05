@@ -169,7 +169,11 @@ Dernière mise à jour : **30/10/2026**.
 
 ---
 
-## 5. Ce qui reste ouvert
+## 5. Limites (registre : ../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 ### 5.1 Blocages
 

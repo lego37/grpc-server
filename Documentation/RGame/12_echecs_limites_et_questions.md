@@ -239,7 +239,11 @@ désassembler les `Update` et les handlers de signaux dans
 
 ---
 
-## 8. Questions ouvertes
+## 8. Limites (registre : ../LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
+
+
 
 ### 8.1 Boot et FSM
 

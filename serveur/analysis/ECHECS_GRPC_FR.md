@@ -164,9 +164,13 @@ métier ou de clients de test, pas du transport :
 Ne pas les mélanger avec le pool de threads : ils ne provoquent ni
 `DEADLINE_EXCEEDED` ni blocage de connexion. Les échecs retail non gRPC
 (clavier, Frida, boutique) sont dans
-[`retail/08_echecs_et_pieges_FR.md`](../../retail/08_echecs_et_pieges_FR.md).
+[`retail/08_echecs_et_pieges_FR.md`](../../Documentation/reseau_et_steam/09_echecs_et_pieges.md).
 
-## 4. Ce qui reste ouvert
+## 4. Limites (registre : ../../Documentation/LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../../Documentation/LEDGER/04_points_ouverts.md).
+
+
 
 - **2v2 réel à quatre clients** : impossible sur une seule machine. La
   saturation est prouvée avec huit flux synthétiques et un client réel plus

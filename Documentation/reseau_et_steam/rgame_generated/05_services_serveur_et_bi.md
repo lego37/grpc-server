@@ -10,6 +10,13 @@ d'origine doit les implémenter ou les simuler.
 `BusinessIntelligencePb`, les descripteurs `*.recovered.proto` et
 `01_modele_des_echanges.md`.
 
+**Contrats opérationnels** : pour savoir qui ouvre chaque flux, dans quel
+ordre envoyer les messages, quels champs remplir et quelle réponse produire,
+voir [`../services/README.md`](../services/README.md) et ses onze fiches. La
+fiche [`../services/11_reward_service.md`](../services/11_reward_service.md)
+détaille le calcul de fin de partie et la conversion vers
+`CommonPb.EndOfGameResponse`.
+
 **Annexes** : [`AccountPb.md`](annexes/AccountPb.md),
 [`DataPb.md`](annexes/DataPb.md), [`PartyPb.md`](annexes/PartyPb.md),
 [`MatchmakingPb.md`](annexes/MatchmakingPb.md),

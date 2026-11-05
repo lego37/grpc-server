@@ -32,6 +32,14 @@ et [`08_recettes_et_verification.md`](../reseau_et_steam/rgame_generated/08_rece
 Les `.proto` de `serveur/frontemu/proto/` restent des aides de test, pas la
 référence.
 
+**Contrats opérationnels** : pour coder un service, voir le dossier
+[`../reseau_et_steam/services/`](../reseau_et_steam/services/README.md) : une
+fiche par service avec le rôle, la topologie, la séquence, les messages à
+envoyer et à recevoir, les erreurs et le minimum implémentable. La fiche
+[`11_reward_service.md`](../reseau_et_steam/services/11_reward_service.md)
+couvre le calcul de progression et la conversion vers
+`CommonPb.EndOfGameResponse`, absent du serveur actuel.
+
 ---
 
 ## 1. Le modèle de transport
