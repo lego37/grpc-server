@@ -403,3 +403,52 @@ Ces limites n'empêchent pas d'implémenter : les contrats de messages sont
 prouvés, et les séquences client → front / client → jeu sont observées. Pour
 les flux backend, les fiches décrivent un montage cohérent, pas une capture.
 Registre : [`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md).
+
+---
+
+## 10. Dépendances, points d'entrée et contraintes
+
+### 10.1 Dépendances entre services
+
+```text
+client
+  ├─ FrontService ─┬─ ExternalService          (Steam, juge, social, sondages)
+  │                ├─ AccountService           (session, profil, decks)
+  │                ├─ DataService              (persistance, social)
+  │                ├─ RewardService            (progression, fin de partie)
+  │                ├─ PartyService             (invitations, lobby)
+  │                └─ MatchmakingService ── GameManagerService ── instance de jeu
+  └─ GameService ───┬─ GameManagerInternalGameService (enregistrement/config/arrêt)
+                    └─ RewardService            (fin de partie)
+```
+
+- Le client n'ouvre **que** `FrontConnection` et `GameConnection`.
+- `MatchmakingService` a besoin de `GameManagerService` pour créer l'instance.
+- Le serveur de jeu parle à `GameManagerInternalGameService` et peut appeler
+  `RewardService`.
+
+### 10.2 Points d'entrée
+
+| Objectif | Fichier / point |
+|---|---|
+| Implémenter un service | `serveur/frontemu_correction_test/gen/*_pb2_grpc.py` (servicer) |
+| Ajouter un RPC/flux | `.proto` + régénération + enregistrement du servicer |
+| Corréler une réponse | recopier `message_context.id` (et `metadata`) |
+| Router un message front | table §5 (tag front → backend → tag backend) |
+| Ajouter un service backend | suivre le squelette §7 et les règles §6 |
+
+### 10.3 Contraintes
+
+- gRPC **duplex** : un flux par service, réponses dans le même flux.
+- `message_context` est hors `oneof` ; `error` est une enum (`Ok = 0`).
+- Pas de TLS sur ce transport (HTTP/2 clair) ; ne pas l'exposer sur Internet.
+- `GameData` de `joined_game` = **gzip** ; `input_actions_encoded` = protobuf brut.
+- Idempotence Steam : `steam_request_id`.
+- Ne pas répondre deux fois, ne pas fermer le flux après une réponse.
+- Les tags sont normatifs : ne pas réutiliser un trou.
+
+### 10.4 Exemples
+
+Le squelette Python complet est en §7 ; les payloads texte sont dans chaque
+fiche ; les contrats exacts (tags, types, `oneof`) sont dans
+[`../rgame_generated/annexes/`](../rgame_generated/annexes/README.md).

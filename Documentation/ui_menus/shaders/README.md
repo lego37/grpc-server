@@ -113,3 +113,21 @@ python -u _ui_animation_inventory.py   # 5 s
 | `12_pieges_et_limites.md` | Complet | 18 corrections, 5 erreurs de méthode, 12 approches abandonnées, 13 limites |
 
 Dernière mise à jour : 2026-11-01.
+
+---
+
+## Checklist « reproduire n'importe quel shader »
+
+1. Identifier le shader (`m_Shader` du matériau, nom exact) et sa famille
+   (voir « Vue d'ensemble des familles »).
+2. Ouvrir la fiche de famille (02–08) : paramètres, mots-clés, passes, états.
+3. Récupérer les valeurs par matériau dans `_ui_material_values.json` (ou
+   [09_materiaux_et_valeurs.md](09_materiaux_et_valeurs.md)).
+4. Récupérer l'algorithme dans `_ui_shader_asm_annotated/` (DXBC annoté) ; si
+   absent, suivre la recette de reconstruction de
+   [10_recettes_hlsl_et_shadergraph.md](10_recettes_hlsl_et_shadergraph.md).
+5. Reconstruire en Shader Graph **ou** en HLSL avec le squelette de `10`.
+6. Respecter les états de rendu (blend, `ZTest`, stencil, keyword) de la fiche.
+7. Valider avec le protocole de `10` (rendu de référence, passes, captures).
+8. Si une texture/paramètre manque, appliquer le contournement de
+   [12_pieges_et_limites.md](12_pieges_et_limites.md).

@@ -158,3 +158,41 @@ S0  moteur
 - Canvas et catalogue des 131 prefabs : [`../04_canvas_et_prefabs.md`](../04_canvas_et_prefabs.md)
 - Pièges d'analyse : [`../09_echecs_et_pieges.md`](../09_echecs_et_pieges.md)
 - Shaders et rendu : [`../shaders/README.md`](../shaders/README.md)
+
+---
+
+## Dépendances, points d'entrée et contraintes
+
+### Dépendances entre services
+
+```text
+RGameInit
+  └─ 01 bootstrap
+       ├─ 02 tables ── 03 Addressables ── 05 UIPrefabTable
+       ├─ 04 localisation
+       └─ 06 UIPoolManager ── 07 UILifecycleOwner
+                                  ├─ 08 UIMenuController ── 09 flow graph
+                                  ├─ 10 popups ── 11 login
+                                  ├─ 12 canvas / rendu
+                                  └─ 13 notifications / postgame
+```
+
+### Points d'entrée
+
+| Objectif | Point |
+|---|---|
+| Ajouter un écran | `UIPrefabTable` + `MenuUIState` + nœud de flow |
+| Ajouter un service UI | `RGameInit` + ordre de chargement |
+| Modifier le pooling | `UIPoolManager` / `UIObjectPool` |
+| Modifier la navigation | `UIMenuController` / `MenuFlowController` |
+| Ajouter une notification | `UINotificationController` |
+
+### Contraintes
+
+- L'ordre de boot est **séquentiel** (tables → localisation → préchargement →
+  scène managers → tables complètes → menu).
+- Les assets sont **addressables** et possédés par `AssetMemoryManager`.
+- Les canvas dépendent du `CanvasType` et de l'ordre de tri.
+- Les ViewModels sont injectés par `UILifecycleOwner` ; ne pas les instancier
+  à la main.
+- Le pool modal ne contient qu'un objet (piège connu, cf. `../09_echecs_et_pieges.md`).
