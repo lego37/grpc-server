@@ -207,6 +207,22 @@ destination.
 
 ---
 
+## `frida_footprint_dump.js` — dumper les `FootprintComponent` au runtime
+
+Se pose sur l'accesseur `Simulation.dll+0x88CB0` (`FootprintComponent`,
+hash `0x0BC75F94`) et émet `FOOT {ent, ptr, hex}` (0x30 octets) pour chaque
+élément distinct.
+
+```
+ASM_AGENT=outils\frida_footprint_dump.js  ASM_CONFIG=vide.json  ASM_PID=<pid>
+```
+
+Résultat vérifié (partie 1v1, 48 footprints) : `+0x00` = rayon `Fixed`
+(`0.80`/`1.30`/`3.25`), `+0x10` = rectangle local symétrique (`±5`/`±7`/`±15`),
+`+0x20` = échelle `4` ; `+0x24/+0x28/+0x2C` constants par partie.
+
+---
+
 ## `vtdump.py` — lire une table de pointeurs
 
 ```powershell

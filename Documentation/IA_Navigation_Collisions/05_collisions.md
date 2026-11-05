@@ -270,9 +270,11 @@ et `0x18016C5A0` (met tout à zéro). Le storage est créé **paresseusement** p
 (`registry.valid`).
 
 Le premier `u16` (`a`) est l'**index de la tâche/worker** (`iVar16` dans
-`0x180174180`) ; `b` et `c` sont deux `u16` lus dans l'enregistrement de
-contact spécial (offsets `-2` et `+0`), et `d` un `qword` lu à `+6`. Le sens
-métier de `b/c/d` reste **inconnu**.
+`0x180174180`). `b` et `c` sont deux `u16` lus dans un enregistrement de
+contact de **`0x18` octets** (octets `+8` et `+0xA`) et `d` un `qword` lu à
+`+0x10`. En l'absence de contact, `0x18016C5A0` pose `a = iVar16`, `b = 0xFFFF`
+et zéro ailleurs. Le sens métier de `b/c/d` reste **inconnu** (résumé par
+entité, parallèle à la table de contacts).
 
 **`CollisionComponent` — `0x38` octets**
 
@@ -315,11 +317,52 @@ L'accesseur `0x180088CB0` crée un storage de `0xB8` octets et renvoie
 
 | Offset | Contenu | Niveau |
 |---:|---|---|
-| `+0x00` | `fmath::Fixed` utilisé comme rayon/offset dans un test cercle (`0x1801580C0`, additionné à un autre rayon) | **prouvé** (usage) |
-| `+0x08…+0x2F` | inconnus | — |
+| `+0x00` | `fmath::Fixed` (Q32.32, 8 o) : rayon (observé `0.80` / `1.30` / `3.25` selon l'unité) | **prouvé** (code + runtime) |
+| `+0x10` | `int32` — coin 1.x du rectangle local | **prouvé** (`0x180297070`) |
+| `+0x14` | `int32` — coin 1.y | **prouvé** |
+| `+0x18` | `int32` — coin 2.x | **prouvé** |
+| `+0x1C` | `int32` — coin 2.y | **prouvé** |
+| `+0x20` | `int32` — **échelle** (`= 4` observé ; partie entière d'un `Fixed` : `n << 32`) | **prouvé** (code + runtime) |
+| `+0x08` | 8 octets opaques (`0`, petit entier, ou adresse de tas) | observé, type **inconnu** |
+| `+0x24` | `u32` (`= 443` observé) | observé, **inconnu** |
+| `+0x28` | `u32` (`= 0x6D4FCAC0` observé) | observé, **inconnu** |
+| `+0x2C` | `u32` (`= 443` observé) | observé, **inconnu** |
 
-Le rôle exact du rayon (rayon de sélection, demi-largeur, clearance) reste
-**inféré**, voir §4.3.
+Preuve du rectangle : `0x1801421E0` (collecteur ancré) lit le footprint puis
+appelle `0x180297070(out, footprint + 0x10, position)` ; cette fonction
+désassemble en cinq copies de `dword` (`+0x10, +0x14, +0x18, +0x1C, +0x20`) :
+
+```c
+out[0] = (int32)fp[+0x10] + offx;   // offx = (Fixed)pos.x * Fixed(fp[+0x20]) >> 32
+out[1] = (int32)fp[+0x14] + offy;   // offy = (Fixed)pos.y * Fixed(fp[+0x20]) >> 32
+out[2] = (int32)fp[+0x18] + offx;
+out[3] = (int32)fp[+0x1C] + offy;
+out[4] = (int32)fp[+0x20];
+```
+
+Le rectangle `+0x10` est donc une empreinte **locale** (référentiel de l'unité,
+coordonnées entières) translatée par `échelle × position` au moment de la
+requête. `position` provient d'un composant `0x4FD5B184` (élément `0x48` o,
+deux `Fixed` en `+0x00` et `+0x10`), présent aux côtés de `FootprintComponent`
+dans les tests d'appartenance (`0x180089A20` / `0x180089B80`).
+
+Le rôle exact du rayon (`+0x00`) reste **inféré** (rayon de sélection,
+demi-largeur, clearance) ; il est lu comme un `Fixed` seul dans `0x180158590`
+et `0x18015A640` (`× 2`), et comme base d'addition en `0x180141E70`.
+
+**Relevé runtime** (partie 1v1, 48 footprints distincts capturés via
+`Simulation.dll+0x88CB0`) :
+
+| Rayon `+0x00` | Rectangle `+0x10` | Échelle `+0x20` |
+|---:|---|---:|
+| 0.80 | `{-5, 5, 5, -5}` | 4 |
+| 1.30 | `{-7, 7, 7, -7}` | 4 |
+| 3.25 | `{-15, 15, 15, -15}` | 4 |
+
+Le rectangle est **symétrique** (centré sur l'origine) et croît avec le rayon.
+Les champs `+0x24/+0x28/+0x2C` sont **identiques sur toute la partie** (`443`,
+`0x6D4FCAC0`, `443`) — probablement une référence de carte/navmesh (non
+confirmé) ; `+0x08` reste un champ opaque de 8 octets.
 
 Ce qui est **inféré** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
@@ -656,9 +699,10 @@ qui doivent rester introuvables par le broadphase.
 > **Niveau** : les étapes 1–4 et 6 sont prouvées par les corps et l'ordre des
 > systèmes ; l'étape 5 est prouvée par le graphe d'appels
 > (`Step → 0x180175040 → variantes → 0x1801710A0`). La publication **n'est
-> pas** dans les corps `0x18016EE20` / `0x1801702D0`. Le wrapper soumet un
-> **second** graphe avant `0x180175040` ; son rôle n'est pas identifié
-> (probablement debug/présentation), ce qui ne change pas le routage des
+> pas** dans les corps `0x18016EE20` / `0x1801702D0`. Le wrapper soumet, avant `0x180175040`, un **second** graphe de **tâches**
+> (taskflow `[rbx+0x48]` via `0x180291B10`, attendu par `0x180291C00`),
+> distinct du graphe du corps `0x180174180` ; ce n'est ni un graphe de
+> pathfinding ni une donnée de collision, et cela ne change pas le routage des
 > événements.
 
 ### 8.2 Ce qui n'est **pas** fait
