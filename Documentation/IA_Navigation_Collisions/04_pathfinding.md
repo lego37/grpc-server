@@ -605,6 +605,9 @@ l'agent cellule par cellule.
 
 ## 5. Les systèmes
 
+> Comportement détaillé et réimplémentation : [`fonctions/`](fonctions/README.md)
+> (une fiche par système : rôle, entrées/sorties, algorithme, pseudo-code).
+
 ### 5.1 Position dans la boucle simulation
 
 La boucle `0x18008EA30` enregistre 41 systèmes. Ordre relatif (extrait) :

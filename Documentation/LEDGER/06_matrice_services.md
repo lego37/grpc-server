@@ -115,3 +115,20 @@ données, options, UI, replay, plateforme, debug, échecs/limites. Voir
 - Les modules IA/pathfinding/collisions sont couverts par 10 fiches + outils.
 - Les points non actionnables sont dans
   [`04_points_ouverts.md`](04_points_ouverts.md) (statut `limite`).
+
+---
+
+## 8. Fonctions natives (couche comportement)
+
+| Fiche | Système | État |
+|---|---|---|
+| [`fonctions/01_collision_filter.md`](../IA_Navigation_Collisions/fonctions/01_collision_filter.md) | `SystemCollisionFilter::Step` | **complet** |
+| [`fonctions/02_position_update.md`](../IA_Navigation_Collisions/fonctions/02_position_update.md) | `SystemPositionUpdate::Step` | contrat + orchestration |
+| [`fonctions/03_entity_velocity.md`](../IA_Navigation_Collisions/fonctions/03_entity_velocity.md) | `SystemEntityVelocity::Step` | contrat + orchestration |
+| [`fonctions/04_spatial_clustering.md`](../IA_Navigation_Collisions/fonctions/04_spatial_clustering.md) | `SystemSpatialClustering::Step` | contrat + orchestration |
+| [`fonctions/05_pipeline_mouvement.md`](../IA_Navigation_Collisions/fonctions/05_pipeline_mouvement.md) | 10 systèmes restants | contrats |
+
+**Prochaine étape** : décompiler les sous-fonctions de `02`–`05` et créer une
+fiche par système (template `fonctions/README.md`). Le registre
+[`04_points_ouverts.md`](04_points_ouverts.md) ne contient aucun point
+actionnable ; cette complétion est un **enrichissement**, pas un blocage.
