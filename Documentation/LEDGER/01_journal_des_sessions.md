@@ -47,6 +47,12 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - Décision : template obligatoire (`00_contrat_de_documentation.md`).
 - Aucun nouveau point ouvert actionnable ; les limites restantes sont des
   **limites de méthode** (artefacts absents), listées dans `04_points_ouverts.md`.
+- Vérification d'intégrité : **183 fichiers `.md`**, 0 lien cassé, 0 tableau
+  irrégulier, 0 fence impaire (hors archives).
+- Sections « ouvert / prochaines étapes » converties en « limites » et
+  rattachées au registre.
+- Sections « dépendances / points d'entrée / contraintes » ajoutées aux
+  catalogues backend et UI ; checklist « reproduire n'importe quel shader ».
 
 ---
 
