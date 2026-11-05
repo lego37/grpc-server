@@ -482,6 +482,13 @@ worker → file `+0x250` → solveur est **inféré**).
 au sentinelle `0x7FFFFFFF_FFFFFFFF` (« infini »). C'est ce qui permet de
 représenter plusieurs côtés de wedge pour un même coin.
 
+**Précision runtime** : le champ `+0x24` est **non initialisé** à la création
+(la variable `local_34` de `0x18013CFD0` n'est jamais affectée) ; il ne reçoit
+une valeur que lors de la relaxation (recopie depuis l'état parent) ou de
+l'insertion dans le tas. Les `185`/`186` observés sur les états non visités sont
+donc du **résidu mémoire**, pas une donnée. `+0x25` est écrit par le tas
+(`0x18013FAA0` / `0x18013FB20`).
+
 Déroulement :
 
 1. **Test du segment direct** start→goal : deux appels à `0x180014980`, qui
