@@ -380,8 +380,10 @@ teste pas de cosinus, il fait de l'algèbre linéaire sur des normales (§4.2).
 
 ### 4.2 Le graphe : nœuds, arêtes, index
 
-**Nœud = `0x30` octets**, copié tel quel depuis `MapData+0x80` par
-`0x18013D3D0` (trois `movups`) :
+**Nœud = `0x30` octets**, copié tel quel par le **bloc** `0x18013D3D0`
+(à l'intérieur de `0x18013D1C0`, trois `movups`) depuis un tableau source de
+stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **inféré** :
+`0x18013D3D0` n'est pas une fonction à part entière.
 
 | Offset | Type | Contenu |
 |---:|---|---|
@@ -596,9 +598,8 @@ Séquence observée (956 instructions désassemblées) :
 
 1. `0x1800F6EEB` : `edx = 0x7BDB80E5` → `0x1800BDF90` = accès au storage
    `PathStateComponent` (hash FNV-1a vérifié) ;
-2. construction d'une liste de types avec `0x87D08F8F` — clé de
-   `entt::dense_map` (pool/context indexé par hash) dont le type n'a pas pu
-   être nommé — via `0x1800233B0` ;
+2. accès au `ClassPool<std::vector<Entity>>` par la clé `0x87D08F8F`
+   (`entt::dense_map`) via `0x1800233B0` ; voir §6.2 ;
 3. `0x1800F8570` ×3 = test d'appartenance à un storage (sparse set) ;
 4. `0x1800E7920` ×3 = récupération du composant ;
 5. `0x1800F2A10` = parcours d'une plage d'entités (4 octets par élément) ;
@@ -742,11 +743,19 @@ def entt_hash(name):
     return h
 ```
 
-### 6.2 Hash de conteneur non identifié
+### 6.2 Hash de conteneur `0x87D08F8F` (résolu)
 
-| Hash | Contexte | Ce qu'on sait |
-|---:|---|---|
-| `0x87D08F8F` | `SystemPathfind::Step` et 3 autres sites | **clé de `entt::dense_map`** (pool/context indexé par hash). Ce n'est **pas** un hash de composant : aucun nom `struct`/`class Uncapped::…` testé (FNV-1a et FNV-1) ne correspond. Le type indexé reste inconnu. |
+| Hash | Type indexé |
+|---:|---|
+| `0x87D08F8F` | `Uncapped::ClassPool<std::vector<Uncapped::BasicEntityRegistry<Uncapped::MainType>::Entity, std::allocator<...>>>` |
+
+Preuve : aux quatre sites (`0x180031C63`, `0x18006262E`, `0x180070E30`,
+`0x1800F6F15`), le `dense_map` renvoie un objet dont la vftable est
+`Uncapped::ClassPool<std::vector<...Entity...>>::vftable`. Ce n'est donc ni un
+composant ni une vue, mais un **pool de vecteurs d'entités** (liste d'entités
+allouée par classe). Le hash n'est pas reproduit par
+`FNV-1a("struct Uncapped::...")` : c'est une clé interne de `ClassPool`, pas un
+`entt::type_hash` de composant.
 
 ### 6.3 Le cas `FootprintComponent` vs `UnitRadius`
 
@@ -851,7 +860,7 @@ modifier le pathfinding.
 | `UpdateMapFrame` produit `CellShape`, `ConvexCorner`, `EdgeData` | **prouvé** (RTTI des lambdas) |
 | `PathfindService` prend `MapData` + `MapRaycaster` | **prouvé** (RTTI) |
 | Le pathfinding est un A\* sur un graphe de coins préconstruit | **prouvé** (solveur `0x180136F60`, relaxation `0x1801354D0`) |
-| Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales) | **prouvé** (copie `0x18013D3D0`) |
+| Le nœud de graphe fait `0x30` octets (`Apex` + 2 normales) | **prouvé** (bloc de copie `0x18013D3D0`) |
 | L'arête fait `0x28` octets ; coût en `+0x08`, seuils en `+0x10`/`+0x18` | **prouvé** (relaxation) |
 | La table nœud → états fait `0xC` octets (`{nœud, base, nombre}`) | **prouvé** (`0x18013CFD0`) |
 | Recherche d'adjacence = `equal_range` sur les arêtes triées par source | **prouvé** (`0x18013C780`, stride `0x28`) |
@@ -861,7 +870,7 @@ modifier le pathfinding.
 | `EdgeObstacleMap` = booléen par arête | **inféré** (nom) |
 | `SystemPathfind::Step` met les requêtes en file | **prouvé** (décompilation) |
 | Ordre des 10 sous-systèmes | **prouvé** (constructeur) |
-| `0x87D08F8F` = clé de `entt::dense_map` | **prouvé** (mécanisme) ; type indexé **inconnu** |
+| `0x87D08F8F` = clé de `entt::dense_map` | **prouvé** ; type indexé = `ClassPool<std::vector<Entity>>` |
 
 ---
 

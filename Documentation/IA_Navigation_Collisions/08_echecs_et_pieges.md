@@ -218,7 +218,7 @@ laissaient croire à un test d'angle, alors que le solveur travaille sur des
 |---|---|
 | **Symptôme** | hash absent de tous les noms de composants testés (FNV-1a et FNV-1) |
 | **Cause** | ce n'est pas un `entt::type_hash` : c'est une **clé de `entt::dense_map`** (pool/context indexé par hash), utilisée dans 4 sites |
-| **Correctif** | le documenter comme « clé de conteneur, type indexé inconnu », pas comme un composant |
+| **Correctif** | clé de conteneur ; le type indexé est **résolu** : `ClassPool<std::vector<Uncapped::BasicEntityRegistry<Uncapped::MainType>::Entity>>` (vftable observée aux 4 sites), pas un composant |
 | **Leçon** | tous les hashs 32 bits d'un binaire entt ne sont pas des hashes de type |
 
 ### 4.9 Scan de `CalculatePertinence` : zéro candidat
@@ -281,6 +281,15 @@ Les vraies tables sont :
 | **Correctif** | l'indexation est un `equal_range` sur les arêtes **triées par état source** ; la table `0xC` est la table **nœud → états** (plusieurs états par coin) |
 | **Leçon** | lire le stride et le champ comparé dans le corps de la recherche, pas seulement le nom supposé de la structure |
 
+### 4.14 `0x18013D3D0` pris pour une fonction
+
+| | |
+|---|---|
+| **Symptôme** | la fiche présentait `0x18013D3D0` comme la fonction de copie des nœuds |
+| **Cause** | l'adresse est **à l'intérieur** de `0x18013D1C0` (constructeur du graphe) : c'est une boucle de copie de 0x30 octets, pas une entrée de fonction (`pdfunc.py` la rattache à `0x18013D1C0`) |
+| **Correctif** | parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste inféré |
+| **Leçon** | vérifier les bornes `.pdata` avant de nommer une adresse « fonction » |
+
 ---
 
 ## 5. Zones d'ombre assumées
@@ -294,7 +303,7 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Formule de `FuzzySet.CalculatePertinence` | **non localisée** ; trapèze **inféré** | scan des 3 DLL sans candidat ; corps peut-être inliné |
 | Pointeur de `PathfindService` dans `SystemPathfind` | **prouvé** : `+0x18` (`dep[0xC0]`) | — |
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
-| Hash `0x87D08F8F` | **type inconnu** ; mécanisme prouvé (clé de `dense_map`) | pas un nom de composant ; 4 sites |
+| Hash `0x87D08F8F` | **résolu** : `ClassPool<std::vector<Entity>>` (clé de `dense_map`, 4 sites) | pas un nom de composant |
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
 | Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` (facteur de prédiction) reste inféré |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |

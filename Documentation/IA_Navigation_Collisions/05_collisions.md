@@ -275,8 +275,25 @@ reste **inconnue** (identifiants ? compteurs ? le `qword` suggère une paire de
 
 | Offset | Contenu | Niveau |
 |---:|---|---|
-| `+0x20` | booléen (état) | **prouvé** (lecture) |
+| `+0x1C` | `u32` état (`0xFFFFFFFF` ou `0`) | **prouvé** (écriture `0x18016EE20`) |
+| `+0x20` | `u8` drapeau « collisionné » | **prouvé** (lecture/écriture) |
+| `+0x21` | `u8` second drapeau | **prouvé** (écriture) |
+| `+0x28` | `qword` remis à 0 | **prouvé** (écriture) |
 | autres | inconnus | — |
+
+**`CollisionFilterComponent` — `0x08` octets**
+
+```c
+struct CollisionFilterComponent { // 0x08
+    uint32_t flags; // +0x00
+    uint32_t mask;  // +0x04
+};
+```
+
+Le test de paire est `(mask(self) & flags(other)) != 0` (`0x18016EE20`) ; le
+`Contact` enregistre ensuite `flags(other)` en `+4`/`+5`. Les bits `2/3/4/6/8/10`
+(masque `0x55C`) et le bit `7` sont les seuls utilisés dans le chemin de
+contact ; leur nom reste inconnu.
 
 La vue construite en `0x180175220` itère `CollisionComponent`
 (`0x6F37CC7D`) puis `CollidedComponent` (`0xB8122282`) ; c'est le canal de
