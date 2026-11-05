@@ -463,7 +463,7 @@ partie vivante.
 
 | Point | État | Détail |
 |---|---|---|
-| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; le nom exact de l'argument CLI reste **inféré** |
+| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; argument `--ReplayFiles` / `--ReplaySmokeTest` (littéraux metadata 13952/13954, casse exacte) |
 | `ReplayStartFrame` / `ReplayEndFrame` | **prouvé** | validés par `ShouldCapture`, utilisés par la coroutine |
 | `RunSmokeTestReplayUpdate` | **prouvé** | deux appelants : `RGameReplayFileState` et `RGameReplaySmokeTestState` |
 | `Application.Quit(2)` sur tableau vide | **prouvé** | chemin de sortie du smoke test |
@@ -472,6 +472,6 @@ partie vivante.
 | corps IL de `Replay` | **stub** | comportement lu dans `GameAssembly.dll` |
 | purge des autosaves | **prouvé ailleurs** | `MaxAutoSaveReplays = 100`, purge des plus anciens documentée dans [`../HDRP/10_replays.md`](../HDRP/10_replays.md) |
 | `CreateReplayGame` / `CreateSpectatorGame` | **inféré** | méthodes prouvées, points d'appel non tous lisibles |
-| `ReadVariables` | **non désassemblable** | `0x6AF170` partagé ; mapping argument → variable inféré |
+| `ReadVariables` | **stub partagé** | `0x6AF170` (`ret 0`) ; mapping prouvé par `global-metadata.dat` + `ParseAliases` |
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

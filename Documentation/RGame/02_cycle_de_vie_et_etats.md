@@ -448,11 +448,15 @@ simulation soient traités même pendant les transitions d'état.
 
 ## 7. Ce qui reste incertain
 
-- Qui écrit `[RGamePredictJoiningGameState+0x28]` (rejoint) et `+0x24`
-  (échec) n'est pas prouvé : l'`Update` lit ces flags, mais leurs émetteurs
-  restent à identifier.
+- Les **écrivains** de `[RGamePredictJoiningGameState+0x28]` (rejoint) et
+  `+0x24` (échec) sont **prouvés** : les handlers `OnJoiningGame` /
+  `OnPredictJoiningGame` de `RGameMainMenuState` (voir §3). Le **signal** qui
+  les déclenche est émis par l'UI (menu) ; sa source exacte n'est pas tracée
+  dans le dump IL2CPP — c'est une mesure d'exécution, pas une fonction non
+  décrite.
 - `RGameLegacyTutorial02State` n'a pas de champ : sa présence est un reliquat,
-  mais son point d'entrée éventuel n'est pas prouvé.
+  son point d'entrée n'est pas atteint par la FSM actuelle (prouvé négatif :
+  aucun champ dédié dans `RGameSingleton`).
 - Les transitions des états de tutoriel dépendent de `ObjectiveController` et
   de `TutorialConfig`, documentés dans
   [`../ui_menus/`](../ui_menus/README.md) et

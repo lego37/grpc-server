@@ -43,14 +43,21 @@ les points **non résolus**, avec la raison exacte.
 
 ## 3. Mesures non réalisées (pas des fonctions non décrites)
 
-Ces éléments sont des **tests** qui exigent un environnement absent, pas des
-descriptions manquantes :
+Ces éléments sont des **observations d'exécution** ou des **assets absents**,
+pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
 
 1. validation d'un ticket Steam 480 auprès de la Steam Web API (clé éditeur) ;
 2. capture HTTP/2 (`nghttp2`) des en-têtes exacts ;
 3. partie à deux comptes Steam réels ;
 4. rejeu des 5 dialogues UI catalogueés mais non ouverts (`38`, `43`, `44`,
-   `45`, `75`) sur un build plus récent.
+   `45`, `75`) : assets présents, aucun déclencheur câblé dans ce build ;
+5. sémantique exacte du booléen `[+0x30][+0x10]` d'`UIMenuController`
+   (`ui_menus/02`) : le mapping `CanvasType → racine` est prouvé, ce booléen
+   reste inféré (UI 3D / cockpit) ;
+6. valeur Doozy `_eventType = 19` du nœud `BattlepassSound`
+   (`ui_menus/03`) : identique à `0` pour les autres sons ;
+7. branches dégénérées de l'évaluateur flou (`IA/02`) : n'apparaissent pas
+   dans l'authoring retail.
 
 Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/10_etat_limites_et_questions.md)
 §5 et [`../ui_menus/11_etat_et_verifications.md`](../ui_menus/11_etat_et_verifications.md)

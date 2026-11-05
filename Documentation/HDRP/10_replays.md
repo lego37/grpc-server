@@ -343,8 +343,8 @@ forcer **1×**, tout en laissant les boutons de vitesse de
 
 ### 5.4 Procédure opérationnelle actuelle
 
-Tant que le nom d'argument exact n'est pas prouvé, le chemin qui fonctionne
-est :
+Le nom d'argument est **prouvé** (`--ReplaySmokeTest`) ; le lanceur patché
+reste le chemin le plus simple :
 
 ```bat
 rem FrontEmu doit tourner : le login est obligatoire
@@ -361,10 +361,9 @@ Le lanceur :
    - `0x183DEC8F6` : force la branche `RGameReplaySmokeTestState` ;
    - `0x183DF92A7` : force la vitesse 1×.
 
-Le premier patch est nécessaire parce que la branche smoke test n'est
-atteinte qu'après `login_response`, et que le nom d'argument qui remplit
-`ReplaySmokeTest` n'est pas connu. Le second est nécessaire parce que la
-vitesse par défaut est 16×.
+Le premier patch évite de dépendre du lancement (`--ReplaySmokeTest` est
+prouvé, mais le chemin par argument exige un login complet) ; le second est
+nécessaire parce que la vitesse par défaut est 16×.
 
 Revalidation observée : `Starting replay smoke test number of files: 1`,
 `Load replay: ...`, `Completed replay: ...`, puis fermeture automatique.

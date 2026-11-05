@@ -203,14 +203,16 @@ décorés `[PluginAttr("?aiprogramDllPathIdxStandAlone")]` et
 `[PluginFunctionAttr("...")]`. Le moteur résout le chemin de la DLL puis lie
 chaque fonction exportée au moment du premier accès à la classe.
 
-**Non prouvé** : le chemin exact de résolution de `RGame.dll` et
-`Simulation.dll` dans le player retail. Les dossiers `Managed` et `Plugins` du
-player reconstruit `E:\BattleAcesPlayer` ne contiennent ni l'un ni l'autre.
+**Prouvé (retail)** : les DLL natives sont dans
+`Battle Aces_Data/Plugins/x86_64/` — `Simulation.dll`, `aiprogram.dll`,
+`fuzzylogicai.dll`. `RGame.dll` **n'existe pas** comme DLL au runtime :
+l'assembly managée `RGame` est compilée en IL2CPP dans `GameAssembly.dll`. Le
+nom logique `?aiprogramDllPathIdxStandAlone` est résolu par le bootstrap, puis
+`SetSimDll` peut le surcharger.
 
-**Conséquence** : pour la reconstruction, on peut charger les DLL depuis
-`Assets/Plugins/x86_64` (éditeur) et depuis `BattleAces_Data/Plugins/x86_64`
-(player). Le nom logique `?aiprogramDllPathIdxStandAlone` indique que le chemin
-est fourni par le bootstrap, pas codé en dur dans l'assembly.
+**Conséquence** : pour la reconstruction, charger les DLL depuis
+`Assets/Plugins/x86_64` (éditeur) et depuis `Battle Aces_Data/Plugins/x86_64`
+(player).
 
 ---
 

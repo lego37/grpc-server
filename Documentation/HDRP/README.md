@@ -114,8 +114,8 @@ Deux couches à ne pas confondre :
 - Format : DEFLATE brut → protobuf `GamePb.Replay { GameData,
   repeated InputActions }`.
 - Relecture retail : smoke test `StreamingAssets/SmokeTestReplay/*.rep`
-  (variables lues par la FSM ; nom d'argument CLI non prouvé ; patch Frida
-  pour forcer la branche et la vitesse 1×).
+  (variables lues par la FSM ; argument `--ReplaySmokeTest` prouvé ; patch
+  Frida pour forcer la branche et la vitesse 1×).
 - Aucun navigateur de replays ni RPC de replay n'a été trouvé.
 
 Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
