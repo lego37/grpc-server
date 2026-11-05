@@ -52,7 +52,14 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
 4. rejeu des 5 dialogues UI catalogueés mais non ouverts (`38`, `43`, `44`,
    `45`, `75`) : assets présents, aucun déclencheur câblé dans ce build ;
 5. branches dégénérées de l'évaluateur flou (`IA/02`) : n'apparaissent pas
-   dans l'authoring retail.
+   dans l'authoring retail ;
+6. format binaire `.height.bytes` : produit par l'outil éditeur (non livré) ;
+   le loader natif le lit, mais le format n'est pas exposé par le code managé ;
+7. texture `_Hologram_Noise` (`UIHologram`) : absente des trois bundles
+   extraits (voir `ui_menus/shaders/12`) ;
+8. scène cockpit (`b0e7222a…`) : GUID introuvable dans l'export (repli
+   `UIMenuCanvas`) ;
+9. `PlayMainScreen` : asset hérité, aucun chargement runtime observé.
 
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`
 > (`MenuSceneManager.IsCockpitLoaded`, `0x3B6F910`) ; valeur Doozy
