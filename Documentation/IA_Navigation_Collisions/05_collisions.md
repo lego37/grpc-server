@@ -276,6 +276,12 @@ contact de **`0x18` octets** (octets `+8` et `+0xA`) et `d` un `qword` lu à
 et zéro ailleurs. Le sens métier de `b/c/d` reste **inconnu** (résumé par
 entité, parallèle à la table de contacts).
 
+**Relevé runtime** (`0x16C4F0`, 24 appels sur une partie) : `a = 0` (index de
+tâche), `b ∈ {0,1}` (distingue les deux entités d'une paire), `c = 1`, et `d`
+est une valeur 64 bits **partagée par les deux entités d'une paire**,
+décroissant d'environ `×0.40` à chaque tick (cohérent avec une
+profondeur/impulsion résiduelle, non confirmé).
+
 **`CollisionComponent` — `0x38` octets**
 
 | Offset | Contenu | Niveau |

@@ -223,6 +223,16 @@ Résultat vérifié (partie 1v1, 48 footprints) : `+0x00` = rayon `Fixed`
 
 ---
 
+## `frida_collided_dump.js` — caractériser `CollidedComponent {a,b,c,d}`
+
+Se pose sur les deux emplace `Simulation.dll+0x16C4F0` (contact) et `+0x16C5A0`
+(défaut) et émet `COLL`/`COLLDEF` avec `a/b/c` (`u16`) et `d` (`u64`).
+
+Résultat vérifié : `a = 0`, `b ∈ {0,1}`, `c = 1`, `d` partagé par la paire et
+décroissant ~`×0.40`/tick ; défaut `b = 0xFFFF`.
+
+---
+
 ## `vtdump.py` — lire une table de pointeurs
 
 ```powershell
