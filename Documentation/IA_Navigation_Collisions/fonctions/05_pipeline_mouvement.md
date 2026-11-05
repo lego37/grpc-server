@@ -10,7 +10,7 @@ doivent encore être décompilées pour le détail exact (voir la colonne « res
 | `SystemPathValidation` | `0x1800F1C20` | valider/nettoyer les requêtes de chemin avant le solveur | `PathStateComponent` → file de requêtes | rejeter les cibles invalides/hors carte, dédupliquer | sous-fonctions |
 | `SystemPathfind` | `0x1800F6EB0` | collecter les demandes et lancer l'A* | `PathStateComponent` + `PathfindService` → waypoints | voir `../../04_pathfinding.md` §5.3/§4 | décrit |
 | `SystemPathing` | `0x1800F9540` | gate : exécuter le sous-monde si `Position`+`Velocity` existent | vues → sous-monde (10 systèmes) | voir `../../04_pathfinding.md` §5.4 | décrit |
-| `SystemCollisionFilter` | `0x180179190` | préparer/filtrer les entités collisionnables | vues → flags `|= 0x40` + paires | [`01_collision_filter.md`](01_collision_filter.md) | complet |
+| `SystemCollisionFilter` | `0x180179190` | préparer/filtrer les entités collisionnables | vues → flags `\|= 0x40` + paires | [`01_collision_filter.md`](01_collision_filter.md) | complet |
 | `SystemSpatialClustering` | `0x180194450` | reconstruire les clusters spatiaux | `Position`+`Footprint` → `SpatialCluster` | [`04_spatial_clustering.md`](04_spatial_clustering.md) | contrat |
 | `SystemAreaModifier` | `0x1801435F0` | appliquer les modificateurs de zone (vitesse, dégâts, buffs) | `AreaModifierComponent` + `Position` → composants modifiés | pour chaque entité dans une zone active, appliquer le modificateur | sous-fonctions |
 | `SystemEntityVelocity` | `0x18017AEA0` | calculer la vitesse | `Position`+`Velocity`+mouvement → `Velocity` | [`03_entity_velocity.md`](03_entity_velocity.md) | contrat |

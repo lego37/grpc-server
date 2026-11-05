@@ -19,7 +19,7 @@ paires candidates pour :
 3. marquer les entités « collision actives » (bit `0x40` observé).
 
 Ce n'est **pas** le test de contact cercle/cercle (il est dans
-`0x18016EE20`, cf. [`../../05_collisions.md`](../../05_collisions.md) §5.2) :
+`0x18016EE20`, cf. [`../05_collisions.md`](../05_collisions.md) §5.2) :
 ce système prépare les **filtres** que ce test consommera.
 
 ## 2. Entrées / sorties
@@ -30,7 +30,7 @@ ce système prépare les **filtres** que ce test consommera.
 | Pool `0x4FD5B184` | `PositionComponent` (présence requise) |
 | Pool `0xA6415C77` | `CollisionFilterComponent` (lu/écrit) |
 | Pools `0x5823025F`, `0x1D659654`, `0xA13523CA` | composants de condition (non nommés) |
-| Écriture | `*flags |= 0x40` sur le filtre |
+| Écriture | `*flags \|= 0x40` sur le filtre |
 | Sortie | liste de paires candidates (conteneur `0x180177D50`) |
 
 ## 3. Algorithme
