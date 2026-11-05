@@ -22,6 +22,12 @@
 > Toute adresse d'une fiche n'est valide que pour **ce** build. Vérifier le hash
 > avant de réutiliser une VA.
 
+**Build non modifié `E:\Battle Aces (Beta)\default`** (vérifié le 2026-11-05) :
+`GameAssembly.dll` = `E59D08C0...4C7C2BDF80C4E758`, `Simulation.dll` =
+`107BB83D...E3929A07FB`, `aiprogram.dll` = `14B504D4...1512FF19CA`. **Identiques**
+au build de travail : toutes les adresses et fiches de ce dépôt s'appliquent aux
+deux copies.
+
 ## 3. Conventions d'adresses
 
 - `GameAssembly.dll`, `Simulation.dll`, `aiprogram.dll` sont chargés à
@@ -46,6 +52,9 @@
 | pilotes Frida | dump runtime (graphe, composants, tick) | idem + `serveur/frontemu/ba_trace_asm.mjs` |
 | FrontEmu | front gRPC de test | `serveur/frontemu/` |
 | `il2cpp.json` | `addressMap` du code managé IL2CPP | `serveur/Il2CppInspector_output/` |
+| `il2cpp_disasm.py` | désassemblage **managé annoté** (nom + signature de chaque `call`, chaînes) | `serveur/analysis/` |
+| `names_index.tsv` | RVA + signature de **toutes** les méthodes managées | `serveur/analysis/` |
+| `trace_dis.py` (temp) | extrait la trace compacte d'un dump `il2cpp_disasm` | `%TEMP%\opencode\` |
 
 ## 5. Niveaux de preuve
 

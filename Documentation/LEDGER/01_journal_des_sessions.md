@@ -78,6 +78,25 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-05 — Couche fonctions managées `RGame` (session 3)
+- Création de `RGame/fonctions/` (9 fiches) par **désassemblage annoté**
+  (`il2cpp_disasm.py` + `il2cpp.json` + `names_index.tsv`) :
+  boot/init (ordre exact de `RGameSingleton.Init`, 46 étapes),
+  FSM (14 états), pont `Simulation` (thread, `CreateGame`, frames),
+  carte (`MapManager`/`Map`), réseau client (`ProcessJoinedGame`, gzip),
+  gameplay (30 systèmes, `UnitManager`, FOW, sélection, IA),
+  replay (DEFLATE/protobuf, smoke test, `CreateGame(recordFrames=true)`),
+  données (`StaticGameData`, MD5 `GameConfigHash`), plateforme (Steam/audio).
+- Résolutions : `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) ;
+  `SoundEventType.MenuTransition = 19` ; script HDRP `1629627132` (MonoBehaviour
+  `RGame.dll` sans champ) ; `UIFadeEffect.UpdateUIVisibility` (pas linéaire) ;
+  ordre exact de `ServiceManager.Init` ; dispatch de `ProcessEndOfGameResponse`.
+- Vérifié : `default` et `Battle Aces (Beta) - free` partagent **les mêmes
+  hashes** (`GameAssembly`, `Simulation`, `aiprogram`).
+- Vérification : 212 fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
