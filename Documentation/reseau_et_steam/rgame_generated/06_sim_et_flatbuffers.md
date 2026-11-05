@@ -325,7 +325,9 @@ enveloppes gRPC ne contiennent que des `bytes` opaques pour :
   FlatBuffers ;
 - `InputActionsEncoded.input_actions` : **protobuf brut `GamePb.InputActions`**,
   pas du FlatBuffers ;
-- `MapConfig.cell_data` : données de carte brutes, format non documenté ici.
+- `MapConfig.cell_data` : `SimCellDataHeader` + cellules ; le format binaire est
+  décodé dans [`../../IA_Navigation_Collisions/04_pathfinding.md`](../../IA_Navigation_Collisions/04_pathfinding.md)
+  §2 (ici, seul le transport protobuf est décrit).
 
 Les buffers FlatBuffers restent dans le processus de simulation : ils
 alimentent le rendu, l'IA, les stats et le debug. Un serveur qui rejoue une
@@ -371,8 +373,10 @@ checksums et les statistiques agrégées (`GameStatTracker`,
   par défaut ne sont pas prouvés.
 - Les 72 tables et 9 tables de debug ne sont pas décrites champ par champ ici ;
   l'annexe donne les membres et leurs types.
-- Le format de `MapConfig.cell_data` et de `SimMapData.Cells` n'est pas
-  documenté par le code généré.
+- Le code généré ne décrit pas le format binaire de `MapConfig.cell_data` ni de
+  `SimMapData.Cells` ; il est décodé dans
+  [`../../IA_Navigation_Collisions/04_pathfinding.md`](../../IA_Navigation_Collisions/04_pathfinding.md)
+  §2 (header, cellules, `CellShape`).
 - Les checksums ne sont pas comparés par FrontEmu ; leur sémantique exacte
   (par système, par frame) est inférée.
 - Les valeurs des 17 énumérations FlatBuffers sont dans l'annexe, mais leurs
