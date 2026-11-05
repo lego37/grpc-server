@@ -37,7 +37,7 @@ Les adresses sont des VA (`0x180000000` + RVA).
 | 2 | `SystemPositionUpdate::Step` | [`02_position_update.md`](02_position_update.md) | contrat + orchestration |
 | 3 | `SystemEntityVelocity::Step` | [`03_entity_velocity.md`](03_entity_velocity.md) | contrat + orchestration |
 | 4 | `SystemSpatialClustering::Step` | [`04_spatial_clustering.md`](04_spatial_clustering.md) | contrat + orchestration |
-| 5 | `SystemLocalSteering::Step` | [`05_pipeline_mouvement.md`](05_pipeline_mouvement.md) | contrat |
+| 5 | `SystemLocalSteering::Step` | [`06_local_steering.md`](06_local_steering.md) | contrat + orchestration |
 | 6 | `SystemCircumventObstacles::Step` | [`05_pipeline_mouvement.md`](05_pipeline_mouvement.md) | contrat |
 | 7 | `SystemAttackSurround::Step` | [`05_pipeline_mouvement.md`](05_pipeline_mouvement.md) | contrat |
 | 8 | `SystemCirclingBehavior::Step` | [`05_pipeline_mouvement.md`](05_pipeline_mouvement.md) | contrat |
