@@ -736,7 +736,7 @@ base des tables BI ; aucun message C# ne le référence directement.
 | Piège | Symptôme | Correctif |
 |---|---|---|
 | traiter `LoginError` comme `Error` | login refusé sans raison | lire le champ 2 de `StartSessionResponse` |
-| attendre `SaveSelectedDeckResponse` | blocage | aucune réponse n'existe |
+| attendre `SaveSelectedDeckResponse` | blocage | aucune réponse n'a pour l'instant été trouvé |
 | ignorer `PartyTryInviteResponse` entrant | invitation jamais validée | répondre dans les deux sens |
 | supposer `CurrentDeckRequest` sortant | mauvais sens | le matchmaking demande, le front répond |
 | oublier `GameShutdownNotification` | instance zombie | fermer la partie et libérer le port |

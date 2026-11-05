@@ -42,4 +42,4 @@ documentation**. Voir [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_rep
 | [`04_points_ouverts.md`](04_points_ouverts.md) | points ouverts / limites |
 | [`05_cartographie_et_flux.md`](05_cartographie_et_flux.md) | stack et flux détaillés |
 | [`06_matrice_services.md`](06_matrice_services.md) | service → fiche → état |
-| [`07_plan_de_completion.md`](07_plan_de_completion.md) | checklist COMPLETED/PARTIAL/BLOCKER |
+| [`07_plan_de_completion.md`](07_plan_de_completion.md) | checklist COMPLETED/PARTIAL |

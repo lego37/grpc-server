@@ -169,13 +169,7 @@ Dernière mise à jour : **30/10/2026**.
 
 ---
 
-## 5. Limites (registre : ../LEDGER/04_points_ouverts.md)
-
-> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
-
-
-
-### 5.1 Blocages
+### 5 Blocages
 
 | Sujet | État | Prochaine action |
 |---|---|---|
@@ -187,7 +181,7 @@ Dernière mise à jour : **30/10/2026**.
 | GUID Addressables | non résolus dans l'export | extraire les groupes Addressables ou se fier aux noms |
 | Sélecteur retail de replay | aucun `ReplayBrowser`, `LoadReplayFromFile` sans appelant | rester sur le smoke test patché |
 
-### 5.2 Questions à trancher
+### 5.1 Questions à trancher
 
 1. **Quel est le contrat exact de `GameData` pour `SimCreateWorld` ?**
    `GameConfig` suffit-il, ou `InitialActions` est-il obligatoire ?
@@ -211,7 +205,7 @@ Dernière mise à jour : **30/10/2026**.
    `_gameData` et `recordFrames: true`, mais l'ordonnancement exact reste à
    prouver par un point d'arrêt sur `0x183E67540`.
 
-### 5.3 Prochaines vérifications utiles
+### 5.2 Prochaines vérifications utiles
 
 | # | Vérification | Méthode |
 |---:|---|---|

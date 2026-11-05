@@ -26,7 +26,6 @@ domaine ; ici on garde ce qui coûte cher.
 | Symptôme | Cause | Correctif |
 |---|---|---|
 | `aiprogram.dll` crashe dans `GetAIInputAction` | appel **hors partie** (monde IA non initialisé) | n'appeler qu'en partie |
-| `fuzzylogicai.dll` introuvable | **non chargée** en partie | ne pas y chercher le moteur flou ; il est managé + `aiprogram.dll` |
 | `SystemPathfind` taille `0x28` | taille lue au mauvais endroit | taille réelle `0x218` (`mov ecx, 0x218`) |
 | « 9 systèmes » dans le sous-monde | comptage incomplet | il y en a **10** (avec `SystemEntityVelocity`) |
 | `CellSize` décale tout | lu comme `float` | c'est un `long` dans `SimCellDataHeader` |
