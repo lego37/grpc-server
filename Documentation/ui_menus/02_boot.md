@@ -176,10 +176,10 @@ La méthode a deux branches :
 - si l'affichage est autorisé, appelle `_showMainMenu.Show(_pool)` à
   `0x183D50D29` et stocke le `UIObject` retourné dans `_mainMenu`.
 
-Le booléen `[+0x30][+0x10]` est très probablement l'état « UI 3D activée » ou
-« cockpit chargé ». La signification exacte du champ n'est pas prouvée par un
-symbole ; elle est **inférée** du voisinage des abonnements
-`On3dUIEnabledChanged` / `OnCockpitLoaded`.
+Le booléen `[+0x30][+0x10]` correspond au **handle de scène cockpit** :
+`MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) lit `[manager+0x40]` puis
+teste `[+0x10] != null`. C'est donc l'état « cockpit chargé » (résolu ;
+voir [`services/08`](services/08_uimenucontroller_et_navigation.md)).
 
 `OnCockpitLoaded` appelle `UpdateVisibility(true)`. `On3dUIEnabledChanged`
 réagit au changement de `FeatureToggles` et passe par la même méthode.

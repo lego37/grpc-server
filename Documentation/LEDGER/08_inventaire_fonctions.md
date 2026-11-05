@@ -55,6 +55,10 @@ noms n'est pas suffisante.
 
 ## 3. Assembly managée `RGame` / `RGame.Generated`
 
+**Comportement méthode par méthode** : [`../RGame/fonctions/README.md`](../RGame/fonctions/README.md)
+(9 fiches : boot/init, FSM, pont `Simulation`, carte, réseau client, gameplay,
+replay, données, plateforme).
+
 | Groupe de fonctions | Comportement documenté dans |
 |---|---|
 | Boot, tables, FSM 14 états, transitions | [`../RGame/02_cycle_de_vie_et_etats.md`](../RGame/02_cycle_de_vie_et_etats.md) |

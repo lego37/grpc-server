@@ -96,7 +96,8 @@ Toujours résoudre `_prefabKey._id` dans `UIPrefabTable` avant de conclure.
 
 Les nœuds de son n'ont qu'une sortie, sans `ButtonId`, et mènent directement à
 l'écran correspondant. `BattlepassSound` a `_eventType=19` ; les autres `0`.
-La signification exacte de `19` n'est pas décodée.
+`19` = `SoundEventType.MenuTransition` (énumération `Uncapped.SoundEventType`,
+`0` = `None`).
 
 ## 4. Les 12 sorties du nœud `MainMenu`
 

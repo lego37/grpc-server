@@ -180,7 +180,7 @@ au-dessus de la caméra cible via le script de compositing.
 | `CameraController` (`-247931982`) | `DistanceFromEdgeForPan: 15`, `CameraPanSpeedPerSecond: 50`, `MouseCameraPanSpeedPerSecond: 0.75`, `PanTeleportEase: 18`, `_autoPanDuration: 0.5` ; indices des passes : health 0, spawn worker 1, activation 2, tech 3 |
 | `HDAdditionalCameraData` (`253357637`) | `clearColorMode: 0`, fond noir, `antialiasing: 3` (TAA), `SMAAQuality: 0`, `stopNaNs: 1` |
 | `CustomPassVolume` (`2141352471`) | `priority: 1`, `injectionPoint: 3`, `useTargetCamera: 0` |
-| script `1629627132` | non documenté |
+| script `1629627132` | MonoBehaviour issu de `RGame.dll` (GUID `dd44eea2348736c5433002f2f1066f5a`), **sans champ sérialisé** : composant de custom pass, rôle couvert §5.3 |
 | blur (`-1597435778`) | `_materialsWithBlur`, `_cpVolume`, `_blurIndex: 5` |
 | `_settings` (`1224099081`) | même asset que l'UI |
 | copie couleur (`-35043260`) | `_cpVolume`, `_copyIndex: 4` |

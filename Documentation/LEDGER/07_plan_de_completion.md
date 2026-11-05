@@ -26,6 +26,8 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | Création de simulation pour un `.rep` | **COMPLETED (chaîne)** | `RGameReplayFileState.TransitionIn` (`0x183DF48B0`) → `RunSmokeTestReplayUpdate` (`0x183DEA020`) ; `ReadyReplayState.Update` (`0x183DDF040`) → `Simulation.CreateGame` à `0x183DDF07D` (`recordFrames = 1`). |
 | Corps réel des exports `Sim*` | **COMPLETED** | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) : wrapper → lambda → `0x18000EF80` (create), `0x1800105F0` (step), etc. |
 | Formule `PlayMode.Spring` | **COMPLETED** | `SpringEasing.Calculate` `0x180934510` décodé (`powf` + `sinf`) ; voir [`../ui_menus/shaders/11_animations_et_transitions.md`](../ui_menus/shaders/11_animations_et_transitions.md) §13.5. |
+| Comportement des fonctions managées `RGame` | **COMPLETED** | [`../RGame/fonctions/`](../RGame/fonctions/README.md) : boot/init, FSM, pont `Simulation`, carte, réseau client, gameplay, replay, données, plateforme (désassemblage annoté). |
+| Sémantique UI 3D / Doozy / script HDRP | **COMPLETED** | `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) ; `SoundEventType.MenuTransition = 19` ; script `1629627132` = MonoBehaviour `RGame.dll` sans champ. |
 | Sélecteur retail de replay | **COMPLETED (négatif)** | `ReplayUI` est un overlay ; aucun écran de sélection n'est référencé par le flow graph. |
 | Propriétaire de `RewardConnection` | **COMPLETED (les deux)** | front (FrontEmu) ou serveur de jeu ; les deux montages sont documentés dans `services/11`. |
 | Frontière `AccountService`/`DataService` | **COMPLETED** | `Account` = session/identité, `Data` = persistance/social (contrats + FrontEmu). |
