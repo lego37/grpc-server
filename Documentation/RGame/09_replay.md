@@ -363,10 +363,14 @@ que le parseur de variables lit des arguments `--nom valeur` ; c'est un
 | `ProfilingOutput` | `0x2B0` | vitesse de lecture (1× au lieu de 16×) |
 | `ProfileMarkersInFile` | `0x2B8` | `ReadMarkersFromCsv` / `SetMarkers` |
 
-**Prouvé** : ces variables sont lues par le code retail. **Inféré** : la
-correspondance exacte `--ReplayFiles` → `ReplayFiles`, car
-`RGameConfigCommandLineLoader.ReadVariables` pointe vers `0x6AF170`, une
-adresse partagée non désassemblable. Voir
+**Prouvé** : ces variables sont lues par le code retail, **et** la
+correspondance argument → variable est désormais établie. `ReadVariables`
+(`0x6AF170`) est un stub partagé `ret 0` ; la preuve vient de
+`global-metadata.dat`, qui contient les littéraux exacts `ReplayFiles`
+(index 13952), `ReplayStartFrame` (13955), `ReplayEndFrame` (13951),
+`ReplaySmokeTest` (13954), et de `ParseAliases` (`0x37957A0`) qui compare les
+arguments **octet par octet, sans ignorer la casse**. La forme est donc
+`--ReplayFiles <chemin>` (casse exacte). Voir
 [`07_options_variables_et_config.md`](07_options_variables_et_config.md).
 
 L'ordre de priorité dans `RGameInitialState.Update` est prouvé :

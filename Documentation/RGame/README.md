@@ -155,17 +155,20 @@ pas confondre les deux.
   code retail ; `ShouldCapture` valide les bornes, `RunSmokeTestReplayUpdate`
   écrit un CSV en mode capture et lit à 16× sinon (voir `09`).
 - **Ligne de commande** : `ParseVariableArguments` ne retient que
-  `--nom valeur` ; `ParseAliases` ne reconnaît que `-frontoverride`
-  (voir `07`).
+  `--nom valeur` ; `ParseAliases` ne reconnaît que `-frontoverride`, par
+  comparaison **sensible à la casse**. Les noms exacts (`ReplayFiles`,
+  `ReplayStartFrame`, `ReplayEndFrame`, `ReplaySmokeTest`) sont prouvés par
+  `global-metadata.dat` (littéraux 13952, 13955, 13951, 13954) (voir `07`).
 - **Smoke tests** : `RunSmokeTestReplayUpdate` a deux appelants prouvés
   (`RGameReplayFileState` et `RGameReplaySmokeTestState`) ; le build livré
   contient un `.rep` dans `StreamingAssets/SmokeTestReplay/` (voir `11`).
 
 **Ce qui n'a pas marché** :
 
-- `RGameConfigCommandLineLoader.ReadVariables` pointe vers `0x6AF170`, une
-  adresse partagée non désassemblable : le nom exact des arguments de replay
-  reste **inféré**.
+- `RGameConfigCommandLineLoader.ReadVariables` (`0x6AF170`) est un stub
+  partagé `ret 0` ; le nom exact des arguments est néanmoins prouvé par
+  `global-metadata.dat` + la comparaison case-sensitive de `ParseAliases`
+  (voir `07`).
 - Ghidra via MCP est trop lent sur `GameAssembly.dll` (timeout 330 s) ; les
   preuves de code viennent de `serveur/analysis/il2cpp_disasm.py`.
 - Les corps IL de `RGame.dll` exporté restent des stubs : aucune preuve

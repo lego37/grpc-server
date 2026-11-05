@@ -1,11 +1,13 @@
 # Points ouverts, statuts et blocages
 
 **Règle** : un point n'est **jamais** reclassé en « limite » pour le fermer.
-Il est soit `résolu` (preuve), soit `PARTIAL` dans
-[`07_plan_de_completion.md`](07_plan_de_completion.md).
+Il est soit `résolu` (preuve), soit `BLOCKER`/`PARTIAL` dans
+[`07_plan_de_completion.md`](07_plan_de_completion.md). Ce fichier ne garde que
+les points **non résolus**, avec la raison exacte.
 
+---
 
-## 1. Points résolus (extraits du registre)
+## 1. Points résolus (extraits)
 
 | Point | Résolution | Preuve |
 |---|---|---|
@@ -16,18 +18,50 @@ Il est soit `résolu` (preuve), soit `PARTIAL` dans
 | Bits `CollisionFilter` | bits utilisés prouvés, pas d'enum | `0x18016EE20` |
 | `_Post` | sans effet retail (1 entrée) | assets |
 | 710 shaders « factices » | code réel en DXBC, 8 familles décodées | `shaders/` |
+| **Sous-fonctions natives** | 14 systèmes + IA native + noyaux décrits | `IA_Navigation_Collisions/fonctions/00–13` |
+| **Primitives `fmath::Fixed`** | `mul/add/sub/div/sqrt/rsqrt/recip/square/near` prouvées | [`../IA_Navigation_Collisions/fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) |
+| **Corps réel des exports `Sim*`** | wrapper → lambda → corps | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |
+| **Arguments CLI replay** | `--ReplayFiles` etc., casse exacte | littéraux metadata 13952/13954/13955/13951 + `ParseAliases` case-sensitive |
 
-## 2. Travail restant (PARTIAL, non bloqué)
+---
 
-Voir [`07_plan_de_completion.md`](07_plan_de_completion.md) §3 :
+## 2. Blocages réels
 
-1. sous-fonctions natives (catégories de `PositionUpdate`, `LocalSteering`,
-   `EntityVelocity`, etc.) — décompilation ;
-2. GUID non-UI + debug/A-B — artefacts absents ;
-3. casse des arguments CLI.
+| Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
+|---|---|---|---|
+| Ordre des appels backend retail | **BLOCKER** | le backend retail n'est pas dans les artefacts ; le client n'ouvre que `FrontConnection`/`GameConnection` | ordre client → front (observé), ordre FrontEmu (référence), contrats des 11 services |
+| GUID Addressables non-UI | **BLOCKER** | les entrées ne sont pas dans les bundles extraits (recherche catalogue + bundles) | inventaire `_ui_visual_inventory.json` ; GUID UI résolus |
+| Usage réel debug / A-B | **BLOCKER** | dépend du backend retail (non livré) | champs protobuf documentés, usage client partiel |
 
-## 3. Règle d'ajout
+> Ces trois points sont des **contraintes externes** : les artefacts nécessaires
+> n'existent pas dans le build livré. Les approches alternatives (extraction
+> des bundles, émulation du front, lecture des `.proto`) ont été tentées et sont
+> documentées dans les fiches de domaine ; elles ne permettent pas de produire
+> la preuve manquante.
+
+---
+
+## 3. Mesures non réalisées (pas des fonctions non décrites)
+
+Ces éléments sont des **tests** qui exigent un environnement absent, pas des
+descriptions manquantes :
+
+1. validation d'un ticket Steam 480 auprès de la Steam Web API (clé éditeur) ;
+2. capture HTTP/2 (`nghttp2`) des en-têtes exacts ;
+3. partie à deux comptes Steam réels ;
+4. rejeu des 5 dialogues UI catalogueés mais non ouverts (`38`, `43`, `44`,
+   `45`, `75`) sur un build plus récent.
+
+Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/10_etat_limites_et_questions.md)
+§5 et [`../ui_menus/11_etat_et_verifications.md`](../ui_menus/11_etat_et_verifications.md)
+§9.
+
+---
+
+## 4. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
-2. Mettre à jour [`01_journal_des_sessions.md`](01_journal_des_sessions.md) et
+2. Statut obligatoire : `résolu` / `BLOCKER` / `PARTIAL` (pas « limite »).
+3. Preuve ou raison exacte du blocage.
+4. Mettre à jour [`01_journal_des_sessions.md`](01_journal_des_sessions.md) et
    [`07_plan_de_completion.md`](07_plan_de_completion.md).

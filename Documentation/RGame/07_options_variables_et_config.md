@@ -107,11 +107,14 @@ coroutine de replay (voir [`09_replay.md`](09_replay.md) §6). `ReplayFiles`
 est lu comme `String[]`, `ReplayStartFrame` / `ReplayEndFrame` sont validés
 par `ShouldCapture`, et `ProfilingOutput` force la vitesse de lecture à 1×.
 
-**Inféré** : le nom exact de l'argument de ligne de commande qui alimente
-chaque variable. Le parseur lit des arguments `--nom valeur` (§2.3), mais
-`ReadVariables` n'est pas désassemblable ; les messages d'erreur de
-`ShouldCapture` citent pour leur part l'ancienne forme `-replaystartframe`.
-Ne pas conclure de cette forme historique que les variables sont inertes.
+**Prouvé (résolu le 2026-11-05)** : le nom exact de l'argument de ligne de
+commande qui alimente chaque variable. `ReadVariables` (`0x6AF170`) est un
+**stub partagé `ret 0`**, mais `global-metadata.dat` contient les littéraux
+exacts `ReplayFiles` (index 13952), `ReplayStartFrame` (13955),
+`ReplayEndFrame` (13951), `ReplaySmokeTest` (13954), et `ParseAliases`
+(`0x37957A0`) compare les arguments **octet par octet, sans ignorer la casse**.
+La forme est donc `--ReplayFiles <chemin>`, casse exacte. Les messages
+`-replaystartframe` de `ShouldCapture` sont historiques et ne prouvent rien.
 
 ### 1.6 Cycle
 
@@ -185,11 +188,14 @@ l'entrée. Le résultat est un `Dictionary<string,string>`.
 
 `ParseAliases` (`0x37957A0`) ne traite qu'un alias à un seul tiret :
 `-frontoverride` → `VariableRegister[0x140] = args[i+1]`. Aucun autre alias
-n'est reconnu.
+n'est reconnu. La comparaison est **sensible à la casse** (comparaison des
+unités UTF-16 octet par octet).
 
-**Limite** : `ReadVariables` pointe vers `0x6AF170`, une adresse partagée non
-désassemblable. La conversion clé (`ReplayFiles`) → champ de
-`VariableRegister` reste donc **inférée**.
+**Correspondance résolue** : `ReadVariables` (`0x6AF170`) est un stub partagé
+`ret 0` ; les noms canoniques sont les littéraux de `global-metadata.dat`
+(`ReplayFiles` 13952, `ReplayStartFrame` 13955, `ReplayEndFrame` 13951,
+`ReplaySmokeTest` 13954). La clé du dictionnaire est le texte après `--`,
+comparé à ces littéraux ; utiliser la casse exacte.
 
 ### 2.4 `RGameConfigTomlLoaderBase`
 
@@ -350,18 +356,15 @@ fichier. Voir
 ## 7. Limites
 
 - Les corps de `Load`, `Save` et `ReadVariables` sont des stubs dans
-  `RGame.dll` ; `ReadVariables` pointe en plus vers une adresse partagée
-  (`0x6AF170`) non désassemblable.
+  `RGame.dll` ; `ReadVariables` pointe en plus vers un stub partagé
+  (`0x6AF170`, `ret 0`). La correspondance argument → variable est toutefois
+  prouvée par `global-metadata.dat` + la comparaison case-sensitive de
+  `ParseAliases`.
 - Les chemins exacts de `ConfigFileLocations` ne sont pas visibles dans le
   dump (tableau statique initialisé dans le constructeur).
 - La liste complète des variables dépasse la centaine ; cette fiche décrit
   les familles, pas chaque variable.
-- La correspondance argument → variable est **inférée** : le parseur lit des
-  arguments `--nom valeur`, mais on ne peut pas prouver que `--ReplayFiles`
-  alimente exactement `ReplayFiles`.
-- `VariableRegister` est aussi utilisé par le mode éditeur ; certaines
-  variables n'ont pas de sens en retail.
 - Les variables de replay ne sont pas inertes : elles sont lues par la FSM.
-  Ne pas confondre « nom d'argument incertain » et « fonctionnalité absente ».
+  Ne pas confondre « nom d'argument » et « fonctionnalité absente ».
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

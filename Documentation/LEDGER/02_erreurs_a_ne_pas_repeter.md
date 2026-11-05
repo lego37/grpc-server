@@ -17,6 +17,8 @@ domaine ; ici on garde ce qui coûte cher.
 | Comptage d'assets faux | compter par préfixe de nom | compter par `m_Script`/GUID |
 | Rôle d'un champ faux | deux types homonymes | vérifier le **namespace** complet (ex. `SystemCollision::CollidedComponent`) |
 | Un `call` mène à une fonction « tronquée » | fonction découpée en `.pdata` | utiliser `pdfunc.py`, traiter comme un seul corps |
+| Un petit `Step` se décompile en un corps sans rapport | Ghidra **fusionne** la petite fonction avec sa voisine | confirmer le VA par la vtable (`vtdump.py`), puis désassembler au VA exact (`ba_dis_range.py`) |
+| `procedure_pseudo_code` sur un VA renvoie une autre fonction | le VA est une **entrée réelle** mais Ghidra l'a fusionnée dans la fonction précédente | ne pas conclure que l'adresse est fausse : lire `call`/vtable + Capstone |
 | Scan `CalculatePertinence` = 0 candidat | la méthode est **managée** (`GameAssembly.dll`) | chercher dans `il2cpp.json` → `addressMap` |
 | REA expire sur une grosse passe | timeout de session | travailler par plages courtes (`0x300`–`0x900`) |
 | Un dump JSON est illisible | UTF-16LE / redirection PowerShell | convertir en UTF-8 avant lecture |

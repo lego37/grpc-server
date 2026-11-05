@@ -1,0 +1,142 @@
+# Inventaire des fonctions → documentation de comportement
+
+**But** : garantir qu'**aucune fonction listée** ne reste sans description de
+son fonctionnement. Pour chaque domaine, ce fichier donne la fiche qui décrit
+le **rôle**, les **entrées/sorties**, l'**algorithme** et la **réimplémentation**.
+
+**Règle** : une fonction ne peut apparaître ici que si sa fiche contient une
+section « comportement / algorithme / E-S » ; une simple ligne de tableau de
+noms n'est pas suffisante.
+
+---
+
+## 1. Simulation native (`Simulation.dll`)
+
+| Fonction / système | Comportement documenté dans | Type |
+|---|---|---|
+| `fmath::Fixed` : `mul`, `add`, `sub`, `div`, `sqrt`, `rsqrt`, `recip`, `square`, `near`, `abs`, `to_int` | [`../IA_Navigation_Collisions/fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) | primitives |
+| `SystemCollisionFilter::Step` | [`01_collision_filter.md`](../IA_Navigation_Collisions/fonctions/01_collision_filter.md) | système |
+| `SystemPositionUpdate::Step` + noyau `0x18018D100` | [`02_position_update.md`](../IA_Navigation_Collisions/fonctions/02_position_update.md) | système + noyau |
+| `SystemEntityVelocity::Step` + noyau `0x18017A6C0` | [`03_entity_velocity.md`](../IA_Navigation_Collisions/fonctions/03_entity_velocity.md) | système + noyau |
+| `SystemSpatialClustering::Step` | [`04_spatial_clustering.md`](../IA_Navigation_Collisions/fonctions/04_spatial_clustering.md) | système |
+| Ordre du sous-monde (10 systèmes, constructeur `0x1800F9100`) | [`05_pipeline_mouvement.md`](../IA_Navigation_Collisions/fonctions/05_pipeline_mouvement.md) | orchestration |
+| `SystemLocalSteering::Step` + noyaux `0x180181780` / `0x180182F50` | [`06_local_steering.md`](../IA_Navigation_Collisions/fonctions/06_local_steering.md) | système + noyaux |
+| `SystemCircumventObstacles::Step` + noyau `0x180168E30` | [`07_circumvent.md`](../IA_Navigation_Collisions/fonctions/07_circumvent.md) | système + noyau |
+| `SystemAttackSurround::Step` (2 passes, 16 catégories) | [`08_attack_surround.md`](../IA_Navigation_Collisions/fonctions/08_attack_surround.md) | système |
+| `SystemCirclingBehavior::Step` + noyau `0x180161E60` | [`09_circling.md`](../IA_Navigation_Collisions/fonctions/09_circling.md) | système + noyau |
+| `SystemAreaModifier::Step` + type `AreaModifierComponent` | [`10_area_modifier.md`](../IA_Navigation_Collisions/fonctions/10_area_modifier.md) | système |
+| `SystemPathValidation::Step` + noyau `0x1800F1290` | [`11_path_validation.md`](../IA_Navigation_Collisions/fonctions/11_path_validation.md) | système + noyau |
+| `SystemHeight::Step` + sous-fonctions | [`12_height.md`](../IA_Navigation_Collisions/fonctions/12_height.md) | système |
+| `SystemPathfind` / A\* / graphe de coins | [`../IA_Navigation_Collisions/04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md) | algorithme |
+| `SystemPathing` / sous-monde | [`../IA_Navigation_Collisions/04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md) §5.4 | orchestration |
+| `SystemCollision` / contacts / événements | [`../IA_Navigation_Collisions/05_collisions.md`](../IA_Navigation_Collisions/05_collisions.md) | système |
+| Exports `SimInit`, `SimCreateWorld`, `SimDestroyWorld`, `SimStep`, `SimProcessMsg`, `SimGetMapFrame`, `SimGetMapFrameSize`, `SimGetSimFrameBuffer` | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) | exports |
+
+### 1.1 Comportements internes non détaillés (assumés)
+
+| Élément | Pourquoi | Impact |
+|---|---|---|
+| Corps du `SystemPathfind` (851 lignes) | l'algorithme A\* est décrit dans `04` (g+h, tas min, decrease-key) ; le détail ligne-à-ligne n'apporte pas de contrat supplémentaire | aucun pour réécrire |
+| Corps de `SystemCreateDebugView` | debug uniquement, sans effet simulation | aucun |
+| Tables polynomiales exactes des primitives `Fixed` | les primitives ont une sémantique standard ; les coefficients ne changent pas le contrat | fidélité bit-à-bit seulement |
+
+---
+
+## 2. IA native (`aiprogram.dll`)
+
+| Fonction / système | Comportement documenté dans |
+|---|---|
+| `AIInit`, `AICreateWorld`, `AIDestroyWorld`, `AIUpdateSimFrame`, `AIStep`, `GetAIInputAction`, `AIUpdateRule` | [`../IA_Navigation_Collisions/fonctions/13_ai_native.md`](../IA_Navigation_Collisions/fonctions/13_ai_native.md) |
+| `SystemCalculateIntel`, `SystemFuzzyInput`, `SystemDefuzzify`, `SystemIssueCommand`, `SystemTacticalGroup`, `SystemEmote`, `SystemCreateDebugView` | [`13_ai_native.md`](../IA_Navigation_Collisions/fonctions/13_ai_native.md) §3 + [`../IA_Navigation_Collisions/02_moteur_fuzzy.md`](../IA_Navigation_Collisions/02_moteur_fuzzy.md) |
+| Formule de pertinence (trapèze) | [`02_moteur_fuzzy.md`](../IA_Navigation_Collisions/02_moteur_fuzzy.md) §2.2 |
+| Profils / decks / tunings | [`03_profils_et_assets_ia.md`](../IA_Navigation_Collisions/03_profils_et_assets_ia.md) |
+
+---
+
+## 3. Assembly managée `RGame` / `RGame.Generated`
+
+| Groupe de fonctions | Comportement documenté dans |
+|---|---|
+| Boot, tables, FSM 14 états, transitions | [`../RGame/02_cycle_de_vie_et_etats.md`](../RGame/02_cycle_de_vie_et_etats.md) |
+| Services, composition, `ServiceManager` | [`../RGame/03_services_et_composition.md`](../RGame/03_services_et_composition.md) |
+| `FrontServerIntegration` / `GameServerIntegration` | [`../RGame/04_reseau_front_et_game.md`](../RGame/04_reseau_front_et_game.md) |
+| `Simulation`, `RGameInstance`, unités, caméra, IA | [`../RGame/05_partie_simulation_et_gameplay.md`](../RGame/05_partie_simulation_et_gameplay.md) |
+| Tables, données, progression | [`../RGame/06_donnees_tables_et_progression.md`](../RGame/06_donnees_tables_et_progression.md) |
+| Options, variables, `ParseVariableArguments` / `ParseAliases` | [`../RGame/07_options_variables_et_config.md`](../RGame/07_options_variables_et_config.md) |
+| UI / ViewModels / Bindy | [`../RGame/08_ui_et_viewmodels.md`](../RGame/08_ui_et_viewmodels.md) |
+| Replay (`Load`, `Play`, `Seek`, `AutoSaveReplay`, FSM) | [`../RGame/09_replay.md`](../RGame/09_replay.md) + [`../HDRP/10_replays.md`](../HDRP/10_replays.md) |
+| Steam, audio, télémétrie | [`../RGame/10_plateforme_audio_et_telemetrie.md`](../RGame/10_plateforme_audio_et_telemetrie.md) |
+| Debug, terminal, smoke tests | [`../RGame/11_debug_outils_et_smoke_tests.md`](../RGame/11_debug_outils_et_smoke_tests.md) |
+
+**Contrainte** : les **corps IL** de `RGame.dll` exporté sont des **stubs**.
+La preuve de comportement vient de `GameAssembly.dll` (désassemblage ciblé) et
+des observations runtime ; les fiches indiquent le niveau de preuve.
+
+---
+
+## 4. HDRP / scènes / unités / rendu
+
+| Sujet | Comportement documenté dans |
+|---|---|
+| Pile et boot | [`../HDRP/01_pile_et_boot.md`](../HDRP/01_pile_et_boot.md) |
+| Simulation native / `CreateGame` | [`../HDRP/02_simulation_native.md`](../HDRP/02_simulation_native.md) |
+| Scènes et cartes | [`../HDRP/03_scenes_et_cartes.md`](../HDRP/03_scenes_et_cartes.md) |
+| Unités et données | [`../HDRP/04_unites_et_donnees.md`](../HDRP/04_unites_et_donnees.md) |
+| Menus et HUD | [`../HDRP/05_menus_et_ui.md`](../HDRP/05_menus_et_ui.md) |
+| HDRP et rendu (passes, volumes, shaders) | [`../HDRP/06_hdrp_et_rendu.md`](../HDRP/06_hdrp_et_rendu.md) |
+| Outils | [`../HDRP/07_outils.md`](../HDRP/07_outils.md) |
+| Replays | [`../HDRP/10_replays.md`](../HDRP/10_replays.md) |
+| Exports natifs | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |
+
+---
+
+## 5. UI / menus
+
+| Groupe | Comportement documenté dans |
+|---|---|
+| Pile retail, boot | [`../ui_menus/01_pile_retail.md`](../ui_menus/01_pile_retail.md), [`02_boot.md`](../ui_menus/02_boot.md) |
+| Flow graph Doozy | [`../ui_menus/03_flow_graph.md`](../ui_menus/03_flow_graph.md) |
+| Canvas et prefabs | [`../ui_menus/04_canvas_et_prefabs.md`](../ui_menus/04_canvas_et_prefabs.md) |
+| Runtime (pools, lifecycle) | [`../ui_menus/05_runtime.md`](../ui_menus/05_runtime.md) |
+| ViewModels / Bindy | [`../ui_menus/06_viewmodels_bindy.md`](../ui_menus/06_viewmodels_bindy.md) |
+| Données / localisation / atlas | [`../ui_menus/07_donnees_et_localisation.md`](../ui_menus/07_donnees_et_localisation.md), [`13_atlas_et_sprites.md`](../ui_menus/13_atlas_et_sprites.md) |
+| 13 services UI | [`../ui_menus/services/README.md`](../ui_menus/services/README.md) |
+| Shaders (12 fiches + recettes) | [`../ui_menus/shaders/README.md`](../ui_menus/shaders/README.md) |
+
+---
+
+## 6. Réseau / Steam / backend
+
+| Groupe | Comportement documenté dans |
+|---|---|
+| Boot, transport gRPC, configuration | [`../reseau_et_steam/01_pile_et_boot.md`](../reseau_et_steam/01_pile_et_boot.md), [`02_configuration_et_decouverte.md`](../reseau_et_steam/02_configuration_et_decouverte.md), [`03_transport_grpc.md`](../reseau_et_steam/03_transport_grpc.md) |
+| Contrats front | [`../reseau_et_steam/04_contrats_front.md`](../reseau_et_steam/04_contrats_front.md) |
+| Contrats game / discovery | [`../reseau_et_steam/05_contrats_game_et_discovery.md`](../reseau_et_steam/05_contrats_game_et_discovery.md) |
+| Steam / relais | [`../reseau_et_steam/06_steam_et_relais.md`](../reseau_et_steam/06_steam_et_relais.md) |
+| Sécurité | [`../reseau_et_steam/07_securite_et_modele_de_confiance.md`](../reseau_et_steam/07_securite_et_modele_de_confiance.md) |
+| Recettes d'implémentation | [`../reseau_et_steam/08_recettes_implementation.md`](../reseau_et_steam/08_recettes_implementation.md) |
+| 11 services (rôle, flux, dépendances, entrées, contraintes, recettes) | [`../reseau_et_steam/services/README.md`](../reseau_et_steam/services/README.md) |
+| Messages / enums protobuf | [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
+
+---
+
+## 7. Blocages externes (seuls points non résolus)
+
+| Point | Pourquoi il n'est pas documentable en comportement |
+|---|---|
+| Ordre des appels **backend retail** | le backend n'est pas livré ; seul le client et FrontEmu sont observables |
+| **GUID Addressables non-UI** | les entrées ne sont pas dans les bundles extraits |
+| **Usage debug / A-B** | dépend du backend retail |
+
+Ces trois points sont listés dans
+[`04_points_ouverts.md`](04_points_ouverts.md) §2 avec les approches tentées.
+
+---
+
+## 8. Vérification
+
+- `doccheck_repo.py` : 0 lien cassé, 0 tableau irrégulier, 0 fence impaire.
+- Chaque fiche de `fonctions/` contient les sections 1–7 du template
+  ([`../IA_Navigation_Collisions/fonctions/README.md`](../IA_Navigation_Collisions/fonctions/README.md)).
+- Chaque service backend/UI contient les rubriques cartographie, flux,
+  dépendances, points d'entrée, contraintes, exemples et recette.

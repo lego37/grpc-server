@@ -133,8 +133,10 @@ Dernière mise à jour : **30/10/2026**.
 - Les variables `ReplayFiles`, `ReplaySmokeTest`, `ReplayStartFrame` et
   `ReplayEndFrame` sont **lues** par la FSM (`RGameInitialState.Update`,
   `RGameReplayFileState`, `RunSmokeTestReplayUpdate`) ; le nom exact des
-  arguments CLI reste **inféré** (`ReadVariables` pointe vers `0x6AF170`,
-  adresse partagée non désassemblable).
+  arguments est **prouvé** : `global-metadata.dat` contient les littéraux
+  `ReplayFiles` (13952), `ReplayStartFrame` (13955), `ReplayEndFrame` (13951),
+  `ReplaySmokeTest` (13954), et `ParseAliases` compare sans ignorer la casse.
+  Forme : `--ReplayFiles <chemin>`.
 - Procédure opérationnelle : `serveur/frontemu/lancer_replay.bat` copie le
   `.rep`, lance le client directement et `replay_patch.mjs` force la branche
   smoke test (`0x183DEC8F6`) et la vitesse 1× (`0x183DF92A7`).
@@ -147,13 +149,16 @@ Dernière mise à jour : **30/10/2026**.
 
 | Affirmation | Base | Pourquoi ce n'est pas prouvé |
 |---|---|---|
-| `SimCreateWorld` reçoit le buffer de carte | délégués + `CreateGame` | signature native non confirmée par symboles |
 | `[singleton+0x30] → [+0x1B0]` = présentation de carte terminée | `RGameLoadingGameUIState.Update` | chaîne de champs non nommée |
 | Les marqueurs `MapMarker` servent l'IA, la caméra et le FTUE | noms + absence de code appelant | aucun consommateur prouvé |
-| `fuzzylogicai.dll` est la couche de logique floue de `aiprogram` | sous-ensemble d'exports | pas de trace d'appel |
+| `fuzzylogicai.dll` est la couche de logique floue de `aiprogram` | sous-ensemble d'exports | pas de trace d'appel (non chargée en partie) |
 | Le hangar 3D explique les fonds translucides | scène `Hangar Scene` + `PrepareScreen` | pas de capture retail comparée |
 | Les variantes `RGame1v1_A/B/C/D/Evening/Night` sont des variantes de lighting | `GameModeConfig.AlternateScenes` | contenu des scènes non comparé |
-| `ReadyReplayState.Update` crée la simulation d'un `.rep` fichier | `CreateGame(_gameData, ..., true)` à `0x183DDF07D` | aucun point d'arrêt pendant le smoke test ; `Load` ne l'appelle pas |
+
+> **Résolus depuis** : `SimCreateWorld` reçoit bien le `GameData` (parse +
+> `FUN_180033120`) — voir [`12_exports_simulation.md`](12_exports_simulation.md) ;
+> `ReadyReplayState.Update` crée la simulation (`CreateGame` à
+> `0x183DDF07D`, `recordFrames=1`).
 
 ---
 
@@ -173,18 +178,24 @@ Dernière mise à jour : **30/10/2026**.
 
 | Sujet | État | Prochaine action |
 |---|---|---|
-| Emplacement de chargement de `RGame.dll` / `Simulation.dll` | absent de `Managed` et `Plugins` du player reconstruit | instrumenter `LoadLibrary` sur le player retail |
-| Corps réels de `RGame.dll` retail | stubs dans l'export | désassembler `GameAssembly.dll` |
-| 710 shaders factices | non récupérables sans décompilateur GPU | réécrire les shaders critiques (FOW, unités, VFX) |
-| Custom passes retail | types `RGame` absents de HDRP 17.6 | réimplémenter `ProgressBarCustomPass`, `BlurCustomPass`, `SceneCameraCopy` |
-| `aiprogram.dll` | crash `GetAIInputAction` `+0xE383` | isolation processus / mode IA désactivée |
-| GUID Addressables | non résolus dans l'export | extraire les groupes Addressables ou se fier aux noms |
-| Sélecteur retail de replay | aucun `ReplayBrowser`, `LoadReplayFromFile` sans appelant | rester sur le smoke test patché |
+| GUID Addressables non-UI | **BLOCKER externe** (entrées absentes des bundles extraits) | extraire les groupes Addressables si un build les contient |
+| 710 shaders HDRP/Unity internes | non récupérables sans décompilateur GPU | réécrire les shaders critiques (FOW, unités, VFX) |
+| Custom passes retail (`ProgressBarCustomPass`, `BlurCustomPass`, `SceneCameraCopy`, `FogOfWarOverlayPass`) | types `RGame` absents de HDRP 17.6 | réimplémenter (recettes dans `06`) |
+| `aiprogram.dll` hors partie | crash `GetAIInputAction` `+0xE383` | isolation processus / mode IA désactivé |
+| Sélecteur retail de replay | aucun `ReplayBrowser` | rester sur le smoke test patché |
+
+> **Résolus** : chargement des DLL (`Battle Aces_Data/Plugins/x86_64/`),
+> corps réel des exports (`12`), création de simulation pour un `.rep`
+> (`ReadyReplayState.Update` → `CreateGame`). Voir
+> [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md).
 
 ### 5.1 Questions à trancher
 
-1. **Quel est le contrat exact de `GameData` pour `SimCreateWorld` ?**
-   `GameConfig` suffit-il, ou `InitialActions` est-il obligatoire ?
+1. ~~Quel est le contrat exact de `GameData` pour `SimCreateWorld` ?~~
+   **Résolu** : le corps de l'export parse un `GamePb.GameData`
+   (`FUN_1802A5180`) puis appelle `FUN_180033120(world, gameData, mapData)`.
+   Les `InputActions` **ne passent pas** par `SimCreateWorld` : elles entrent
+   par `SimProcessMsg`. Voir [`12_exports_simulation.md`](12_exports_simulation.md).
 2. **Quelles unités sont réellement dans le deck par défaut ?**
    `GlobalConfigDefinition._deckConfiguration` donne 8 entrées, mais le deck
    retail peut être serveur.
@@ -199,11 +210,10 @@ Dernière mise à jour : **30/10/2026**.
    Aucun consommateur prouvé ; à tester avec une carte sans `MapMarkerList`.
 6. **Le HUD peut-il fonctionner sans `CountdownTimer` ?**
    Le prefab l'assemble, mais le contrôleur peut le masquer.
-7. **Comment la simulation est-elle créée pour un replay fichier ?**
-   `Replay.Load` ne l'appelle pas ; `LoadFromStream` enchaîne `Load` puis
-   `Play`. `ReadyReplayState.Update` (`0x183DDF040`) appelle `CreateGame` avec
-   `_gameData` et `recordFrames: true`, mais l'ordonnancement exact reste à
-   prouver par un point d'arrêt sur `0x183E67540`.
+7. ~~Comment la simulation est-elle créée pour un replay fichier ?~~
+   **Résolu** : `ReadyReplayState.Update` (`0x183DDF040`) appelle
+   `Simulation.CreateGame(_gameData, ..., recordFrames: true)` à
+   `0x183DDF07D` ; `Replay.LoadFromStream` enchaîne `Load` puis `Play`.
 
 ### 5.2 Prochaines vérifications utiles
 

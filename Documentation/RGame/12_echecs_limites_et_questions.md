@@ -90,10 +90,10 @@ Le détail des offsets et des branches est dans
 | Chemin | Ce qui est prouvé | Ce qui manque |
 |---|---|---|
 | `FrontServerIntegration.Login → CheckVersion → GetEnvironments` | les trois méthodes | l'ordre des appels |
-| `Replay.Load → ReadyReplayState → CreateReplayGame` | `CreateReplayGame` existe | l'appel exact depuis `ReadyReplayState.Update` |
-| `GameServerIntegration.AutoSaveReplay` | la méthode | le moment de l'appel |
-| `ServiceManager.Init` | la méthode et le début de l'ordre (`FrontServerIntegration.Init`, `GameServerIntegration.Init`, `SeasonRuntime`, `ProvingGroundsRuntime.Init`) | la construction et l'initialisation des runtimes restants |
-| argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | parseur `--nom valeur` | `ReadVariables` non désassemblable |
+| `Replay.Load → ReadyReplayState → CreateReplayGame` | `ReadyReplayState.Update` (`0x183DDF040`) appelle `CreateGame` à `0x183DDF07D`, `recordFrames=1` | l'ordonnancement exact des états |
+| `GameServerIntegration.AutoSaveReplay` | appelé par `ProcessJoinedGame`, `CleanupGameState`, `HandleApplicationQuit` | — |
+| `ServiceManager.Init` | méthode + début de l'ordre (`FrontServerIntegration.Init`, `GameServerIntegration.Init`, `SeasonRuntime`, `ProvingGroundsRuntime.Init`) | construction des runtimes restants |
+| argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | **résolu** : `--ReplayFiles` etc. (littéraux metadata + `ParseAliases` case-sensitive) | — |
 
 ### 3.3 Chargement des tables désormais prouvé
 
@@ -184,8 +184,8 @@ d'état : `RGameTutorialState` (abstraite) et `RGameLegacyTutorial02State`
 
 | Élément | État | Preuve |
 |---|---|---|
-| `ReplayFiles` | **prouvé** | lu par `RGameReplayFileState.TransitionIn` ; nom d'argument CLI **inféré** |
-| `ReplaySmokeTest` | **prouvé** | lu par `RGameInitialState.Update` ; nom d'argument CLI **inféré** |
+| `ReplayFiles` | **prouvé** | lu par `RGameReplayFileState.TransitionIn` ; argument `--ReplayFiles` (littéral 13952, casse exacte) |
+| `ReplaySmokeTest` | **prouvé** | lu par `RGameInitialState.Update` ; argument `--ReplaySmokeTest` (littéral 13954) |
 | `ReplayStartFrame` / `ReplayEndFrame` | **prouvé** | validés par `ShouldCapture`, consommés par `RunSmokeTestReplayUpdate` |
 | `RGameReplayFileState` | **prouvé** | déclenché si `ReplayFiles` est non vide |
 | `RGameReplaySmokeTestState` | **prouvé** | déclenché si `ReplayFiles` est vide et `ReplaySmokeTest` vrai |
@@ -196,10 +196,11 @@ d'état : `RGameTutorialState` (abstraite) et `RGameLegacyTutorial02State`
 | émulateur Steam | **non requis au boot** | le menu se lance sans Steam |
 | login front | **dépend de Steam** | `AuthTicket` |
 
-**Piège** : distinguer la **variable** (prouvée, lue par la FSM) du **nom
-d'argument** qui l'alimente (inféré, car `ReadVariables` n'est pas
-désassemblable). Les messages `-replaystartframe` de `ShouldCapture` sont
-historiques : ils ne prouvent pas que la variable est inerte.
+**Piège** : la **variable** et le **nom d'argument** sont désormais tous deux
+prouvés (littéraux `ReplayFiles`/`ReplaySmokeTest` dans `global-metadata.dat`,
+comparaison case-sensitive de `ParseAliases`). Les messages
+`-replaystartframe` de `ShouldCapture` sont historiques : ils ne prouvent pas
+que la variable est inerte.
 
 ---
 
@@ -274,14 +275,18 @@ désassembler les `Update` et les handlers de signaux dans
 
 ### 8.4 Replay
 
-13. Qui appelle `Replay.CreateReplayGame` et dans quel état ?
-14. Quel nom d'argument exact alimente `ReplayFiles`, `ReplaySmokeTest`,
-    `ReplayStartFrame` et `ReplayEndFrame` ? (`ReadVariables` non
-    désassemblable.)
-15. Comment les autosaves sont-ils purgés au-delà de 100 ?
-16. `ReadyReplayState` précède-t-il toujours `PlayReplayState` ?
-17. Existe-t-il un chemin UI (menu, terminal) pour lancer un replay sans
-    variable de lancement ?
+13. **Partiellement résolu** : `ReadyReplayState.Update` (`0x183DDF040`)
+    appelle `Simulation.CreateGame` à `0x183DDF07D` (`recordFrames: true`) ;
+    l'état exact qui précède reste inféré.
+14. **Résolu** : les noms sont `--ReplayFiles`, `--ReplaySmokeTest`,
+    `--ReplayStartFrame`, `--ReplayEndFrame` (littéraux `global-metadata.dat`
+    13952/13954/13955/13951, comparaison case-sensitive).
+15. **Résolu** : `Replay.AutoSaveReplay` (`0x183DDDC10`) purge les plus anciens
+    au-delà de 100 fichiers (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md)).
+16. **Inféré** : `ReadyReplayState` précède `PlayReplayState` dans le flux
+    fichier ; non prouvé frame par frame.
+17. **Résolu (négatif)** : aucun chemin UI ; `ReplayUI` est un overlay in-game,
+    pas un sélecteur.
 
 ### 8.5 Données
 

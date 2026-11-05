@@ -54,6 +54,30 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-05 — Fonctions natives : comportement complet (session 2)
+- Audit de tous les domaines ; constat : les systèmes natifs étaient **listés
+  mais non décrits** (le reproche portait sur les fonctions « juste appelées »).
+- Création de `IA_Navigation_Collisions/fonctions/` : `00_math_fixed` +
+  `01`–`13` (14 systèmes, IA native, primitives Q32.32, noyaux).
+- Décodage des noyaux : `0x18018D100` (position), `0x18017A6C0` (vitesse),
+  `0x180181780` / `0x180182F50` (steering), `0x180168E30` (obstacles),
+  `0x1800F1290` (validation), `0x180161E60` (orbite).
+- Création de [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) :
+  corps réel des exports `Sim*` (wrapper → lambda → `0x18000EF80`,
+  `0x1800105F0`, …).
+- Résolution des **arguments CLI** : `--ReplayFiles` etc. (littéraux
+  `global-metadata.dat` 13952/13954/13955/13951 + `ParseAliases`
+  case-sensitive).
+- Résolution de la **formule `PlayMode.Spring`** : désassemblage de
+  `SpringEasing.Calculate` (`0x180934510`), `powf` + `sinf`, constantes
+  2.5 / 0.2 / π / 2.2 / 1.2.
+- Nouveau registre [`08_inventaire_fonctions.md`](08_inventaire_fonctions.md).
+- Erreur consignée : Ghidra **fusionne** les petites fonctions (vérifier la
+  vtable + Capstone).
+- Vérification : 202 fichiers `.md`, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

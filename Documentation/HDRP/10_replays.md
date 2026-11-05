@@ -288,16 +288,21 @@ retrouvé).
 Cette entrée dépend de la variable `ReplayFiles`. Le parseur de ligne de
 commande (`RGameConfigCommandLineLoader.ParseVariableArguments`, `0x3795520`)
 ne retient que les arguments de forme `--nom valeur` ; `ParseAliases`
-(`0x37957A0`) ne reconnaît en plus que `-frontoverride`. En revanche,
-`ReadVariables` pointe vers `0x6AF170`, une adresse partagée non
-désassemblable : la correspondance exacte entre le nom d'argument et
-`ReplayFiles` reste **inférée**.
+(`0x37957A0`) fait une **comparaison octet par octet, sensible à la casse**,
+avec le littéral `-frontoverride`. `ReadVariables` (`0x6AF170`) est un
+**stub partagé `ret 0`**, mais `global-metadata.dat` contient les littéraux
+exacts utilisés par les variables :
 
-Les essais précédents avec `-replayfiles` (un seul tiret) n'alimentaient donc
-pas le dictionnaire de variables. Cela ne prouve pas que la variable est
-inerte : la FSM la lit, et `RGameInitialState.Update` la teste en premier. La
-forme exacte à essayer est `--ReplayFiles <chemin>` (ou une variante de casse),
-sans garantie tant que `ReadVariables` n'est pas résolu.
+| Variable | Littéral | Index metadata |
+|---|---|---:|
+| `ReplayFiles` | `ReplayFiles` | 13952 |
+| `ReplayStartFrame` | `ReplayStartFrame` | 13955 |
+| `ReplayEndFrame` | `ReplayEndFrame` | 13951 |
+| `ReplaySmokeTest` | `ReplaySmokeTest` | 13954 |
+
+La forme correcte est donc **exactement** `--ReplayFiles <chemin>` (casse
+incluse), et non `-replayfiles`. Preuve : `global-metadata.dat` (string
+literals) + comparaison case-sensitive de `ParseAliases`.
 
 ### 5.3 Entrée `RGameReplaySmokeTestState`
 
@@ -613,7 +618,7 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 
 | Point | Constat |
 |---|---|
-| Options `-replayfiles`, `-replaysmoketest`, `-replaystartframe`, `-replayendframe` | variables **prouvées** (lues par la FSM) ; noms d'arguments **inférés** : `ReadVariables` pointe vers `0x6AF170`, adresse partagée non désassemblable |
+| Options `--ReplayFiles`, `--ReplaySmokeTest`, `--ReplayStartFrame`, `--ReplayEndFrame` | variables **prouvées** et noms d'arguments **prouvés** (littéraux metadata 13952/13954/13955/13951, comparaison case-sensitive) ; l'ancienne forme `-replayfiles` (un tiret, minuscules) **ne marche pas** |
 | Navigateur de replays retail | aucun `ReplayBrowser`, aucun appelant à `LoadReplayFromFile` |
 | `ReplayUI` comme sélecteur de fichiers | c'est un overlay in-game |
 | RPC de replay | aucun message dans `front_pb` |

@@ -113,22 +113,35 @@ données, options, UI, replay, plateforme, debug, échecs/limites. Voir
 - **Aucun service sans fiche** dans les 11 services backend et les 13 services UI.
 - **Aucune famille de shader sans recette** : 12 fiches + recette générique.
 - Les modules IA/pathfinding/collisions sont couverts par 10 fiches + outils.
-- Les points non actionnables sont dans
-  [`04_points_ouverts.md`](04_points_ouverts.md) (statut `limite`).
+- Les points réellement bloqués sont dans
+  [`04_points_ouverts.md`](04_points_ouverts.md) (statut `BLOCKER` ou
+  `PARTIAL`) ; aucun système natif n'y figure.
 
 ---
 
 ## 8. Fonctions natives (couche comportement)
 
+Toutes les fiches de systèmes natifs sont **complètes** (rôle, E/S, algorithme,
+effets, pseudo-code de réimplémentation, pièges, preuves).
+
 | Fiche | Système | État |
 |---|---|---|
+| [`fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) | primitives `fmath::Fixed` | **complet** |
 | [`fonctions/01_collision_filter.md`](../IA_Navigation_Collisions/fonctions/01_collision_filter.md) | `SystemCollisionFilter::Step` | **complet** |
-| [`fonctions/02_position_update.md`](../IA_Navigation_Collisions/fonctions/02_position_update.md) | `SystemPositionUpdate::Step` | contrat + orchestration |
-| [`fonctions/03_entity_velocity.md`](../IA_Navigation_Collisions/fonctions/03_entity_velocity.md) | `SystemEntityVelocity::Step` | contrat + orchestration |
-| [`fonctions/04_spatial_clustering.md`](../IA_Navigation_Collisions/fonctions/04_spatial_clustering.md) | `SystemSpatialClustering::Step` | contrat + orchestration |
-| [`fonctions/05_pipeline_mouvement.md`](../IA_Navigation_Collisions/fonctions/05_pipeline_mouvement.md) | 10 systèmes restants | contrats |
+| [`fonctions/02_position_update.md`](../IA_Navigation_Collisions/fonctions/02_position_update.md) | `SystemPositionUpdate::Step` | **complet** |
+| [`fonctions/03_entity_velocity.md`](../IA_Navigation_Collisions/fonctions/03_entity_velocity.md) | `SystemEntityVelocity::Step` | **complet** |
+| [`fonctions/04_spatial_clustering.md`](../IA_Navigation_Collisions/fonctions/04_spatial_clustering.md) | `SystemSpatialClustering::Step` | **complet** |
+| [`fonctions/06_local_steering.md`](../IA_Navigation_Collisions/fonctions/06_local_steering.md) | `SystemLocalSteering::Step` | **complet** |
+| [`fonctions/07_circumvent.md`](../IA_Navigation_Collisions/fonctions/07_circumvent.md) | `SystemCircumventObstacles::Step` | **complet** |
+| [`fonctions/08_attack_surround.md`](../IA_Navigation_Collisions/fonctions/08_attack_surround.md) | `SystemAttackSurround::Step` | **complet** |
+| [`fonctions/09_circling.md`](../IA_Navigation_Collisions/fonctions/09_circling.md) | `SystemCirclingBehavior::Step` | **complet** |
+| [`fonctions/10_area_modifier.md`](../IA_Navigation_Collisions/fonctions/10_area_modifier.md) | `SystemAreaModifier::Step` | **complet** |
+| [`fonctions/11_path_validation.md`](../IA_Navigation_Collisions/fonctions/11_path_validation.md) | `SystemPathValidation::Step` | **complet** |
+| [`fonctions/12_height.md`](../IA_Navigation_Collisions/fonctions/12_height.md) | `SystemHeight::Step` | **complet** |
+| [`fonctions/13_ai_native.md`](../IA_Navigation_Collisions/fonctions/13_ai_native.md) | IA native (`aiprogram.dll`) | **complet** |
+| [`fonctions/05_pipeline_mouvement.md`](../IA_Navigation_Collisions/fonctions/05_pipeline_mouvement.md) | ordre du sous-monde | index |
 
-**Prochaine étape** : décompiler les sous-fonctions de `02`–`05` et créer une
-fiche par système (template `fonctions/README.md`). Le registre
-[`04_points_ouverts.md`](04_points_ouverts.md) ne contient aucun point
-actionnable ; cette complétion est un **enrichissement**, pas un blocage.
+`SystemPathfind`, `SystemPathing`, `SystemCollision` restent détaillés dans
+[`04_pathfinding.md`](../IA_Navigation_Collisions/04_pathfinding.md) et
+[`05_collisions.md`](../IA_Navigation_Collisions/05_collisions.md) (algorithmes,
+graines, layouts, événements).

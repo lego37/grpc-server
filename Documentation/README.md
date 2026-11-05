@@ -148,9 +148,11 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | `01_journal_des_sessions.md` | journal daté des sessions et décisions |
 | `02_erreurs_a_ne_pas_repeter.md` | pièges consolidés (tous domaines) |
 | `03_preuves_et_versions.md` | build, hashes, adresses, conventions d'outils |
-| `04_points_ouverts.md` | **seul** endroit où vit un point ouvert (statut : résolu / limite) |
+| `04_points_ouverts.md` | **seul** endroit où vit un point ouvert (statut : résolu / BLOCKER / PARTIAL) |
 | `05_cartographie_et_flux.md` | cartographie et flux détaillés |
 | `06_matrice_services.md` | matrice service → fiche → état |
+| `07_plan_de_completion.md` | checklist COMPLETED/PARTIAL/BLOCKER |
+| `08_inventaire_fonctions.md` | fonction → fiche de comportement (tous domaines) |
 
 ---
 

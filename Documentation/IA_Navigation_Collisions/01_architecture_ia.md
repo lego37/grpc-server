@@ -205,6 +205,10 @@ pour chaque sys dans world[0x22970 .. world[0x22978] :
 Il n'y a **ni culling ni condition de temps** dans la boucle IA, contrairement
 à la boucle simulation (voir §5). Les 7 systèmes tournent à chaque appel.
 
+> **Comportement détaillé, E/S et réimplémentation** : voir
+> [`fonctions/13_ai_native.md`](fonctions/13_ai_native.md) (exports, boucle,
+> 7 systèmes, `GetAIInputAction`, squelette de code).
+
 ### 4.4 Ce que le monde IA stocke
 
 Le monde IA a ses propres composants, dans le namespace

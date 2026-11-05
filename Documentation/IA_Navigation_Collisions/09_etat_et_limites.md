@@ -99,12 +99,18 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | `OperatorMode` se plie de gauche à droite | 202 `Default` + 144 `And` + 97 `Or` | une règle composée change de sens |
 | `Default` = assignation (première entrée) | idem | idem |
 | `Or_Post` / `And_Post` = opérateur appliqué après agrégation | 43 occurrences, majoritairement 1 entrée | règles de fin de liste |
-| Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
 
-Ces quatre conventions sont **documentées comme telles** (la méthodologie exige
-de distinguer prouvé / inféré) ; ce ne sont **pas** des points à faire. Elles ne
-peuvent être tranchées sans exécution instrumentée (jeu fermé) et n'ont pas
-d'effet sur l'authoring décrit dans les fiches 01–08.
+Ces trois conventions concernent l'**authoring des règles floues**. Elles sont
+documentées comme telles ; ce ne sont **pas** des points bloquants pour le code
+de mouvement ou de collision, qui est désormais décrit au niveau fonction
+([`fonctions/`](fonctions/README.md)). Pour éviter tout risque, n'utiliser que
+`Default` + `And`/`Or` simples et des trapèzes explicites.
+
+**Résolu** : « résolution par steering, pas par impulsion » — `SystemLocalSteering`
+(`0x1801898E0`) calcule une direction et une séparation, `SystemEntityVelocity`
+(`0x18017AEA0`) la borne, `SystemPositionUpdate` (`0x18018E270`) intègre. Aucun
+solveur d'impulsion n'existe. Voir
+[`fonctions/06_local_steering.md`](fonctions/06_local_steering.md).
 
 ---
 

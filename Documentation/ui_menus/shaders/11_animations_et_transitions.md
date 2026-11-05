@@ -12,7 +12,7 @@
 | Cycle de vie, sémantique des setters | IL de `DoozyRuntime.dll` (`asm_tool dump`) | **Prouvé** |
 | Courbes `Easy`/`InEasy`/`OutEasy`/`InOutEasy` | IL de `Bezier.Calculate` + constantes | **Prouvé** |
 | Source de temps | IL de `RuntimeHeartbeat.get_timeSinceStartup` | **Prouvé** (`Time.realtimeSinceStartup`) |
-| Effet visuel exact de `Spring` | IL incomplet (`cpp2il`) | **Reconstruction** |
+| Effet visuel exact de `Spring` | désassemblage natif `0x180934510` | **Prouvé** |
 | Ordre exact aller/retour d'un cycle PingPong | IL de `GetAdjustedProgress` + données | **Inféré** |
 
 **Ce que cette fiche n'est pas** : une description de l'éditeur Doozy. Tous les composants sont décrits par leurs champs sérialisés, pas par l'interface Unity.
@@ -215,7 +215,7 @@ Chaque canal (`Move`, `Rotate`, `Scale`, `Fade`) répète la même structure :
 |---:|---|---|
 | 0 | `Normal` | une passe `From → To` |
 | 1 | `PingPong` | aller-retour ; la progression est repliée par `p' = 1 - \|2p - 1\|` |
-| 2 | `Spring` | progression ressort (formule exacte non récupérée) |
+| 2 | `Spring` | progression ressort (formule exacte, §13.5) |
 | 3 | `Shake` | secousse ; **jamais utilisé** dans le retail |
 
 ### 3.3 `UIAnimationType`
@@ -1157,8 +1157,8 @@ public static class RetailEaseUtil
 
             case RetailEase.InOutBounce: return InOutBounce(t);
 
-            // Spring : approximation amortie, voir §13.5
-            case RetailEase.Spring:    return 1f - Mathf.Exp(-6f * t) * Mathf.Cos(10f * t);
+            // Spring : formule exacte, voir §13.5
+            case RetailEase.Spring:    return SpringEase(t);
 
             default: return t; // InBack/OutBack/Elastic/Bounce non utilisés
         }
@@ -1246,7 +1246,7 @@ Les formules Penner ci-dessus sont la reconstruction standard ; seules les quatr
 | `InOutCirc` | `Ease.InOutCirc` | exact |
 | `InOutElastic` | `Ease.InOutElastic` | exact |
 | `InOutBounce` | `Ease.InOutBounce` | exact |
-| `Spring` | `Ease.OutElastic` | approximatif |
+| `Spring` | formule exacte (§13.5) | exact |
 
 > Ne pas convertir l'entier Doozy en cast. Passer par ce tableau ou par les noms.
 
@@ -1258,13 +1258,31 @@ Le retail n'utilise `Spring` que sur des `Fade` :
 - 86 avec `FromValue == ToValue` (aucun effet) ;
 - 27 réels, dont `Watermarks/id5` (1 → 0,75 sur 5 s, infini) et `Flair` de boutons (1 → 1, no-op).
 
-La formule exacte de `ComputeSpring` n'a pas été récupérée (`cpp2il` produit des instructions invalides). Pour les 27 canaux utiles, une exponentielle amortie suffit visuellement :
+**Formule exacte (prouvée)** : `SpringEasing.Calculate` est à `0x180934510`
+(RVA `0x934510`) ; le corps a été désassemblé. Les constantes sont lues dans
+`.rdata` (`2.5`, `0.2`, `π`, `2.2`, `1.2`, `1.0`) et les appels sont `powf`
+(`0x18068FA30`) et `sinf` (`0x1806A5EB0`).
 
 ```csharp
-float Spring(float t) => 1f - Mathf.Exp(-6f * t) * Mathf.Cos(10f * t);
+// t = valeur normalisée [0,1] ; from / to = bornes du canal
+static float SpringEase(float t)
+{
+    t = Mathf.Clamp01(t);
+    float p = (2.5f * Mathf.Pow(t, 3f) + 0.2f) * (Mathf.PI * t);
+    float g = Mathf.Sin(p);                 // sinf
+    float r = Mathf.Pow(1f - t, 2.2f);      // powf
+    float s = 1.2f * (1f - t) + 1f;
+    return (g * r + t) * s;                 // 0 -> 0, 1 -> 1
+}
+
+static float Spring(float from, float to, float t)
+    => from + (to - from) * SpringEase(t);
 ```
 
-Pour un rendu plus proche, utiliser `Ease.OutElastic` de DOTween avec une amplitude faible (0,2) et une période de 0,4 s. Marquer le résultat comme **Reconstruction**.
+Vérification aux bornes : `SpringEase(0) = 0`, `SpringEase(1) = 1`. Entre les
+deux, le terme `sin` produit le dépassement caractéristique. Cette formule
+remplace l'approximation `1 - exp(-6t)·cos(10t)` ; elle est **exacte** et ne
+doit plus être marquée « reconstruction ».
 
 ### 13.6 Protocole de validation
 
