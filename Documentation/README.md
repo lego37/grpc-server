@@ -129,10 +129,10 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Domaine | Index | État | Contenu |
 |---|---|---|---|
 | UI / menus | [`ui_menus/README.md`](ui_menus/README.md) | complet + services + shaders | 15 fiches, 13 services, 12 fiches shaders |
-| HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 11 fiches |
+| HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 12 fiches (dont exports natifs) |
 | Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie | 12 fiches |
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + annexes protobuf |
-| IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + outils |
+| IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
 | Reconstruction Unity 6 | [`../unity/README_FR.md`](../unity/README_FR.md) | — | migration, UI, replay |
 
