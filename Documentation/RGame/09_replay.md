@@ -220,6 +220,20 @@ Chaque page réserve `ReservedFrameSize = 32768` octets. C'est cohérent avec
 un replay lockstep où chaque frame porte un bloc d'inputs et un bloc de
 labels.
 
+**Comportement prouvé** :
+
+- `PagedAllocator(int)` (`0x3DE0C30`) → `AllocBuffer(size)`.
+- `get_Item(frame)` (`0x3DE0DA0`) vérifie `frame < FrameCount` ; sinon
+  `IndexOutOfRangeException("Frame at index {0} has not been recorded yet - use {1} before trying to access a frame. ({2} = {3})")`.
+- `AllocateNext(size)` (`0x3DE0FF0`) rend une `NativeSlice<byte>` ;
+  `CanAllocate` (`0x3DE0FC0`) teste la capacité ; `Clear` (`0x3DE11D0`) /
+  `Dispose` (`0x3DE1110`) libèrent.
+- `ReplayFrameAllocator.Dispose` (`0x3DE0320`) → `DumpToDebugLog()` puis
+  `PagedAllocator.Dispose()`.
+
+Réimplémentation : un allocateur de pages de 32 Ko, une `List<NativeSlice<byte>>`
+indexée par frame ; `get_Item` doit refuser une frame non encore allouée.
+
 ---
 
 ## 5. Intégration côté serveur de partie
