@@ -421,7 +421,7 @@ L'inventaire complet des valeurs est dans
 | Chercher un `lea` vers `COL` | 0 résultat | il faut viser `COL + 8` (vtable) |
 | Chercher un `qword` absolu `0x1803911B8` dans le fichier | 0 résultat | les adresses sont RIP-relatives, pas absolues |
 | Chercher `BroadphaseUnitCollector` | 0 résultat | le binaire écrit `BroaphaseUnitCollector` |
-| Faire tourner `aiprogram.dll` sur le didacticiel 2 | **crash** dans `GetAIInputAction` | voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) |
+| Appeler `GetAIInputAction` **hors partie** | **crash** | monde IA non initialisé ; en partie l'appel est normal (voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) §1.1) |
 | Compter les assets par préfixe de nom | faux | voir §6 |
 | Confondre `AIProfile.GameMode` avec `Uncapped.UI.GameMode` | profils introuvables | deux enums différents |
 | Chercher `Min`/`Division` dans les règles retail | 0 occurrence | jamais utilisés |

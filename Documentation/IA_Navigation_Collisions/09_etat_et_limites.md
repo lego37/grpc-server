@@ -29,7 +29,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Collisions (3 tâches) | **prouvé** | sémantique des champs |
 | Layouts `CollidedComponent` (`0x10`) / `CollisionComponent` (`0x38`) | **prouvé** | sens des champs |
 | Flux de commandes IA → sim | **prouvé** | contenu des événements |
-| Comportement runtime de l'IA | **non testé** | `aiprogram.dll` crashe |
+| Comportement runtime de l'IA | **prouvé** (hooks Frida : `AIStep`, `SystemFuzzyInput.Step`, `GetAIInputAction` appelées en partie) | — |
 
 ---
 
@@ -135,7 +135,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | Bits des drapeaux d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | corps non localisé ; calcul **inliné** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) | suivre le flot `Fixed` dans le Step ou instrumenter `SystemFuzzyInput` |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
-| Comportement réel de l'IA | `aiprogram.dll` crashe | isolation processus + map frame valide |
+| ~~Comportement réel de l'IA~~ | **prouvé runtime** : en partie, `AIStep` (`aiprogram.dll+0xDEE0`), `SystemFuzzyInput.Step` (`+0x7EEE0`) et `GetAIInputAction` (`+0xE200`) sont toutes appelées. `GetAIInputAction` est appelée par le jeu avec `(world, armyId=1, buffer, 0x1000)` : le buffer de **4096** est l'appel normal ; le crash de l'outil venait d'un appel **hors partie** (monde IA non initialisé) | — |
 | `EdgeAirSpace` sémantique exacte | seul le nom | comparer plusieurs cartes custom |
 
 ---

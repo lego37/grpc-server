@@ -17,13 +17,15 @@ jeu, mais les pièges de **mesure** et d'**interprétation**.
 |---|---|
 | **Symptôme** | crash du processus au didacticiel 2, à l'intérieur de `GetAIInputAction` |
 | **Contexte** | appel de l'export natif avec un buffer de 4096 octets |
-| **Cause** | non déterminée ; probable corruption d'état du monde IA (map frame incomplet, `armyId` invalide, ou race avec `AIStep`) |
-| **Correctif** | ne pas exécuter `aiprogram.dll` dans le processus de l'outil d'analyse ; isoler dans un processus fils avec `try/except` et un timeout |
-| **Leçon** | **aucune** preuve d'exécution de l'IA ne doit dépendre d'un appel direct à `GetAIInputAction` sans isolation |
+| **Cause** | **élucidée (runtime)** : l'export exige un **monde IA initialisé**. En partie, le jeu appelle lui-même `GetAIInputAction(world, armyId=1, buffer, 0x1000)` et cela ne crashe pas. L'outil l'appelait **hors partie** (monde IA non initialisé) → crash |
+| **Correctif** | n'appeler l'export que dans une partie avec IA active ; le buffer `4096` est correct (`0x1000`) |
+| **Leçon** | un export natif peut exiger un état runtime ; « ça crashe » ne signifie pas « bug du binaire » |
 
-Tant que ce crash n'est pas élucidé, toutes les affirmations sur le
-comportement **runtime** de l'IA sont marquées **inférées** ou **reconstruites**,
-jamais **prouvées par exécution**.
+**Preuve runtime** : en partie, `AIStep` (`aiprogram.dll+0xDEE0`),
+`SystemFuzzyInput.Step` (`+0x7EEE0`) et `GetAIInputAction` (`+0xE200`) sont
+toutes appelées (hooks Frida). `GetAIInputAction` reçoit
+`(world, armyId=1, buffer, 0x1000)` — le buffer de **4096 octets** est l'appel
+**normal**. Le crash de l'outil venait de son contexte d'appel, pas du binaire.
 
 ### 1.2 Tests d'exécution impossibles sur les binaires strippés
 
