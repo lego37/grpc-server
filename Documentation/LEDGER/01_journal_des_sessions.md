@@ -144,6 +144,24 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Replay : levée des inférences (session 6)
+- Désassemblage des méthodes replay restantes : `Init`, `OnSimulationShutdown`,
+  `AddReplayInputActions`, `Play()`, `BeginSpectate`, `ChangeState`,
+  `LockStepAdvanceFrame`, `LoadReplayFromFile`, `GenerateCrashMetadata`, et les
+  états `PlayReplayState` / `SeekReplayState` / `SeekingLiveReplayState`.
+- Prouvé : `Play(speed)` → `ChangeState(PlayReplayState)` ; `Play`/`Seek.Update`
+  → `StepTo` + `LockStepAdvanceFrame` → `PushSimMessage` ; `SeekingLive.Update`
+  → `StepTo` seul ; `ReadyReplayState.Update` → `CreateGame(recordFrames:true)`.
+- Prouvé : autosave appelé par `ProcessJoinedGame`, `CleanupGameState`,
+  `HandleApplicationQuit` ; `AddReplayInputActions` rejette les frames
+  hors-séquence/différentes ; `GenerateCrashMetadata` = base64 du `.rep`.
+- Prouvé : barre de progression = `CurrentFrame / FrameCount`, libellé
+  `"{0} x"`, et `ReplayFrameAllocator` (pages 32 Ko, bornes, exceptions).
+- `HDRP/10` et `RGame/09` ne contiennent plus d'inférence replay (hors légende).
+- Vérification : 217 fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
