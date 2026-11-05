@@ -80,7 +80,7 @@ Ordre prouvé (`0x18007A410` → `0x18007A668`) :
 sorties des systèmes 2–3 et les traduit en `ExecuteCommand`.
 
 Le monde IA tourne à **4 Hz** (`AIUpdateSimFrameRateMS = 250`) alors que la
-simulation tourne à **20 Hz** (`DefaultSimTickRate = 20`, pas de 50 ms). Une
+simulation tourne à **20 Hz** (`DefaultSimTickRate = 20`, repli ; pas effectif mesuré 25 ms). Une
 décision d'IA est donc appliquée pendant **5 ticks** de simulation. C'est
 volontaire : l'IA ne doit pas réagir à chaque tick.
 

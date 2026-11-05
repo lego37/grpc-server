@@ -111,7 +111,7 @@ AIManager.ProcessLateUpdate()
 `AIManager.AIUpdateSimData()` est aussi appelé par `AIPlayerProcess` ; les deux
 chemins convergent. La période est fixée par
 `RGameConsts.AIUpdateSimFrameRateMS = 250` ms, indépendamment du tick de
-simulation à 50 ms. **L'IA raisonne donc 5 fois moins vite que la simulation.**
+simulation à 50 ms (défaut ; le pas effectif mesuré est 25 ms, cf. `05_collisions.md` §5.2). **L'IA raisonne donc plusieurs fois moins vite que la simulation.**
 
 ### 3.3 `AIPlayerProcess`
 

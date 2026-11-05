@@ -9,9 +9,9 @@
  *   ASM_AGENT=outils\frida_tick_dump.js
  *   ASM_CONFIG=<json vide>  ASM_PID=<pid Battle Aces.exe>
  *
- * Résultat vérifié : `SystemCollision::Step` s'exécute par paires espacées de
- * ~50 ms → le tick de simulation est de **50 ms / 20 Hz** (donc `dt = 0.025 s`
- * de la prédiction de contact = un demi-tick). Voir 05_collisions.md §5.2.
+ * Résultat vérifié : `SystemCollision::Step` s'exécute 2 fois par frame de
+ * ~50 ms → **pas de simulation de 25 ms (40 Hz)** ; `dt = 0.025 s` est le pas
+ * complet (config-driven). Voir 05_collisions.md §5.2.
  */
 var installed = false, n = 0, times = [];
 

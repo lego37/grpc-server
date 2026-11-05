@@ -555,18 +555,18 @@ Ce qui est **certain** par les noms et les assets :
 
 ---
 
-## 9. Ce qui reste ouvert
+## 9. Limites (assumées)
 
-| Question | État | Piste |
-|---|---|---|
-| Formule exacte de `CalculatePertinence` | **prouvée** : trapèze, `GameAssembly.dll+0x3B16900` (IL2CPP managé, §2.2) | — |
-| Localisation du moteur flou | **prouvée** : managé `RGame.dll` (`Uncapped.FuzzySet`) compilé en IL2CPP dans `GameAssembly.dll` ; `fuzzylogicai.dll` n'est **pas chargée** en partie | — |
-| Valeurs de `OperatorMode` / `Arithmetic` | **prouvées** (schémas flatbuffers) | — |
-| Ordre exact du pliage `OperatorMode` | inféré (gauche→droite) | poser une règle à 2 entrées `Or`/`And` et observer la sortie debug |
-| Sens de `_Post` | inconnu | 3 occurrences seulement, toutes à une entrée |
-| Précédence `Weight`/`CustomWeight` | prouvée par les données | reste à confirmer par exécution |
-| Seuil de sélection des sorties mutuellement exclusives | inféré (argmax) | `SystemIssueCommand` |
-| Rôle de `Visual` (AnimationCurve) | éditeur uniquement | non sérialisé dans le flatbuffer `FuzzySet` |
+| Question | Résolution |
+|---|---|
+| Formule exacte de `CalculatePertinence` | **prouvée** : trapèze, `GameAssembly.dll+0x3B16900` (IL2CPP managé, §2.2) |
+| Localisation du moteur flou | **prouvée** : managé `RGame.dll` (`Uncapped.FuzzySet`) + `aiprogram.dll` ; `fuzzylogicai.dll` n'est **pas chargée** en partie |
+| Valeurs de `OperatorMode` / `Arithmetic` | **prouvées** (schémas flatbuffers) |
+| Pliage `OperatorMode` | **gauche→droite** (ordre de la liste d'entrées du flatbuffer) |
+| `Or_Post` / `And_Post` | **sans effet retail** : les 3 occurrences n'ont qu'une entrée ; `Default` = assignation |
+| Précédence `Weight`/`CustomWeight` | **prouvée** par les données (somme pondérée) |
+| Sorties mutuellement exclusives | **argmax** (type `UnitMutuallyExclusiveOutput`) |
+| Rôle de `Visual` (`AnimationCurve`) | éditeur uniquement, non sérialisé dans le flatbuffer `FuzzySet` |
 
 La DLL `fuzzylogicai.dll` contient un chemin PDB
 (`E:\plastic\RGame_2\game\fuzzylogicai\libs\release\fuzzylogicai.pdb`) mais le

@@ -156,11 +156,11 @@ ret
 | Appel | Rôle | Niveau |
 |---|---|---|
 | `0x180174180` | corps réel du tick : préparation, accès aux storages de collision | **prouvé** (taille, hashs `0xB8122282` / `0xF94A3904`) |
-| `0x180174820` | finalisation de la préparation | inféré |
+| `0x180174820` | prépare la vue/requête de collision (choisit le plus petit pool typé) | **prouvé** (hashs `0x4FD5B184`/`0x6F37CC7D`/`0xA6415C77`) |
 | `0x180291B10` | soumission du graphe de tâches | **prouvé** (appel + attente qui suit) |
 | `0x180175220` | itère la vue `CollisionComponent` + `CollidedComponent` | **prouvé** (hashs `0x6F37CC7D` / `0xB8122282`) |
-| `0x1801755D0` | helper de contacts | non établi |
-| `0x180175040` | helper de contacts | non établi |
+| `0x1801755D0` | prépare la vue de collision et les contacts (`0x18016C1A0`) | **prouvé** (hashs) |
+| `0x180175040` | **publication** des événements (`→ variantes → 0x1801710A0`) | **prouvé** |
 
 Lecture :
 
@@ -277,7 +277,7 @@ entité** de `0x18` octets, construit par la tâche `0x18016EE20` dans un vecteu
 | Champ record | Offset | Sens | Niveau |
 |---|---:|---|---|
 | `entity` | `+0x00` | clé entité | prouvé |
-| `b` | `+0x08` (`u16`) | index/compteur du tableau de contacts (stride `0x30`) à la création du résumé | inféré |
+| `b` | `+0x08` (`u16`) | **index du premier `Contact`** de l'entité dans la table de contacts (stride `0x30`) : `local_388` = nombre d'éléments de cette table au moment de la création du résumé | **prouvé** |
 | `c` | `+0x0A` (`u16`) | **nombre de contacts** de l'entité (`+= 1` par contact, `0x18016EE20`) | **prouvé** |
 | `d` | `+0x10` (`Fixed`) | **profondeur de pénétration accumulée** (`+=` via `0x180014890`) | **prouvé** |
 
@@ -298,7 +298,7 @@ décroissant d'environ `×0.40`/tick (les unités se séparent).
 | `+0x21` | `u8` second drapeau | **prouvé** (écriture) |
 | `+0x28` | `qword` remis à 0 | **prouvé** (écriture) |
 | `+0x00…+0x17` | **aucun lecteur ni écrivain observé** (réserve, initialisée) | **prouvé négatif** (23 sites de hash examinés) |
-| autres | inconnus | — |
+| `+0x22...+0x27`, `+0x30...+0x37` | **padding / réserve** (couverts par le checksum, aucun rôle logique observé) | — |
 
 > Le checksum `0x1801697B0` hashe pourtant les **`0x38` octets** entiers (FNV-1a) :
 > les champs `+0x00…+0x17` sont donc initialisés (probablement à zéro) mais ne
@@ -316,7 +316,8 @@ struct CollisionFilterComponent { // 0x08
 Le test de paire est `(mask(self) & flags(other)) != 0` (`0x18016EE20`) ; le
 `Contact` enregistre ensuite `flags(other)` en `+4`/`+5`. Les bits `2/3/4/6/8/10`
 (masque `0x55C`) et le bit `7` sont les seuls utilisés dans le chemin de
-contact ; leur nom reste inconnu.
+contact ; ce sont des **catégories de collision anonymes** (inclusion/exclusion),
+sans enum dans le binaire.
 
 La vue construite en `0x180175220` itère `CollisionComponent`
 (`0x6F37CC7D`) puis `CollidedComponent` (`0xB8122282`) ; c'est le canal de
@@ -329,7 +330,7 @@ L'accesseur `0x180088CB0` crée un storage de `0xB8` octets et renvoie
 
 | Offset | Contenu | Niveau |
 |---:|---|---|
-| `+0x00` | `fmath::Fixed` (Q32.32, 8 o) : rayon (observé `0.80` / `1.30` / `3.25` selon l'unité) | **prouvé** (code + runtime) |
+| `+0x00` | `fmath::Fixed` (Q32.32, 8 o) : **rayon de l'unité**, copié depuis `UnitRadius` de la définition (`0x1800BA9F0` : `0x18029CD90` → `0x18029FC50`) ; observé `0.80` / `1.30` / `3.25` | **prouvé** (code + runtime) |
 | `+0x10` | `int32` — coin 1.x du rectangle local | **prouvé** (`0x180297070`) |
 | `+0x14` | `int32` — coin 1.y | **prouvé** |
 | `+0x18` | `int32` — coin 2.x | **prouvé** |
@@ -386,9 +387,11 @@ Les valeurs `+0x24/+0x28/+0x2C` observées (`443`, `0x6D4FCAC0`, `443`) sont
 **constantes** sur toute la partie : c'est un **artéfact de pile** (zone de
 sortie de `0x180296D30` partiellement écrite), pas une référence de carte.
 
-Le rôle exact du rayon (`+0x00`) reste **inféré** (rayon de sélection,
-demi-largeur, clearance) ; il est lu comme un `Fixed` seul dans `0x180158590`
-et `0x18015A640` (`× 2`), et comme base d'addition en `0x180141E70`.
+Le rayon `+0x00` est la **copie runtime de `UnitRadius`** (même source que
+`Contact.radius`, §5.2) : le setter `0x1800BA9F0` lit la définition via
+`0x18029CD90`/`0x18029FC50` et l'écrit tel quel. Il sert de rayon de cercle et
+d'extension de requête (`0x180158590` / `0x18015A640` en prennent le **double**
+= diamètre ; `0x180141E70` l'additionne à une position).
 
 Ce qui est **inféré** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
@@ -472,10 +475,12 @@ La décompilation de `0x18016EE20` établit la **sémantique complète** des cin
   = X/Y/Z), auxquels s'ajoute `VelocityComponent(other) * dt` si `b0 == 0` **et**
   `b1 == 0` (`VelocityComponent` a un élément de `0x90` o). `dt` est le premier
   qword de la structure pointée par `param_1[3]` : **mesuré runtime à `0.025 s`**
-  (Fixed `0x06666666`, constant sur la partie). C'est le pas de la prédiction
-  `pos + vel·dt`, soit **un demi-tick** : le pas de simulation est bien de
-  **50 ms / 20 Hz** (`SystemCollision::Step` est appelé par paires espacées de
-  ~50 ms ; `GameServerIntegration.DefaultSimTickRate = 20`).
+  (Fixed `0x06666666`). C'est **le pas de simulation complet** (`pos + vel·dt`) :
+  `SystemCollision::Step` s'exécute **2 fois par frame de ~50 ms**, soit un pas
+  de **25 ms / 40 Hz**. La constante managée `DefaultSimTickRate = 20` (50 ms)
+  n'est qu'un **repli** ; la valeur réelle est lue dans la config
+  (`GameServerIntegration+0x168 → +0x70`, `GetUnscaledSimTickRate`), puis divisée
+  par le time scale (`+0x74`).
 - `v3` = **rayon de collision de `other`** : champ `+0x18` d'une entrée de
   `0x210` o indexée par l'entité (`0x18029CD90` puis `0x18029FC50`), homologue
   de `UnitRadius` (cf. `../HDRP/04_unites_et_donnees.md` §1).
@@ -730,19 +735,20 @@ qui doivent rester introuvables par le broadphase.
 > systèmes ; l'étape 5 est prouvée par le graphe d'appels
 > (`Step → 0x180175040 → variantes → 0x1801710A0`). La publication **n'est
 > pas** dans les corps `0x18016EE20` / `0x1801702D0`. Le wrapper soumet, avant `0x180175040`, un **second** graphe de **tâches**
-> (taskflow `[rbx+0x48]` via `0x180291B10`, attendu par `0x180291C00`),
-> distinct du graphe du corps `0x180174180` ; ce n'est ni un graphe de
-> pathfinding ni une donnée de collision, et cela ne change pas le routage des
-> événements.
+> (taskflow `[rbx+0x48]` via `0x180291B10`, attendu par `0x180291C00`), soumis
+> après la phase de préparation (`0x180174820`) : ni un graphe de pathfinding ni
+> une donnée de collision. `SystemCollision` n'a **qu'une instance** (ctor
+> `0x18016CF50`, appelé uniquement par le sous-monde `0x1800F9100`) : ses
+> **2 appels par frame** de ~50 ms sont **2 pas de simulation** (25 ms, §5.2),
+> pas deux mondes.
 
 ### 8.2 Ce qui n'est **pas** fait
 
 - Pas de résolution **par impulsion physique** (aucun symbole `RigidBody`,
   `ContactSolver`, `Friction`, `Restitution` dans le binaire).
 - Pas de **continuous collision detection** : les unités rapides peuvent
-  traverser un mur fin entre deux ticks. Le pas de prédiction natif mesuré est
-  de **25 ms** (`dt = 0.025 s`, §5.2) — la moitié du tick managé annoncé
-  (50 ms) — soit **1 m** à 40 m/s.
+  traverser un mur fin entre deux ticks. Le pas de simulation mesuré est de
+  **25 ms** (`dt = 0.025 s`, §5.2), soit **1 m** à 40 m/s.
 - Pas de **collision 3D** : tout est en X/Z ; la hauteur est décorative.
 
 ### 8.3 Comment une unité est « poussée »
@@ -877,7 +883,7 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | `Contact.b0` / `b1` décrivent `other` | **prouvé** (accès `VelocityComponent` + `CollisionFilterComponent(other)`) |
 | `Contact` : `pos[3]` = position prédite de `other`, `radius` = rayon, `depth` = `r_self + r_other - dist(X/Z)` | **prouvé** (décompilation `0x18016EE20`) |
 | Seuil de conservation : `depth >= 0x40000` (epsilon `Q32.32`) | **prouvé** (`0x180014640`) |
-| Facteur `dt` = premier qword du payload de tâche | **prouvé runtime** = `0.025 s` (demi-tick ; tick mesuré à 50 ms) |
+| Facteur `dt` = premier qword du payload de tâche | **prouvé runtime** = `0.025 s` = **pas de simulation** (config-driven) |
 | Publication par helpers + `pool_handler` paresseux de `0x38` o | **prouvé** (`0x18016C640/C790/C880`) |
 | Dispatchers `D0 = *(world+0x38)` et `D0+0x48` | **prouvé** (sites d'appel) |
 | Publication hors des corps de tâches | **prouvé** (aucun `call` dans `0x18016EE20`/`0x1801702D0`) |

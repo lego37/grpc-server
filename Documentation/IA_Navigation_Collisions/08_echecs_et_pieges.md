@@ -336,12 +336,12 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Sujet | État | Pourquoi |
 |---|---|---|
 | Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **inférée** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
-| Formule de `FuzzySet.CalculatePertinence` | **non localisée** ; trapèze **inféré** | scan des 3 DLL sans candidat ; corps peut-être inliné |
+| Formule de `FuzzySet.CalculatePertinence` | **prouvée** : trapèze, `GameAssembly.dll+0x3B16900` (IL2CPP managé) | le scan des 3 DLL natives ne couvrait pas le code managé |
 | Pointeur de `PathfindService` dans `SystemPathfind` | **prouvé** : `+0x18` (`dep[0xC0]`) | — |
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
 | Hash `0x87D08F8F` | **résolu** : `ClassPool<std::vector<Entity>>` (clé de `dense_map`, 4 sites) | pas un nom de composant |
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
-| Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` mesuré = `0.025 s` (demi-tick, tick 50 ms) |
+| Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` mesuré = `0.025 s` = pas de simulation (config-driven) |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | `Footprint` **résolu** (rayon → carré dérivé, scale=4 ; `+0x08/+0x24..` résidus) ; `CollisionComponent+0x00..0x17` = réserve | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **résolu** : présents dans `global-metadata.dat` (champs de `Uncapped.AI.AIFuzzyTuning`, offsets `0x28`/`0x30`/`0x38`) ; l'« absence » venait du dump `DiffableCs`, pas du jeu | — |
 

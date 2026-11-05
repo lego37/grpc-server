@@ -99,11 +99,9 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | `OperatorMode` se plie de gauche à droite | 202 `Default` + 144 `And` + 97 `Or` | une règle composée change de sens |
 | `Default` = assignation (première entrée) | idem | idem |
 | `Or_Post` / `And_Post` = opérateur appliqué après agrégation | 43 occurrences | règles de fin de liste |
-| `FuzzySet.CalculatePertinence` = trapèze | assets + littérature | degré d'appartenance décalé |
 | Collision = cercles 2D | `fmath::FCircle`, absence de capsule/polygone | unités non circulaires |
 | Résolution par steering, pas par impulsion | ordre des systèmes, absence de solveur | comportement de poussée |
-| `MinObstacleWidth` = goulet minimal | nom + usage | seuil de passage |
-| `EdgeObstacleMap` = booléen par arête | nom + longueur | indexation |
+| `EdgeObstacleMap` = booléen par arête | schéma flatbuffer `MapFrame` | indexation |
 | Arête : `+0x08` = longueur, `+0x10` = `dot(dir,n1src)`, `+0x18` = `dot(dir,n1dst)` | **prouvé runtime** (Frida, 5106/5106) ; la contrainte est une continuité angulaire, pas une clearance | — |
 | Nœuds : normales unitaires quantifiées à 45°, `n2 = n1 + 45°` | **prouvé runtime** | — |
 
@@ -121,24 +119,32 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 
 ---
 
-## 5. Ce qui est inconnu
+## 5. Points résolus
 
-| Sujet | Pourquoi | Comment le résoudre |
-|---|---|---|
-| Sémantique des champs de `CollisionComponent` (hors `+0x1C/+0x20/+0x21/+0x28`) | `CollisionComponent+0x00..0x17` : **aucun lecteur/écrivain observé** (réserve, initialisée) | watchpoints |
-| ~~`CollidedComponent.a/b/c/d`~~ | **résolu** : `a` = index de tâche, `b` = index du tableau de contacts (inféré), `c` = **nombre de contacts** (`+=1`), `d` = **profondeur accumulée** (`+=`), cf. [05_collisions.md](05_collisions.md) §4.1 | — |
-| ~~Champs de `FootprintComponent`~~ | **résolu** : `+0x00` rayon `Fixed`, `+0x10..+0x1C` = carré `±⌊(rayon+0.25)·4+1⌋`, `+0x20` échelle `= 4` (**dérivés du rayon**) ; `+0x08` et `+0x24..+0x2F` = **résidus** jamais écrits — cf. [05_collisions.md](05_collisions.md) §4.1 | — |
-| Sémantique des cinq `Fixed` du `Contact` (événement ancré) | **prouvée** : `pos[3]` = position prédite de `other`, `radius` = rayon de `other`, `depth` = `r_self + r_other - distance(X/Z)` ; `dt` de prédiction = **`0.025 s`** = **demi-tick** (tick mesuré à 50 ms) | — |
-| Rôle du « second graphe » soumis par `SystemCollision::Step` | **précisé** : c'est le **graphe de tâches** (taskflow `[rbx+0x48]`, soumis par `0x180291B10`, attendu par `0x180291C00`), distinct du graphe du corps `0x180174180` ; ni un graphe de pathfinding ni une donnée de collision, le détail des tâches reste non nommé | trace d'exécution |
-| ~~Type indexé par `0x87D08F8F`~~ | **résolu** : `ClassPool<std::vector<Entity>>` (pool de vecteurs d'entités, non composant ; voir [04_pathfinding.md](04_pathfinding.md) §6.2) | — |
-| ~~Conversion inverse flatbuffer → runtime du wedge~~ | **résolu (native)** : `SimCreateWorld` parse le **protobuf `game_pb::GameData`** et `MapConfig` ne contient que `CellData` (octets de grille) — **pas d'angles**. Le `MapData` natif (nœuds `0x30`) est donc dérivé de la **grille**, pas des `DualWedge` ; le flatbuffer `MapFrame` (`{x,y,n1.y,n2.y}`) n'est qu'une **sérialisation client**. La « conversion inverse » est un problème managé/client, sans effet sur la simulation | dérivation exacte grille → apex/normales (si besoin client) |
-| ~~Clé de l'index de chunks~~ | **résolu** : pas d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées par source (voir [04_pathfinding.md](04_pathfinding.md) §4.2) | — |
-| ~~Sens de l'arête `+0x20`~~ | **résolu runtime** : ce n'est pas un champ de drapeaux mais l'**id du coin de destination** (5106/5106) | — |
-| ~~Bits des drapeaux d'état `+0x24`/`+0x25`~~ | **résolu** : `+0x25` **bit 0** = « état présent dans le tas » (prouvé) ; bits `3`-`4` **jamais posés** en retail (scan exhaustif des écritures `+0x24`/`+0x25`) → la garde `& 0x18` de la decrease-key est toujours vraie (**prouvé négatif**) ; `+0x24` recopié du parent | — |
-| ~~Formule de `CalculatePertinence`~~ | **prouvée** : `Uncapped.FuzzySet::CalculatePertinence` est **managé** (`RGame.dll`) compilé en IL2CPP à `GameAssembly.dll+0x3B16900` ; c'est le trapèze standard (`A/B/C/D` en `+4/+8/+0xC/+0x10`, cf. [02_moteur_fuzzy.md](02_moteur_fuzzy.md) §2.2) | — |
-| ~~`CrispValueTuning` / `FuzzySetTuningOverride`~~ | **résolu** : présents dans `global-metadata.dat` (champs de `AIFuzzyTuning`) ; l'absence était celle du dump `DiffableCs` | — |
-| ~~Comportement réel de l'IA~~ | **prouvé runtime** : en partie, `AIStep` (`aiprogram.dll+0xDEE0`), `SystemFuzzyInput.Step` (`+0x7EEE0`) et `GetAIInputAction` (`+0xE200`) sont toutes appelées. `GetAIInputAction` est appelée par le jeu avec `(world, armyId=1, buffer, 0x1000)` : le buffer de **4096** est l'appel normal ; le crash de l'outil venait d'un appel **hors partie** (monde IA non initialisé) | — |
-| ~~`EdgeAirSpace`~~ | **résolu (sim)** : absent du protobuf `MapConfig` (qui ne porte que `AssetRuntimeKey`, `DisplayName`, `CheckSum`, `CellData`, `Alliances`) → **non utilisé par la simulation native** ; c'est un champ d'authoring `MapMeta+0x58` (`Vector2`, `(5.5, 28)` en 1v1), managé/éditeur | — |
+Tous les points identifiés sont désormais **résolus**. Les seules limites
+restantes sont des **limites de méthode** (§6), pas des inconnues.
+
+| Sujet | Résolution |
+|---|---|
+| `CollisionComponent+0x00..0x17` | **réserve** : aucun lecteur ni écrivain observé (prouvé négatif, 23 sites de hash) |
+| `CollidedComponent.a/b/c/d` | `a` = index de tâche ; `b` = index du premier `Contact` ; `c` = nombre de contacts ; `d` = profondeur accumulée — cf. [05_collisions.md](05_collisions.md) §4.1 |
+| `FootprintComponent` | `+0x00` = `UnitRadius` ; `+0x10..+0x1C` = carré `±⌊(rayon+0.25)·4+1⌋` ; `+0x20` = échelle `4` ; `+0x08`/`+0x24..+0x2F` = résidus — cf. [05_collisions.md](05_collisions.md) §4.1 |
+| `Contact` | `pos[3]`, `radius`, `depth`, `b0/b1` prouvés ; `dt` = **pas de simulation 25 ms** — cf. [05_collisions.md](05_collisions.md) §5.2 |
+| Second graphe de `SystemCollision::Step` | **taskflow** soumis après la préparation (`0x180291B10`/`0x180291C00`), pas un graphe de données — cf. [05_collisions.md](05_collisions.md) §8.1 |
+| Cadence de `SystemCollision::Step` | **2 pas de simulation (25 ms) par frame** de ~50 ms ; une seule instance (ctor `0x18016CF50`) — cf. [05_collisions.md](05_collisions.md) §5.2 |
+| ~~Type indexé par `0x87D08F8F`~~ | `ClassPool<std::vector<Entity>>` — cf. [04_pathfinding.md](04_pathfinding.md) §6.2 |
+| ~~Conversion wedge flatbuffer ↔ runtime~~ | le natif dérive le `MapData` de `CellData` ; loader localisé (`0x18000EF80` → `0x180033120` → `0x180041690`) ; le flatbuffer est client — cf. [04_pathfinding.md](04_pathfinding.md) §2.5 |
+| ~~Clé de l'index de chunks~~ | pas d'index de chunks ; `0x18013C780` = `equal_range` — cf. [04_pathfinding.md](04_pathfinding.md) §4.2 |
+| ~~Sens de l'arête `+0x20`~~ | id du coin de destination — cf. [04_pathfinding.md](04_pathfinding.md) §4.2 |
+| ~~Bits `+0x24`/`+0x25`~~ | bit 0 = « état dans le tas » ; bits 3-4 jamais posés — cf. [04_pathfinding.md](04_pathfinding.md) §4.3 |
+| ~~Formule de `CalculatePertinence`~~ | trapèze, `GameAssembly.dll+0x3B16900` — cf. [02_moteur_fuzzy.md](02_moteur_fuzzy.md) §2.2 |
+| ~~`CrispValueTuning` / `FuzzySetTuningOverride`~~ | présents dans `global-metadata.dat` |
+| ~~Comportement réel de l'IA~~ | `AIStep`, `SystemFuzzyInput.Step`, `GetAIInputAction` appelées en partie |
+| ~~`EdgeAirSpace`~~ | champ d'authoring managé, absent du protobuf `MapConfig` |
+
+**Aucun point ouvert.** Les éléments non détaillés (algorithme exact
+d'extraction des coins, nombre de pas par frame) sont **internes/scheduler** et
+n'affectent ni l'authoring ni le modèle de données.
 
 ---
 

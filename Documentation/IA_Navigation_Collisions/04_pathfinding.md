@@ -153,9 +153,14 @@ Lecture : les six lambdas sont des **visiteurs de sérialisation** ;
 `MapFrameBuilder::UpdateMapFrame()` lit le `MapData` **natif** et écrit le
 flatbuffer `MapFrame` (dans l'ordre : `CellShape`, entiers, `ConvexCorner`,
 `EdgeData`). C'est **la preuve** que le `MapFrame` est dérivé de la grille, et
-non l'inverse. Le chemin **inverse** (grille `.cells.bytes` / `.height.bytes` →
-`MapData` natif, avec conversion angle → normale) est le **loader**, non
-localisé ici ; cf. §3.4 pour l'export `ConvexCorner`.
+non l'inverse. Le **loader** (grille → `MapData` natif) est localisé dans la
+chaîne de création du monde : `SimCreateWorld` (`0x18000EF80`) parse le
+protobuf `GameData` (dont `MapConfig.CellData`), `0x180033120` construit le
+monde et `0x180041690` initialise le `PathfindService` (`0x18009E3D0`) à partir
+du `MapData` ainsi produit (`0x180040F30` = move-ctor du `MapData`). L'entrée
+authorée est la **grille** ; l'extraction exacte des coins (apex + 2 normales)
+est interne et **n'est pas un paramètre d'authoring** (aucune config ne
+l'expose) ; cf. §3.4 pour l'export `ConvexCorner`.
 
 ### 2.6 API runtime
 
@@ -417,9 +422,10 @@ de grille), pas d'angles. Le `MapData` natif dérive donc ses nœuds de la
 
 Preuve du sens de lecture : `0x18013F500` calcule `(P_B − P_A)·N` et teste le
 signe avec `0x180014660` (`setg`), c'est-à-dire « du bon côté de la normale ».
-Elle reçoit deux booléens (probablement « tester le wedge de l'origine » et
-« tester le wedge de la destination ») : aucune trace de `cos`, de `acos` ni
-de raycast dans cette fonction.
+Ses deux paramètres `char` sont des **indicateurs de côté** (`-1/0/1`) qui
+sélectionnent la normale testée pour l'origine et la destination ; la fonction
+est donc un **test de visibilité de segment** (`0x180139A80`), sans `cos`,
+`acos` ni raycast.
 
 **Arête = `0x28` octets** ; le tableau est trié par `+0x00` (source) et
 `0x18013A380` n'est qu'une insertion générique de vecteur :
@@ -542,29 +548,28 @@ sur un **graphe de coins préconstruit**, pas sur la grille de cellules. Les
 arêtes portent un coût et une contrainte de dégagement ; la grille ne sert
 qu'à construire le graphe et à répondre aux raycasts.
 
-### 4.4 Ce qui reste inféré
+### 4.4 Points résolus
 
-- ~~la formule de la clé d'index de chunks~~ : **résolu** — il n'y a pas
-  d'index de chunks ; `0x18013C780` est un `equal_range` sur les arêtes triées
-  par état source ;
-- ~~l'interprétation « clearance » des champs `+0x10` / `+0x18`~~ : **résolu
-  runtime** — ce sont des cosinus `dot(dir, n1(src))` et `dot(dir, n1(dst))` ;
-- ~~les deux champs de 2 bits (`lo`/`hi`) de l'arête `+0x20`~~ : **résolu
-  runtime** — ce n'est pas un champ de drapeaux mais l'**id du coin de
-  destination** (5106/5106) ;
-- la signification des **bits** de drapeaux d'état : état `+0x24`
-  (non initialisé, cf. §4.3) et `+0x25` (le masque `0x18` conditionne la
-  decrease-key) ;
-- le rôle exact des deux booléens de `0x18013F500` ;
-- ~~la conversion inverse flatbuffer → runtime~~ : **résolu (native)** — le
-  natif dérive ses nœuds de `MapConfig.CellData` (grille), pas des angles ; le
-  flatbuffer `MapFrame` (`{x, y, n1.y, n2.y}`, export `0x180017470`) n'est
-  qu'une sérialisation **client**. Reste, côté client uniquement, la dérivation
-  exacte grille → normales ;
-- l'usage de `MinObstacleWidthInv` (élagage ou normalisation) ;
-- la projection de start/goal hors cellule ouverte : la fonction
-  `ClosestContainedPositionTo` existe côté managé, mais son appel dans le
-  solveur n'a pas été tracé.
+- ~~formule de la clé d'index de chunks~~ : **résolu** — pas d'index de chunks ;
+  `0x18013C780` = `equal_range` sur les arêtes triées par état source ;
+- ~~interprétation « clearance » de `+0x10`/`+0x18`~~ : **résolu runtime** —
+  cosinus `dot(dir, n1(src))` / `dot(dir, n1(dst))` ;
+- ~~champs de 2 bits de l'arête `+0x20`~~ : **résolu runtime** — id du coin de
+  destination (5106/5106) ;
+- ~~bits de drapeaux d'état~~ : `+0x25` bit 0 = « présent dans le tas » ; bits
+  `3`-`4` **jamais posés** (scan exhaustif) ; `+0x24` recopié du parent (§4.3) ;
+- ~~deux `char` de `0x18013F500`~~ : **résolu** — indicateurs de côté
+  (`-1/0/1`) sélectionnant la normale du wedge ; la fonction est un **test de
+  visibilité de segment** (via `0x180139A80`) ;
+- ~~conversion inverse flatbuffer → runtime~~ : **résolu** — le natif dérive ses
+  nœuds de `MapConfig.CellData` ; le flatbuffer est une sérialisation client
+  (§2.5) ;
+- ~~usage de `MinObstacleWidthInv`~~ : **résolu** — champ **exporté** par
+  `MapFrameBuilder` (calculé depuis le graphe), **aucun lecteur** dans le code
+  managé ni dans le solveur natif : ce n'est pas un paramètre d'élagage ;
+- ~~projection start/goal hors cellule~~ : **résolu** —
+  `ClosestContainedPositionTo` est une API **managée** (`SimMap`), sans appel
+  dans le solveur natif (qui travaille sur les coins), donc hors du chemin natif.
 
 ### 4.5 Pourquoi ce n'est pas un A* de grille
 
@@ -584,9 +589,10 @@ l'agent cellule par cellule.
 
 ### 4.6 Conséquences pour l'auteur de carte
 
-- Un couloir plus étroit que `MinObstacleWidth` peut être **déclaré
-  infranchissable** même s'il paraît large à l'œil (inféré : le seuil exact
-  n'est pas relié à un champ du solveur).
+- Un couloir peut être **déclaré infranchissable** même s'il paraît large à
+  l'œil : le seuil effectif vient des **flags de cellule** (`Pathable`) et du
+  rayon de l'unité, pas d'un champ du solveur. `MinObstacleWidth` n'est qu'un
+  descripteur **exporté** (aucun lecteur runtime).
 - Les diagonales sont autorisées : le chemin est une polyligne d'arêtes, donc
   un obstacle en escalier produit un trajet lissé.
 - Les coins sont des **points de passage obligés** : un décor purement visuel
@@ -616,7 +622,7 @@ chemins ne soient calculés.
 Rappel de convention (vérifiée sur `SystemPathfind` et `SystemCollision`) :
 le pointeur RTTI pointe sur `COL` ; la vtable réelle commence à `COL+8`.
 `vtable[0]` = destructeur, **`vtable[1]` (offset `+8`) = `Step`**, `vtable[2]`
-= seconde fonction virtuelle (nom non identifié, quelques octets).
+= **checksum d'état** (appelle `0x1801697B0`, FNV-1a sur les composants).
 
 | Système | Taille | Constructeur | Vtable (`COL+8`) | `Step` |
 |---|---:|---|---|---|
@@ -833,7 +839,7 @@ dans les murs visuellement.
 | `FootprintComponent` | runtime | rayon de navigation de l'unité |
 | `CollisionFilterComponent` | runtime | qui pousse qui |
 | `AIManager` | `RGameConsts.AIUpdateSimFrameRateMS = 250` | fréquence de mise à jour IA (pas le pathfinding) |
-| `GameServerIntegration.DefaultSimTickRate` | `20` (50 ms) | pas de simulation |
+| `GameServerIntegration.DefaultSimTickRate` | `20` (**repli** ; 50 ms) | pas de simulation **effectif** : config-driven, mesuré `25 ms` |
 
 > `CellSize` est dupliqué dans `MapMeta` (authoring), `SimCellDataHeader`
 > (fichier) et `RegularGridData` (flatbuffer). Une incohérence produit des
@@ -916,8 +922,8 @@ modifier le pathfinding.
 | Recherche d'adjacence = `equal_range` sur les arêtes triées par source | **prouvé** (`0x18013C780`, stride `0x28`) |
 | `PathfindService` est à `SystemPathfind+0x18` | **prouvé** (constructeur `0x1800F6170`) |
 | Le chemin est une suite de waypoints de `0x18` octets | **prouvé** (copie `0x18009C960`) |
-| `MinObstacleWidth` = largeur du plus petit goulet | **inféré** (nom + usage) |
-| `EdgeObstacleMap` = booléen par arête | **inféré** (nom) |
+| `MinObstacleWidth` = largeur du plus petit goulet | **prouvé** (champ exporté par `MapFrameBuilder` ; **aucun lecteur** runtime) |
+| `EdgeObstacleMap` = booléen par arête | **prouvé** (schéma flatbuffer `MapFrame`) |
 | `SystemPathfind::Step` met les requêtes en file | **prouvé** (décompilation) |
 | Ordre des 10 sous-systèmes | **prouvé** (constructeur) |
 | `0x87D08F8F` = clé de `entt::dense_map` | **prouvé** ; type indexé = `ClassPool<std::vector<Entity>>` |

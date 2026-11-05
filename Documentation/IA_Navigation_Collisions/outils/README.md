@@ -248,8 +248,8 @@ Résultat vérifié : `dt = 0.025 s` (Fixed `0x06666666`), constant sur la parti
 Se pose sur `SystemCollision::Step` (`Simulation.dll+0x175890`) et émet
 l'intervalle médian entre appels (`TICKSTAT`).
 
-Résultat vérifié : appels par paires espacées de ~**50 ms** → tick de simulation
-= **20 Hz**, donc `dt = 0.025 s` = **un demi-tick**.
+Résultat vérifié : 2 appels par frame de ~**50 ms** → **pas de simulation de
+25 ms (40 Hz)** ; `dt = 0.025 s` = pas complet (config-driven).
 
 ---
 

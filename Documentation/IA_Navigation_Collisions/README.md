@@ -92,7 +92,7 @@ Toute affirmation d'exécution vient de `GameAssembly.dll` ou des DLL natives.
 | Profils dans `AIProfileTable` | 63 (`_id` 1..64) | `AIProfileTable.asset` |
 | `InputActionMemoryBufferSize` | 4 096 | `AIPlayerProcess` |
 | Période `AIUpdateSimFrame` | 250 ms | `RGameConsts.AIUpdateSimFrameRateMS` |
-| Tick simulation | 50 ms (20 Hz) | `GameServerIntegration.DefaultSimTickRate` |
+| Tick simulation | 50 ms (20 Hz) — **défaut** ; effectif mesuré 25 ms | `GameServerIntegration.DefaultSimTickRate` |
 | `MapMeta.CellSize` retail | 0,5 m | `MapMeta.asset` |
 
 ---
@@ -109,7 +109,7 @@ Toute affirmation d'exécution vient de `GameAssembly.dll` ou des DLL natives.
 | [06_flux_commandes_et_authoring.md](06_flux_commandes_et_authoring.md) | IA → `InputAction` → `EntityCommands`/`SimCommand` → simulation ; recettes tuto/carte/unité | prouvé |
 | [07_outils_et_methodes.md](07_outils_et_methodes.md) | REA, scripts d'analyse, RTTI, hash FNV-1a, flatbuffers, assets | prouvé |
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | crash `aiprogram`, stubs IL, faux positifs, pièges de mesure | vivant |
-| [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, inféré, ouvert ; prochaines mesures | vivant |
+| [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, inféré, résolu ; limites de méthode | vivant |
 | [10_annexe_enums.md](10_annexe_enums.md) | tables complètes des enums et des hashs résolus | prouvé |
 
 **Outils** : les scripts d'analyse réutilisables sont archivés dans
