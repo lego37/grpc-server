@@ -340,7 +340,7 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Contenu des événements de collision | **prouvé** (hashes, tailles, payloads, handlers) | — |
 | Sémantique des cinq `Fixed` du `Contact` | **prouvée** (décompilation `0x18016EE20`) : position prédite (X/Y/Z), rayon, profondeur de pénétration | `dt` (facteur de prédiction) reste inféré |
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | **partiellement connus** : tailles et booléen prouvés, sens des champs inconnu | pas de pendant managé |
-| `CrispValueTuning` / `FuzzySetTuningOverride` | **référencés mais absents** de `DiffableCs` | types peut-être editor-only |
+| `CrispValueTuning` / `FuzzySetTuningOverride` | **résolu** : présents dans `global-metadata.dat` (champs de `Uncapped.AI.AIFuzzyTuning`, offsets `0x28`/`0x30`/`0x38`) ; l'« absence » venait du dump `DiffableCs`, pas du jeu | — |
 
 > **Règle** : toute fiche doit marquer ces points comme « inféré » ou
 > « inconnu ». Une relecture qui transforme une inférence en certitude est un

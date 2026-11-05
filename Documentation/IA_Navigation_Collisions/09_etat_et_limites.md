@@ -134,7 +134,7 @@ tutoriels) mais **pas pour réimplémenter** le moteur à l'identique.
 | ~~Sens de l'arête `+0x20`~~ | **résolu runtime** : ce n'est pas un champ de drapeaux mais l'**id du coin de destination** (5106/5106) | — |
 | Bits des drapeaux d'état `+0x24`/`+0x25` | rôles partiels prouvés (`+0x24` recopié de l'état parent ; `+0x25 & 0x18` conditionne la decrease-key) ; sens des bits inconnu | trace d'exécution |
 | Formule de `CalculatePertinence` | **inlinée** dans `SystemFuzzyInput::Step` (`0x18007EEE0`, `aiprogram.dll`) ; passe runtime : la fuzzification **n'utilise pas de division** (pentes pré-calculées → multiplications + comparaisons) | dumper la structure d'entrée de règle (`A/B/C/D`) dans le Step |
-| `CrispValueTuning` / `FuzzySetTuningOverride` | absents de `DiffableCs` | chercher dans `GameAssembly.dll` |
+| ~~`CrispValueTuning` / `FuzzySetTuningOverride`~~ | **résolu** : présents dans `global-metadata.dat` (champs de `AIFuzzyTuning`) ; l'absence était celle du dump `DiffableCs` | — |
 | ~~Comportement réel de l'IA~~ | **prouvé runtime** : en partie, `AIStep` (`aiprogram.dll+0xDEE0`), `SystemFuzzyInput.Step` (`+0x7EEE0`) et `GetAIInputAction` (`+0xE200`) sont toutes appelées. `GetAIInputAction` est appelée par le jeu avec `(world, armyId=1, buffer, 0x1000)` : le buffer de **4096** est l'appel normal ; le crash de l'outil venait d'un appel **hors partie** (monde IA non initialisé) | — |
 | `EdgeAirSpace` sémantique exacte | seul le nom | comparer plusieurs cartes custom |
 
