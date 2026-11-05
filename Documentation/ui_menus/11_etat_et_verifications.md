@@ -39,7 +39,7 @@ fiches thématiques : elle donne les points de contrôle.
 | 1 506 lignes `m_Id`, 1 504 IDs uniques, 1 503 clés, 13 973 entrées | `_count_loc_exact.py`, `_loc_audit.py` | dumps |
 | 16 locales, dont 7 partielles | `_dump_loc_locales.py`, `_dump_loc_partial.py` | dump |
 | `UIMenuCanvas` est world-space | `Canvas.m_RenderMode: 2`, taille 2086,9565 × 1173,913 | `RGameManagers.unity` 2026 |
-| cockpit absent | GUID `b0e7222a…` ni catalogue, ni export, ni container | `_catalog_guid_addr.tsv`, `CockpitScene.asset` |
+| cockpit absent | GUID `b0e7222a...` ni catalogue, ni export, ni container, ni aucun bundle (scan brut des deux builds) | `_catalog_guid_addr.tsv`, `CockpitScene.asset` |
 | `PlayMainScreen` non utilisé | id `15` absent du flow graph, aucun autre prefab ne le référence | `_flow_2026.json`, grep des prefabs |
 | bindings deck / boutique / battlepass | `_bind_editdeck_full.json`, `_bind_shop_full.json`, `_bind_battlepass_full.json` : 68/156/329, 17/35/36, 57/142/187 | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) |
 | bindings des 22 dialogues secondaires | `_bind_dialogs_full.json` : 22/22 prefabs, 134 composants, 299 liaisons, 415 cibles | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
@@ -75,7 +75,7 @@ dump IL2CPP.
 | contenu des 29 tables de localisation | exporté et audité | 1 503 clés, 16 locales, 83 orphelines classées | textes et libellés |
 | sprites et matériaux non addressables | partiellement résolus | pas tous dans l'export | visuel |
 | condition exacte de la UI 3D | **résolue** | `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) teste le handle de scène cockpit (`+0x40` → `[+0x10] != null`) ; le booléen `[+0x30][+0x10]` d'`UIMenuController` est ce handle | — |
-| scène cockpit | absente | GUID introuvable | nul, repli canvas |
+| scène cockpit | absente | GUID absent du catalogue, de l'export et de **tous** les bundles (scan brut des deux builds) | nul, repli canvas |
 | déclencheurs des dialogues secondaires | **prouvés** pour `33`, `35`, `37`, `41` (modèle/type unique, désassemblage) ; **absents** pour `38`, `43`, `44`, `45`, `75` | scan `_prefabKey` + `TypeInfo` IL2CPP + modèles uniques | comportement exact : les 5 restants ne s'ouvrent jamais dans ce build |
 | usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |

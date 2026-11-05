@@ -30,7 +30,7 @@ les points **non résolus**, avec la raison exacte.
 | Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
 |---|---|---|---|
 | Ordre des appels backend retail | **BLOCKER** | le backend retail n'est pas dans les artefacts ; le client n'ouvre que `FrontConnection`/`GameConnection` | ordre client → front (observé), ordre FrontEmu (référence), contrats des 11 services |
-| GUID Addressables non-UI | **BLOCKER** | les entrées ne sont pas dans les bundles extraits (recherche catalogue + bundles) | inventaire `_ui_visual_inventory.json` ; GUID UI résolus |
+| GUID Addressables non-UI | **BLOCKER** | les entrées non-UI (unités/VFX/scènes) ne sont pas dans les bundles extraits (recherche catalogue + scan brut) | les 3 GUID UI sont caractérisés : RenderTextures runtime + 1 null (voir `ui_menus/07` §3.2) ; inventaire `_ui_visual_inventory.json` |
 | Usage réel debug / A-B | **BLOCKER** | dépend du backend retail (non livré) | champs protobuf documentés, usage client partiel |
 
 > Ces trois points sont des **contraintes externes** : les artefacts nécessaires
@@ -57,10 +57,10 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
    lit pas. `MapMeta` n'a aucun champ hauteur ; `MapMeta.LoadMapData`
    (`0x3DBF660`) génère `_cellData` depuis `PathfindTexture`, et `SystemHeight`
    reçoit sa hauteur d'un composant runtime (`0xBBFF0DB`) ;
-7. texture `_Hologram_Noise` (`UIHologram`) : absente des trois bundles
-   extraits (voir `ui_menus/shaders/12`) ;
-8. scène cockpit (`b0e7222a…`) : GUID introuvable dans l'export (repli
-   `UIMenuCanvas`) ;
+7. texture `_Hologram_Noise` (`UIHologram`) : absente de **tous** les bundles
+   (scan brut des deux builds), voir `ui_menus/shaders/12` ;
+8. scène cockpit (`b0e7222a…`) : GUID absent du catalogue, de l'export et de
+   **tous** les bundles (scan brut des deux builds) ; repli `UIMenuCanvas` ;
 9. `PlayMainScreen` : asset hérité, aucun chargement runtime observé.
 
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`

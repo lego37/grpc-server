@@ -112,6 +112,20 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-05 — Assets/GUID et format carte (session 5)
+- `MapMeta.LoadMapData` (`0x3DBF660`) décodé : `.cells.bytes` est **généré**
+  depuis `PathfindTexture` (header `SimCellDataHeader` + octets de flag),
+  `CellSize` en **Q32.32** (`float * 2^32`). `.height.bytes` **non lu** par le
+  client.
+- Scan brut de **tous** les bundles (build `default` + build de travail) :
+  `_Hologram_Noise` et la scène cockpit `b0e7222a…` **absents partout**.
+- Les 3 GUID UI non résolus sont des **RenderTextures runtime** / matériau VFX
+  (`m_TargetTexture`, `Confetti_VFG`), + 1 référence built-in nulle.
+- `process_front` : table des **30 branches** (entrée → réponses) documentée.
+- Vérification : 217 fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session — checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

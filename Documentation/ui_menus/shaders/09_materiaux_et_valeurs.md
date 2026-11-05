@@ -129,7 +129,7 @@ Voir [03](03_sg_ui_hologram.md). Valeurs :
 | `_ZWrite` / `_ZTestTransparent` | `0` / `4` |
 | `render_queue` | `3000` |
 
-`_Hologram_Noise` est une dépendance externe (`path_id 3391648567594732240`, `file_id 4`) absente des trois bundles scannés ; son nom d'asset est inconnu. En reconstruction, utiliser un bruit 2D tilable ; le matériau ne sérialise pas la texture.
+`_Hologram_Noise` est une dépendance externe (`path_id 3391648567594732240`, `file_id 4`) absente de **tous** les bundles (scan brut des deux builds) ; son nom d'asset est inconnu. En reconstruction, utiliser un bruit 2D tilable ; le matériau ne sérialise pas la texture.
 
 Référencé **317 fois dans 36 prefabs**.
 

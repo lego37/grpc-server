@@ -145,6 +145,23 @@ containers de bundles**. Le cockpit est donc absent du build. Ce n'est pas
 bloquant : `MenuSceneManager.GetWorldUIRoot` retombe sur `UIMenuCanvas`
 (voir [04_canvas_et_prefabs.md](04_canvas_et_prefabs.md)).
 
+### 3.2 Les 3 GUID de textures non résolus
+
+`_ui_visual_inventory.json` signale 3 textures UI sans `path` / `catalog_address` :
+
+| GUID | Usage observé | Référencé par |
+|---|---|---|
+| `86f2a700d9e401f4eb97e43f5e04deb8` | `m_TargetTexture` d'une `Camera` (RenderTexture) | `RGameMenuScene.unity`, `BattlepassMainScreen.prefab` |
+| `176aff3f8aa67e64ebfb2dcbb9209e11` | `m_TargetTexture` d'un `PlayableDirector`/Cinemachine | `BattlepassMainScreen.prefab`, `CosmeticItemPreview.prefab` |
+| `2402c73be7ff26842a7a207e919cc2a4` | `m_Value` d'une expression (`Confetti_VFG`) / minimap | `Confetti_VFG.asset`, `Minimap.prefab` |
+
+Un **scan brut de tous les bundles** (build `default` et build de travail) ne
+trouve **aucune** de ces trois GUID : ce sont des **cibles de rendu runtime**
+(ou des références mortes), pas des assets manquants. En reconstruction, créer
+les RenderTextures/matériaux correspondants et les assigner par code. Le 4e
+identifiant nul (`0000000000000000f000000000000000`) est une **référence
+built-in/morte** (251 références de sprites), pas un asset.
+
 ## 4. Du `UIPrefabTable` au prefab
 
 ```text

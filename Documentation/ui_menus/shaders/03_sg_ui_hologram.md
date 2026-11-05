@@ -95,9 +95,9 @@ L'émission n'est **pas** un simple `× _Emission` : c'est une exponentielle dé
 | `_HologramNoisePanner` | `(0, 0.02, 0, 0)` | défilement vertical lent |
 | `_NoiseStrength` | `0.37` | bruit modéré |
 | `_MainTex` | non assignée | blanc par défaut |
-| `_Hologram_Noise` | texture externe (`path_id 3391648567594732240`, `file_id 4`) | absente des trois bundles scannés |
+| `_Hologram_Noise` | texture externe (`path_id 3391648567594732240`, `file_id 4`) | absente de **tous** les bundles (scan brut des deux builds, 2026-11-05) |
 
-La texture `_Hologram_Noise` est une dépendance externe : elle n'est ni dans `c072…`, ni dans `2fa2…`, ni dans `393d…`. Son nom d'asset est inconnu ; le shader n'utilise que son canal RGBA comme multiplicateur.
+La texture `_Hologram_Noise` est une dépendance externe : elle n'est ni dans `c072…`, ni dans `2fa2…`, ni dans `393d…`. Son nom d'asset est inconnu ; le shader n'utilise que son canal RGBA comme multiplicateur. Un **scan brut de tous les bundles** (`StreamingAssets/aa`, build `default` et build de travail) ne trouve **aucune occurrence** du nom ni du `path_id`.
 
 ---
 
