@@ -25,6 +25,11 @@ détails déjà établis ailleurs : elle renvoie vers la fiche qui fait autorit�
 collisions sont documentés dans
 [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md).
 
+**Pour écrire du code à partir des méthodes managées** : le comportement
+méthode par méthode (boot/init, FSM, pont `Simulation`, carte, réseau client,
+gameplay, replay, données, plateforme) est dans
+[`fonctions/README.md`](fonctions/README.md).
+
 ---
 
 ## 1. Niveaux de preuve
