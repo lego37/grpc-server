@@ -157,17 +157,16 @@ Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
 - Appels à `Replay.Load` réellement câblés : `ProcessJoinedGame` (partie live)
   et le smoke test `StreamingAssets/SmokeTestReplay` (fichier).
 
-**Limites de méthode** (détail : [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md))
+**Limites de méthode** (statuts réels : [`../LEDGER/07_plan_de_completion.md`](../LEDGER/07_plan_de_completion.md))
 
-- Emplacement exact de chargement de `RGame.dll` et `Simulation.dll` dans le
-  player (absents de `Managed` et `Plugins` du player reconstruit).
-- Corps réels de `RGame.dll` retail (stubs dans l'export).
-- 710 des 728 shaders exportés sont factices ; le rendu 3D HDRP reste limité.
-- Certains GUID Addressables ne sont pas résolus dans l'export.
-- Le chemin exact de création de la simulation pour un `.rep` fichier :
-  `Replay.Load` ne l'appelle pas ; `ReadyReplayState.Update` est le candidat
-  prouvé, l'ordonnancement reste inféré.
-- Aucun sélecteur retail de replay local : `ReplayUI` est un overlay, pas un
-  navigateur de fichiers.
+- DLL natives : **retail** `Battle Aces_Data/Plugins/x86_64/` ; le player
+  reconstruit n'a pas la même disposition (ce n'est pas le retail).
+- `RGame.dll` exporté = stubs ; le comportement se lit dans `GameAssembly.dll`.
+- Shaders : les `.shader` exportés sont des aplats, le code réel est en **DXBC**
+  (8 familles UI décodées).
+- GUID Addressables : les GUID UI sont résolus ; les non-UI restent externes.
+- Replay `.rep` : `RGameReplayFileState.TransitionIn` → `RunSmokeTestReplayUpdate`
+  → `ReadyReplayState.Update` → `Simulation.CreateGame(recordFrames=1)`.
+- Sélecteur replay : aucun (overlay uniquement).
 
 Voir [09_etat_et_limites.md](09_etat_et_limites.md).
