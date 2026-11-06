@@ -92,12 +92,26 @@ donne la cause retenue et le fichier corrige ; les captures et logs restent sur
 
 ## Replays
 
-- **Alignement carte a 180 degres** : le premier rendu inversait X et Y. Le
-  test de praticabilite etait ambigu (le terrain est presque symetrique),
-  mais le trou central et la convention d'ecriture de la texture montrent que
-  la grille brute est `col = X`, `row = Z` avec la ligne 0 au Z minimum.
-  `WorldToMap` inverse **uniquement Y** et `BuildMapTexture` ecrit la ligne 0
-  en haut. Voir `REPLAY_FR.md`.
+- **Alignement carte (corrige le 2026-11-06)** : le rendu inversait le mauvais
+  axe. Le bon repere est un **miroir de X** (`u = 1 - nx`, `v = nz`), pas
+  l'identite ni une rotation de 180 degres. Preuves dans `REPLAY_FR.md`, section
+  « Rendu » : trous du sprite retail `RGame1v1_Minimap_BG.png` (IoU 0,978 sous
+  ce miroir contre 0,486 pour les deux autres), capture retail
+  `ba_replay_01.png` (base du joueur en bas a gauche, ennemi en haut a droite)
+  et praticabilite des 10 unites initiales de `RGame1v1_MetaData.asset`.
+- **Piege : les fichiers `BattleAces_mask_*.png` (31/10) ne sont pas une
+  reference d'orientation.** Dans ces quatre images la carte est dessinee avec
+  Y inverse et seuls les marqueurs varient selon l'hypothese testee. Comme la
+  carte est point-symetrique (art : IoU 0,989 avec sa rotation 180), la forme
+  n'y distingue pas deux reperes opposes de 180 degres : seul le placement des
+  marqueurs change. Le fichier `BattleAces_mask_row0top_flipx.png` porte bien
+  le bon placement (`u = 1 - nx`), mais sa carte ne correspond pas au sprite
+  retail. Ne pas s'en servir pour trancher l'axe.
+- **Perspective par alliance** : `MapMeta._flippedPerspectiveAlliances` vaut
+  `[1]` sur `RGame1v1` ; la camera et l'UI sont retournees a 180 degres pour
+  l'alliance 1, sinon les deux joueurs ne verraient pas leur base du meme cote.
+  `ReplayUtil.FlippedPerspective` applique la meme rotation quand
+  `localTeam == 1`.
 - **`list index out of range`** a l'export de
   `lego37-vs-Robot d'entrainement-build-37822_2026.10.24-04.58.14.rep` :
   evenement de replay non couvert par `export_replay.py`. Le fichier n'entre

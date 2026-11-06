@@ -357,3 +357,22 @@ les cartes PlayMain `2v2` / `1v1`.
   `E:\BattleAces_verify6_solo.png` (lecture, `Retour` retail).
   `ClickDebug` : `HIT` sur `ActionBar/SoloButton` (`ecart=(74,22)`, bouton de
   300 px).
+
+## Build #27 et player #27
+
+- Build #27 : `Succeeded (2 erreurs, 7 635 873 298 octets)`, journal
+  `E:\BattleAces_build_27.log`.
+- Contenu :
+  - **carte dans le bon sens** : `WorldToMap` passe a `u = 1 - nx`, `v = nz`
+    (miroir X) et `BuildMapTexture` inverse les colonnes ; perspective 180
+    degres pour l'alliance 1 (`ReplayUtil.FlippedPerspective`). Voir
+    `REPLAY_FR.md` § « Rendu » pour les trois preuves ;
+  - **survol de tous les boutons** : `AppButtonHover` (sprite
+    `Hover`/`Pressed`, cadre eclairci, trait d'accent) pose sur chaque
+    `Selectable` du menu et des ecrans ; l'ancien raycast de
+    `MenuController.Update` est supprime.
+- Revalidation 2026-11-06, 1600x900, `fr` :
+  `E:\BattleAces_verify7_menu.png`, `_verify7_browser.png` (apercu de carte
+  miroir : base locale bleue en bas a gauche, ennemie rouge en haut a droite),
+  `_verify7_solo.png` (idem en lecture). `ClickDebug` : `HIT` sur
+  `ActionBar/SoloButton`.

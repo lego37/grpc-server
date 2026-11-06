@@ -103,9 +103,26 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   reference. Valeur cible mesuree sur la capture retail : cadre `(2,72,134)`.
 - Aucun bouton a sprite `UI-commonButton_*` n'est touche : `OPTIONS` et
   `QUITTER` gardent leur apparence d'origine.
-- `Update` rallume le cadre au survol (recherche par `EventSystem.RaycastAll`,
-  lecture seule) : les presets d'animation Doozy du survol ne tournent pas.
 
+#### Survol de **tous** les boutons (`AppButtonHover`)
+
+- Les presets de survol Doozy (`UISelectableUIAnimator`) ne tournent pas :
+  seuls les boutons re-habilles par l'application avaient un survol ; ceux du
+  jeu (`OPTIONS`, `QUITTER`, boutons d'ecran) restaient figes au repos.
+- `AttachButtonHover` (appele par `StyleRetailFrames`) pose un composant
+  `AppButtonHover` sur chaque `Selectable` du menu et des ecrans :
+  - fond `UI-commonButton_*` -> bascule vers la variante `Hover` puis
+    `Pressed` de la meme famille (`AppButtonSkin.Variants`) ;
+  - bouton a `Borders` -> cadre eclairci (`(0.30,0.78,1,0.60)`) et trait
+    d'accent gauche affiche ;
+  - fond translucide des entrees de menu -> couleur legerement plus claire.
+- Ne sont couverts que de vrais boutons : un `Borders`/`HighlightBorder` ou un
+  fond `UI-commonButton_*`. Les sliders, barres et dropdowns ont aussi un
+  enfant `Background` mais aucune variante : ils sont ignores.
+- L'ancien survol par `EventSystem.RaycastAll` dans `MenuController.Update` est
+  supprime (il ne couvrait que les boutons a cadre et allouait a chaque frame).
+- Comptage au chargement : menu `survols=22`, OPTIONS `11`, BOUTIQUE `13`.
+- Le survol est traite par `AppButtonHover` (voir la section suivante).
 #### Badge de gain des cartes de mode
 
 - La capture retail montre, en haut a droite de chaque carte, une banniere

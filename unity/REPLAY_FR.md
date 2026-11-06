@@ -79,12 +79,30 @@ deserialiser les dictionnaires.
 - Carte : texture `width x height` (542 x 540) generee depuis le RLE. La
   grille brute est indexee `col = X`, `row = Z` ; la ligne 0 est le **Z
   minimum**. `BuildMapTexture` l'ecrit en haut de la texture
-  (`pixelRow = height - 1 - row`).
-- `WorldToMap` inverse donc **uniquement Y** :
-  `x = nx * size`, `y = (1 - nz) * size`. L'ancien rendu inversait aussi X
-  (rotation 180 degres) : le trou central du terrain etait alors du mauvais
-  cote. Validation visuelle build #23 : QG local (bleu) en bas a droite, QG
-  ennemi (rouge) en haut a gauche, conformement a l'identite X/Z brute.
+  (`pixelRow = height - 1 - row`) et **inverse les colonnes**
+  (`pixelCol = width - 1 - col`).
+- Repere d'affichage **prouve le 2026-11-06** : `u = 1 - nx`, `v = nz`
+  (v mesure depuis le haut), soit `x = (1 - nx) * size`,
+  `y = (1 - nz) * size` en coordonnees UI. La base de l'equipe locale est donc
+  **en bas a gauche** et celle de l'ennemi **en haut a droite**.
+- Preuves : le sprite retail `Assets/Texture2D/RGame1v1_Minimap_BG.png`
+  (`MapMeta.MinimapBGImage`) et notre grille decrivent la meme ile ; leurs six
+  trous coincident sous **un seul miroir d'axe** (IoU 0,978) et non sous
+  l'identite (0,486) ni la rotation 180 (0,486). La capture retail
+  `concept_&_correction/ba_replay_01.png` tranche entre les deux candidats
+  restants (opposes de 180 degres, la carte etant point-symetrique) : le
+  joueur y est a sa base avec le rectangle de camera en bas a gauche du
+  minimap. `RGame1v1_MetaData.asset` confirme en placant les 10 unites
+  initiales sur des cellules praticables (10/10 ; les deux autres hypotheses
+  en placent 8 dans le vide).
+- Perspective par alliance : `MapMeta._flippedPerspectiveAlliances` vaut `[1]`
+  sur `RGame1v1` (camera et UI retournees a 180 degres pour l'alliance 1).
+  `ReplayUtil.FlippedPerspective` applique la meme rotation quand
+  `localTeam == 1`, comme le client retail.
+- L'ancien rendu (`x = nx`, `y = (1 - nz)`) etait le **miroir** de ce repere :
+  le QG local apparaissait en bas a droite. Les fichiers
+  `BattleAces_mask_*.png` du 31/10 ne peuvent pas servir de reference : leur
+  carte est dessinee avec Y inverse et seuls les marqueurs variaient.
 - Monde centre en `(0,0)`, bornes x `[-271, 271]`, z `[-270, 270]`
   (`cellSize = 0.5`, `542 x 540` cellules).
 - Unites : disques et anneaux proceduraux aux couleurs d'equipe, icone via

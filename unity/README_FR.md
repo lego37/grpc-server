@@ -92,8 +92,9 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   **navigateur de replays** : liste des 99 replays exportes, apercu anime,
   decks, statistiques, `VOIR EN SOLO`, multi grise hors ligne. Voir
   `REPLAY_FR.md`.
-- Carte alignee en **Y uniquement** : QG local (bleu) en bas a droite, QG
-  ennemi (rouge) en haut a gauche ; le trou central n'est plus retourne.
+- Carte alignee en **miroir X** : QG local (bleu) en bas a gauche, QG ennemi
+  (rouge) en haut a droite, comme le sprite retail. Preuves et details dans
+  `REPLAY_FR.md` (§ « Rendu »).
 - Fond du menu retail restaure (grille, halo, vignette, aplat bleu nuit) avec
   des alphas fixes apres `NormalizeMaterials`. Voir `UI_REELLE_FR.md`.
 - Boutons du menu alignes sur le retail : les cadres cyan des entrees
@@ -101,17 +102,21 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   retablis par `StyleRetailFrames`; `REPLAY`, `RETOUR` et la barre d'action du
   navigateur de replays utilisent les vrais sprites `UI-commonButton_*` via
   `AppButtonSkin`; les cartes de mode affichent le badge de gain retail
-  (banniere, insigne, `1500`). Voir `UI_REELLE_FR.md`.
+  (banniere, insigne, `1500`). Le **survol est retabli sur tous les boutons**
+  (`AppButtonHover` : variante `Hover`/`Pressed` des fonds
+  `UI-commonButton_*`, eclaircissement du cadre et trait d'accent pour les
+  boutons a `Borders`). Voir `UI_REELLE_FR.md`.
 - Polices : secours dynamique complet (TTF/OTF) en tete de chaine pour
   JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
-- Player **build #26** valide : 13 ecrans, 16 locales, navigateur et lecture
-  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 871 090` octets
-  (`BattleAces_Data/globalgamemanagers` du 06/11/2026 00:42). Boutons habilles
-  retail, badge de gain des cartes retabli. Captures
-  `E:\BattleAces_verify6_menu.png`, `_verify6_browser.png`, `_verify6_solo.png`
-  (`ClickDebug` -> `HIT` sur `ActionBar/SoloButton`). Build #25 (taille
-  `7 635 600 574`) reste la reference precedente : captures
-  `E:\BattleAces_verify5_*.png`.
+- Player **build #27** valide : 13 ecrans, 16 locales, navigateur et lecture
+  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 873 298` octets
+  (`BattleAces_Data/globalgamemanagers` du 06/11/2026). Carte **retournee dans
+  le bon sens** (miroir X : base locale en bas a gauche, ennemie en haut a
+  droite), survol retabli sur **tous** les boutons, badge de gain des cartes.
+  Captures `E:\BattleAces_verify7_menu.png`, `_verify7_browser.png`,
+  `_verify7_solo.png` (`ClickDebug` -> `HIT` sur `ActionBar/SoloButton`).
+  Build #26 (`7 635 871 090`) et #25 (`7 635 600 574`) restent les references
+  precedentes (`E:\BattleAces_verify6_*.png`, `_verify5_*.png`).
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,

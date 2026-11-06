@@ -200,6 +200,42 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 - Carte (miroir X), survol de tous les boutons (session 8)
+- Retour utilisateur : la carte du replay est retournee et le survol ne marche
+  que sur les boutons re-habilles.
+- **Carte** : le bon repere est un **miroir de X**, pas l'identite ni une
+  rotation de 180 degres. Preuves : (1) les six trous du sprite retail
+  `Assets/Texture2D/RGame1v1_Minimap_BG.png` (`MapMeta.MinimapBGImage`)
+  coincident avec la grille `PathfindTexture` sous un seul miroir d'axe
+  (IoU 0,978 contre 0,486 pour les deux autres hypotheses) ; (2) la capture
+  retail `concept_&_correction/ba_replay_01.png` montre le joueur a sa base
+  avec le rectangle de camera en bas a gauche du minimap ; (3)
+  `RGame1v1_MetaData.asset` place les 10 unites initiales sur des cellules
+  praticables avec ce miroir, et 8 dans le vide avec les deux autres.
+  `WorldToMap` passe a `u = 1 - nx`, `v = nz` ; `BuildMapTexture` inverse les
+  colonnes. La perspective 180 degres de l'alliance 1
+  (`_flippedPerspectiveAlliances = [1]`) est appliquee par
+  `ReplayUtil.FlippedPerspective` quand `localTeam == 1`.
+- **Piege documente** : les quatre `BattleAces_mask_*.png` du 31/10 ne sont pas
+  une reference d'orientation (carte dessinee avec Y inverse, seuls les
+  marqueurs variaient). La carte etant point-symetrique (art : IoU 0,989 avec
+  sa rotation 180), la forme ne distingue pas deux reperes opposes de 180
+  degres : seul le placement des marqueurs change, et c'est ce qui a induit la
+  conclusion erronee de la session 6.
+- **Survol** : `AppButtonHover` (nouveau) pose sur chaque `Selectable` :
+  variante `Hover`/`Pressed` des fonds `UI-commonButton_*`, cadre eclairci et
+  trait d'accent pour les `Borders`, teinte du fond translucide des entrees de
+  menu. Comptage : menu 22, OPTIONS 11, BOUTIQUE 13. L'ancien raycast par
+  frame dans `MenuController.Update` est supprime.
+- Build #27 (7 635 873 298 octets) verifie : menu, navigateur (carte miroir),
+  lecture solo, `HIT` sur `VOIR EN SOLO`. Captures `_verify7_*`.
+- FrontEmu (a suivre) : le badge de rang vient du serveur
+  (`MatchmakingRating.league` / `AccountData.ratings`) ; FrontEmu sert une
+  ligue fixe (`--league`, defaut IRON) sans la deduire de la note, d'ou le
+  badge par defaut du client retail. Voir la session suivante.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
