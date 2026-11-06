@@ -23,6 +23,11 @@ les points **non résolus**, avec la raison exacte.
 | **Corps réel des exports `Sim*`** | wrapper → lambda → corps | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |
 | **Arguments CLI replay** | `--ReplayFiles` etc., casse exacte | littéraux metadata 13952/13954/13955/13951 + `ParseAliases` case-sensitive |
 | **Badges de gain des cartes de mode** | `RatingRankContainer` activé, bannière opaque, valeur `1500` ; insigne importé depuis le PNG brut (`BuildApp.ImportRetailBadgeIcon`) car la copie d'atlas est en `0x0` | `unity/UI_REELLE_FR.md` § « Badge de gain » |
+| **Format de sauvegarde du deck** | JSON `{SelectedDeck, Decks}` en chaîne dans `[account] decks` du TOML ; `LocalDeckStorage.Load/Save` = `VariableRegister` + `JsonUtility` | `deck_unite/04` ; TOML réel |
+| **Layout du deck** | 8 unités + 4 capacités, `GlobalConfig.DeckConfiguration` (8 `DeckSlotFlags`) ; `_id:0` = absence | `deck_unite/03` |
+| **Aperçu 3D du deck** | 8 `3DUnit` layer 5, `z=-100`, caméra UI `m_CullingMask=32`, `UIRender3DUnitConfig` | `deck_unite/08` |
+| **Scène d'aperçu plein écran** | Hangar = `RGameMenuScene`, `UnitPreviewScene`, `Render Camera` (layer 10) → `UnitPreviewRT` 10242 | `deck_unite/09` ; UnityPy |
+| **Chargement d'une unité 3D** | `AssetMemoryExtension.LoadUnitAsset` → `UnitPoolManager.UIPresentationTake` → `Unit` | `deck_unite/10` |
 
 ---
 
@@ -88,7 +93,22 @@ Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/1
 
 ---
 
-## 4. Règle d'ajout
+## 4. Deck d'unité — points PARTIAL / inférés
+
+Aucun `BLOCKER`. Le deck est entièrement documenté (`../deck_unite/`) ; les
+points ci-dessous sont des **détails numériques ou des replis** non prouvés.
+
+| Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
+|---|---|---|---|
+| Formule FOV exacte de `UnitPreviewScene.CalculateViewParams` | **PARTIAL** | entrées (bounds, `PreviewFOVOffset`, `_3dUIFOVOffset`) et sorties (`fov`, `lookAt`) prouvées ; l'expression exacte n'est pas entièrement décodée | `deck_unite/09` §2.2 et `13` §4 |
+| Repli exact du deck vide (`ClientDeckSelector.GetSelectedDeck`) | **inféré** | séquence `IsEmpty` → `CopyFromDeck` → `Save` prouvée par IL ; le choix du premade n'est pas prouvé | `deck_unite/04` §3.2 |
+| Valeurs slot par slot de `GlobalConfig.DeckConfiguration` | **PARTIAL** | le contrat (8 `DeckSlotFlags`) est prouvé ; les valeurs de l'asset n'ont pas été extraites slot par slot | `deck_unite/03` §2.1, `05` |
+| Format du code hex de partage (`Deck.ToHexString`) | **PARTIAL** | les méthodes existent ; le format binaire n'est pas documenté | `deck_unite/04` §6.4 |
+| `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | **PARTIAL** | clé de demandeur prouvée ; sémantique complète non nécessaire (un seul aperçu actif) | `deck_unite/09` §5 |
+
+---
+
+## 5. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
 2. Statut obligatoire : `résolu` / `BLOCKER` / `PARTIAL` (pas « limite »).

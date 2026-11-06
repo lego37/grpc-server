@@ -168,3 +168,31 @@ Comportement méthode par méthode : [`RGame/fonctions/README.md`](../RGame/fonc
 | `07_replay.md` | `Replay`, smoke tests | **complet** |
 | `08_donnees_et_progression.md` | `StaticGameData`, tables | **complet** |
 | `09_plateforme.md` | Steam, audio, télémétrie | **complet** |
+
+---
+
+## 10. Deck d'unité (14 fiches)
+
+Index : [`deck_unite/README.md`](../deck_unite/README.md). Couvre le deck de bout
+en bout (modèle, persistance, écrans, sélection, 3D UI, scène Hangar, chargement
+des unités 3D).
+
+| Sujet | Fiche | État | Template |
+|---|---|---|---|
+| Sources et preuves | [`deck_unite/00`](../deck_unite/00_sources_et_preuves.md) | complet | C F D E X T R |
+| Cartographie de la stack | [`.../01_cartographie_stack.md`](../deck_unite/01_cartographie_stack.md) | complet | C F D E X |
+| Flux d'exécution S0–S12 | [`.../02_flux_execution.md`](../deck_unite/02_flux_execution.md) | complet | F D E T |
+| Modèle de données (`Deck`, flags) | [`.../03_modele_de_donnees.md`](../deck_unite/03_modele_de_donnees.md) | complet | C F D X T R |
+| Persistance (`LocalDeckStorage`, TOML, compte) | [`.../04_persistance_et_comptes.md`](../deck_unite/04_persistance_et_comptes.md) | complet | C F D E X T R |
+| Sélection / validation des unités | [`.../05_selection_et_validation.md`](../deck_unite/05_selection_et_validation.md) | complet | C F D X T R |
+| Écran de deck (`EditDeckScreen`) | [`.../06_ui_edit_deck.md`](../deck_unite/06_ui_edit_deck.md) | complet | C F D E X T R |
+| Écran de sélection (`SelectDeckUnitScreen`) | [`.../07_ui_selection_unite.md`](../deck_unite/07_ui_selection_unite.md) | complet | C F D E X T R |
+| Aperçu 3D dans l'UI (`3DUnit`, layer 5) | [`.../08_apercu_3d_dans_ui.md`](../deck_unite/08_apercu_3d_dans_ui.md) | complet | C F D E X T R |
+| Scène Hangar + `UnitPreviewRT` | [`.../09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) | complet | C F D E X T R |
+| Chargement des unités 3D | [`.../10_chargement_unites_3d.md`](../deck_unite/10_chargement_unites_3d.md) | complet | C F D E X T R |
+| Points d'entrée / extensions | [`.../11_points_entree_et_extensions.md`](../deck_unite/11_points_entree_et_extensions.md) | complet | E X |
+| Recettes | [`.../12_recettes.md`](../deck_unite/12_recettes.md) | complet | R |
+| Pièges et limites | [`.../13_pieges_et_limites.md`](../deck_unite/13_pieges_et_limites.md) | complet | X |
+| Vérifications | [`.../14_verifications.md`](../deck_unite/14_verifications.md) | complet | R |
+
+Points PARTIAL/inférés associés : [`04_points_ouverts.md`](04_points_ouverts.md) §4.

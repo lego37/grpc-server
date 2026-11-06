@@ -8,6 +8,12 @@ propriétés, cibles, comptages et classes vérifiés dans l'export 2026. Les
 dialogues secondaires (achat, ouverture de loot box, saisons, post-partie)
 sont traités dans [15_dialogues_secondaires.md](15_dialogues_secondaires.md).
 
+> **Deck d'unité** : cette fiche couvre les **liaisons Bindy**. Le **runtime**
+> du deck (modèle `Deck`, persistance TOML, `EditDeckVM`, `SelectDeckUnitVM`,
+> aperçu 3D dans l'UI, scène Hangar + `UnitPreviewRT`, chargement des unités
+> 3D et recettes) est documenté dans
+> [`../deck_unite/README.md`](../deck_unite/README.md).
+
 ## 1. Périmètre
 
 Cette fiche prolonge [06_viewmodels_bindy.md](06_viewmodels_bindy.md), qui
@@ -462,6 +468,8 @@ Attendu : `68`, `17`, `57`.
 - [05_runtime.md](05_runtime.md) — pooling et cycle de vie des écrans.
 - [07_donnees_et_localisation.md](07_donnees_et_localisation.md) — adresses
   Addressables et localisation.
+- [`../deck_unite/README.md`](../deck_unite/README.md) — deck d'unité :
+  modèle, persistance, `EditDeckVM`/`SelectDeckUnitVM`, 3D UI et scène Hangar.
 - `serveur/analysis/_bind_editdeck_full.json`,
   `_bind_shop_full.json`, `_bind_battlepass_full.json` — dumps complets.
 - `serveur/analysis/unity_bindy_dump.py` — producteur des dumps.

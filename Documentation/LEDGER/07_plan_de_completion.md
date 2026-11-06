@@ -38,6 +38,22 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | Bits `CollisionFilter` | **COMPLETED** | bits utilisés prouvés ; pas d'enum. |
 | Pliage `OperatorMode` / `_Post` | **COMPLETED (authoring)** | `_Post` sans effet retail (1 entrée) ; l'ordre gauche→droite est une convention d'authoring ; les mouvements (steering, pas impulsion) sont désormais décrits dans `fonctions/`. |
 
+## 2b. Deck d'unité (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| D1 | Modèle du deck (8 unités + 4 capacités, flags) | **COMPLETED** | [`../deck_unite/03_modele_de_donnees.md`](../deck_unite/03_modele_de_donnees.md) |
+| D2 | Persistance (TOML `[account] decks`, `LocalDeckStorage`) | **COMPLETED** | [`../deck_unite/04_persistance_et_comptes.md`](../deck_unite/04_persistance_et_comptes.md) + TOML réel |
+| D3 | Sélection / validation des unités | **COMPLETED** | [`../deck_unite/05_selection_et_validation.md`](../deck_unite/05_selection_et_validation.md) |
+| D4 | Écran de deck et écran de sélection | **COMPLETED** | [`../deck_unite/06`](../deck_unite/06_ui_edit_deck.md), [`../deck_unite/07`](../deck_unite/07_ui_selection_unite.md) |
+| D5 | Aperçu 3D dans l'UI (`3DUnit`, layer 5, caméra UI) | **COMPLETED** | [`../deck_unite/08_apercu_3d_dans_ui.md`](../deck_unite/08_apercu_3d_dans_ui.md) |
+| D6 | Scène Hangar + `UnitPreviewRT` | **COMPLETED** | [`../deck_unite/09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) + UnityPy |
+| D7 | Chargement des unités 3D (Addressables + pools) | **COMPLETED** | [`../deck_unite/10_chargement_unites_3d.md`](../deck_unite/10_chargement_unites_3d.md) |
+| D8 | Recettes et pièges | **COMPLETED** | [`../deck_unite/12`](../deck_unite/12_recettes.md), [`../deck_unite/13`](../deck_unite/13_pieges_et_limites.md) |
+| D9 | Formule FOV exacte (`CalculateViewParams`) | **PARTIAL** | [`04_points_ouverts.md`](04_points_ouverts.md) §4 |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

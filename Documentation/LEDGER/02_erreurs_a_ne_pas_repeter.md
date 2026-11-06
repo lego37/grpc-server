@@ -93,7 +93,26 @@ domaine ; ici on garde ce qui coûte cher.
 | Reconstruction prise pour preuve | c'est du code Unity 6 | marquer `reconstruction` |
 | Options CLI « inertes » | affirmation périmée | elles sont lues par le code retail |
 
-## G. Règle finale
+## G. Deck d'unité (menus deck, 3D UI, Hangar)
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| Chercher un `ScriptableObject` de deck | le deck est une classe sérialisée en JSON | lire `[account] decks` du TOML (`LocalDeckStorage`) |
+| Chercher un fichier `decks.json` | il n'existe pas | tout est dans `gameconfig-localuser.toml` |
+| Deck écrasé/figé après modification | `SelectedDeck` remplacé par une nouvelle instance | `ClientDeckSelector.SetDeck` fait `CopyFromDeck` + `DeckChanged` |
+| 8 flags de slot codés en dur | ils viennent de l'asset | `GlobalConfigDefinition._deckConfiguration` (8 `DeckSlotFlags`) |
+| `UnitDefinition` pris pour `EntityConfig` | rôles distincts | `UnitDefinition` = prefab/flags/visuel ; `EntityConfig` = stats/abilities |
+| Unité 3D invisible dans le slot | layer/z faux | `3DUnit` layer 5, `z=-100` (canvas à 100), caméra UI `m_CullingMask=32` |
+| Unités invisibles car config Hangar | mauvaise config | deck = `UIRender3DUnitConfig` (layer 5) ; Hangar = `PreviewRender3DUnitConfig` (layer 10) |
+| `_renderConfig` introuvable sur le composant | non sérialisé | vient de `ClientGlobalConfigDefinition.UIRender3DUnitConfig` |
+| Prefab d'unité chargé mais sans VFX/matériaux | prefab instancié directement | passer par `AssetMemoryExtension.LoadUnitAsset` puis `UnitPoolManager.UIPresentationTake` |
+| Pool cassé/vide | `UIPresentationTake` avant chargement | `LoadUnitAsset` **puis** `CheckDone` **puis** `UIPresentationTake` |
+| `UnitPreviewRT` « absent » | pas dans l'export AssetRipper | il est dans `8779b549...bundle` (UnityPy), GUID export `86f2a700...` ≠ catalogue `39e9649b...` |
+| Cockpit attendu | scène absente du build | `World*` retombe sur `UIMenuCanvas` |
+| `IDeckStorage`/`RemoteDeckStorage` utilisés | stubs vides | `LocalDeckStorage` (local) / `AccountService` (distant) |
+| Drag & drop d'unité qui ne fait rien | non implémenté | passer par `SelectDeckUnitScreen` (`Equip`/`Swap`) |
+
+## H. Règle finale
 
 Si une erreur **non listée** est rencontrée : l'ajouter ici **avant** de
 continuer, avec le symptôme exact et la commande qui l'a révélée.

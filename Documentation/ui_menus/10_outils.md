@@ -62,7 +62,7 @@ Les scripts d'UI de cette campagne sont tous dans `serveur/analysis/` :
 | `_ui_showuiobject_refs.py` | qui ouvre quel `UIPrefabType` (`_prefabKey`) | oui |
 | `_il2cpp_type_refs.py` | quelles méthodes référencent un `TypeInfo` (déclencheur code-only) | oui, si `il2cpp.json` est présent |
 | `_ui_rendertextures.py` | RenderTexture des bundles (taille, format, mips, sRGB) | oui |
-| `_check_ui_links.py` | liens relatifs de `Documentation/ui_menus/` | oui |
+| `_check_ui_links.py` | liens relatifs de `Documentation/ui_menus/` et `Documentation/deck_unite/` (`--root`) | oui |
 
 ## 3. Lancer et prouver
 
@@ -279,11 +279,13 @@ Pour retrouver un ancien libellé, partir de la valeur, pas de l'ID.
 
 ```powershell
 python serveur\analysis\_check_ui_links.py
+python serveur\analysis\_check_ui_links.py --root ui_menus deck_unite
 ```
 
-Le script parcourt **récursivement** `work/Documentation/ui_menus/` (donc
-aussi `shaders/` et `services/`), ignore les liens externes et les ancres, et
-signale toute cible relative absente. Attendu : `checked N`, `broken 0`.
+Le script parcourt **récursivement** les dossiers passés à `--root` (par défaut
+`ui_menus` **et** `deck_unite`, donc aussi `shaders/`, `services/`, `fonctions/`),
+ignore les liens externes et les ancres, et signale toute cible relative
+absente. Attendu : `checked N`, `broken 0`.
 
 ### 4.9 Lister et extraire les atlas
 

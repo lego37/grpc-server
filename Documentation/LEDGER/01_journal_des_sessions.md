@@ -290,6 +290,29 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Deck d'unité : pile complète (session 10)
+- Création de `Documentation/deck_unite/` (README + 14 fiches) : modèle `Deck`,
+  `DeckConfiguration`/`DeckSlotFlags`, persistance `gameconfig-localuser.toml`,
+  `ClientDeckSelector`, `EditDeckVM`/`DeckVM`/`UnitDeckSlotVM`,
+  `SelectDeckUnitVM`, aperçu 3D dans l'UI (`3DUnit` layer 5, caméra UI mask 32),
+  scène Hangar (`RGameMenuScene`) + `UnitPreviewRT`, `AssetMemoryExtension.LoadUnitAsset`
+  + `UnitPoolManager`, recettes et pièges.
+- Preuves : `DiffableCs`, export `ripped_2026_2_0_0`, désassemblage natif
+  (`_dis_deck*.txt`, `_dis_u3d*.txt`, `_dis_loadunit.txt`, `_dis_unitpool.txt`…),
+  UnityPy (`UnitPreviewRT` dans `8779b5...bundle`), TOML réel du joueur.
+- Prouvé : deck = 8 unités + 4 capacités ; `[account] decks = "<json>"` ;
+  `SetDeck` = `CopyFromDeck` + `DeckChanged` (jamais de remplacement) ;
+  8 `3DUnit` layer 5 à `z=-100` rendus par la `UI Camera` (`m_CullingMask=32`) ;
+  `UIRender3DUnitConfig` (layer 5) vs `PreviewRender3DUnitConfig` (layer 10).
+- `_check_ui_links.py` généralisé (`--root`, défaut `ui_menus` + `deck_unite`) ;
+  un lien préexistant corrigé (`shaders/README.md` → `../../../unity/SHADERS_FR.md`).
+  Vérification : 513 liens, 0 cassé.
+- Reste ouvert (PARTIAL/inféré) : formule FOV exacte de
+  `UnitPreviewScene.CalculateViewParams` ; repli exact du deck vide ; valeurs
+  slot par slot de `GlobalConfig.DeckConfiguration` ; format hex de partage.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

@@ -1,0 +1,157 @@
+# 13 — Pièges, erreurs et limites
+
+**Rôle** : garder la trace de ce qui casse, de ce qui a été essayé sans succès, et de ce qui reste non prouvé. À lire avant de « corriger » une valeur.
+
+---
+
+## 1. Les dix erreurs qui coûtent le plus de temps
+
+1. **Croire que le deck est un `ScriptableObject`.** C'est une classe sérialisée en JSON dans `[account] decks` du TOML.
+2. **Chercher un fichier `decks.json`.** Il n'existe pas.
+3. **Remplacer `SelectedDeck` par une nouvelle instance.** Utiliser `CopyFromDeck` ; sinon les ViewModels gardent l'ancienne.
+4. **Coder les 8 flags de slot en dur.** Ils viennent de `GlobalConfig.DeckConfiguration`.
+5. **Confondre `UnitDefinition` et `EntityConfig`.** Le premier porte le prefab/les flags, le second les stats.
+6. **Instancier `UnitDefinition.PrefabAsset` directement.** Les sous-meshes/VFX/matériaux ne sont pas chargés.
+7. **Appeler `UIPresentationTake` avant `LoadUnitAsset`.** Le pool n'a pas de prefab.
+8. **Mettre les `3DUnit` sur le mauvais layer.** Layer 5, rendu par la caméra UI (mask 32).
+9. **Utiliser `PreviewRender3DUnitConfig` dans le deck.** Le deck utilise `UIRender3DUnitConfig` (layer 5).
+10. **Croire que `UnitPreviewRT` est absent.** Il est dans `8779b5…bundle`.
+
+---
+
+## 2. Pièges par domaine
+
+### 2.1 Données
+
+| Piège | Réalité |
+|---|---|
+| `_id: 0` est une unité | absence |
+| le deck a une taille variable | 8 + 4 |
+| `DeckConfiguration` est dans le code | asset `GlobalConfigDefinition._deckConfiguration` |
+| `UnitType` contient le prefab | `UnitDefinition.PrefabAsset` |
+| `UnitTable` suffit pour le 3D | il faut `UnitDefinition` + prefab + catalogue |
+| `EntitlementKey` est optionnel | il conditionne l'affichage |
+
+### 2.2 Persistance
+
+| Piège | Réalité |
+|---|---|
+| sauvegarder dans un fichier dédié | `VariableRegister` → `[account] decks` |
+| éditer le TOML à la main | échappement JSON fragile |
+| utiliser `_accountService.SaveDecks` pour le local | local = `LocalDeckStorage` |
+| confondre JSON et protobuf | structures différentes |
+| oublier `LocalDeckStorage.Save` après `SetDeck` | perte au redémarrage |
+| compter sur `RemoteDeckStorage` | classe vide |
+
+### 2.3 UI
+
+| Piège | Réalité |
+|---|---|
+| `DeckVM` crée les slots | ils sont sérialisés dans le prefab |
+| `EditDeckVM.RefreshViewModel` fait quelque chose | il est vide |
+| les unités se déplacent par drag | non ; passer par `SelectDeckUnitScreen` |
+| `ValidateDeckVM` suffit pour lancer | il faut aussi `GameActivityVM` |
+| les filtres changent la validité | non, seulement l'affichage |
+| `EquipState` = `EquipErrorState` | deux enums |
+
+### 2.4 3D dans l'UI
+
+| Piège | Réalité |
+|---|---|
+| layer UI par défaut | layer 5 dédié |
+| `z = 0` | `z = -100` pour compenser le canvas à 100 |
+| `_renderConfig` sérialisé | vient de `ClientGlobalConfig.UIRender3DUnitConfig` |
+| rendre sans `LoadUnitAsset` | prefab absent |
+| `ShowUnit` immédiat | `ShowUnitAtEndOfFrame` |
+| oublier `CleanupUnit` | fuite de pool |
+
+### 2.5 Hangar
+
+| Piège | Réalité |
+|---|---|
+| charger la scène à chaque preview | `_unitPreviewScene` réutilisé |
+| oublier `InjectAndCreate` | scène non initialisée |
+| mask caméra ≠ layer | 1024 = layer 10 |
+| oublier `CheckDone` | rendu trop tôt |
+| confondre GUID export/catalogue de la RT | `86f2a700…` vs `39e9649b…` |
+| compter sur le cockpit | scène absente |
+
+### 2.6 Chargement
+
+| Piège | Réalité |
+|---|---|
+| instancier le prefab directement | sous-meshes/événements absents |
+| ignorer `UnitLoadedResultCache` | rechargements |
+| libérer sans `Release` | fuite |
+| lire `2fa2…` en masse | `access violation` |
+| supposer que `PrefabAsset` est exporté | AssetReference catalogue |
+| confondre `Unit` (présentation) et `UnitType` (table) | types différents |
+
+---
+
+## 3. Approches qui n'ont pas fonctionné
+
+| Approche | Résultat | Remplacement |
+|---|---|---|
+| chercher `UnitPreviewRT` dans l'export | absent | UnityPy `8779b5…bundle` |
+| chercher un `.renderTexture` | absent | catalogue + UnityPy |
+| utiliser `PreviewRender3DUnitConfig` pour le deck | unités invisibles | `UIRender3DUnitConfig` |
+| mettre `3DUnit` sur le layer UI standard | invisibles | layer 5 + mask 32 |
+| instancier `PrefabAsset` sans `LoadUnitAsset` | pas de sous-meshes | pipeline Addressables |
+| croire `RemoteDeckStorage` | classe vide | `AccountService` |
+| lire `IDeckStorage` | stub | `LocalDeckStorage` |
+| lire les 95 555 MonoBehaviours du bundle `2fa2…` | crash | cibler `RenderTexture`/`PathID` |
+| éditer le TOML à la main | corruption | passer par `VariableRegister` |
+
+---
+
+## 4. Limites connues
+
+| # | Limite | Impact | Contournement |
+|---:|---|---|---|
+| 1 | le repli exact du deck quand `SelectedDeck` est vide est inféré | premier lancement | utiliser un premade explicite |
+| 2 | le format hex `Deck.ToHexString` n'est pas documenté | partage de deck | format versionné maison |
+| 3 | les valeurs de `GlobalConfig.DeckConfiguration` ne sont pas extraites slot par slot | layout exact | lire l'asset |
+| 4 | `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | multi-preview | un seul aperçu actif |
+| 5 | la formule exacte de `CalculateViewParams` (FOV) n'est pas entièrement décodée | cadrage | ajuster `PreviewFOVOffset`/`_3dUIFOVOffset` |
+| 6 | `_cockpitSceneAsset` pointe une scène absente | `World*` | repli `UIMenuCanvas` |
+| 7 | `PlayMainScreen` hérité | aucun | ne pas l'utiliser |
+| 8 | le format exact des `UIEventConfigList` dépend du prefab | audio/événements | les relire |
+| 9 | certaines propriétés de matériaux hologramme sont des GUID sans nom | rendu | retrouver les matériaux |
+| 10 | le rendu exact des sous-meshes dépend des `UnitStateEvent` | VFX | charger via `LoadUnitAsset` |
+
+---
+
+## 5. Ne pas refaire
+
+- Ne pas relancer les sondes Frida d'UI (crash).
+- Ne pas lire le bundle `2fa2…` en masse.
+- Ne pas modifier les builds ni `prompt_en_cours.txt`.
+- Ne pas supprimer les `_tmp_*` archivés sans manifeste.
+- Ne pas conclure qu'un asset est absent parce qu'il n'est pas dans l'export : vérifier les bundles.
+
+---
+
+## 6. Signaux d'alarme dans un portage
+
+| Symptôme | Cause probable |
+|---|---|
+| `Deck` vide au démarrage | `LocalDeckStorage.Load` non appelé ou JSON invalide |
+| slots remplis mais bouton inactif | `ValidateDeckVM` / `GameActivityVM` |
+| unité dans le slot mais pas de 3D | `LoadUnitAsset` non terminé |
+| unité 3D invisible | layer/mask/z |
+| unité 3D noire | matériaux non restaurés / `CleanupUnit` |
+| aperçu Hangar vide | scène non chargée / `RenderUnit` non appelé |
+| `RawImage` blanc | RT non assignée |
+| deck non sauvegardé | `SetDeck` non appelé |
+| deck écrasé au redémarrage | mauvaise clé TOML |
+| doublons | `ClearDuplicatesForUnitSlot` absent |
+
+---
+
+## 7. Voir aussi
+
+- Sources : [00_sources_et_preuves.md](00_sources_et_preuves.md)
+- Vérifications : [14_verifications.md](14_verifications.md)
+- Pièges généraux UI : [`../ui_menus/09_echecs_et_pieges.md`](../ui_menus/09_echecs_et_pieges.md)
+- Pièges shaders : [`../ui_menus/shaders/12_pieges_et_limites.md`](../ui_menus/shaders/12_pieges_et_limites.md)

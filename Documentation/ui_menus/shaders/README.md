@@ -121,7 +121,7 @@ Dernière mise à jour : 2026-11-01.
 Les corps HLSL sont reconstruits **dans les `.shader` exportés** (le bloc
 `Properties` d'origine est conservé, donc les 26 matériaux `UI_AddColor_*`
 gardent leurs valeurs et leurs mots-clés). État d'avancement, pièges de
-compilation et écarts constatés : [`work/unity/SHADERS_FR.md`](../../unity/SHADERS_FR.md).
+compilation et écarts constatés : [`work/unity/SHADERS_FR.md`](../../../unity/SHADERS_FR.md).
 
 | Shader | État |
 |---|---|

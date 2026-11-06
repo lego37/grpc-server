@@ -22,6 +22,7 @@
 | Comprendre les shaders, les matériaux et les transitions | [shaders/README.md](shaders/README.md) |
 | Refaire un service (bootstrap, tables, pools, canvas, notifications) | [services/README.md](services/README.md) |
 | Comprendre les écrans deck, boutique et battlepass | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) |
+| **Le deck d'unité en détail** (modèle, persistance, écrans, sélection, 3D, Hangar, recettes) | [../deck_unite/README.md](../deck_unite/README.md) |
 | Comprendre les dialogues d'achat, loot box, saison et post-partie | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
 | Addressables, localisation, polices/sprites, données | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
 | Comprendre les atlas et découper les sprites | [13_atlas_et_sprites.md](13_atlas_et_sprites.md) |
@@ -60,6 +61,12 @@
 | [`shaders/`](shaders/README.md) | shaders, matériaux, composition HDRP, animations et transitions (12 fiches) | Complet |
 | [`services/`](services/README.md) | services UI : bootstrap, tables, Addressables, localisation, catalogue, pools, cycle de vie, navigation, flow graph, popups, connexion, canvas, notifications (README + 13 fiches) | Complet |
 | [`fonctions/`](fonctions/README.md) | comportement méthode par méthode : pools/prefabs, lifecycle/navigation, popups/login (3 fiches, désassemblage annoté) | Complet |
+
+### Dossier associé
+
+| Dossier | Rôle | État |
+|---|---|---|
+| [`../deck_unite/`](../deck_unite/README.md) | **deck d'unité** : modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, aperçu 3D dans l'UI, scène Hangar + `UnitPreviewRT`, chargement des unités 3D, recettes (14 fiches) | Complet |
 
 ---
 

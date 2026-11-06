@@ -28,6 +28,7 @@ Repository for the gRPC Server project
 ### Menus et UI retail
 
 - [Index des menus retail — 15 fiches](Documentation/ui_menus/README.md)
+- [Deck d'unité — modèle, persistance, écrans, 3D et scène Hangar](Documentation/deck_unite/README.md)
 - [Shaders, matériaux et transitions](Documentation/ui_menus/shaders/README.md)
 - [Services UI (bootstrap, pools, canvas, notifications)](Documentation/ui_menus/services/README.md)
 - [Boot et chaîne d'affichage](Documentation/ui_menus/02_boot.md)

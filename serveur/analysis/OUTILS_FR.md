@@ -338,7 +338,7 @@ ou utiliser `Out-File -Encoding utf8`.
 | `loc_export.py` | exporte une, plusieurs ou les 29 collections en JSON (`--list-tables`, `--table`, `--out`) |
 | `_loc_audit.py` | audite IDs, clés, orphelines et valeurs vides par table et par locale |
 | `_loc_orphans.py` | classe les orphelines `en-US` en doublons d'une valeur courante et en obsolètes |
-| `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` (récursif) |
+| `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` et `work/Documentation/deck_unite/` (récursif, `--root`) |
 | `_ui_shader_inventory.py` | shaders UI : propriétés, mots-clés, passes, valeurs de matériaux |
 | `_ui_shader_disasm.py` | passe → blob → DXBC → `.asm` annoté (`_ui_shader_asm_annotated/`, 392 fichiers) |
 | `_ui_ssu_param_blobs.py` | layouts de constant buffers SSU par variante de mots-clés |
