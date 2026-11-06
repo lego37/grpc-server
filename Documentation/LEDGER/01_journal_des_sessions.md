@@ -266,6 +266,27 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   assets).
 - Build #28 (7 635 893 810 octets) verifie : menu, navigateur, lecture solo,
   `HIT` sur `VOIR EN SOLO`. Captures `_verify8_*`.
+- **Interactions** : les ViewModels retail ne tournent pas, donc chaque bouton
+  d'ecran est recable. Nouveau `MenuController.ShowDialog` : un prefab de
+  dialogue retail est instancie **au-dessus** de l'ecran courant (il ne le
+  remplace pas), habille par `PrepareScreen`, avec les libelles des tables du
+  jeu ; `Echap` ferme. Cinq dialogues au catalogue (`Common_SimpleDialog`,
+  `Shop_OpenLootBoxDialog`, `Shop_RewardSummaryDialog`, `Shop_LootBoxInfoDialog`,
+  `Battlepass_PurchaseLevelsDialog`) et cablage de : boutique (9 boutons),
+  sentier de la guerre (8 + 4 paliers), deck (5 + 8 emplacements), amis,
+  uncapped TV, classement (8 lignes), collection (54 cartes). Etat detaille :
+  `work/unity/INTERACTIONS_FR.md`.
+- **Localisation** : 20 cles ajoutees a `serveur/analysis/loc_ui_map.py`
+  (`KEYED_LABELS`) et tables regenerees pour les 16 locales : boutons de
+  dialogue (`@GlobalUI/Confirm`, `Cancel`, `Save`, `Load`, `AreYouSure`,
+  `Btn/Ok`, `Btn/Yes`, `Btn/No`, `Close`) et libelles d'ecrans
+  (`@Shop/BtnOpen`, `Claim`, `EncryptedPackage`, `Bundles`, `BestDeal`,
+  `BonusHCTitle`, `@Battlepass/PurchaseLevels`, `@Battlepass/LevelValue:1..4`,
+  `@FriendsList/ViewProfile`). `ui_fr.json` : 308 -> 328 entrees ; les 16
+  locales contiennent les nouvelles cles.
+- **Fond anime** (`AppMenuBackgroundAnim`) et `MenuProbe` : nouvelle variable
+  `BA_PROBE_DIALOG` (+ `_TITLE`, `_BODY`) pour rendre un dialogue dans la sonde.
+- Build #30 (dialogue + interactions + fond anime) : voir `MIGRATION_FR.md`.
 
 ---
 

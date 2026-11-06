@@ -394,3 +394,28 @@ les cartes PlayMain `2v2` / `1v1`.
   `E:\BattleAces_verify8_menu.png` (cadres cyan, contour interieur des
   contrats, badges, filigrane LEGO37), `_verify8_browser.png`,
   `_verify8_solo.png`. `ClickDebug` : `HIT` sur `ActionBar/SoloButton`.
+
+## Build #30 et player #30
+
+- Contenu : fond de menu **anime** (`AppMenuBackgroundAnim`, presets § 8.1 :
+  pulsation d'echelle et fondu de la grille, fondu du halo, derive des
+  filigranes Steam), **interactions** de tous les ecrans (dialogues retail
+  `Common_SimpleDialog` / caisse / achat de niveaux instancies au-dessus de
+  l'ecran, `Echap` ferme) et 20 cles de localisation supplementaires
+  (`@GlobalUI/...`, `@Shop/...`, `@Battlepass/...`, `@FriendsList/ViewProfile`)
+  regenerees dans les 16 langues. Etat : `INTERACTIONS_FR.md`.
+- Cinq dialogues ajoutes au catalogue (`Common_SimpleDialog`,
+  `Shop_OpenLootBoxDialog`, `Shop_RewardSummaryDialog`,
+  `Shop_LootBoxInfoDialog`, `Battlepass_PurchaseLevelsDialog`) ; catalogue a
+  **18 entrees**.
+- Sonde : `BA_PROBE_DIALOG` (+ `_TITLE`, `_BODY`) rend un dialogue dans le PNG
+  (`E:\BattleAces_dialog5.png` : titre localise, OK orange retail, ANNULER).
+- Revalidation 2026-11-06, 1600x900, `fr` :
+  `BattleAces_verify5.ps1 -Tag verify9` (menu, navigateur, `VOIR EN SOLO`) ;
+  `BattleAces_dialogs.ps1 -Tag verify32` : deux captures du fond anime
+  (diff moyenne 0,09 entre les deux) et parcours reel
+  **BOUTIQUE (150,585) -> HIT `ShopButton/AppClickTarget` -> ACHETER (625,731)
+  -> HIT `Purchase1Button/AppClickTarget` -> dialogue `PACKS` / `Confirmer ?`
+  avec OK orange et ANNULER** (`E:\BattleAces_verify32_dialog.png`).
+- Point cosmetique constate : le libelle `OPTIONS` du bas deborde legerement sur
+  le bouton `REPLAY` voisin (largeur de libelle du prefab).

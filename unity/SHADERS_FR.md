@@ -48,8 +48,14 @@ factices, hors familles traitées).
 - `AppButtonHover` masque au repos les fonds de lueur à matériau retail
   (au lieu de les teinter) : c'est l'état du prefab, animé par Doozy au survol.
 
-## Pièges rencontrés (et corrigés)
+## Sauvegarde des corps d'origine
 
+Les `.shader` exportés sont modifiés **en place** : leurs corps d'origine
+(`//DummyShaderTextExporter`) sont archivés en `.txt` dans
+`Assets/App/Shaders/` (voir le README du dossier), pour ne pas perdre la
+référence des 483 / 474 propriétés et des 122 / 120 mots-clés.
+
+## Pièges rencontrés (et corrigés)
 1. **Matrices SRP interdites dans un shader Canvas.** `TransformObjectToWorld`
    et `TransformWorldToHClip` (SpaceTransforms.hlsl) réclament `UNITY_MATRIX_M`,
    absent hors SRP batcher : `undeclared identifier 'UNITY_MATRIX_M'`. Solution :

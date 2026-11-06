@@ -9,6 +9,7 @@ Chaque fichier couvre un sujet precis ; ne pas recreer un document unique.
 | [UI_REELLE_FR.md](UI_REELLE_FR.md) | UI retail : ecrans, corrections transverses, localisation |
 | [REPLAY_FR.md](REPLAY_FR.md) | Replay visuel : export `.rep`, schema JSON, navigateur, `ReplayPlayer`, barre ReplayUI |
 | [SHADERS_FR.md](SHADERS_FR.md) | Import des shaders retail (`GUI SSU`, `Additive SSU`, `UI/Glow`) : etat, pieges, suites |
+| [INTERACTIONS_FR.md](INTERACTIONS_FR.md) | Cablage des boutons et dialogues, ecran par ecran : fait / restant |
 | [3D_HDRP_FR.md](3D_HDRP_FR.md) | 3D/HDRP : installation, mesures des shaders, faisabilite |
 | [ASSETRIPPER_SHADERS_FR.md](ASSETRIPPER_SHADERS_FR.md) | AssetRipper : modes d'export shader, niveau 3, limites |
 | [ECHECS_FR.md](ECHECS_FR.md) | Journal des echecs : build, UI, replays, polices, outils |
@@ -77,6 +78,9 @@ Scripts dans `E:\Battle Aces (Beta)\work` :
   navigateur, `VOIR EN SOLO`), relance le player et capture trois PNG
   suffixes par le tag (`-Tag verify5` = build #25, `-Tag verify6` = build
   #26) ;
+- `BattleAces_dialogs.ps1 -Tag verifyN` : fond anime (deux captures espacees),
+  navigation vers la BOUTIQUE et ouverture d'un dialogue retail (`OUVRIR`),
+  avec verification des clics dans `[ClickDebug]` ;
 - `BattleAces_sweep23.ps1` (archive) : balayage des 16 locales sur le build
   #23, conserve pour reference.
 
@@ -115,12 +119,17 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   boutons a `Borders`). Voir `UI_REELLE_FR.md`.
 - Polices : secours dynamique complet (TTF/OTF) en tete de chaine pour
   JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
-- Player **build #28** valide : 13 ecrans, 16 locales, navigateur et lecture
-  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 893 810` octets.
-  Shaders retail importes (128 images), carte dans le bon sens, survol de tous
-  les boutons, badge de gain. Captures `E:\BattleAces_verify8_menu.png`,
-  `_verify8_browser.png`, `_verify8_solo.png`. Builds precedents :
-  `_verify*_*.png` (#27, #26, #25).
+- Player **build #30** valide : 13 ecrans + 5 dialogues, 16 locales, navigateur
+  et lecture solo (`fr`), shaders retail (128 images), fond de menu anime,
+  interactions de tous les ecrans, carte dans le bon sens. Taille
+  `7 636 316 034` octets. Captures `_verify9_*`, `_verify30_anim*`,
+  `_verify30_dialog.png`. Builds precedents : `_verify8_*` (#28), `_verify7_*`
+  (#27), `_verify6_*` (#26), `_verify5_*` (#25).
+- **Interactions** : les ViewModels retail ne tournent pas, donc chaque bouton
+  est recable sur une action de l'application. Les dialogues retail
+  (`Common_SimpleDialog`, dialogues de caisse, achat de niveaux) sont
+  instancies au-dessus de l'ecran courant avec les libelles des tables du jeu ;
+  `Echap` ferme. Etat complet : `INTERACTIONS_FR.md`.
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,

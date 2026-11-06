@@ -63,6 +63,19 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
 8. scène cockpit (`b0e7222a…`) : GUID absent du catalogue, de l'export et de
    **tous** les bundles (scan brut des deux builds) ; repli `UIMenuCanvas` ;
 9. `PlayMainScreen` : asset hérité, aucun chargement runtime observé.
+10. dialogues retail **spécialisés** : les interactions ouvrent
+   `Common_SimpleDialog` (ou le dialogue de caisse quand le prefab suffit). Les
+   dialogues dont le contenu vient d'un ViewModel absent
+   (`Shop_PurchaseItemDialog`, `Shop_HCPurchaseDialog`, `Shop_RewardUnlockDialog`,
+   `Battlepass_SeasonWelcomeDialog`, `LoadSaveDeckPopup`,
+   `Quests_DailyWeeklyDialog`, `Play_LeagueInfoDialog`, `PostGame_*`...) ne sont
+   pas encore remplis. Inventaire et déclencheurs :
+   `../ui_menus/15_dialogues_secondaires.md` ; état du câblage :
+   [`../../unity/INTERACTIONS_FR.md`](../../unity/INTERACTIONS_FR.md).
+11. rendu du menu : dépend encore de l'**exposition** de la caméra HDRP. Les
+   couleurs des matériaux SSU sont HDR (jusqu'à 27) et le retail compose l'UI
+   avec bloom coupé et une exposition fixe. À calibrer sur la capture retail
+   (voir [`../../unity/SHADERS_FR.md`](../../unity/SHADERS_FR.md)).
 
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`
 > (`MenuSceneManager.IsCockpitLoaded`, `0x3B6F910`) ; valeur Doozy
