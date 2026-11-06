@@ -54,6 +54,7 @@ Niveaux de preuve :
 | [12_recettes.md](12_recettes.md) | Recettes complètes | comment refaire tel comportement ? | Complet |
 | [13_pieges_et_limites.md](13_pieges_et_limites.md) | Erreurs, pièges, approches abandonnées, limites | qu'est-ce qui ne marche pas ? | Complet |
 | [14_verifications.md](14_verifications.md) | Checklist et commandes | comment vérifier une implémentation ? | Complet |
+| [fonctions/README.md](fonctions/README.md) | **Comportement méthode par méthode** (11 fiches) | à quoi sert chaque fonction, comment elle marche, comment la réécrire ? | Complet |
 
 ---
 
@@ -123,17 +124,21 @@ UnitPreviewVM.PreviewUnit(unitType)
 - `Unit3DRenderer.RenderUnit` applique `Render3DUnitConfig` (layer, rendering layer mask, label, swaps, hide labels) ;
 - le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`) et la **formule FOV** de `UnitPreviewScene.CalculateViewParams` (voir plus bas).
 
-**Ouvert / inféré** :
-
-- l'assignation runtime de `UnitPreviewRT` aux `RawImage` : les prefabs la référencent par GUID d'export, l'assignation par code pour le deck n'est pas nécessaire ;
-- la signification exacte de `UnitPreviewInstance.RenderContextId` au-delà de la clé `GetInstanceID()` du demandeur ;
-- le format binaire du code de partage `Deck.ToHexString`.
+**Ouvert / inféré** : **aucun point de documentation**. Tout le périmètre du deck
+est décrit ; les seules limites restantes sont des **assets absents du build**
+(cockpit `b0e7222a...`, `_Hologram_Noise`) ou des **mesures externes** (ticket
+Steam, backend retail), documentées dans
+[`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md) §2–3.
 
 **Résolu depuis la première rédaction** :
 
 - **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`, `0x183CD0190`) : décodé par IL, sans inférence (`PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis sauvegarde) ;
 - **formule FOV** de `UnitPreviewScene.CalculateViewParams` (`0x183B73E30`) : `fov = 2·asin(\|bounds.extents\| / \|camera.position − lookAt\|)·(180/π)`, puis `camera.fieldOfView = _3dUIFOVOffset + fov + InGamePreviewFOVOffset(unite) + InGamePreviewFOVOffset(cosmétique)` ;
-- **layout réel des 8 slots** : `_deck` de `GlobalConfigDefinition.asset` (identique 2022/2026) = 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards.
+- **layout réel des 8 slots** : `_deck` de `GlobalConfigDefinition.asset` (identique 2022/2026) = 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards ;
+- **format hexadécimal** (`ToHexString`/`LoadFromHexString`) : `u0-u1_..._a0-a1`, hex majuscule sans padding, `-` et `_`, slots de fin coupés ;
+- **`RenderContextId`** : c'est `context.GetInstanceID()` (clé d'identité du demandeur), pas un index de scène ;
+- **assignation de `UnitPreviewRT`** : sérialisée dans la scène et les prefabs, aucune assignation runtime ;
+- **comportement par méthode** : 11 fiches dans [`fonctions/`](fonctions/README.md), chacune avec algorithme prouvé + code propre.
 
 ---
 
@@ -161,7 +166,8 @@ UnitPreviewVM.PreviewUnit(unitType)
 | Shaders et rendu | [`../ui_menus/shaders/README.md`](../ui_menus/shaders/README.md) |
 | Unités et données (vue générale) | [`../HDRP/04_unites_et_donnees.md`](../HDRP/04_unites_et_donnees.md) |
 
-Cette documentation **complète** ces fiches ; elle ne les remplace pas.
+Cette documentation **complète** ces fiches ; elle ne les remplace pas. Le
+**comportement par méthode** est dans [`fonctions/README.md`](fonctions/README.md).
 
 ---
 
@@ -169,8 +175,9 @@ Cette documentation **complète** ces fiches ; elle ne les remplace pas.
 
 | Objectif | Chemin |
 |---|---|
-| Refaire le modèle et la sauvegarde | 03 → 04 → 05 |
-| Refaire l'écran de deck | 06 → 07 → 11 |
-| Refaire l'aperçu 3D dans le deck | 08 → 10 → 13 |
-| Refaire l'aperçu plein écran / Hangar | 09 → 10 → 12 |
+| Refaire le modèle et la sauvegarde | 03 → 04 → 05 → `fonctions/01` → `fonctions/03` → `fonctions/04` |
+| Refaire l'écran de deck | 06 → 07 → 11 → `fonctions/09` → `fonctions/10` |
+| Refaire l'aperçu 3D dans le deck | 08 → 10 → 13 → `fonctions/06` → `fonctions/07` |
+| Refaire l'aperçu plein écran / Hangar | 09 → 10 → 12 → `fonctions/08` |
+| Comprendre une fonction précise | `fonctions/README.md` (index méthode → fiche) |
 | Diagnostiquer un écran vide ou une unité invisible | 13 → 14 |

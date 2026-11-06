@@ -128,10 +128,10 @@ compilation et écarts constatés : [`work/unity/SHADERS_FR.md`](../../../unity/
 | `GUI SSU` | Fait (AddColor, InnerOutline, PingPongGlow, Shine, Hologram, Glitch, Pixelate, Saturation) |
 | `Additive SSU` | Fait (AddColor, PingPongGlow, SineScale, sortie prémultipliée) |
 | `UI/Glow` | Fait |
-| `SG_UiBlur` | À faire (dépend du `BlurCustomPass`) |
-| `SG_UIHologram` | À faire (bruit world-space, `_Hologram_Noise` absente) |
-| `SG_UI_Portrait` | À faire (7 textures ; nos portraits utilisent nos images) |
-| `SG_UiMinimap` | Hors périmètre (HUD in-game) |
+| `SG_UiBlur` | **Recette fournie** (fiche 02) ; le flou amont est le `BlurCustomPass` (`HDRP/06` § custom passes, `_radius: 16`, `_sampleCount: 25`) |
+| `SG_UIHologram` | **Recette fournie** (fiche 03) ; `_Hologram_Noise` absente du build → fallback documenté |
+| `SG_UI_Portrait` | **Recette fournie** (fiche 04) ; 7 textures remplaçables par vos portraits |
+| `SG_UiMinimap` | **Recette fournie** (fiche 05) ; HUD in-game |
 | TMP | Inchangé (ne pas réécrire, fiche 08) |
 
 ---

@@ -146,14 +146,15 @@ Voir aussi [`../ui_menus/14_ecrans_deck_shop_battlepass.md`](../ui_menus/14_ecra
 ```text
 PopulateUnitGrid()
   ├─ ClearGrid()
-  ├─ AddSlot(DeckSlotFlags.Core, parent)
-  ├─ AddSlot(DeckSlotFlags.Foundry, parent)
-  ├─ AddSlot(DeckSlotFlags.Starforge, parent)
+  ├─ F = GlobalConfig.DeckConfiguration.Deck[slotIndex]
+  │    128 (WildAnyFoundry)  → AddSlot(Foundry=4, 128) + AddSlot(AdvancedFoundry=8, 128)
+  │    256 (WildAnyStarforge)→ AddSlot(Starforge=16, 256) + AddSlot(AdvancedStarforge=32, 256)
+  │    sinon                 → AddSlot(F, parent=0)   // une seule colonne
   ├─ LayoutRebuilder.ForceRebuildLayoutImmediate(...)
   └─ pour chaque unité valide : carte SelectDeckUnitItemVM
 ```
 
-`AddSlot(DeckSlotFlags slotType, DeckSlotFlags parentSlotType)` crée un `SelectDeckUnitSlotGridVM` avec `SlotType` et `ParentSlotType`. Voir [07](07_ui_selection_unite.md).
+`AddSlot(DeckSlotFlags slotType, DeckSlotFlags parentSlotType)` crée un `SelectDeckUnitSlotGridVM` avec `SlotType` et `ParentSlotType`. Le nombre de colonnes dépend donc du flag du slot (1 pour un slot normal, 2 pour un wildcard). Voir [07](07_ui_selection_unite.md).
 
 ---
 

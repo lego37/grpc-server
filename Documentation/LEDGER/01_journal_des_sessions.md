@@ -322,6 +322,29 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Deck : comportement par méthode et fermeture des points (session 11)
+- Création de `Documentation/deck_unite/fonctions/` (README + 11 fiches) :
+  modèle `Deck`, capacités/validation, sérialisation/hex, persistance/compte,
+  chargement des assets, pools/`Unit`, rendu 3D UI, scène Hangar/RT, UI deck,
+  UI sélection, UI gestion. Chaque méthode a **rôle + algorithme prouvé +
+  code propre** (réponse directe à « une fonction juste appelée »).
+- **Format hexadécimal** décodé : `ToHexString` (`0x183CD51A0`) et
+  `LoadFromHexString` (`0x183CD4D70`) → `u0-u1_..._a0-a1`, `"{0:X}"`, `-` et
+  `_`, slots de fin vides coupés. Exemple réel : `4B-19-14-49-25-C-8-B_9-1`.
+- **`RenderContextId`** = `context.GetInstanceID()` (`TryGetPreviewInstanceIndex`,
+  `0x183B70A00`) ; clé d'identité du demandeur, pas un index de scène.
+- **`UnitPreviewRT`** : aucune assignation runtime — la caméra et les `RawImage`
+  la référencent dans les assets (scan des prefabs + `RGameMenuScene`).
+- **Correction importante** : la grille de sélection n'a **pas** 3 colonnes
+  fixes ; `PopulateUnitGrid` (`0x183CE8E80`) crée **1** colonne pour un slot
+  normal et **2** pour un wildcard (`128` → Foundry+AdvancedFoundry ; `256` →
+  Starforge+AdvancedStarforge). Fiches `02`, `05`, `07`, `12`, `14` corrigées.
+- `_solve` : nouveaux désassemblages `_dis_deckhex.txt`,
+  `_dis_previewinst.txt`, `_dis_fn_*.txt` (assets, pools, ui deck/select/manage).
+- Vérification : 12 fichiers `fonctions/`, 0 lien cassé.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

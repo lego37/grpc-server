@@ -190,7 +190,7 @@ Attendu : `UIPresentationTake`, `Initialize`, `TriggerAnimationsForState`, `Trig
 
 ### Sélection
 
-- [ ] colonnes Core/Foundry/Starforge.
+- [ ] 1 ou 2 colonnes selon le flag du slot (pas 3).
 - [ ] `GetValidUnitsForSlot`.
 - [ ] `Equip`/`Swap`/`Remove`.
 - [ ] `AutoAssignAbilities` après modification.
@@ -230,7 +230,10 @@ Attendu : `UIPresentationTake`, `Initialize`, `TriggerAnimationsForState`, `Trig
 | formule FOV exacte | Prouvé | S4 (`_dis_ups_calcview.txt`, constante `57,29578`) |
 | repli deck vide | Prouvé | S4 (IL `ClientDeckSelector.GetSelectedDeck`) |
 | layout des 8 slots | Prouvé | S2 `GlobalConfigDefinition.asset._deckConfiguration._deck` |
-| format hex | Ouvert | — |
+| format hex | Prouvé | S4 `Deck.ToHexString` / `LoadFromHexString` |
+| `RenderContextId` | Prouvé | S4 `GetInstanceID` + `TryGetPreviewInstanceIndex` |
+| assignation `UnitPreviewRT` | Prouvé | S2 (prefabs + scène, sérialisé) |
+| comportement par méthode | Prouvé/Contrat | [`fonctions/`](fonctions/README.md) |
 
 ---
 

@@ -108,7 +108,7 @@ Chaque entrée indique : **point d'entrée**, **fichiers**, **risque**, **preuve
 | changer le format | `LocalDeckStorage.Load/Save` | migration nécessaire |
 | ajouter un champ au deck | `Deck` + `DeckStorage` + migration | JSON existant sans le champ |
 | changer la synchro | `AccountService.SaveDecks` / `SaveSelectedDeck` | protobuf |
-| changer le partage | `Deck.ToHexString` / `LoadFromHexString` | format non documenté |
+| changer le partage | `Deck.ToHexString` / `LoadFromHexString` | format documenté : [`fonctions/03`](fonctions/03_serialisation_et_hex.md) ; garder la compatibilité |
 
 **Point d'entrée code** : `LocalDeckStorage` et `ClientDeckSelector`. Ne pas écrire directement dans le TOML sans passer par `VariableRegister` si le jeu tourne.
 

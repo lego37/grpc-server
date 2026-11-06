@@ -311,7 +311,13 @@ string code = deck.ToHexString();
 bool ok = otherDeck.LoadFromHexString(code, isDebug: false);
 ```
 
-Le contenu exact du format hex n'est pas documenté ici : il est interne à `Deck`. Pour un portage, définir son propre format versionné plutôt que d'imiter un format non prouvé.
+Le format est **entièrement documenté** dans
+[`fonctions/03_serialisation_et_hex.md`](fonctions/03_serialisation_et_hex.md) :
+`unite0-unite1_..._capacite0-capacite1`, ids en hexadécimal majuscule sans
+padding, `-` entre ids, `_` entre les deux sections, slots de fin vides coupés.
+
+Exemple pour le deck réel `[75,25,20,73,37,12,8,11]` / `[9,1,0,0]` :
+`4B-19-14-49-25-C-8-B_9-1`.
 
 ---
 

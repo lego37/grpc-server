@@ -171,11 +171,13 @@ Comportement méthode par méthode : [`RGame/fonctions/README.md`](../RGame/fonc
 
 ---
 
-## 10. Deck d'unité (14 fiches)
+## 10. Deck d'unité (14 fiches + 11 fonctions)
 
 Index : [`deck_unite/README.md`](../deck_unite/README.md). Couvre le deck de bout
 en bout (modèle, persistance, écrans, sélection, 3D UI, scène Hangar, chargement
-des unités 3D).
+des unités 3D). Le **comportement par méthode** est dans
+[`deck_unite/fonctions/README.md`](../deck_unite/fonctions/README.md) (11 fiches,
+algorithme prouvé + code propre).
 
 | Sujet | Fiche | État | Template |
 |---|---|---|---|
@@ -194,5 +196,6 @@ des unités 3D).
 | Recettes | [`.../12_recettes.md`](../deck_unite/12_recettes.md) | complet | R |
 | Pièges et limites | [`.../13_pieges_et_limites.md`](../deck_unite/13_pieges_et_limites.md) | complet | X |
 | Vérifications | [`.../14_verifications.md`](../deck_unite/14_verifications.md) | complet | R |
+| **Comportement par méthode** | [`.../fonctions/README.md`](../deck_unite/fonctions/README.md) | complet | C F D E X T R |
 
 Points PARTIAL/inférés associés : [`04_points_ouverts.md`](04_points_ouverts.md) §4.

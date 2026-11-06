@@ -295,7 +295,12 @@ internal enum AssetMemoryBucket
 }
 ```
 
-Pour les menus, le bucket attendu est `PreGameMenu = 2` (**inféré** : constantes inlinées). Le bucket garantit que `IsDoneInternal` attend **tous** les assets de l'unité (prefab + sous-meshes + matériaux + audio).
+Pour le deck **et** le Hangar, le bucket est **`Game = 1`** (prouvé :
+`lea r8d, [rcx + 1]` avec `rcx = 0` avant `LoadUnitAsset`, dans
+`UIUnit3DRenderer.LoadUnitAndCosmetics` `0x183D3BF79` et
+`MenuSceneManager.LoadUnitAndCosmetics` `0x183B70FE9`). Le bucket garantit que
+`CheckDone` attend **tous** les assets de l'unité (prefab + sous-meshes +
+matériaux + audio).
 
 Détail : [`../ui_menus/services/03_addressables_et_memoire.md`](../ui_menus/services/03_addressables_et_memoire.md).
 

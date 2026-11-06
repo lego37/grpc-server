@@ -224,7 +224,13 @@ Affichage : les prefabs contiennent des `RawImage` nommés `Unit3DPreview`, `Uni
 
 `BattlepassMainScreen`, `CollectionUnitInfoScreen`, `CosmeticItemPreview`, `FTUERewardsScreen`, `FTUE_UnitChoiceDialog`, `Menu_TwitchRewardDialog`, `PostGame_BattlepassRewardsScreen`, etc.
 
-> Une seule RT est partagée par plusieurs `RawImage` : seul l'aperçu actif est correct. C'est cohérent avec l'usage « un seul panneau d'aperçu ouvert à la fois ».
+> **Assignation de la RT : sérialisée, pas runtime.** La caméra `Render Camera` a
+> `m_TargetTexture` vers cet asset, et chaque `RawImage` d'aperçu a `m_Texture`
+> vers le **même** asset (scan des prefabs). `MenuSceneManager` n'a **aucune**
+> méthode `set_texture`/`set_targetTexture` dans `names_index.tsv`. Il n'y a donc
+> rien à câbler en code : Unity charge la RT comme dépendance de la scène et des
+> prefabs. Une seule RT est partagée par plusieurs `RawImage`, ce qui est
+> cohérent avec l'usage « un seul panneau d'aperçu ouvert à la fois ».
 
 ---
 
@@ -273,6 +279,25 @@ HidePreview(context)
 HideAllPreviews()
   _previewInstances.Clear()
 ```
+
+### 5.2.1 `RenderContextId` — sémantique prouvée
+
+`UnitPreviewInstance` est une `struct` de 40 octets : `RenderContextId` à
+`+0x00`, `PreviewParams` à `+0x08`. **`RenderContextId` est l'`InstanceID` Unity
+de l'objet passé en `context` à `ShowPreview`** (le plus souvent le
+`UnitPreviewVM`, propriétaire du `RawImage`).
+
+- `ShowPreview` calcule `id = context.GetInstanceID()` (`0x18508FA50`) ;
+- `TryGetPreviewInstanceIndex(id, out index)` (`0x183B70A00`) compare
+  `instance.RenderContextId == id` pour chaque entrée de `_previewInstances`
+  (`+0xA0`, stride 40) ;
+- si trouvé, l'entrée est **mise à jour** (pas de doublon) ;
+- sinon, une entrée est **ajoutée** ; seule la **dernière** entrée est active ;
+- `HidePreview` retire l'entrée et, si c'était l'active, promeut la dernière
+  restante.
+
+Ce n'est ni un index de scène, ni un id de render pipeline : c'est la **clé
+d'identité du demandeur**. Détail du code : [`fonctions/08_scene_preview.md`](fonctions/08_scene_preview.md).
 
 ### 5.3 `LoadPreviewContent`
 

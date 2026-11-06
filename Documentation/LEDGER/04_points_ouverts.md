@@ -31,6 +31,10 @@ les points **non résolus**, avec la raison exacte.
 | **Formule FOV du Hangar** | `2·asin(\|extents\|/‖cameraPos−lookAt‖)·(180/π)` (constante `.rdata` `57,29578`) + `_3dUIFOVOffset` + `InGamePreviewFOVOffset` unité/cosmétique | `deck_unite/09` §2.2.1 |
 | **Repli du deck vide** | `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `LocalDeckStorage.Save()` | IL `ClientDeckSelector.GetSelectedDeck` |
 | **Layout des 8 slots** | `_deck` de `GlobalConfigDefinition.asset` (identique 2022/2026) : 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards | `deck_unite/03` §2.2 |
+| **Format hex du deck** | `u0-u1_..._a0-a1`, hex majuscule sans padding, `-` et `_`, slots de fin coupés | `deck_unite/fonctions/03` |
+| **`RenderContextId`** | `context.GetInstanceID()` (clé du demandeur), pas un index de scène | `deck_unite/fonctions/08` |
+| **Assignation `UnitPreviewRT`** | sérialisée (caméra + `RawImage`), aucune assignation runtime | `deck_unite/09` §4 |
+| **Comportement par méthode du deck** | 11 fiches avec algorithme prouvé + code propre | `deck_unite/fonctions/` |
 
 ---
 
@@ -98,22 +102,30 @@ Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/1
 
 ## 4. Deck d'unité — points PARTIAL / inférés
 
-Aucun `BLOCKER`. Le deck est entièrement documenté (`../deck_unite/`) ; les
-points ci-dessous sont des **détails numériques ou des replis** non prouvés.
+Aucun `BLOCKER`. Le deck est entièrement documenté (`../deck_unite/`), y compris
+le **comportement par méthode** (`../deck_unite/fonctions/`, 11 fiches).
 
-**Résolus le 2026-11-06** : la **formule FOV** de
-`UnitPreviewScene.CalculateViewParams` (`fov = 2·asin(|extents|/|cameraPos−lookAt|)·180/π`,
-constante `57,29578` dans `.rdata`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset`
-unité + cosmétique), le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`
-décodé par IL) et le **layout réel des 8 slots** (`GlobalConfigDefinition.asset`,
-identique 2022/2026). Détail : `../deck_unite/09` §2.2.1, `../deck_unite/04` §3.2,
-`../deck_unite/03` §2.2.
+**Résolus le 2026-11-06 (seconde passe)** :
 
-| Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
-|---|---|---|---|
-| Format du code hex de partage (`Deck.ToHexString`) | **PARTIAL** | les méthodes existent ; le format binaire n'est pas documenté | `deck_unite/04` §6.4 |
-| `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | **PARTIAL** | clé de demandeur prouvée ; sémantique complète non nécessaire (un seul aperçu actif) | `deck_unite/09` §5 |
-| Assignation runtime de `UnitPreviewRT` aux `RawImage` | **PARTIAL** | les prefabs la référencent par GUID d'export ; le câblage runtime pour les écrans hors deck n'a pas été tracé | `deck_unite/09` §4 |
+- **formule FOV** de `UnitPreviewScene.CalculateViewParams`
+  (`fov = 2·asin(|extents|/|cameraPos−lookAt|)·180/π`, constante `57,29578`
+  dans `.rdata`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset`
+  unité + cosmétique) ;
+- **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck` décodé par IL) ;
+- **layout réel des 8 slots** (`GlobalConfigDefinition.asset`, identique
+  2022/2026) ;
+- **format hexadécimal** (`Deck.ToHexString` / `LoadFromHexString`) :
+  `u0-u1_..._a0-a1`, hex majuscule sans padding, `-` et `_`, slots de fin
+  coupés ;
+- **`UnitPreviewInstance.RenderContextId`** : `context.GetInstanceID()`, clé
+  d'identité du demandeur ;
+- **assignation de `UnitPreviewRT`** : sérialisée (caméra + `RawImage`), aucune
+  assignation runtime ;
+- **nombre de colonnes de la grille de sélection** : 1 (slot normal) ou 2
+  (wildcard), pas 3.
+
+**Points encore PARTIAL** : **aucun** pour le deck. Les seules limites sont des
+assets absents du build ou des mesures externes (§2–3 ci-dessus).
 
 ---
 

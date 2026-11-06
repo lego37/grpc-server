@@ -143,7 +143,8 @@ public sealed class DeckSlotView : MonoBehaviour
 
 Voir [07](07_ui_selection_unite.md) §7. Les points critiques :
 
-- trois colonnes `Core`/`Foundry`/`Starforge` ;
+- **1 colonne** pour un slot normal, **2** pour un wildcard
+  (`128` → Foundry + AdvancedFoundry ; `256` → Starforge + AdvancedStarforge) ;
 - `After ClearGrid` → `ForceRebuildLayoutImmediate` ;
 - `EquipUnit` si vide, `SwapUnit` sinon ;
 - `DeckSelector.SetDeck` après modification.
@@ -187,7 +188,7 @@ public sealed class Slot3D : MonoBehaviour
         _current = p;
 
         AssetMemoryExtension.LoadUnitAsset(
-            type, data.StaticGameData, bucket: 2, null, armyColors,
+            type, data.StaticGameData, bucket: 1, null, armyColors,
             cache, _ => _renderer.RenderUnit(p));
     }
 }
@@ -244,7 +245,19 @@ async Task<Unit> LoadUnitAsync(IntKey<UnitType> type, Transform parent)
 
 ## Recette 7 — Import/export de deck
 
-Ne pas imiter le format hex retail (non documenté). Définir un format versionné :
+Deux options, toutes deux valides :
+
+**A. Format retail (documenté)** — compatible avec les codes existants :
+
+```csharp
+string code = deck.ToHexString();        // "4B-19-14-49-25-C-8-B_9-1"
+bool ok = other.LoadFromHexString(code); // parse + mute `other`
+```
+
+Voir la spécification complète dans
+[`fonctions/03_serialisation_et_hex.md`](fonctions/03_serialisation_et_hex.md).
+
+**B. Format versionné maison** — si vous voulez un format auto-descriptif :
 
 ```csharp
 [Serializable]

@@ -94,9 +94,10 @@ SelectDeckUnitVM.Initialize()
   ├─ model = Model (SelectDeckUnitModel)
   ├─ PopulateUnitGrid()
   │    ├─ ClearGrid()
-  │    ├─ AddSlot(DeckSlotFlags.Core,      parent)
-  │    ├─ AddSlot(DeckSlotFlags.Foundry,   parent)
-  │    ├─ AddSlot(DeckSlotFlags.Starforge, parent)
+  │    ├─ F = GlobalConfig.DeckConfiguration.Deck[deckSlotIndex]
+  │    │    128 (WildAnyFoundry)  → AddSlot(Foundry=4, 128) + AddSlot(AdvancedFoundry=8, 128)
+  │    │    256 (WildAnyStarforge)→ AddSlot(Starforge=16, 256) + AddSlot(AdvancedStarforge=32, 256)
+  │    │    sinon                 → AddSlot(F, parent=0)   // une seule colonne
   │    ├─ LayoutRebuilder.ForceRebuildLayoutImmediate(_slotsLayout)
   │    └─ pour chaque unité valide : carte SelectDeckUnitItemVM
   ├─ OnUnitSelected(premier)
@@ -107,13 +108,13 @@ SelectDeckUnitVM.Initialize()
 
 Crée un `SelectDeckUnitSlotGridVM` avec `SelectDeckUnitSlotGridModel(index, deck, slotType, parentSlotType)`.
 
-- `slotType` : catégorie de la colonne (`Core`, `Foundry`, `Starforge`) ;
-- `parentSlotType` : type du slot d'origine, pour les wildcards.
+- `slotType` : type réel de la colonne (le flag du slot, ou Foundry/AdvancedFoundry pour un wildcard Foundry, ou Starforge/AdvancedStarforge pour un wildcard Starforge) ;
+- `parentSlotType` : flag du slot d'origine pour les wildcards (`128` ou `256`), sinon `0`.
 
 ### 3.2 `PopulateUnitGrid`
 
 - `ClearGrid()` détruit les cartes existantes ;
-- `AddSlot` ×3 ;
+- **1 ou 2** `AddSlot` selon le flag du slot (voir ci-dessus), pas 3 ;
 - `ForceRebuildLayoutImmediate` ;
 - pour chaque unité : `SelectDeckUnitItemVM` avec `SelectDeckUnitItemModel(deck, replaceSlotIndex, unit)`.
 
@@ -258,12 +259,22 @@ public sealed class UnitSelectScreen : UiView
 
     void BuildColumns()
     {
-        foreach (var flag in new[] { DeckSlotFlags.Core, DeckSlotFlags.Foundry, DeckSlotFlags.Starforge })
+        var flag = Layout()[_slot]; // GlobalConfig.DeckConfiguration.Deck[_slot]
+        var columns = flag switch
+        {
+            DeckSlotFlags.WildAnyFoundry =>
+                new[] { DeckSlotFlags.Foundry, DeckSlotFlags.AdvancedFoundry },
+            DeckSlotFlags.WildAnyStarforge =>
+                new[] { DeckSlotFlags.Starforge, DeckSlotFlags.AdvancedStarforge },
+            _ => new[] { flag }
+        };
+
+        foreach (var columnFlag in columns)
         {
             var col = Instantiate(_columnPrefab, _columnsRoot);
             foreach (var unit in DeckUtil.Candidates(_slot, _deck, AllUnits(), Layout(), Unlocked))
             {
-                if ((unit._deckSlotFlags & flag) == 0) continue;
+                if ((unit._deckSlotFlags & columnFlag) == 0) continue;
                 var card = Instantiate(_cardPrefab, col);
                 card.Bind(unit, onClick: () => Select(unit));
             }
@@ -294,7 +305,7 @@ public sealed class UnitSelectScreen : UiView
 
 | Piège | Réalité |
 |---|---|
-| croire que les colonnes sont Core/Foundry/Starforge fixes | elles sont créées par `AddSlot(flag, parent)` ; les flags viennent de `DeckConfiguration` |
+| croire que les colonnes sont Core/Foundry/Starforge fixes | **1 colonne** pour un slot normal, **2** pour un wildcard (Foundry+AdvancedFoundry ou Starforge+AdvancedStarforge) ; les flags viennent de `DeckConfiguration` |
 | oublier `ClearDuplicatesForUnitSlot` | doublons |
 | oublier `AutoAssignAbilities` | capacités incohérentes |
 | appeler `Deck.UpdateUnitSlot` sans `SetDeck` | pas de sauvegarde |

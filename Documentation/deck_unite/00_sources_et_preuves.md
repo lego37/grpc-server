@@ -98,6 +98,11 @@ Le dépôt contient des travaux antérieurs. Ils sont **incomplets** et parfois 
 | `LocalDeckStorage` écrit un fichier dédié | il écrit dans `VariableRegister` (`[account]` du TOML) | S1 + S4 |
 | on peut prendre un prefab UI par chemin `Assets/RGame/...` | chemin aplati à la racine en S2 | S2 |
 | `TakeByKey` crée le pool à la demande | les pools sont créés dans `UIPoolManager.Init` | [`../ui_menus/services/06`](../ui_menus/services/06_uipoolmanager_et_pools.md) |
+| le code hex est un format opaque | `u0-u1_..._a0-a1`, hex majuscule, `-` et `_` | S4 `Deck.ToHexString` / `LoadFromHexString` |
+| `RenderContextId` est un index de scène | c'est `context.GetInstanceID()` | S4 `TryGetPreviewInstanceIndex` |
+| la RT est assignée au runtime | caméra + `RawImage` la référencent dans les assets | S2 (prefabs + scène) |
+| la grille de sélection a 3 colonnes | 1 colonne (slot normal) ou 2 (wildcard) | S4 `PopulateUnitGrid` (`0x183CE8E80`) |
+| `AutoAssignAbilities` choisit 4 capacités arbitraires | sous-ensemble de `GetSelectableAbilities`, ≤ 4 | S4 `0x183CD28B0` |
 
 **Règle** : avant de réutiliser une affirmation d'un ancien document ou d'un brouillon de code, la retrouver dans S1–S5. Si elle n'y est pas, la marquer **Inféré**.
 
@@ -133,6 +138,29 @@ python -u _ui_rendertextures.py --filter Preview --refs
 ```powershell
 $f = Join-Path $env:USERPROFILE 'AppData\LocalLow\Uncapped Games\Battle Aces\gameconfig-localuser.toml'
 Select-String -Path $f -Pattern '^decks' 
+```
+
+### 5.5 Une constante flottante (ex. `180/π`)
+
+Les constantes utilisées par le natif sont dans `.rdata`. Pour les lire :
+
+```python
+# fichier temporaire ; VA -> RVA -> section -> offset fichier
+imgbase = 0x180000000
+va = 0x1864E4B9C          # exemple : constante de CalculateViewParams
+# parser le PE, trouver la section contenant (va - imgbase), lire 4 octets
+```
+
+Résultat attendu pour `0x1864E4B9C` : `0x42652EE1` = **`57.29578`** (`180/π`).
+
+### 5.6 Le comportement complet d'une méthode
+
+Les fiches [`fonctions/`](fonctions/README.md) donnent, pour chaque méthode,
+l'algorithme prouvé et le code propre. Utiliser :
+
+```powershell
+python -u il2cpp_disasm.py <VA>
+python -u '...\splitdis.py' '_dis_xxx.txt' <NomMethode>
 ```
 
 ---

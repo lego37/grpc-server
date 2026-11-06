@@ -287,9 +287,10 @@ UnitDeckSlotVM.OnSelectSlot() / OnUnitDeckSlotClicked()
 model = SelectDeckUnitModel(deckSlotIndex, deck)
 PopulateUnitGrid()
   → ClearGrid()
-  → AddSlot(DeckSlotFlags.Core, parent)
-  → AddSlot(DeckSlotFlags.Foundry, parent)
-  → AddSlot(DeckSlotFlags.Starforge, parent)
+  → F = GlobalConfig.DeckConfiguration.Deck[deckSlotIndex]
+       si F == 128 (WildAnyFoundry)  : AddSlot(Foundry=4, 128) puis AddSlot(AdvancedFoundry=8, 128)
+       si F == 256 (WildAnyStarforge): AddSlot(Starforge=16, 256) puis AddSlot(AdvancedStarforge=32, 256)
+       sinon                          : AddSlot(F, parent=0)   // une seule colonne
   → LayoutRebuilder.ForceRebuildLayoutImmediate(...)
   → pour chaque unité valide : carte SelectDeckUnitItemVM
   → OnUnitSelected(premier)

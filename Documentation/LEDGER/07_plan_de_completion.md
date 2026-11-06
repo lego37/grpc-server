@@ -53,6 +53,10 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | D9 | Formule FOV exacte (`CalculateViewParams`) | **COMPLETED** | [`../deck_unite/09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) §2.2.1 ; constante `.rdata` `57,29578` |
 | D10 | Repli du deck vide (`GetSelectedDeck`) | **COMPLETED** | [`../deck_unite/04_persistance_et_comptes.md`](../deck_unite/04_persistance_et_comptes.md) §3.2 (IL) |
 | D11 | Layout réel des 8 slots (`_deck`) | **COMPLETED** | [`../deck_unite/03_modele_de_donnees.md`](../deck_unite/03_modele_de_donnees.md) §2.2 (asset 2022/2026) |
+| D12 | Format hexadécimal (`ToHexString`/`LoadFromHexString`) | **COMPLETED** | [`../deck_unite/fonctions/03_serialisation_et_hex.md`](../deck_unite/fonctions/03_serialisation_et_hex.md) |
+| D13 | `RenderContextId` + assignation `UnitPreviewRT` | **COMPLETED** | [`../deck_unite/fonctions/08_scene_preview.md`](../deck_unite/fonctions/08_scene_preview.md), [`../deck_unite/09`](../deck_unite/09_scene_hangar_et_preview_rt.md) §4 |
+| D14 | Comportement **méthode par méthode** du deck | **COMPLETED** | [`../deck_unite/fonctions/README.md`](../deck_unite/fonctions/README.md) (11 fiches) |
+| D15 | Correction grille de sélection (1 ou 2 colonnes) | **COMPLETED** | [`../deck_unite/fonctions/10_ui_selection.md`](../deck_unite/fonctions/10_ui_selection.md) §1.4 |
 
 ---
 
