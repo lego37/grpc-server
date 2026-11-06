@@ -49,15 +49,18 @@ VariableRegister.Instance
 `GetSelectedDeck(clientConfig, storage)` (`0x183CD0190`) :
 
 ```text
-si storage.SelectedDeck == null ou IsEmpty :
-    chercher un deck nommé "SelectedDeck" / un premade deck
-    Deck.CopyFromDeck(...)
-    LocalDeckStorage.Save()
+si storage.SelectedDeck != null et storage.SelectedDeck.IsEmpty == false :
+    retourner storage.SelectedDeck
 sinon :
+    deck = new Deck { Name = "SelectedDeck" }
+    si clientConfig.PremadeDecks.Length > 0 : deck.CopyFromDeck(clientConfig.PremadeDecks[0])
+    sinon si storage.Decks.Count > 0          : deck.CopyFromDeck(storage.Decks[0])
+    storage.SelectedDeck = deck
+    LocalDeckStorage.Save()
     retourner storage.SelectedDeck
 ```
 
-> Le détail exact du choix du premade est **inféré** ; la chaîne `IsEmpty` → `CopyFromDeck` → `Save` est prouvée par l'IL.
+> Séquence prouvée par IL (`asm_tool dump uint32_test\RGame.dll ClientDeckSelector GetSelectedDeck`) : priorité `PremadeDecks[0]` puis `Decks[0]`, repli sur un deck vide nommé `"SelectedDeck"`, écriture + sauvegarde immédiates.
 
 `ClientDeckSelector.OnDeckContentsChanged()` :
 

@@ -118,16 +118,35 @@ ClientDeckSelector(IMenuDependenciesProvider deps)
 
 ### 3.2 `GetSelectedDeck(ClientGlobalConfigDefinition, LocalDeckStorage)` (`0x183CD0190`)
 
+Décodé par IL (`asm_tool dump`), sans inférence :
+
 ```text
-si SelectedDeck == null ou SelectedDeck.IsEmpty :
-    chercher un deck de secours (nom "SelectedDeck" / premade)
-    SelectedDeck.CopyFromDeck(...)
-    LocalDeckStorage.Save()
-sinon :
-    retourner SelectedDeck
+GetSelectedDeck(clientConfig, localDeckStorage) :
+  si localDeckStorage.SelectedDeck != null
+     et localDeckStorage.SelectedDeck.IsEmpty == false :
+         retourner localDeckStorage.SelectedDeck        // cas normal
+
+  // repli : le deck sélectionné est absent ou vide
+  deck = new Deck()
+  deck.Name = "SelectedDeck"
+  si clientConfig.PremadeDecks != null et clientConfig.PremadeDecks.Length > 0 :
+      deck.CopyFromDeck(clientConfig.PremadeDecks[0])
+  sinon si localDeckStorage.Decks != null et localDeckStorage.Decks.Count > 0 :
+      deck.CopyFromDeck(localDeckStorage.Decks[0])
+  // sinon : deck reste vide (8 slots à 0 + 4 capacités à 0), juste nommé
+
+  localDeckStorage.SelectedDeck = deck
+  LocalDeckStorage.Save()
+  retourner localDeckStorage.SelectedDeck
 ```
 
-Le détail exact du repli est **inféré** ; la séquence `IsEmpty` → `CopyFromDeck` → `Save` est prouvée.
+Points prouvés par l'IL :
+
+- le repli n'a lieu que si `SelectedDeck == null` **ou** `SelectedDeck.IsEmpty()` ;
+- l'ordre de priorité est **`PremadeDecks[0]` d'abord**, puis **`Decks[0]`** ; un deck vide nommé `"SelectedDeck"` sinon ;
+- le résultat est **écrit dans `localDeckStorage.SelectedDeck`** puis **sauvegardé** (`LocalDeckStorage.Save()`), donc le repli est persistant dès la construction de `ClientDeckSelector`.
+
+`IsEmpty` est vrai quand les 8 unités **et** les 4 capacités sont toutes à `_id: 0`.
 
 ### 3.3 `SetDeck(Deck deck)` (`0x183CD03A0`)
 

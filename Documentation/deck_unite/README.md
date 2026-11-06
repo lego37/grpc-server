@@ -120,15 +120,20 @@ UnitPreviewVM.PreviewUnit(unitType)
 - `UnitPreviewRT` : 1024×1024, format `52`, AA 4, linéaire, sans mips ;
 - `AssetMemoryExtension.LoadUnitAsset` est le seul chargeur d'asset d'unité (prefab + sous-meshes + matériaux + audio) ;
 - `UnitPoolManager.UIPresentationTake(unitType, cosmeticEvents)` fournit l'instance `Unit` ;
-- `Unit3DRenderer.RenderUnit` applique `Render3DUnitConfig` (layer, rendering layer mask, label, swaps, hide labels).
+- `Unit3DRenderer.RenderUnit` applique `Render3DUnitConfig` (layer, rendering layer mask, label, swaps, hide labels) ;
+- le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`) et la **formule FOV** de `UnitPreviewScene.CalculateViewParams` (voir plus bas).
 
 **Ouvert / inféré** :
 
-- le choix exact du deck par défaut quand `SelectedDeck` est vide (premade deck) : la séquence IL le suggère, le détail n'est pas prouvé ;
-- l'usage de `_cockpitSceneAsset` : la scène cockpit est absente du build, donc `World*` retombe sur `UIMenuCanvas` ;
 - l'assignation runtime de `UnitPreviewRT` aux `RawImage` : les prefabs la référencent par GUID d'export, l'assignation par code pour le deck n'est pas nécessaire ;
 - la signification exacte de `UnitPreviewInstance.RenderContextId` au-delà de la clé `GetInstanceID()` du demandeur ;
-- les valeurs de `DeckConfiguration` (quels flags par slot) sont dans `GlobalConfigDefinition.asset`, pas dans le code.
+- les valeurs de `DeckConfiguration` (quels flags par slot) sont dans `GlobalConfigDefinition.asset`, pas dans le code ;
+- le format binaire du code de partage `Deck.ToHexString`.
+
+**Résolu depuis la première rédaction** :
+
+- **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`, `0x183CD0190`) : décodé par IL, sans inférence (`PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis sauvegarde) ;
+- **formule FOV** de `UnitPreviewScene.CalculateViewParams` (`0x183B73E30`) : `fov = 2·asin(\|bounds.extents\| / \|camera.position − lookAt\|)·(180/π)`, puis `camera.fieldOfView = _3dUIFOVOffset + fov + InGamePreviewFOVOffset(unite) + InGamePreviewFOVOffset(cosmétique)`.
 
 ---
 

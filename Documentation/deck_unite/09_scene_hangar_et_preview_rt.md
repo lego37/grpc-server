@@ -113,23 +113,63 @@ RenderUnit(params, forceUpdate)
   SampleAnimation(unit.gameObject, temps)       // pose d'aperçu
   CalculateViewParams(unit.gameObject, _lookAtLabel, out fov, out lookAt)
   appliquer la rotation / position / échelle (UnitDefinition + Render3DUnitConfig)
-  _camera.fieldOfView = fov (+ offsets)
-  _camera.transform.LookAt(lookAt)
+  camera.fieldOfView = _3dUIFOVOffset + fov + InGamePreviewFOVOffset(unite) + InGamePreviewFOVOffset(cosmétique)
+  camera.transform.LookAt(lookAt)
   _unit3DRenderer.UpdateRenderUnitArmyColor(params)
 ```
 
-`CalculateViewParams` :
+### 2.2.1 `CalculateViewParams` (formule prouvée)
+
+Désassemblage `0x183B73E30` :
 
 ```text
-trouver le TransformLabelComponent dont l'id == lookAtLabel
-pour chaque MeshRenderer / SkinnedMeshRenderer :
-    renderer.renderingLayerMask = _unitRenderConfig.RenderingLayerMask
-    bounds.Encapsulate(renderer.bounds)
-fov   = f(bounds.size, PreviewFOVOffset, _3dUIFOVOffset)
-lookAt = bounds.center (ou position du label)
+CalculateViewParams(viewGameObject, lookAtLabel, out fov, out lookAt) :
+
+  // 1. bounding box sur tous les renderers, et masque de rendu
+  bounds = Bounds()                       // accumulateur
+  pour chaque MeshRenderer / SkinnedMeshRenderer dans viewGameObject :
+      renderer.renderingLayerMask = _unitRenderConfig.RenderingLayerMask   // +0x1C
+      bounds.Encapsulate(boundsLocaux(renderer))
+
+  // 2. point visé
+  label = viewGameObject.GetComponent<TransformLabelComponent>() dont l'id == lookAtLabel
+  si label != null et label.transform != null :
+      lookAt = label.transform.position
+  sinon :
+      lookAt = bounds.center + viewGameObject.transform.position
+
+  // 3. champ de vision
+  radius   = magnitude(bounds.extents)                 // demi-diagonale de l'AABB
+  distance = magnitude(camera.position - lookAt)
+  angle    = asin(radius / distance)                   // radians ; clampé par asin
+  fov      = 2 * angle * 57.29578                      // 180/π → degrés
 ```
 
-Les détails numériques exacts de `f(...)` ne sont pas tous lisibles ; les **entrées** (bounds, `PreviewFOVOffset`, `_3dUIFOVOffset`) et les **sorties** (`fov`, `lookAt`) sont prouvées.
+Constantes et faits prouvés :
+
+| Élément | Valeur / preuve |
+|---|---|
+| constante radians→degrés | `0x1864E4B9C = 57.29578` (lu dans `.rdata` de `GameAssembly.dll`) |
+| demi-angle | `asin(radius / distance)` (appel `0x1806A2E18`) |
+| `radius` | magnitude des **extents** de l'AABB accumulée |
+| `distance` | `\|camera.position − lookAt\|` |
+| multiplicateur final | `×2` (`addss xmm0, xmm0`) puis stockage dans `*fov` |
+| masque de rendu | `renderer.renderingLayerMask = _unitRenderConfig.RenderingLayerMask` (`÷` `set_renderingLayerMask`, `0x185040120`) |
+
+**Composition des offsets** dans `RenderUnit` (`0x183B73090`) :
+
+```text
+camera.fieldOfView = _3dUIFOVOffset
+                   + fov
+                   + unitDefinition.InGamePreviewFOVOffset          // UnitDefinition, offset +0x80
+                   + cosmeticDefinition.InGamePreviewFOVOffset      // CosmeticDefinition, offset +0x50
+```
+
+- `_3dUIFOVOffset` : champ de `UnitPreviewScene` (+0x74), valeur du Hangar `0,3` ;
+- `unitDefinition` : `StaticTables.GetElement<UnitType>(params.UnitType).UnitDefinition` ;
+- `cosmeticDefinition` : `StaticTables.GetElement<CosmeticItem>(params.CosmeticSkin)._definition` (offset +0x18), ignoré si `CosmeticSkin == 0`.
+
+> **Ce n'est pas `PreviewFOVOffset` qui sert au Hangar** (celui-ci, `UnitDefinition` +0x5C, sert à la génération d'icônes). Le Hangar utilise `InGamePreviewFOVOffset` (+0x80) de l'unité et du cosmétique.
 
 ### 2.3 Auto-rotation
 

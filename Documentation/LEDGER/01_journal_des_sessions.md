@@ -307,9 +307,15 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - `_check_ui_links.py` généralisé (`--root`, défaut `ui_menus` + `deck_unite`) ;
   un lien préexistant corrigé (`shaders/README.md` → `../../../unity/SHADERS_FR.md`).
   Vérification : 513 liens, 0 cassé.
-- Reste ouvert (PARTIAL/inféré) : formule FOV exacte de
-  `UnitPreviewScene.CalculateViewParams` ; repli exact du deck vide ; valeurs
-  slot par slot de `GlobalConfig.DeckConfiguration` ; format hex de partage.
+- Résolutions supplémentaires (désassemblage) : **repli du deck vide** décodé
+  par IL (`ClientDeckSelector.GetSelectedDeck` : `PremadeDecks[0]` →
+  `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `Save`) ; **formule FOV**
+  de `UnitPreviewScene.CalculateViewParams` (`2·asin(|extents|/|cameraPos−lookAt|)·180/π`,
+  constante `57,29578` lue dans `.rdata`, offsets `_3dUIFOVOffset` +
+  `InGamePreviewFOVOffset` unité + cosmétique).
+- Reste ouvert (PARTIAL) : valeurs slot par slot de
+  `GlobalConfig.DeckConfiguration` ; format hex de partage ; sémantique
+  complète de `UnitPreviewInstance.RenderContextId`.
 
 ---
 

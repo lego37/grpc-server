@@ -109,11 +109,11 @@
 
 | # | Limite | Impact | Contournement |
 |---:|---|---|---|
-| 1 | le repli exact du deck quand `SelectedDeck` est vide est inféré | premier lancement | utiliser un premade explicite |
+| 1 | ~~le repli exact du deck quand `SelectedDeck` est vide est inféré~~ **résolu** (`GetSelectedDeck` décodé par IL : `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `Save`) | — | voir [04](04_persistance_et_comptes.md) §3.2 |
 | 2 | le format hex `Deck.ToHexString` n'est pas documenté | partage de deck | format versionné maison |
 | 3 | les valeurs de `GlobalConfig.DeckConfiguration` ne sont pas extraites slot par slot | layout exact | lire l'asset |
 | 4 | `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | multi-preview | un seul aperçu actif |
-| 5 | la formule exacte de `CalculateViewParams` (FOV) n'est pas entièrement décodée | cadrage | ajuster `PreviewFOVOffset`/`_3dUIFOVOffset` |
+| 5 | ~~la formule exacte de `CalculateViewParams` (FOV) n'est pas entièrement décodée~~ **résolue** (`2·asin(\|extents\|/\|cameraPos−lookAt\|)·180/π`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset` unité + cosmétique) | — | voir [09](09_scene_hangar_et_preview_rt.md) §2.2.1 |
 | 6 | `_cockpitSceneAsset` pointe une scène absente | `World*` | repli `UIMenuCanvas` |
 | 7 | `PlayMainScreen` hérité | aucun | ne pas l'utiliser |
 | 8 | le format exact des `UIEventConfigList` dépend du prefab | audio/événements | les relire |

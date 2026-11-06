@@ -227,8 +227,8 @@ Attendu : `UIPresentationTake`, `Initialize`, `TriggerAnimationsForState`, `Trig
 | `UnitPreviewRT` | Prouvé | S3 |
 | chargement d'unité | Prouvé | S1/S4 |
 | pool 3D | Prouvé | S1/S4 |
-| formule FOV exacte | Partiel | S4 |
-| repli deck vide | Inféré | S4 |
+| formule FOV exacte | Prouvé | S4 (`_dis_ups_calcview.txt`, constante `57,29578`) |
+| repli deck vide | Prouvé | S4 (IL `ClientDeckSelector.GetSelectedDeck`) |
 | format hex | Ouvert | — |
 
 ---

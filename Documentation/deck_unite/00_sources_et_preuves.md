@@ -78,6 +78,8 @@ Get-ChildItem -Recurse -Filter 'EditDeckScreen.prefab' |
 | config couches 3D | `Unit3DRenderer.RenderUnit` applique `Render3DUnitConfig` | S1 + S4 |
 | `GlobalConfig.DeckConfiguration` | `GlobalConfigDefinition._deckConfiguration` | S1 |
 | flags de slot | `UnitDefinition._deckSlotFlags` (Gunbot = `1`) | S2 `UnitDefinition_Gunbot.asset` |
+| repli du deck vide | `GetSelectedDeck` : `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `Save` | S1 + IL (`_tmp_deck_ClientDeckSelector_GetSelectedDeck.txt`) |
+| formule FOV du Hangar | `CalculateViewParams` `0x183B73E30` : `asin`, constante `57,29578` (`.rdata` `0x1864E4B9C`), `set_fieldOfView` | S4 (`_dis_ups_calcview.txt`) |
 
 ---
 

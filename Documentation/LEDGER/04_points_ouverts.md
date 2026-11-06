@@ -28,6 +28,8 @@ les points **non résolus**, avec la raison exacte.
 | **Aperçu 3D du deck** | 8 `3DUnit` layer 5, `z=-100`, caméra UI `m_CullingMask=32`, `UIRender3DUnitConfig` | `deck_unite/08` |
 | **Scène d'aperçu plein écran** | Hangar = `RGameMenuScene`, `UnitPreviewScene`, `Render Camera` (layer 10) → `UnitPreviewRT` 10242 | `deck_unite/09` ; UnityPy |
 | **Chargement d'une unité 3D** | `AssetMemoryExtension.LoadUnitAsset` → `UnitPoolManager.UIPresentationTake` → `Unit` | `deck_unite/10` |
+| **Formule FOV du Hangar** | `2·asin(\|extents\|/‖cameraPos−lookAt‖)·(180/π)` (constante `.rdata` `57,29578`) + `_3dUIFOVOffset` + `InGamePreviewFOVOffset` unité/cosmétique | `deck_unite/09` §2.2.1 |
+| **Repli du deck vide** | `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `LocalDeckStorage.Save()` | IL `ClientDeckSelector.GetSelectedDeck` |
 
 ---
 
@@ -98,10 +100,14 @@ Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/1
 Aucun `BLOCKER`. Le deck est entièrement documenté (`../deck_unite/`) ; les
 points ci-dessous sont des **détails numériques ou des replis** non prouvés.
 
+**Résolus le 2026-11-06** : la **formule FOV** de
+`UnitPreviewScene.CalculateViewParams` (`fov = 2·asin(|extents|/|cameraPos−lookAt|)·180/π`,
+constante `57,29578` dans `.rdata`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset`
+unité + cosmétique) et le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`
+décodé par IL). Détail : `../deck_unite/09` §2.2.1 et `../deck_unite/04` §3.2.
+
 | Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
 |---|---|---|---|
-| Formule FOV exacte de `UnitPreviewScene.CalculateViewParams` | **PARTIAL** | entrées (bounds, `PreviewFOVOffset`, `_3dUIFOVOffset`) et sorties (`fov`, `lookAt`) prouvées ; l'expression exacte n'est pas entièrement décodée | `deck_unite/09` §2.2 et `13` §4 |
-| Repli exact du deck vide (`ClientDeckSelector.GetSelectedDeck`) | **inféré** | séquence `IsEmpty` → `CopyFromDeck` → `Save` prouvée par IL ; le choix du premade n'est pas prouvé | `deck_unite/04` §3.2 |
 | Valeurs slot par slot de `GlobalConfig.DeckConfiguration` | **PARTIAL** | le contrat (8 `DeckSlotFlags`) est prouvé ; les valeurs de l'asset n'ont pas été extraites slot par slot | `deck_unite/03` §2.1, `05` |
 | Format du code hex de partage (`Deck.ToHexString`) | **PARTIAL** | les méthodes existent ; le format binaire n'est pas documenté | `deck_unite/04` §6.4 |
 | `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | **PARTIAL** | clé de demandeur prouvée ; sémantique complète non nécessaire (un seul aperçu actif) | `deck_unite/09` §5 |
