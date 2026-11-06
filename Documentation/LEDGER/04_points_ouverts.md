@@ -43,14 +43,16 @@ les points **non résolus**, avec la raison exacte.
 | Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
 |---|---|---|---|
 | Ordre des appels backend retail | **BLOCKER** | le backend retail n'est pas dans les artefacts ; le client n'ouvre que `FrontConnection`/`GameConnection` | ordre client → front (observé), ordre FrontEmu (référence), contrats des 11 services |
-| GUID Addressables non-UI | **BLOCKER** | les entrées non-UI (unités/VFX/scènes) ne sont pas dans les bundles extraits (recherche catalogue + scan brut) | les 3 GUID UI sont caractérisés : RenderTextures runtime + 1 null (voir `ui_menus/07` §3.2) ; inventaire `_ui_visual_inventory.json` |
+| GUID Addressables des **prefabs d'unités** | **RÉSOLU (63/64)** | les `UnitDefinition_*.asset` référencent 64 `PrefabAsset` ; **63** sont dans `_catalog_guid_addr.tsv` (ex. Gunbot `4f5624a4…` → `Gunbot`). Seul `UnitDefinition_Hunter` (`1983287f…`) manque (unité coupée, absente du catalogue). | `deck_unite/10` §2, `deck_unite/fonctions/05` |
+| GUID Addressables **VFX / textures spéciales / cockpit** | **BLOCKER (résiduel)** | `_Hologram_Noise` et la scène cockpit `b0e7222a…` sont absents de **tous** les bundles (scan brut) ; quelques GUID VFX ne sont pas résolus | les 3 GUID UI sont caractérisés (RenderTextures runtime + 1 null, `ui_menus/07` §3.2) ; `_Hologram_Noise` → fallback shader |
 | Usage réel debug / A-B | **BLOCKER** | dépend du backend retail (non livré) | champs protobuf documentés, usage client partiel |
 
-> Ces trois points sont des **contraintes externes** : les artefacts nécessaires
-> n'existent pas dans le build livré. Les approches alternatives (extraction
-> des bundles, émulation du front, lecture des `.proto`) ont été tentées et sont
-> documentées dans les fiches de domaine ; elles ne permettent pas de produire
-> la preuve manquante.
+> Les points `BLOCKER` restants sont des **contraintes externes** : les artefacts
+> nécessaires n'existent pas dans le build livré (backend, textures VFX
+> spécifiques, scène cockpit). Les prefabs d'unités, eux, sont **résolus** à
+> 63/64. Les approches alternatives (extraction des bundles, émulation du front,
+> lecture des `.proto`) ont été tentées et sont documentées dans les fiches de
+> domaine.
 
 ---
 

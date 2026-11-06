@@ -341,6 +341,9 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   Starforge+AdvancedStarforge). Fiches `02`, `05`, `07`, `12`, `14` corrigées.
 - `_solve` : nouveaux désassemblages `_dis_deckhex.txt`,
   `_dis_previewinst.txt`, `_dis_fn_*.txt` (assets, pools, ui deck/select/manage).
+- **GUID des prefabs d'unités** : 63/64 résolus dans `_catalog_guid_addr.tsv`
+  (seul `UnitDefinition_Hunter` manque) ; le BLOCKER « GUID non-UI » est donc
+  ramené aux VFX/textures spéciales et au cockpit.
 - Vérification : 12 fichiers `fonctions/`, 0 lien cassé.
 
 ---

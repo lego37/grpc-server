@@ -178,7 +178,8 @@ Dernière mise à jour : **30/10/2026**.
 
 | Sujet | État | Prochaine action |
 |---|---|---|
-| GUID Addressables non-UI | **BLOCKER externe** (entrées absentes des bundles extraits) | extraire les groupes Addressables si un build les contient |
+| GUID Addressables des prefabs d'unités | **RÉSOLU 63/64** (les `UnitDefinition_*.asset` → `_catalog_guid_addr.tsv` ; seul `Hunter` manque) | — |
+| GUID Addressables VFX / cockpit | **BLOCKER externe résiduel** (`_Hologram_Noise`, scène `b0e7222a…`, quelques VFX absents des bundles) | fallback documenté ; extraire si un build les contient |
 | 710 shaders HDRP/Unity internes | non récupérables sans décompilateur GPU | réécrire les shaders critiques (FOW, unités, VFX) |
 | Custom passes retail (`ProgressBarCustomPass`, `BlurCustomPass`, `SceneCameraCopy`, `FogOfWarOverlayPass`) | types `RGame` absents de HDRP 17.6 | réimplémenter (recettes dans `06`) |
 | `aiprogram.dll` hors partie | crash `GetAIInputAction` `+0xE383` | isolation processus / mode IA désactivé |

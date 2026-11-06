@@ -100,6 +100,29 @@ onLoaded(handle) :
 
 > Le prefab est chargé **en tant qu'asset**, pas instancié. L'instanciation est faite par `UnitPool`.
 
+### 2.2.1 Le `PrefabAsset` est résolvable (63/64)
+
+`UnitDefinition.PrefabAsset` est une `AssetReference` du catalogue. Vérification
+sur les 64 `UnitDefinition_*.asset` de l'export 2026 :
+
+| Résultat | Nombre |
+|---|---:|
+| `PrefabAsset` avec GUID | 64 |
+| GUID présent dans `_catalog_guid_addr.tsv` | **63** |
+| GUID absent | 1 (`UnitDefinition_Hunter`, `1983287f…`, unité coupée) |
+
+Exemple : Gunbot `4f5624a4407d02a48a3add7c1a3075d8` → `Gunbot`.
+
+```powershell
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+Select-String -Path _catalog_guid_addr.tsv -Pattern '4f5624a4407d02a48a3add7c1a3075d8'
+# -> 4f5624a4407d02a48a3add7c1a3075d8    Gunbot
+```
+
+Donc, pour une reconstruction, **on peut charger le prefab d'une unité par son
+GUID** via `Addressables.LoadAssetAsync<GameObject>(guid)`. Seul `Hunter` doit
+être traité comme absent (fallback ou retrait de la table).
+
 ### 2.3 Sous-meshes et événements
 
 `GatherSubmeshPrefabReference` parcourt :

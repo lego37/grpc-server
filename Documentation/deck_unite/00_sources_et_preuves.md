@@ -80,6 +80,8 @@ Get-ChildItem -Recurse -Filter 'EditDeckScreen.prefab' |
 | flags de slot | `UnitDefinition._deckSlotFlags` (Gunbot = `1`) | S2 `UnitDefinition_Gunbot.asset` |
 | repli du deck vide | `GetSelectedDeck` : `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `Save` | S1 + IL (`_tmp_deck_ClientDeckSelector_GetSelectedDeck.txt`) |
 | formule FOV du Hangar | `CalculateViewParams` `0x183B73E30` : `asin`, constante `57,29578` (`.rdata` `0x1864E4B9C`), `set_fieldOfView` | S4 (`_dis_ups_calcview.txt`) |
+| prefabs d'unités résolvables | 63/64 `PrefabAsset` présents dans `_catalog_guid_addr.tsv` ; seul `Hunter` manque | S1/S2 + catalogue |
+| bucket des unités | `Game = 1` (`xor ecx,ecx` + `lea r8d,[rcx+1]` avant `LoadUnitAsset`) | S4 (`0x183D3BF79`, `0x183B70FE9`) |
 
 ---
 
