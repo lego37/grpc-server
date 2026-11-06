@@ -190,3 +190,15 @@ Ces trois points sont listés dans
 | `IsSubscribed`, `SubscriptionPrice`, `UpdatePaidBattlepassPrice`, `CraftItems` | [`../warpath/fonctions/04_premium_prix.md`](../warpath/fonctions/04_premium_prix.md) |
 | `ProgressionVM`, `BattlepassMainScreenVM`, `UIBattlepassPurchaseLevelsVM`, `BattlepassPostGameVM` | [`../warpath/fonctions/05_ui_progressionvm.md`](../warpath/fonctions/05_ui_progressionvm.md) |
 | Émulateur (inventaire, générateurs, craft, achat, Cloud, battle pass) | [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md) |
+
+---
+
+## 11. VFX
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `EventRunner.Trigger*`, `EventHandleManager.TriggerUpdatableAndMonitorRequirement`, `VisualEffectEventConfig.Trigger/Play/CreateEventHandle` | [`../vfx/fonctions/01_event_pipeline.md`](../vfx/fonctions/01_event_pipeline.md) |
+| `VisualEffectManager.Init/PlayGlobalVisualEffect/PlayVisualEffectInstance/PlayLocalVisualEffect/ReclaimVisualEffects/AssignArmyColors`, `ActiveVisualEffect.IsFinished/Release` | [`../vfx/fonctions/02_visual_effect_manager.md`](../vfx/fonctions/02_visual_effect_manager.md) |
+| `InstancedVFXSystem..ctor/LateUpdate/ExecuteRootedVFXSignal/OnRootedVFXEvent`, `VFXAttachBinder` | [`../vfx/fonctions/03_instanced_vfx.md`](../vfx/fonctions/03_instanced_vfx.md) |
+| `TracerEffectEventConfig.Trigger/CreateEventHandle`, `TracerSystem..ctor/OnTracerEvent/LateUpdate/ProcessState/PlayHit` | [`../vfx/fonctions/04_tracer_system.md`](../vfx/fonctions/04_tracer_system.md) |
+| `SpraySystem.OnSpray/GetSprayTemplate`, `SprayFadeController.ScheduleFadeAndRelease`, `EmoteSystem.TriggerEmote`, `GroundDecalController.Awake` | [`../vfx/fonctions/05_spray_emote_decal.md`](../vfx/fonctions/05_spray_emote_decal.md) |

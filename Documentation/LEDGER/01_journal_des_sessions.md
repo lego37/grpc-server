@@ -462,6 +462,28 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — VFX : pile complète (session 16)
+- Création de `Documentation/vfx/` (README + 16 fiches 00–15) et
+  `vfx/fonctions/` (README + 5 fiches) : pipeline d'événements,
+  `VisualEffectManager`/pool, `InstancedVFXSystem`/binders GPU, tracers,
+  décalques/sprays/emotes, matériaux, VFX UI, assets, scènes, recettes.
+- Prouvé : **1 098** entrées VFX (123 `.vfx`, 266 prefabs, 412 textures,
+  89 meshes) ; **173** `VisualEffect` en scène (RGame1v1 73, RGame2v2 43,
+  RGameTemplate 32, RGamePlaneLarge 17, RGamePlane 8) ;
+  `EventCollectionTable` = **34** `EventConfigAsset`.
+- Prouvé : `VisualEffectManager.Init` `0x183C0DCC0`,
+  `PlayGlobalVisualEffect` `0x183C0E4B0`, `PlayVisualEffectInstance`
+  `0x183C0E800`, `PlayLocalVisualEffect` `0x183C0FBA0`,
+  `ReclaimVisualEffects` `0x183C0E090` ; `InstancedVFXSystem..ctor`
+  `0x183C28130`, `LateUpdate` `0x183C2AA70` ; `TracerSystem..ctor`
+  `0x183C5E090`, `OnTracerEvent` `0x183C635B0`, `LateUpdate` `0x183C62990` ;
+  `SpraySystem.OnSpray` `0x183C4DDC0`, `EmoteSystem.TriggerEmote` `0x183C22D20`.
+- Prouvé (négatif) : `TracerEffectEventConfig.CreateEventHandle` lève
+  `NotImplementedException` (tracers non looping).
+- Vérification : **2 064 liens, 0 cassé** ; 188 fichiers, 0 fence impaire.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

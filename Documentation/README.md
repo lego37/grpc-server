@@ -29,6 +29,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | UI | menus retail (Doozy/Bindy), canvas, prefabs, ViewModels, shaders | `ui_menus/` | [`ui_menus/README.md`](ui_menus/README.md) |
 | Deck d'unité | modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, aperçu 3D UI, scène Hangar + `UnitPreviewRT`, chargement des unités | `deck_unite/` | [`deck_unite/README.md`](deck_unite/README.md) |
 | Cosmétiques | slots/labels/items, loadout 12 slots (profil), `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, `UnitPreviewRT`/`CosmeticPreviewRT`, couleurs d'armée, emotes/sprays | `cosmetiques/` | [`cosmetiques/README.md`](cosmetiques/README.md) |
+| VFX | événements, `VisualEffectManager`/pool, `InstancedVFXSystem`/binders GPU, tracers, décalques/sprays/emotes, matériaux, VFX UI, 1 098 assets VFX, scènes | `vfx/` | [`vfx/README.md`](vfx/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -109,6 +110,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
 | Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
 | Obtenir un cosmétique | `Reward`/`Entitlement`, coffres, craft | [`warpath/08_acquisition_cosmetiques.md`](warpath/08_acquisition_cosmetiques.md) |
+| Ajouter/modifier un VFX | `VisualEffectEventConfig`, `EventCollection`, `InstancedVFXEventConfig` | [`vfx/03_evenements_et_eventowner.md`](vfx/03_evenements_et_eventowner.md), [`vfx/12_points_entree_et_extensions.md`](vfx/12_points_entree_et_extensions.md) |
+| Étendre le rendu VFX GPU | `InstancedVFXSystem`, `VFXAttachBinder` | [`vfx/05_instanced_vfx_et_binders.md`](vfx/05_instanced_vfx_et_binders.md) |
 
 ---
 
@@ -142,6 +145,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + serveur de référence + annexes protobuf |
 | Steam | [`steam/README.md`](steam/README.md) | complet | 16 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes |
 | Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
+| VFX | [`vfx/README.md`](vfx/README.md) | complet | 16 fiches + 5 fonctions : événements, manager/pool, instanced GPU, tracers, décalques/sprays/emotes, matériaux, UI, assets, scènes |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

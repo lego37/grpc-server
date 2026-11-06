@@ -30,6 +30,7 @@ Repository for the gRPC Server project
 - [Index des menus retail — 15 fiches](Documentation/ui_menus/README.md)
 - [Deck d'unité — modèle, persistance, écrans, 3D et scène Hangar](Documentation/deck_unite/README.md)
 - [Cosmétiques - modèle, loadout 12 slots, écrans, aperçus et scènes](Documentation/cosmetiques/README.md)
+- [VFX - événements, manager/pool, instanced GPU, tracers, décalques, matériaux, UI](Documentation/vfx/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)

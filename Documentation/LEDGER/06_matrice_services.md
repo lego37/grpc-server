@@ -281,3 +281,31 @@ du battle pass.
 
 Implémentation de référence : [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md)
 (31 tests, serveur HTTP, émulation Steam + Warpath).
+
+---
+
+## 14. VFX (16 fiches + 5 fonctions)
+
+Index : [`vfx/README.md`](../vfx/README.md). Couvre le pipeline d'événements,
+`VisualEffectManager`/pool, `InstancedVFXSystem`/binders GPU, tracers,
+décalques/sprays/emotes, matériaux, VFX UI, assets et scènes.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`vfx/00`](../vfx/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../vfx/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../vfx/02_flux_execution.md) | complet |
+| Événements / EventOwner | [`.../03_evenements_et_eventowner.md`](../vfx/03_evenements_et_eventowner.md) | complet |
+| `VisualEffectManager` / pool | [`.../04_visual_effect_manager_et_pool.md`](../vfx/04_visual_effect_manager_et_pool.md) | complet |
+| Instanced VFX / binders | [`.../05_instanced_vfx_et_binders.md`](../vfx/05_instanced_vfx_et_binders.md) | complet |
+| Tracers / projectiles / impacts | [`.../06_tracers_projectiles_et_impacts.md`](../vfx/06_tracers_projectiles_et_impacts.md) | complet |
+| Décalques / sprays / emotes | [`.../07_decals_sprays_et_emotes.md`](../vfx/07_decals_sprays_et_emotes.md) | complet |
+| Matériaux / shader properties | [`.../08_materiaux_et_shader_properties.md`](../vfx/08_materiaux_et_shader_properties.md) | complet |
+| VFX UI / shaders | [`.../09_ui_vfx_et_shaders.md`](../vfx/09_ui_vfx_et_shaders.md) | complet |
+| Assets / Addressables | [`.../10_assets_et_addressables.md`](../vfx/10_assets_et_addressables.md) | complet |
+| Scènes / chargement | [`.../11_scenes_et_chargement.md`](../vfx/11_scenes_et_chargement.md) | complet |
+| Points d'entrée | [`.../12_points_entree_et_extensions.md`](../vfx/12_points_entree_et_extensions.md) | complet |
+| Recettes | [`.../13_recettes.md`](../vfx/13_recettes.md) | complet |
+| Pièges et limites | [`.../14_pieges_et_limites.md`](../vfx/14_pieges_et_limites.md) | complet |
+| Vérifications | [`.../15_verifications.md`](../vfx/15_verifications.md) | complet |
+| Comportement par méthode | [`.../fonctions/README.md`](../vfx/fonctions/README.md) | complet |

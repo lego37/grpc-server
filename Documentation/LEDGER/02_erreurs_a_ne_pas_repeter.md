@@ -154,6 +154,24 @@ domaine ; ici on garde ce qui coûte cher.
 
 ---
 
+## L. VFX
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| « VFX = `ParticleSystem` » | le gameplay utilise **VFX Graph** | `UnityEngine.VFX.VisualEffect` |
+| instancier un `VisualEffect` à la main | fuite de pool | `IVisualEffectPool.Take` / `Release` |
+| VFX d'événement introuvable dans la scène | il est dans un `EventConfigAsset` | charger par `EventCollection` |
+| tracer avec `CreateEventHandle` | lève `NotImplementedException` | utiliser `Trigger` |
+| `InstancedVFXSystem` cherché comme MonoBehaviour | c'est un `IGameplaySystem` | `RGameInstance.InitSystems` |
+| `_bufferSize` du binder trop petit | index hors borne | dimensionner + `SetInvalid` |
+| `SetInvalid` oublié | slots fantômes | appeler pour chaque slot libre |
+| modifier `renderer.sharedMaterial` | casse le batching | `MaterialPropertyEffectComponent` |
+| couleurs d'équipe fausses | `AssignArmyColors` non appelé | passer `CosmeticArmyColors` |
+| spray permanent | `SprayFadeController` absent | le prefab doit en avoir un |
+| `UI Particle *` pris pour du VFX Graph | shaders legacy de `ParticleSystem` | voir `vfx/09` |
+
+---
+
 ## K. Assets, GUID et scènes
 
 | Symptôme | Cause | Correctif |

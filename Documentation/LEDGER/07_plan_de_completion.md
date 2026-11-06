@@ -115,6 +115,24 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2f. VFX (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| V1 | Pipeline d'événements (`UnitStateEvent`, `EventCollection`, `EventRunner`) | **COMPLETED** | [`../vfx/03_evenements_et_eventowner.md`](../vfx/03_evenements_et_eventowner.md) |
+| V2 | `VisualEffectManager` / pool / `ActiveVisualEffect` | **COMPLETED** | [`../vfx/04_visual_effect_manager_et_pool.md`](../vfx/04_visual_effect_manager_et_pool.md) |
+| V3 | `InstancedVFXSystem` / binders GPU | **COMPLETED** | [`../vfx/05_instanced_vfx_et_binders.md`](../vfx/05_instanced_vfx_et_binders.md) |
+| V4 | Tracers / projectiles / impacts | **COMPLETED** | [`../vfx/06_tracers_projectiles_et_impacts.md`](../vfx/06_tracers_projectiles_et_impacts.md) |
+| V5 | Décalques / sprays / emotes | **COMPLETED** | [`../vfx/07_decals_sprays_et_emotes.md`](../vfx/07_decals_sprays_et_emotes.md) |
+| V6 | Matériaux / shader properties | **COMPLETED** | [`../vfx/08_materiaux_et_shader_properties.md`](../vfx/08_materiaux_et_shader_properties.md) |
+| V7 | VFX UI / shaders | **COMPLETED** | [`../vfx/09_ui_vfx_et_shaders.md`](../vfx/09_ui_vfx_et_shaders.md) |
+| V8 | Assets / Addressables (1 098 entrées) | **COMPLETED** | [`../vfx/10_assets_et_addressables.md`](../vfx/10_assets_et_addressables.md) |
+| V9 | Scènes / chargement (173 `VisualEffect`) | **COMPLETED** | [`../vfx/11_scenes_et_chargement.md`](../vfx/11_scenes_et_chargement.md) |
+| V10 | Recettes / pièges / vérifications | **COMPLETED** | [`13`](../vfx/13_recettes.md), [`14`](../vfx/14_pieges_et_limites.md), [`15`](../vfx/15_verifications.md) |
+| V11 | Comportement par méthode | **COMPLETED** | [`../vfx/fonctions/README.md`](../vfx/fonctions/README.md) (5 fiches) |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

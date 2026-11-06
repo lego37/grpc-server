@@ -199,6 +199,36 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 
 ---
 
+## 5c. VFX
+
+**Statut** : **résolu** pour la documentation et les recettes.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| pipeline d'événements | **résolu** | [`../vfx/03_evenements_et_eventowner.md`](../vfx/03_evenements_et_eventowner.md) |
+| `VisualEffectManager` / pool | **résolu** | [`../vfx/04_visual_effect_manager_et_pool.md`](../vfx/04_visual_effect_manager_et_pool.md) |
+| instanced GPU / binders | **résolu** | [`../vfx/05_instanced_vfx_et_binders.md`](../vfx/05_instanced_vfx_et_binders.md) |
+| tracers / projectiles / impacts | **résolu** | [`../vfx/06_tracers_projectiles_et_impacts.md`](../vfx/06_tracers_projectiles_et_impacts.md) |
+| décalques / sprays / emotes | **résolu** | [`../vfx/07_decals_sprays_et_emotes.md`](../vfx/07_decals_sprays_et_emotes.md) |
+| matériaux / shader properties | **résolu** | [`../vfx/08_materiaux_et_shader_properties.md`](../vfx/08_materiaux_et_shader_properties.md) |
+| VFX UI / shaders | **résolu** | [`../vfx/09_ui_vfx_et_shaders.md`](../vfx/09_ui_vfx_et_shaders.md) |
+| assets / Addressables | **résolu** | [`../vfx/10_assets_et_addressables.md`](../vfx/10_assets_et_addressables.md) |
+| scènes / chargement | **résolu** | [`../vfx/11_scenes_et_chargement.md`](../vfx/11_scenes_et_chargement.md) |
+| recettes / pièges / vérifications | **résolu** | [`../vfx/13`](../vfx/13_recettes.md), [`14`](../vfx/14_pieges_et_limites.md), [`15`](../vfx/15_verifications.md) |
+
+**Limites explicites** :
+
+| Sujet | Statut | Raison |
+|---|---|---|
+| site de `new VisualEffectManager` / `new VisualEffectPool` | **résolu** | `RGameSingleton..ctor` `0x183DEA900` ; `Init` prouvé |
+| corps exact de `<ProcessUpdate>d__11.MoveNext` | **contrat** | la coroutine appelle `ReclaimVisualEffects` |
+| contenu intégral des 34 `EventConfigAsset` | **données** | volumineux ; structure prouvée par échantillon |
+| graphes `.vfx` (nodes) | **asset** | binaires ; reconstructibles dans Unity |
+| 2 GUID de swaps hologramme | **asset absent** | voir `deck_unite/09` §5.9 |
+| trajectoire des projectiles | **simulation** | `Simulation.dll` |
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
