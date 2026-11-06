@@ -229,6 +229,25 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 
 ---
 
+## 5d. Usage réel des packages sans référence
+
+**Statut** : `PARTIAL` — vérification non réalisée, méthode connue.
+
+| Sujet | Statut | Raison / méthode |
+|---|---|---|
+| `MagicaCloth2` | **à vérifier** | 0 référence dans les assemblies de jeu ; l'export ne permet pas de lire les `MonoScript` des prefabs (GUID factice `dd44eea…`) → résoudre les scripts depuis les bundles |
+| `Flexalon` | **à vérifier** | idem |
+| `Sirenix` (Odin) | **à vérifier** | idem |
+| `VolumetricWarFogRuntime` | **à vérifier** | idem ; 4 mentions dans la doc, jamais décrit |
+| `ALINE` | **à vérifier** | 1 seule référence, dans un sample `IE.RichFX/ChromaLines.cs` |
+| `Febucci` (TextAnimator) | **partiel** | 1 référence réelle : `EmoteDisplayVM` (voir lot LOT-21) |
+
+**Pourquoi ce n'est pas un BLOCKER** : l'absence d'usage en C# est prouvée ;
+seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
+[`09_roadmap_documentation.md`](09_roadmap_documentation.md).
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

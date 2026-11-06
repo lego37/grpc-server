@@ -146,6 +146,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Steam | [`steam/README.md`](steam/README.md) | complet | 16 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes |
 | Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
 | VFX | [`vfx/README.md`](vfx/README.md) | complet | 16 fiches + 5 fonctions : événements, manager/pool, instanced GPU, tracers, décalques/sprays/emotes, matériaux, UI, assets, scènes |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 22 lots P0–P3 : systèmes, collections, signaux, aptitudes, objectifs, animation, audio, IA, UI, protos, intégrations |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
@@ -168,6 +169,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | `06_matrice_services.md` | matrice service → fiche → état |
 | `07_plan_de_completion.md` | checklist COMPLETED/PARTIAL/BLOCKER |
 | `08_inventaire_fonctions.md` | fonction → fiche de comportement (tous domaines) |
+| [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : ce qui reste à documenter, priorités P0–P3, dépendances, définition de « terminé », suivi |
+| [`09_roadmap_annexes/`](LEDGER/09_roadmap_annexes/annexe_a_inventaire_types.md) | annexe A : inventaire exhaustif des types par lot ; annexe B : scripts, mesures, méthode d'audit |
 
 ---
 

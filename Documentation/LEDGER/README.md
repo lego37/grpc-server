@@ -44,3 +44,6 @@ documentation**. Voir [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_rep
 | [`06_matrice_services.md`](06_matrice_services.md) | service → fiche → état |
 | [`07_plan_de_completion.md`](07_plan_de_completion.md) | checklist COMPLETED/PARTIAL/BLOCKER |
 | [`08_inventaire_fonctions.md`](08_inventaire_fonctions.md) | fonction → fiche de comportement (tous domaines) |
+| [`09_roadmap_documentation.md`](09_roadmap_documentation.md) | **feuille de route** : ce qui reste, priorités, dépendances, suivi |
+| [`09_roadmap_annexes/annexe_a_inventaire_types.md`](09_roadmap_annexes/annexe_a_inventaire_types.md) | inventaire exhaustif des types par lot |
+| [`09_roadmap_annexes/annexe_b_preuves_et_outils.md`](09_roadmap_annexes/annexe_b_preuves_et_outils.md) | scripts d'audit, mesures, méthode |

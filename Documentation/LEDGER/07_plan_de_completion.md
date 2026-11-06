@@ -141,6 +141,11 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
    est complète ; les fiches de domaine sont vérifiées une par une (voir
    `08_inventaire_fonctions.md`). Restent des mesures externes (ticket Steam,
    backend retail, assets non extraits), pas des fonctions non décrites.
+3. **Sujets du jeu non encore documentés** : la liste, les priorités et les
+   dépendances sont désormais dans
+   [`09_roadmap_documentation.md`](09_roadmap_documentation.md) (22 lots P0–P3,
+   mesurés par `serveur/analysis/_audit_doc_coverage.py`). Ce fichier ne les
+   duplique pas : il renvoie à la feuille de route.
 
 ## 4. Règle
 

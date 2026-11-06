@@ -482,6 +482,33 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `NotImplementedException` (tracers non looping).
 - Vérification : **2 064 liens, 0 cassé** ; 188 fichiers, 0 fence impaire.
 
+## 2026-11-06 — Audit de couverture et feuille de route (session 17)
+- Audit de `DiffableCs` : **15 240** `.cs`, 15 assemblies de jeu, **3 764**
+  types, **58** namespaces ; **2 142** types mentionnés (**57 %**), **1 622**
+  jamais mentionnés.
+- Création de [`09_roadmap_documentation.md`](09_roadmap_documentation.md)
+  (22 lots P0–P3) et de `09_roadmap_annexes/` :
+  - annexe A : inventaire exhaustif des types par namespace, ordre des 31
+    systèmes enregistrés, assets d'objectifs, 797 types `Uncapped` groupés ;
+  - annexe B : scripts d'audit, matrice des 58 namespaces, méthode `fileID`.
+- Prouvé : `RGameInstance.InitSystems` (`0x183DE1510`) enregistre **31**
+  systèmes ; `DebugDrawSystem` et `ProfilingSystem` ne le sont pas ;
+  `ResetMode { SoftReset = 0, HardReset = 1 }`.
+- Prouvé : les missions de l'`ObjectiveFramework` sont des **graphes Unity
+  Visual Scripting** sérialisés dans les `.asset` (unités
+  `Uncapped.ObjectiveFramework.*`).
+- Prouvé : asset → classe par **`fileID` de `m_Script`** (GUID factice
+  `dd44eea…`) : 136 `ObjectiveDefinition`, 26 `DynamicTutorialTipDefinition`,
+  22 `MenuObjectiveStepDefinition`, 16 `DynamicTutorialTipGroupDefinition`,
+  3 `OpponentObjectiveDefinition`, 2 `ProvingGroundsDefinition`, 1
+  `ObjectiveController`, 1 `MissionDefinition` = **207 assets**.
+- Prouvé (négatif) : `MagicaCloth2`, `Flexalon`, `Sirenix`, `VolumetricWarFog`,
+  `ALINE` n'ont aucune référence dans les assemblies de jeu ; l'export ne permet
+  pas de trancher pour les prefabs → lot LOT-22.
+- Scripts versionnés : `_audit_doc_coverage.py`, `_audit_roadmap_types.py`,
+  `_audit_asset_signatures.py` (excluent `09_roadmap*` du corpus de mesure).
+- Décision en attente : ordre d'exécution des lots (proposition §10).
+
 ---
 
 ## Prochaine session - checklist

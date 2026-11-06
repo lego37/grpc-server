@@ -1,0 +1,1140 @@
+# Feuille de route — ce qui reste à documenter
+
+**Rôle** : dire **exactement** ce qui n'est pas encore documenté dans Battle Aces,
+pourquoi c'est important pour l'exécution du jeu, dans quel ordre le traiter, et
+comment savoir qu'un sujet est terminé.
+
+**Statut** : proposition — l'ordre d'exécution doit être validé avant de
+commencer un lot.
+
+**Dernière mesure** : 2026-11-06, build retail `37822`, HEAD `00ed1f7`.
+
+**Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
+fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
+
+---
+
+## 0. Comment utiliser ce document
+
+1. Lire §2 pour connaître l'écart réel.
+2. Choisir un lot dans §5 (ou valider l'ordre du
+   §10).
+3. Ouvrir la fiche détaillée du lot (`§6` à `§9`) : elle liste le code, l'état
+   actuel, les livrables et les preuves à produire.
+4. Utiliser l'annexe A pour la liste **exhaustive** des types à couvrir.
+5. Cocher le lot dans §15 quand il est terminé.
+
+---
+
+## 1. Ce que « documenté » veut dire ici
+
+Un sujet est **documenté** quand une fiche permet d'**écrire du code** sans
+relire le binaire : rôle, cartographie, flux, dépendances, points d'entrée,
+contraintes, signatures, recettes, preuves. C'est le contrat
+[`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
+
+Trois niveaux sont distingués dans toute la feuille de route :
+
+| Niveau | Sens | Exemple |
+|---|---|---|
+| **complet** | fiche conforme au contrat, reproduite et vérifiée | `vfx/`, `warpath/`, `steam/` |
+| **partiel** | sujet cité, parfois décrit, mais pas de fiche actionnable | `RGame/05` pour les 31 systèmes |
+| **absent** | le nom du type n'apparaît nulle part | `ObjectiveFramework` (5 % des types) |
+
+La mesure automatique de `§2` compte les types **mentionnés** : c'est un
+**majorant** de la couverture. Un type cité dans un tableau de famille compte
+comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
+sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
+
+---
+
+## 2. Tableau de bord mesuré
+
+### 2.1 Volumétrie
+
+| Mesure | Valeur |
+|---|---:|
+| Fichiers `.cs` dans `DiffableCs` | 15 240 |
+| Dossiers d'assemblies (tous) | 137 |
+| Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
+| Types dans les assemblies de jeu | **3 764** |
+| Namespaces de jeu | **58** |
+| Types mentionnés dans `Documentation/` | 2 142 (**57 %**) |
+| Types jamais mentionnés | **1 622** |
+
+### 2.2 Couverture par namespace (extrait)
+
+Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_audit_doc_coverage.py).
+
+> Le corpus de mesure est `Documentation/` **hors `LEDGER/`** : le LEDGER
+> (journal, registre, feuille de route) cite des types sans les documenter.
+> L'inclure rendrait la mesure instable et auto-réalisatrice.
+
+| Namespace | Fichiers | Types | Mentionnés | % | Verdict |
+|---|---:|---:|---:|---:|---|
+| `Uncapped` | 1 406 | 1 607 | 810 | 50 % | partiel |
+| `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
+| `Uncapped.ObjectiveFramework` | 112 | 119 | 6 | **5 %** | **absent** |
+| `Uncapped.Systems` | 50 | 99 | 53 | 54 % | partiel |
+| `Uncapped.Signals` | 84 | 86 | 41 | 48 % | partiel |
+| `Uncapped.Collections` | 34 | 56 | 16 | 29 % | **absent** |
+| `Uncapped.Collections.ComponentBuffers` | 19 | 21 | 8 | 38 % | **absent** |
+| `IE.RichFX` | 46 | 63 | 23 | 37 % | absent |
+| `Uncapped.FogOfWar` | 8 | 9 | 4 | 44 % | partiel |
+| `Uncapped.AI` | 22 | 22 | 20 | 91 % | partiel |
+| `Uncapped.Extensions` | 16 | 19 | 3 | 16 % | absent |
+| `(global)` (`Assembly-CSharp`) | 54 | 92 | 15 | 16 % | absent |
+| `GameManagerPb` | 11 | 21 | 10 | 48 % | partiel |
+| `MatchmakingPb` | 4 | 9 | 3 | 33 % | partiel |
+| `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` | 39 | 42 | 19 | 45 % | partiel |
+| `Uncapped.Flatbuffers` | 89 | 89 | 89 | 100 % | **complet** |
+| `CommonPb` / `GamePb` / `FrontPb` | 504 | 527 | 486 | 92 % | quasi complet |
+
+> `Uncapped.Flatbuffers` est déjà couvert par
+> [`../reseau_et_steam/rgame_generated/06_sim_et_flatbuffers.md`](../reseau_et_steam/rgame_generated/06_sim_et_flatbuffers.md) :
+> ne pas le recompter comme manque.
+
+### 2.3 Ce que la mesure ne dit pas
+
+- elle ne mesure pas la **qualité** d'une fiche : `RGame/05` cite 31 systèmes
+  dans un tableau, ce qui les fait compter comme « mentionnés » ;
+- elle ne couvre pas les **assets** (objets, prefabs, tables) : ils sont comptés
+  séparément dans les lots ;
+- elle ne couvre pas le **natif** (`Simulation.dll`, `GameAssembly.dll`) : il est
+  traité par [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md)
+  et [`../HDRP/`](../HDRP/README.md).
+
+---
+
+## 3. Déjà complet — ne pas refaire
+
+| Domaine | Dossier | Volume | Ce qui est couvert |
+|---|---|---:|---|
+| Deck d'unité | [`../deck_unite/`](../deck_unite/README.md) | 16 fiches + 11 fonctions | slots, flags, loadout, 3D UI, Hangar, chargement |
+| Cosmétiques | [`../cosmetiques/`](../cosmetiques/README.md) | 15 fiches + 9 fonctions | slots, labels, items, couleurs, emotes/sprays, aperçus |
+| Steam | [`../steam/`](../steam/README.md) | 16 fiches + 5 fonctions | inventaire, craft, achat, Cloud, microtransactions |
+| Warpath (battle pass) | [`../warpath/`](../warpath/README.md) | 13 fiches + 5 fonctions | modèle, progression, récompenses, premium |
+| VFX | [`../vfx/`](../vfx/README.md) | 16 fiches + 5 fonctions | événements, manager/pool, GPU instancié, tracers, décalques |
+| UI / menus | [`../ui_menus/`](../ui_menus/README.md) | 15 fiches + 13 services + 12 shaders | écrans, navigation, lifecycle, canvas, shaders |
+| HDRP / scènes / unités | [`../HDRP/`](../HDRP/README.md) | 12 fiches | pipeline, cartes, unités, replays |
+| Réseau / backend | [`../reseau_et_steam/`](../reseau_et_steam/README.md) | 10 fiches + 11 services | contrats, protos, gRPC, flatbuffers |
+| IA / navigation / collisions | [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md) | 10 fiches + 14 fonctions | moteur natif, fuzzy, profils, commandes |
+| `RGame` (cartographie) | [`../RGame/`](../RGame/README.md) | 12 fiches + 9 fonctions | structure, cycle de vie, services, simulation |
+
+**Règle** : un lot ci-dessous ne doit **pas** re-documenter ces domaines ; il
+peut les compléter par des renvois.
+
+---
+
+## 4. Partiel — à compléter, pas à refaire
+
+| Sujet | Fiche existante | Ce qui manque |
+|---|---|---|
+| Systèmes de gameplay | [`../RGame/05_partie_simulation_et_gameplay.md`](../RGame/05_partie_simulation_et_gameplay.md) §2.1 | comportement, ordre, `Reset`, jobs, dépendances |
+| ViewModels | [`../RGame/08_ui_et_viewmodels.md`](../RGame/08_ui_et_viewmodels.md) | 154 VM non énumérés, flux par écran |
+| Profils IA | [`../IA_Navigation_Collisions/03_profils_et_assets_ia.md`](../IA_Navigation_Collisions/03_profils_et_assets_ia.md) | lien avec `AIProfileObject` managé et les règles HQ |
+| Fog of War | [`../RGame/05`](../RGame/05_partie_simulation_et_gameplay.md) §5.2, [`../ui_menus/shaders/05_sg_ui_minimap.md`](../ui_menus/shaders/05_sg_ui_minimap.md) | `FogOfWarManager`, compute, overlay pass |
+| Protos secondaires | [`../reseau_et_steam/rgame_generated/`](../reseau_et_steam/rgame_generated/README.md) | champs/oneofs de `GameManagerPb`, `MatchmakingPb`, `DiscoveryPb`, `PartyPb`, `RewardPb` |
+| Replay | [`../HDRP/10_replays.md`](../HDRP/10_replays.md) | spectateur, `SpectatedPlayerOption`, `SpectatorPlaybackScalar` |
+| Modèle de données | [`../RGame/12_echecs_limites_et_questions.md`](../RGame/12_echecs_limites_et_questions.md) Q19–Q20 | format `IntegerElement`, `GlobalConfigDefinition → GameConfig` |
+
+---
+
+## 5. Vue d'ensemble des lots
+
+`Charge` : S ≤ 1 session · M = 2–4 · L = 5–10 · XL > 10 sessions.
+
+### Phase 1 — P0, socle d'exécution
+
+| Lot | Sujet | Types | Charge | Débloque |
+|---|---|---:|---|---|
+| LOT-01 | Systèmes de gameplay (31 enregistrés) | 105 | XL | la boucle de partie, l'ordre d'update, `Reset` |
+| LOT-02 | Collections + component buffers | 77 | L | lecture/écriture de l'état de simulation |
+| LOT-03 | Catalogue des 86 signaux | 86 | M | câblage services ↔ systèmes, flux de boot |
+| LOT-04 | Capacités, ciblage, coûts, statuts | ~91 | XL | cast, cooldowns, HUD d'aptitudes, règles IA |
+
+### Phase 2 — P1, contenu de partie
+
+| Lot | Sujet | Types | Charge | Débloque |
+|---|---|---:|---|---|
+| LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds |
+| LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés |
+| LOT-07 | Audio (containers, mixers, announcer) | 36 | L | tout le pipeline audio |
+| LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | dégâts, portée, stats, conditions |
+| LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay |
+| LOT-10 | IA managée (profils, règles) | 22 | M | authoring IA, difficulté |
+| LOT-11 | Conditions, exigences, labels | 85 | L | tout le système de conditions |
+
+### Phase 3 — P2, présentation et méta
+
+| Lot | Sujet | Types | Charge | Débloque |
+|---|---|---:|---|---|
+| LOT-12 | ViewModels restants | ~212 | XL | écrans secondaires, dialogues |
+| LOT-13 | Map, caméra, entrées | ~40 | M | caméra, minimap, contrôles |
+| LOT-14 | Quêtes, alertes, social | ~25 | M | daily/weekly, pings, party |
+| LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
+| LOT-16 | Replay / spectateur | ~5 | S | observation, replay UI |
+
+### Phase 4 — P3, annexes et intégrations
+
+| Lot | Sujet | Types | Charge | Débloque |
+|---|---|---:|---|---|
+| LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages |
+| LOT-18 | `IE.RichFX` | 63 | M | effets d'image |
+| LOT-19 | Fixed-point et maths | ~17 | S | déterminisme, conversions |
+| LOT-20 | Utilitaires et extensions | ~47 | M | helpers transverses |
+| LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
+| LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
+
+**Total des types non mentionnés couverts par les lots** : ~1 622 (les lots se
+recoupent : un type de `Uncapped.Systems` peut aussi être cité par LOT-02).
+
+---
+
+## 6. Phase 1 — P0 (socle d'exécution)
+
+> Ces quatre lots sont **prioritaires** parce que tous les autres en dépendent :
+> sans eux, on ne peut ni lire l'état de simulation, ni savoir dans quel ordre
+> les systèmes tournent, ni reproduire une partie.
+
+### LOT-01 — Systèmes de gameplay managés (P0)
+
+**Volume** : `Uncapped.Systems` 99 types + `Uncapped.Systems.Settings` 6 types,
+56 fichiers. **Charge : XL.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Systems/` et
+`DiffableCs/RGame/Uncapped/Systems/Settings/`.
+
+**État actuel** : un tableau de familles dans
+[`../RGame/05_partie_simulation_et_gameplay.md`](../RGame/05_partie_simulation_et_gameplay.md) §2.1
+(4 lignes regroupant 31 systèmes). Seuls les 4 systèmes VFX/tracer ont une fiche
+complète ([`../vfx/`](../vfx/README.md)).
+
+**Ce qui manque** :
+
+- le **contrat** exact : `IGameplaySystem.Reset(ResetMode)`,
+  `IUpdateGameSystem.Update()`, `ILateUpdateGameSystem.LateUpdate()`,
+  `IJobUpdate.MaxSteps` / `UpdateSteps(stepIndex, lastStep)` ;
+- l'**ordre d'enregistrement** (prouvé : `RGameInstance.InitSystems`
+  `0x183DE1510`, 31 systèmes, liste en
+  [annexe A §A.1](09_roadmap_annexes/annexe_a_inventaire_types.md)) ;
+- l'**ordre d'exécution** réel (tableaux `_updateSystems` / `_lateUpdateSystems`,
+  jobs triés par `MaxSteps`) ;
+- le comportement de chacun des 27 systèmes non VFX : `FundSystem`,
+  `CapacitySystem`, `ActivationSystem`, `HealthSystem`, `TechSystem`,
+  `SpawnWorkerSystem`, `ExpansionCreatedSystem`, `UnitInterpolationSystem`,
+  `FixedRotationSystem`, `RepresentativeSystem`, `DirectionalSectorSystem`,
+  `SelectionCircleSystem`, `RangePreviewSystem`, `UnitFadeSystem`,
+  `LightSystem`, `LightLimiterSystem`, `KillStreakSystem`, `BalanceOfPowerSystem`,
+  `TimelineSystem`, `TimeSystem`, `MapSystem`, `ConditionStatsTrackingSystem`,
+  `DeathSpawnPrefabSystem`, `PresentationLabelsSystem`, `DynamicResolutionSystem`,
+  `FrameRateLimiterSystem`, `LargeGroupAudioSystem` ;
+- les **2 systèmes non enregistrés** (`DebugDrawSystem`, `ProfilingSystem`) :
+  pourquoi ils existent, qui les instancie ;
+- `ResetSystems(ResetMode)` et ce que « soft » et « hard » remettent à zéro.
+
+**Débloque** :
+
+- répondre aux questions 9–12 de
+  [`../RGame/12_echecs_limites_et_questions.md`](../RGame/12_echecs_limites_et_questions.md)
+  (cadence, seuil de rattrapage, checksums) ;
+- comprendre pourquoi une unité « saute » ou « tourne mal » à la reconstruction
+  (`UnitInterpolationSystem`, `FixedRotationSystem`) ;
+- reproduire une partie sans le client : ordre des systèmes et dépendances ;
+- documenter LOT-02, LOT-03, LOT-08 et LOT-11 (ils consomment ces systèmes).
+
+**Dépend de** : LOT-02 (buffers), LOT-03 (signaux).
+
+**Livrables** : `Documentation/systems/`
+— `README.md`, `00_sources_et_preuves.md`, `01_contrat_et_ordre.md`,
+`02_economie.md`, `03_combat_et_etats.md`, `04_presentation_et_rendu.md`,
+`05_temps_et_cadence.md`, `06_jobs_et_parallelisme.md`,
+`07_systemes_non_enregistres.md`, `08_points_entree.md`, `09_recettes.md`,
+`10_pieges_et_limites.md`, `11_verifications.md`, `fonctions/` (1 fiche par
+système non VFX).
+
+**Preuves à produire** : `il2cpp_disasm.py` sur chaque `Reset`/`Update`/
+`LateUpdate`, `_il2cpp_type_refs.py` pour les appelants, ordre réel via
+`InitSystems` + `_updateSystems`.
+
+---
+
+### LOT-02 — Collections et component buffers (P0)
+
+**Volume** : `Uncapped.Collections` 56 types + `ComponentBuffers` 21 types,
+53 fichiers. **Charge : L.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Collections/`,
+`DiffableCs/RGame.Collections/Uncapped/Collections/`,
+`.../Collections/ComponentBuffers/`.
+
+**État actuel** : cités 26 fois, jamais décrits. Les fiches
+[`../RGame/05`](../RGame/05_partie_simulation_et_gameplay.md) et
+[`../deck_unite/10_chargement_unites_3d.md`](../deck_unite/10_chargement_unites_3d.md)
+les mentionnent sans contrat.
+
+**Ce qui manque** :
+
+- `ComponentBuffer<T>` / `ComponentArrayBuffer<T>` /
+  `IReadOnlyComponentBuffer<T>` : indexation par `entityId`, trous, `Valid` ;
+- `EntityComponentBuffers` et `SimFrameComponentBuffers` : quels buffers existent,
+  qui les remplit, à quel frame ;
+- `NativeSparseDataSet<T>`, `NativeSparseSet`, `EntityIdSet`,
+  `AbstractSparseSet` : sparse set, `LookupResult`, itération ;
+- `UnitSelectionSet` / `UnitSet` / `LedUnitSet` : sélection, contrôle ;
+- `FixedCapacityArray<T>`, `FixedCapacityArrayView<T>`, `OrderedDictionary` ;
+- `SimFrameCollection`, `ComponentLookup`, `HitByEventData`, `StatusEffectData`,
+  `SelfDestructAuthorizationData` ;
+- `SimFrameComponentBufferUsageMetrics` (métriques d'usage).
+
+**Débloque** :
+
+- **lire l'état de simulation** (PV, position, vélocité, statuts, capacité,
+  tech) sans deviner les offsets ;
+- écrire un système compatible (LOT-01) ;
+- comprendre les buffers de présentation utilisés par VFX et l'interpolation ;
+- débloquer LOT-04 (statuts), LOT-08 (stats), LOT-09 (vision).
+
+**Dépend de** : rien (couche basse).
+
+**Livrables** : `Documentation/collections/` — `README.md`,
+`01_sparse_sets.md`, `02_componentbuffers.md`, `03_entityid_et_selection.md`,
+`04_buffers_natifs_et_jobs.md`, `05_simframe_buffers.md`, `06_recettes.md`,
+`07_pieges_et_limites.md`, `fonctions/` (5 fiches).
+
+**Preuves à produire** : signatures, offsets, `_il2cpp_type_refs.py` pour les
+producteurs/consommateurs, tests de lecture sur une capture de frame.
+
+---
+
+### LOT-03 — Catalogue des signaux (P0)
+
+**Volume** : `Uncapped.Signals` 86 types, 84 fichiers ; + `Uncapped.UI.Signals`
+10 (lot UI). **Charge : M.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Signals/`.
+
+**État actuel** : le **mécanisme** `SignalRouter` est documenté
+([`../RGame/03_services_et_composition.md`](../RGame/03_services_et_composition.md) §1),
+mais **45 signaux sur 86 ne sont même pas nommés** dans la documentation.
+
+**Ce qui manque** : pour chaque signal — champs, type, émetteur(s), abonné(s),
+thread, moment du cycle de vie.
+
+Signaux critiques non documentés (extrait) :
+
+| Signal | Ce qu'il porte | À vérifier |
+|---|---|---|
+| `CapacityInitializedSignal` | capacité d'une armée | qui l'émet, qui l'écoute |
+| `CapacityReleaseSignal` | libération de capacité | idem |
+| `HealthComponentInitializedSignal` | PV présentés | `HealthSystem` ↔ HUD |
+| `MapLoadedSignal` | carte prête | ordre de boot |
+| `ReadyToPlaySignal` | partie prête | entrée en jeu |
+| `StartFTUESignal` / `QuitFTUESignal` | FTUE | `ObjectiveFramework` |
+| `PlayerCanIssueInputCommandsSignal` | input | `TogglePlayerInputState` |
+| `InsufficientResourcesSignal` | coût | HUD |
+| `InvalidUnitPlacementSignal` | placement | HUD |
+| `ExpansionBuiltSignal` | expansion | `ExpansionCreatedSystem` |
+| `CountdownFinishedSignal` | décompte | intro de partie |
+| `RegisterKillStreakSignal` / `RegisterTimelineSignal` | enregistrement | `KillStreakSystem`, `TimelineSystem` |
+| `ControlGroupChangedSignal` | groupes | UI / input |
+| `ReturnedToMainMenuSignal` | sortie de partie | cleanup |
+| `ResetSystemsAndManagersSignal` | reset | `RGameInstance` |
+
+**Débloque** :
+
+- répondre aux questions 1–4 de
+  [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) (flags de
+  prédiction, transitions de tutoriel) ;
+- reconstruire le **flux de boot** et les transitions de menu sans inférence ;
+- documenter LOT-01, LOT-05, LOT-11, LOT-12 (chaque système/écran est câblé par
+  signal).
+
+**Dépend de** : rien ; **débloque** : presque tout.
+
+**Livrables** : `Documentation/signals/` — `README.md`,
+`01_mecanisme_et_contrat.md`, `02_signaux_jeu.md`, `03_signaux_presentation.md`,
+`04_signaux_ui_et_menu.md`, `05_signaux_reseau_et_session.md`,
+`06_tableau_emetteur_abonne.md`, `07_recettes.md`, `08_verifications.md`.
+
+**Preuves à produire** : `_il2cpp_type_refs.py <Signal>` pour chaque struct
+(émetteurs), `Subscribe<...>` / `Publish(...)` dans les désassemblages.
+
+---
+
+### LOT-04 — Capacités et combat (P0)
+
+**Volume** : ~91 types de `Uncapped` (heuristique) + protos `GamePb`
+(`AbilityConfig`, `ProjectileConfig`, …). **Charge : XL.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Ability*.cs`, `.../Condition*Ability*.cs`,
+`RGame.Generated/GamePb/AbilityConfig.cs`.
+
+**État actuel** : partiel. `../deck_unite/` couvre les **slots** d'aptitudes,
+pas le **cast**. `../IA_Navigation_Collisions/` couvre les règles IA qui
+utilisent les aptitudes.
+
+**Ce qui manque** :
+
+- `AbilityDefinition` / `AbilityConfig` / `AbilityGroup` : hiérarchie, champs,
+  `AbilityGroupType`, `AbilityGroupUIVisibilityState` ;
+- cast : `ActivateAbility`, `AbilityCostResult`, `AlwaysCastable`,
+  `CastAbilityCondition`, `CastAbilityNearLatestUnitCondition` ;
+- ciblage : `AbilityButtonActivationStatus`, `AbilitySlotEditorAttribute`,
+  `BestPositionResult`, `IUnitTargetInputData` ;
+- statuts : `ApplyStatusEffectAbilityDefinition`,
+  `ApplyStatusEffectsAbilityConfig` (lié à `StatusEffect`,
+  `StatusEffectDefinition`, `StatusEffectTable`) ;
+- aptitudes spécifiques : `AttackAbilityDefinition`, `BuildExpansionAbilityConfig`,
+  `BuildUnitFromDeckAbilityDefinition`, `AttachUnitArmyAbilityDefinition` ;
+- coûts et répétition : `AbilityRepeatTimeElement`, `AbilityRepeatTimeTable`.
+
+**Débloque** :
+
+- comprendre **comment une aptitude est castée** (validation, coût, ciblage,
+  cooldown) : prérequis pour le HUD et pour l'IA ;
+- relier `GamePb.AbilityConfig` aux assets `AbilityDefinition` ;
+- débloquer LOT-08 (stats) et LOT-10 (règles IA).
+
+**Dépend de** : LOT-02, LOT-08.
+
+**Livrables** : `Documentation/abilities/` — `README.md`,
+`01_modele_de_donnees.md`, `02_chargement_et_assets.md`, `03_cast_et_validation.md`,
+`04_ciblage_et_indicateurs.md`, `05_couts_et_cooldowns.md`, `06_statuts.md`,
+`07_aptitudes_specifiques.md`, `08_points_entree.md`, `09_recettes.md`,
+`10_pieges_et_limites.md`, `fonctions/` (6 fiches).
+
+**Preuves à produire** : désassemblage de `AbilityCasterFactory`,
+`ContextualAbilityCaster`, `AbilityCaster`, `AbilityGroup` ; inventaire des
+assets `AbilityDefinition`/`AbilityGroup` par `fileID` de `m_Script`.
+
+---
+
+## 7. Phase 2 — P1 (contenu de partie)
+
+### LOT-05 — ObjectiveFramework (FTUE et Proving Grounds) (P1)
+
+**Volume** : 119 types (112 fichiers) + **207 assets** structurants.
+**Charge : XL.**
+
+**Code** : `DiffableCs/RGame/Uncapped/ObjectiveFramework/` (92 fichiers) +
+`DiffableCs/RGame.ObjectiveFramework/` (24 fichiers : `ObjectiveStatus`,
+`ObjectiveMetaID`, `IContextValue`, `IObjectiveMeta`,
+`IObjectiveContextProvider`, `ObjectiveUIController`, `UITutorialTipController`,
+`CounterUIController`, contextes UI).
+
+**État actuel** : **5 %** des types mentionnés (6 sur 119). Aucune fiche.
+`../RGame/01` signale les deux assemblies ; `../RGame/12` §4.4 signale les deux
+`ObjectiveFramework`.
+
+**Découverte structurante** : les missions sont des **graphes Unity Visual
+Scripting** sérialisés dans les `.asset` (`Unity.VisualScripting.FlowState` +
+unités personnalisées `Uncapped.ObjectiveFramework.*`). La logique n'est donc
+pas dans le C# seul : elle est dans les assets. Toute fiche doit décrire les
+**unités** et la **façon dont les graphes les enchaînent**.
+
+**Assets identifiés par `fileID` de `m_Script`** (voir
+[annexe A §A.15](09_roadmap_annexes/annexe_a_inventaire_types.md)) :
+
+| Classe | Assets |
+|---|---:|
+| `ObjectiveDefinition` | 136 |
+| `DynamicTutorialTipDefinition` | 26 |
+| `MenuObjectiveStepDefinition` | 22 |
+| `DynamicTutorialTipGroupDefinition` | 16 |
+| `OpponentObjectiveDefinition` | 3 |
+| `ProvingGroundsDefinition` | 2 |
+| `ObjectiveController` | 1 |
+| `MissionDefinition` | 1 |
+
+**Ce qui manque** :
+
+- modèle : `ObjectiveDefinition`, `MissionDefinition`,
+  `DynamicObjectiveDefinition`, `OpponentObjectiveDefinition`,
+  `MenuObjectiveStepDefinition`, `TargetPopupUIDefinition`,
+  `DynamicTutorialTipDefinition`, `DynamicTutorialTipGroupDefinition` ;
+- exécution : `ObjectiveController` (`Init`, `StartMission`, `ProcessLateUpdate`),
+  `ObjectiveOwner` (`LoadAsset`, `PreEnterCleanUp`, `EnterObjective`,
+  `ExitObjective`, `UpdateActiveTask`, `CleanUpTaskHistory`), `ObjectiveStatus` ;
+- méta/exécutables : `IObjectiveMeta`, `IExectuableMeta`, `ConditionalExectuable`,
+  et les ~60 unités (`ArmyBuildExpansion`, `ArmyTechUp`,
+  `AttackMoveArmyToMarker`, `HighlightDeckEdit`, `HighlightMainMenuButton`,
+  `SpawnUnitTypeOnMarker`, `WaitForArmyWin`, `WaitForUnitSpawn`, `ZipTie`…) ;
+- contexte UI : `IObjectiveContextProvider`, `IContextValue`,
+  `UIFocusContextValue(s)`, `WorldFocusContextValue`,
+  `UIFloatingKeyboardContextValue`, `LocStringArgsContextValue` ;
+- liens avec le reste : `MenuObjectiveOwner`, `ObjectiveUIController`,
+  `RGameObjectiveUIController`, `TargetedPopupUITrigger`,
+  `FocusFirePopupUITrigger`, `GuardianShieldPopupUITrigger`.
+
+**Débloque** :
+
+- FTUE, tutoriels menu et **Proving Grounds** (seul contenu solo) ;
+- répondre aux questions 3–4 de [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md)
+  (`RGameTutorial02State` vs `RGameLegacyTutorial02State`) ;
+- fournir un **modèle de mission reproductible** (asset + graphe + conditions).
+
+**Dépend de** : LOT-03 (signaux), LOT-11 (conditions), LOT-08 (données).
+
+**Livrables** : `Documentation/objectives/` — `README.md`,
+`01_modele_de_donnees.md`, `02_cycle_de_vie_objectif.md`,
+`03_objective_owner.md`, `04_objective_controller.md`,
+`05_unites_visual_scripting.md`, `06_conditions_et_meta.md`,
+`07_ui_et_highlights.md`, `08_tutoriels_menu.md`,
+`09_proving_grounds.md`, `10_assets_et_graphes.md`, `11_recettes.md`,
+`12_pieges_et_limites.md`, `fonctions/` (8 fiches).
+
+**Preuves à produire** : désassemblage `ObjectiveController.Init/StartMission`,
+`ObjectiveOwner.*`, `ConditionalExectuable`, `ObjectiveUpdateNode` ; extraction
+des graphes Visual Scripting (types d'unités utilisés, transitions).
+
+---
+
+### LOT-06 — Animation et événements d'animation (P1)
+
+**Volume** : 47 types de `Uncapped` + 14 fichiers liés à Animancer.
+**Charge : L.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Animation*.cs`, `.../Anim*.cs`,
+`RGame/Uncapped/Animancer*.cs`.
+
+**État actuel** : 5 mentions éparses. Aucune fiche.
+
+**Ce qui manque** :
+
+- `AnimancerComponent` et le pont jeu ↔ Animancer (`AnimancerComponentClip`,
+  `AnimancerPerfRig`, `AnimancerTestRig`) ;
+- événements : `AnimationEventRunTime`, `AnimationEventSingleRunTime`,
+  `AnimationEventRandomRunTime`, `AnimationEventPostUpdater`,
+  `AnimationEventHandle`, `AnimationEventLabelDelegate` ;
+- synchro : `AnimationSyncPostUpdater`, `AnimationSyncTriggerEventConfig`,
+  `AnimationSyncTriggerEventHandle`, `AnimationSimSyncMode` ;
+- triggers : `AnimationTriggerEventConfig`, `AnimationTriggerEventHandle` ;
+- clips : `ClipConfig`, `ClipConfigRandom`, `ClipSelection`, `ClipSelectionRandom`,
+  `BaseClipConfig`, `AnimationMaskFadeProperties`, `AnimationTimeLine` ;
+- audio playable : `AudioContainerPlayable`, `AudioContainerPlayableAsset`.
+
+**Débloque** :
+
+- déclenchement correct des VFX/impacts **synchronisés sur l'animation** ;
+- compréhension des `AnimationEvent*EventConfig` déjà rencontrés dans
+  [`../vfx/03`](../vfx/03_evenements_et_eventowner.md) ;
+- reconstruction visuelle des unités dans le projet Unity 6.
+
+**Dépend de** : LOT-01 (`UnitInterpolationSystem`), LOT-05 pour les triggers.
+
+**Livrables** : `Documentation/animation/` — `README.md`,
+`01_cartographie.md`, `02_animancer.md`, `03_evenements.md`,
+`04_synchronisation.md`, `05_clips_et_masques.md`, `06_recettes.md`,
+`07_pieges_et_limites.md`, `fonctions/` (4 fiches).
+
+---
+
+### LOT-07 — Audio (P1)
+
+**Volume** : 36 types de `Uncapped` + assets `AudioContainer`/`SoundCollection`.
+**Charge : L.**
+
+**Code** : `DiffableCs/RGame/Uncapped/Audio*.cs`, `.../Audio/`,
+`RGame/Uncapped/Announcer*.cs`.
+
+**État actuel** : aucun domaine audio dédié. `../ui_menus/` couvre les réglages
+de volume ; `../vfx/` cite `LargeGroupAudioSystem`.
+
+**Ce qui manque** :
+
+- containers : `AudioContainer`, `AudioContainerSourceComponent`,
+  `AudioContainerState`, `AudioContainerTrack`, `LoopContainerState`,
+  `MixerContainerState`, `ParallelContainerState`, `RandomContainerState`,
+  `SequenceContainerState`, `NullContainerState` ;
+- lecture : `AudioSourcePool`, `AudioSourceState`, `AudioLoopHandle`,
+  `ActiveSoundEventSorter`, `LargeGroupAudioElement`, `AudioOnSpawn` ;
+- localisation : `AudioLocTable`, `AudioLocalizationHelpers` ;
+- announcer : `FTUEAnnouncer`, `AlertEventAnnouncerAudioPair`,
+  `FTUEAnnouncerAudioPair` ;
+- mixage : `AudioMixerParams`, `AudioMenuOptions`, `IAudioStateManager`,
+  `IAudioStateCondition`, `IAudioProperty`.
+
+**Débloque** : tout le son du jeu (unités, announcer, musique, mixage),
+et les `AudioEventConfig` du pipeline d'événements.
+
+**Dépend de** : LOT-03, LOT-11.
+
+**Livrables** : `Documentation/audio/` — `README.md`, `01_cartographie.md`,
+`02_containers_et_etats.md`, `03_lecture_et_pools.md`, `04_announcer_et_alertes.md`,
+`05_mixage_et_reglages.md`, `06_localisation.md`, `07_recettes.md`,
+`08_pieges_et_limites.md`, `fonctions/` (4 fiches).
+
+---
+
+### LOT-08 — `EntityConfig`, données et prédicats (P1)
+
+**Volume** : ~69 types de `Uncapped`. **Charge : L.**
+
+**Code** : `DiffableCs/RGame/Uncapped/EntityConfig*.cs`, `.../*Definition.cs`,
+`.../*Predicate.cs`, `RGame.Generated/GamePb/UnitConfig.cs`.
+
+**État actuel** : partiel et dispersé. `../deck_unite/` cite `EntityConfig` sans
+le détailler ; [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) Q19–Q20
+reconnaît que le format `IntegerElement` et la conversion
+`GlobalConfigDefinition → GameConfig` ne sont pas documentés.
+
+**Ce qui manque** :
+
+- `EntityConfig` et ses champs calculés : `EntityConfigAttributeFieldValue`,
+  `EntityConfigAttackDpsFieldValue`, `EntityConfigAttackRangeFieldValue`,
+  `EntityConfigAlwaysFailsPredicate`, `EntityConfigCanTargetLabelPredicate`,
+  `EntityConfigDoesBonusDamageToLabelPredicate`,
+  `EntityConfigConditionalValueMultiplier`, `EntityConfigOverrideUnitRange` ;
+- définitions transverses : `FreeUnitRotationDefinition`,
+  `AttackModifierDefinition`, `DeckRecommendationDefinition`,
+  `DailyLoginRewardTrackDefinition`, `DailyQuestsDefinition` ;
+- format des tables : `IntegerElement`, `IntTable`, `IntKey`, `LabelFilter` ;
+- conversion config : `GlobalConfigDefinition`, `GameDataConverter`,
+  `GlobalConfigToProto`, `DevGlobalConfigToProto`, `FTUEGlobalConfigToProto`.
+
+**Débloque** :
+
+- calculer les **dégâts, portées, multiplicateurs** sans le client ;
+- répondre à Q19–Q20 (`IntegerElement`, `GlobalConfigDefinition → GameConfig`) ;
+- débloquer LOT-04 (aptitudes) et LOT-10 (IA).
+
+**Dépend de** : LOT-02.
+
+**Livrables** : `Documentation/entity_config/` — `README.md`,
+`01_modele_entityconfig.md`, `02_valeurs_calculees.md`, `03_predicats.md`,
+`04_tables_et_integer_element.md`, `05_conversion_config.md`, `06_recettes.md`,
+`07_pieges_et_limites.md`.
+
+---
+
+### LOT-09 — Fog of War et minimap (P1)
+
+**Volume** : 9 types. **Charge : M.**
+
+**Code** : `DiffableCs/RGame/Uncapped/FogOfWar/`.
+
+**État actuel** : survol dans
+[`../RGame/05`](../RGame/05_partie_simulation_et_gameplay.md) §5.2 et
+[`../ui_menus/shaders/05_sg_ui_minimap.md`](../ui_menus/shaders/05_sg_ui_minimap.md).
+`VisibilityRendererCompute` n'est cité qu'une fois.
+
+**Ce qui manque** :
+
+- `FogOfWarManager` : `FoWUnitData`, `MapInfo`, `RefreshFogOfWarModeSignal` ;
+- `VisibilityRendererCompute` : compute de visibilité, résolution, format ;
+- `FogOfWarOverlayPass` : pass HDRP, matériaux, blending ;
+- `Blur` / `BlurType` : flou du brouillard ;
+- `OverlayFogPreview` : aperçu éditeur/UI ;
+- intégration `VolumetricWarFogRuntime` (4 mentions, jamais décrit) ;
+- `MinimapComputeLayer`, `MinimapFootprint`, `MinimapInfo`,
+  `MinimapElementComponent`, `GpuFootprint` (côté `Uncapped`).
+
+**Débloque** : visibilité réelle des unités, minimap, brouillard volumétrique ;
+sans cela, toute reconstruction affiche l'armée ennemie.
+
+**Dépend de** : LOT-02 (buffers), LOT-13 (minimap).
+
+**Livrables** : `Documentation/fog_of_war/` — `README.md`,
+`01_cartographie.md`, `02_fogofwar_manager.md`,
+`03_visibility_compute.md`, `04_overlay_et_blur.md`, `05_minimap.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`.
+
+---
+
+### LOT-10 — IA managée (P1)
+
+**Volume** : 22 types. **Charge : M.**
+
+**Code** : `DiffableCs/RGame/Uncapped/AI/`.
+
+**État actuel** : 20 types sur 22 mentionnés — le **côté assets/authoring** est
+déjà bien couvert par
+[`../IA_Navigation_Collisions/03_profils_et_assets_ia.md`](../IA_Navigation_Collisions/03_profils_et_assets_ia.md)
+(`HQRule`, `TacticalGroupRule`, `UnitRule`, `UnitAbilityRule`, `IRuleId`,
+`IRuleOrganizer`, `IRuleSet`).
+
+**Ce qui manque** : les 2 types non mentionnés (`IRuleSet<,>`,
+`TacticalGroupRuleEntries`) et surtout le **lien** entre ces assets et le moteur
+natif : qui charge `AIProfileObject`, comment `HQRule` devient une règle native,
+`AIProfileOrganizer`, `TacticalGroupRuleEntries`, `UnitAbilityRuleGroup`.
+
+**Débloque** : comprendre la difficulté adaptative, remplacer un profil, relier
+`GamePb.AIPlayerAssignment*` aux assets.
+
+**Dépend de** : LOT-04 (aptitudes), LOT-08 (stats).
+
+**Livrables** : `Documentation/ai_managed/` — `README.md`,
+`01_cartographie.md`, `02_profils_et_chargement.md`, `03_regles_hq.md`,
+`04_regles_tactiques.md`, `05_lien_natif.md`, `06_recettes.md`.
+
+> **Ne pas dupliquer** le moteur fuzzy/natif : renvoyer à
+> [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md).
+
+---
+
+### LOT-11 — Conditions, exigences et labels (P1)
+
+**Volume** : ~85 types de `Uncapped` (57 conditions + 28 labels/états).
+**Charge : L.**
+
+**Code** : `DiffableCs/RGame/Uncapped/*Condition*.cs`, `.../ICondition.cs`,
+`.../*Requirement*.cs`, `.../*Label*.cs`, `.../EventRequirement*.cs`.
+
+**État actuel** : les labels sont décrits fonctionnellement dans
+[`../vfx/03`](../vfx/03_evenements_et_eventowner.md) (pipeline d'événements) ;
+les conditions ne sont pas documentées.
+
+**Ce qui manque** :
+
+- contrat : `ICondition`, `IEvaluateContext`, `IEvaluateContextConditional`,
+  `IEventRequirement`, `IEventRequirementMonitor`, `IStateRequirement`,
+  `ILabelRequirement`, `IStreakRequirement`, `ITargetRequirement`,
+  `IGenericLabelFilter`, `ITypeFilter` ;
+- conditions concrètes : `AnyTechUpCondition`, `ArmyAllianceCondition`,
+  `FundCondition`, `GameModeCondition`, `GameTimeCondition`, `GroupCondition`,
+  `HealthPresentationLabelCondition`, `ExitStateCondition`,
+  `CoreButtonPressCondition`, `TotalOfUnitTypeInPlay`,
+  `TotalUnitTypeProduced`, `UnitCountInRegionEqualsCondition`,
+  `ProvingGroundsProgressionCondition` ;
+- labels : `PresentationLabel`, `CachedLabelSet`, `LabelSetAlgebra`,
+  `LabelSimLookup`, `PresentationLabelCache`, `SimPresentationLabelType`,
+  `EventCollectionLabelFilter` ;
+- exigences d'événement : `EventRequirementConditional`,
+  `EventRequirementDataElement`, `EntityStatePrereq`, `FromToStateRequirement`.
+
+**Débloque** : tout l'`EventCollection`/`UnitStateEvent` (déjà documenté côté
+VFX) devient **utilisable** : sans les conditions, on ne sait pas *quand* un
+événement se déclenche. Débloque LOT-05 (objectifs), LOT-10 (IA), LOT-12 (UI).
+
+**Dépend de** : LOT-02, LOT-08.
+
+**Livrables** : `Documentation/conditions/` — `README.md`,
+`01_contrat.md`, `02_conditions_jeu.md`, `03_conditions_economie.md`,
+`04_conditions_etat_et_combat.md`, `05_labels_et_cache.md`,
+`06_exigences_evenement.md`, `07_tableau_condition_vers_usage.md`,
+`08_recettes.md`.
+
+---
+
+## 8. Phase 3 — P2 (présentation et méta)
+
+### LOT-12 — ViewModels et écrans restants (P2)
+
+**Volume** : 508 types dans `Uncapped.UI`, **212 non mentionnés** ; ~154 VM.
+**Charge : XL.**
+
+**État actuel** : `../ui_menus/` couvre 15 fiches + 13 services sur les écrans
+principaux ; [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) §8
+reconnaît que les 154 VM ne sont pas énumérés.
+
+**Ce qui manque** : inventaire exhaustif `VM → prefab → écran → modèle`, et le
+détail des VM de second plan (`ABExperimentsVM`, `BreakingNewsDialogVM`,
+`CBTReturningPlayerDialogVM`, `BundlePreviewVM`, `BattlepassProgressVM`,
+`ActiveBindingHotkeyVM`, `AllUnitsDamageModifierTextDisplay`, …), plus les
+opérateurs de binding (`BindableOperator`, `BindableIntSumOperator`,
+`BindableBoolLogicOperator`) et `Uncapped.UI.DragAndDrop` (4 types).
+
+**Débloque** : reproduire les écrans secondaires, les dialogues et les
+comportements de données ; verrouille définitivement la carte UI.
+
+**Dépend de** : LOT-11, LOT-03 (`Uncapped.UI.Signals`).
+
+**Livrables** : `Documentation/ui_vm/` — `README.md`, `01_inventaire_vm.md`,
+`02_binding_et_operateurs.md`, `03_ecrans_secondaires.md`, `04_dialogues.md`,
+`05_drag_and_drop.md`, `06_recettes.md`.
+
+---
+
+### LOT-13 — Map, caméra et entrées (P2)
+
+**Volume** : ~40 types (`Map/World` 16, `Camera` 10, `Input` 14).
+**Charge : M.**
+
+**Ce qui manque** : `MapSystem`, `MapMarkerDef`, `MapTechBuilding*`,
+`TimeMarker`, `PresentationEventMarker`, `MapEventOwner` ;
+`Camera*` (`AutoPanState`, `DefaultPanState`, `MiddleMousePanState`,
+`CameraFrustumRenderer`, `CameraOnLocation`, `CameraShakeEventData`) ;
+`BindButtonToInputAction`, `SignalInputAction`, `FilteredInputActionListener`,
+`InputActionBindingPair`, `MinimapInputHandler`, `CursorElement`.
+
+**Débloque** : contrôles, caméra, marqueurs de carte, entrées remappables.
+
+**Dépend de** : LOT-03.
+
+**Livrables** : `Documentation/world_input/` — `README.md`, `01_carte_et_marqueurs.md`,
+`02_camera.md`, `03_entrees_et_bindings.md`, `04_recettes.md`.
+
+---
+
+### LOT-14 — Quêtes, alertes et social (P2)
+
+**Volume** : ~25 types. **Charge : M.**
+
+**Ce qui manque** : `QuestFilterManager`, les filtres de quêtes (`IQuestFilter`,
+`Active/All/Completed/CurrentQuestsFilter`, `QuestFilterType`), `QuestUtil` ;
+alertes (`AlertEventCreator`, `AlertContext`, `AlertPrefab`, `AlertPriority`,
+`AlertType`, `PingType`, `PlayerPingSignal`, `AlertPingSignal`) ; social
+(`LocalPlayerInfoCache`, `PlayerMatchEntry`, `UIPlayerFunds`, `ArmyToProto`,
+`FTUEArmyToProto`).
+
+**Débloque** : daily/weekly, pings, alertes in-game, données joueur.
+
+**Dépend de** : LOT-03, LOT-11.
+
+**Livrables** : `Documentation/quests_social/` — `README.md`,
+`01_quetes_et_filtres.md`, `02_alertes_et_pings.md`, `03_donnees_joueur.md`,
+`04_recettes.md`.
+
+---
+
+### LOT-15 — Protos secondaires (P2)
+
+**Volume** : ~120 types concernés (`GameManagerPb` 21, `MatchmakingPb` 9,
+`DiscoveryPb` 11, `PartyPb` 16, `RewardPb` 14, `ExternalPb` 30, `AccountPb` 47).
+**Charge : M.**
+
+**État actuel** : message-level dans
+[`../reseau_et_steam/rgame_generated/`](../reseau_et_steam/rgame_generated/README.md) ;
+tous les champs/oneofs ne sont pas listés.
+
+**Ce qui manque** : table complète `message → champs → numéro → oneof → usage
+client`, en priorité `GameManagerPb` (48 %) et `MatchmakingPb` (33 %).
+
+**Débloque** : décoder une capture réseau sans deviner, compléter l'émulateur
+front.
+
+**Dépend de** : rien.
+
+**Livrables** : 5 annexes dans `../reseau_et_steam/rgame_generated/annexes/`.
+
+---
+
+### LOT-16 — Replay et spectateur (P2)
+
+**Volume** : ~5 types + fiches existantes. **Charge : S.**
+
+**Ce qui manque** : `SpectatedPlayerOption`, `SpectatorPlaybackScalar`,
+`ReplayUI` (overlay in-game), `UIObserverContent`, et le lien avec
+[`../HDRP/10_replays.md`](../HDRP/10_replays.md).
+
+**Débloque** : mode spectateur, replay UI.
+
+**Dépend de** : LOT-13.
+
+**Livrables** : `Documentation/replay/` — `README.md`, `01_spectateur.md`,
+`02_replay_ui.md`.
+
+---
+
+## 9. Phase 4 — P3 (annexes et intégrations)
+
+### LOT-17 — `Assembly-CSharp` global (P3)
+
+**Volume** : 92 types, **77 non mentionnés**. **Charge : M.**
+
+**Ce qui manque** : `Colorblindness`, `colorblindness_Types`,
+`CustomizeHighlightColor`, `FullscreenEffectsEnum`,
+`FullscreenSamplesEffectSelection`, `GUITHREADINFO`, `Folder`, et les helpers
+divers. Ce sont des scripts de présentation/options, pas du gameplay.
+
+**Débloque** : options d'accessibilité (colorblind), effets plein écran.
+
+**Livrables** : `Documentation/assembly_csharp/` — `README.md`,
+`01_scripts_globaux.md`, `02_colorblindness.md`, `03_fullscreen.md`.
+
+---
+
+### LOT-18 — `IE.RichFX` (P3)
+
+**Volume** : 63 types, 40 non mentionnés. **Charge : M.**
+
+**État actuel** : 3 mentions dans [`../HDRP/06_hdrp_et_rendu.md`](../HDRP/06_hdrp_et_rendu.md),
+[`../HDRP/08_echecs_et_pieges.md`](../HDRP/08_echecs_et_pieges.md).
+
+**Ce qui manque** : `BloomStreak`, `CGAFilter`, `ChromaLines`, `ColorEdges`,
+`ColorPalettes`, `DirectionalBlur`, `DisplaceView`, `ShaderIDs`, et les
+paramètres de chaque effet. Bibliothèque d'effets d'image **utilisée par le
+jeu** (47 références dans les assemblies de jeu).
+
+**Débloque** : reproduire les effets d'image (bloom, blur directionnel, chroma),
+utilisés dans les cinématiques et l'UI.
+
+**Livrables** : `Documentation/richfx/` — `README.md`, `01_cartographie.md`,
+`02_bloom_et_streaks.md`, `03_filtres_couleur.md`, `04_blur_et_deplacement.md`,
+`05_recettes.md`.
+
+---
+
+### LOT-19 — Fixed-point et maths (P3)
+
+**Volume** : `FixMath` 9 + `FixPointCS` 3 + `FTS` 5 = 17 types.
+**Charge : S.**
+
+**Ce qui manque** : représentation fixed-point, conversions float ↔ fixe, usage
+dans la simulation déterministe, `RGame.FMath` (déjà signalé comme faux ami dans
+[`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) §4.1).
+
+**Débloque** : rejouer une simulation de façon déterministe.
+
+**Livrables** : `Documentation/fixed_point/` — `README.md`,
+`01_representation.md`, `02_conversions.md`, `03_usage_simulation.md`.
+
+---
+
+### LOT-20 — Utilitaires et extensions (P3)
+
+**Volume** : `Uncapped.Extensions` 19 (16 non mentionnés) +
+`Uncapped.Utils` 4 + `Uncapped.Instrumentation` 6 +
+`Uncapped.FuzzyLogicAI.Debug` 14 = ~47. **Charge : M.**
+
+**Ce qui manque** : `ArrayExtensions`, `GeometryUtilityExtensions`,
+`MathfExtensions`, `CRC32`, `RefLinqExtensions`, `TimelineExtensions`,
+`JobExtension`, `CommonPbExtensions`, `CosmeticAssetExtensions` ;
+`RGameMainListenerStack` / `AbstractListenerStack` ; instrumentation.
+
+**Débloque** : helpers utilisés partout (CRC32 pour les checksums, géométrie
+pour les collisions, jobs).
+
+**Livrables** : `Documentation/utils/` — `README.md`, `01_extensions.md`,
+`02_geometrie_et_math.md`, `03_crc_et_checksums.md`, `04_listeners.md`.
+
+---
+
+### LOT-21 — Points d'intégration tiers (P3)
+
+**Volume** : ~70 fichiers concernés. **Charge : M.**
+
+**État** : les bibliothèques sont hors périmètre, mais **leurs points
+d'intégration dans le jeu** ne le sont pas.
+
+| Bibliothèque | Références dans les assemblies de jeu | Où |
+|---|---:|---|
+| DOTween | 11 fichiers | `UITween.cs`, `IUITween.cs`, `UITweenRectTransform*`, `TweenTransformScale` |
+| Animancer | 14 fichiers | `Animation*`, `CommandPanel` (voir LOT-06) |
+| Doozy / Bindy | 31 + 23 fichiers | `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` (42 types) |
+| `IE.RichFX` | 47 fichiers | voir LOT-18 |
+| WebView (Vuplex) | 2 fichiers | `KoreanComplianceDialogVM`, `KRComplianceInjectedMessage` |
+| TextAnimator (Febucci) | 1 fichier | `EmoteDisplayVM` |
+
+**Ce qui manque** : comment le jeu **utilise** ces bibliothèques (contrat, pas
+l'implémentation) : `IUITween`/`UITween*` (durée, easing, cible), les
+`*Transformer` Bindy (42 types de conversion valeur → affichage), `WebView`
+(conformité coréenne), `TextAnimator` (emotes).
+
+**Débloque** : reproduire les tweens UI et les bindings sans réimplémenter Doozy.
+
+**Livrables** : `Documentation/integrations/` — `README.md`,
+`01_uitween_dotween.md`, `02_bindy_transformers.md`, `03_webview.md`,
+`04_textanimator.md`.
+
+---
+
+### LOT-22 — Vérification des packages non référencés (P3)
+
+**Volume** : 0 référence dans les assemblies de jeu pour `MagicaCloth2`,
+`Flexalon`, `Sirenix`, `Febucci` (hors `TextAnimator` via `EmoteDisplayVM`),
+`VolumetricWarFog`, `ALINE` (1 référence, dans un sample `IE.RichFX`).
+**Charge : S.**
+
+**Problème** : une absence de référence dans le C# **ne prouve pas** l'absence
+d'usage : un composant peut être ajouté par un prefab. Dans l'export, les
+`MonoBehaviour` des prefabs pointent vers un GUID de script générique
+(`dd44eea2348736c5433002f2f1066f5a`), donc **l'export ne permet pas de trancher**.
+
+**Ce qui manque** : résoudre les `MonoScript` réels depuis les bundles
+Addressables (GUID de script → classe) et vérifier la présence de composants
+`MagicaCloth*` / `Flexalon*` sur les prefabs d'unités.
+
+**Débloque** : soit exclure définitivement ces packages, soit ouvrir un lot
+(probable pour le cloth des unités).
+
+**Livrables** : une section dans `Documentation/LEDGER/04_points_ouverts.md` +
+un script `serveur/analysis/_audit_prefab_scripts.py`.
+
+---
+
+## 10. Dépendances et ordre d'exécution
+
+```text
+LOT-02 (collections) ─┬─> LOT-01 (systèmes) ─┬─> LOT-06 (animation)
+                      │                      ├─> LOT-08 (entity config)
+                      │                      └─> LOT-11 (conditions)
+LOT-03 (signaux) ─────┼─> LOT-04 (aptitudes) ─┬─> LOT-10 (IA)
+                      │                       └─> LOT-12 (UI VM)
+                      ├─> LOT-05 (objectifs)
+                      ├─> LOT-07 (audio)
+                      └─> LOT-13 (map/input)
+LOT-08 ───────────────┴─> LOT-09 (fog of war)
+```
+
+**Ordre recommandé** (si aucun impératif utilisateur) :
+
+1. **LOT-03** — signaux (M) : le meilleur rapport déblocage/coût, et il éclaire
+   le câblage de tous les autres lots.
+2. **LOT-02** — collections (L) : sans la lecture des buffers, LOT-01 reste
+   descriptif.
+3. **LOT-01** — systèmes (XL) : cœur de l'exécution.
+4. **LOT-11** — conditions (L) : rend utilisables les événements déjà documentés.
+5. **LOT-08** — entity config (L) : débloque combat et IA.
+6. **LOT-04** — aptitudes (XL).
+7. **LOT-05** — objectifs (XL).
+8. **LOT-06**, **LOT-07**, **LOT-09**, **LOT-10**.
+9. **LOT-12**, **LOT-13**, **LOT-14**, **LOT-15**, **LOT-16**.
+10. **LOT-17** à **LOT-22**.
+
+**Justification de l'ordre** : il suit la dépendance technique, pas la visibilité.
+`LOT-03` puis `LOT-02` donnent les deux clés (qui parle à qui, où est l'état)
+qui rendent les autres lots documentables sans ré-inférence.
+
+---
+
+## 11. Ce que chaque lot débloque
+
+| Question ouverte actuelle | Lot qui la résout |
+|---|---|
+| « dans quel ordre les systèmes tournent-ils ? » | LOT-01 |
+| « où sont les PV / la position / les statuts ? » | LOT-02 |
+| « qui déclenche quoi ? » | LOT-03 |
+| « comment une aptitude est-elle castée ? » | LOT-04 |
+| « comment marchent FTUE et Proving Grounds ? » | LOT-05 |
+| « pourquoi une animation déclenche-t-elle un VFX ? » | LOT-06 |
+| « pourquoi n'y a-t-il pas de son ? » | LOT-07 |
+| « comment sont calculés dégâts et portées ? » | LOT-08 |
+| « pourquoi voit-on l'ennemi ? » | LOT-09 |
+| « comment est choisie la difficulté IA ? » | LOT-10 |
+| « quand un événement se déclenche-t-il ? » | LOT-11 |
+| « quel VM pour quel écran ? » | LOT-12 |
+| « comment bouge la caméra ? » | LOT-13 |
+| « où sont les quêtes et les pings ? » | LOT-14 |
+| « quel champ pour quel message ? » | LOT-15 |
+| « comment fonctionne le spectateur ? » | LOT-16 |
+| Q3–Q4 de `RGame/12` (tutoriels) | LOT-05 |
+| Q9–Q12 de `RGame/12` (cadence, checksums) | LOT-01 + LOT-02 |
+| Q19–Q20 de `RGame/12` (tables, config) | LOT-08 |
+
+---
+
+## 12. Définition de « terminé »
+
+Un lot est **terminé** quand :
+
+- [ ] chaque type de l'annexe A du lot est soit documenté, soit explicitement
+      classé « hors périmètre » avec preuve ;
+- [ ] chaque fiche suit
+      [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md)
+      (9 sections) ;
+- [ ] chaque affirmation est marquée **prouvé / observé / inféré / reconstruction** ;
+- [ ] les signatures et structures suffisent à écrire du code ;
+- [ ] une **recette** reproductible existe (commande, patch, asset à créer) ;
+- [ ] les **vérifications** sont exécutables et donnent le résultat annoncé ;
+- [ ] les **échecs et limites** sont dans
+      [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_repeter.md) et
+      [`04_points_ouverts.md`](04_points_ouverts.md) ;
+- [ ] `README.md` du domaine + [`../README.md`](../README.md) +
+      [`06_matrice_services.md`](06_matrice_services.md) sont à jour ;
+- [ ] `_check_ui_links.py` renvoie `broken 0` et les fences sont paires ;
+- [ ] le lot est coché dans §15 et daté dans
+      [`01_journal_des_sessions.md`](01_journal_des_sessions.md).
+
+---
+
+## 13. Hors périmètre (prouvé)
+
+| Catégorie | Preuve |
+|---|---|
+| BCL, `System.*`, `mscorlib`, `Mono.Security` | aucune connaissance du jeu |
+| `UnityEngine.*`, `Unity.*` (sauf intégration HDRP/Addressables/Input/VFX) | moteur |
+| `Facepunch.Steamworks`, `Google.Protobuf`, `Grpc.*`, `Newtonsoft.Json` | infrastructure |
+| `DoozyRuntime`, `DOTween`, `Sirenix`, `Febucci`, `Vuplex`, `Flexalon`, `MagicaClothV2`, `ALINE`, `Bugsnag`, `CommandTerminal` | bibliothèques tierces — **sauf** leurs points d'intégration (LOT-21) |
+| démos/tests de `Assembly-CSharp` (`IE.RichFX` samples, `Doozy` sandbox) | code de démonstration |
+
+**Réserve** : `MagicaCloth2`, `Flexalon`, `Sirenix`, `VolumetricWarFog` n'ont
+**aucune référence** dans les assemblies de jeu, mais l'export ne permet pas de
+prouver l'absence de composants dans les prefabs → LOT-22.
+
+---
+
+## 14. Risques et pièges d'audit
+
+| Risque | Réalité | Parade |
+|---|---|---|
+| conclure depuis `RGame.dll` | corps IL = **stubs** | désassembler `GameAssembly.dll` |
+| confondre deux `ObjectiveFramework` | `RGame.ObjectiveFramework` (assembly) ≠ `Uncapped.ObjectiveFramework` (namespace) | toujours préciser l'assembly |
+| compter les assets par nom de champ | `Highlighter:` matche 33 assets pour 22 vrais `MenuObjectiveStepDefinition` | identifier par `fileID` de `m_Script` |
+| croire qu'un type cité est documenté | 57 % « mentionnés » ≠ 57 % documentés | lire la fiche, pas la mesure |
+| `names_index.tsv` ambigu | plusieurs méthodes partagent une VA (`identical code folding`) | vérifier le corps |
+| attribuer un type à un mauvais namespace | `Uncapped.UI` est séparé de `Uncapped` | vérifier `namespace` dans le fichier |
+| oublier la base d'adresse | VA = `0x180000000` + RVA | vérifier avec `il2cpp_disasm.py` |
+| prendre un graphe Visual Scripting pour du C# | la logique des missions est dans les assets | LOT-05 |
+| mesurer la couverture avec le LEDGER | auto-réalisateur : journal et feuille de route citent des types | scripts excluent tout `LEDGER/` |
+
+---
+
+## 15. Suivi d'avancement
+
+Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
+
+### Phase 1 — P0
+
+| Lot | Statut | Démarré | Terminé | Commit |
+|---|---|---|---|---|
+| LOT-01 systèmes | à faire | — | — | — |
+| LOT-02 collections | à faire | — | — | — |
+| LOT-03 signaux | à faire | — | — | — |
+| LOT-04 aptitudes | à faire | — | — | — |
+
+### Phase 2 — P1
+
+| Lot | Statut | Démarré | Terminé | Commit |
+|---|---|---|---|---|
+| LOT-05 objectifs | à faire | — | — | — |
+| LOT-06 animation | à faire | — | — | — |
+| LOT-07 audio | à faire | — | — | — |
+| LOT-08 entity config | à faire | — | — | — |
+| LOT-09 fog of war | à faire | — | — | — |
+| LOT-10 IA managée | à faire | — | — | — |
+| LOT-11 conditions | à faire | — | — | — |
+
+### Phase 3 — P2
+
+| Lot | Statut | Démarré | Terminé | Commit |
+|---|---|---|---|---|
+| LOT-12 view models | à faire | — | — | — |
+| LOT-13 map/caméra/input | à faire | — | — | — |
+| LOT-14 quêtes/alertes | à faire | — | — | — |
+| LOT-15 protos | à faire | — | — | — |
+| LOT-16 replay | à faire | — | — | — |
+
+### Phase 4 — P3
+
+| Lot | Statut | Démarré | Terminé | Commit |
+|---|---|---|---|---|
+| LOT-17 assembly-csharp | à faire | — | — | — |
+| LOT-18 richfx | à faire | — | — | — |
+| LOT-19 fixed-point | à faire | — | — | — |
+| LOT-20 utilitaires | à faire | — | — | — |
+| LOT-21 intégrations | à faire | — | — | — |
+| LOT-22 packages non référencés | à faire | — | — | — |
+
+---
+
+## 16. Annexes
+
+| Annexe | Contenu |
+|---|---|
+| [A — inventaire des types](09_roadmap_annexes/annexe_a_inventaire_types.md) | liste exhaustive par namespace, ordre des 31 systèmes, assets d'objectifs, 797 types `Uncapped` groupés |
+| [B — preuves et outils](09_roadmap_annexes/annexe_b_preuves_et_outils.md) | scripts d'audit, commandes, chiffres reproductibles, méthode |
+
+---
+
+## 17. Mise à jour de ce document
+
+- Une ligne de `§15` change **dans le même commit** que la fiche terminée.
+- Un lot qui révèle un nouveau sujet crée un **nouveau lot** (LOT-23, …), jamais
+  une note en marge.
+- Les chiffres de `§2` sont **re-mesurés** à chaque fin de phase avec
+  `_audit_doc_coverage.py` ; s'ils ne correspondent plus, c'est le document qui
+  est faux, pas la mesure.
+- Les décisions d'ordre prises par l'utilisateur sont consignées dans
+  [`01_journal_des_sessions.md`](01_journal_des_sessions.md).
