@@ -93,6 +93,36 @@ parties personnalisées. Ils sont modifiables au lancement
 termine un tutoriel. Le compte n'est pas écrit sur disque : au redémarrage, il
 repart de la configuration du lanceur.
 
+### Rang et insigne
+
+Le client dessine l'**insigne de rang** depuis `MatchmakingRating.league`
+(`common_pb.MatchmakingLeague` : `None 0`, `Iron 1`, `Bronze 2`, `Silver 3`,
+`Gold 4`, `Platinum 5`, `Emerald 6`, `Diamond 7`, `Legend 8`), pas depuis
+`mmr`. Servir une ligue fixe alors que la note évolue fait donc afficher un
+badge qui ne correspond pas au rang — et fige ce comportement dans les
+captures de référence.
+
+`served_league()` déduit la ligue de la note via `LEAGUE_RATING_MIN` :
+
+| Note minimale | Ligue |
+|---:|---|
+| 0 | Iron |
+| 1500 | Bronze |
+| 1700 | Silver |
+| 1900 | Gold |
+| 2100 | Platinum |
+| 2300 | Emerald |
+| 2500 | Diamond |
+| 2700 | Legend |
+
+Ces bornes sont une **reconstruction** : le ladder retail est calculé côté
+serveur de jeu et n'est pas dans les assets extraits. Elles sont regroupées en
+haut de `front_emu.py` (constante `LEAGUE_RATING_MIN`) pour être ajustées
+facilement. `--league N` force une valeur (utile pour capturer un écran de
+rang précis) ; `--league -1` (défaut) = déduite de `--rating`. Les commandes de
+debug `set_external_rating` / `set_matchmaking_rating` / `clear_matchmaking_rating`
+recalculent la ligue automatiquement (elles ne modifient que la note).
+
 ## 6. Matchmaking, salons et groupes
 
 - **Matchmaking** : le serveur ne cherche pas de vrais adversaires. Il répond

@@ -262,6 +262,10 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 | `SG_UiBlur` comme flou | reproduire le flou avec le shader | ne floute pas | `BlurCustomPass` + compositeur |
 | Cast Doozy → DOTween | `(DG.Tweening.Ease)15` | mauvaise courbe | table explicite |
 | Sondes `CommandPanel` | récupérer le corps IL qui joue `FadeOut` | `Invalid instruction` / `Jump target not found` | câblage prouvé + lecture reverse inférée |
+| **Corps HLSL dans l'export** | recompiler les `.shader` tels quels | aplats ; le `Properties` est complet mais le corps est factice | **remplacer le corps en place** : le `Properties` d'origine est conservé, les matériaux gardent leurs valeurs et leurs mots-clés (fait le 06/11, voir `work/unity/SHADERS_FR.md`) |
+| `TransformObjectToWorld` dans un shader Canvas | utiliser SpaceTransforms.hlsl (SRP) | `undeclared identifier 'UNITY_MATRIX_M'` | déclarer `unity_ObjectToWorld` / `unity_MatrixVP` et faire `mul(vp, mul(obj, pos))` |
+| `float line` en HLSL | nommer une variable `line` | `unexpected token 'line'` (`line` = mot réservé geometry shader) | renommer (`scanline`) |
+| `_Time` avec `Common.hlsl` seul | utiliser `_Time.y` | `undeclared identifier '_Time'` | déclarer `float4 _Time;` |
 
 ---
 

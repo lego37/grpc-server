@@ -300,20 +300,24 @@ ne passe plus. `HookTransform` ajoute donc un `LayoutElement` avec
   remonte les Images a alpha 0.9, ce qui ecrase les alphas retail
   (`Grid` 1/255, `Grid_Crosses` 5/255, `BottomFlair` 10/255).
 - `TuneMenuBackground` reactive le conteneur, masque `Watermarks` et
-  `2DBackground`, ajoute un aplat bleu nuit `AppMenuWash`
-  `(0.055, 0.10, 0.15)` puis fixe **apres** `NormalizeMaterials` :
-  `Grid` 0.18, `Grid_Crosses` 0.26, `Glow` 0.55, `BottomFlair` 0.90 teinte
-  `(0.22, 0.52, 1)`. La `Vignette` (noir alpha 0.615 sur texture en degrade)
-  est reactivee par `ForceVisible`.
-- Deux iterations ont ete necessaires : l'aplat `(0.012, 0.025, 0.045)` et
-  les alphas `0.10 / 0.18 / 0.45 / 0.75` sortaient presque noirs apres le
-  tonemap HDRP, et la fleche basse restait blanche. Mesure de la sonde
-  `MenuProbe` (1920x1080, `fr`) apres correction : haut centre
-  `(4,14,22)` contre `(9,19,33)` pour la reference retail
-  `qa_menu_deck.png`, bas et cotes proches. Captures
-  `E:\BattleAces_probe26_menu.png` et `E:\BattleAces_p25_menu.png`.
+  `2DBackground` et ajoute un aplat bleu nuit `AppMenuWash`
+  `(0.055, 0.10, 0.15)`. La `Vignette` (noir alpha 0.615 sur texture en
+  degrade) est reactivee par `ForceVisible`.
+- **Depuis l'import des shaders retail (06/11)**, les alphas de `Grid`,
+  `Grid_Crosses`, `Glow` et `BottomFlair` sont de nouveau **ceux du prefab**
+  (`Grid` 1/255, `Grid_Crosses` 5/255, `BottomFlair` 10/255) : ce sont les
+  valeurs du retail, que `UI_AddColor_UIGrid` / `UI_AddColor_White`
+  amplifient. La correction precedente (0,18 / 0,26 / 0,55 / 0,90 teinte
+  `(0.22,0.52,1)`) ne servait qu'a compenser les materiaux neutralises ; elle
+  est retiree. Voir `SHADERS_FR.md`.
+- Historique (avant les shaders) : deux iterations avaient ete necessaires,
+  l'aplat `(0.012, 0.025, 0.045)` et les alphas `0.10 / 0.18 / 0.45 / 0.75`
+  sortaient presque noirs apres le tonemap HDRP. Mesure de l'epoque :
+  haut centre `(4,14,22)` contre `(9,19,33)` pour la reference retail
+  `qa_menu_deck.png`.
 - Reference de comparaison :
-  `serveur/analysis/_archive/2026-10-24/qa_menu_deck.png`.
+  `serveur/analysis/_archive/2026-10-24/qa_menu_deck.png` et la capture retail
+  `work/demarrage/preuves/2026-10-28/accueil_retail_20261028_1947.png`.
 
 ### Options
 

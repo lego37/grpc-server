@@ -234,6 +234,39 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   ligue fixe (`--league`, defaut IRON) sans la deduire de la note, d'ou le
   badge par defaut du client retail. Voir la session suivante.
 
+## 2026-11-06 - Shaders retail importes et fond de menu anime (session 9)
+- **Shaders** : les corps HLSL de `Sprite Shaders Ultimate/GUI SSU`,
+  `Additive SSU` et `UI/Glow` sont reconstruits **dans les `.shader` exportes**
+  (le bloc `Properties` d'AssetRipper est conserve : les 26 materiaux
+  `UI_AddColor_*` gardent valeurs et mots-cles, aucune renumeration de GUID).
+  Modules : AddColor (+ contraste, + masque), InnerOutline, PingPongGlow,
+  Shine (+ Brightness, + masque), Hologram (distorsion bruit + scanlines),
+  Glitch, Pixelate, Saturation ; SineScale en vertex pour `Additive`.
+- Effet : 128 images du menu passent des aplats neutralises au rendu retail
+  (cadre cyan, contour interieur cyan des contrats, grille, bordures de
+  cartes) ; `NormalizeMaterials` ne touche plus que les 54 images encore
+  factices. Les alphas `Grid` / `Grid_Crosses` / `Glow` / `BottomFlair`
+  redeviennent ceux du prefab : la correction de la session 6 ne compensait
+  que les materiaux neutralises.
+- Fond de menu anime (`AppMenuBackgroundAnim`) d'apres
+  `11_animations_et_transitions.md` § 8.1 : `Grid` / `Grid_Crosses` pulsent en
+  echelle 1 -> 1,3 (PingPong 0,85 s OutExpo, delais 0,8/0,9 s) et apparaissent
+  en fondu 2 s ; `Glow` en fondu 2 s (delai 1 s) ; filigranes Steam derives de
+  x = 250 a -250 en 10 s. Les filigranes sont de nouveau affiches.
+- Pieges consignes (shaders Canvas) : `TransformObjectToWorld` /
+  `UNITY_MATRIX_M` absents hors SRP (declarer `unity_ObjectToWorld` /
+  `unity_MatrixVP`), `line` est un mot reserve HLSL, `_Time` doit etre declare
+  avec `Common.hlsl` seul. Voir `work/unity/SHADERS_FR.md` et
+  `Documentation/ui_menus/shaders/12_pieges_et_limites.md`.
+- FrontEmu : la ligue servie n'est plus une constante mais est deduite de la
+  note (`served_league`, `LEAGUE_RATING_MIN`, `--league -1` = auto) ; l'insigne
+  de rang du client vient de `MatchmakingRating.league`, pas de `mmr`, donc une
+  ligue fixe face a une note qui evolue affichait un badge faux. Bornes
+  documentees comme reconstruction (le ladder retail n'est pas dans les
+  assets).
+- Build #28 (7 635 893 810 octets) verifie : menu, navigateur, lecture solo,
+  `HIT` sur `VOIR EN SOLO`. Captures `_verify8_*`.
+
 ---
 
 ## Prochaine session - checklist

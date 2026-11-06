@@ -8,6 +8,7 @@ Chaque fichier couvre un sujet precis ; ne pas recreer un document unique.
 | [MIGRATION_FR.md](MIGRATION_FR.md) | Migration Unity 6, UGUI/TMP, shaders, plugins, build player |
 | [UI_REELLE_FR.md](UI_REELLE_FR.md) | UI retail : ecrans, corrections transverses, localisation |
 | [REPLAY_FR.md](REPLAY_FR.md) | Replay visuel : export `.rep`, schema JSON, navigateur, `ReplayPlayer`, barre ReplayUI |
+| [SHADERS_FR.md](SHADERS_FR.md) | Import des shaders retail (`GUI SSU`, `Additive SSU`, `UI/Glow`) : etat, pieges, suites |
 | [3D_HDRP_FR.md](3D_HDRP_FR.md) | 3D/HDRP : installation, mesures des shaders, faisabilite |
 | [ASSETRIPPER_SHADERS_FR.md](ASSETRIPPER_SHADERS_FR.md) | AssetRipper : modes d'export shader, niveau 3, limites |
 | [ECHECS_FR.md](ECHECS_FR.md) | Journal des echecs : build, UI, replays, polices, outils |
@@ -97,6 +98,12 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   `REPLAY_FR.md` (§ « Rendu »).
 - Fond du menu retail restaure (grille, halo, vignette, aplat bleu nuit) avec
   des alphas fixes apres `NormalizeMaterials`. Voir `UI_REELLE_FR.md`.
+- **Shaders retail importes** : `GUI SSU`, `Additive SSU` et `UI/Glow` sont
+  reconstructs en HLSL dans les `.shader` exportes (bloc `Properties`
+  conserve). 128 images du menu sont rendues par les vrais shaders : cadre
+  cyan, halo ping-pong, contour interieur cyan des contrats, grille, bordures
+  de cartes. Les alphas du prefab sont de nouveau utilises (plus de
+  compensation). Voir `SHADERS_FR.md`.
 - Boutons du menu alignes sur le retail : les cadres cyan des entrees
   (SAISON, DECK, OBJETS, AMIS, BOUTIQUE, CLASSEMENTS, CONTRATS, PLANS) sont
   retablis par `StyleRetailFrames`; `REPLAY`, `RETOUR` et la barre d'action du
@@ -108,15 +115,12 @@ avant de conclure qu'un bouton ne repond pas (voir `ECHECS_FR.md`).
   boutons a `Borders`). Voir `UI_REELLE_FR.md`.
 - Polices : secours dynamique complet (TTF/OTF) en tete de chaine pour
   JP/KR/SC/TC/RU ; `温` de `重温你录制的对局` s'affiche en `zh-CN`.
-- Player **build #27** valide : 13 ecrans, 16 locales, navigateur et lecture
-  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 873 298` octets
-  (`BattleAces_Data/globalgamemanagers` du 06/11/2026). Carte **retournee dans
-  le bon sens** (miroir X : base locale en bas a gauche, ennemie en haut a
-  droite), survol retabli sur **tous** les boutons, badge de gain des cartes.
-  Captures `E:\BattleAces_verify7_menu.png`, `_verify7_browser.png`,
-  `_verify7_solo.png` (`ClickDebug` -> `HIT` sur `ActionBar/SoloButton`).
-  Build #26 (`7 635 871 090`) et #25 (`7 635 600 574`) restent les references
-  precedentes (`E:\BattleAces_verify6_*.png`, `_verify5_*.png`).
+- Player **build #28** valide : 13 ecrans, 16 locales, navigateur et lecture
+  solo (`fr`), `RETOUR`, `F8`, `QUITTER`. Taille `7 635 893 810` octets.
+  Shaders retail importes (128 images), carte dans le bon sens, survol de tous
+  les boutons, badge de gain. Captures `E:\BattleAces_verify8_menu.png`,
+  `_verify8_browser.png`, `_verify8_solo.png`. Builds precedents :
+  `_verify*_*.png` (#27, #26, #25).
 - Navigation complete depuis le menu : BOUTIQUE, BATTLEPASS (SAISON 1 /
   NIVEAU 4), CLASSEMENT, AMIS, DECK, COSMETIQUES, PLANS D'UNITE, PROFIL.
 - Cosmetiques : selection de ligne (fond bleu + bordure), bouton `EQUIPER`,

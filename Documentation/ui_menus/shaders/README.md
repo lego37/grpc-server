@@ -116,6 +116,26 @@ Dernière mise à jour : 2026-11-01.
 
 ---
 
+## Reconstruction dans le projet Unity
+
+Les corps HLSL sont reconstruits **dans les `.shader` exportés** (le bloc
+`Properties` d'origine est conservé, donc les 26 matériaux `UI_AddColor_*`
+gardent leurs valeurs et leurs mots-clés). État d'avancement, pièges de
+compilation et écarts constatés : [`work/unity/SHADERS_FR.md`](../../unity/SHADERS_FR.md).
+
+| Shader | État |
+|---|---|
+| `GUI SSU` | Fait (AddColor, InnerOutline, PingPongGlow, Shine, Hologram, Glitch, Pixelate, Saturation) |
+| `Additive SSU` | Fait (AddColor, PingPongGlow, SineScale, sortie prémultipliée) |
+| `UI/Glow` | Fait |
+| `SG_UiBlur` | À faire (dépend du `BlurCustomPass`) |
+| `SG_UIHologram` | À faire (bruit world-space, `_Hologram_Noise` absente) |
+| `SG_UI_Portrait` | À faire (7 textures ; nos portraits utilisent nos images) |
+| `SG_UiMinimap` | Hors périmètre (HUD in-game) |
+| TMP | Inchangé (ne pas réécrire, fiche 08) |
+
+---
+
 ## Checklist « reproduire n'importe quel shader »
 
 1. Identifier le shader (`m_Shader` du matériau, nom exact) et sa famille

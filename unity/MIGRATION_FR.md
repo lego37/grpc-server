@@ -376,3 +376,21 @@ les cartes PlayMain `2v2` / `1v1`.
   miroir : base locale bleue en bas a gauche, ennemie rouge en haut a droite),
   `_verify7_solo.png` (idem en lecture). `ClickDebug` : `HIT` sur
   `ActionBar/SoloButton`.
+
+## Build #28 et player #28
+
+- Build #28 : `Succeeded (2 erreurs, 7 635 893 810 octets)`, journal
+  `E:\BattleAces_build_28.log`.
+- Contenu : **import des shaders retail**. `GUI SSU`, `Additive SSU` et
+  `UI/Glow` sont reconstruits en HLSL dans les `.shader` exportes (bloc
+  `Properties` conserve, donc les 26 materiaux `UI_AddColor_*` gardent leurs
+  valeurs et mots-cles). 128 images du menu sont rendues par les vrais
+  shaders ; `NormalizeMaterials` ne neutralise plus que les materiaux encore
+  factices (54). Les alphas de `Grid` / `Grid_Crosses` / `Glow` /
+  `BottomFlair` redeviennent ceux du prefab. Les fonds de lueur des boutons
+  de menu sont masques au repos (etat Doozy) et reveles au survol.
+  Details : `SHADERS_FR.md` et `Documentation/ui_menus/shaders/`.
+- Revalidation 2026-11-06, 1600x900, `fr` :
+  `E:\BattleAces_verify8_menu.png` (cadres cyan, contour interieur des
+  contrats, badges, filigrane LEGO37), `_verify8_browser.png`,
+  `_verify8_solo.png`. `ClickDebug` : `HIT` sur `ActionBar/SoloButton`.

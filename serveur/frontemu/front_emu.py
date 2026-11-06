@@ -305,7 +305,11 @@ class Cfg:
         # Rang servi (common_pb.MatchmakingRating). Sans lui l'ecran de rang
         # reste vide et le salon se rabat sur un rating nul.
         self.rating = 1500
-        self.league = 1                   # MATCHMAKING_LEAGUE_IRON
+        # Ligue servie : -1 = deduite de la note (cf. league_for_rating), sinon
+        # la valeur forcee par --league. Servir une ligue fixe alors que la note
+        # change fait afficher au client un badge qui ne correspond pas au rang
+        # (le client prend l'insigne depuis `league`, pas depuis `mmr`).
+        self.league = -1
         # Test : ajoute une note a l'IA dans end_of_game_response (cf. entete
         # "Aucun(e)" de l'ecran de resultat).
         self.ai_rating = False
@@ -338,6 +342,54 @@ def context_of(msg):
     if msg is not None and msg.HasField("message_context"):
         ctx.CopyFrom(msg.message_context)
     return ctx
+
+
+# --- ligue servie -----------------------------------------------------------
+# `common_pb.MatchmakingLeague` : None 0, Iron 1, Bronze 2, Silver 3, Gold 4,
+# Platinum 5, Emerald 6, Diamond 7, Legend 8.
+#
+# Le client dessine l'insigne de rang depuis `MatchmakingRating.league` (pas
+# depuis `mmr`) : servir une ligue fixe alors que la note evolue fait afficher
+# un badge qui ne correspond pas au rang, et fige ce comportement dans les
+# captures de reference. On deduit donc la ligue de la note.
+#
+# Les bornes retail ne sont pas dans les assets extraits (le ladder est calcule
+# cote serveur de jeu) : ce sont des valeurs de reconstruction, a ajuster ici.
+# `--league N` force une valeur pour les tests.
+LEAGUE_RATING_MIN = (
+    (1, 0),      # IRON
+    (2, 1500),   # BRONZE
+    (3, 1700),   # SILVER
+    (4, 1900),   # GOLD
+    (5, 2100),   # PLATINUM
+    (6, 2300),   # EMERALD
+    (7, 2500),   # DIAMOND
+    (8, 2700),   # LEGEND
+)
+LEAGUE_NAMES = ("None", "Iron", "Bronze", "Silver", "Gold", "Platinum",
+                "Emerald", "Diamond", "Legend")
+
+
+def league_for_rating(rating):
+    """Ligue correspondant a une note externe (reconstruction, cf. ci-dessus)."""
+    league = 1
+    for value, minimum in LEAGUE_RATING_MIN:
+        if rating >= minimum:
+            league = value
+    return league
+
+
+def served_league(cfg):
+    """Ligue servie : forcee par --league, sinon deduite de la note."""
+    if cfg.league is not None and cfg.league >= 0:
+        return cfg.league
+    return league_for_rating(cfg.rating)
+
+
+def league_name(league):
+    if 0 <= league < len(LEAGUE_NAMES):
+        return LEAGUE_NAMES[league]
+    return str(league)
 
 
 # messages enormes dont on ne veut PAS remplir recursivement les sous-champs
@@ -795,6 +847,7 @@ def build_login_response(cfg, req, ident=None):
     # AccountData.ratings (RatingsData : 1v1 / 2v2 / 2vAI). C'est ce que lit
     # AccountService.TryGetMatchmakingRatingForGameMode (0x183E296B0) pour
     # afficher le rang et le passer au salon.
+    league = served_league(cfg)
     for dst, mode in ((pd.account_data.ratings.rating_1v1, 1),
                       (pd.account_data.ratings.rating_2v2, 2),
                       (pd.account_data.ratings.rating_2vAI, 4)):
@@ -805,14 +858,14 @@ def build_login_response(cfg, req, ident=None):
         dst.external_rating_prev = cfg.rating
         dst.updated_external_team_rating = cfg.rating
         dst.game_mode = mode
-        dst.league = cfg.league
-        dst.league_prev = cfg.league
+        dst.league = league
+        dst.league_prev = league
         dst.games_played = cfg.pg_wins or 0
         dst.games_won = cfg.pg_wins or 0
         dst.player_handle.player_handle_with_name.player_handle.steam_id = steam_id
         dst.player_handle.player_handle_with_name.player_name = name
-    log("    rang servi : mmr=%d, externe=%d, ligue=%d (1v1/2v2/2vAI)"
-        % (cfg.rating, cfg.rating, cfg.league))
+    log("    rang servi : mmr=%d, externe=%d, ligue=%d (%s) (1v1/2v2/2vAI)"
+        % (cfg.rating, cfg.rating, league, league_name(league)))
 
     # --- rotation d'unites gratuite (deblocage du deck) --------------------
     # Voir free_unit_ids : hors-Steam, c'est le SEUL moyen de rendre une unite
@@ -2336,13 +2389,16 @@ def apply_debug_command(cfg, dc):
         return "feature_flags = 0"
     if dc.HasField("set_external_rating"):
         cfg.rating = int(dc.set_external_rating.external_rating)
-        return "note externe = %d" % cfg.rating
+        return "note externe = %d (ligue %d %s)" % (
+            cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("set_matchmaking_rating"):
         cfg.rating = int(dc.set_matchmaking_rating.mmr)
-        return "mmr = %d" % cfg.rating
+        return "mmr = %d (ligue %d %s)" % (
+            cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("clear_matchmaking_rating"):
         cfg.rating = 1500
-        return "mmr = 1500"
+        return "mmr = 1500 (ligue %d %s)" % (
+            served_league(cfg), league_name(served_league(cfg)))
     return None
 
 
@@ -3834,12 +3890,13 @@ def process_game(msg, s):
                         mr.player_handle.CopyFrom(p)
                         mr.mmr = float(CFG.rating)
                         mr.min_mmr = float(CFG.rating)
-                        mr.league = CFG.league
-                        mr.league_prev = CFG.league
+                        ai_league = served_league(CFG)
+                        mr.league = ai_league
+                        mr.league_prev = ai_league
                         if eo.HasField("game_mode"):
                             mr.game_mode = eo.game_mode
-                        log("    note IA ajoutee (test) : profil %d, ligue %d"
-                            % (p.ai_profile_id, CFG.league))
+                        log("    note IA ajoutee (test) : profil %d, ligue %d (%s)"
+                            % (p.ai_profile_id, ai_league, league_name(ai_league)))
         # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
         if eo.HasField("winning_alliance_id"):
             r.winning_alliance_id = eo.winning_alliance_id
@@ -4075,9 +4132,10 @@ def main():
     ap.add_argument("--rating", type=int, default=1500, metavar="N",
                     help="note externe servie pour le rang 1v1/2v2/2vAI "
                          "(defaut 1500)")
-    ap.add_argument("--league", type=int, default=1, metavar="N",
-                    help="ligue servie (common_pb.MatchmakingLeague, defaut 1 "
-                         "= IRON)")
+    ap.add_argument("--league", type=int, default=-1, metavar="N",
+                    help="ligue servie (common_pb.MatchmakingLeague) ; -1 "
+                         "(defaut) = deduite de --rating, sinon valeur forcee "
+                         "(0 = NONE, 1 = IRON .. 8 = LEGEND)")
     ap.add_argument("--ai-rating", dest="ai_rating", action="store_true",
                     help="ajoute une note (MatchmakingRating) pour les armees IA "
                          "dans end_of_game_response : test de l'entete "

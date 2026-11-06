@@ -997,6 +997,15 @@ observé :
 
 - trois tuiles : **2vIA / 2v2 / 1v1**, toutes cliquables, avec le badge de rang
   `1500` ;
+
+> **Note (06/11/2026)** : la ligue servie n'est plus une constante. Elle est
+> déduite de la note par `served_league()` / `LEAGUE_RATING_MIN` (voir
+> [`FONCTIONNEMENT_FR.md`](FONCTIONNEMENT_FR.md), « Rang et insigne »).
+> L'insigne de rang du client est dessiné depuis `MatchmakingRating.league` :
+> une ligue fixe face à une note qui évolue fait afficher un badge faux.
+> Les captures antérieures de cette section montrent donc le badge par défaut
+> du serveur, pas le rang réel de la note.
+
 - panneau de droite complet : **ACENET**, **INFOS RANGS**, **CONTRATS**,
   **TOP QUOTIDIEN**, **TOP SAISONNIER**, **PARTIE PERSONNALISÉE** ;
 - colonne de gauche : **SAISON 0**, **DECK D'UNITÉS**, **OBJETS COSMÉTIQUES**,
