@@ -141,8 +141,34 @@ Ces trois points sont listés dans
 
 ## 8. Vérification
 
-- `doccheck_repo.py` : 0 lien cassé, 0 tableau irrégulier, 0 fence impaire.
+- `_check_ui_links.py --root ui_menus deck_unite cosmetiques LEDGER HDRP` :
+  **998 liens, 0 cassé**, 0 fence impaire.
 - Chaque fiche de `fonctions/` contient les sections 1–7 du template
   ([`../IA_Navigation_Collisions/fonctions/README.md`](../IA_Navigation_Collisions/fonctions/README.md)).
 - Chaque service backend/UI contient les rubriques cartographie, flux,
   dépendances, points d'entrée, contraintes, exemples et recette.
+
+---
+
+## 9. Deck d'unité et cosmétiques
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `Deck.*` (`UpdateUnitSlot`, `AutoAssignAbilities`, `CopyFromDeck`, `ToHexString`…) | [`../deck_unite/fonctions/01_modele_deck.md`](../deck_unite/fonctions/01_modele_deck.md), [`03_serialisation_et_hex.md`](../deck_unite/fonctions/03_serialisation_et_hex.md) |
+| `DeckUtil.*`, validation | [`../deck_unite/fonctions/02_abilities_et_validation.md`](../deck_unite/fonctions/02_abilities_et_validation.md) |
+| `LocalDeckStorage`, `ClientDeckSelector`, `AccountService` | [`../deck_unite/fonctions/04_persistance_et_compte.md`](../deck_unite/fonctions/04_persistance_et_compte.md) |
+| `AssetMemoryExtension.*` | [`../deck_unite/fonctions/05_chargement_assets.md`](../deck_unite/fonctions/05_chargement_assets.md) |
+| `UnitPoolManager`, `UnitPool`, `Unit.*` | [`../deck_unite/fonctions/06_pools_et_unite.md`](../deck_unite/fonctions/06_pools_et_unite.md) |
+| `UIUnit3DRenderer`, `Unit3DRenderer` | [`../deck_unite/fonctions/07_rendu_3d_ui.md`](../deck_unite/fonctions/07_rendu_3d_ui.md) |
+| `MenuSceneManager`, `UnitPreviewScene`, `UnitPreviewVM` | [`../deck_unite/fonctions/08_scene_preview.md`](../deck_unite/fonctions/08_scene_preview.md) |
+| `EditDeckVM`, `DeckVM`, `UnitDeckSlotVM` | [`../deck_unite/fonctions/09_ui_deck.md`](../deck_unite/fonctions/09_ui_deck.md) |
+| `SelectDeckUnit*` | [`../deck_unite/fonctions/10_ui_selection.md`](../deck_unite/fonctions/10_ui_selection.md) |
+| `LoadSaveDeckVM`, `ImportDeckVM`, `DeckRotationVM` | [`../deck_unite/fonctions/11_ui_gestion.md`](../deck_unite/fonctions/11_ui_gestion.md) |
+| `Cosmetics.*`, `CosmeticDefinition.*` | [`../cosmetiques/fonctions/01_modele_cosmetic.md`](../cosmetiques/fonctions/01_modele_cosmetic.md) |
+| `CosmeticsUtils.*`, `LoadProfileData`, `SaveCosmetic` | [`../cosmetiques/fonctions/02_persistance_loadout.md`](../cosmetiques/fonctions/02_persistance_loadout.md) |
+| `SelectCosmeticVM`, `CosmeticItemVM` | [`../cosmetiques/fonctions/03_ui_select_cosmetic.md`](../cosmetiques/fonctions/03_ui_select_cosmetic.md) |
+| `CosmeticItemPreviewVM`, aperçus | [`../cosmetiques/fonctions/04_apercu_cosmetic.md`](../cosmetiques/fonctions/04_apercu_cosmetic.md) |
+| `ArmyColorsManager`, `MapArmyColors` | [`../cosmetiques/fonctions/05_couleurs_d_armee.md`](../cosmetiques/fonctions/05_couleurs_d_armee.md) |
+| `EmoteSystem`, `SpraySystem` | [`../cosmetiques/fonctions/06_emotes_sprays.md`](../cosmetiques/fonctions/06_emotes_sprays.md) |
+| `CosmeticsSlotItemVM`, collection | [`../cosmetiques/fonctions/07_collection_et_entrees.md`](../cosmetiques/fonctions/07_collection_et_entrees.md) |
+| `CosmeticAssetExtensions`, entitlements | [`../cosmetiques/fonctions/08_assets_et_entitlements.md`](../cosmetiques/fonctions/08_assets_et_entitlements.md) |

@@ -8,7 +8,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | # | Exigence | Statut | Preuve |
 |---:|---|---|---|
 | 1 | Hub global (cartographie, flux, dépendances, points d'entrée, contraintes) | **COMPLETED** | [`../README.md`](../README.md) |
-| 2 | Vérifier toutes les documentations | **COMPLETED** | `_check_ui_links.py --root ui_menus deck_unite LEDGER HDRP` : **897 liens, 0 cassé** ; 199 fichiers `Documentation/` (hors archive), 0 fence impaire |
+| 2 | Vérifier toutes les documentations | **COMPLETED** | `_check_ui_links.py --root ui_menus deck_unite cosmetiques LEDGER HDRP` : **998 liens, 0 cassé** ; 199+ fichiers `Documentation/` (hors archive), 0 fence impaire |
 | 3 | Détail par service (backend 11) | **COMPLETED** | `reseau_et_steam/services/01..11` + §10 dépendances/entrées/contraintes + `12_serveur_de_reference.md` (FrontEmu handler par handler). |
 | 4 | Détail par service (UI 13) | **COMPLETED** | `ui_menus/services/01..13` + section dépendances/entrées/contraintes |
 | 5 | Comportement des fonctions natives (pas seulement l'adresse) | **COMPLETED** | `IA_Navigation_Collisions/fonctions/` : 00 (primitives Fixed) + 01–13 (14 systèmes + IA native), chacun avec rôle, E/S, algorithme, effets, pseudo-code, pièges, preuves. |
@@ -57,6 +57,22 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | D13 | `RenderContextId` + assignation `UnitPreviewRT` | **COMPLETED** | [`../deck_unite/fonctions/08_scene_preview.md`](../deck_unite/fonctions/08_scene_preview.md), [`../deck_unite/09`](../deck_unite/09_scene_hangar_et_preview_rt.md) §4 |
 | D14 | Comportement **méthode par méthode** du deck | **COMPLETED** | [`../deck_unite/fonctions/README.md`](../deck_unite/fonctions/README.md) (11 fiches) |
 | D15 | Correction grille de sélection (1 ou 2 colonnes) | **COMPLETED** | [`../deck_unite/fonctions/10_ui_selection.md`](../deck_unite/fonctions/10_ui_selection.md) §1.4 |
+
+---
+
+## 2c. Cosmétiques (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| C1 | Modèle (12 labels, 17 slots, 107 items, définitions/métadonnées) | **COMPLETED** | [`../cosmetiques/03_modele_de_donnees.md`](../cosmetiques/03_modele_de_donnees.md) |
+| C2 | Persistance (loadout 12 slots, profil, proto, Steam) | **COMPLETED** | [`../cosmetiques/04_persistance_et_compte.md`](../cosmetiques/04_persistance_et_compte.md) |
+| C3 | Écran de sélection (catégories, conteneurs, cartes, filtres) | **COMPLETED** | [`../cosmetiques/05_ui_selection_cosmetic.md`](../cosmetiques/05_ui_selection_cosmetic.md) |
+| C4 | Aperçus 2D/3D/vidéo + scènes + RenderTextures | **COMPLETED** | [`../cosmetiques/06_apercu_et_rendu.md`](../cosmetiques/06_apercu_et_rendu.md) |
+| C5 | Couleurs d'armée | **COMPLETED** | [`../cosmetiques/07_couleurs_d_armee.md`](../cosmetiques/07_couleurs_d_armee.md) |
+| C6 | Emotes/sprays en jeu | **COMPLETED** | [`../cosmetiques/08_emotes_et_sprays.md`](../cosmetiques/08_emotes_et_sprays.md) |
+| C7 | Collection et points d'entrée | **COMPLETED** | [`../cosmetiques/09_collection_et_entrees.md`](../cosmetiques/09_collection_et_entrees.md) |
+| C8 | Comportement méthode par méthode | **COMPLETED** | [`../cosmetiques/fonctions/README.md`](../cosmetiques/fonctions/README.md) (8 fiches) |
+| C9 | Recettes et pièges | **COMPLETED** | [`../cosmetiques/11`](../cosmetiques/11_recettes.md), [`../cosmetiques/12`](../cosmetiques/12_pieges_et_limites.md) |
 
 ---
 

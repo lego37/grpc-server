@@ -27,6 +27,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Steam | `steam_api64.dll` + shim ; tickets, inventaire, rich presence | client | [`reseau_et_steam/06_steam_et_relais.md`](reseau_et_steam/06_steam_et_relais.md) |
 | UI | menus retail (Doozy/Bindy), canvas, prefabs, ViewModels, shaders | `ui_menus/` | [`ui_menus/README.md`](ui_menus/README.md) |
 | Deck d'unité | modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, aperçu 3D UI, scène Hangar + `UnitPreviewRT`, chargement des unités | `deck_unite/` | [`deck_unite/README.md`](deck_unite/README.md) |
+| Cosmétiques | slots/labels/items, loadout 12 slots (profil), `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, `UnitPreviewRT`/`CosmeticPreviewRT`, couleurs d'armée, emotes/sprays | `cosmetiques/` | [`cosmetiques/README.md`](cosmetiques/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -131,6 +132,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 |---|---|---|---|
 | UI / menus | [`ui_menus/README.md`](ui_menus/README.md) | complet + services + shaders + fonctions | 15 fiches, 13 services, 12 fiches shaders, 3 fiches fonctions runtime |
 | Deck d'unité | [`deck_unite/README.md`](deck_unite/README.md) | complet | 14 fiches : modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, 3D UI, scène Hangar, `LoadUnitAsset`, recettes |
+| Cosmétiques | [`cosmetiques/README.md`](cosmetiques/README.md) | complet | 15 fiches + 9 fonctions : slots/labels/items, loadout 12 slots, `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, RT, couleurs d'armée, emotes/sprays |
 | HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 12 fiches (dont exports natifs) |
 | Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie + fonctions | 12 fiches + `fonctions/` (9 fiches) |
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + serveur de référence + annexes protobuf |

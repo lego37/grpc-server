@@ -14,6 +14,10 @@ sont traités dans [15_dialogues_secondaires.md](15_dialogues_secondaires.md).
 > 3D et recettes) est documenté dans
 > [`../deck_unite/README.md`](../deck_unite/README.md).
 
+> **Cosmétiques** : les composants `CosmeticItemPreview`, `CosmeticVideoPreviewVM`,
+> `EmoteDisplayVM` et le loadout 12 slots sont documentés dans
+> [`../cosmetiques/README.md`](../cosmetiques/README.md).
+
 ## 1. Périmètre
 
 Cette fiche prolonge [06_viewmodels_bindy.md](06_viewmodels_bindy.md), qui

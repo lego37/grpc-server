@@ -199,3 +199,31 @@ algorithme prouvé + code propre).
 | **Comportement par méthode** | [`.../fonctions/README.md`](../deck_unite/fonctions/README.md) | complet | C F D E X T R |
 
 Points PARTIAL/inférés associés : [`04_points_ouverts.md`](04_points_ouverts.md) §4.
+
+---
+
+## 11. Cosmétiques (15 fiches + 9 fonctions)
+
+Index : [`cosmetiques/README.md`](../cosmetiques/README.md). Couvre le modèle
+(slots/labels/items), le loadout, l'écran de sélection, les aperçus, les
+couleurs d'armée et les emotes/sprays.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`cosmetiques/00`](../cosmetiques/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../cosmetiques/01_cartographie_stack.md) | complet |
+| Flux C0–C10 | [`.../02_flux_execution.md`](../cosmetiques/02_flux_execution.md) | complet |
+| Modèle (slots/labels/items/définitions) | [`.../03_modele_de_donnees.md`](../cosmetiques/03_modele_de_donnees.md) | complet |
+| Persistance (loadout 12 slots) | [`.../04_persistance_et_compte.md`](../cosmetiques/04_persistance_et_compte.md) | complet |
+| Écran de sélection | [`.../05_ui_selection_cosmetic.md`](../cosmetiques/05_ui_selection_cosmetic.md) | complet |
+| Aperçus et scènes | [`.../06_apercu_et_rendu.md`](../cosmetiques/06_apercu_et_rendu.md) | complet |
+| Couleurs d'armée | [`.../07_couleurs_d_armee.md`](../cosmetiques/07_couleurs_d_armee.md) | complet |
+| Emotes et sprays | [`.../08_emotes_et_sprays.md`](../cosmetiques/08_emotes_et_sprays.md) | complet |
+| Collection et entrées | [`.../09_collection_et_entrees.md`](../cosmetiques/09_collection_et_entrees.md) | complet |
+| Points d'entrée | [`.../10_points_entree_et_extensions.md`](../cosmetiques/10_points_entree_et_extensions.md) | complet |
+| Recettes | [`.../11_recettes.md`](../cosmetiques/11_recettes.md) | complet |
+| Pièges et limites | [`.../12_pieges_et_limites.md`](../cosmetiques/12_pieges_et_limites.md) | complet |
+| Vérifications | [`.../13_verifications.md`](../cosmetiques/13_verifications.md) | complet |
+| Comportement par méthode | [`.../fonctions/README.md`](../cosmetiques/fonctions/README.md) | complet |
+
+Aucun point `PARTIAL` : [`04_points_ouverts.md`](04_points_ouverts.md) §5.

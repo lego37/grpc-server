@@ -35,6 +35,13 @@ les points **non résolus**, avec la raison exacte.
 | **`RenderContextId`** | `context.GetInstanceID()` (clé du demandeur), pas un index de scène | `deck_unite/fonctions/08` |
 | **Assignation `UnitPreviewRT`** | sérialisée (caméra + `RawImage`), aucune assignation runtime | `deck_unite/09` §4 |
 | **Comportement par méthode du deck** | 11 fiches avec algorithme prouvé + code propre | `deck_unite/fonctions/` |
+| **Modèle cosmétique** | 12 labels, 17 slots (1–12 persistés), 107 items ; `CosmeticSlot`/`CosmeticSlotLabel` = tables | `cosmetiques/03` |
+| **Loadout cosmétique** | proto `CosmeticLoadout` 12 champs ; `LoadFromProto`/`ToProto` ; `TryResetInvalidCosmeticsToDefault` | `cosmetiques/04` |
+| **Sauvegarde cosmétique** | `EquipCosmeticAsset` → `Changed` → `FrontServer.SaveCosmetic` → `SaveCosmeticLoadoutRequest` | `cosmetiques/04` |
+| **Écran de sélection cosmétique** | id `12`, 4 conteneurs (30/28/86/116), mapping catégorie → conteneur | `cosmetiques/05` |
+| **Aperçus cosmétiques** | 2D (matériau/sprite), 3D (Hangar → `UnitPreviewRT`), vidéo (`VideoPlayer` → `CosmeticPreviewRT`) | `cosmetiques/06` |
+| **Couleurs d'armée** | `ArmyColorsManager` → `MapArmyColors` / lumières / VFX | `cosmetiques/07` |
+| **Emotes / sprays** | `EmoteSystem`, `SpraySystem`, `EmoteCommand`, `SprayMapCommand` | `cosmetiques/08` |
 
 ---
 
@@ -131,7 +138,37 @@ assets absents du build ou des mesures externes (§2–3 ci-dessus).
 
 ---
 
-## 5. Règle d'ajout
+## 5. Cosmétiques
+
+Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
+(`../cosmetiques/`), y compris le **comportement par méthode**
+(`../cosmetiques/fonctions/`, 8 fiches).
+
+**Résolu le 2026-11-06** :
+
+- **modèle** : 12 labels, 17 slots (1–12 persistés), 107 items ;
+  `CosmeticSlot`/`CosmeticSlotLabel` sont des tables ;
+- **loadout** : proto `CosmeticLoadout` 12 champs, mappés aux 12 clés de
+  `ClientGlobalConfigDefinition` ;
+- **persistance** : `LoadProfileData` → `LoadFromProto` →
+  `TryResetInvalidCosmeticsToDefault` → resauvegarde → `Changed += SaveCosmetic` ;
+- **écran** : id `12`, 4 conteneurs, mapping `Category->ItemContainersIndex` ;
+- **aperçus** : 2D, 3D (Hangar → `UnitPreviewRT`), vidéo (`VideoPlayer` →
+  `CosmeticPreviewRenderTexture`) ;
+- **couleurs d'armée** et **emotes/sprays**.
+
+**Limites externes** (pas des fonctions non décrites) :
+
+| Sujet | Statut | Raison |
+|---|---|---|
+| pas de scène cosmétique dédiée | **limite de conception** | l'aperçu 3D réutilise le Hangar |
+| slots 13–17 hors loadout | **limite de conception** | 12 champs proto fixes |
+| `CosmeticPreviewRenderTexture` absente de l'export | **BLOCKER asset** | présente dans le bundle `2fa2…` |
+| propriété Steam | **BLOCKER externe** | `SteamInventory.IsOwned` |
+
+---
+
+## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
 2. Statut obligatoire : `résolu` / `BLOCKER` / `PARTIAL` (pas « limite »).

@@ -348,6 +348,33 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Cosmétiques : pile complète (session 12)
+- Création de `Documentation/cosmetiques/` (README + 14 fiches) et
+  `cosmetiques/fonctions/` (README + 8 fiches) : données, persistance, UI,
+  aperçus 2D/3D/vidéo, couleurs d'armée, emotes/sprays, entrées.
+- Prouvé : **12 labels** (`CosmeticSlotLabelTable`), **17 slots**
+  (`CosmeticSlotTable`, 1–12 persistés), **107 items** (`CosmeticItemTable`).
+- Prouvé : loadout = proto `CosmeticLoadout` **12 champs** (Fatality, ArmyColor,
+  HqSkin, ExpansionSkin, WorkerSkin, Portrait, Banner, Emote1..4, Spray), mappés
+  aux 12 clés de `ClientGlobalConfigDefinition` ; `AccountService.LoadProfileData`
+  → `LoadFromProto` → `TryResetInvalidCosmeticsToDefault` → resauvegarde →
+  `Changed += FrontServer.SaveCosmetic`.
+- Prouvé : `SelectCosmeticScreen` id `12`, 4 conteneurs (prefabs 30/28/86/116),
+  transformeur `Category->ItemContainersIndex` (7→1, 6→2, 9–12→3, défaut 0).
+- Prouvé : `Cosmetic3DPreview` → `UnitPreviewRT` (1024, Hangar) ; `VideoPreview`
+  + `VideoPlayer` → `CosmeticPreviewRenderTexture` (1440). Pas de scène
+  cosmétique dédiée.
+- Prouvé : entrées `MainMenu`/`PlayerProfileScreen` `Avatar` → slot 6 ;
+  `SelectCosmeticScreen` onglets emotes 9–12. `CollectionScreen` = collection
+  d'**unités**, pas de cosmétiques.
+- Correction : `CosmeticSlot` et `CosmeticSlotLabel` sont des **tables** (pas
+  des enums) ; `GenericLabelFilter.Passes` (pas `Matches`) ;
+  `CollectionScreen` ≠ cosmétiques.
+- Vérification : 15 fiches + 9 fonctions, **998 liens, 0 cassé**, 0 fence
+  impaire.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

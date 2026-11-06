@@ -112,7 +112,28 @@ domaine ; ici on garde ce qui coûte cher.
 | `IDeckStorage`/`RemoteDeckStorage` utilisés | stubs vides | `LocalDeckStorage` (local) / `AccountService` (distant) |
 | Drag & drop d'unité qui ne fait rien | non implémenté | passer par `SelectDeckUnitScreen` (`Equip`/`Swap`) |
 
-## H. Règle finale
+## H. Cosmétiques
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| Loadout cosmétique introuvable dans le TOML | il est dans `ProfileData.CosmeticLoadout` (serveur) | lire le profil / le proto |
+| `CosmeticSlot` utilisé comme enum | c'est une **table** (`IntKey<CosmeticSlot>`) | `StaticTables.GetElement<CosmeticSlot>(key)` |
+| `CosmeticSlotLabel` utilisé comme enum | c'est une table | idem |
+| 12 slots attendus, 17 trouvés | 1–12 persistés, 13–17 hors loadout | filtrer par champ proto |
+| Aucun cosmétique affiché | `slot.FilterItem` faux ou mauvais slot | vérifier `Label` de la définition |
+| Cartes non possédées | filtre `Owned`/`Unowned` absent | `SteamInventory.IsOwned` |
+| Équipement sans sauvegarde | `CosmeticChangedEvent` non branché | `FrontServer.SaveCosmetic` |
+| Aperçu 3D noir | mauvaise RT/caméra/layer | Hangar + `UnitPreviewRT` |
+| Aperçu vidéo noir | `VideoPlayer` sans `targetTexture` | `CosmeticPreviewRenderTexture` |
+| Skin sans VFX | `FindSkinCosmeticEvents` absent | métadonnées `CosmeticItemEventCollectionKey` |
+| Couleur d'armée absente | `ArmyColorsManager` non initialisé | `Init` / `GameCreatedEvent` |
+| Loadout écrasé au login | réparation non resauvegardée | `ToProto` après `TryResetInvalidCosmeticsToDefault` |
+| Emote invisible chez les autres | `EmoteCommand` non envoyé | `GameServerIntegration` |
+| Spray permanent | `SprayFadeController` absent | `ScheduleFadeAndRelease` |
+| Métadonnées vides dans l'export | `SerializeReference` non lu | lire `references.RefIds` |
+| `CollectionScreen` vide de cosmétiques | c'est la collection d'unités | utiliser `SelectCosmeticScreen` |
+
+## I. Règle finale
 
 Si une erreur **non listée** est rencontrée : l'ajouter ici **avant** de
 continuer, avec le symptôme exact et la commande qui l'a révélée.
