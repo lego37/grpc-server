@@ -229,6 +229,7 @@ Attendu : `UIPresentationTake`, `Initialize`, `TriggerAnimationsForState`, `Trig
 | pool 3D | Prouvé | S1/S4 |
 | formule FOV exacte | Prouvé | S4 (`_dis_ups_calcview.txt`, constante `57,29578`) |
 | repli deck vide | Prouvé | S4 (IL `ClientDeckSelector.GetSelectedDeck`) |
+| layout des 8 slots | Prouvé | S2 `GlobalConfigDefinition.asset._deckConfiguration._deck` |
 | format hex | Ouvert | — |
 
 ---

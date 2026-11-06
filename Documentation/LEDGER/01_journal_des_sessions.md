@@ -313,9 +313,12 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   de `UnitPreviewScene.CalculateViewParams` (`2·asin(|extents|/|cameraPos−lookAt|)·180/π`,
   constante `57,29578` lue dans `.rdata`, offsets `_3dUIFOVOffset` +
   `InGamePreviewFOVOffset` unité + cosmétique).
-- Reste ouvert (PARTIAL) : valeurs slot par slot de
-  `GlobalConfig.DeckConfiguration` ; format hex de partage ; sémantique
-  complète de `UnitPreviewInstance.RenderContextId`.
+- Layout des slots extrait : `GlobalConfigDefinition.asset._deckConfiguration._deck`
+  (hex little-endian, identique 2022/2026) = 2 `Core`, `Foundry`, `Starforge`,
+  `AdvancedFoundry`, `AdvancedStarforge`, `WildAnyFoundry`, `WildAnyStarforge`.
+- Reste ouvert (PARTIAL) : format hex de partage ; sémantique complète de
+  `UnitPreviewInstance.RenderContextId` ; assignation runtime de `UnitPreviewRT`
+  aux `RawImage`.
 
 ---
 

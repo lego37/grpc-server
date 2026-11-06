@@ -137,7 +137,38 @@ public class GlobalConfigDefinition : ScriptableObject
 
 `GlobalConfig.DeckConfiguration.Deck[i]` donne le flag accepté par le slot `i`. **C'est la source de vérité du layout du deck** : ne pas le coder en dur dans une reconstruction.
 
-### 2.2 `DeckSlotFlags`
+### 2.2 Layout réel des 8 slots (prouvé)
+
+`GlobalConfigDefinition.asset` sérialise `_deck` comme un tableau de 8 entiers
+32 bits (`DeckSlotFlags`), en hexadécimal little-endian. Valeur **identique dans
+l'export 2022 et l'export 2026** :
+
+```text
+_deck: 01000000 01000000 04000000 10000000 08000000 20000000 80000000 00010000
+```
+
+Décodage (little-endian) :
+
+| Slot | Hex | Valeur | `DeckSlotFlags` |
+|---:|---|---:|---|
+| 0 | `01000000` | `1` | `DeckSlotCore` |
+| 1 | `01000000` | `1` | `DeckSlotCore` |
+| 2 | `04000000` | `4` | `DeckSlotFoundry` |
+| 3 | `10000000` | `16` | `DeckSlotStarforge` |
+| 4 | `08000000` | `8` | `DeckSlotAdvancedFoundry` |
+| 5 | `20000000` | `32` | `DeckSlotAdvancedStarforge` |
+| 6 | `80000000` | `128` | `DeckSlotWildAnyFoundry` |
+| 7 | `00010000` | `256` | `DeckSlotWildAnyStarforge` |
+
+Donc le deck retail est : **2 Core, 1 Foundry, 1 Starforge, 1 AdvancedFoundry,
+1 AdvancedStarforge, 2 wildcards** (`WildAnyFoundry`, `WildAnyStarforge`). Une
+unité `Gunbot` (`_deckSlotFlags = 1`) ne peut aller que dans les slots 0 ou 1.
+
+> Le nom des slots affiché à l'écran (`Core`, `Foundry`, `Starforge`…) vient de
+> `UnitSlotClientConfigDefinition._slots`, indexé par flag ; il est cohérent avec
+> ce layout.
+
+### 2.3 `DeckSlotFlags`
 
 `Sim.DeckSlotFlags`, `[Flags]` :
 
@@ -156,7 +187,7 @@ public class GlobalConfigDefinition : ScriptableObject
 
 Une unité est valide dans un slot si `(unitDefinition._deckSlotFlags & slotFlag) != 0`, avec les règles supplémentaires de `Deck.IsValidSlot` (doublons, unlocks, build release).
 
-### 2.3 `UnitSlotClientConfigDefinition`
+### 2.4 `UnitSlotClientConfigDefinition`
 
 ```csharp
 internal class SlotVisuals {

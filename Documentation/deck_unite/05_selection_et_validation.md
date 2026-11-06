@@ -18,7 +18,7 @@ Un slot est valide si les **trois** concordent, plus les règles de doublon et d
 
 ## 2. `DeckSlotFlags`
 
-Voir [03](03_modele_de_donnees.md) §2.2 pour les valeurs. Rappel :
+Voir [03](03_modele_de_donnees.md) §2.3 pour les valeurs (et §2.2 pour le layout réel des 8 slots). Rappel :
 
 ```text
 Core=1  AdvancedCore=2  Foundry=4  AdvancedFoundry=8

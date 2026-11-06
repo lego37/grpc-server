@@ -30,6 +30,7 @@ les points **non résolus**, avec la raison exacte.
 | **Chargement d'une unité 3D** | `AssetMemoryExtension.LoadUnitAsset` → `UnitPoolManager.UIPresentationTake` → `Unit` | `deck_unite/10` |
 | **Formule FOV du Hangar** | `2·asin(\|extents\|/‖cameraPos−lookAt‖)·(180/π)` (constante `.rdata` `57,29578`) + `_3dUIFOVOffset` + `InGamePreviewFOVOffset` unité/cosmétique | `deck_unite/09` §2.2.1 |
 | **Repli du deck vide** | `PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis `LocalDeckStorage.Save()` | IL `ClientDeckSelector.GetSelectedDeck` |
+| **Layout des 8 slots** | `_deck` de `GlobalConfigDefinition.asset` (identique 2022/2026) : 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards | `deck_unite/03` §2.2 |
 
 ---
 
@@ -103,14 +104,16 @@ points ci-dessous sont des **détails numériques ou des replis** non prouvés.
 **Résolus le 2026-11-06** : la **formule FOV** de
 `UnitPreviewScene.CalculateViewParams` (`fov = 2·asin(|extents|/|cameraPos−lookAt|)·180/π`,
 constante `57,29578` dans `.rdata`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset`
-unité + cosmétique) et le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`
-décodé par IL). Détail : `../deck_unite/09` §2.2.1 et `../deck_unite/04` §3.2.
+unité + cosmétique), le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`
+décodé par IL) et le **layout réel des 8 slots** (`GlobalConfigDefinition.asset`,
+identique 2022/2026). Détail : `../deck_unite/09` §2.2.1, `../deck_unite/04` §3.2,
+`../deck_unite/03` §2.2.
 
 | Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
 |---|---|---|---|
-| Valeurs slot par slot de `GlobalConfig.DeckConfiguration` | **PARTIAL** | le contrat (8 `DeckSlotFlags`) est prouvé ; les valeurs de l'asset n'ont pas été extraites slot par slot | `deck_unite/03` §2.1, `05` |
 | Format du code hex de partage (`Deck.ToHexString`) | **PARTIAL** | les méthodes existent ; le format binaire n'est pas documenté | `deck_unite/04` §6.4 |
 | `UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()` | **PARTIAL** | clé de demandeur prouvée ; sémantique complète non nécessaire (un seul aperçu actif) | `deck_unite/09` §5 |
+| Assignation runtime de `UnitPreviewRT` aux `RawImage` | **PARTIAL** | les prefabs la référencent par GUID d'export ; le câblage runtime pour les écrans hors deck n'a pas été tracé | `deck_unite/09` §4 |
 
 ---
 

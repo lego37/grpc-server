@@ -52,6 +52,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | D8 | Recettes et pièges | **COMPLETED** | [`../deck_unite/12`](../deck_unite/12_recettes.md), [`../deck_unite/13`](../deck_unite/13_pieges_et_limites.md) |
 | D9 | Formule FOV exacte (`CalculateViewParams`) | **COMPLETED** | [`../deck_unite/09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) §2.2.1 ; constante `.rdata` `57,29578` |
 | D10 | Repli du deck vide (`GetSelectedDeck`) | **COMPLETED** | [`../deck_unite/04_persistance_et_comptes.md`](../deck_unite/04_persistance_et_comptes.md) §3.2 (IL) |
+| D11 | Layout réel des 8 slots (`_deck`) | **COMPLETED** | [`../deck_unite/03_modele_de_donnees.md`](../deck_unite/03_modele_de_donnees.md) §2.2 (asset 2022/2026) |
 
 ---
 

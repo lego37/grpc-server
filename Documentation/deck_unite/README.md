@@ -127,13 +127,13 @@ UnitPreviewVM.PreviewUnit(unitType)
 
 - l'assignation runtime de `UnitPreviewRT` aux `RawImage` : les prefabs la référencent par GUID d'export, l'assignation par code pour le deck n'est pas nécessaire ;
 - la signification exacte de `UnitPreviewInstance.RenderContextId` au-delà de la clé `GetInstanceID()` du demandeur ;
-- les valeurs de `DeckConfiguration` (quels flags par slot) sont dans `GlobalConfigDefinition.asset`, pas dans le code ;
 - le format binaire du code de partage `Deck.ToHexString`.
 
 **Résolu depuis la première rédaction** :
 
 - **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`, `0x183CD0190`) : décodé par IL, sans inférence (`PremadeDecks[0]` → `Decks[0]` → deck vide nommé `"SelectedDeck"`, puis sauvegarde) ;
-- **formule FOV** de `UnitPreviewScene.CalculateViewParams` (`0x183B73E30`) : `fov = 2·asin(\|bounds.extents\| / \|camera.position − lookAt\|)·(180/π)`, puis `camera.fieldOfView = _3dUIFOVOffset + fov + InGamePreviewFOVOffset(unite) + InGamePreviewFOVOffset(cosmétique)`.
+- **formule FOV** de `UnitPreviewScene.CalculateViewParams` (`0x183B73E30`) : `fov = 2·asin(\|bounds.extents\| / \|camera.position − lookAt\|)·(180/π)`, puis `camera.fieldOfView = _3dUIFOVOffset + fov + InGamePreviewFOVOffset(unite) + InGamePreviewFOVOffset(cosmétique)` ;
+- **layout réel des 8 slots** : `_deck` de `GlobalConfigDefinition.asset` (identique 2022/2026) = 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards.
 
 ---
 
