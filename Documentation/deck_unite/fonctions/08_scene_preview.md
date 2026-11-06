@@ -439,7 +439,7 @@ private void UpdateUnitInfo()
     SlotName = visuals.Name;
 
     // ability
-    _abilityVM.Model = new AbilityModel(entity.GetActiveAbility());
+    _abilityVM.Model = new AbilityModel(entity.GetActiveAbility().Key);
     foreach (var t in _toggles) t.UpdateToggle(entity);
 }
 ```

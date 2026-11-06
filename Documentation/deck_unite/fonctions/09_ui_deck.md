@@ -122,7 +122,7 @@ private void Render3DUnits()
     if (_clientConfig == null || _cosmetics == null) return;
 
     var armyColors = _cosmetics.TryGetEquippedCosmetic(
-        CosmeticSlot.ArmyColor, out var item) ? item : default;
+        _clientConfig.ArmyColorCosmeticSlot, out var item) ? item : default;
 
     var deck = _deckSelector.SelectedDeck;
     for (int i = 0; i < _unit3dRenderers.Length; i++)
@@ -334,7 +334,7 @@ SlotName   = visuals.Name
 HasUnit    = unitType != 0
 SlotHasNewUnits = AnyNewUnitsInSet(GetValidUnitsForSlot(...)) // 0x183B80A60
 IsUnitValidForSlot = Deck.ValidateSlot(slotIndex, ...)        // 0x183CD3BD0
-AbilityModel = new AbilityModel(entity.GetActiveAbility())    // 0x183CDA370
+AbilityModel = new AbilityModel(entity.GetActiveAbility().Key)    // 0x183CDA370
 ButtonName = ...
 UpdateToggle(entity)                                          // 0x183B8DA60
 ```
@@ -349,7 +349,7 @@ public override void RefreshViewModel()
     Hotkey = _inputActionPanelMappingTable.PanelSlotToInputActionIntKey(
         InputActionPanelType, Model.SlotIndex);
 
-    var flag = _clientConfig.GlobalConfig.DeckConfiguration.Deck[Model.SlotIndex];
+    var flag = _staticData.StaticGameData.Global.DeckConfiguration.Deck[Model.SlotIndex];
     var visuals = _clientConfig.UnitSlotClientConfig.GetSlotVisuals(flag);
 
     SlotSprite = visuals.Sprite;
@@ -359,7 +359,7 @@ public override void RefreshViewModel()
         Model.Deck.GetValidUnitsForSlot(Model.SlotIndex, _staticData.StaticGameData, _accountService));
     IsUnitValidForSlot = Model.Deck.ValidateSlot(Model.SlotIndex, _staticData.StaticGameData, _accountService);
 
-    AbilityModel = new AbilityModel(entity.GetActiveAbility());
+    AbilityModel = new AbilityModel(entity.GetActiveAbility().Key);
     ButtonName = entity.DisplayName;
 
     foreach (var t in _toggles) t.UpdateToggle(entity);

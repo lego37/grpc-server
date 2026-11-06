@@ -219,13 +219,27 @@ public override void RefreshViewModel()
 
 ### 1.11 `UpdateCanConfirm()` — VA `0x183CE2C80`
 
+L'enum réel (`ConfirmError.cs`) est :
+
+```csharp
+public enum ConfirmError
+{
+    None = 0,
+    MissingUnitsWhileMatchmaking = 1,
+    MissingUnitsWhileInParty = 2,
+    MissingUnitsWhileInCustomGame = 3,
+}
+```
+
 ```text
 si Mode == Save :
     CanConfirm = !SelectedDeck.IsEmpty
-    ConfirmError = (CanConfirm ? None : EmptyDeck)
+    ConfirmError = None
 sinon (Load) :
     CanConfirm = DeckUtil.IsValid(deck, data, account)   // 0x183DAA480
-    ConfirmError = (CanConfirm ? None : ...)
+    si CanConfirm : ConfirmError = None
+    sinon : ConfirmError = MissingUnitsWhileMatchmaking / InParty / InCustomGame
+            selon le contexte serveur (FrontServerIntegration)
 ```
 
 ```csharp
@@ -233,17 +247,25 @@ private void UpdateCanConfirm()
 {
     if (_mode == ModeType.Save)
     {
-        bool empty = _deckSelector.SelectedDeck.IsEmpty;
-        CanConfirm = !empty;
-        ConfirmError = empty ? ConfirmError.EmptyDeck : ConfirmError.None;
+        CanConfirm = !_deckSelector.SelectedDeck.IsEmpty;
+        ConfirmError = ConfirmError.None;
     }
     else
     {
         bool valid = DeckUtil.IsValid(
             _localDeckStorage.Decks[Model.SelectedDeckIndex],
             _staticGameDataProvider.StaticGameData, _accountService);
+
         CanConfirm = valid;
-        ConfirmError = valid ? ConfirmError.None : ConfirmError.InvalidDeck;
+
+        if (valid) ConfirmError = ConfirmError.None;
+        else if (_frontServerIntegration.IsInMatchmaking)
+            ConfirmError = ConfirmError.MissingUnitsWhileMatchmaking;
+        else if (_frontServerIntegration.IsInParty)
+            ConfirmError = ConfirmError.MissingUnitsWhileInParty;
+        else if (_frontServerIntegration.IsInCustomGameLobby)
+            ConfirmError = ConfirmError.MissingUnitsWhileInCustomGame;
+        else ConfirmError = ConfirmError.None;
     }
 }
 ```

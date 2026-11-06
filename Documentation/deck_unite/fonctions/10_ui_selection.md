@@ -107,7 +107,8 @@ public void PopulateUnitGrid()
 {
     ClearGrid();
 
-    var flag = Model.Deck.GetSlotFlag(Model.DeckSlotIndex);
+    var flag = _staticData.StaticGameData.Global.DeckConfiguration
+        .Deck[Model.DeckSlotIndex];
     switch (flag)
     {
         case DeckSlotFlags.DeckSlotWildAnyFoundry:

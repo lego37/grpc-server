@@ -45,7 +45,7 @@ public SortedSet<IntKey<ActiveAbilityGroup>> GetSelectableAbilities(
     foreach (var unit in _units)
     {
         if (unit.Id == 0) continue;
-        if (!account.IsUnitUnlocked(data, unit)) continue;
+        if (!account.IsUnitUnlocked(unit)) continue;
 
         var entity = data.GetEntityConfig(unit);
         foreach (var group in entity.ActiveAbilityGroups)
@@ -174,7 +174,7 @@ occuper ce slot ? ».
 ```text
 flags   = data.GetUnitUnlockedFlags(unit)            // 0x183E2E320
 entity  = data.GetEntityConfig(unit)                 // 0x183E72100
-slotFlag = data.GlobalConfig.DeckConfiguration.Deck[slotIndex]
+slotFlag = data.Global.DeckConfiguration.Deck[slotIndex]
 
 si !allowLockedUnits et !account.IsUnlocked(flags) : faux
 si entity == null : faux
@@ -196,7 +196,7 @@ public bool IsValidSlot(IntKey<UnitType> unit, int slotIndex,
 {
     if (unit.Id == 0) return false;
 
-    var layout = data.GlobalConfig.DeckConfiguration.Deck;
+    var layout = data.Global.DeckConfiguration.Deck;
     if (slotIndex < 0 || slotIndex >= layout.Length) return false;
 
     var slotFlag = layout[slotIndex];
@@ -279,7 +279,7 @@ public IEnumerable<ActiveAbilityGroup> GetValidAbilities(
 ```csharp
 public int GetSlotIndexByFlag(DeckSlotFlags flag, StaticGameData data)
 {
-    var layout = data.GlobalConfig.DeckConfiguration.Deck;
+    var layout = data.Global.DeckConfiguration.Deck;
     for (int i = 0; i < layout.Length; i++)
         if (layout[i] == flag) return i;
     return -1;
@@ -312,7 +312,7 @@ invalides vidés.
 ```csharp
 public void CompactDeck(StaticGameData data)
 {
-    var layout = data.GlobalConfig.DeckConfiguration.Deck;
+    var layout = data.Global.DeckConfiguration.Deck;
 
     for (int dst = 0; dst < DeckSize; dst++)
     {

@@ -54,6 +54,12 @@ sur le build `37822` (mêmes hashes `default` / `Battle Aces (Beta) - free`).
 - Pour **étendre** : `../11_points_entree_et_extensions.md` indique le point
   d'entrée ; la fiche de fonction donne le contrat exact à respecter.
 
+> Dans les exemples, `_staticData` désigne `IStaticGameDataProvider`
+> (`_staticGameDataProvider` dans le retail), `_clientConfig` désigne
+> `ClientGlobalConfigDefinition`, et `data` désigne `StaticGameData`. Les
+> champs exacts et leurs offsets sont dans `../01`…`../10` et dans les fiches
+> de structure.
+
 ---
 
 ## Règle anti-régression
