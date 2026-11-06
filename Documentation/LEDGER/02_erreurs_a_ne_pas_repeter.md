@@ -133,6 +133,25 @@ domaine ; ici on garde ce qui coûte cher.
 | Métadonnées vides dans l'export | `SerializeReference` non lu | lire `references.RefIds` |
 | `CollectionScreen` vide de cosmétiques | c'est la collection d'unités | utiliser `SelectCosmeticScreen` |
 
+## J. Steam / Warpath
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| « warpath » introuvable | c'est le nom in-game du battle pass | chercher `BattlePass*` / `Progression*` |
+| `BattlePassRuntime.Init` pointe `DecalSystem` | RVA `845f80` aliasé | l'init est inlinée dans `SeasonRuntime.Init` `0x183E26BE0` |
+| `RewardType.Entitlement == 5` | confusion enum / numéro de champ | `CommonPb.RewardType` = 0/1/2 ; 5 = oneof |
+| `CurrentLevel` traité en 1-based | c'est un index 0-based | `RequiredLevel` est 1-based |
+| `GetRewardItemForLevel(CurrentLevel)` = palier courant | c'est le précédent | utiliser `CurrentLevel + 1` pour le suivant |
+| récompense premium accordée sans achat | `IsSubscribed()` faux | entitlement Steam `BattlePassEntitlementKey` |
+| achat de pass via `StartPurchase` | le pass utilise `CraftItems` | `ShopPurchaseItemVM.FinalizePurchaseWithSteam` |
+| `Previous*` copiés à chaque update | seulement `EndofGame` | `StateUpdateSource.EndofGame == 1` |
+| quota Cloud ignoré | 10 fichiers / 1 000 000 o / 500 o | `ValidateQuotaUsages` |
+| watermark lu comme du texte | c'est une palette de couleurs | `WatermarkColorTable`, 4 bits/couleur |
+| `SteamUtils.Language` utilisé pour la locale | le jeu utilise `GameLanguage` | `SteamLocaleSelector` |
+| shim / SmartSteamEmu = Steam | artefacts de test | ne pas s'en servir comme preuve |
+
+---
+
 ## I. Règle finale
 
 Si une erreur **non listée** est rencontrée : l'ajouter ici **avant** de

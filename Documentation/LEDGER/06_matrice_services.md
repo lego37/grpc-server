@@ -227,3 +227,57 @@ couleurs d'armée et les emotes/sprays.
 | Comportement par méthode | [`.../fonctions/README.md`](../cosmetiques/fonctions/README.md) | complet |
 
 Aucun point `PARTIAL` : [`04_points_ouverts.md`](04_points_ouverts.md) §5.
+
+---
+
+## 12. Steam (17 fiches + 5 fonctions)
+
+Index : [`steam/README.md`](../steam/README.md). Couvre l'init, l'auth,
+l'inventaire, les générateurs, le craft, l'achat, le Cloud, les amis, la
+rich presence, la locale, l'identité, le watermark et les scènes.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`steam/00`](../steam/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../steam/01_cartographie_stack.md) | complet |
+| Init et callbacks | [`.../02_initialisation_et_callbacks.md`](../steam/02_initialisation_et_callbacks.md) | complet |
+| Authentification | [`.../03_authentification_et_login.md`](../steam/03_authentification_et_login.md) | complet |
+| Inventaire | [`.../04_inventaire_et_entitlements.md`](../steam/04_inventaire_et_entitlements.md) | complet |
+| Générateurs | [`.../05_generators_et_lootbox.md`](../steam/05_generators_et_lootbox.md) | complet |
+| Craft et doublons | [`.../06_craft_et_doublons.md`](../steam/06_craft_et_doublons.md) | complet |
+| Achat et micro-txn | [`.../07_achat_et_microtransactions.md`](../steam/07_achat_et_microtransactions.md) | complet |
+| Remote storage | [`.../08_remote_storage.md`](../steam/08_remote_storage.md) | complet |
+| Amis / rich presence / join | [`.../09_amis_richpresence_et_join.md`](../steam/09_amis_richpresence_et_join.md) | complet |
+| Locale / identité / watermark | [`.../10_locale_identite_watermark.md`](../steam/10_locale_identite_watermark.md) | complet |
+| Scènes et chargement | [`.../11_scenes_et_chargement.md`](../steam/11_scenes_et_chargement.md) | complet |
+| Points d'entrée | [`.../12_points_entree_et_extensions.md`](../steam/12_points_entree_et_extensions.md) | complet |
+| Recettes | [`.../13_recettes.md`](../steam/13_recettes.md) | complet |
+| Pièges et limites | [`.../14_pieges_et_limites.md`](../steam/14_pieges_et_limites.md) | complet |
+| Vérifications | [`.../15_verifications.md`](../steam/15_verifications.md) | complet |
+| Comportement par méthode | [`.../fonctions/README.md`](../steam/fonctions/README.md) | complet |
+
+---
+
+## 13. Warpath (13 fiches + 5 fonctions)
+
+Index : [`warpath/README.md`](../warpath/README.md). Warpath est le nom in-game
+du battle pass.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`warpath/00`](../warpath/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../warpath/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../warpath/02_flux_execution.md) | complet |
+| Modèle de données | [`.../03_modele_de_donnees.md`](../warpath/03_modele_de_donnees.md) | complet |
+| Progression et niveaux | [`.../04_progression_et_niveaux.md`](../warpath/04_progression_et_niveaux.md) | complet |
+| Récompenses et claim | [`.../05_recompenses_et_claim.md`](../warpath/05_recompenses_et_claim.md) | complet |
+| Premium et achat de niveaux | [`.../06_premium_et_achat_de_niveaux.md`](../warpath/06_premium_et_achat_de_niveaux.md) | complet |
+| UI et scènes | [`.../07_ui_et_scenes.md`](../warpath/07_ui_et_scenes.md) | complet |
+| Acquisition cosmétiques | [`.../08_acquisition_cosmetiques.md`](../warpath/08_acquisition_cosmetiques.md) | complet |
+| Recettes | [`.../09_recettes.md`](../warpath/09_recettes.md) | complet |
+| Pièges et limites | [`.../10_pieges_et_limites.md`](../warpath/10_pieges_et_limites.md) | complet |
+| Vérifications | [`.../11_verifications.md`](../warpath/11_verifications.md) | complet |
+| Comportement par méthode | [`.../fonctions/README.md`](../warpath/fonctions/README.md) | complet |
+
+Implémentation de référence : [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md)
+(30 tests, serveur HTTP, émulation Steam + Warpath).

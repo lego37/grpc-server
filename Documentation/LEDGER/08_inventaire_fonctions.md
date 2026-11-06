@@ -172,3 +172,21 @@ Ces trois points sont listés dans
 | `EmoteSystem`, `SpraySystem` | [`../cosmetiques/fonctions/06_emotes_sprays.md`](../cosmetiques/fonctions/06_emotes_sprays.md) |
 | `CosmeticsSlotItemVM`, collection | [`../cosmetiques/fonctions/07_collection_et_entrees.md`](../cosmetiques/fonctions/07_collection_et_entrees.md) |
 | `CosmeticAssetExtensions`, entitlements | [`../cosmetiques/fonctions/08_assets_et_entitlements.md`](../cosmetiques/fonctions/08_assets_et_entitlements.md) |
+
+---
+
+## 10. Steam et Warpath
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `SteamInventory.Init`, `Reset`, `RunCallbacks`, `OnSteamServersConnected/Disconnected`, `OnSteamDefinitionsUpdated` | [`../steam/fonctions/01_init_et_callbacks.md`](../steam/fonctions/01_init_et_callbacks.md) |
+| `OnSteamInventoryUpdated`, `UpdateInventoryFromSteam`, `IsOwned`, `TryGetEntitlementConfig`, `ForceRefresh` | [`../steam/fonctions/02_inventaire.md`](../steam/fonctions/02_inventaire.md) |
+| `RunSteamGenerator`, `FinalizeGeneratorContext` | [`../steam/fonctions/03_generators.md`](../steam/fonctions/03_generators.md) |
+| `CraftItems`, `ConvertDuplicatesToCurrency`, `FinalizeConvertDuplicates`, `SplitStacksIfNecessary` | [`../steam/fonctions/04_craft_et_doublons.md`](../steam/fonctions/04_craft_et_doublons.md) |
+| `StartPurchase`, `PostPurchaseTaskAsync`, `OnSteamMicroTxnAuthorizationResponse` | [`../steam/fonctions/05_achat_et_microtxn.md`](../steam/fonctions/05_achat_et_microtxn.md) |
+| `SeasonRuntime.FromProto`, `BattlePassRuntime.FromProto`, `ProgressionRuntime.FromProto`, `ProgressionRewardItemRuntime.FromProto` | [`../warpath/fonctions/01_fromproto.md`](../warpath/fonctions/01_fromproto.md) |
+| `UpdateProgressionLevel`, `AssignProgressionRequiredLevel` | [`../warpath/fonctions/02_updateprogressionlevel.md`](../warpath/fonctions/02_updateprogressionlevel.md) |
+| `InterleaveFreeAndPaidRewardItems`, `MergeRewardsByRequiredProgress`, `GetRewardItemForLevel`, `GetAllLockedItemsToLevel`, `WereAdditionalRewardsGranted`, `GetNewlyGrantedAdditionalReward` | [`../warpath/fonctions/03_interleave_rewarditems.md`](../warpath/fonctions/03_interleave_rewarditems.md) |
+| `IsSubscribed`, `SubscriptionPrice`, `UpdatePaidBattlepassPrice`, `CraftItems` | [`../warpath/fonctions/04_premium_prix.md`](../warpath/fonctions/04_premium_prix.md) |
+| `ProgressionVM`, `BattlepassMainScreenVM`, `UIBattlepassPurchaseLevelsVM`, `BattlepassPostGameVM` | [`../warpath/fonctions/05_ui_progressionvm.md`](../warpath/fonctions/05_ui_progressionvm.md) |
+| Émulateur (inventaire, générateurs, craft, achat, Cloud, battle pass) | [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md) |

@@ -24,7 +24,8 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Données de jeu | protobuf `GamePb.GameData`/`GameConfig` ; flatbuffers `MapFrame` ; tables Addressables ; assets ScriptableObject | assets retail | [`reseau_et_steam/rgame_generated/`](reseau_et_steam/rgame_generated/README.md), [`HDRP/04_unites_et_donnees.md`](HDRP/04_unites_et_donnees.md) |
 | Réseau client | gRPC sur HTTP/2 : `FrontService`, `GameService` | client → backend | [`reseau_et_steam/03_transport_grpc.md`](reseau_et_steam/03_transport_grpc.md) |
 | Backend | 11 services (front, game, account, data, discovery, external, game manager ×2, matchmaking, party, reward) | non livré (à reconstruire) | [`reseau_et_steam/services/`](reseau_et_steam/services/README.md) |
-| Steam | `steam_api64.dll` + shim ; tickets, inventaire, rich presence | client | [`reseau_et_steam/06_steam_et_relais.md`](reseau_et_steam/06_steam_et_relais.md) |
+| Steam | `steam_api64.dll` + shim ; tickets, inventaire, générateurs, craft, achat, Cloud, amis, rich presence, locale, watermark | client | [`steam/README.md`](steam/README.md) |
+| Warpath (battle pass) | saison, tracks free/paid, niveaux, récompenses/claim, premium, achat de niveaux | client + serveur | [`warpath/README.md`](warpath/README.md) |
 | UI | menus retail (Doozy/Bindy), canvas, prefabs, ViewModels, shaders | `ui_menus/` | [`ui_menus/README.md`](ui_menus/README.md) |
 | Deck d'unité | modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, aperçu 3D UI, scène Hangar + `UnitPreviewRT`, chargement des unités | `deck_unite/` | [`deck_unite/README.md`](deck_unite/README.md) |
 | Cosmétiques | slots/labels/items, loadout 12 slots (profil), `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, `UnitPreviewRT`/`CosmeticPreviewRT`, couleurs d'armée, emotes/sprays | `cosmetiques/` | [`cosmetiques/README.md`](cosmetiques/README.md) |
@@ -105,6 +106,9 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Modifier l'IA / le pathfinding / les collisions | `Simulation.dll`, `aiprogram.dll` | [`IA_Navigation_Collisions/`](IA_Navigation_Collisions/README.md) |
 | Modifier un shader | `ui_menus/shaders/` | [`ui_menus/shaders/README.md`](ui_menus/shaders/README.md) |
 | Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
+| Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
+| Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
+| Obtenir un cosmétique | `Reward`/`Entitlement`, coffres, craft | [`warpath/08_acquisition_cosmetiques.md`](warpath/08_acquisition_cosmetiques.md) |
 
 ---
 
@@ -136,6 +140,9 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 12 fiches (dont exports natifs) |
 | Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie + fonctions | 12 fiches + `fonctions/` (9 fiches) |
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + serveur de référence + annexes protobuf |
+| Steam | [`steam/README.md`](steam/README.md) | complet | 16 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes |
+| Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
+| Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (30 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
 | Reconstruction Unity 6 | [`../unity/README_FR.md`](../unity/README_FR.md) | — | migration, UI, replay |

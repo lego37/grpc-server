@@ -168,6 +168,39 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 
 ---
 
+## 5b. Steam et Warpath
+
+**Statut** : **résolu** pour la documentation et l'implémentation de référence.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| stack Steam complète | **résolu** | [`../steam/01_cartographie_stack.md`](../steam/01_cartographie_stack.md) |
+| init/callbacks/pompe | **résolu** | [`../steam/02_initialisation_et_callbacks.md`](../steam/02_initialisation_et_callbacks.md) |
+| auth/ticket | **résolu** | [`../steam/03_authentification_et_login.md`](../steam/03_authentification_et_login.md) |
+| inventaire/entitlements | **résolu** | [`../steam/04_inventaire_et_entitlements.md`](../steam/04_inventaire_et_entitlements.md) |
+| générateurs/craft/achat | **résolu** | [`../steam/05`](../steam/05_generators_et_lootbox.md), [`06`](../steam/06_craft_et_doublons.md), [`07`](../steam/07_achat_et_microtransactions.md) |
+| remote storage | **résolu** | [`../steam/08_remote_storage.md`](../steam/08_remote_storage.md) |
+| amis/rich presence/join | **résolu** | [`../steam/09_amis_richpresence_et_join.md`](../steam/09_amis_richpresence_et_join.md) |
+| locale/identité/watermark | **résolu** | [`../steam/10_locale_identite_watermark.md`](../steam/10_locale_identite_watermark.md) |
+| scènes/chargement | **résolu** | [`../steam/11_scenes_et_chargement.md`](../steam/11_scenes_et_chargement.md) |
+| modèle Warpath | **résolu** | [`../warpath/03_modele_de_donnees.md`](../warpath/03_modele_de_donnees.md) |
+| progression/niveaux | **résolu** | [`../warpath/04_progression_et_niveaux.md`](../warpath/04_progression_et_niveaux.md) |
+| récompenses/claim | **résolu** | [`../warpath/05_recompenses_et_claim.md`](../warpath/05_recompenses_et_claim.md) |
+| premium/achat de niveaux | **résolu** | [`../warpath/06_premium_et_achat_de_niveaux.md`](../warpath/06_premium_et_achat_de_niveaux.md) |
+| acquisition cosmétiques | **résolu** | [`../warpath/08_acquisition_cosmetiques.md`](../warpath/08_acquisition_cosmetiques.md) |
+| implémentation de référence | **résolu** | `serveur/steam_emu/` (30 tests) |
+
+**Limites explicites** (pas des fonctions non décrites) :
+
+| Sujet | Statut | Raison |
+|---|---|---|
+| `BattlePassRuntime.Init` | **limite de preuve** | RVA aliasé ; init inlinée dans `SeasonRuntime.Init` |
+| `UpgradeBattlePassLevel` | **limite de preuve** | corps optimisé/inliné ; prix, solde et primitive `CraftItems` prouvés |
+| DLL `steam_api64.dll` maison | **hors périmètre** | l'ABI Valve (vtables) n'est pas reproduite ; le transport est documenté dans `serveur/steam_emu/native/README_FR.md` |
+| ticket Valve réel | **BLOCKER externe** | l'émulateur émet un ticket factice ; le retail exige un vrai ticket |
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

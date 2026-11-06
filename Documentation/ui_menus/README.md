@@ -24,6 +24,8 @@
 | Comprendre les écrans deck, boutique et battlepass | [14_ecrans_deck_shop_battlepass.md](14_ecrans_deck_shop_battlepass.md) |
 | **Le deck d'unité en détail** (modèle, persistance, écrans, sélection, 3D, Hangar, recettes) | [../deck_unite/README.md](../deck_unite/README.md) |
 | **Les cosmétiques en détail** (slots, loadout, écrans, aperçus, RT, couleurs, emotes) | [../cosmetiques/README.md](../cosmetiques/README.md) |
+| **Warpath (battle pass)** (modèle, progression, récompenses, premium, achat de niveaux, acquisition cosmétiques) | [../warpath/README.md](../warpath/README.md) |
+| **Steam** (init, auth, inventaire, craft, achat, Cloud, amis, watermark) | [../steam/README.md](../steam/README.md) |
 | Comprendre les dialogues d'achat, loot box, saison et post-partie | [15_dialogues_secondaires.md](15_dialogues_secondaires.md) |
 | Addressables, localisation, polices/sprites, données | [07_donnees_et_localisation.md](07_donnees_et_localisation.md) |
 | Comprendre les atlas et découper les sprites | [13_atlas_et_sprites.md](13_atlas_et_sprites.md) |

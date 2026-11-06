@@ -76,6 +76,43 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2d. Steam (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| S1 | Cartographie de la stack Steam | **COMPLETED** | [`../steam/01_cartographie_stack.md`](../steam/01_cartographie_stack.md) |
+| S2 | Init, callbacks, pompe | **COMPLETED** | [`../steam/02_initialisation_et_callbacks.md`](../steam/02_initialisation_et_callbacks.md) |
+| S3 | Auth / ticket / login | **COMPLETED** | [`../steam/03_authentification_et_login.md`](../steam/03_authentification_et_login.md) |
+| S4 | Inventaire / entitlements | **COMPLETED** | [`../steam/04_inventaire_et_entitlements.md`](../steam/04_inventaire_et_entitlements.md) |
+| S5 | Générateurs / craft / achat | **COMPLETED** | [`../steam/05`](../steam/05_generators_et_lootbox.md), [`06`](../steam/06_craft_et_doublons.md), [`07`](../steam/07_achat_et_microtransactions.md) |
+| S6 | Remote storage / Cloud | **COMPLETED** | [`../steam/08_remote_storage.md`](../steam/08_remote_storage.md) |
+| S7 | Amis / rich presence / join | **COMPLETED** | [`../steam/09_amis_richpresence_et_join.md`](../steam/09_amis_richpresence_et_join.md) |
+| S8 | Locale / identité / watermark | **COMPLETED** | [`../steam/10_locale_identite_watermark.md`](../steam/10_locale_identite_watermark.md) |
+| S9 | Scènes et chargement | **COMPLETED** | [`../steam/11_scenes_et_chargement.md`](../steam/11_scenes_et_chargement.md) |
+| S10 | Points d'entrée et extensions | **COMPLETED** | [`../steam/12_points_entree_et_extensions.md`](../steam/12_points_entree_et_extensions.md) |
+| S11 | Recettes / pièges / vérifications | **COMPLETED** | [`13`](../steam/13_recettes.md), [`14`](../steam/14_pieges_et_limites.md), [`15`](../steam/15_verifications.md) |
+| S12 | Comportement par méthode | **COMPLETED** | [`../steam/fonctions/README.md`](../steam/fonctions/README.md) (5 fiches) |
+| S13 | Émulation Steam | **COMPLETED** | [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md) |
+
+---
+
+## 2e. Warpath (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| W1 | Modèle saison / pass / tracks / paliers | **COMPLETED** | [`../warpath/03_modele_de_donnees.md`](../warpath/03_modele_de_donnees.md) |
+| W2 | Flux d'initialisation et de mise à jour | **COMPLETED** | [`../warpath/02_flux_execution.md`](../warpath/02_flux_execution.md) |
+| W3 | Progression et calcul des niveaux | **COMPLETED** | [`../warpath/04_progression_et_niveaux.md`](../warpath/04_progression_et_niveaux.md) |
+| W4 | Récompenses et claim | **COMPLETED** | [`../warpath/05_recompenses_et_claim.md`](../warpath/05_recompenses_et_claim.md) |
+| W5 | Premium et achat de niveaux | **COMPLETED** | [`../warpath/06_premium_et_achat_de_niveaux.md`](../warpath/06_premium_et_achat_de_niveaux.md) |
+| W6 | UI et scènes | **COMPLETED** | [`../warpath/07_ui_et_scenes.md`](../warpath/07_ui_et_scenes.md) |
+| W7 | Acquisition de cosmétiques | **COMPLETED** | [`../warpath/08_acquisition_cosmetiques.md`](../warpath/08_acquisition_cosmetiques.md) |
+| W8 | Recettes / pièges / vérifications | **COMPLETED** | [`09`](../warpath/09_recettes.md), [`10`](../warpath/10_pieges_et_limites.md), [`11`](../warpath/11_verifications.md) |
+| W9 | Comportement par méthode | **COMPLETED** | [`../warpath/fonctions/README.md`](../warpath/fonctions/README.md) (5 fiches) |
+| W10 | Implémentation de référence | **COMPLETED** | [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md) |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

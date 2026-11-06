@@ -375,6 +375,40 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Steam + Warpath + émulateur (session 13)
+- Création de `Documentation/steam/` (README + 16 fiches 00–15 +
+  `fonctions/` README + 5 fiches) : init/callbacks, auth, inventaire,
+  générateurs, craft/doublons, achat/micro-txn, remote storage, amis/rich
+  presence/join, locale/identité/watermark, scènes/chargement, points d'entrée,
+  recettes, pièges, vérifications.
+- Création de `Documentation/warpath/` (README + 12 fiches 00–11 +
+  `fonctions/` README + 5 fiches) : modèle, flux, niveaux, récompenses/claim,
+  premium/achat de niveaux, UI/scènes, acquisition cosmétiques, recettes,
+  pièges, vérifications.
+- Prouvé : **Warpath = battle pass** (localisations `Battlepass`,
+  `BattlepassFeature`, `PurchaseBPText`).
+- Prouvé : `BattlePassRuntime : ProgressionRuntime` ; `IsSubscribed` =
+  `SteamInventory.IsOwned` (`0x183E259C0`) ; `SubscriptionPrice` =
+  `EntitlementExchangeCost.CostAmount` (`0x183E25A20`) ; `RequiredLevel =
+  index+1` (`0x183D317C0`) ; `RequiresSubscription = !isFree`
+  (`0x183D2D470`) ; `RewardState` None/Pending/Granted.
+- Prouvé : `UncappedSteamRemoteStorageSync.InitializeAll` est appelé à l'étape
+  3 de `RGameInit.Start` (Cloud avant tables) ; quotas 10 fichiers /
+  1 000 000 octets / marge 500.
+- Prouvé : watermark = `WatermarkColorTable[(steamId32 >> (pos & 31)) & 0xF]`
+  (`0x183E91100`), lecture inverse `0x183E914D0`.
+- Implémentation de référence : `serveur/steam_emu/` (package Python sans
+  dépendance, serveur HTTP, 30 tests). Couvre inventaire, générateurs, craft,
+  doublons, achat, Cloud, amis, locale, watermark, battle pass, premium, achat
+  de niveaux, cosmétiques.
+- Correction : `CommonPb.RewardType` = Entitlement 0 / FeatureUnlock 1 / Stat 2 ;
+  les valeurs 5/6/7 sont les **numéros de champ** du oneof, pas l'enum.
+- Correction : `StateUpdateSource` = Login 0 / EndofGame 1 / Reconcile 2 /
+  GrantQuest 3 ; la copie `Previous*` ne se fait que pour `EndofGame`.
+- Vérification : 30 tests OK, liens à revérifier.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

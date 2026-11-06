@@ -1,0 +1,1683 @@
+==============================================================================================================
+### Void InitializeAll()   (0x183E92110, taille max 0x270)
+   0x183E92110: mov qword ptr [rsp + 0x10], rbx        
+   0x183E92115: mov qword ptr [rsp + 0x18], rbp        
+   0x183E9211A: push rsi                               
+   0x183E9211B: sub rsp, 0x20                          
+   0x183E9211F: cmp byte ptr [rip + 0x2fc81f0], 0      0x186E5A316
+   0x183E92126: jne 0x183e92173                        
+   0x183E92128: lea rcx, [rip + 0x2c84999]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183E9212F: call 0x18061cc00                       
+   0x183E92134: lock or dword ptr [rsp], 0             
+   0x183E92139: lea rcx, [rip + 0x2c5a5f0]             0x186AEC730  ;= TypeInfo:ISteamRemoteFile
+   0x183E92140: call 0x18061cc00                       
+   0x183E92145: lock or dword ptr [rsp], 0             
+   0x183E9214A: lea rcx, [rip + 0x2c44e87]             0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92151: call 0x18061cc00                       
+   0x183E92156: lock or dword ptr [rsp], 0             
+   0x183E9215B: lea rcx, [rip + 0x2c5a5de]             0x186AEC740  ;= "[UncappedSteamRemoteStorageSync] Storage usage validation complete, usages within valid range"
+   0x183E92162: call 0x18061cc00                       
+   0x183E92167: lock or dword ptr [rsp], 0             
+   0x183E9216C: mov byte ptr [rip + 0x2fc81a3], 1      0x186E5A316
+   0x183E92173: mov rax, qword ptr [rip + 0x2c44e5e]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E9217A: cmp dword ptr [rax + 0xe0], 0          
+   0x183E92181: jne 0x183e92192                        
+   0x183E92183: mov rcx, rax                           
+   0x183E92186: call 0x1805ea590                       
+   0x183E9218B: mov rax, qword ptr [rip + 0x2c44e46]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92192: mov rax, qword ptr [rax + 0xb8]        
+   0x183E92199: xor ebp, ebp                           
+   0x183E9219B: mov qword ptr [rsp + 0x30], rdi        
+   0x183E921A0: mov ebx, ebp                           
+   0x183E921A2: mov rsi, qword ptr [rax + 0x18]        
+   0x183E921A6: mov eax, ebp                           
+   0x183E921A8: test rsi, rsi                          
+   0x183E921AB: je 0x183e9236f                         
+   0x183E921B1: cmp eax, dword ptr [rsi + 0x18]        
+   0x183E921B4: jge 0x183e92266                        
+   0x183E921BA: cmp ebx, dword ptr [rsi + 0x18]        
+   0x183E921BD: jae 0x183e92375                        
+   0x183E921C3: movsxd rax, ebx                        
+   0x183E921C6: mov rdi, qword ptr [rsi + rax*8 + 0x20] 
+   0x183E921CB: test rdi, rdi                          
+   0x183E921CE: je 0x183e9236f                         
+   0x183E921D4: mov r10, qword ptr [rdi]               
+   0x183E921D7: movzx ecx, bp                          
+   0x183E921DA: mov r9, qword ptr [rip + 0x2c5a54f]    0x186AEC730  ;= TypeInfo:ISteamRemoteFile
+   0x183E921E1: movzx edx, word ptr [r10 + 0x12e]      
+   0x183E921E9: cmp bp, dx                             
+   0x183E921EC: jae 0x183e92214                        
+   0x183E921EE: mov r8, qword ptr [r10 + 0xb0]         
+   0x183E921F5: nop word ptr [rax + rax]               
+   0x183E92200: movzx eax, cx                          
+   0x183E92203: add rax, rax                           
+   0x183E92206: cmp qword ptr [r8 + rax*8], r9         
+   0x183E9220A: je 0x183e92237                         
+   0x183E9220C: inc cx                                 
+   0x183E9220F: cmp cx, dx                             
+   0x183E92212: jb 0x183e92200                         
+   0x183E92214: mov r8d, 6                             
+   0x183E9221A: mov rdx, r9                            
+   0x183E9221D: mov rcx, rdi                           
+   0x183E92220: call 0x180657690                       
+   0x183E92225: mov rcx, rdi                           
+   0x183E92228: mov rdx, qword ptr [rax + 8]           
+   0x183E9222C: call qword ptr [rax]                   
+   0x183E9222E: inc ebx                                
+   0x183E92230: mov eax, ebx                           
+   0x183E92232: jmp 0x183e921b1                        
+   0x183E92237: movzx eax, cx                          
+   0x183E9223A: mov rcx, rdi                           
+   0x183E9223D: add rax, rax                           
+   0x183E92240: mov eax, dword ptr [r8 + rax*8 + 8]    
+   0x183E92245: add eax, 6                             
+   0x183E92248: cdqe                                   
+   0x183E9224A: shl rax, 4                             
+   0x183E9224E: add rax, 0x138                         
+   0x183E92254: add rax, r10                           
+   0x183E92257: mov rdx, qword ptr [rax + 8]           
+   0x183E9225B: call qword ptr [rax]                   
+   0x183E9225D: inc ebx                                
+   0x183E9225F: mov eax, ebx                           
+   0x183E92261: jmp 0x183e921b1                        
+   0x183E92266: mov rcx, qword ptr [rip + 0x2c44d6b]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E9226D: cmp dword ptr [rcx + 0xe0], ebp        
+   0x183E92273: jne 0x183e9227a                        
+   0x183E92275: call 0x1805ea590                       
+   0x183E9227A: xor ecx, ecx                           
+   0x183E9227C: call 0x183e92560                       0x183E92560  ;= SteamRemoteStorageError ValidateQuotaUsages()
+   0x183E92281: test eax, eax                          
+   0x183E92283: jne 0x183e922ae                        
+   0x183E92285: mov rax, qword ptr [rip + 0x2c44d4c]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E9228C: cmp dword ptr [rax + 0xe0], ebp        
+   0x183E92292: jne 0x183e922a3                        
+   0x183E92294: mov rcx, rax                           
+   0x183E92297: call 0x1805ea590                       
+   0x183E9229C: mov rax, qword ptr [rip + 0x2c44d35]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E922A3: mov rax, qword ptr [rax + 0xb8]        
+   0x183E922AA: mov dword ptr [rax], ebp               
+   0x183E922AC: jmp 0x183e922d0                        
+   0x183E922AE: mov rcx, qword ptr [rip + 0x2c84813]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E922B5: cmp dword ptr [rcx + 0xe0], ebp        
+   0x183E922BB: jne 0x183e922c2                        
+   0x183E922BD: call 0x1805ea590                       
+   0x183E922C2: mov rcx, qword ptr [rip + 0x2c5a477]   0x186AEC740  ;= "[UncappedSteamRemoteStorageSync] Storage usage validation complete, usages within valid range"
+   0x183E922C9: xor edx, edx                           
+   0x183E922CB: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183E922D0: xor ecx, ecx                           
+   0x183E922D2: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183E922D7: mov rbx, rax                           
+   0x183E922DA: test rax, rax                          
+   0x183E922DD: je 0x183e9236f                         
+   0x183E922E3: cmp byte ptr [rip + 0x2fc65de], bpl    0x186E588C8
+   0x183E922EA: jne 0x183e92303                        
+   0x183E922EC: lea rcx, [rip + 0x2c38ead]             0x186ACB1A0
+   0x183E922F3: call 0x18061cc00                       
+   0x183E922F8: lock or dword ptr [rsp], ebp           
+   0x183E922FC: mov byte ptr [rip + 0x2fc65c5], 1      0x186E588C8
+   0x183E92303: mov rcx, qword ptr [rbx + 0x100]       
+   0x183E9230A: test rcx, rcx                          
+   0x183E9230D: je 0x183e9236f                         
+   0x183E9230F: mov r8, qword ptr [rip + 0x2c38e8a]    0x186ACB1A0
+   0x183E92316: xor edx, edx                           
+   0x183E92318: call 0x181278d10                       
+   0x183E9231D: test al, al                            
+   0x183E9231F: jne 0x183e9233f                        
+   0x183E92321: mov rcx, qword ptr [rbx + 0x108]       
+   0x183E92328: test rcx, rcx                          
+   0x183E9232B: je 0x183e9236f                         
+   0x183E9232D: mov r8, qword ptr [rip + 0x2c38e6c]    0x186ACB1A0
+   0x183E92334: xor edx, edx                           
+   0x183E92336: call 0x181278d10                       
+   0x183E9233B: test al, al                            
+   0x183E9233D: je 0x183e9235a                         
+   0x183E9233F: mov rcx, qword ptr [rip + 0x2c44c92]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92346: cmp dword ptr [rcx + 0xe0], ebp        
+   0x183E9234C: jne 0x183e92353                        
+   0x183E9234E: call 0x1805ea590                       
+   0x183E92353: xor ecx, ecx                           
+   0x183E92355: call 0x183e92380                       0x183E92380  ;= Void ResetAll()
+   0x183E9235A: mov rdi, qword ptr [rsp + 0x30]        
+   0x183E9235F: mov rbx, qword ptr [rsp + 0x38]        
+   0x183E92364: mov rbp, qword ptr [rsp + 0x40]        
+   0x183E92369: add rsp, 0x20                          
+   0x183E9236D: pop rsi                                
+   0x183E9236E: ret                                    
+   0x183E9236F: call 0x1805e46f0                       
+   0x183E92374: int3                                   
+   0x183E92375: call 0x1805e4700                       
+   0x183E9237A: int3                                   
+   0x183E9237B: int3                                   
+   0x183E9237C: int3                                   
+   0x183E9237D: int3                                   
+   0x183E9237E: int3                                   
+   0x183E9237F: int3                                   
+==============================================================================================================
+### Boolean EvaluateIsCloudEnabled()   (0x183E92B20, taille max 0x150)
+   0x183E92B20: sub rsp, 0x28                          
+   0x183E92B24: cmp byte ptr [rip + 0x2fc77f0], 0      0x186E5A31B
+   0x183E92B2B: jne 0x183e92b78                        
+   0x183E92B2D: lea rcx, [rip + 0x2c83f94]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92B34: call 0x18061cc00                       
+   0x183E92B39: lock or dword ptr [rsp], 0             
+   0x183E92B3E: lea rcx, [rip + 0x2c80abb]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92B45: call 0x18061cc00                       
+   0x183E92B4A: lock or dword ptr [rsp], 0             
+   0x183E92B4F: lea rcx, [rip + 0x2c5986a]             0x186AEC3C0  ;= "[UncappedSteamRemoteStorageSync: Warning] SteamRemoteStorage does not have cloud enabled for this ac..."
+   0x183E92B56: call 0x18061cc00                       
+   0x183E92B5B: lock or dword ptr [rsp], 0             
+   0x183E92B60: lea rcx, [rip + 0x2c59861]             0x186AEC3C8  ;= "[UncappedSteamRemoteStorageSync: Warning] Steam does not have cloud enabled for this app, user's acc..."
+   0x183E92B67: call 0x18061cc00                       
+   0x183E92B6C: lock or dword ptr [rsp], 0             
+   0x183E92B71: mov byte ptr [rip + 0x2fc77a3], 1      0x186E5A31B
+   0x183E92B78: mov rcx, qword ptr [rip + 0x2c80a81]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92B7F: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92B86: jne 0x183e92b8d                        
+   0x183E92B88: call 0x1805ea590                       
+   0x183E92B8D: cmp byte ptr [rip + 0x2fb301c], 0      0x186E45BB0
+   0x183E92B94: jne 0x183e92bae                        
+   0x183E92B96: lea rcx, [rip + 0x2c80a63]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92B9D: call 0x18061cc00                       
+   0x183E92BA2: lock or dword ptr [rsp], 0             
+   0x183E92BA7: mov byte ptr [rip + 0x2fb3002], 1      0x186E45BB0
+   0x183E92BAE: mov rcx, qword ptr [rip + 0x2c80a4b]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92BB5: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92BBC: jne 0x183e92bc3                        
+   0x183E92BBE: call 0x1805ea590                       
+   0x183E92BC3: mov rax, qword ptr [rip + 0x2c80a36]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92BCA: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E92BD1: cmp byte ptr [rcx], 0                  
+   0x183E92BD4: je 0x183e92c5a                         
+   0x183E92BDA: xor ecx, ecx                           
+   0x183E92BDC: call 0x180a734f0                       0x180A734F0  ;= Boolean get_IsCloudEnabledForAccount()
+   0x183E92BE1: test al, al                            
+   0x183E92BE3: je 0x183e92bf7                         
+   0x183E92BE5: xor ecx, ecx                           
+   0x183E92BE7: call 0x180a73590                       0x180A73590  ;= Boolean get_IsCloudEnabledForApp()
+   0x183E92BEC: test al, al                            
+   0x183E92BEE: je 0x183e92bf7                         
+   0x183E92BF0: mov al, 1                              
+   0x183E92BF2: add rsp, 0x28                          
+   0x183E92BF6: ret                                    
+   0x183E92BF7: xor ecx, ecx                           
+   0x183E92BF9: call 0x180a734f0                       0x180A734F0  ;= Boolean get_IsCloudEnabledForAccount()
+   0x183E92BFE: test al, al                            
+   0x183E92C00: je 0x183e92c37                         
+   0x183E92C02: xor ecx, ecx                           
+   0x183E92C04: call 0x180a73590                       0x180A73590  ;= Boolean get_IsCloudEnabledForApp()
+   0x183E92C09: test al, al                            
+   0x183E92C0B: jne 0x183e92c5a                        
+   0x183E92C0D: mov rcx, qword ptr [rip + 0x2c83eb4]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92C14: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92C1B: jne 0x183e92c22                        
+   0x183E92C1D: call 0x1805ea590                       
+   0x183E92C22: mov rcx, qword ptr [rip + 0x2c5979f]   0x186AEC3C8  ;= "[UncappedSteamRemoteStorageSync: Warning] Steam does not have cloud enabled for this app, user's acc..."
+   0x183E92C29: xor edx, edx                           
+   0x183E92C2B: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+   0x183E92C30: xor al, al                             
+   0x183E92C32: add rsp, 0x28                          
+   0x183E92C36: ret                                    
+   0x183E92C37: mov rcx, qword ptr [rip + 0x2c83e8a]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92C3E: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92C45: jne 0x183e92c4c                        
+   0x183E92C47: call 0x1805ea590                       
+   0x183E92C4C: mov rcx, qword ptr [rip + 0x2c5976d]   0x186AEC3C0  ;= "[UncappedSteamRemoteStorageSync: Warning] SteamRemoteStorage does not have cloud enabled for this ac..."
+   0x183E92C53: xor edx, edx                           
+   0x183E92C55: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+   0x183E92C5A: xor al, al                             
+   0x183E92C5C: add rsp, 0x28                          
+   0x183E92C60: ret                                    
+   0x183E92C61: int3                                   
+   0x183E92C62: int3                                   
+   0x183E92C63: int3                                   
+   0x183E92C64: int3                                   
+   0x183E92C65: int3                                   
+   0x183E92C66: int3                                   
+   0x183E92C67: int3                                   
+   0x183E92C68: int3                                   
+   0x183E92C69: int3                                   
+   0x183E92C6A: int3                                   
+   0x183E92C6B: int3                                   
+   0x183E92C6C: int3                                   
+   0x183E92C6D: int3                                   
+   0x183E92C6E: int3                                   
+   0x183E92C6F: int3                                   
+==============================================================================================================
+### SteamRemoteStorageError ValidateQuotaUsages()   (0x183E92560, taille max 0x370)
+   0x183E92560: sub rsp, 0x78                          
+   0x183E92564: cmp byte ptr [rip + 0x2fc7dad], 0      0x186E5A318
+   0x183E9256B: jne 0x183e92600                        
+   0x183E92571: lea rcx, [rip + 0x2c84550]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92578: call 0x18061cc00                       
+   0x183E9257D: lock or dword ptr [rsp], 0             
+   0x183E92582: lea rcx, [rip + 0x2c8433f]             0x186B168C8  ;= TypeInfo:int
+   0x183E92589: call 0x18061cc00                       
+   0x183E9258E: lock or dword ptr [rsp], 0             
+   0x183E92593: lea rcx, [rip + 0x2cb8b96]             0x186B4B130  ;= TypeInfo:uint
+   0x183E9259A: call 0x18061cc00                       
+   0x183E9259F: lock or dword ptr [rsp], 0             
+   0x183E925A4: lea rcx, [rip + 0x2cb8b75]             0x186B4B120  ;= TypeInfo:ulong
+   0x183E925AB: call 0x18061cc00                       
+   0x183E925B0: lock or dword ptr [rsp], 0             
+   0x183E925B5: lea rcx, [rip + 0x2c44a1c]             0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E925BC: call 0x18061cc00                       
+   0x183E925C1: lock or dword ptr [rsp], 0             
+   0x183E925C6: lea rcx, [rip + 0x2c59d6b]             0x186AEC338  ;= "[{0}] Too many files in storage sync (max {1} - count {2})"
+   0x183E925CD: call 0x18061cc00                       
+   0x183E925D2: lock or dword ptr [rsp], 0             
+   0x183E925D7: lea rcx, [rip + 0x2c59d6a]             0x186AEC348  ;= "UncappedSteamRemoteStorageSync"
+   0x183E925DE: call 0x18061cc00                       
+   0x183E925E3: lock or dword ptr [rsp], 0             
+   0x183E925E8: lea rcx, [rip + 0x2c59d71]             0x186AEC360  ;= "[{0}] Remote file storage is using too close to the production quota ({1} bytes remaining)"
+   0x183E925EF: call 0x18061cc00                       
+   0x183E925F4: lock or dword ptr [rsp], 0             
+   0x183E925F9: mov byte ptr [rip + 0x2fc7d18], 1      0x186E5A318
+   0x183E92600: mov rcx, qword ptr [rip + 0x2c449d1]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92607: mov qword ptr [rsp + 0x90], 0          
+   0x183E92613: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E9261A: jne 0x183e92628                        
+   0x183E9261C: call 0x1805ea590                       
+   0x183E92621: mov rcx, qword ptr [rip + 0x2c449b0]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92628: mov rax, qword ptr [rcx + 0xb8]        
+   0x183E9262F: mov qword ptr [rsp + 0x80], rbx        
+   0x183E92637: mov qword ptr [rsp + 0x70], rdi        
+   0x183E9263C: mov rdx, qword ptr [rax + 0x18]        
+   0x183E92640: test rdx, rdx                          
+   0x183E92643: je 0x183e928ca                         
+   0x183E92649: cmp dword ptr [rdx + 0x18], 0xa        
+   0x183E9264D: jg 0x183e927c7                         
+   0x183E92653: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E9265A: jne 0x183e92661                        
+   0x183E9265C: call 0x1805ea590                       
+   0x183E92661: xor edx, edx                           
+   0x183E92663: lea rcx, [rsp + 0x90]                  
+   0x183E9266B: call 0x183e928d0                       0x183E928D0  ;= Boolean TryCalculateQuotaBytesRemaining(UInt64 ByRef)
+   0x183E92670: test al, al                            
+   0x183E92672: je 0x183e927b3                         
+   0x183E92678: mov rdi, qword ptr [rsp + 0x90]        
+   0x183E92680: cmp rdi, 0x1f4                         
+   0x183E92687: jae 0x183e927b3                        
+   0x183E9268D: mov rbx, qword ptr [rip + 0x2cb8a8c]   0x186B4B120  ;= TypeInfo:ulong
+   0x183E92694: mov qword ptr [rsp + 0x98], rdi        
+   0x183E9269C: cmp dword ptr [rbx + 0x28], 0          
+   0x183E926A0: jge 0x183e92761                        
+   0x183E926A6: cmp qword ptr [rbx + 0x60], 0          
+   0x183E926AB: je 0x183e926f7                         
+   0x183E926AD: test byte ptr [rbx + 0x135], 8         
+   0x183E926B4: je 0x183e926f7                         
+   0x183E926B6: test dil, dil                          
+   0x183E926B9: jne 0x183e926c2                        
+   0x183E926BB: xor edi, edi                           
+   0x183E926BD: jmp 0x183e92761                        
+   0x183E926C2: mov rcx, rbx                           
+   0x183E926C5: call 0x180601aa0                       
+   0x183E926CA: movsxd r8, dword ptr [rbx + 0xf8]      
+   0x183E926D1: lea rdx, [rsp + 0x98]                  
+   0x183E926D9: mov rdi, rax                           
+   0x183E926DC: sub r8, 0x10                           
+   0x183E926E0: mov rax, qword ptr [rbx + 0x80]        
+   0x183E926E7: mov eax, dword ptr [rax + 0x38]        
+   0x183E926EA: sub eax, 0x10                          
+   0x183E926ED: cdqe                                   
+   0x183E926EF: add rdx, rax                           
+   0x183E926F2: sub r8, rax                            
+   0x183E926F5: jmp 0x183e92715                        
+   0x183E926F7: mov rcx, rbx                           
+   0x183E926FA: call 0x180601aa0                       
+   0x183E926FF: movsxd r8, dword ptr [rbx + 0xf8]      
+   0x183E92706: lea rdx, [rsp + 0x98]                  
+   0x183E9270E: sub r8, 0x10                           
+   0x183E92712: mov rdi, rax                           
+   0x183E92715: lea rbx, [rdi + 0x10]                  
+   0x183E92719: mov rcx, rbx                           
+   0x183E9271C: call 0x18067c0a0                       
+   0x183E92721: cmp dword ptr [rip + 0x2fb3d20], 0     0x186E46448
+   0x183E92728: je 0x183e92761                         
+   0x183E9272A: shr rbx, 0xc                           
+   0x183E9272E: lea rcx, [rip + 0x301dc6b]             0x186EB03A0
+   0x183E92735: and ebx, 0x1fffff                      
+   0x183E9273B: mov eax, ebx                           
+   0x183E9273D: shr rax, 6                             
+   0x183E92741: and ebx, 0x3f                          
+   0x183E92744: lea rdx, [rcx + rax*8]                 
+   0x183E92748: prefetchw byte ptr [rdx]               
+   0x183E9274B: nop dword ptr [rax + rax]              
+   0x183E92750: mov rax, qword ptr [rdx]               
+   0x183E92753: mov rcx, rax                           
+   0x183E92756: bts rcx, rbx                           
+   0x183E9275A: lock cmpxchg qword ptr [rdx], rcx      
+   0x183E9275F: jne 0x183e92750                        
+   0x183E92761: mov rdx, qword ptr [rip + 0x2c59be0]   0x186AEC348  ;= "UncappedSteamRemoteStorageSync"
+   0x183E92768: xor r9d, r9d                           
+   0x183E9276B: mov rcx, qword ptr [rip + 0x2c59bee]   0x186AEC360  ;= "[{0}] Remote file storage is using too close to the production quota ({1} bytes remaining)"
+   0x183E92772: mov r8, rdi                            
+   0x183E92775: call 0x183388a40                       0x183388A40  ;= String Format(String, Object, Object)
+   0x183E9277A: mov rcx, qword ptr [rip + 0x2c84347]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92781: mov rbx, rax                           
+   0x183E92784: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E9278B: jne 0x183e92792                        
+   0x183E9278D: call 0x1805ea590                       
+   0x183E92792: xor edx, edx                           
+   0x183E92794: mov rcx, rbx                           
+   0x183E92797: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183E9279C: mov eax, 3                             
+   0x183E927A1: mov rdi, qword ptr [rsp + 0x70]        
+   0x183E927A6: mov rbx, qword ptr [rsp + 0x80]        
+   0x183E927AE: add rsp, 0x78                          
+   0x183E927B2: ret                                    
+   0x183E927B3: xor eax, eax                           
+   0x183E927B5: mov rdi, qword ptr [rsp + 0x70]        
+   0x183E927BA: mov rbx, qword ptr [rsp + 0x80]        
+   0x183E927C2: add rsp, 0x78                          
+   0x183E927C6: ret                                    
+   0x183E927C7: mov rcx, qword ptr [rip + 0x2cb8962]   0x186B4B130  ;= TypeInfo:uint
+   0x183E927CE: lea rdx, [rsp + 0x88]                  
+   0x183E927D6: mov dword ptr [rsp + 0x88], 0xa        
+   0x183E927E1: call 0x1806016f0                       
+   0x183E927E6: mov rcx, qword ptr [rip + 0x2c447eb]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E927ED: mov rdi, rax                           
+   0x183E927F0: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E927F7: jne 0x183e92805                        
+   0x183E927F9: call 0x1805ea590                       
+   0x183E927FE: mov rcx, qword ptr [rip + 0x2c447d3]   0x186AD6FD8  ;= TypeInfo:UncappedSteamRemoteStorageSync
+   0x183E92805: mov rcx, qword ptr [rcx + 0xb8]        
+   0x183E9280C: mov rdx, qword ptr [rcx + 0x18]        
+   0x183E92810: test rdx, rdx                          
+   0x183E92813: je 0x183e928ca                         
+   0x183E92819: mov eax, dword ptr [rdx + 0x18]        
+   0x183E9281C: lea rdx, [rsp + 0x88]                  
+   0x183E92824: mov rcx, qword ptr [rip + 0x2c8409d]   0x186B168C8  ;= TypeInfo:int
+   0x183E9282B: mov dword ptr [rsp + 0x88], eax        
+   0x183E92832: call 0x1806016f0                       
+   0x183E92837: mov rdx, qword ptr [rip + 0x2c59b0a]   0x186AEC348  ;= "UncappedSteamRemoteStorageSync"
+   0x183E9283E: lea rcx, [rsp + 0x30]                  
+   0x183E92843: mov rbx, qword ptr [rip + 0x2c59aee]   0x186AEC338  ;= "[{0}] Too many files in storage sync (max {1} - count {2})"
+   0x183E9284A: xorps xmm0, xmm0                       
+   0x183E9284D: mov r9, rax                            
+   0x183E92850: mov qword ptr [rsp + 0x20], 0          
+   0x183E92859: mov r8, rdi                            
+   0x183E9285C: movups xmmword ptr [rsp + 0x30], xmm0  
+   0x183E92861: movups xmmword ptr [rsp + 0x40], xmm0  
+   0x183E92866: call 0x1835a4930                       0x1835A4930  ;= ParamsArray(Object, Object, Object)
+   0x183E9286B: movups xmm0, xmmword ptr [rsp + 0x30]  
+   0x183E92870: xor r9d, r9d                           
+   0x183E92873: lea r8, [rsp + 0x50]                   
+   0x183E92878: movups xmm1, xmmword ptr [rsp + 0x40]  
+   0x183E9287D: mov rdx, rbx                           
+   0x183E92880: xor ecx, ecx                           
+   0x183E92882: movaps xmmword ptr [rsp + 0x50], xmm0  
+   0x183E92887: movaps xmmword ptr [rsp + 0x60], xmm1  
+   0x183E9288C: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183E92891: mov rcx, qword ptr [rip + 0x2c84230]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E92898: mov rbx, rax                           
+   0x183E9289B: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E928A2: jne 0x183e928a9                        
+   0x183E928A4: call 0x1805ea590                       
+   0x183E928A9: xor edx, edx                           
+   0x183E928AB: mov rcx, rbx                           
+   0x183E928AE: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183E928B3: mov rdi, qword ptr [rsp + 0x70]        
+   0x183E928B8: mov eax, 2                             
+   0x183E928BD: mov rbx, qword ptr [rsp + 0x80]        
+   0x183E928C5: add rsp, 0x78                          
+   0x183E928C9: ret                                    
+   0x183E928CA: call 0x1805e46f0                       
+   0x183E928CF: int3                                   
+==============================================================================================================
+### Boolean TryGetQuotaBytes(UInt64 ByRef, UInt64 ByRef)   (0x183E92A20, taille max 0x100)
+   0x183E92A20: mov qword ptr [rsp + 8], rbx           
+   0x183E92A25: push rdi                               
+   0x183E92A26: sub rsp, 0x20                          
+   0x183E92A2A: cmp byte ptr [rip + 0x2fc78e9], 0      0x186E5A31A
+   0x183E92A31: mov rbx, rdx                           
+   0x183E92A34: mov rdi, rcx                           
+   0x183E92A37: jne 0x183e92a62                        
+   0x183E92A39: lea rcx, [rip + 0x2c7deb8]             0x186B108F8  ;= TypeInfo:Math
+   0x183E92A40: call 0x18061cc00                       
+   0x183E92A45: lock or dword ptr [rsp], 0             
+   0x183E92A4A: lea rcx, [rip + 0x2c80baf]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92A51: call 0x18061cc00                       
+   0x183E92A56: lock or dword ptr [rsp], 0             
+   0x183E92A5B: mov byte ptr [rip + 0x2fc78b8], 1      0x186E5A31A
+   0x183E92A62: mov rcx, qword ptr [rip + 0x2c80b97]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92A69: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92A70: jne 0x183e92a77                        
+   0x183E92A72: call 0x1805ea590                       
+   0x183E92A77: cmp byte ptr [rip + 0x2fb3132], 0      0x186E45BB0
+   0x183E92A7E: jne 0x183e92a98                        
+   0x183E92A80: lea rcx, [rip + 0x2c80b79]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92A87: call 0x18061cc00                       
+   0x183E92A8C: lock or dword ptr [rsp], 0             
+   0x183E92A91: mov byte ptr [rip + 0x2fb3118], 1      0x186E45BB0
+   0x183E92A98: mov rcx, qword ptr [rip + 0x2c80b61]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92A9F: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92AA6: jne 0x183e92aad                        
+   0x183E92AA8: call 0x1805ea590                       
+   0x183E92AAD: mov rax, qword ptr [rip + 0x2c80b4c]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E92AB4: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E92ABB: cmp byte ptr [rcx], 0                  
+   0x183E92ABE: jne 0x183e92ad3                        
+   0x183E92AC0: xor eax, eax                           
+   0x183E92AC2: mov qword ptr [rdi], rax               
+   0x183E92AC5: mov qword ptr [rbx], rax               
+   0x183E92AC8: mov rbx, qword ptr [rsp + 0x30]        
+   0x183E92ACD: add rsp, 0x20                          
+   0x183E92AD1: pop rdi                                
+   0x183E92AD2: ret                                    
+   0x183E92AD3: xor ecx, ecx                           
+   0x183E92AD5: call 0x180a73350                       0x180A73350  ;= UInt64 get_QuotaUsedBytes()
+   0x183E92ADA: xor ecx, ecx                           
+   0x183E92ADC: mov qword ptr [rdi], rax               
+   0x183E92ADF: call 0x180a73290                       0x180A73290  ;= UInt64 get_QuotaBytes()
+   0x183E92AE4: mov rcx, qword ptr [rip + 0x2c7de0d]   0x186B108F8  ;= TypeInfo:Math
+   0x183E92AEB: mov rdi, rax                           
+   0x183E92AEE: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E92AF5: jne 0x183e92afc                        
+   0x183E92AF7: call 0x1805ea590                       
+   0x183E92AFC: mov ecx, 0xf4240                       
+   0x183E92B01: mov al, 1                              
+   0x183E92B03: cmp rdi, rcx                           
+   0x183E92B06: cmovbe rcx, rdi                        
+   0x183E92B0A: mov qword ptr [rbx], rcx               
+   0x183E92B0D: mov rbx, qword ptr [rsp + 0x30]        
+   0x183E92B12: add rsp, 0x20                          
+   0x183E92B16: pop rdi                                
+   0x183E92B17: ret                                    
+   0x183E92B18: int3                                   
+   0x183E92B19: int3                                   
+   0x183E92B1A: int3                                   
+   0x183E92B1B: int3                                   
+   0x183E92B1C: int3                                   
+   0x183E92B1D: int3                                   
+   0x183E92B1E: int3                                   
+   0x183E92B1F: int3                                   
+==============================================================================================================
+### Void Init(PlayerHandleWithName, ServiceHandle, String, IntKey`1[CosmeticItem], IntKey`1[CosmeticItem], MatchmakingRating)   (0x183E8E3D0, taille max 0x1E0)
+   0x183E8E3D0: mov qword ptr [rsp + 8], rbx           
+   0x183E8E3D5: mov qword ptr [rsp + 0x10], rbp        
+   0x183E8E3DA: mov qword ptr [rsp + 0x18], rsi        
+   0x183E8E3DF: push rdi                               
+   0x183E8E3E0: sub rsp, 0x20                          
+   0x183E8E3E4: cmp byte ptr [rip + 0x2fcbefa], 0      0x186E5A2E5
+   0x183E8E3EB: mov ebx, r9d                           
+   0x183E8E3EE: mov rsi, r8                            
+   0x183E8E3F1: mov rbp, rdx                           
+   0x183E8E3F4: mov rdi, rcx                           
+   0x183E8E3F7: jne 0x183e8e433                        
+   0x183E8E3F9: lea rcx, [rip + 0x2c85200]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E400: call 0x18061cc00                       
+   0x183E8E405: lock or dword ptr [rsp], 0             
+   0x183E8E40A: lea rcx, [rip + 0x2c6c5ef]             0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E411: call 0x18061cc00                       
+   0x183E8E416: lock or dword ptr [rsp], 0             
+   0x183E8E41B: lea rcx, [rip + 0x2c5e8ae]             0x186AECCD0  ;= "#StatusStandard"
+   0x183E8E422: call 0x18061cc00                       
+   0x183E8E427: lock or dword ptr [rsp], 0             
+   0x183E8E42C: mov byte ptr [rip + 0x2fcbeb2], 1      0x186E5A2E5
+   0x183E8E433: mov rcx, qword ptr [rip + 0x2c6c5c6]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E43A: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E441: jne 0x183e8e448                        
+   0x183E8E443: call 0x1805ea590                       
+   0x183E8E448: xor ecx, ecx                           
+   0x183E8E44A: call 0x183e90980                       0x183E90980  ;= Void Reset()
+   0x183E8E44F: mov rcx, qword ptr [rip + 0x2c851aa]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E456: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E45D: jne 0x183e8e464                        
+   0x183E8E45F: call 0x1805ea590                       
+   0x183E8E464: cmp byte ptr [rip + 0x2fb7745], 0      0x186E45BB0
+   0x183E8E46B: jne 0x183e8e485                        
+   0x183E8E46D: lea rcx, [rip + 0x2c8518c]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E474: call 0x18061cc00                       
+   0x183E8E479: lock or dword ptr [rsp], 0             
+   0x183E8E47E: mov byte ptr [rip + 0x2fb772b], 1      0x186E45BB0
+   0x183E8E485: mov rcx, qword ptr [rip + 0x2c85174]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E48C: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E493: jne 0x183e8e49a                        
+   0x183E8E495: call 0x1805ea590                       
+   0x183E8E49A: mov rax, qword ptr [rip + 0x2c8515f]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E4A1: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E4A8: cmp byte ptr [rcx], 0                  
+   0x183E8E4AB: je 0x183e8e586                         
+   0x183E8E4B1: mov rcx, qword ptr [rip + 0x2c6c548]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E4B8: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E4BF: jne 0x183e8e4c6                        
+   0x183E8E4C1: call 0x1805ea590                       
+   0x183E8E4C6: xor ecx, ecx                           
+   0x183E8E4C8: call 0x183e8dc60                       0x183E8DC60  ;= String get_SteamDisplayKey()
+   0x183E8E4CD: mov rdx, qword ptr [rip + 0x2c5e7fc]   0x186AECCD0  ;= "#StatusStandard"
+   0x183E8E4D4: xor r8d, r8d                           
+   0x183E8E4D7: mov rcx, rax                           
+   0x183E8E4DA: call 0x180a57030                       0x180A57030  ;= Boolean SetRichPresence(String, String)
+   0x183E8E4DF: mov rax, qword ptr [rsp + 0x58]        
+   0x183E8E4E4: test rax, rax                          
+   0x183E8E4E7: je 0x183e8e59b                         
+   0x183E8E4ED: mov r8d, dword ptr [rax + 0x18]        
+   0x183E8E4F1: xor r9d, r9d                           
+   0x183E8E4F4: mov edx, dword ptr [rax + 0x14]        
+   0x183E8E4F7: mov ecx, dword ptr [rax + 0x10]        
+   0x183E8E4FA: call 0x183e8f990                       0x183E8F990  ;= Void SetExternalRatingAndLeague(GameMode, Int32, MatchmakingLeague)
+   0x183E8E4FF: xor edx, edx                           
+   0x183E8E501: mov rcx, rsi                           
+   0x183E8E504: call 0x183e8fe40                       0x183E8FE40  ;= Void SetEnvironment(String)
+   0x183E8E509: mov edx, dword ptr [rsp + 0x50]        
+   0x183E8E50D: xor r8d, r8d                           
+   0x183E8E510: mov ecx, ebx                           
+   0x183E8E512: call 0x183e902d0                       0x183E902D0  ;= Void SetBannerAndPortrait(IntKey`1[CosmeticItem], IntKey`1[CosmeticItem])
+   0x183E8E517: xor edx, edx                           
+   0x183E8E519: mov rcx, rbp                           
+   0x183E8E51C: call 0x183e90060                       0x183E90060  ;= Void SetFrontHandle(ServiceHandle)
+   0x183E8E521: mov rcx, qword ptr [rip + 0x2c6c4d8]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E528: mov rax, qword ptr [rcx + 0xb8]        
+   0x183E8E52F: cmp byte ptr [rax], 0                  
+   0x183E8E532: je 0x183e8e561                         
+   0x183E8E534: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E53B: jne 0x183e8e549                        
+   0x183E8E53D: call 0x1805ea590                       
+   0x183E8E542: mov rcx, qword ptr [rip + 0x2c6c4b7]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E549: mov rax, qword ptr [rcx + 0xb8]        
+   0x183E8E550: xor edx, edx                           
+   0x183E8E552: movzx ecx, byte ptr [rax]              
+   0x183E8E555: call 0x183e8f740                       0x183E8F740  ;= Void SetAliased(Boolean)
+   0x183E8E55A: mov rcx, qword ptr [rip + 0x2c6c49f]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E561: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E568: jne 0x183e8e56f                        
+   0x183E8E56A: call 0x1805ea590                       
+   0x183E8E56F: xor ecx, ecx                           
+   0x183E8E571: call 0x183e8e960                       0x183E8E960  ;= Void EnterMainMenu()
+   0x183E8E576: test rdi, rdi                          
+   0x183E8E579: je 0x183e8e59b                         
+   0x183E8E57B: mov rcx, qword ptr [rdi + 0x30]        
+   0x183E8E57F: xor edx, edx                           
+   0x183E8E581: call 0x183e8f580                       0x183E8F580  ;= Void SetFilteredName(String)
+   0x183E8E586: mov rbx, qword ptr [rsp + 0x30]        
+   0x183E8E58B: mov rbp, qword ptr [rsp + 0x38]        
+   0x183E8E590: mov rsi, qword ptr [rsp + 0x40]        
+   0x183E8E595: add rsp, 0x20                          
+   0x183E8E599: pop rdi                                
+   0x183E8E59A: ret                                    
+   0x183E8E59B: call 0x1805e46f0                       
+   0x183E8E5A0: int3                                   
+   0x183E8E5A1: int3                                   
+   0x183E8E5A2: int3                                   
+   0x183E8E5A3: int3                                   
+   0x183E8E5A4: int3                                   
+   0x183E8E5A5: int3                                   
+   0x183E8E5A6: int3                                   
+   0x183E8E5A7: int3                                   
+   0x183E8E5A8: int3                                   
+   0x183E8E5A9: int3                                   
+   0x183E8E5AA: int3                                   
+   0x183E8E5AB: int3                                   
+   0x183E8E5AC: int3                                   
+   0x183E8E5AD: int3                                   
+   0x183E8E5AE: int3                                   
+   0x183E8E5AF: int3                                   
+==============================================================================================================
+### Void OnSteamConnected()   (0x183E8E5B0, taille max 0x200)
+   0x183E8E5B0: sub rsp, 0x28                          
+   0x183E8E5B4: cmp byte ptr [rip + 0x2fcbd2b], 0      0x186E5A2E6
+   0x183E8E5BB: jne 0x183e8e5f7                        
+   0x183E8E5BD: lea rcx, [rip + 0x2c8503c]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E5C4: call 0x18061cc00                       
+   0x183E8E5C9: lock or dword ptr [rsp], 0             
+   0x183E8E5CE: lea rcx, [rip + 0x2c6c42b]             0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E5D5: call 0x18061cc00                       
+   0x183E8E5DA: lock or dword ptr [rsp], 0             
+   0x183E8E5DF: lea rcx, [rip + 0x2c5e6ea]             0x186AECCD0  ;= "#StatusStandard"
+   0x183E8E5E6: call 0x18061cc00                       
+   0x183E8E5EB: lock or dword ptr [rsp], 0             
+   0x183E8E5F0: mov byte ptr [rip + 0x2fcbcef], 1      0x186E5A2E6
+   0x183E8E5F7: mov rcx, qword ptr [rip + 0x2c85002]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E5FE: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E605: jne 0x183e8e60c                        
+   0x183E8E607: call 0x1805ea590                       
+   0x183E8E60C: cmp byte ptr [rip + 0x2fb759d], 0      0x186E45BB0
+   0x183E8E613: jne 0x183e8e62d                        
+   0x183E8E615: lea rcx, [rip + 0x2c84fe4]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E61C: call 0x18061cc00                       
+   0x183E8E621: lock or dword ptr [rsp], 0             
+   0x183E8E626: mov byte ptr [rip + 0x2fb7583], 1      0x186E45BB0
+   0x183E8E62D: mov rcx, qword ptr [rip + 0x2c84fcc]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E634: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E63B: jne 0x183e8e642                        
+   0x183E8E63D: call 0x1805ea590                       
+   0x183E8E642: mov rax, qword ptr [rip + 0x2c84fb7]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8E649: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E650: cmp byte ptr [rcx], 0                  
+   0x183E8E653: je 0x183e8e7aa                         
+   0x183E8E659: mov rcx, qword ptr [rip + 0x2c6c3a0]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E660: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E667: jne 0x183e8e66e                        
+   0x183E8E669: call 0x1805ea590                       
+   0x183E8E66E: xor ecx, ecx                           
+   0x183E8E670: call 0x183e8dc60                       0x183E8DC60  ;= String get_SteamDisplayKey()
+   0x183E8E675: mov rdx, qword ptr [rip + 0x2c5e654]   0x186AECCD0  ;= "#StatusStandard"
+   0x183E8E67C: xor r8d, r8d                           
+   0x183E8E67F: mov rcx, rax                           
+   0x183E8E682: call 0x180a57030                       0x180A57030  ;= Boolean SetRichPresence(String, String)
+   0x183E8E687: mov rax, qword ptr [rip + 0x2c6c372]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E68E: xor r9d, r9d                           
+   0x183E8E691: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E698: mov r8d, dword ptr [rcx + 0x3c]        
+   0x183E8E69C: mov edx, dword ptr [rcx + 0x38]        
+   0x183E8E69F: mov ecx, dword ptr [rcx + 0x34]        
+   0x183E8E6A2: call 0x183e8f990                       0x183E8F990  ;= Void SetExternalRatingAndLeague(GameMode, Int32, MatchmakingLeague)
+   0x183E8E6A7: mov rax, qword ptr [rip + 0x2c6c352]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E6AE: xor edx, edx                           
+   0x183E8E6B0: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E6B7: mov rcx, qword ptr [rcx + 8]           
+   0x183E8E6BB: call 0x183e90060                       0x183E90060  ;= Void SetFrontHandle(ServiceHandle)
+   0x183E8E6C0: mov rax, qword ptr [rip + 0x2c6c339]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E6C7: xor edx, edx                           
+   0x183E8E6C9: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E6D0: mov rcx, qword ptr [rcx + 0x18]        
+   0x183E8E6D4: call 0x183e8fe40                       0x183E8FE40  ;= Void SetEnvironment(String)
+   0x183E8E6D9: mov rax, qword ptr [rip + 0x2c6c320]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E6E0: xor edx, edx                           
+   0x183E8E6E2: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E6E9: mov rcx, qword ptr [rcx + 0x10]        
+   0x183E8E6ED: call 0x183e8ee40                       0x183E8EE40  ;= Void SetCurrentGame(GameConnectionInfo)
+   0x183E8E6F2: mov rax, qword ptr [rip + 0x2c6c307]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E6F9: xor r8d, r8d                           
+   0x183E8E6FC: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E703: mov edx, dword ptr [rcx + 0x24]        
+   0x183E8E706: mov ecx, dword ptr [rcx + 0x20]        
+   0x183E8E709: call 0x183e902d0                       0x183E902D0  ;= Void SetBannerAndPortrait(IntKey`1[CosmeticItem], IntKey`1[CosmeticItem])
+   0x183E8E70E: mov rcx, qword ptr [rip + 0x2c6c2eb]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E715: mov rax, qword ptr [rcx + 0xb8]        
+   0x183E8E71C: cmp byte ptr [rax], 0                  
+   0x183E8E71F: je 0x183e8e74e                         
+   0x183E8E721: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E728: jne 0x183e8e736                        
+   0x183E8E72A: call 0x1805ea590                       
+   0x183E8E72F: mov rcx, qword ptr [rip + 0x2c6c2ca]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E736: mov rax, qword ptr [rcx + 0xb8]        
+   0x183E8E73D: xor edx, edx                           
+   0x183E8E73F: movzx ecx, byte ptr [rax]              
+   0x183E8E742: call 0x183e8f740                       0x183E8F740  ;= Void SetAliased(Boolean)
+   0x183E8E747: mov rcx, qword ptr [rip + 0x2c6c2b2]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E74E: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E755: jne 0x183e8e763                        
+   0x183E8E757: call 0x1805ea590                       
+   0x183E8E75C: mov rcx, qword ptr [rip + 0x2c6c29d]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E763: mov rcx, qword ptr [rcx + 0xb8]        
+   0x183E8E76A: xor edx, edx                           
+   0x183E8E76C: mov rcx, qword ptr [rcx + 0x28]        
+   0x183E8E770: call 0x183e8e820                       0x183E8E820  ;= Void UpdateRichPresenceGameStatusKeyHelper(String)
+   0x183E8E775: mov rax, qword ptr [rip + 0x2c6c284]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E77C: xor edx, edx                           
+   0x183E8E77E: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E785: mov ecx, dword ptr [rcx + 0x30]        
+   0x183E8E788: call 0x183e8f2e0                       0x183E8F2E0  ;= Void SetPartyStatus(PlayerPartyStatus)
+   0x183E8E78D: mov rax, qword ptr [rip + 0x2c6c26c]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E794: xor edx, edx                           
+   0x183E8E796: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8E79D: mov rcx, qword ptr [rcx + 0x40]        
+   0x183E8E7A1: add rsp, 0x28                          
+   0x183E8E7A5: jmp 0x183e8f580                        0x183E8F580  ;= Void SetFilteredName(String)
+   0x183E8E7AA: add rsp, 0x28                          
+   0x183E8E7AE: ret                                    
+   0x183E8E7AF: int3                                   
+==============================================================================================================
+### Void EnterMainMenu()   (0x183E8E960, taille max 0x60)
+   0x183E8E960: sub rsp, 0x28                          
+   0x183E8E964: cmp byte ptr [rip + 0x2fcb97e], 0      0x186E5A2E9
+   0x183E8E96B: jne 0x183e8e996                        
+   0x183E8E96D: lea rcx, [rip + 0x2c6c08c]             0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E974: call 0x18061cc00                       
+   0x183E8E979: lock or dword ptr [rsp], 0             
+   0x183E8E97E: lea rcx, [rip + 0x2c5df4b]             0x186AEC8D0  ;= "AtMainMenu"
+   0x183E8E985: call 0x18061cc00                       
+   0x183E8E98A: lock or dword ptr [rsp], 0             
+   0x183E8E98F: mov byte ptr [rip + 0x2fcb953], 1      0x186E5A2E9
+   0x183E8E996: mov rcx, qword ptr [rip + 0x2c6c063]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8E99D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8E9A4: jne 0x183e8e9ab                        
+   0x183E8E9A6: call 0x1805ea590                       
+   0x183E8E9AB: mov rcx, qword ptr [rip + 0x2c5df1e]   0x186AEC8D0  ;= "AtMainMenu"
+   0x183E8E9B2: xor edx, edx                           
+   0x183E8E9B4: add rsp, 0x28                          
+   0x183E8E9B8: jmp 0x183e8e820                        0x183E8E820  ;= Void UpdateRichPresenceGameStatusKeyHelper(String)
+   0x183E8E9BD: int3                                   
+   0x183E8E9BE: int3                                   
+   0x183E8E9BF: int3                                   
+==============================================================================================================
+### Void SetCurrentGame(GameConnectionInfo)   (0x183E8EE40, taille max 0x400)
+   0x183E8EE40: push rsi                               
+   0x183E8EE42: sub rsp, 0x70                          
+   0x183E8EE46: cmp byte ptr [rip + 0x2fcb4a9], 0      0x186E5A2F6
+   0x183E8EE4D: mov rsi, rcx                           
+   0x183E8EE50: jne 0x183e8eed0                        
+   0x183E8EE52: lea rcx, [rip + 0x2c91d07]             0x186B20B60  ;= TypeInfo:bool
+   0x183E8EE59: call 0x18061cc00                       
+   0x183E8EE5E: lock or dword ptr [rsp], 0             
+   0x183E8EE63: lea rcx, [rip + 0x2c87a5e]             0x186B168C8  ;= TypeInfo:int
+   0x183E8EE6A: call 0x18061cc00                       
+   0x183E8EE6F: lock or dword ptr [rsp], 0             
+   0x183E8EE74: lea rcx, [rip + 0x2c92935]             0x186B217B0  ;= TypeInfo:object[]
+   0x183E8EE7B: call 0x18061cc00                       
+   0x183E8EE80: lock or dword ptr [rsp], 0             
+   0x183E8EE85: lea rcx, [rip + 0x2c84774]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8EE8C: call 0x18061cc00                       
+   0x183E8EE91: lock or dword ptr [rsp], 0             
+   0x183E8EE96: lea rcx, [rip + 0x2c6bb63]             0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8EE9D: call 0x18061cc00                       
+   0x183E8EEA2: lock or dword ptr [rsp], 0             
+   0x183E8EEA7: lea rcx, [rip + 0x2cbc272]             0x186B4B120  ;= TypeInfo:ulong
+   0x183E8EEAE: call 0x18061cc00                       
+   0x183E8EEB3: lock or dword ptr [rsp], 0             
+   0x183E8EEB8: lea rcx, [rip + 0x2c5dba9]             0x186AECA68  ;= "{0}:{1}:{2}:{3}:{4}"
+   0x183E8EEBF: call 0x18061cc00                       
+   0x183E8EEC4: lock or dword ptr [rsp], 0             
+   0x183E8EEC9: mov byte ptr [rip + 0x2fcb426], 1      0x186E5A2F6
+   0x183E8EED0: mov rcx, qword ptr [rip + 0x2c84729]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8EED7: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8EEDE: jne 0x183e8eee5                        
+   0x183E8EEE0: call 0x1805ea590                       
+   0x183E8EEE5: cmp byte ptr [rip + 0x2fb6cc4], 0      0x186E45BB0
+   0x183E8EEEC: jne 0x183e8ef06                        
+   0x183E8EEEE: lea rcx, [rip + 0x2c8470b]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8EEF5: call 0x18061cc00                       
+   0x183E8EEFA: lock or dword ptr [rsp], 0             
+   0x183E8EEFF: mov byte ptr [rip + 0x2fb6caa], 1      0x186E45BB0
+   0x183E8EF06: mov rcx, qword ptr [rip + 0x2c846f3]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8EF0D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8EF14: jne 0x183e8ef1b                        
+   0x183E8EF16: call 0x1805ea590                       
+   0x183E8EF1B: mov rax, qword ptr [rip + 0x2c846de]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E8EF22: mov qword ptr [rsp + 0x80], rbx        
+   0x183E8EF2A: mov qword ptr [rsp + 0x88], rdi        
+   0x183E8EF32: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E8EF39: cmp byte ptr [rcx], 0                  
+   0x183E8EF3C: je 0x183e8f14c                         
+   0x183E8EF42: test rsi, rsi                          
+   0x183E8EF45: je 0x183e8f14c                         
+   0x183E8EF4B: mov rcx, qword ptr [rip + 0x2c9285e]   0x186B217B0  ;= TypeInfo:object[]
+   0x183E8EF52: mov edx, 5                             
+   0x183E8EF57: call 0x180600da0                       
+   0x183E8EF5C: mov rbx, qword ptr [rsi + 0x28]        
+   0x183E8EF60: mov rdi, rax                           
+   0x183E8EF63: test rbx, rbx                          
+   0x183E8EF66: je 0x183e8f1e7                         
+   0x183E8EF6C: mov rbx, qword ptr [rbx + 0x18]        
+   0x183E8EF70: test rax, rax                          
+   0x183E8EF73: je 0x183e8f1e7                         
+   0x183E8EF79: test rbx, rbx                          
+   0x183E8EF7C: je 0x183e8ef96                         
+   0x183E8EF7E: mov rcx, qword ptr [rax]               
+   0x183E8EF81: mov rdx, qword ptr [rcx + 0x40]        
+   0x183E8EF85: mov rcx, rbx                           
+   0x183E8EF88: call 0x1806019f0                       
+   0x183E8EF8D: test rax, rax                          
+   0x183E8EF90: je 0x183e8f1ed                         
+   0x183E8EF96: mov r8, rbx                            
+   0x183E8EF99: xor edx, edx                           
+   0x183E8EF9B: mov rcx, rdi                           
+   0x183E8EF9E: call 0x180010110                       
+   0x183E8EFA3: mov rbx, qword ptr [rsi + 0x18]        
+   0x183E8EFA7: test rbx, rbx                          
+   0x183E8EFAA: je 0x183e8efc4                         
+   0x183E8EFAC: mov rax, qword ptr [rdi]               
+   0x183E8EFAF: mov rcx, rbx                           
+   0x183E8EFB2: mov rdx, qword ptr [rax + 0x40]        
+   0x183E8EFB6: call 0x1806019f0                       
+   0x183E8EFBB: test rax, rax                          
+   0x183E8EFBE: je 0x183e8f1fd                         
+   0x183E8EFC4: mov r8, rbx                            
+   0x183E8EFC7: mov edx, 1                             
+   0x183E8EFCC: mov rcx, rdi                           
+   0x183E8EFCF: call 0x180010110                       
+   0x183E8EFD4: mov eax, dword ptr [rsi + 0x20]        
+   0x183E8EFD7: lea rdx, [rsp + 0x98]                  
+   0x183E8EFDF: mov rcx, qword ptr [rip + 0x2c878e2]   0x186B168C8  ;= TypeInfo:int
+   0x183E8EFE6: mov dword ptr [rsp + 0x98], eax        
+   0x183E8EFED: call 0x1806016f0                       
+   0x183E8EFF2: mov rbx, rax                           
+   0x183E8EFF5: test rax, rax                          
+   0x183E8EFF8: je 0x183e8f012                         
+   0x183E8EFFA: mov rcx, qword ptr [rdi]               
+   0x183E8EFFD: mov rdx, qword ptr [rcx + 0x40]        
+   0x183E8F001: mov rcx, rax                           
+   0x183E8F004: call 0x1806019f0                       
+   0x183E8F009: test rax, rax                          
+   0x183E8F00C: je 0x183e8f20d                         
+   0x183E8F012: mov r8, rbx                            
+   0x183E8F015: mov edx, 2                             
+   0x183E8F01A: mov rcx, rdi                           
+   0x183E8F01D: call 0x180010110                       
+   0x183E8F022: mov rax, qword ptr [rsi + 0x30]        
+   0x183E8F026: test rax, rax                          
+   0x183E8F029: je 0x183e8f1e7                         
+   0x183E8F02F: mov rax, qword ptr [rax + 0x18]        
+   0x183E8F033: lea rdx, [rsp + 0x20]                  
+   0x183E8F038: mov rcx, qword ptr [rip + 0x2cbc0e1]   0x186B4B120  ;= TypeInfo:ulong
+   0x183E8F03F: mov qword ptr [rsp + 0x20], rax        
+   0x183E8F044: call 0x1806016f0                       
+   0x183E8F049: mov rbx, rax                           
+   0x183E8F04C: test rax, rax                          
+   0x183E8F04F: je 0x183e8f069                         
+   0x183E8F051: mov rcx, qword ptr [rdi]               
+   0x183E8F054: mov rdx, qword ptr [rcx + 0x40]        
+   0x183E8F058: mov rcx, rax                           
+   0x183E8F05B: call 0x1806019f0                       
+   0x183E8F060: test rax, rax                          
+   0x183E8F063: je 0x183e8f21d                         
+   0x183E8F069: mov r8, rbx                            
+   0x183E8F06C: mov edx, 3                             
+   0x183E8F071: mov rcx, rdi                           
+   0x183E8F074: call 0x180010110                       
+   0x183E8F079: mov rax, qword ptr [rsi + 0x30]        
+   0x183E8F07D: test rax, rax                          
+   0x183E8F080: je 0x183e8f1e7                         
+   0x183E8F086: movzx eax, byte ptr [rax + 0x20]       
+   0x183E8F08A: lea rdx, [rsp + 0x90]                  
+   0x183E8F092: mov rcx, qword ptr [rip + 0x2c91ac7]   0x186B20B60  ;= TypeInfo:bool
+   0x183E8F099: mov byte ptr [rsp + 0x90], al          
+   0x183E8F0A0: call 0x1806016f0                       
+   0x183E8F0A5: mov rbx, rax                           
+   0x183E8F0A8: test rax, rax                          
+   0x183E8F0AB: je 0x183e8f0c5                         
+   0x183E8F0AD: mov rcx, qword ptr [rdi]               
+   0x183E8F0B0: mov rdx, qword ptr [rcx + 0x40]        
+   0x183E8F0B4: mov rcx, rax                           
+   0x183E8F0B7: call 0x1806019f0                       
+   0x183E8F0BC: test rax, rax                          
+   0x183E8F0BF: je 0x183e8f22d                         
+   0x183E8F0C5: mov r8, rbx                            
+   0x183E8F0C8: mov edx, 4                             
+   0x183E8F0CD: mov rcx, rdi                           
+   0x183E8F0D0: call 0x180010110                       
+   0x183E8F0D5: mov rbx, qword ptr [rip + 0x2c5d98c]   0x186AECA68  ;= "{0}:{1}:{2}:{3}:{4}"
+   0x183E8F0DC: xorps xmm0, xmm0                       
+   0x183E8F0DF: lea rcx, [rsp + 0x28]                  
+   0x183E8F0E4: xor r8d, r8d                           
+   0x183E8F0E7: mov rdx, rdi                           
+   0x183E8F0EA: movups xmmword ptr [rsp + 0x28], xmm0  
+   0x183E8F0EF: movups xmmword ptr [rsp + 0x38], xmm0  
+   0x183E8F0F4: call 0x1835a4b00                       0x1835A4B00  ;= ParamsArray(Object[])
+   0x183E8F0F9: movups xmm0, xmmword ptr [rsp + 0x28]  
+   0x183E8F0FE: xor r9d, r9d                           
+   0x183E8F101: lea r8, [rsp + 0x50]                   
+   0x183E8F106: movups xmm1, xmmword ptr [rsp + 0x38]  
+   0x183E8F10B: mov rdx, rbx                           
+   0x183E8F10E: xor ecx, ecx                           
+   0x183E8F110: movaps xmmword ptr [rsp + 0x50], xmm0  
+   0x183E8F115: movaps xmmword ptr [rsp + 0x60], xmm1  
+   0x183E8F11A: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183E8F11F: mov rcx, qword ptr [rip + 0x2c6b8da]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8F126: mov rbx, rax                           
+   0x183E8F129: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E8F130: jne 0x183e8f137                        
+   0x183E8F132: call 0x1805ea590                       
+   0x183E8F137: xor ecx, ecx                           
+   0x183E8F139: call 0x183e8dcf0                       0x183E8DCF0  ;= String get_GameKey()
+   0x183E8F13E: xor r8d, r8d                           
+   0x183E8F141: mov rdx, rbx                           
+   0x183E8F144: mov rcx, rax                           
+   0x183E8F147: call 0x180a57030                       0x180A57030  ;= Boolean SetRichPresence(String, String)
+   0x183E8F14C: mov rax, qword ptr [rip + 0x2c6b8ad]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8F153: cmp dword ptr [rax + 0xe0], 0          
+   0x183E8F15A: jne 0x183e8f16b                        
+   0x183E8F15C: mov rcx, rax                           
+   0x183E8F15F: call 0x1805ea590                       
+   0x183E8F164: mov rax, qword ptr [rip + 0x2c6b895]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8F16B: mov rax, qword ptr [rax + 0xb8]        
+   0x183E8F172: mov qword ptr [rax + 0x10], rsi        
+   0x183E8F176: cmp dword ptr [rip + 0x2fb72cb], 0     0x186E46448
+   0x183E8F17D: je 0x183e8f1d1                         
+   0x183E8F17F: mov rax, qword ptr [rip + 0x2c6b87a]   0x186AFAA00  ;= TypeInfo:SteamRichPresence
+   0x183E8F186: lea rcx, [rip + 0x3021213]             0x186EB03A0
+   0x183E8F18D: mov r8, qword ptr [rax + 0xb8]         
+   0x183E8F194: add r8, 0x10                           
+   0x183E8F198: shr r8, 0xc                            
+   0x183E8F19C: and r8d, 0x1fffff                      
+   0x183E8F1A3: mov eax, r8d                           
+   0x183E8F1A6: shr rax, 6                             
+   0x183E8F1AA: and r8d, 0x3f                          
+   0x183E8F1AE: lea rdx, [rcx + rax*8]                 
+   0x183E8F1B2: prefetchw byte ptr [rdx]               
+   0x183E8F1B5: nop word ptr [rax + rax]               
+   0x183E8F1C0: mov rax, qword ptr [rdx]               
+   0x183E8F1C3: mov rcx, rax                           
+   0x183E8F1C6: bts rcx, r8                            
+   0x183E8F1CA: lock cmpxchg qword ptr [rdx], rcx      
+   0x183E8F1CF: jne 0x183e8f1c0                        
+   0x183E8F1D1: mov rdi, qword ptr [rsp + 0x88]        
+   0x183E8F1D9: mov rbx, qword ptr [rsp + 0x80]        
+   0x183E8F1E1: add rsp, 0x70                          
+   0x183E8F1E5: pop rsi                                
+   0x183E8F1E6: ret                                    
+   0x183E8F1E7: call 0x1805e46f0                       
+   0x183E8F1EC: int3                                   
+   0x183E8F1ED: call 0x1805e4920                       
+   0x183E8F1F2: mov rcx, rax                           
+   0x183E8F1F5: xor edx, edx                           
+   0x183E8F1F7: call 0x1805e46b0                       
+   0x183E8F1FC: int3                                   
+   0x183E8F1FD: call 0x1805e4920                       
+   0x183E8F202: mov rcx, rax                           
+   0x183E8F205: xor edx, edx                           
+   0x183E8F207: call 0x1805e46b0                       
+   0x183E8F20C: int3                                   
+   0x183E8F20D: call 0x1805e4920                       
+   0x183E8F212: mov rcx, rax                           
+   0x183E8F215: xor edx, edx                           
+   0x183E8F217: call 0x1805e46b0                       
+   0x183E8F21C: int3                                   
+   0x183E8F21D: call 0x1805e4920                       
+   0x183E8F222: mov rcx, rax                           
+   0x183E8F225: xor edx, edx                           
+   0x183E8F227: call 0x1805e46b0                       
+   0x183E8F22C: int3                                   
+   0x183E8F22D: call 0x1805e4920                       
+   0x183E8F232: mov rcx, rax                           
+   0x183E8F235: xor edx, edx                           
+   0x183E8F237: call 0x1805e46b0                       
+   0x183E8F23C: int3                                   
+   0x183E8F23D: int3                                   
+   0x183E8F23E: int3                                   
+   0x183E8F23F: int3                                   
+==============================================================================================================
+### Locale UnityEngine.Localization.Settings.IStartupLocaleSelector.GetStartupLocale(ILocalesProvider)   (0x183B64300, taille max 0x480)
+   0x183B64300: mov qword ptr [rsp + 8], rbx           
+   0x183B64305: mov qword ptr [rsp + 0x10], rsi        
+   0x183B6430A: push rdi                               
+   0x183B6430B: sub rsp, 0xc0                          
+   0x183B64312: mov rsi, rdx                           
+   0x183B64315: cmp byte ptr [rip + 0x32f47ce], 0      0x186E58AEA
+   0x183B6431C: jne 0x183b643f5                        
+   0x183B64322: lea rcx, [rip + 0x2fb279f]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183B64329: call 0x18061cc00                       
+   0x183B6432E: lock or dword ptr [rsp], 0             
+   0x183B64333: lea rcx, [rip + 0x2fdddd6]             0x186B42110  ;= TypeInfo:ILocalesProvider
+   0x183B6433A: call 0x18061cc00                       
+   0x183B6433F: lock or dword ptr [rsp], 0             
+   0x183B64344: lea rcx, [rip + 0x2f54525]             0x186AB8870  ;= TypeInfo:LocaleIdentifier
+   0x183B6434B: call 0x18061cc00                       
+   0x183B64350: lock or dword ptr [rsp], 0             
+   0x183B64355: lea rcx, [rip + 0x2f984a4]             0x186AFC800  ;= TypeInfo:LocalizationUtilities
+   0x183B6435C: call 0x18061cc00                       
+   0x183B64361: lock or dword ptr [rsp], 0             
+   0x183B64366: lea rcx, [rip + 0x2fad073]             0x186B113E0  ;= TypeInfo:Object
+   0x183B6436D: call 0x18061cc00                       
+   0x183B64372: lock or dword ptr [rsp], 0             
+   0x183B64377: lea rcx, [rip + 0x2faf282]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183B6437E: call 0x18061cc00                       
+   0x183B64383: lock or dword ptr [rsp], 0             
+   0x183B64388: lea rcx, [rip + 0x2f984f1]             0x186AFC880  ;= "Steam Client is not valid - will fallback to system language, and then english if that fails."
+   0x183B6438F: call 0x18061cc00                       
+   0x183B64394: lock or dword ptr [rsp], 0             
+   0x183B64399: lea rcx, [rip + 0x2f984f8]             0x186AFC898  ;= "Locale {0} not found - will fallback to system language, and then english if that fails."
+   0x183B643A0: call 0x18061cc00                       
+   0x183B643A5: lock or dword ptr [rsp], 0             
+   0x183B643AA: lea rcx, [rip + 0x2f9848f]             0x186AFC840  ;= "' - will fallback to system language, and then english if that fails."
+   0x183B643B1: call 0x18061cc00                       
+   0x183B643B6: lock or dword ptr [rsp], 0             
+   0x183B643BB: lea rcx, [rip + 0x2f9849e]             0x186AFC860  ;= "Could not determine locale from steam language '"
+   0x183B643C2: call 0x18061cc00                       
+   0x183B643C7: lock or dword ptr [rsp], 0             
+   0x183B643CC: lea rcx, [rip + 0x2f98515]             0x186AFC8E8  ;= "Determined game locale to be '{0}' based on steam game language setting of '{1}'"
+   0x183B643D3: call 0x18061cc00                       
+   0x183B643D8: lock or dword ptr [rsp], 0             
+   0x183B643DD: lea rcx, [rip + 0x2f98524]             0x186AFC908  ;= "Locale {0} found: {1} - set successfully"
+   0x183B643E4: call 0x18061cc00                       
+   0x183B643E9: lock or dword ptr [rsp], 0             
+   0x183B643EE: mov byte ptr [rip + 0x32f46f5], 1      0x186E58AEA
+   0x183B643F5: xorps xmm0, xmm0                       
+   0x183B643F8: movups xmmword ptr [rsp + 0x20], xmm0  
+   0x183B643FD: mov rcx, qword ptr [rip + 0x2faf1fc]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183B64404: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B6440B: jne 0x183b64412                        
+   0x183B6440D: call 0x1805ea590                       
+   0x183B64412: cmp byte ptr [rip + 0x32e1797], 0      0x186E45BB0
+   0x183B64419: jne 0x183b64433                        
+   0x183B6441B: lea rcx, [rip + 0x2faf1de]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183B64422: call 0x18061cc00                       
+   0x183B64427: lock or dword ptr [rsp], 0             
+   0x183B6442C: mov byte ptr [rip + 0x32e177d], 1      0x186E45BB0
+   0x183B64433: mov rcx, qword ptr [rip + 0x2faf1c6]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183B6443A: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B64441: jne 0x183b64448                        
+   0x183B64443: call 0x1805ea590                       
+   0x183B64448: mov rax, qword ptr [rip + 0x2faf1b1]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183B6444F: mov rcx, qword ptr [rax + 0xb8]        
+   0x183B64456: cmp byte ptr [rcx], 0                  
+   0x183B64459: je 0x183b64736                         
+   0x183B6445F: xor ecx, ecx                           
+   0x183B64461: call 0x180a4fd40                       0x180A4FD40  ;= String get_GameLanguage()
+   0x183B64466: mov rdi, rax                           
+   0x183B64469: mov qword ptr [rsp + 0x30], rax        
+   0x183B6446E: mov rcx, qword ptr [rip + 0x2f9838b]   0x186AFC800  ;= TypeInfo:LocalizationUtilities
+   0x183B64475: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B6447C: jne 0x183b64483                        
+   0x183B6447E: call 0x1805ea590                       
+   0x183B64483: xor r8d, r8d                           
+   0x183B64486: lea rdx, [rsp + 0x20]                  
+   0x183B6448B: mov rcx, rdi                           
+   0x183B6448E: call 0x183db5280                       0x183DB5280  ;= Boolean TryGetLocaleForSteamLanguageCode(String, LocaleIdentifier ByRef)
+   0x183B64493: test al, al                            
+   0x183B64495: je 0x183b64700                         
+   0x183B6449B: movaps xmm0, xmmword ptr [rsp + 0x20]  
+   0x183B644A0: movdqa xmmword ptr [rsp + 0x80], xmm0  
+   0x183B644A9: lea rdx, [rsp + 0x80]                  
+   0x183B644B1: mov rcx, qword ptr [rip + 0x2f543b8]   0x186AB8870  ;= TypeInfo:LocaleIdentifier
+   0x183B644B8: call 0x1806016f0                       
+   0x183B644BD: mov rbx, qword ptr [rip + 0x2f98424]   0x186AFC8E8  ;= "Determined game locale to be '{0}' based on steam game language setting of '{1}'"
+   0x183B644C4: xorps xmm0, xmm0                       
+   0x183B644C7: movups xmmword ptr [rsp + 0x50], xmm0  
+   0x183B644CC: movups xmmword ptr [rsp + 0x60], xmm0  
+   0x183B644D1: xor r9d, r9d                           
+   0x183B644D4: mov r8, rdi                            
+   0x183B644D7: mov rdx, rax                           
+   0x183B644DA: lea rcx, [rsp + 0x50]                  
+   0x183B644DF: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183B644E4: movups xmm0, xmmword ptr [rsp + 0x50]  
+   0x183B644E9: movaps xmmword ptr [rsp + 0xa0], xmm0  
+   0x183B644F1: movups xmm1, xmmword ptr [rsp + 0x60]  
+   0x183B644F6: movaps xmmword ptr [rsp + 0xb0], xmm1  
+   0x183B644FE: xor r9d, r9d                           
+   0x183B64501: lea r8, [rsp + 0xa0]                   
+   0x183B64509: mov rdx, rbx                           
+   0x183B6450C: xor ecx, ecx                           
+   0x183B6450E: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183B64513: mov rbx, rax                           
+   0x183B64516: mov rcx, qword ptr [rip + 0x2fb25ab]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183B6451D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B64524: jne 0x183b6452b                        
+   0x183B64526: call 0x1805ea590                       
+   0x183B6452B: xor edx, edx                           
+   0x183B6452D: mov rcx, rbx                           
+   0x183B64530: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183B64535: nop                                    
+   0x183B64536: test rsi, rsi                          
+   0x183B64539: je 0x183b64770                         
+   0x183B6453F: movaps xmm0, xmmword ptr [rsp + 0x20]  
+   0x183B64544: movdqa xmmword ptr [rsp + 0x90], xmm0  
+   0x183B6454D: lea r9, [rsp + 0x90]                   
+   0x183B64555: mov r8, rsi                            
+   0x183B64558: call 0x1804de300                       
+   0x183B6455D: mov rbx, rax                           
+   0x183B64560: mov rcx, qword ptr [rip + 0x2face79]   0x186B113E0  ;= TypeInfo:Object
+   0x183B64567: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B6456E: jne 0x183b64575                        
+   0x183B64570: call 0x1805ea590                       
+   0x183B64575: cmp byte ptr [rip + 0x330056c], 0      0x186E64AE8
+   0x183B6457C: jne 0x183b64596                        
+   0x183B6457E: lea rcx, [rip + 0x2face5b]             0x186B113E0  ;= TypeInfo:Object
+   0x183B64585: call 0x18061cc00                       
+   0x183B6458A: lock or dword ptr [rsp], 0             
+   0x183B6458F: mov byte ptr [rip + 0x3300552], 1      0x186E64AE8
+   0x183B64596: mov rcx, qword ptr [rip + 0x2face43]   0x186B113E0  ;= TypeInfo:Object
+   0x183B6459D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B645A4: jne 0x183b645ab                        
+   0x183B645A6: call 0x1805ea590                       
+   0x183B645AB: cmp byte ptr [rip + 0x33004c0], 0      0x186E64A72
+   0x183B645B2: jne 0x183b645cc                        
+   0x183B645B4: lea rcx, [rip + 0x2face25]             0x186B113E0  ;= TypeInfo:Object
+   0x183B645BB: call 0x18061cc00                       
+   0x183B645C0: lock or dword ptr [rsp], 0             
+   0x183B645C5: mov byte ptr [rip + 0x33004a6], 1      0x186E64A72
+   0x183B645CC: test rbx, rbx                          
+   0x183B645CF: je 0x183b64657                         
+   0x183B645D5: mov rcx, qword ptr [rip + 0x2face04]   0x186B113E0  ;= TypeInfo:Object
+   0x183B645DC: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B645E3: jne 0x183b645ea                        
+   0x183B645E5: call 0x1805ea590                       
+   0x183B645EA: cmp qword ptr [rbx + 0x10], 0          
+   0x183B645EF: je 0x183b64657                         
+   0x183B645F1: movaps xmm0, xmmword ptr [rsp + 0x20]  
+   0x183B645F6: movdqa xmmword ptr [rsp + 0x40], xmm0  
+   0x183B645FC: lea rdx, [rsp + 0x40]                  
+   0x183B64601: mov rcx, qword ptr [rip + 0x2f54268]   0x186AB8870  ;= TypeInfo:LocaleIdentifier
+   0x183B64608: call 0x1806016f0                       
+   0x183B6460D: mov rdi, rax                           
+   0x183B64610: xor edx, edx                           
+   0x183B64612: mov rcx, rbx                           
+   0x183B64615: call 0x18479dbd0                       0x18479DBD0  ;= String get_LocaleName()
+   0x183B6461A: xor r9d, r9d                           
+   0x183B6461D: mov r8, rax                            
+   0x183B64620: mov rdx, rdi                           
+   0x183B64623: mov rcx, qword ptr [rip + 0x2f982de]   0x186AFC908  ;= "Locale {0} found: {1} - set successfully"
+   0x183B6462A: call 0x183388a40                       0x183388A40  ;= String Format(String, Object, Object)
+   0x183B6462F: mov rdi, rax                           
+   0x183B64632: mov rcx, qword ptr [rip + 0x2fb248f]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183B64639: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B64640: jne 0x183b64647                        
+   0x183B64642: call 0x1805ea590                       
+   0x183B64647: xor edx, edx                           
+   0x183B64649: mov rcx, rdi                           
+   0x183B6464C: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183B64651: nop                                    
+   0x183B64652: jmp 0x183b646fb                        
+   0x183B64657: movaps xmm0, xmmword ptr [rsp + 0x20]  
+   0x183B6465C: movdqa xmmword ptr [rsp + 0x40], xmm0  
+   0x183B64662: lea rdx, [rsp + 0x40]                  
+   0x183B64667: mov rcx, qword ptr [rip + 0x2f54202]   0x186AB8870  ;= TypeInfo:LocaleIdentifier
+   0x183B6466E: call 0x1806016f0                       
+   0x183B64673: xor r8d, r8d                           
+   0x183B64676: mov rdx, rax                           
+   0x183B64679: mov rcx, qword ptr [rip + 0x2f98218]   0x186AFC898  ;= "Locale {0} not found - will fallback to system language, and then english if that fails."
+   0x183B64680: call 0x1833889f0                       0x1833889F0  ;= String Format(String, Object)
+   0x183B64685: mov rbx, rax                           
+   0x183B64688: mov rcx, qword ptr [rip + 0x2fb2439]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183B6468F: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B64696: jne 0x183b6469d                        
+   0x183B64698: call 0x1805ea590                       
+   0x183B6469D: xor edx, edx                           
+   0x183B6469F: mov rcx, rbx                           
+   0x183B646A2: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183B646A7: xor ebx, ebx                           
+   0x183B646A9: jmp 0x183b646fb                        
+   0x183B646AB: lea rcx, [rip + 0x2f98216]             0x186AFC8C8  ;= "Error building locale - steam provided: {0} which was determined to be a locale - but loading from t..."
+   0x183B646B2: call 0x18061cc00                       
+   0x183B646B7: xor r9d, r9d                           
+   0x183B646BA: mov r8, qword ptr [rsp + 0xe8]         
+   0x183B646C2: mov rdx, qword ptr [rsp + 0x30]        
+   0x183B646C7: mov rcx, rax                           
+   0x183B646CA: call 0x183388a40                       0x183388A40  ;= String Format(String, Object, Object)
+   0x183B646CF: mov rbx, rax                           
+   0x183B646D2: lea rcx, [rip + 0x2fb23ef]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183B646D9: call 0x18061cc00                       
+   0x183B646DE: cmp dword ptr [rax + 0xe0], 0          
+   0x183B646E5: jne 0x183b646ef                        
+   0x183B646E7: mov rcx, rax                           
+   0x183B646EA: call 0x1805ea590                       
+   0x183B646EF: xor edx, edx                           
+   0x183B646F1: mov rcx, rbx                           
+   0x183B646F4: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183B646F9: xor ebx, ebx                           
+   0x183B646FB: mov rax, rbx                           
+   0x183B646FE: jmp 0x183b6475b                        
+   0x183B64700: xor r9d, r9d                           
+   0x183B64703: mov r8, qword ptr [rip + 0x2f98136]    0x186AFC840  ;= "' - will fallback to system language, and then english if that fails."
+   0x183B6470A: mov rdx, rdi                           
+   0x183B6470D: mov rcx, qword ptr [rip + 0x2f9814c]   0x186AFC860  ;= "Could not determine locale from steam language '"
+   0x183B64714: call 0x183388330                       0x183388330  ;= String Concat(String, String, String)
+   0x183B64719: mov rbx, rax                           
+   0x183B6471C: mov rcx, qword ptr [rip + 0x2fb23a5]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183B64723: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B6472A: jne 0x183b64731                        
+   0x183B6472C: call 0x1805ea590                       
+   0x183B64731: mov rcx, rbx                           
+   0x183B64734: jmp 0x183b64752                        
+   0x183B64736: mov rcx, qword ptr [rip + 0x2fb238b]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183B6473D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183B64744: jne 0x183b6474b                        
+   0x183B64746: call 0x1805ea590                       
+   0x183B6474B: mov rcx, qword ptr [rip + 0x2f9812e]   0x186AFC880  ;= "Steam Client is not valid - will fallback to system language, and then english if that fails."
+   0x183B64752: xor edx, edx                           
+   0x183B64754: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183B64759: xor eax, eax                           
+   0x183B6475B: lea r11, [rsp + 0xc0]                  
+   0x183B64763: mov rbx, qword ptr [r11 + 0x10]        
+   0x183B64767: mov rsi, qword ptr [r11 + 0x18]        
+   0x183B6476B: mov rsp, r11                           
+   0x183B6476E: pop rdi                                
+   0x183B6476F: ret                                    
+   0x183B64770: call 0x1805e46f0                       
+   0x183B64775: nop                                    
+   0x183B64776: int3                                   
+   0x183B64777: int3                                   
+   0x183B64778: int3                                   
+   0x183B64779: int3                                   
+   0x183B6477A: int3                                   
+   0x183B6477B: int3                                   
+   0x183B6477C: int3                                   
+   0x183B6477D: int3                                   
+   0x183B6477E: int3                                   
+   0x183B6477F: int3                                   
+==============================================================================================================
+### Color[] ToWatermark(UInt32)   (0x183E91320, taille max 0x1B0)
+   0x183E91320: mov qword ptr [rsp + 0x10], rbx        
+   0x183E91325: mov qword ptr [rsp + 0x18], rbp        
+   0x183E9132A: push rsi                               
+   0x183E9132B: sub rsp, 0x40                          
+   0x183E9132F: cmp byte ptr [rip + 0x2fc8fd7], 0      0x186E5A30D
+   0x183E91336: mov ebp, ecx                           
+   0x183E91338: jne 0x183e91363                        
+   0x183E9133A: lea rcx, [rip + 0x2ca5457]             0x186B36798  ;= TypeInfo:Color[]
+   0x183E91341: call 0x18061cc00                       
+   0x183E91346: lock or dword ptr [rsp], 0             
+   0x183E9134B: lea rcx, [rip + 0x2ca556e]             0x186B368C0  ;= TypeInfo:SteamUtil
+   0x183E91352: call 0x18061cc00                       
+   0x183E91357: lock or dword ptr [rsp], 0             
+   0x183E9135C: mov byte ptr [rip + 0x2fc8faa], 1      0x186E5A30D
+   0x183E91363: mov rcx, qword ptr [rip + 0x2ca542e]   0x186B36798  ;= TypeInfo:Color[]
+   0x183E9136A: mov edx, 8                             
+   0x183E9136F: mov qword ptr [rsp + 0x50], rdi        
+   0x183E91374: movaps xmmword ptr [rsp + 0x30], xmm6  
+   0x183E91379: call 0x180600da0                       
+   0x183E9137E: mov rsi, rax                           
+   0x183E91381: xor ebx, ebx                           
+   0x183E91383: mov eax, ebx                           
+   0x183E91385: test rsi, rsi                          
+   0x183E91388: je 0x183e914be                         
+   0x183E9138E: movss xmm6, dword ptr [rip + 0x26538da] 0x1864E4C70
+   0x183E91396: cmp eax, dword ptr [rsi + 0x18]        
+   0x183E91399: jge 0x183e914a1                        
+   0x183E9139F: mov rcx, qword ptr [rip + 0x2ca551a]   0x186B368C0  ;= TypeInfo:SteamUtil
+   0x183E913A6: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E913AD: jne 0x183e913b4                        
+   0x183E913AF: call 0x1805ea590                       
+   0x183E913B4: cmp byte ptr [rip + 0x2fc8f50], 0      0x186E5A30B
+   0x183E913BB: jne 0x183e913d5                        
+   0x183E913BD: lea rcx, [rip + 0x2ca54fc]             0x186B368C0  ;= TypeInfo:SteamUtil
+   0x183E913C4: call 0x18061cc00                       
+   0x183E913C9: lock or dword ptr [rsp], 0             
+   0x183E913CE: mov byte ptr [rip + 0x2fc8f36], 1      0x186E5A30B
+   0x183E913D5: lea ecx, [rbx*4]                       
+   0x183E913DC: mov edi, ebp                           
+   0x183E913DE: and ecx, 0x1f                          
+   0x183E913E1: shr edi, cl                            
+   0x183E913E3: mov rcx, qword ptr [rip + 0x2ca54d6]   0x186B368C0  ;= TypeInfo:SteamUtil
+   0x183E913EA: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E913F1: jne 0x183e913f8                        
+   0x183E913F3: call 0x1805ea590                       
+   0x183E913F8: mov rax, qword ptr [rip + 0x2ca54c1]   0x186B368C0  ;= TypeInfo:SteamUtil
+   0x183E913FF: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E91406: mov rdx, qword ptr [rcx]               
+   0x183E91409: test rdx, rdx                          
+   0x183E9140C: je 0x183e914be                         
+   0x183E91412: movzx eax, dil                         
+   0x183E91416: and eax, 0xf                           
+   0x183E91419: cmp eax, dword ptr [rdx + 0x18]        
+   0x183E9141C: jae 0x183e914c4                        
+   0x183E91422: mov eax, dword ptr [rdx + rax*4 + 0x20] 
+   0x183E91426: movzx ecx, al                          
+   0x183E91429: movd xmm3, ecx                         
+   0x183E9142D: mov ecx, eax                           
+   0x183E9142F: shr ecx, 8                             
+   0x183E91432: movzx ecx, cl                          
+   0x183E91435: cvtdq2ps xmm3, xmm3                    
+   0x183E91438: movd xmm2, ecx                         
+   0x183E9143C: mov ecx, eax                           
+   0x183E9143E: shr ecx, 0x10                          
+   0x183E91441: movzx ecx, cl                          
+   0x183E91444: shr eax, 0x18                          
+   0x183E91447: cvtdq2ps xmm2, xmm2                    
+   0x183E9144A: movd xmm1, ecx                         
+   0x183E9144E: movd xmm0, eax                         
+   0x183E91452: cvtdq2ps xmm1, xmm1                    
+   0x183E91455: cvtdq2ps xmm0, xmm0                    
+   0x183E91458: divss xmm1, xmm6                       
+   0x183E9145C: divss xmm0, xmm6                       
+   0x183E91460: divss xmm3, xmm6                       
+   0x183E91464: divss xmm2, xmm6                       
+   0x183E91468: movss dword ptr [rsp + 0x28], xmm1     
+   0x183E9146E: movss dword ptr [rsp + 0x2c], xmm0     
+   0x183E91474: movss dword ptr [rsp + 0x20], xmm3     
+   0x183E9147A: movss dword ptr [rsp + 0x24], xmm2     
+   0x183E91480: cmp ebx, dword ptr [rsi + 0x18]        
+   0x183E91483: jae 0x183e914c4                        
+   0x183E91485: movups xmm0, xmmword ptr [rsp + 0x20]  
+   0x183E9148A: movsxd rax, ebx                        
+   0x183E9148D: add rax, 2                             
+   0x183E91491: add rax, rax                           
+   0x183E91494: inc ebx                                
+   0x183E91496: movups xmmword ptr [rsi + rax*8], xmm0 
+   0x183E9149A: mov eax, ebx                           
+   0x183E9149C: jmp 0x183e91396                        
+   0x183E914A1: movaps xmm6, xmmword ptr [rsp + 0x30]  
+   0x183E914A6: mov rax, rsi                           
+   0x183E914A9: mov rdi, qword ptr [rsp + 0x50]        
+   0x183E914AE: mov rbx, qword ptr [rsp + 0x58]        
+   0x183E914B3: mov rbp, qword ptr [rsp + 0x60]        
+   0x183E914B8: add rsp, 0x40                          
+   0x183E914BC: pop rsi                                
+   0x183E914BD: ret                                    
+   0x183E914BE: call 0x1805e46f0                       
+   0x183E914C3: int3                                   
+   0x183E914C4: call 0x1805e4700                       
+   0x183E914C9: int3                                   
+   0x183E914CA: int3                                   
+   0x183E914CB: int3                                   
+   0x183E914CC: int3                                   
+   0x183E914CD: int3                                   
+   0x183E914CE: int3                                   
+   0x183E914CF: int3                                   
+==============================================================================================================
+### Void OnGameRichPresenceJoinRequested(Friend, String)   (0x183E82A30, taille max 0x290)
+   0x183E82A30: mov qword ptr [rsp + 8], rcx           
+   0x183E82A35: push rsi                               
+   0x183E82A36: sub rsp, 0xa0                          
+   0x183E82A3D: cmp byte ptr [rip + 0x2fd785f], 0      0x186E5A2A3
+   0x183E82A44: mov rsi, rdx                           
+   0x183E82A47: jne 0x183e82adc                        
+   0x183E82A4D: lea rcx, [rip + 0x2c6103c]             0x186AE3A90
+   0x183E82A54: call 0x18061cc00                       
+   0x183E82A59: lock or dword ptr [rsp], 0             
+   0x183E82A5E: lea rcx, [rip + 0x2c94063]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183E82A65: call 0x18061cc00                       
+   0x183E82A6A: lock or dword ptr [rsp], 0             
+   0x183E82A6F: lea rcx, [rip + 0x2c74eb2]             0x186AF7928  ;= TypeInfo:ProtocolUtil
+   0x183E82A76: call 0x18061cc00                       
+   0x183E82A7B: lock or dword ptr [rsp], 0             
+   0x183E82A80: lea rcx, [rip + 0x2c60ef9]             0x186AE3980  ;= TypeInfo:SteamGameRichPresenceJoinRequestedSignal
+   0x183E82A87: call 0x18061cc00                       
+   0x183E82A8C: lock or dword ptr [rsp], 0             
+   0x183E82A91: lea rcx, [rip + 0x2c4b060]             0x186ACDAF8  ;= TypeInfo:SteamId
+   0x183E82A98: call 0x18061cc00                       
+   0x183E82A9D: lock or dword ptr [rsp], 0             
+   0x183E82AA2: lea rcx, [rip + 0x2c7922f]             0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183E82AA9: call 0x18061cc00                       
+   0x183E82AAE: lock or dword ptr [rsp], 0             
+   0x183E82AB3: lea rcx, [rip + 0x2cc860e]             0x186B4B0C8  ;= ":"
+   0x183E82ABA: call 0x18061cc00                       
+   0x183E82ABF: lock or dword ptr [rsp], 0             
+   0x183E82AC4: lea rcx, [rip + 0x2c60ebd]             0x186AE3988  ;= "Rich Presence Join Requested From: {0}-{1}"
+   0x183E82ACB: call 0x18061cc00                       
+   0x183E82AD0: lock or dword ptr [rsp], 0             
+   0x183E82AD5: mov byte ptr [rip + 0x2fd77c7], 1      0x186E5A2A3
+   0x183E82ADC: xor eax, eax                           
+   0x183E82ADE: mov qword ptr [rsp + 0xc0], rbx        
+   0x183E82AE6: mov qword ptr [rsp + 0x40], rax        
+   0x183E82AEB: xorps xmm0, xmm0                       
+   0x183E82AEE: movups xmmword ptr [rsp + 0x30], xmm0  
+   0x183E82AF3: test rsi, rsi                          
+   0x183E82AF6: je 0x183e82cb8                         
+   0x183E82AFC: cmp byte ptr [rip + 0x2fd1ae4], al     0x186E545E6
+   0x183E82B02: mov rbx, qword ptr [rip + 0x2cc85bf]   0x186B4B0C8  ;= ":"
+   0x183E82B09: mov qword ptr [rsp + 0xc8], rdi        
+   0x183E82B11: jne 0x183e82b2b                        
+   0x183E82B13: lea rcx, [rip + 0x2caac26]             0x186B2D740  ;= TypeInfo:string
+   0x183E82B1A: call 0x18061cc00                       
+   0x183E82B1F: lock or dword ptr [rsp], 0             
+   0x183E82B24: mov byte ptr [rip + 0x2fd1abb], 1      0x186E545E6
+   0x183E82B2B: test rbx, rbx                          
+   0x183E82B2E: jne 0x183e82b41                        
+   0x183E82B30: mov rax, qword ptr [rip + 0x2caac09]   0x186B2D740  ;= TypeInfo:string
+   0x183E82B37: mov rcx, qword ptr [rax + 0xb8]        
+   0x183E82B3E: mov rbx, qword ptr [rcx]               
+   0x183E82B41: xor eax, eax                           
+   0x183E82B43: mov r9d, 0x7fffffff                    
+   0x183E82B49: mov qword ptr [rsp + 0x28], rax        
+   0x183E82B4E: xor r8d, r8d                           
+   0x183E82B51: mov rdx, rbx                           
+   0x183E82B54: mov dword ptr [rsp + 0x20], eax        
+   0x183E82B58: mov rcx, rsi                           
+   0x183E82B5B: call 0x18338b3f0                       0x18338B3F0  ;= String[] SplitInternal(String, String[], Int32, StringSplitOptions)
+   0x183E82B60: xor edx, edx                           
+   0x183E82B62: lea rcx, [rsp + 0xb0]                  
+   0x183E82B6A: call 0x180a92170                       0x180A92170  ;= String get_Name()
+   0x183E82B6F: mov rcx, qword ptr [rsp + 0xb0]        
+   0x183E82B77: lea rdx, [rsp + 0xb8]                  
+   0x183E82B7F: mov qword ptr [rsp + 0xb8], rcx        
+   0x183E82B87: mov rbx, rax                           
+   0x183E82B8A: mov rcx, qword ptr [rip + 0x2c4af67]   0x186ACDAF8  ;= TypeInfo:SteamId
+   0x183E82B91: call 0x1806016f0                       
+   0x183E82B96: mov rdi, qword ptr [rip + 0x2c60deb]   0x186AE3988  ;= "Rich Presence Join Requested From: {0}-{1}"
+   0x183E82B9D: lea rcx, [rsp + 0x60]                  
+   0x183E82BA2: xorps xmm0, xmm0                       
+   0x183E82BA5: xor r9d, r9d                           
+   0x183E82BA8: mov r8, rax                            
+   0x183E82BAB: mov rdx, rbx                           
+   0x183E82BAE: movups xmmword ptr [rsp + 0x60], xmm0  
+   0x183E82BB3: movups xmmword ptr [rsp + 0x70], xmm0  
+   0x183E82BB8: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183E82BBD: movups xmm0, xmmword ptr [rsp + 0x60]  
+   0x183E82BC2: xor r9d, r9d                           
+   0x183E82BC5: lea r8, [rsp + 0x80]                   
+   0x183E82BCD: movups xmm1, xmmword ptr [rsp + 0x70]  
+   0x183E82BD2: mov rdx, rdi                           
+   0x183E82BD5: xor ecx, ecx                           
+   0x183E82BD7: movaps xmmword ptr [rsp + 0x80], xmm0  
+   0x183E82BDF: movaps xmmword ptr [rsp + 0x90], xmm1  
+   0x183E82BE7: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183E82BEC: mov rcx, qword ptr [rip + 0x2c93ed5]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183E82BF3: mov rbx, rax                           
+   0x183E82BF6: mov rdi, qword ptr [rsp + 0xc8]        
+   0x183E82BFE: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E82C05: jne 0x183e82c0c                        
+   0x183E82C07: call 0x1805ea590                       
+   0x183E82C0C: xor edx, edx                           
+   0x183E82C0E: mov rcx, rbx                           
+   0x183E82C11: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+   0x183E82C16: mov rcx, qword ptr [rip + 0x2c74d0b]   0x186AF7928  ;= TypeInfo:ProtocolUtil
+   0x183E82C1D: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E82C24: jne 0x183e82c2b                        
+   0x183E82C26: call 0x1805ea590                       
+   0x183E82C2B: xor r8d, r8d                           
+   0x183E82C2E: lea rdx, [rsp + 0x30]                  
+   0x183E82C33: mov rcx, rsi                           
+   0x183E82C36: call 0x183dc7070                       0x183DC7070  ;= Boolean TryBuildSteamGameRichPresenceJoinRequestedSignal(String, SteamGameRichPresenceJoinRequestedSignal ByRef)
+   0x183E82C3B: test al, al                            
+   0x183E82C3D: je 0x183e82ca7                         
+   0x183E82C3F: mov rax, qword ptr [rip + 0x2c79092]   0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183E82C46: cmp dword ptr [rax + 0xe0], 0          
+   0x183E82C4D: jne 0x183e82c5e                        
+   0x183E82C4F: mov rcx, rax                           
+   0x183E82C52: call 0x1805ea590                       
+   0x183E82C57: mov rax, qword ptr [rip + 0x2c7907a]   0x186AFBCD8  ;= TypeInfo:SteamInventory
+   0x183E82C5E: mov rax, qword ptr [rax + 0xb8]        
+   0x183E82C65: lea rdx, [rsp + 0x48]                  
+   0x183E82C6A: movups xmm0, xmmword ptr [rsp + 0x30]  
+   0x183E82C6F: mov rcx, qword ptr [rip + 0x2c60d0a]   0x186AE3980  ;= TypeInfo:SteamGameRichPresenceJoinRequestedSignal
+   0x183E82C76: movsd xmm1, qword ptr [rsp + 0x40]     
+   0x183E82C7C: mov rbx, qword ptr [rax + 0x68]        
+   0x183E82C80: movups xmmword ptr [rsp + 0x48], xmm0  
+   0x183E82C85: movsd qword ptr [rsp + 0x58], xmm1     
+   0x183E82C8B: call 0x1806016f0                       
+   0x183E82C90: test rbx, rbx                          
+   0x183E82C93: je 0x183e82cb8                         
+   0x183E82C95: mov r8, qword ptr [rip + 0x2c60df4]    0x186AE3A90
+   0x183E82C9C: mov rdx, rax                           
+   0x183E82C9F: mov rcx, rbx                           
+   0x183E82CA2: call 0x182c3ad40                       
+   0x183E82CA7: mov rbx, qword ptr [rsp + 0xc0]        
+   0x183E82CAF: add rsp, 0xa0                          
+   0x183E82CB6: pop rsi                                
+   0x183E82CB7: ret                                    
+   0x183E82CB8: call 0x1805e46f0                       
+   0x183E82CBD: int3                                   
+   0x183E82CBE: int3                                   
+   0x183E82CBF: int3                                   
+==============================================================================================================
+### Void Initialize()   (0x183E733A0, taille max 0x380)
+   0x183E733A0: mov qword ptr [rsp + 0x10], rbx        
+   0x183E733A5: mov qword ptr [rsp + 8], rcx           
+   0x183E733AA: push rsi                               
+   0x183E733AB: push rdi                               
+   0x183E733AC: push r14                               
+   0x183E733AE: sub rsp, 0x40                          
+   0x183E733B2: mov rsi, rcx                           
+   0x183E733B5: cmp byte ptr [rip + 0x2fe6e74], 0      0x186E5A230
+   0x183E733BC: jne 0x183e73473                        
+   0x183E733C2: lea rcx, [rip + 0x2c9feef]             0x186B132B8  ;= TypeInfo:Action<Friend>
+   0x183E733C9: call 0x18061cc00                       
+   0x183E733CE: lock or dword ptr [rsp], 0             
+   0x183E733D3: lea rcx, [rip + 0x2cae06e]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183E733DA: call 0x18061cc00                       
+   0x183E733DF: lock or dword ptr [rsp], 0             
+   0x183E733E4: lea rcx, [rip + 0x2c70e35]             0x186AE4220  ;= TypeInfo:IEnumerable<Friend>
+   0x183E733EB: call 0x18061cc00                       
+   0x183E733F0: lock or dword ptr [rsp], 0             
+   0x183E733F5: lea rcx, [rip + 0x2c70e34]             0x186AE4230  ;= TypeInfo:IEnumerator<Friend>
+   0x183E733FC: call 0x18061cc00                       
+   0x183E73401: lock or dword ptr [rsp], 0             
+   0x183E73406: lea rcx, [rip + 0x2cae933]             0x186B21D40  ;= TypeInfo:IEnumerator
+   0x183E7340D: call 0x18061cc00                       
+   0x183E73412: lock or dword ptr [rsp], 0             
+   0x183E73417: lea rcx, [rip + 0x2c70e1a]             0x186AE4238
+   0x183E7341E: call 0x18061cc00                       
+   0x183E73423: lock or dword ptr [rsp], 0             
+   0x183E73428: lea rcx, [rip + 0x2ca01d1]             0x186B13600  ;= TypeInfo:SteamClient
+   0x183E7342F: call 0x18061cc00                       
+   0x183E73434: lock or dword ptr [rsp], 0             
+   0x183E73439: lea rcx, [rip + 0x2c70e08]             0x186AE4248
+   0x183E73440: call 0x18061cc00                       
+   0x183E73445: lock or dword ptr [rsp], 0             
+   0x183E7344A: lea rcx, [rip + 0x2c70dff]             0x186AE4250
+   0x183E73451: call 0x18061cc00                       
+   0x183E73456: lock or dword ptr [rsp], 0             
+   0x183E7345B: lea rcx, [rip + 0x2ceaf5e]             0x186B5E3C0  ;= TypeInfo:UncappedSteamFriends
+   0x183E73462: call 0x18061cc00                       
+   0x183E73467: lock or dword ptr [rsp], 0             
+   0x183E7346C: mov byte ptr [rip + 0x2fe6dbd], 1      0x186E5A230
+   0x183E73473: cmp byte ptr [rsi + 0x28], 0           
+   0x183E73477: jne 0x183e736f6                        
+   0x183E7347D: mov rcx, qword ptr [rip + 0x2ca017c]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E73484: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E7348B: jne 0x183e73492                        
+   0x183E7348D: call 0x1805ea590                       
+   0x183E73492: call 0x180a7a870                       
+   0x183E73497: test al, al                            
+   0x183E73499: je 0x183e736f6                         
+   0x183E7349F: mov byte ptr [rsi + 0x28], 1           
+   0x183E734A3: mov rcx, qword ptr [rip + 0x2c9fe0e]   0x186B132B8  ;= TypeInfo:Action<Friend>
+   0x183E734AA: call 0x180601aa0                       
+   0x183E734AF: mov rbx, rax                           
+   0x183E734B2: mov r8, qword ptr [rip + 0x2c70d97]    0x186AE4250
+   0x183E734B9: mov rdx, rsi                           
+   0x183E734BC: mov rcx, rax                           
+   0x183E734BF: call 0x180023790                       
+   0x183E734C4: xor edx, edx                           
+   0x183E734C6: mov rcx, rbx                           
+   0x183E734C9: call 0x180a54530                       0x180A54530  ;= Void add_OnPersonaStateChange(Action`1[Steamworks.Friend])
+   0x183E734CE: mov rcx, qword ptr [rip + 0x2c9fde3]   0x186B132B8  ;= TypeInfo:Action<Friend>
+   0x183E734D5: call 0x180601aa0                       
+   0x183E734DA: mov rbx, rax                           
+   0x183E734DD: mov r8, qword ptr [rip + 0x2c70d64]    0x186AE4248
+   0x183E734E4: mov rdx, rsi                           
+   0x183E734E7: mov rcx, rax                           
+   0x183E734EA: call 0x180023790                       
+   0x183E734EF: xor edx, edx                           
+   0x183E734F1: mov rcx, rbx                           
+   0x183E734F4: call 0x180a554d0                       0x180A554D0  ;= Void add_OnFriendRichPresenceUpdate(Action`1[Steamworks.Friend])
+   0x183E734F9: mov rcx, qword ptr [rip + 0x2ca0100]   0x186B13600  ;= TypeInfo:SteamClient
+   0x183E73500: cmp dword ptr [rcx + 0xe0], 0          
+   0x183E73507: jne 0x183e7350e                        
+   0x183E73509: call 0x1805ea590                       
+   0x183E7350E: xor ecx, ecx                           
+   0x183E73510: call 0x180a52850                       0x180A52850  ;= SteamId get_SteamId()
+   0x183E73515: xor r8d, r8d                           
+   0x183E73518: mov rdx, rax                           
+   0x183E7351B: mov rcx, rsi                           
+   0x183E7351E: call 0x183e73e50                       0x183E73E50  ;= Void AddNewFriend(Friend)
+   0x183E73523: cmp byte ptr [rip + 0x2fd858a], 0      0x186E4BAB4
+   0x183E7352A: jne 0x183e73544                        
+   0x183E7352C: lea rcx, [rip + 0x2c9fd25]             0x186B13258  ;= TypeInfo:_GetFriendsWithFlag_d__34
+   0x183E73533: call 0x18061cc00                       
+   0x183E73538: lock or dword ptr [rsp], 0             
+   0x183E7353D: mov byte ptr [rip + 0x2fd8570], 1      0x186E4BAB4
+   0x183E73544: mov rcx, qword ptr [rip + 0x2c9fd0d]   0x186B13258  ;= TypeInfo:_GetFriendsWithFlag_d__34
+   0x183E7354B: call 0x180601aa0                       
+   0x183E73550: mov rbx, rax                           
+   0x183E73553: mov dword ptr [rax + 0x10], 0xfffffffe 
+   0x183E7355A: xor ecx, ecx                           
+   0x183E7355C: call 0x1835f16b0                       0x1835F16B0  ;= Int32 get_CurrentManagedThreadId()
+   0x183E73561: mov dword ptr [rbx + 0x20], eax        
+   0x183E73564: mov dword ptr [rbx + 0x28], 4          
+   0x183E7356B: xor ecx, ecx                           
+   0x183E7356D: mov r8, rbx                            
+   0x183E73570: mov rdx, qword ptr [rip + 0x2c70ca9]   0x186AE4220  ;= TypeInfo:IEnumerable<Friend>
+   0x183E73577: call 0x180014140                       
+   0x183E7357C: mov qword ptr [rsp + 0x70], rax        
+   0x183E73581: xor r14d, r14d                         
+   0x183E73584: mov qword ptr [rsp + 0x28], r14        
+   0x183E73589: lea rbx, [rsp + 0x70]                  
+   0x183E7358E: mov qword ptr [rsp + 0x30], rbx        
+   0x183E73593: nop dword ptr [rax]                    
+   0x183E73597: nop word ptr [rax + rax]               
+   0x183E735A0: mov r8, qword ptr [rsp + 0x70]         
+   0x183E735A5: test r8, r8                            
+   0x183E735A8: je 0x183e73710                         
+   0x183E735AE: xor ecx, ecx                           
+   0x183E735B0: mov rdx, qword ptr [rip + 0x2cae789]   0x186B21D40  ;= TypeInfo:IEnumerator
+   0x183E735B7: call 0x180014140                       
+   0x183E735BC: test al, al                            
+   0x183E735BE: je 0x183e7365f                         
+   0x183E735C4: mov rdi, qword ptr [rsp + 0x70]        
+   0x183E735C9: test rdi, rdi                          
+   0x183E735CC: je 0x183e7370a                         
+   0x183E735D2: mov r9, qword ptr [rip + 0x2c70c57]    0x186AE4230  ;= TypeInfo:IEnumerator<Friend>
+   0x183E735D9: mov r10, qword ptr [rdi]               
+   0x183E735DC: movzx eax, r14w                        
+   0x183E735E0: movzx edx, word ptr [r10 + 0x12e]      
+   0x183E735E8: cmp r14w, dx                           
+   0x183E735EC: jae 0x183e73614                        
+   0x183E735EE: mov r8, qword ptr [r10 + 0xb0]         
+   0x183E735F5: nop word ptr [rax + rax]               
+   0x183E73600: movzx ecx, ax                          
+   0x183E73603: add rcx, rcx                           
+   0x183E73606: cmp qword ptr [r8 + rcx*8], r9         
+   0x183E7360A: je 0x183e73644                         
+   0x183E7360C: inc ax                                 
+   0x183E7360F: cmp ax, dx                             
+   0x183E73612: jb 0x183e73600                         
+   0x183E73614: xor r8d, r8d                           
+   0x183E73617: mov rdx, r9                            
+   0x183E7361A: mov rcx, rdi                           
+   0x183E7361D: call 0x180657690                       
+   0x183E73622: mov rdx, rax                           
+   0x183E73625: mov rax, qword ptr [rdx]               
+   0x183E73628: mov rdx, qword ptr [rdx + 8]           
+   0x183E7362C: mov rcx, rdi                           
+   0x183E7362F: call rax                               
+   0x183E73631: xor r8d, r8d                           
+   0x183E73634: mov rdx, rax                           
+   0x183E73637: mov rcx, rsi                           
+   0x183E7363A: call 0x183e73e50                       0x183E73E50  ;= Void AddNewFriend(Friend)
+   0x183E7363F: jmp 0x183e735a0                        
+   0x183E73644: movzx ecx, ax                          
+   0x183E73647: add rcx, rcx                           
+   0x183E7364A: movsxd rax, dword ptr [r8 + rcx*8 + 8] 
+   0x183E7364F: shl rax, 4                             
+   0x183E73653: lea rdx, [r10 + 0x138]                 
+   0x183E7365A: add rdx, rax                           
+   0x183E7365D: jmp 0x183e73625                        
+   0x183E7365F: mov r8, qword ptr [rbx]                
+   0x183E73662: test r8, r8                            
+   0x183E73665: je 0x183e73675                         
+   0x183E73667: xor ecx, ecx                           
+   0x183E73669: mov rdx, qword ptr [rip + 0x2caddd8]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183E73670: call 0x180010080                       
+   0x183E73675: jmp 0x183e736a1                        
+   0x183E73677: mov rax, qword ptr [rsp + 0x30]        
+   0x183E7367C: mov r8, qword ptr [rax]                
+   0x183E7367F: test r8, r8                            
+   0x183E73682: je 0x183e73692                         
+   0x183E73684: xor ecx, ecx                           
+   0x183E73686: mov rdx, qword ptr [rip + 0x2caddbb]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183E7368D: call 0x180010080                       
+   0x183E73692: mov rcx, qword ptr [rsp + 0x28]        
+   0x183E73697: test rcx, rcx                          
+   0x183E7369A: jne 0x183e73716                        
+   0x183E7369C: mov rsi, qword ptr [rsp + 0x60]        
+   0x183E736A1: mov rbx, qword ptr [rsi + 0x20]        
+   0x183E736A5: mov rdx, qword ptr [rip + 0x2cead14]   0x186B5E3C0  ;= TypeInfo:UncappedSteamFriends
+   0x183E736AC: cmp dword ptr [rdx + 0xe0], 0          
+   0x183E736B3: jne 0x183e736c4                        
+   0x183E736B5: mov rcx, rdx                           
+   0x183E736B8: call 0x1805ea590                       
+   0x183E736BD: mov rdx, qword ptr [rip + 0x2ceacfc]   0x186B5E3C0  ;= TypeInfo:UncappedSteamFriends
+   0x183E736C4: test rbx, rbx                          
+   0x183E736C7: je 0x183e73704                         
+   0x183E736C9: mov rdx, qword ptr [rdx + 0xb8]        
+   0x183E736D0: mov r8, qword ptr [rip + 0x2c70b61]    0x186AE4238
+   0x183E736D7: mov rdx, qword ptr [rdx]               
+   0x183E736DA: mov rcx, rbx                           
+   0x183E736DD: call 0x181b50240                       
+   0x183E736E2: mov rax, qword ptr [rsi + 0x10]        
+   0x183E736E6: test rax, rax                          
+   0x183E736E9: je 0x183e736f6                         
+   0x183E736EB: mov rdx, qword ptr [rax + 0x28]        
+   0x183E736EF: mov rcx, qword ptr [rax + 0x40]        
+   0x183E736F3: call qword ptr [rax + 0x18]            
+   0x183E736F6: mov rbx, qword ptr [rsp + 0x68]        
+   0x183E736FB: add rsp, 0x40                          
+   0x183E736FF: pop r14                                
+   0x183E73701: pop rdi                                
+   0x183E73702: pop rsi                                
+   0x183E73703: ret                                    
+   0x183E73704: call 0x1805e46f0                       
+   0x183E73709: nop                                    
+   0x183E7370A: call 0x1805e46f0                       
+   0x183E7370F: nop                                    
+   0x183E73710: call 0x1805e46f0                       
+   0x183E73715: nop                                    
+   0x183E73716: call 0x1805e46e0                       
+   0x183E7371B: int3                                   
+   0x183E7371C: int3                                   
+   0x183E7371D: int3                                   
+   0x183E7371E: int3                                   
+   0x183E7371F: int3                                   
