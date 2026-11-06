@@ -215,7 +215,7 @@ SelectDeckUnitVM ──uses──> Deck + StaticGameData + IDeckSelector + IUIOb
 ## 13. Ce qui n'est **pas** dans la stack
 
 - `PlayMainScreen` : hérité, non ouvert.
-- `CockpitScene` : asset présent, scène absente (`b0e7222a…`), jamais chargée.
+- `CockpitScene` : asset présent, scène absente du catalogue Addressables (`b0e7222a…`), jamais chargée ; repli `UIMenuCanvas` (reconstruction [`09`](09_scene_hangar_et_preview_rt.md) §5.9).
 - `IDeckStorage` : stub vide.
 - `RemoteDeckStorage` : classe vide ; la sauvegarde distante passe par `AccountService`.
 - `CosmeticLoadout` (`RGame.Generated`) : protobuf, sans rapport.

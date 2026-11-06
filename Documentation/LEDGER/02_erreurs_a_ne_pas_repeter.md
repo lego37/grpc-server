@@ -154,6 +154,17 @@ domaine ; ici on garde ce qui coûte cher.
 
 ---
 
+## K. Assets, GUID et scènes
+
+| Symptôme | Cause | Correctif |
+|---|---|---|
+| « `_Hologram_Noise` absent de tous les bundles » | on cherchait le **nom de propriété** du matériau, pas le **nom d'asset** | l'asset est `scanline_distorted.png` (GUID `31a687e3…`, catalogue `60dca22f…`, bundle `c072…`) |
+| « scène cockpit absente » = blocage | elle n'est pas dans le catalogue Addressables (seul `RGameMenuScene.unity` y est) | le repli `UIMenuCanvas` est le chemin livré ; reconstruction `deck_unite/09` §5.9 |
+| conclure à l'absence depuis l'export seul | l'export AssetRipper aplatit et peut omettre | vérifier `_catalog_guid_addr.tsv`, `assets_map.json` et les bundles |
+| confondre GUID export et GUID catalogue | deux espaces | toujours préciser lequel |
+
+---
+
 ## I. Règle finale
 
 Si une erreur **non listée** est rencontrée : l'ajouter ici **avant** de

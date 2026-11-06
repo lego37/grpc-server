@@ -367,6 +367,65 @@ TryShowContent()
 | `EnableMenuSceneLighting(bool)` | lumières du menu |
 | `HandleReset` / `Release` | nettoyage |
 
+### 5.9 Cockpit — résolu (scène absente, repli livré)
+
+**Constat** : `MenuSceneManager._cockpitSceneAsset` (`+0x28`) pointe
+`CockpitScene.asset`, dont `SceneAddress.m_AssetGUID = b0e7222a4cba37e4db5597f48c5ec133`.
+Ce GUID n'est **pas** dans le catalogue Addressables : le seul `.unity` du
+catalogue est
+
+```text
+Assets/RGame/Scenes/Maps/RGameMenuScene/RGameMenuScene.unity
+```
+
+(`_catalog_guid_addr.tsv`). Le chargement de la scène cockpit échoue donc,
+`_cockpitScene` reste `null`, `IsCockpitLoaded` (`0x3B6F910`) renvoie faux, et
+`GetWorldUIRoot` (`0x3B6F9E0`) retombe sur `UIMenuCanvas`. **C'est le chemin
+livré** : le menu fonctionne sans cockpit.
+
+**Contrat du cockpit** (pour une reconstruction) :
+
+```csharp
+public class CockpitScene : LifecycleManagedScene,
+    IController<UICameraTargetControlContext>, IInjectMenuDependencies,
+    ICreateHandler, IInitializeHandler, IReleaseHandler
+{
+    [SerializeField] private Camera _camera;                          // +0x40
+    [SerializeField] private Animator _cameraAnimator;               // +0x48
+    [SerializeField] private AudioListenerController _audioListenerController; // +0x50
+    [SerializeField] private CockpitUIConfiguration[] _uiConfigurations;       // +0x58
+
+    public IUIRoot FindRootForCanvasType(CanvasType canvasType);
+    public void SetCameraLeftPosition();
+    public void SetCameraMainPosition();
+    public void SetCameraMovePosition(int movePosition);
+    public void SetCameraRightPosition();
+}
+
+public class CockpitUIConfiguration : IUIRoot
+{
+    private CanvasType <CanvasType>k__BackingField; // +0x10
+    private Transform <Root>k__BackingField;        // +0x18
+}
+```
+
+`CanvasType` (`Uncapped.UI`) : `Popup=0`, `Menu=1`, `Dialog=2`,
+`Notification=3`, `WorldCenter=4`, `WorldLeft=5`, `WorldRight=6`.
+
+**Recette de reconstruction** :
+
+1. créer une scène `Cockpit.unity` avec une caméra, un `Animator` (états
+   `Main`, `Left`, `Right`, `Move n`) et un `AudioListenerController` ;
+2. ajouter un GameObject `CockpitScene` avec un `CockpitUIConfiguration` par
+   racine `World*` : `WorldCenter` (4), `WorldLeft` (5), `WorldRight` (6) ;
+3. renseigner `CockpitScene.SceneAddress.m_AssetGUID` avec le GUID de la scène ;
+4. `MenuSceneManager.TryShowCockpitScene` la charge alors, et
+   `GetWorldUIRoot(canvasType)` résout via `FindRootForCanvasType` au lieu du
+   repli `UIMenuCanvas`.
+
+> Ne pas **dépendre** du cockpit pour le deck : le build retail ne le livre pas.
+> La présente recette sert à l'ajouter si on le souhaite.
+
 ---
 
 ## 6. `UnitPreviewVM`
@@ -526,7 +585,7 @@ rawImage.texture = rt;
 | oublier `_lookAtLabel` | `CalculateViewParams` échoue |
 | utiliser `UseDynamicScale` sans support | RT 1024² dynamique |
 | réutiliser la même RT pour plusieurs previews simultanées | une seule image correcte |
-| compter sur le cockpit | scène absente du build |
+| compter sur le cockpit | scène absente du catalogue Addressables ; repli `UIMenuCanvas` (reconstruction §5.9) |
 
 ---
 

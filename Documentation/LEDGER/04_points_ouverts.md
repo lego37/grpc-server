@@ -49,16 +49,16 @@ les points **non résolus**, avec la raison exacte.
 
 | Sujet | Statut | Pourquoi (preuve) | Ce qui est déjà documenté |
 |---|---|---|---|
-| Ordre des appels backend retail | **BLOCKER** | le backend retail n'est pas dans les artefacts ; le client n'ouvre que `FrontConnection`/`GameConnection` | ordre client → front (observé), ordre FrontEmu (référence), contrats des 11 services |
+| Ordre des appels backend retail | **LIMITE (externe)** | l'ordre **client → front** est observé (`04_contrats_front.md` §9.4, journaux réels) ; l'ordre **front → backend** n'est pas observable (backend retail non livré) | séquence client→front complète, contrats des 11 services, serveur de référence (`services/12`) |
 | GUID Addressables des **prefabs d'unités** | **RÉSOLU (63/64)** | les `UnitDefinition_*.asset` référencent 64 `PrefabAsset` ; **63** sont dans `_catalog_guid_addr.tsv` (ex. Gunbot `4f5624a4…` → `Gunbot`). Seul `UnitDefinition_Hunter` (`1983287f…`) manque (unité coupée, absente du catalogue). | `deck_unite/10` §2, `deck_unite/fonctions/05` |
-| GUID Addressables **VFX / textures spéciales / cockpit** | **BLOCKER (résiduel)** | `_Hologram_Noise` et la scène cockpit `b0e7222a…` sont absents de **tous** les bundles (scan brut) ; quelques GUID VFX ne sont pas résolus | les 3 GUID UI sont caractérisés (RenderTextures runtime + 1 null, `ui_menus/07` §3.2) ; `_Hologram_Noise` → fallback shader |
-| Usage réel debug / A-B | **BLOCKER** | dépend du backend retail (non livré) | champs protobuf documentés, usage client partiel |
+| GUID Addressables **VFX / textures spéciales / cockpit** | **RÉSOLU (sauf 2 swaps VFX)** | `_Hologram_Noise` = `scanline_distorted.png` (GUID export `31a687e3...`, catalogue `60dca22f...`, bundle `c072a1a9...`) ; la scène cockpit `b0e7222a...` est absente du catalogue → repli `UIMenuCanvas`. Restent 2 GUID de swaps hologramme (`39af84c3...`/`84234e9d...`) absents du catalogue | `ui_menus/shaders/03_sg_ui_hologram.md` §3.1, `deck_unite/09` §5.9 |
+| Usage réel debug / A-B | **RÉSOLU (mécanisme)** | champs (`feature_flags`, `server_flags`, `a_better_choice_experiments`), requêtes (`ABetterChoiceGetUserExperiments`, `GetAccountFeatureFlags`) et consommation client documentés ; seules les **valeurs** viennent du backend | `reseau_et_steam/services/06` §4.4, `rgame_generated/02_front.md` §6 |
 
-> Les points `BLOCKER` restants sont des **contraintes externes** : les artefacts
-> nécessaires n'existent pas dans le build livré (backend, textures VFX
-> spécifiques, scène cockpit). Les prefabs d'unités, eux, sont **résolus** à
-> 63/64. Les approches alternatives (extraction des bundles, émulation du front,
-> lecture des `.proto`) ont été tentées et sont documentées dans les fiches de
+> Il reste une seule **contrainte externe** : le backend retail (l'ordre
+> front → backend n'est pas observable) et le ticket Valve réel. `_Hologram_Noise`,
+> la scène cockpit et le mécanisme A/B sont **résolus** ; les prefabs d'unités
+> sont résolus à 63/64. Les approches alternatives (extraction des bundles,
+> émulation du front, lecture des `.proto`) sont documentées dans les fiches de
 > domaine.
 
 ---
@@ -79,10 +79,8 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
    lit pas. `MapMeta` n'a aucun champ hauteur ; `MapMeta.LoadMapData`
    (`0x3DBF660`) génère `_cellData` depuis `PathfindTexture`, et `SystemHeight`
    reçoit sa hauteur d'un composant runtime (`0xBBFF0DB`) ;
-7. texture `_Hologram_Noise` (`UIHologram`) : absente de **tous** les bundles
-   (scan brut des deux builds), voir `ui_menus/shaders/12` ;
-8. scène cockpit (`b0e7222a…`) : GUID absent du catalogue, de l'export et de
-   **tous** les bundles (scan brut des deux builds) ; repli `UIMenuCanvas` ;
+7. ~~texture `_Hologram_Noise` (`UIHologram`) : absente de tous les bundles~~ **résolu le 2026-11-06** : c'est `scanline_distorted.png` (GUID export `31a687e3...`, catalogue `60dca22f...`, bundle `c072a1a9...`) ; voir `ui_menus/shaders/03_sg_ui_hologram.md` §3.1 ;
+8. ~~scène cockpit (`b0e7222a...`) : GUID absent du catalogue~~ **résolu le 2026-11-06** : le GUID n'est pas dans le catalogue Addressables (seul `RGameMenuScene.unity` y est) ; le repli `UIMenuCanvas` est le chemin livré, reconstruction documentée dans `deck_unite/09` §5.9 ;
 9. `PlayMainScreen` : asset hérité, aucun chargement runtime observé.
 10. dialogues retail **spécialisés** : les interactions ouvrent
    `Common_SimpleDialog` (ou le dialogue de caisse quand le prefab suffit). Les

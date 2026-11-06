@@ -119,6 +119,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   client.
 - Scan brut de **tous** les bundles (build `default` + build de travail) :
   `_Hologram_Noise` et la scène cockpit `b0e7222a…` **absents partout**.
+  > **Correction (2026-11-06)** : le scan cherchait le nom de propriété `_Hologram_Noise` ; l'asset est `scanline_distorted.png` (bundle `c072…`, GUID catalogue `60dca22f…`). La scène cockpit reste absente du catalogue, mais le repli `UIMenuCanvas` est le chemin livré.
 - Les 3 GUID UI non résolus sont des **RenderTextures runtime** / matériau VFX
   (`m_TargetTexture`, `Confetti_VFG`), + 1 référence built-in nulle.
 - `process_front` : table des **30 branches** (entrée → réponses) documentée.
@@ -432,6 +433,32 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `purchase_levels`, test).
 - Vérification : **31 tests OK** ; **1 896 liens, 0 cassé** ; 165 fichiers,
   0 fence impaire.
+
+---
+
+## 2026-11-06 — Deck : résolution des 3 contraintes (session 15)
+- `_Hologram_Noise` **résolu** : ce n'est pas un asset absent, c'est
+  `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`,
+  `Assets/RGame/Content/Basic/Textures/scanline_distorted.png`, bundle
+  `c072a1a956f8f9f33c43dc30422eafb5`). L'ancien scan cherchait le **nom de
+  propriété** `_Hologram_Noise` au lieu du **nom d'asset**. Importeur : 2D,
+  mips, sRGB, Repeat, bilinéaire, 2048.
+- Scène cockpit **résolue (négatif + recette)** : le GUID `b0e7222a…` n'est
+  pas dans le catalogue Addressables (seul `RGameMenuScene.unity` y est). Le
+  chargement échoue, `IsCockpitLoaded` est faux et `GetWorldUIRoot` retombe sur
+  `UIMenuCanvas` — c'est le chemin livré. Contrat `CockpitScene` /
+  `CockpitUIConfiguration` + `CanvasType` et recette de reconstruction dans
+  `deck_unite/09` §5.9.
+- Ordre backend **résolu côté client** : séquence `steam_login_request` →
+  `save_selected_deck_request` → `save_cosmetic_loadout_request` →
+  `bi_client_telemetry_notification` → `get_game_versions` → … extraite des
+  journaux réels, ajoutée à `reseau_et_steam/04` §9.4. L'ordre front→backend
+  reste une reconstruction (backend non livré).
+- Debug/A-B **résolu (mécanisme)** : champs, requêtes et consommation client
+  documentés ; seules les valeurs viennent du backend.
+- Fiches corrigées : `deck_unite/00`, `01`, `09`, `13`, `README`,
+  `ui_menus/shaders/03`, `09`, `10`, `12`, `HDRP/09`, `reseau_et_steam/04`,
+  LEDGER.
 
 ---
 

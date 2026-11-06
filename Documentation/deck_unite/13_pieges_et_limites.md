@@ -114,10 +114,10 @@
 | 3 | ~~les valeurs de `GlobalConfig.DeckConfiguration` ne sont pas extraites slot par slot~~ **résolu** : `_deck` lu dans l'asset (identique 2022/2026) = 2 Core, Foundry, Starforge, AdvancedFoundry, AdvancedStarforge, 2 wildcards | — | voir [03](03_modele_de_donnees.md) §2.2 |
 | 4 | ~~`UnitPreviewInstance.RenderContextId` au-delà de `GetInstanceID()`~~ **résolu** : c'est `context.GetInstanceID()`, clé d'identité du demandeur | — | voir [09](09_scene_hangar_et_preview_rt.md) §5.2.1 |
 | 5 | ~~la formule exacte de `CalculateViewParams` (FOV) n'est pas entièrement décodée~~ **résolue** (`2·asin(\|extents\|/\|cameraPos−lookAt\|)·180/π`, offsets `_3dUIFOVOffset` + `InGamePreviewFOVOffset` unité + cosmétique) | — | voir [09](09_scene_hangar_et_preview_rt.md) §2.2.1 |
-| 6 | `_cockpitSceneAsset` pointe une scène absente | `World*` | repli `UIMenuCanvas` |
+| 6 | ~~`_cockpitSceneAsset` pointe une scène absente~~ **résolu** : la scène n'est **pas** dans le catalogue Addressables (seul `RGameMenuScene.unity` y est) ; le repli `UIMenuCanvas` est le chemin livré ; reconstruction possible (voir [09](09_scene_hangar_et_preview_rt.md) §5.9) | — | repli `UIMenuCanvas` |
 | 7 | `PlayMainScreen` hérité | aucun | ne pas l'utiliser |
 | 8 | le format exact des `UIEventConfigList` dépend du prefab | audio/événements | les relire |
-| 9 | certaines propriétés de matériaux hologramme sont des GUID sans nom | rendu | retrouver les matériaux |
+| 9 | ~~certaines propriétés de matériaux hologramme sont des GUID sans nom~~ **résolu** : `_Hologram_Noise` = `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`, `Assets/RGame/Content/Basic/Textures/scanline_distorted.png`, bundle `c072a1a9…`) ; `Hologram_Subtle.mat` = `25c1b9cf…`. Restent 2 GUID de swaps (`39af84c3…`/`84234e9d…`) absents du catalogue | — | voir [`../ui_menus/shaders/03_sg_ui_hologram.md`](../ui_menus/shaders/03_sg_ui_hologram.md) §3.1 |
 | 10 | le rendu exact des sous-meshes dépend des `UnitStateEvent` | VFX | charger via `LoadUnitAsset` |
 
 ---

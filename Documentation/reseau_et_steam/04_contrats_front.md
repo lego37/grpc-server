@@ -619,6 +619,44 @@ def on_front_message(msg, ctx):
 | pas de crash cosmétique | pas d'erreur `CosmeticItemTable` |
 | pas de reprise fantôme | pas de dialogue « reprendre la partie » |
 
+### 9.4 Ordre observé (journaux réels)
+
+Séquence **client → front** relevée sur des sessions réelles
+(`serveur/frontemu/front_emu.log`, `demarrage/preuves/2026-10-28` et
+`2026-10-29`) :
+
+```text
+1.  steam_login_request
+2.  save_selected_deck_request
+3.  save_cosmetic_loadout_request
+4.  bi_client_telemetry_notification
+5.  get_game_versions
+6.  bi_client_telemetry_notification
+    -- (optionnel selon le mode) --
+    check_client_version
+    get_environments_request
+    create_game_request
+    update_in_game_status_notification
+    create_lobby_request
+    update_lobby_state_request
+    join_matchmaking_queue / leave_matchmaking_queue
+    clear_last_game_conn_info_request
+    sent_rich_presence_join_request_notification
+    save_deck_request
+```
+
+Réponses observées côté serveur (FrontEmu) : `login_response`,
+`version_response`, `debug_info_update`, `get_game_versions_response`,
+`lobby_state_notification`, `create_game_response`,
+`lobby_closed_notification`.
+
+**Niveau de preuve** : la séquence **client → front** est authentique (messages
+du client enregistrés par le serveur). L'ordre **front → backend** (calls
+internes aux 11 services) n'est pas observable : le backend retail n'est pas
+livré. Il est documenté comme **reconstruction** dans
+[`services/12_serveur_de_reference.md`](services/12_serveur_de_reference.md) et
+[`services/`](services/README.md) ; les contrats sont complets.
+
 ---
 
 ## 10. Pièges et limites

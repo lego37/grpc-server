@@ -124,10 +124,12 @@ UnitPreviewVM.PreviewUnit(unitType)
 - `Unit3DRenderer.RenderUnit` applique `Render3DUnitConfig` (layer, rendering layer mask, label, swaps, hide labels) ;
 - le **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`) et la **formule FOV** de `UnitPreviewScene.CalculateViewParams` (voir plus bas).
 
-**Ouvert / inféré** : **aucun point de documentation**. Tout le périmètre du deck
-est décrit ; les seules limites restantes sont des **assets absents du build**
-(cockpit `b0e7222a...`, `_Hologram_Noise`) ou des **mesures externes** (ticket
-Steam, backend retail), documentées dans
+**Ouvert / inféré** : **aucun point de documentation**. Les anciennes limites
+sont résolues : `_Hologram_Noise` = `scanline_distorted.png` (présent dans le
+bundle `c072…`) ; la scène cockpit n'est **pas** dans le catalogue Addressables,
+donc le repli `UIMenuCanvas` est le chemin livré (reconstruction documentée
+en [09](09_scene_hangar_et_preview_rt.md) §5.9). Il reste des **mesures
+externes** (ticket Steam réel), documentées dans
 [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md) §2–3.
 
 **Résolu depuis la première rédaction** :

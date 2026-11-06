@@ -336,7 +336,7 @@ rgb.rgb *= 1.0 + exp(_Emission - 3.0);
 return float4(rgb.rgb * rgb.a, rgb.a);
 ```
 
-Le bruit est **world-space** ; utiliser l'UV du `Graphic` casse l'effet. `_Hologram_Noise` est absente de **tous** les bundles (scan brut des deux builds) : utiliser un bruit 2D tilable, et vérifier le rendu avec les valeurs de [09 § 3.2](09_materiaux_et_valeurs.md#32-sg_uihologram--uihologrammat).
+Le bruit est **world-space** ; utiliser l'UV du `Graphic` casse l'effet. `_Hologram_Noise` = `scanline_distorted.png` (bundle `c072a1a9…`, voir [03 §3.1](03_sg_ui_hologram.md)).
 
 ### 4.6 `SG_UI_Portrait`
 

@@ -129,7 +129,7 @@ Voir [03](03_sg_ui_hologram.md). Valeurs :
 | `_ZWrite` / `_ZTestTransparent` | `0` / `4` |
 | `render_queue` | `3000` |
 
-`_Hologram_Noise` est une dépendance externe (`path_id 3391648567594732240`, `file_id 4`) absente de **tous** les bundles (scan brut des deux builds) ; son nom d'asset est inconnu. En reconstruction, utiliser un bruit 2D tilable ; le matériau ne sérialise pas la texture.
+`_Hologram_Noise` = `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`, bundle `c072a1a9…`) ; voir [`03_sg_ui_hologram.md`](03_sg_ui_hologram.md) §3.1. Le matériau ne sérialise que le GUID.
 
 Référencé **317 fois dans 36 prefabs**.
 

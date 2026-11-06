@@ -95,9 +95,38 @@ L'émission n'est **pas** un simple `× _Emission` : c'est une exponentielle dé
 | `_HologramNoisePanner` | `(0, 0.02, 0, 0)` | défilement vertical lent |
 | `_NoiseStrength` | `0.37` | bruit modéré |
 | `_MainTex` | non assignée | blanc par défaut |
-| `_Hologram_Noise` | texture externe (`path_id 3391648567594732240`, `file_id 4`) | absente de **tous** les bundles (scan brut des deux builds, 2026-11-05) |
+| `_Hologram_Noise` | `scanline_distorted.png` | **résolu** (voir §3.1) |
 
-La texture `_Hologram_Noise` est une dépendance externe : elle n'est ni dans `c072…`, ni dans `2fa2…`, ni dans `393d…`. Son nom d'asset est inconnu ; le shader n'utilise que son canal RGBA comme multiplicateur. Un **scan brut de tous les bundles** (`StreamingAssets/aa`, build `default` et build de travail) ne trouve **aucune occurrence** du nom ni du `path_id`.
+La texture `_Hologram_Noise` est une dépendance externe : sa résolution est donnée en §3.1.
+
+### 3.1 `_Hologram_Noise` = `scanline_distorted.png` — résolu
+
+Le matériau référence l'asset GUID `31a687e3be1413e47a5488f173651893`
+(`path_id 3391648567594732240`, `file_id 4`). Cet asset est **présent** :
+
+| Élément | Valeur |
+|---|---|
+| Nom | `scanline_distorted.png` |
+| GUID export (AssetRipper) | `31a687e3be1413e47a5488f173651893` |
+| GUID catalogue (Addressables) | `60dca22f7df858242b36f138e37f82ac` |
+| Adresse | `Assets/RGame/Content/Basic/Textures/scanline_distorted.png` |
+| Bundle | `c072a1a956f8f9f33c43dc30422eafb5.bundle` |
+| Fichiers | `ripped_2022_3_40f1` et `ripped_2026_2_0_0` (142 305 o) |
+
+Importeur (identique 2022/2026) : `textureType 0` (Default), `textureShape 1`
+(2D), mips activés, `sRGB 1`, `wrapU/V/W 0` (**Repeat**), `filterMode 1`
+(bilinéaire), `aniso 1`, `maxTextureSize 2048`, `textureFormat 10`,
+`alphaIsTransparency 1`, `spriteMode 1`.
+
+> **Correction** : les fiches précédentes indiquaient « absente de tous les
+> bundles ». C'était faux : le nom n'apparaît pas dans les métadonnées du
+> matériau (seul le GUID y est), mais l'asset est bien dans `c072...` sous son
+> adresse. Le scan brut précédent cherchait le **nom de propriété**
+> `_Hologram_Noise` au lieu du **nom d'asset** `scanline_distorted.png`.
+
+Preuve : `serveur/analysis/_catalog_guid_addr.tsv` (ligne `60dca22f…`),
+`assets_map.json` (`scanline_distorted.png -> c072a1a9…bundle`),
+`scanline_distorted.png.meta` (GUID `31a687e3…`, importeur).
 
 ---
 

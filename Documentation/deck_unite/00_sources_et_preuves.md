@@ -93,7 +93,8 @@ Le dépôt contient des travaux antérieurs. Ils sont **incomplets** et parfois 
 |---|---|---|
 | « loadout » est un écran | l'écran s'appelle `EditDeckScreen` ; `CosmeticLoadout` est un message protobuf sans rapport | S2 + S1 |
 | `PlayMainScreen` est l'écran play | id `15`, aucun lien entrant, probablement hérité | `_ui_showuiobject_refs.py` |
-| le cockpit se charge | `CockpitScene.asset` pointe une scène absente (`b0e7222a…`) | S2 + catalogue |
+| le cockpit se charge | `CockpitScene.asset` pointe une scène absente (`b0e7222a…`) ; seul `RGameMenuScene.unity` est dans le catalogue Addressables | S2 + catalogue S3 |
+| `_Hologram_Noise` est introuvable | c'est `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`, bundle `c072…`) | S2 + catalogue S3 |
 | les unités 3D sont rendues par la caméra principale | elles sont sur le layer 5, rendues par la `UI Camera` (mask 32) | S2 `RGameManagers.unity` |
 | `UnitPreviewRT` est introuvable | présent dans `8779b5…bundle`, 1024², format 52, AA 4 | S3 |
 | le deck est un `ScriptableObject` | c'est une classe sérialisée en JSON dans le TOML | S1 + S5 |

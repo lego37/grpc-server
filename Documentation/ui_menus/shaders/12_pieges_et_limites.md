@@ -147,7 +147,7 @@ Voir [`../09_echecs_et_pieges.md`](../09_echecs_et_pieges.md) §3.
 
 - L'UV de bruit est `_HologramNoiseUV.zw + time * _HologramNoisePanner.xy + world.xz * _HologramNoiseUV.xy`.
 - La sortie est **prémultipliée** ; le blend `1/1` du matériau n'est pas un blend UI standard.
-- `_Hologram_Noise` n'est présent dans **aucun** bundle (scan brut des deux builds) : la texture est introuvable (voir §8).
+- `_Hologram_Noise` = `scanline_distorted.png` (bundle `c072a1a9…`) ; voir [03 §3.1](03_sg_ui_hologram.md).
 
 ### 4.3 `SG_UI_Portrait` (fiche 04)
 
@@ -275,7 +275,7 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 |---:|---|---|---|---|
 | 1 | Le code source réel des shaders du jeu est absent (`DummyShaderTextExporter`) | pas de source HLSL officielle | reconstruction depuis `m_ParsedForm`, matériaux, DXBC, blobs | désassembler d'autres variantes ou retrouver un build non strippé |
 | 2 | `m_CommonParameters` manque pour les passes HDRP de `SG_UiBlur` / `SG_UiMinimap` | association nom ↔ offset **inférée** | noms lus dans les instructions et l'ordre du graphe | parameter blob HDRP complet |
-| 3 | La texture `_Hologram_Noise` de `UIHologram` (`path_id 3391648567594732240`, `file_id 4`) est absente de **tous** les bundles (scan brut des deux builds) | bruit non reproductible à l'identique | bruit procédural de même fréquence | retrouver l'asset ou son nom |
+| 3 | ~~La texture `_Hologram_Noise` ... absente de tous les bundles~~ **résolu le 2026-11-06** : `scanline_distorted.png`, bundle `c072a1a9…` | — | — | voir [03 §3.1](03_sg_ui_hologram.md) |
 | 4 | Le GUID de la RenderTexture `MinimapFogOfWar` (`23ac192175d0f694f99e50906ca3d24e`) n'est référencé par aucun asset sérialisé | assignation par code (confirmé) ; l'asset existe dans les bundles | recréer la RT (256×256, `MipMap: 1`, `sRGB: 0`, bilinéaire, clamp) et l'assigner | dump runtime de `FogOfWarManager` |
 | 5 | `_SINEGLOWMASKTOGGLE_ON` compile un pixel identique à la base (`cea958d3`) | effet du masque inexpliqué | traiter le matériau comme additif simple | autre variante ou documentation Sprite Shaders Ultimate |
 | 6 | Les en-têtes `.asm` n'annotent pas `_ClipRect` implicite (64 / 416) | offset à vérifier à la main | lire l'instruction `cb0[4]` / `cb0[26]` | étendre `_ui_shader_disasm.py` |
