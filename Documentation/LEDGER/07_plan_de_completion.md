@@ -110,6 +110,8 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | W8 | Recettes / pièges / vérifications | **COMPLETED** | [`09`](../warpath/09_recettes.md), [`10`](../warpath/10_pieges_et_limites.md), [`11`](../warpath/11_verifications.md) |
 | W9 | Comportement par méthode | **COMPLETED** | [`../warpath/fonctions/README.md`](../warpath/fonctions/README.md) (5 fiches) |
 | W10 | Implémentation de référence | **COMPLETED** | [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md) |
+| W11 | `BattlePassRuntime.Init` résolu (VA + IL) | **COMPLETED** | [`../warpath/00_sources_et_preuves.md`](../warpath/00_sources_et_preuves.md) §2.3 |
+| W12 | `UpgradeBattlePassLevel` résolu (négatif : aucune transaction) | **COMPLETED** | [`../warpath/06_premium_et_achat_de_niveaux.md`](../warpath/06_premium_et_achat_de_niveaux.md) §3.5–3.6 |
 
 ---
 

@@ -94,11 +94,11 @@ Preuve : localisations `Battlepass`, `BattlepassFeature` (`serveur/analysis/_loc
 
 ## 8. Limites de preuve
 
-| Sujet | Limite | Contournement |
+| Sujet | Statut | Détail |
 |---|---|---|
-| `BattlePassRuntime.Init` | RVA aliasé (`845f80` = `DecalSystem.set_Handle`) | la vraie init est inlinée dans `SeasonRuntime.Init` `0x183E26BE0` |
-| `UpgradeBattlePassLevel` | corps non récupérable de façon fiable (alias/inlining) | prix, solde et primitive `CraftItems` prouvés ; recette §4 de [06](06_premium_et_achat_de_niveaux.md) |
-| valeurs numériques (seuils, ids) | dépendent des assets de la saison | lire `ProgressionDefinition._items` |
+| `BattlePassRuntime.Init` | **résolu** | VA `0x180845F80` ; IL = `this[0x78] = accountService` ; adresse partagée par *identical code folding* (nom affiché ambigu, corps prouvé) |
+| `UpgradeBattlePassLevel` | **résolu (négatif)** | IL + natif : validation d'index seulement, aucune transaction ; fonctionnalité inachevée dans le build 37822 |
+| valeurs numériques (seuils, ids) | dépendent des assets | lire `ProgressionDefinition._items` |
 | `MockSeasonChestData` | données de test | ne pas confondre avec le serveur |
 | noms de localisation | dépendent de la locale | utiliser `_loc_all.json` |
 
@@ -111,7 +111,7 @@ imposent de lire les assets pour les valeurs.
 
 | Erreur | Réalité |
 |---|---|
-| faire confiance à `names_index.tsv` | RVAs parfois faux |
+| faire confiance à `names_index.tsv` | noms parfois faux ou ambigus (code fusionné) |
 | citer une VA sans vérifier | `il2cpp_disasm.py <VA>` doit afficher le bon nom |
 | confondre export AssetRipper et catalogue Addressables | deux sources de GUID |
 | oublier `0x180000000` | VA = base + RVA |

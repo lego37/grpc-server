@@ -152,9 +152,10 @@ par `ProgressionVM.UpdateCurrentSelectedItem`.
 
 ### Piège
 
-`UpgradeBattlePassLevel` est le point où la monnaie est consommée ; son corps
-exact n'est pas récupérable de façon fiable (alias/inlining). Voir
-[../06_premium_et_achat_de_niveaux.md](../06_premium_et_achat_de_niveaux.md) §3.4.
+`UpgradeBattlePassLevel` **ne consomme pas** la monnaie : son corps (IL + natif)
+ne fait que valider `CurrentLevel + _purchaseLevelCount` contre
+`_rewardItems.Count`. Le build retail 37822 est donc incomplet sur ce point.
+Voir [../06_premium_et_achat_de_niveaux.md](../06_premium_et_achat_de_niveaux.md) §3.5–3.6.
 
 ---
 

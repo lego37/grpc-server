@@ -36,17 +36,46 @@ Tous dans `E:\Battle Aces (Beta)\work\serveur\analysis\`.
 
 ### 2.2 Alias des RVAs
 
-`names_index.tsv` contient des entrées avec des RVAs **faux**. Exemple :
-`BattlePassRuntime.Init` RVA `845f80` pointe en réalité
-`DecalSystem.set_Handle`. **Toujours** vérifier que
-`il2cpp_disasm.py <VA>` affiche le bon nom avant de citer une adresse.
+`names_index.tsv` peut associer **une même adresse à plusieurs noms**. Ce n'est
+pas toujours un RVA faux : le linker peut **fusionner** des méthodes dont le
+code machine est identique (*identical code folding*). Exemple :
+`BattlePassRuntime.Init` RVA `845f80` → VA `0x180845F80`, que
+`il2cpp_disasm.py` affiche comme `DecalSystem.set_Handle` parce que des dizaines
+de setters de référence partagent le même corps. **Vérifier** avec
+`il2cpp.json` (`addressMap.methodDefinitions`) et avec l'IL
+(`asm_tool dump`).
 
-### 2.3 Adresse de `BattlePassRuntime.Init`
+### 2.3 `BattlePassRuntime.Init` — VA `0x180845F80`
 
-La vraie initialisation est **inlinée** dans `SeasonRuntime.Init`
-(`0x183E26BE0`) : elle écrit `_accountService` (offset `+0x78`) dans
-`_battlePass`. Il n'y a pas de VA distinct fiable à citer pour
-`BattlePassRuntime.Init`.
+**Résolu.** L'adresse est `0x180845F80` (RVA `0x845F80`). Le corps machine est :
+
+```text
+lea r8, [rcx + 0x78]        ; this + 0x78 = _accountService
+mov [r8], rdx               ; _accountService = accountService
+(write barrier GC)
+ret
+```
+
+L'IL le confirme (`asm_tool dump RGame.dll Uncapped.BattlePassRuntime Init`,
+sortie conservée dans `serveur/analysis/_il_battlepass_init.txt`) :
+
+```text
+ldarg.0
+ldc.i4 120                  ; 0x78
+add
+stloc V_0
+ldarg accountService
+stloc V_0
+ret
+```
+
+`SeasonRuntime.Init` (`0x183E26BE0`) **inline** exactement la même écriture
+(`_battlePass._accountService = accountService`).
+
+Le nom affiché par `il2cpp_disasm.py` est ambigu car `0x180845F80` est partagé
+par de nombreux setters (`DecalSystem.set_Handle`, `RGameSingleton.set_MinimapManager`,
+`CommonPb.ProfileData.set_SessionEnd`, etc.) — même corps, adresse unique. La
+preuve du comportement vient de l'IL, pas du nom affiché.
 
 ---
 
@@ -58,6 +87,9 @@ La vraie initialisation est **inlinée** dans `SeasonRuntime.Init`
 | `BattlePassDefinition` (3 champs) | `BattlePassDefinition.cs` | S1 |
 | proto `BattlePassConfig` (3 champs) | `CommonPb/BattlePassConfig.cs` | S2 |
 | `BattlePassRuntime : ProgressionRuntime` | `BattlePassRuntime.cs` | S1 |
+| `BattlePassRuntime.Init` = `_accountService = arg` (`+0x78`) | IL `asm_tool dump` + `0x180845F80` | S1/S3 |
+| `UpgradeBattlePassLevel` = validation d'index, **aucune transaction** | IL + `0x183C9A850` | S1/S3 |
+| prix des niveaux = `count × PricePerLevel` | IL `UpdateTotalLevelPurchasePrice` `0x183C9A480` | S1/S3 |
 | `IsSubscribed` → `SteamInventory.IsOwned` | `0x183E259C0` | S3 |
 | `SubscriptionPrice` = `ExchangeCost.CostAmount` | `0x183E25A20` | S3 |
 | niveau par seuils cumulés | `UpdateProgressionLevel` `0x183D2F510` | S3 |

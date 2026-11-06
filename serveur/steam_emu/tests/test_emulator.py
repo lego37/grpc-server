@@ -36,8 +36,10 @@ from steam_emu.data import (  # noqa: E402
 from steam_emu.inventory import InventoryEngine  # noqa: E402
 from steam_emu.model import (  # noqa: E402
     CraftItemStatus,
+    EntitlementExchangeCost,
     RewardState,
     StateUpdateSource,
+    SteamDigitalCurrencyType,
 )
 from steam_emu.server import EmulatorState, serve  # noqa: E402
 from steam_emu.steam_api import (  # noqa: E402
@@ -198,6 +200,19 @@ class TestPremiumAndLevels(unittest.TestCase):
         bp = profile.season.battlepass
         profile.inventory.remove(HARD, profile.inventory.get_total_item_count(HARD))
         self.assertFalse(bp.has_enough_currency(2))
+
+    def test_level_purchase_currency_uses_exchange_cost(self):
+        # Prouvé retail : le solde est contrôlé sur
+        # EntitlementExchangeCost.EntitlementKey, pas LevelPurchaseCurrencyType.
+        profile = build_profile()
+        bp = profile.season.battlepass
+        bp.entitlement_exchange_cost = EntitlementExchangeCost(
+            SteamDigitalCurrencyType.UncappedSoftCurrency, SOFT, 500
+        )
+        self.assertEqual(bp.level_purchase_currency(), SOFT)
+        self.assertFalse(bp.has_enough_currency(1))   # solde soft = 0
+        profile.inventory.add(SOFT, 1000)
+        self.assertTrue(bp.has_enough_currency(1))
 
 
 class TestSteamApi(unittest.TestCase):

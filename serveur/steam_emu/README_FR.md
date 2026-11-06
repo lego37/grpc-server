@@ -52,7 +52,7 @@ serveur/steam_emu/
 │  ├─ steam_api.py               # client, user, remote storage, amis, watermark
 │  └─ server.py                  # serveur HTTP (Web API + /emu)
 └─ tests/
-   └─ test_emulator.py           # 30 tests
+   └─ test_emulator.py           # 31 tests
 ```
 
 ---
@@ -120,9 +120,15 @@ bp.maximum_level
 bp.is_subscribed()
 bp.subscription_price()
 bp.total_level_purchase_price(count)
-bp.has_enough_currency(count)
-bp.purchase_levels(count)
+bp.has_enough_currency(count)       # utilise EntitlementExchangeCost.EntitlementKey
+bp.purchase_levels(count)           # reconstruction du maillon absent du retail
 ```
+
+> **Écart retail assumé** : dans le build 37822, `UpgradeBattlePassLevel` ne
+> fait que valider des index ; aucun `CraftItems` n'est appelé et aucun niveau
+> n'est accordé. `purchase_levels` est donc une **reconstruction** du maillon
+> manquant, documentée dans
+> [`../../Documentation/warpath/06_premium_et_achat_de_niveaux.md`](../../Documentation/warpath/06_premium_et_achat_de_niveaux.md) §3.5–3.6.
 
 ### 4.3 Récompenses
 
@@ -332,7 +338,7 @@ cd 'E:\Battle Aces (Beta)\work\serveur\steam_emu'
 python -m unittest discover -s tests -v
 ```
 
-Attendu : **30 tests OK**. Couverture :
+Attendu : **31 tests OK**. Couverture :
 
 | Groupe | Tests |
 |---|---|

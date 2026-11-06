@@ -5,10 +5,41 @@
 
 | Méthode | VA | Signature |
 |---|---|---|
+| `BattlePassRuntime.Init` | `0x180845F80` | `void (AccountService)` |
 | `BattlePassRuntime.IsSubscribed` | `0x183E259C0` | `bool ()` |
 | `BattlePassRuntime.SubscriptionPrice` | `0x183E25A20` | `uint ()` |
 | `BattlePassRuntime.UpdatePaidBattlepassPrice` | `0x183E25B00` | `void ()` |
+| `UIBattlepassPurchaseLevelsVM.UpgradeBattlePassLevel` | `0x183C9A850` | `void ()` |
 | `SteamInventory.CraftItems` | `0x183E84D10` | `CraftItemStatus (IntKey<Entitlement>, IntKey<Entitlement>, uint)` |
+
+---
+
+## 0. `BattlePassRuntime.Init` — `0x180845F80`
+
+```text
+Init(AccountService accountService):
+    this._accountService = accountService   // this + 0x78
+```
+
+Preuve IL :
+
+```text
+ldarg.0
+ldc.i4 120          // 0x78
+add
+stloc V_0
+ldarg accountService
+stloc V_0
+ret
+```
+
+Preuve native : `lea r8, [rcx+0x78]` / `mov [r8], rdx` + write barrier GC.
+
+L'adresse `0x180845F80` est **partagée** par de nombreux setters identiques
+(*identical code folding*) : `il2cpp_disasm.py` peut afficher
+`DecalSystem.set_Handle` ou un autre nom. C'est bien `Init` :
+`il2cpp.json` mappe `0x180845F80` → `BattlePassRuntime.Init(AccountService)`,
+et l'IL confirme `+0x78`.
 
 ---
 
@@ -130,11 +161,35 @@ CraftItems(entitlementToCraft, recipeMustRequireThisKey, instances):
 ### Usage Warpath
 
 - pass premium : `CraftItems(BattlePassEntitlementKey, currencyEntitlement, price)` ;
-- niveaux : même primitive avec `PricePerLevel × count`.
+- niveaux : **le build retail ne l'appelle pas** (voir §4.1) ; la reconstruction
+  utilise la même primitive avec `PricePerLevel × count`.
 
 Voir [../06_premium_et_achat_de_niveaux.md](../06_premium_et_achat_de_niveaux.md).
 
-### Pièges
+### 4.1 `UIBattlepassPurchaseLevelsVM.UpgradeBattlePassLevel` — `0x183C9A850`
+
+```text
+UpgradeBattlePassLevel():
+    target = Model.CurrentLevel + _purchaseLevelCount      // +0x34, +0x78
+    if target == Model._rewardItems.Count: return
+    _ = Model._rewardItems[target - 1]                     // contrôle de bornes
+    _ = Model._rewardItems[target]                         // contrôle de bornes
+    return
+```
+
+**Aucun** appel à `SteamInventory`, **aucun** store de `CurrentLevel`,
+**aucune** consommation. `FinalizePurchase` (`0x183C9A500`) enchaîne
+`UpgradeBattlePassLevel` puis `TravelToPurchaseSuccessPrompt` (dialogue de
+confirmation). C'est une fonctionnalité **UI-only / inachevée** dans le build
+37822.
+
+Prix et solde, eux, sont prouvés :
+
+- `TotalPurchasePrice = _purchaseLevelCount * PricePerLevel` (IL) ;
+- `HasEnoughCurrency = GetTotalItemCount(EntitlementExchangeCost.EntitlementKey)
+  >= _purchaseLevelCount * PricePerLevel` (`0x183C99AF0`).
+
+### 4.2 Pièges
 
 | Piège | Réalité |
 |---|---|

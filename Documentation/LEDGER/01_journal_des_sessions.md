@@ -409,6 +409,32 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-06 — Résolution `BattlePassRuntime.Init` et `UpgradeBattlePassLevel` (session 14)
+- `BattlePassRuntime.Init` : **résolu**. VA `0x180845F80` (RVA `0x845F80`),
+  corps IL `this._accountService = accountService` (`+0x78`), confirmé par le
+  natif (`lea r8,[rcx+0x78]` + write barrier). L'adresse est partagée par
+  *identical code folding* avec des dizaines de setters ; `il2cpp_disasm.py`
+  affiche `DecalSystem.set_Handle`, mais `il2cpp.json` mappe bien
+  `BattlePassRuntime.Init`. `SeasonRuntime.Init` inline la même écriture.
+- `UpgradeBattlePassLevel` : **résolu (négatif)**. IL + natif (`0x183C9A850`) :
+  calcule `CurrentLevel + _purchaseLevelCount`, valide les index dans
+  `_rewardItems`, puis `ret`. **Aucun** `SteamInventory`, **aucun** store de
+  niveau, **aucune** transaction. `FinalizePurchase` (`0x183C9A500`) enchaîne
+  `UpgradeBattlePassLevel` puis `TravelToPurchaseSuccessPrompt`
+  (`0x183C9A520`, dialogue de confirmation). Le bouton `PurchaseButton` du
+  prefab appelle bien `FinalizePurchase` (`m_MethodName`).
+- Conclusion : l'achat de niveaux est **UI-only / inachevé** dans le build
+  37822. Prix (`count × PricePerLevel`) et solde
+  (`EntitlementExchangeCost.EntitlementKey`) prouvés ; le maillon de
+  consommation est à implémenter (reconstruction §3.6 de `warpath/06`).
+- Mise à jour : `warpath/00`, `02`, `06`, `07`, `09`, `10`, `11`,
+  `fonctions/04`, `fonctions/05`, `serveur/steam_emu` (`level_purchase_currency`,
+  `purchase_levels`, test).
+- Vérification : **31 tests OK** ; **1 896 liens, 0 cassé** ; 165 fichiers,
+  0 fence impaire.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

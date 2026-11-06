@@ -1,0 +1,172 @@
+===== Uncapped.UI.UIBattlepassPurchaseLevelsVM::UpdateCurrencySufficiency
+attributes: Private, HideBySig return: System.Boolean
+maxstack: 0 initlocals: True
+  local 0: Uncapped.UI.UIBattlepassPurchaseLevelsVM
+  local 1: System.Boolean
+  local 2: Uncapped.BattlePassRuntime
+  local 3: System.Boolean
+  local 4: System.Boolean
+  local 5: System.Boolean
+  local 6: System.Boolean
+  local 7: System.NullReferenceException
+  local 8: System.Boolean
+  local 9: System.Boolean
+  local 10: System.Boolean
+  local 11: System.Boolean
+  local 12: System.Boolean
+  local 13: System.Int32
+  local 14: System.Int32
+  local 15: System.Int32
+  local 16: System.Int32
+  local 17: System.Int32
+  local 18: System.Object
+  local 19: Uncapped.BattlePassRuntime
+  local 20: Uncapped.EntitlementExchangeCost
+  local 21: Uncapped.BattlePassRuntime
+  local 22: System.Boolean
+  local 23: System.Boolean
+  local 24: System.Boolean
+  local 25: System.Int32
+  local 26: System.Object
+  IL_0000: br           IL_01bf: ldstr "Unmanaged memory load: [this @ rcx (Uncapped.UI.UIBattlepassPurchaseLevelsVM)+50]"
+  IL_0005: ldarg.0      
+  IL_0006: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_000B: stloc        V_2
+  IL_000F: ldloc        V_2
+  IL_0013: ldc.i4       0
+  IL_0018: ceq          
+  IL_001A: stloc        V_4
+  IL_001E: ldloc        V_4
+  IL_0022: brtrue       IL_01b1: newobj System.Void System.NullReferenceException::.ctor()
+  IL_0027: br           IL_002c: ldloc V_2
+  IL_002C: ldloc        V_2
+  IL_0030: ldfld        Uncapped.EntitlementExchangeCost Uncapped.BattlePassRuntime::<EntitlementExchangeCost>k__BackingField
+  IL_0035: ldc.i4       0
+  IL_003A: ceq          
+  IL_003C: stloc        V_3
+  IL_0040: ldloc        V_3
+  IL_0044: brtrue       IL_01ab: ldc.i4 0
+  IL_0049: br           IL_004e: ldarg.0
+  IL_004E: ldarg.0      
+  IL_004F: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_0054: stloc        V_19
+  IL_0058: ldloc        V_19
+  IL_005C: ldc.i4       0
+  IL_0061: ceq          
+  IL_0063: stloc        V_22
+  IL_0067: ldloc        V_22
+  IL_006B: brtrue       IL_01b1: newobj System.Void System.NullReferenceException::.ctor()
+  IL_0070: br           IL_0075: ldloc V_19
+  IL_0075: ldloc        V_19
+  IL_0079: ldfld        Uncapped.EntitlementExchangeCost Uncapped.BattlePassRuntime::<EntitlementExchangeCost>k__BackingField
+  IL_007E: stloc        V_20
+  IL_0082: ldloc        V_19
+  IL_0086: ldfld        Uncapped.EntitlementExchangeCost Uncapped.BattlePassRuntime::<EntitlementExchangeCost>k__BackingField
+  IL_008B: ldc.i4       0
+  IL_0090: ceq          
+  IL_0092: stloc        V_23
+  IL_0096: ldloc        V_23
+  IL_009A: brtrue       IL_01b1: newobj System.Void System.NullReferenceException::.ctor()
+  IL_009F: br           IL_00a4: br IL_00a9
+  IL_00A4: br           IL_00a9: ldloc V_20
+  IL_00A9: ldloc        V_20
+  IL_00AD: ldfld        Uncapped.IntKey`1<Uncapped.Entitlement> Uncapped.EntitlementExchangeCost::EntitlementKey
+  IL_00B2: call         System.Int32 Uncapped.SteamInventory::GetTotalItemCount(Uncapped.IntKey`1<Uncapped.Entitlement>)
+  IL_00B7: stloc        V_25
+  IL_00BB: br           IL_01e4: ldstr "Unmanaged memory load: [this @ rcx (Uncapped.UI.UIBattlepassPurchaseLevelsVM)+50]"
+  IL_00C0: ldloc        V_25
+  IL_00C4: ldloc        V_25
+  IL_00C8: xor          
+  IL_00C9: stloc        V_15
+  IL_00CD: ldloc        V_25
+  IL_00D1: ldloc        V_15
+  IL_00D5: and          
+  IL_00D6: stloc        V_13
+  IL_00DA: ldloc        V_13
+  IL_00DE: ldc.i4       0
+  IL_00E3: clt          
+  IL_00E5: stloc        V_11
+  IL_00E9: ldloc        V_25
+  IL_00ED: ldc.i4       0
+  IL_00F2: clt          
+  IL_00F4: stloc        V_9
+  IL_00F8: ldloc        V_9
+  IL_00FC: ldloc        V_11
+  IL_0100: ceq          
+  IL_0102: stloc        V_5
+  IL_0106: ldloc        V_5
+  IL_010A: ret          
+  IL_010B: ldarg.0      
+  IL_010C: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_0111: stloc        V_21
+  IL_0115: ldloc        V_21
+  IL_0119: ldc.i4       0
+  IL_011E: ceq          
+  IL_0120: stloc        V_24
+  IL_0124: ldloc        V_24
+  IL_0128: brtrue       IL_01b1: newobj System.Void System.NullReferenceException::.ctor()
+  IL_012D: br           IL_0132: ldarg.0
+  IL_0132: ldarg.0      
+  IL_0133: ldfld        System.UInt32 Uncapped.UI.UIBattlepassPurchaseLevelsVM::_purchaseLevelCount
+  IL_0138: ldloc        V_21
+  IL_013C: ldfld        System.UInt32 Uncapped.BattlePassRuntime::<PricePerLevel>k__BackingField
+  IL_0141: mul          
+  IL_0142: stloc        V_26
+  IL_0146: ldloc        V_25
+  IL_014A: ldloc        V_26
+  IL_014E: sub          
+  IL_014F: stloc        V_18
+  IL_0153: ldloc        V_25
+  IL_0157: ldloc        V_26
+  IL_015B: xor          
+  IL_015C: stloc        V_17
+  IL_0160: ldloc        V_25
+  IL_0164: ldloc        V_18
+  IL_0168: xor          
+  IL_0169: stloc        V_16
+  IL_016D: ldloc        V_17
+  IL_0171: ldloc        V_16
+  IL_0175: and          
+  IL_0176: stloc        V_14
+  IL_017A: ldloc        V_14
+  IL_017E: ldc.i4       0
+  IL_0183: clt          
+  IL_0185: stloc        V_12
+  IL_0189: ldloc        V_18
+  IL_018D: ldc.i4       0
+  IL_0192: clt          
+  IL_0194: stloc        V_10
+  IL_0198: ldloc        V_10
+  IL_019C: ldloc        V_12
+  IL_01A0: ceq          
+  IL_01A2: stloc        V_6
+  IL_01A6: ldloc        V_6
+  IL_01AA: ret          
+  IL_01AB: ldc.i4       0
+  IL_01B0: ret          
+  IL_01B1: newobj       System.Void System.NullReferenceException::.ctor()
+  IL_01B6: stloc        V_7
+  IL_01BA: ldloc        V_7
+  IL_01BE: ret          
+  IL_01BF: ldstr        Unmanaged memory load: [this @ rcx (Uncapped.UI.UIBattlepassPurchaseLevelsVM)+50]
+  IL_01C4: call         System.Void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(System.String)
+  IL_01C9: ldc.i4.0     
+  IL_01CA: conv.i       
+  IL_01CB: ldc.i4       0
+  IL_01D0: ceq          
+  IL_01D2: stloc        V_1
+  IL_01D6: ldloc        V_1
+  IL_01DA: brtrue       IL_01ab: ldc.i4 0
+  IL_01DF: br           IL_0005: ldarg.0
+  IL_01E4: ldstr        Unmanaged memory load: [this @ rcx (Uncapped.UI.UIBattlepassPurchaseLevelsVM)+50]
+  IL_01E9: call         System.Void Cpp2ILInjected.Cpp2ILHelpers::NoteDecompilerIssue(System.String)
+  IL_01EE: ldc.i4.0     
+  IL_01EF: conv.i       
+  IL_01F0: ldc.i4       0
+  IL_01F5: ceq          
+  IL_01F7: ldc.i4.0     
+  IL_01F8: ceq          
+  IL_01FA: stloc        V_8
+  IL_01FE: ldloc        V_8
+  IL_0202: brtrue       IL_010b: ldarg.0
+  IL_0207: br           IL_00c0: ldloc V_25

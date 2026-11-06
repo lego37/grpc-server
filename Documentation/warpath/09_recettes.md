@@ -203,17 +203,23 @@ Voir [06](06_premium_et_achat_de_niveaux.md) §4.1 :
 
 ## 5. Achat de niveaux
 
+> **Important** : dans le build retail 37822, `UpgradeBattlePassLevel` ne
+> consomme rien (voir [06](06_premium_et_achat_de_niveaux.md) §3.5). La recette
+> ci-dessous est le **maillon manquant** à implémenter.
+
 ```csharp
 uint total = purchaseLevelCount * battlePass.PricePerLevel;
-var currency = battlePass.LevelPurchaseCurrencyType.ToEntitlement();
 
-if (SteamInventory.GetTotalItemCount(currency) < total)
+// La monnaie est celle de l'EntitlementExchangeCost (prouvé), pas
+// LevelPurchaseCurrencyType.
+var cost = battlePass.EntitlementExchangeCost;
+if (SteamInventory.GetTotalItemCount(cost.EntitlementKey) < total)
     return InsufficientFunds;
 
 SteamInventory.CraftItems(
-    battlePass.BattlePassEntitlementKey,  // ou l'entitlement de niveau
-    currency,
-    total);
+    LevelEntitlementKey,                   // recette : PricePerLevel / instance
+    cost.EntitlementKey,                   // monnaie
+    purchaseLevelCount);                   // instances
 SteamInventory.ForceRefresh(true);
 ```
 

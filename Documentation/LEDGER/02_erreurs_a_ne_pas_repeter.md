@@ -138,7 +138,9 @@ domaine ; ici on garde ce qui coûte cher.
 | Symptôme | Cause | Correctif |
 |---|---|---|
 | « warpath » introuvable | c'est le nom in-game du battle pass | chercher `BattlePass*` / `Progression*` |
-| `BattlePassRuntime.Init` pointe `DecalSystem` | RVA `845f80` aliasé | l'init est inlinée dans `SeasonRuntime.Init` `0x183E26BE0` |
+| `BattlePassRuntime.Init` pointe `DecalSystem` | *identical code folding* : même VA pour plusieurs setters | le corps est `this[0x78] = accountService` (IL) ; `il2cpp.json` mappe `Init` |
+| « l'achat de niveaux consomme la monnaie » | `UpgradeBattlePassLevel` ne fait que valider des index | aucune transaction dans le build 37822 ; voir `warpath/06` §3.5 |
+| `LevelPurchaseCurrencyType` utilisé pour le solde | le contrôle utilise `EntitlementExchangeCost.EntitlementKey` | `0x183C99AF0` |
 | `RewardType.Entitlement == 5` | confusion enum / numéro de champ | `CommonPb.RewardType` = 0/1/2 ; 5 = oneof |
 | `CurrentLevel` traité en 1-based | c'est un index 0-based | `RequiredLevel` est 1-based |
 | `GetRewardItemForLevel(CurrentLevel)` = palier courant | c'est le précédent | utiliser `CurrentLevel + 1` pour le suivant |

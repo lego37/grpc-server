@@ -280,4 +280,4 @@ du battle pass.
 | Comportement par méthode | [`.../fonctions/README.md`](../warpath/fonctions/README.md) | complet |
 
 Implémentation de référence : [`../../serveur/steam_emu/README_FR.md`](../../serveur/steam_emu/README_FR.md)
-(30 tests, serveur HTTP, émulation Steam + Warpath).
+(31 tests, serveur HTTP, émulation Steam + Warpath).

@@ -188,14 +188,14 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | récompenses/claim | **résolu** | [`../warpath/05_recompenses_et_claim.md`](../warpath/05_recompenses_et_claim.md) |
 | premium/achat de niveaux | **résolu** | [`../warpath/06_premium_et_achat_de_niveaux.md`](../warpath/06_premium_et_achat_de_niveaux.md) |
 | acquisition cosmétiques | **résolu** | [`../warpath/08_acquisition_cosmetiques.md`](../warpath/08_acquisition_cosmetiques.md) |
-| implémentation de référence | **résolu** | `serveur/steam_emu/` (30 tests) |
+| implémentation de référence | **résolu** | `serveur/steam_emu/` (31 tests) |
 
 **Limites explicites** (pas des fonctions non décrites) :
 
 | Sujet | Statut | Raison |
 |---|---|---|
-| `BattlePassRuntime.Init` | **limite de preuve** | RVA aliasé ; init inlinée dans `SeasonRuntime.Init` |
-| `UpgradeBattlePassLevel` | **limite de preuve** | corps optimisé/inliné ; prix, solde et primitive `CraftItems` prouvés |
+| `BattlePassRuntime.Init` | **résolu** | VA `0x180845F80`, IL `this[0x78] = accountService` ; adresse partagée par *identical code folding* |
+| `UpgradeBattlePassLevel` | **résolu (négatif)** | IL + natif : validation d'index seulement, aucune transaction ; fonctionnalité inachevée du build 37822 |
 | DLL `steam_api64.dll` maison | **hors périmètre** | l'ABI Valve (vtables) n'est pas reproduite ; le transport est documenté dans `serveur/steam_emu/native/README_FR.md` |
 | ticket Valve réel | **BLOCKER externe** | l'émulateur émet un ticket factice ; le retail exige un vrai ticket |
 

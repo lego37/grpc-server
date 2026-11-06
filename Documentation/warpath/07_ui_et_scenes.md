@@ -132,19 +132,26 @@ Méthodes : `PurchaseOneMoreLevel`, `PurchaseOneLessLevel`,
 `OnLevelCountInputSubmitted(string)`, `FinalizePurchase`, `CancelLevelPurchase`.
 `_rewardItemContainer` reçoit les `RewardItemVM` des niveaux achetés.
 
-Flux :
+Flux prouvé :
 
 ```text
 OnPurchaseLevelClicked
   -> open 41 (UIBattlepassPurchaseLevelsVM)
        -> PurchaseOneMoreLevel / OnLevelCountInputSubmitted
-       -> FinalizePurchase()
-            -> UpgradeBattlePassLevel()
-            -> TravelToPurchaseSuccessPrompt()
-            -> open 71 (BattlePassItemConfirmationVM, LevelPurchased)
+       -> FinalizePurchase()                       // 0x183C9A500
+            -> UpgradeBattlePassLevel()            // 0x183C9A850 : validation d'index
+            -> TravelToPurchaseSuccessPrompt()     // 0x183C9A520 : dialogue générique
+                 InventoryItemCollectionModel { ConfirmationItems }
 ```
 
-Voir [06](06_premium_et_achat_de_niveaux.md) pour le prix et la consommation.
+> **Le build retail 37822 ne consomme pas la monnaie et n'accorde pas les
+> niveaux** : `UpgradeBattlePassLevel` ne fait que valider les index (voir
+> [06](06_premium_et_achat_de_niveaux.md) §3.5). `TravelToPurchaseSuccessPrompt`
+> ouvre le dialogue de confirmation d'items (modèle `InventoryItemCollectionModel`,
+> le même type que `71`) mais n'effectue aucune transaction.
+
+Voir [06](06_premium_et_achat_de_niveaux.md) pour le prix, le solde et la
+reconstruction du maillon manquant.
 
 ---
 

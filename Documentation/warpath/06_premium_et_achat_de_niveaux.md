@@ -1,16 +1,19 @@
 # 06 — Premium et achat de niveaux
 
 **Rôle** : documenter l'abonnement premium (Warpath payant), le prix, la
-propriété, l'achat de niveaux et la consommation de monnaie.
+propriété, l'achat de niveaux, la consommation de monnaie — et l'écart entre le
+build retail (UI-only pour les niveaux) et une implémentation complète.
 
 Preuves : `BattlePassRuntime.IsSubscribed` `0x183E259C0`,
 `SubscriptionPrice` `0x183E25A20`, `UpdatePaidBattlepassPrice` `0x183E25B00`,
-`UIBattlepassPurchaseLevelsVM` (`UpdateTotalLevelPurchasePrice`,
-`UpdateCurrencySufficiency`, `FinalizePurchase` `0x183C9A500`),
+`UIBattlepassPurchaseLevelsVM` (`UpdateTotalLevelPurchasePrice` `0x183C9A480`,
+`get_HasEnoughCurrency`/`UpdateCurrencySufficiency` `0x183C99AF0`,
+`FinalizePurchase` `0x183C9A500`, `UpgradeBattlePassLevel` `0x183C9A850`,
+`TravelToPurchaseSuccessPrompt` `0x183C9A520`),
 `ShopPurchaseItemVM.FinalizePurchaseWithSteam` `0x183D488F0`,
 `SteamInventory.CraftItems` `0x183E84D10`,
 `SteamInventory.StartPurchase` `0x183E85710`,
-`EntitlementExchangeCost`.
+`EntitlementExchangeCost`, et l'IL (`asm_tool dump`).
 
 ---
 
@@ -110,56 +113,133 @@ public class BattlePassRuntime : ProgressionRuntime
 ### 3.2 Calcul du prix
 
 ```text
-TotalPurchasePrice = PurchaseLevelCount * PricePerLevel
+TotalPurchasePrice = _purchaseLevelCount * PricePerLevel
 ```
 
-`UpdateTotalLevelPurchasePrice` (`0x183C9A480`) lit `_purchaseLevelCount`
-(`+0x78`) et applique le prix unitaire du `BattlePassRuntime`.
+Preuve IL (`UIBattlepassPurchaseLevelsVM.UpdateTotalLevelPurchasePrice`,
+`0x183C9A480`) :
 
 ```text
-HasEnoughCurrency = digitalCurrencyBalance >= TotalPurchasePrice
+ldfld  _purchaseLevelCount
+ldfld  BattlePassRuntime.<PricePerLevel>k__BackingField
+mul
+ret
 ```
 
-`UpdateCurrencySufficiency` (`0x183C99AF0`) compare le solde de la monnaie
-`LevelPurchaseCurrencyType` (via l'inventaire Steam) au total.
+### 3.3 Vérification du solde
 
-### 3.3 Validation
+```text
+HasEnoughCurrency =
+    SteamInventory.GetTotalItemCount(EntitlementExchangeCost.EntitlementKey)
+        >= _purchaseLevelCount * PricePerLevel
+```
+
+Preuve native (`get_HasEnoughCurrency`, `0x183C99AF0`) :
+
+| Étape | Instruction |
+|---|---|
+| coût | `Model.EntitlementExchangeCost` (`+0xA0`) |
+| entitlement de monnaie | `[EntitlementExchangeCost + 0x14]` = `EntitlementKey` |
+| solde | `SteamInventory.GetTotalItemCount(key)` (`0x183E86B70`) |
+| prix | `_purchaseLevelCount` (`+0x78`) `imul` `PricePerLevel` (`+0xA8`) |
+| comparaison | `cmp solde, prix` |
+
+**Important** : la monnaie utilisée pour le contrôle est
+`EntitlementExchangeCost.EntitlementKey`, **pas** `LevelPurchaseCurrencyType`
+(`+0xAC`). Ce dernier n'est pas lu par la vérification de solde ; c'est une
+propriété d'affichage/repli.
+
+### 3.4 Validation — et absence de transaction
 
 ```text
 FinalizePurchase():                       // 0x183C9A500
-    UpgradeBattlePassLevel()
-    TravelToPurchaseSuccessPrompt()
+    UpgradeBattlePassLevel()              // 0x183C9A850
+    TravelToPurchaseSuccessPrompt()       // 0x183C9A520
 ```
 
-`FinalizePurchase` est **petit et prouvé** : il appelle `UpgradeBattlePassLevel`
-puis `TravelToPurchaseSuccessPrompt`. `CancelLevelPurchase` ferme le dialogue
-sans rien consommer.
-
-### 3.4 Consommation de la monnaie
-
-Le achat de niveaux consomme la monnaie numérique du joueur. Cette monnaie est
-un **item Steam** (voir [`../steam/06_craft_et_doublons.md`](../steam/06_craft_et_doublons.md)).
-La primitive de consommation observée dans le build est :
+`UpgradeBattlePassLevel` a été **entièrement décodé** (IL + natif). Son corps
+réel est une **validation d'index** :
 
 ```text
-ShopPurchaseItemVM.FinalizePurchaseWithSteam()   // 0x183D488F0
-    -> SteamInventory.CraftItems(
-           entitlementToCraft,          // item acheté
-           recipeMustRequireThisKey,    // entitlement de monnaie
-           instances)                   // quantité
+target = Model.CurrentLevel + _purchaseLevelCount
+if target == Model._rewardItems.Count: return
+_ = Model._rewardItems[target - 1]   // contrôle de bornes
+_ = Model._rewardItems[target]       // contrôle de bornes
+return
 ```
 
-`SteamInventory.CraftItems` (voir [`../steam/06_craft_et_doublons.md`](../steam/06_craft_et_doublons.md))
-consomme les items de la recette et rend l'item cible. C'est le même mécanisme
-pour le pass premium (`UIShopBPPurchaseVM.FinalizeBattlePassPurchase` appelle
-`FinalizePurchaseWithSteam` avec l'entitlement du pass) et pour les niveaux.
+Preuve native (`0x183C9A850`) : les seuls appels sont
+`ViewModel<BattlePassRuntime>.get_Model()` (`0x1829B92D0`) ; le reste est
+`CurrentLevel` (`+0x34`), `_purchaseLevelCount` (`+0x78`), `_rewardItems`
+(`+0x10`, `_size` en `+0x18`) et des `ret`. **Aucun** `SteamInventory.*`,
+**aucun** store de `CurrentLevel`, **aucune** consommation.
 
-> **Limite de preuve** : le corps exact de `UpgradeBattlePassLevel` n'est pas
-> récupérable de façon fiable (RVA aliasé / code inliné). Les **données**
-> (`PricePerLevel`, `LevelPurchaseCurrencyType`), le **prix** (`count × price`),
-> la **vérification de solde** et la **primitive de consommation**
-> (`ShopPurchaseItemVM.FinalizePurchaseWithSteam` → `CraftItems`) sont, eux,
-> prouvés. La recette de reproduction (§4) n'en dépend pas.
+Sorties IL conservées :
+`serveur/analysis/_il_upgrade_level.txt`,
+`serveur/analysis/_il_update_currency.txt`.
+
+`TravelToPurchaseSuccessPrompt` (`0x183C9A520`) construit un
+`InventoryItemCollectionModel` dont `ConfirmationItems` vient de
+`_levelPurchaseItems`, puis ouvre un dialogue générique via `IUIObjectPool`
+(callback `[vtable+0x238]`, helper `0x180013E00`). Il ne consomme rien non plus.
+
+Le bouton de confirmation du prefab `Battlepass_PurchaseLevelsDialog`
+(`PurchaseButton`) appelle bien `FinalizePurchase` :
+
+```yaml
+m_TargetAssemblyTypeName: Uncapped.UI.UIBattlepassPurchaseLevelsVM, RGame
+m_MethodName: FinalizePurchase
+```
+
+### 3.5 Conclusion prouvée (négative)
+
+**Dans le build retail 37822, l'achat de niveaux n'effectue aucune transaction :**
+
+- le prix est calculé (`count × PricePerLevel`) ;
+- le solde est vérifié (`EntitlementExchangeCost.EntitlementKey`) ;
+- le bouton appelle `FinalizePurchase` ;
+- `UpgradeBattlePassLevel` ne fait que valider des index ;
+- aucun `CraftItems` / `StartPurchase` n'est appelé ;
+- aucun message proto de « purchase levels » n'existe côté serveur.
+
+C'est une fonctionnalité **UI-only / inachevée** dans ce build. Le pass premium,
+lui, est fonctionnel : `UIShopBPPurchaseVM.FinalizeBattlePassPurchase` →
+`ShopPurchaseItemVM.FinalizePurchaseWithSteam` → `SteamInventory.CraftItems`.
+
+### 3.6 Reconstruction du maillon manquant
+
+Pour un système « similaire » fonctionnel, il faut ajouter la transaction. Deux
+options, toutes deux basées sur les données prouvées :
+
+**Option A — client / Steam (`CraftItems`)** :
+
+```csharp
+// L'entitlement de niveau porte une recette : coût = PricePerLevel par instance.
+var cost = battlePass.EntitlementExchangeCost;   // monnaie + prix
+if (SteamInventory.GetTotalItemCount(cost.EntitlementKey)
+        < purchaseLevelCount * battlePass.PricePerLevel)
+    return InsufficientFunds;
+
+var status = SteamInventory.CraftItems(
+    LevelEntitlementKey,          // item cible (recette : PricePerLevel / instance)
+    cost.EntitlementKey,          // monnaie
+    purchaseLevelCount);          // instances
+```
+
+**Option B — serveur (recommandé pour un vrai jeu)** :
+
+```text
+client -> PurchaseBattlePassLevelsRequest { count, expected_level }
+serveur -> vérifie le solde / le prix
+        -> consomme la monnaie (Steam Inventory Service ou wallet)
+        -> met à jour ProgressionState
+        -> ReconcileProgressionResponse { playerProgression, newRewards[] }
+```
+
+L'implémentation de référence (`serveur/steam_emu/`) utilise l'option A :
+`BattlePassRuntime.purchase_levels(count)` consomme la monnaie de
+`EntitlementExchangeCost.EntitlementKey` via `CraftItems`, puis avance le
+niveau. Elle est explicitement marquée **reconstruction**, pas retail.
 
 ---
 
@@ -168,19 +248,19 @@ pour le pass premium (`UIShopBPPurchaseVM.FinalizeBattlePassPurchase` appelle
 ### 4.1 Pass premium
 
 ```csharp
-// 1. vérifier le prix
+// 1. coût (EntitlementExchangeCost de l'entitlement du pass)
+var cost = battlePass.EntitlementExchangeCost;
 uint price = battlePass.SubscriptionPrice();
 
-// 2. vérifier la monnaie
-var currency = battlePass.EntitlementExchangeCost.CurrencyType;
-if (SteamInventory.GetTotalItemCount(currency.ToEntitlement()) < price)
+// 2. vérifier la monnaie (EntitlementKey, pas CurrencyType)
+if (SteamInventory.GetTotalItemCount(cost.EntitlementKey) < price)
     return InsufficientFunds;
 
 // 3. consommer la monnaie et accorder l'entitlement
 var status = SteamInventory.CraftItems(
     battlePass.BattlePassEntitlementKey,      // item à obtenir
-    currency.ToEntitlement(),                 // ingrédient requis
-    price);                                   // quantité
+    cost.EntitlementKey,                      // ingrédient requis
+    price / cost.CostAmount);                 // instances
 
 // 4. rafraîchir
 if (status == CraftItemStatus.OK)
@@ -190,22 +270,25 @@ if (status == CraftItemStatus.OK)
 L'entitlement est ensuite visible via `SteamInventory.IsOwned`, donc
 `BattlePassRuntime.IsSubscribed()` devient vrai au prochain `FromProto`/refresh.
 
-### 4.2 Achat de niveaux
+### 4.2 Achat de niveaux (reconstruction)
+
+> Le build retail 37822 **ne fait pas** cette transaction (voir §3.5). La
+> recette ci-dessous est le maillon manquant, basé sur les données prouvées.
 
 ```csharp
 // 1. total
 uint total = purchaseLevelCount * battlePass.PricePerLevel;
 
-// 2. solde
-var currency = battlePass.LevelPurchaseCurrencyType;
-if (SteamInventory.GetTotalItemCount(currency.ToEntitlement()) < total)
+// 2. monnaie = celle de l'EntitlementExchangeCost (prouvé)
+var cost = battlePass.EntitlementExchangeCost;
+if (SteamInventory.GetTotalItemCount(cost.EntitlementKey) < total)
     return InsufficientFunds;
 
-// 3. consommer (même primitive)
+// 3. consommer (primitive retail)
 SteamInventory.CraftItems(
-    /* entitlement du niveau ou du pass */,
-    currency.ToEntitlement(),
-    total);
+    battlePass.BattlePassEntitlementKey,  // ou l'entitlement de niveau
+    cost.EntitlementKey,                  // monnaie
+    total / cost.CostAmount);             // nombre d'unités de monnaie
 
 // 4. le serveur met à jour la progression
 //    (ReconcileProgressionResponse -> CurrentLevel)
@@ -236,9 +319,11 @@ pour l'implémentation.
 | `StartPurchase(entitlement, amount)` | achat réel (overlay Steam, micro-transaction) | `0x183E85710` |
 | `CraftItems(cible, ingrédient, n)` | consommation de monnaie/objet | `0x183E84D10` |
 
-Le battle pass utilise **`CraftItems`** : le pass et les niveaux se paient avec
-la monnaie numérique Steam, pas directement en euros. `StartPurchase` sert à
-acheter les bundles de monnaie ou les offres payantes (voir
+Le battle pass **premium** utilise `CraftItems` : le pass se paie avec la monnaie
+numérique Steam, pas directement en euros. L'achat de **niveaux** du build
+retail ne consomme rien (voir §3.5) ; la reconstruction §3.6 utilise la même
+primitive. `StartPurchase` sert à acheter les bundles de monnaie ou les offres
+payantes (voir
 [`../steam/07_achat_et_microtransactions.md`](../steam/07_achat_et_microtransactions.md)).
 
 ---
@@ -249,7 +334,8 @@ acheter les bundles de monnaie ou les offres payantes (voir
 |---|---|
 | premium = booléen de profil | c'est un entitlement Steam |
 | `SubscriptionPrice` = prix Steam réel | c'est le `CostAmount` en monnaie du jeu |
-| acheter un niveau = requête serveur | consommation locale Steam puis réconciliation |
+| acheter un niveau = transaction | le build retail ne fait que valider et afficher ; la transaction est à implémenter |
+| utiliser `LevelPurchaseCurrencyType` pour le solde | le contrôle utilise `EntitlementExchangeCost.EntitlementKey` |
 | `IsSubscribed` avant l'inventaire | faux tant que Steam n'a pas répondu |
 | `PricePerLevel` en euros | c'est une quantité de monnaie numérique |
 | confondre `StartPurchase` et `CraftItems` | deux primitives différentes |
@@ -259,9 +345,22 @@ acheter les bundles de monnaie ou les offres payantes (voir
 ```powershell
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u il2cpp_disasm.py 0x183E259C0 0x183E25A20 0x183E25B00
+python -u il2cpp_disasm.py 0x183C9A480 0x183C9A850 0x183C9A500 0x183C99AF0
 python -u il2cpp_disasm.py 0x183D488F0 0x183E84D10 0x183E85710
-python -u il2cpp_disasm.py 0x183C9A480 0x183C9A500
 ```
+
+Vérification IL (preuve de l'absence de transaction) :
+
+```powershell
+$asm='E:\Battle Aces (Beta)\unity\cpp2il_il_recovery\RGame.dll'
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+.\asm_tool\bin\Release\net10.0\asm_tool.exe dump $asm `
+  'Uncapped.UI.UIBattlepassPurchaseLevelsVM' 'UpgradeBattlePassLevel'
+```
+
+Attendu : uniquement des `get_Model`, `CurrentLevel`, `_purchaseLevelCount`,
+`_rewardItems`, des contrôles de bornes et `ret` — aucun `SteamInventory`,
+aucun `CraftItems`, aucun `StartPurchase`.
 
 Voir aussi : [05_recompenses_et_claim.md](05_recompenses_et_claim.md),
 [fonctions/04_premium_prix.md](fonctions/04_premium_prix.md),

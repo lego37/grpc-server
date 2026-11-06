@@ -54,14 +54,45 @@ python -u il2cpp_disasm.py 0x183D2F510 0x183D317C0 0x183D30BC0
 Attendu : `UpdateProgressionLevel`, `AssignProgressionRequiredLevel`,
 `UpdateState(IEnumerable, ProgressionState)`.
 
-### 3.1 Piège aliasé
+### 3.1 `BattlePassRuntime.Init` et code fusionné
 
 ```powershell
 python -u il2cpp_disasm.py 0x180845F80
 ```
 
-Attendu : `DecalSystem.set_Handle` — **pas** `BattlePassRuntime.Init`. Cela
-prouve que le RVA `845f80` de `names_index.tsv` est faux.
+Attendu : `DecalSystem.set_Handle` (nom ambigu) — **mais** le corps est
+`lea r8,[rcx+0x78]` / `mov [r8],rdx` : c'est bien `this._accountService = arg`.
+L'adresse `0x180845F80` est partagée par de nombreux setters identiques
+(*identical code folding*) ; `il2cpp.json` la mappe à `BattlePassRuntime.Init`.
+La preuve définitive est l'IL :
+
+```powershell
+$asm='E:\Battle Aces (Beta)\unity\cpp2il_il_recovery\RGame.dll'
+.\asm_tool\bin\Release\net10.0\asm_tool.exe dump $asm 'Uncapped.BattlePassRuntime' 'Init'
+```
+
+Attendu : `ldarg.0 / ldc.i4 120 / add / ldarg accountService / stloc / ret`.
+
+### 3.2 `UpgradeBattlePassLevel` (absence de transaction)
+
+```powershell
+$asm='E:\Battle Aces (Beta)\unity\cpp2il_il_recovery\RGame.dll'
+.\asm_tool\bin\Release\net10.0\asm_tool.exe dump $asm `
+  'Uncapped.UI.UIBattlepassPurchaseLevelsVM' 'UpgradeBattlePassLevel'
+```
+
+Attendu : `get_Model`, `CurrentLevel`, `_purchaseLevelCount`, `_rewardItems`,
+contrôles de bornes, `ret` — **aucun** `SteamInventory`, `CraftItems` ou
+`StartPurchase`. Sortie conservée : `_il_upgrade_level.txt`.
+
+Vérification du bouton (prefab) :
+
+```powershell
+Select-String -Path 'E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject\Assets\Battlepass_PurchaseLevelsDialog.prefab' `
+  -Pattern 'm_TargetAssemblyTypeName: Uncapped.UI.UIBattlepassPurchaseLevelsVM|m_MethodName: FinalizePurchase'
+```
+
+Attendu : le `PurchaseButton` cible bien `UIBattlepassPurchaseLevelsVM.FinalizePurchase`.
 
 ---
 

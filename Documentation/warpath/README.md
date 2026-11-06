@@ -108,6 +108,7 @@ Récompenses (claim)
 Achat
   Premium : SteamInventory.CraftItems(BattlePassEntitlementKey, currency, price)
   Niveaux : UIBattlepassPurchaseLevelsVM -> PricePerLevel * n
+            (build retail : contrôle + dialogue, PAS de transaction)
 ```
 
 ---
@@ -120,6 +121,11 @@ Achat
 - `BattlePassRuntime : ProgressionRuntime`, avec `IsSubscribed()` déléguant à
   `SteamInventory.IsOwned` (`0x183E259C0`) et `SubscriptionPrice()` retournant le
   `CostAmount` de `EntitlementExchangeCost` (`0x183E25A20`) ;
+- `BattlePassRuntime.Init` (`0x180845F80`) écrit `_accountService` (`+0x78`) ;
+  l'adresse est partagée par *identical code folding* (l'IL tranche) ;
+- l'achat de niveaux : prix (`count × PricePerLevel`) et solde
+  (`EntitlementExchangeCost.EntitlementKey`) prouvés, mais **aucune transaction**
+  dans `UpgradeBattlePassLevel` (IL + natif) — fonctionnalité inachevée ;
 - `UpdateProgressionLevel` : calcul du niveau par seuils cumulés
   (`0x183D2F510`), `AssignProgressionRequiredLevel` (`0x183D317C0`) ;
 - `InterleaveFreeAndPaidRewardItems` (`0x183E25630`) et

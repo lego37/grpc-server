@@ -571,16 +571,31 @@ class BattlePassRuntime:
             raise ValueError("count must be >= 0")
         return count * self.price_per_level
 
+    def level_purchase_currency(self) -> int:
+        """Entitlement de monnaie du contrôle de solde.
+
+        Prouvé (build retail) : `HasEnoughCurrency` utilise
+        `EntitlementExchangeCost.EntitlementKey`, pas `LevelPurchaseCurrencyType`.
+        """
+        if self.entitlement_exchange_cost is not None:
+            return self.entitlement_exchange_cost.entitlement_key
+        return currency_to_entitlement(self.level_purchase_currency_type)
+
     def has_enough_currency(self, count: int) -> bool:
-        currency = currency_to_entitlement(self.level_purchase_currency_type)
-        return self.inventory.get_total_item_count(currency) >= self.total_level_purchase_price(count)
+        return self.inventory.get_total_item_count(
+            self.level_purchase_currency()
+        ) >= self.total_level_purchase_price(count)
 
     def purchase_levels(self, count: int) -> PurchaseItemStatus:
-        """Consomme la monnaie du jeu via `CraftItems` (primitive retail)."""
+        """Consomme la monnaie puis avance les niveaux.
+
+        **Reconstruction** : le build retail 37822 ne fait que valider les index
+        et afficher une confirmation (voir `Documentation/warpath/06` §3.5).
+        Le maillon manquant est implémenté ici via `CraftItems`.
+        """
         if count <= 0:
             return PurchaseItemStatus.NONE
-        total = self.total_level_purchase_price(count)
-        currency = currency_to_entitlement(self.level_purchase_currency_type)
+        currency = self.level_purchase_currency()
         status = self.inventory.craft_items(
             LEVEL_ENTITLEMENT_ID, currency, count, allow_over_cap=True, grant_target=False
         )

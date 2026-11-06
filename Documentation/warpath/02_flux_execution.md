@@ -53,8 +53,16 @@ SeasonRuntime.Init(AccountService accountService):
     _battlePass._accountService (offset +0x78) = accountService
 ```
 
-C'est la **seule** initialisation de BattlePassRuntime. Elle est inlinée ici
-(voir [00](00_sources_et_preuves.md) §2.3).
+C'est la **seule** initialisation de `BattlePassRuntime` dans le flux de
+saison. Elle est inlinée ici ; la méthode autonome existe aussi :
+
+| Méthode | VA | Corps |
+|---|---|---|
+| `SeasonRuntime.Init` | `0x183E26BE0` | écrit `_battlePass._accountService` (`+0x78`) |
+| `BattlePassRuntime.Init` | `0x180845F80` | `this._accountService = accountService` (`+0x78`) |
+
+Les deux écrivent le même champ ; `BattlePassRuntime.Init` est le setter
+autonome (corps IL prouvé, voir [00](00_sources_et_preuves.md) §2.3).
 
 `SeasonRuntime.InitSeasonItems` construit ensuite `SeasonItemsIntKey` (tous les
 entitlements de récompenses de la saison) et `_legendarySeasonItemsIntKey`.
