@@ -8,7 +8,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | # | Exigence | Statut | Preuve |
 |---:|---|---|---|
 | 1 | Hub global (cartographie, flux, dépendances, points d'entrée, contraintes) | **COMPLETED** | [`../README.md`](../README.md) |
-| 2 | Vérifier toutes les documentations | **COMPLETED** | `doccheck_repo.py` : 217 fichiers, 0 lien cassé, 0 tableau irrégulier, 0 fence |
+| 2 | Vérifier toutes les documentations | **COMPLETED** | `_check_ui_links.py --root ui_menus deck_unite LEDGER HDRP` : **897 liens, 0 cassé** ; 199 fichiers `Documentation/` (hors archive), 0 fence impaire |
 | 3 | Détail par service (backend 11) | **COMPLETED** | `reseau_et_steam/services/01..11` + §10 dépendances/entrées/contraintes + `12_serveur_de_reference.md` (FrontEmu handler par handler). |
 | 4 | Détail par service (UI 13) | **COMPLETED** | `ui_menus/services/01..13` + section dépendances/entrées/contraintes |
 | 5 | Comportement des fonctions natives (pas seulement l'adresse) | **COMPLETED** | `IA_Navigation_Collisions/fonctions/` : 00 (primitives Fixed) + 01–13 (14 systèmes + IA native), chacun avec rôle, E/S, algorithme, effets, pseudo-code, pièges, preuves. |
