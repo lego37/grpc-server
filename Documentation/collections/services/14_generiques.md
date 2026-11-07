@@ -253,8 +253,15 @@ non indexés (voir [`../05_contraintes.md`](../05_contraintes.md) §2).
 ## 13. Réimplémentation (code propre)
 
 > Chaque classe ci-dessous est réimplémentable telle quelle. Les **structures**
-> et les **primitives** marquées *(prouvé)* viennent du désassemblage ; le reste
-> est le code standard correspondant à la signature prouvée.
+> et les **primitives** marquées *(prouvé)* viennent du désassemblage. Les corps
+> des méthodes **génériques** sont désormais **prouvés** : `il2cpp.json`
+> (`addressMap.methodDefinitions` + `constructedGenericMethods`) fournit
+> l'**adresse** de chaque instanciation concrète
+> (`RingBuffer<System.Object>`, `Pool<System.Object>`,
+> `PriorityQueue<System.Int32,System.Single>`, `FixedCapacityArray<System.Object>`,
+> `SparseDataSet<System.Int32>`, `NativeSparseDataSet<System.Single>`,
+> `OrderedDictionary<,>`, `ImmutableList<>`, `FastParallelArrayEnumerator<,>`).
+> Outil : `il2cpp_disasm.py` sur ces adresses (cf. `00_sources_et_preuves.md`).
 
 ### 13.1 `FixedCapacityArray<T>`
 
@@ -273,16 +280,17 @@ public sealed class FixedCapacityArray<T>
     public Span<T> Span => _data.AsSpan(0, _count);
     public Memory<T> Memory => _data.AsMemory(0, _count);
 
-    public void Add(T data)
+    public void Add(T data)          // 0x181713870 : NON vérifié (borne contrôlée par CopyFrom)
     {
-        if (_count >= _data.Length)
-            throw new InvalidOperationException(             // message prouvé 0x1811FCA60
-                $"Unable to copy values with length {_count + 1} to FixedCapacityArray " +
-                $"because it exceeds its max capacity ({_data.Length})");
-        _data[_count++] = data;
+        _data[_count] = data;
+        _count++;
     }
 
-    public void Clear() => _count = 0;
+    public void Clear()              // 0x181713B10
+    {
+        _count = 0;
+        Array.Clear(_data, 0, _data.Length);
+    }
 
     public void RemoveAt(int index)
     {
@@ -323,81 +331,139 @@ public sealed class FixedCapacityArray<T>
 }
 ```
 
-Preuves : `Count@0x10`, `_data@0x18` (`0x182C1CA00`, `0x182C1D1C0`) ; message
-d'erreur `0x1811FCA60`.
+Preuves : `Count@0x10`, `_data@0x18` (`0x181713870`, `0x182C1CA00`,
+`0x182C1D1C0`) ; méthodes `FixedCapacityArray<System.Object>` : `Add`
+`0x181713870`, `RemoveAt` `0x1817138B0`, `Remove` `0x1817138F0`,
+`RemoveRange` `0x1817139D0`, `Clear` `0x181713B10`, `CopyFrom` `0x181713C10`,
+`get_Span` `0x181713DD0`, `get_Memory` `0x181713E60`, `get_Item` `0x180709EF0` ;
+message d'erreur `0x1811FCA60`.
 
 ### 13.2 `RingBuffer<T>`
+
+Bodies **prouvés** via l'instanciation `RingBuffer<System.Object>`
+(`il2cpp.json` → `addressMap.methodDefinitions`) :
+
+| Méthode | VA |
+|---|---|
+| ctor | `0x182505110` |
+| `Push` | `0x1825053C0` |
+| `Pop` | `0x182505320` |
+| `Peek` / `get_First` | `0x182505280` |
+| `get_Last` | `0x1825052B0` |
+| `get_Penultimate` | `0x1825052E0` |
+| `get_IsFull` | `0x182505250` |
+| `TryGet` | `0x1825051C0` |
+| `Contains` | `0x182505550` |
+| `Clear` | `0x182505610` |
+| `CopyTo` | `0x182505650` |
 
 ```csharp
 public class RingBuffer<T>
 {
-    protected int _head;            // +0x10 : plus ancien
-    protected int _tail;            // +0x14 : prochaine écriture
-    private int _mostRecent;        // +0x18 : dernier Push
+    protected int _head;            // +0x10 : index de lecture (plus ancien)
+    protected int _tail;            // +0x14 : index d'écriture (prochain Push)
+    private int _mostRecent;        // +0x18 : index du dernier Push
     protected T[] _buffer;          // +0x20
     private int _count;             // +0x28
     private readonly bool _willOverwrite;  // +0x2C
 
     public RingBuffer(int capacity, bool overwrite)
     {
-        _buffer = new T[capacity];
+        _buffer = new T[capacity];          // _head/_tail/_mostRecent/_count restent 0
         _willOverwrite = overwrite;
     }
 
     public int Capacity => _buffer.Length;
     public int Count => _count;
-    public bool IsFull => _count == _buffer.Length;
+    public bool IsFull => _buffer != null && _count == _buffer.Length;   // 0x182505250
     public bool WillOverwrite => _willOverwrite;
 
-    internal T First => _buffer[_head];
-    internal T Last => _buffer[_mostRecent];
-    internal T Penultimate => _buffer[(_mostRecent - 1 + _buffer.Length) % _buffer.Length];
-
-    public void Push(T item)
+    internal T First => _buffer[_head];                       // 0x182505280
+    internal T Last => _buffer[_mostRecent];                  // 0x1825052B0
+    internal T Penultimate                                     // 0x1825052E0
     {
-        if (IsFull && !_willOverwrite)
-            throw new InvalidOperationException("Ring buffer is full!");
-        _buffer[_tail] = item;
-        _mostRecent = _tail;
-        _tail = (_tail + 1) % _buffer.Length;
-        if (IsFull) _head = (_head + 1) % _buffer.Length;   // écrase
-        else _count++;
+        get
+        {
+            int i = _mostRecent;                               // 0x18
+            if (i > 0) i -= 1;
+            else       i = _buffer.Length - 1;
+            return _buffer[i];
+        }
     }
 
-    public T Pop()
+    public void Push(T item)                                   // 0x1825053C0
+    {
+        if (_tail == _head && _count != 0)          // anneau plein
+        {
+            if (!_willOverwrite)
+                throw new InvalidOperationException(string.Format(
+                    "Cannot add item {0} to a full RingBuffer that does not permit overwrites", item));
+            _head = (_head + 1) % _buffer.Length;   // écrase le plus ancien (Count inchangé)
+        }
+        else
+        {
+            _count++;
+        }
+
+        _buffer[_tail] = item;
+        _mostRecent    = _tail;
+        _tail          = (_tail + 1) % _buffer.Length;
+    }
+
+    public T Pop()                                             // 0x182505320
     {
         if (_count == 0)
-            throw new InvalidOperationException("Ring buffer is empty!");  // prouvé 0x1804CB580
+            throw new InvalidOperationException("Ring buffer is empty!");
         T value = _buffer[_head];
         _head = (_head + 1) % _buffer.Length;
         _count--;
         return value;
     }
 
-    public T Peek()
+    public T Peek() => First;
+
+    public bool TryGet(int index, out T item)                  // 0x1825051C0
     {
-        if (_count == 0) throw new InvalidOperationException("Ring buffer is empty!");
-        return _buffer[_head];
+        T[] array = _buffer;
+        index = (_head + index) % array.Length;
+        item = array[index];
+        return index < _tail;      // comportement exact du binaire (compteur physique vs _tail)
     }
 
-    public bool TryGet(int index, out T item)
+    public bool Contains(T item)                               // 0x182505550
     {
-        if (index < 0 || index >= _count) { item = default; return false; }
-        item = _buffer[(_head + index) % _buffer.Length];
-        return true;
+        IEqualityComparer<T> cmp = EqualityComparer<T>.Default;
+        int i = _head;
+        for (int n = 0; n < _count; n++)
+        {
+            if (cmp.Equals(_buffer[i], item)) return true;
+            i = (i + 1) % _buffer.Length;
+        }
+        return false;
     }
 
-    public bool Contains(T item) => Array.IndexOf(_buffer, item, 0, _buffer.Length) >= 0;
-    public void Clear() { _head = _tail = _mostRecent = _count = 0; Array.Clear(_buffer, 0, _buffer.Length); }
-    public void CopyTo(T[] array, int arrayIndex)
+    public void CopyTo(T[] array, int arrayIndex)              // 0x182505650
     {
-        for (int i = 0; i < _count; i++) array[arrayIndex + i] = _buffer[(_head + i) % _buffer.Length];
+        int i = _head;
+        for (int n = 0; n < _count; n++)
+        {
+            array[arrayIndex + n] = _buffer[i];
+            i = (i + 1) % _buffer.Length;
+        }
+    }
+
+    public void Clear()                                        // 0x182505610
+    {
+        Array.Clear(_buffer, 0, _buffer.Length);
+        _head = 0; _tail = 0;      // écriture 64 bits : head+tail (remise à 0 groupée)
+        _count = 0;                // NB : _mostRecent n'est PAS remis à 0 par le binaire
     }
 }
 ```
 
-Preuves : champs et `Pop` `0x1804CB580` ; ctor via `SimFrameCollection`
-`0x183789170` (`_buffer = new T[capacity]`, `_willOverwrite` à `+0x2C`).
+> `SimFrameCollection.Current` lit `_buffer[_mostRecent]` : c'est cohérent car
+> seul `Clear` ne réinitialise pas `_mostRecent` ; après un `Push`, `_mostRecent`
+> pointe la dernière frame écrite.
 
 ### 13.3 `Pool<T>` (+ `PoolObject<T>`)
 
@@ -425,39 +491,42 @@ public abstract class Pool<T>
     public virtual void Init(int maxObjects = int.MaxValue, T poolType = default,
                              int defaultCapacity = 2000, bool collectionCheck = false)
     {
-        _maxObjectCount = maxObjects;
-        _typeTemplate = poolType;
-        _collectionCheck = collectionCheck;
-        for (int i = 0; i < defaultCapacity; i++)
-            _availableObjects.Push(CreatePooledItem());
+        _typeTemplate   = poolType;                                   // +0x10
+        _maxObjectCount = maxObjects;                                 // +0x18
+        // le binaire alloue une Stack<T> de capacité `defaultCapacity` : les objets
+        // ne sont PAS pré-créés.
+        _availableObjects = new Stack<T>(defaultCapacity);            // +0x20
+        _collectionCheck  = collectionCheck;
     }
 
     public PoolObject<T> Get()
     {
+        if (CountAll >= _maxObjectCount)
+            throw new OverflowException("Pool object count exceed hard upper limit.");
         T obj = GetRaw();
         return PoolObject<T>.Get(obj, this);
     }
 
     public T GetRaw()
     {
-        T obj = _availableObjects.Count > 0 ? _availableObjects.Pop() : CreatePooledItem();
-        OnTakeFromPool(obj);
+        T obj;
+        if (_availableObjects.Count != 0)
+            obj = _availableObjects.Pop();
+        else
+        {
+            obj = CreatePooledItem();     // virt. abstrait
+            _countAll++;                  // +0x40
+        }
+        OnTakeFromPool(obj);              // virt. abstrait
         return obj;
     }
 
     public void Release(T element)
     {
-        if (_collectionCheck)
-        {
-            if (_createdObjectTracker.Contains(element))
-                throw new InvalidOperationException(
-                    "Trying to release an object that has already been released to the pool.");
-            if (!_createdObjectTracker.Add(element))
-                throw new InvalidOperationException(
-                    "Trying to release an object that is not part of the pool.");
-        }
-        OnReleasedToPool(element);
-        _availableObjects.Push(element);
+        OnReleasedToPool(element);        // virt. abstrait
+        if (_availableObjects.Count < _maxObjectCount)
+            _availableObjects.Push(element);
+        // (si le pool est au-delà de la borne, le binaire ne réempile pas — destruction)
     }
 
     public void Release(PoolObject<T> poolObj)
@@ -474,14 +543,26 @@ public abstract class Pool<T>
 
     public void Reserve(int count, Action<T> actionOnReserve)
     {
-        for (int i = 0; i < count; i++) actionOnReserve(CreatePooledItem());
+        _countAll += count;                                   // +0x40
+        for (int i = 0; i < count; i++)
+        {
+            T obj = CreatePooledItem();
+            actionOnReserve?.Invoke(obj);
+            _availableObjects.Push(obj);
+        }
     }
 }
 ```
 
-Preuves : champs et signature `Init(maxObjects=2147483647, poolType=null,
-defaultCapacity=2000, collectionCheck=false)` (dump managé). `PoolObject<T>`
-porte `value` et un `Dispose()` qui appelle `owner.Release(this)`.
+Preuves : `Pool<System.Object>` — ctor `0x1822BBDC0`, `Init` `0x1822BB580`
+(`_typeTemplate@0x10`, `_maxObjectCount@0x18`, `new Stack<T>(defaultCapacity)`
+`@0x20`), `GetRaw` `0x1822BB710` (Pop sinon `CreatePooledItem` + `CountAll++`
+`@0x40` + `OnTakeFromPool`), `Get` `0x1822BBC50` (`OverflowException
+"Pool object count exceed hard upper limit."`), `Release` `0x1822BB790`
+(`OnReleasedToPool` puis `Push` si `Count < _maxObjectCount`),
+`Release(PoolObject)` `0x1822BBD40`, `ReleaseAll` `0x1822BB8D0`,
+`Reserve` `0x1822BB820` (`_countAll += count`, `CreatePooledItem`, action,
+`Push`). `PoolObject<T>` porte `value` et `Dispose()` → `owner.Release(this)`.
 
 ### 13.4 `PriorityQueue<TElement,TPriority>` (tas 4-aire)
 
@@ -507,18 +588,37 @@ public class PriorityQueue<TElement, TPriority>
         _version++;
     }
 
-    public TElement Dequeue()
+    public TElement Dequeue()                                  // 0x1822DD4E0
     {
-        if (_size == 0) throw new InvalidOperationException("Priority queue is empty.");
+        if (_size == 0)
+            throw new InvalidOperationException("SR.InvalidOperation_EmptyQueue");
         TElement element = _nodes[0].Item1;
-        RemoveRootNode();
+        RemoveRootNode();                                      // 0x180245640
         return element;
     }
 
-    public TElement Peek()
+    public TElement Peek()                                     // 0x1822DD460
     {
-        if (_size == 0) throw new InvalidOperationException("Priority queue is empty.");
+        if (_size == 0)
+            throw new InvalidOperationException("SR.InvalidOperation_EmptyQueue");
         return _nodes[0].Item1;
+    }
+
+    public bool TryDequeue(out TElement element, out TPriority priority)   // 0x1822DD580
+    {
+        if (_size == 0) { element = default; priority = default; return false; }
+        element  = _nodes[0].Item1;
+        priority = _nodes[0].Item2;
+        RemoveRootNode();
+        return true;
+    }
+
+    public bool TryPeek(out TElement element, out TPriority priority)      // 0x1822DD5F0
+    {
+        if (_size == 0) { element = default; priority = default; return false; }
+        element  = _nodes[0].Item1;
+        priority = _nodes[0].Item2;
+        return true;
     }
 
     private void MoveUp((TElement, TPriority) node, int nodeIndex)
@@ -578,10 +678,16 @@ public class PriorityQueue<TElement, TPriority>
 > **Pas de champ d'ordre d'insertion** : à priorité égale, l'ordre de sortie
 > n'est **pas** FIFO (contrainte de conception, cf. `LEDGER/02`).
 
-Preuves : `Arity = 4`, `Log2Arity = 2` (dump) ; noms
-`GetParentIndex`, `GetFirstChildIndex`, `MoveUpDefaultComparer`,
-`MoveDownDefaultComparer`, `Heapify`, `RemoveRootNode`, `Grow`,
-`InitializeComparer` (`Comparer<TPriority>.Default`).
+Preuves : `Arity = 4`, `Log2Arity = 2` (dump) ; `PriorityQueue<System.Int32,
+System.Single>` : `Enqueue` `0x1822DD260` (`_version++@0x2C`, `Grow` si
+`_nodes.Length == _size`, `MoveUp`), `Dequeue` `0x1822DD4E0` (`SR.InvalidOperation_EmptyQueue`),
+`Peek` `0x1822DD460`, `TryDequeue` `0x1822DD580`, `TryPeek` `0x1822DD5F0`,
+`EnqueueDequeue` `0x1822DD640`, `EnsureCapacity` `0x1822DE210`
+(`SR.ArgumentOutOfRange_NeedNonNegNum`, `"capacity"`), `Grow` `0x1822DE360`
+(`max(len*2, len+4, minCapacity)`), `Heapify` `0x1822DE4C0`
+(`(size-2)>>2` pour le parent du dernier nœud → 4-aire), `RemoveRootNode`
+`0x1822DE420` (`_size--`, déplace le dernier en racine, `MoveDown`),
+`InitializeComparer` `0x1822DEBA0` (`Comparer<TPriority>.Default`).
 
 ### 13.5 `OrderedDictionary<TKey,TValue>`
 
@@ -649,7 +755,10 @@ public class OrderedDictionary<TKey, TValue> : IDictionary<TKey, TValue>
 ```
 
 Preuves : champs `_innerList`, `_innerDictionary`, `_comparer` (dump) ;
-méthodes `Add`, `Insert(int,key,value)`, `GetAt`, `SetAt`, `Remove`.
+`OrderedDictionary<,>` (instanciation complètement partagée) : `Add`
+`0x182275EC0`, `get_Item` `0x1822766B0`, `set_Item` `0x1822767E0`, `Remove`
+`0x1822761E0`, `Insert` `0x182275020`, `GetAt` `0x182274A20`, `SetAt`
+`0x182274B80`, `TryGetValue` `0x1822765C0`, `Clear` `0x182275900`.
 
 ### 13.6 `ImmutableList<T>`
 
@@ -664,6 +773,10 @@ public sealed class ImmutableList<T> : IReadOnlyList<T>
     public IEnumerator<T> GetEnumerator() => _innerList.GetEnumerator();
 }
 ```
+
+Preuves : `ImmutableList<>` — ctor `0x1818AE9F0`, `get_Count` `0x1818AEAB0`,
+`get_Item` `0x1818AEAE0`, `Contains` `0x1818AEB90`, `GetEnumerator`
+`0x1818AED10`.
 
 ### 13.7 `IndexSetCollection`
 
@@ -724,10 +837,19 @@ public ref struct FastParallelArrayEnumerator<T1, T2>
 
     public (T1, T2) Current => _currentValue;
 
-    public bool MoveNext()
+    public bool MoveNext()                                     // 0x1816F4370
     {
-        if (++_index >= _span1.Length) return false;
-        _currentValue = (_span1[_index], _span2[_index]);
+        if (_index >= _span1.Length)      // fin : _index = Length+1, valeur remise à zéro
+        {
+            _index = _span1.Length + 1;
+            _currentValue = default;
+            return false;
+        }
+        int i = _index;
+        T1 a = _span1[i];
+        T2 b = _span2[i];
+        _index = i + 1;
+        _currentValue = (a, b);
         return true;
     }
 }
@@ -735,6 +857,9 @@ public ref struct FastParallelArrayEnumerator<T1, T2>
 
 > Utilisé par `NativeSparseDataSet<T>.GetEnumerator` (parcourt `_ids.Values` et
 > `_valuesArray` en parallèle) et `ComponentBuffer<T>.GetEnumerator`.
+> Preuve : `FastParallelArrayEnumerator<System.UInt32,System.Int32>.MoveNext`
+> `0x1816F4370` (`_span1` à `+0x08`/`+0x10`, `_span2` à `+0x18`/`+0x20`,
+> `_index` à `+0x28`, `_currentValue` à `+0x00`).
 
 ### 13.9 `SparseDataSet<T>.SlowEnumerator<T>` (rappel)
 

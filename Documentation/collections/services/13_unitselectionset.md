@@ -168,8 +168,8 @@ return best
 
 Désassemblage : `mov r14d, 0x80000000` (score initial), `call
 EntityConfig.GetEntityConfig`, `mov esi, [rax+0x20]`, comparaison `cmp r14d,
-esi`, `jge`. Le champ `+0x20` est un entier de priorité ; son nom exact n'est
-pas résolu (voir [`../07_pieges_et_limites.md`](../07_pieges_et_limites.md)).
+esi`, `jge`. Le champ `+0x20` est **`EntityConfig.LeaderPriority`** (int),
+prouvé par le dump managé (`DiffableCs/RGame/Uncapped/EntityConfig.cs`).
 
 ### 3.6 `CalculateCentermostUnit(ReadOnlySpan<uint> entities)` — prouvé `0x183C650E0`
 
@@ -313,7 +313,7 @@ est choisie.
 |---|---|---|
 | champs et offsets | prouvé | dump managé |
 | `GetSelectionLeader` (`_recomputeOverallLeader`, `_backupLeader`) | prouvé | `0x183C63DF0` |
-| `PickBestLeader` (score `EntityConfig+0x20`) | prouvé | `0x183C65CD0` |
+| `PickBestLeader` (score `EntityConfig.LeaderPriority` `+0x20`) | prouvé | `0x183C65CD0` |
 | `CalculateCentermostUnit` | prouvé | `0x183C650E0` |
 | `StreamSubsetByAbilityGroup` | prouvé | `0x183C658A0` |
 | messages d'erreur | prouvé | `0x183C661B0`, `0x183C66610`, `0x183C68F00` |
@@ -422,7 +422,7 @@ public uint PickBestLeader()
         if (!HasPosition(entityId)) continue;
         IntKey<UnitType> type = _simFrames.Current.TypeBuffer[entityId];
         EntityConfig cfg = _staticGameData.GetEntityConfig(type);
-        int score = cfg.Priority;            // champ EntityConfig+0x20
+        int score = cfg.LeaderPriority;      // champ EntityConfig+0x20 (prouvé)
         if (best == uint.MaxValue || score > bestScore) { best = entityId; bestScore = score; }
     }
     return best;

@@ -23,6 +23,8 @@ désassemblage ou reformulés en faits observés.
 | S5 | Désassemblages produits | `serveur/analysis/_dis_coll_core.txt`, `_dis_coll_fill.txt`, `_dis_coll_ctor.txt`, `_dis_coll_cab2.txt`, `_dis_coll_misc3.txt`, `_dis_coll_nsds.txt`, `_dis_coll_ops.u8.txt`, `_dis_coll_ops2.u8.txt`, `_dis_coll_batchA.u8.txt`, `_dis_coll_update.u8.txt`, `_coll_ctor.u8.txt` | preuves horodatées | artefacts générés (UTF-16) ; conversions `*.u8.txt` |
 | S6 | Désassemblages bruts LOT-02 | `%TEMP%/opencode/_collections_dis.txt`, `_collections_dis2.txt` | 140 + 16 méthodes | `_collections_dis3.txt` **vide** (noms génériques non indexés) |
 | S7 | Dumps résumés | `%TEMP%/opencode/_collections_methods.txt`, `_collections_methods2.txt` | calls/types/consts/strs par méthode | — |
+| S8 | **Carte d'adresses IL2CPP** | `serveur/Il2CppInspector_output/il2cpp.json` (clé `addressMap`) | `methodDefinitions`, `constructedGenericMethods` : nom + signature + **`virtualAddress`** pour **chaque** méthode, y compris les **instanciations génériques** | 298 Mo ; à parcourir en flux (prettifié) |
+| S9 | Champs managés (`Field offset`) | `DiffableCs/RGame/Uncapped/EntityConfig.cs` | nom ↔ offset des champs | offsets relatifs à l'objet (base `+0x10`) |
 
 **S1 est le point de départ, jamais la preuve du comportement.** Exemple :
 `SparseDataSet<T>` a des corps vides dans `DiffableCs` et des offsets à `0x0`,
@@ -40,6 +42,7 @@ Tous dans `E:\Battle Aces (Beta)\work\serveur\analysis` sauf mention contraire.
 | `il2cpp_disasm.py` | désassembler une ou plusieurs VA, avec annotations | `python -u il2cpp_disasm.py 0x183781CE0` |
 | `_method_index.py --rva` | retrouver le nom d'une adresse | `python -u _method_index.py --rva 0x183787770` |
 | `_method_index.py --contains` | lister les méthodes d'une chaîne | `python -u _method_index.py --contains NativeSparseDataSet` |
+| `find_group.py` | adresses des méthodes (y compris génériques) depuis `il2cpp.json` | `python -u find_group.py RingBuffer` |
 | `_audit_roadmap_types.py` | vérifier qu'un lot couvre bien les types | `python -u _audit_roadmap_types.py Uncapped.Collections Uncapped.Collections.ComponentBuffers` |
 | `_audit_doc_coverage.py` | mesurer la couverture documentaire | `python -u _audit_doc_coverage.py` |
 | `_check_ui_links.py` | vérifier les liens Markdown | `python -u _check_ui_links.py --root 'E:\Battle Aces (Beta)\work\Documentation'` |
@@ -60,6 +63,41 @@ Tous dans `E:\Battle Aces (Beta)\work\serveur\analysis` sauf mention contraire.
 `il2cpp_disasm.py` écrit en **UTF-16LE** quand sa sortie est redirigée par
 PowerShell. Les scripts de conversion de ce dossier relisent avec
 `encoding='utf-16'` et réécrivent en UTF-8 (`*.u8.txt`).
+
+### 2.3 Carte d'adresses IL2CPP (lève les limites « générique non indexé »)
+
+`names_index.tsv` ne contient que les méthodes **non génériques**. Pour les
+types génériques (`RingBuffer<T>`, `Pool<T>`, `PriorityQueue<,>`, …),
+`serveur/Il2CppInspector_output/il2cpp.json` fournit la **table
+d'adresses complète** :
+
+```text
+il2cpp.json
+└─ addressMap
+   ├─ methodDefinitions[]          { virtualAddress, name, signature, dotNetSignature, group }
+   ├─ constructedGenericMethods[]  (idem, pour les instanciations génériques)
+   ├─ functionAddresses[], typeInfoPointers[], methodInfoPointers[], ...
+```
+
+- `serveur/analysis/find_group.py <groupe>` : liste `adresse | dotNetSignature |
+  group` filtré par **type** (grep linéaire, ne charge pas les 298 Mo).
+  ```powershell
+  python -u find_group.py RingBuffer
+  python -u find_group.py "Collections/Pool"
+  ```
+- Le `group` d'une instanciation ressemble à
+  `RGame.Collections.dll/Uncapped/Collections/RingBuffer\u00601[System/Object]`
+  (`\u0060` = backtick, `\u002B` = `+`).
+- Chaque `virtualAddress` est une **VA absolue** (`0x1_8…`) directement
+  désassemblable par `il2cpp_disasm.py`.
+
+Les corps des méthodes génériques de ce dossier ont été prouvés ainsi
+(`RingBuffer<System.Object>`, `Pool<System.Object>`,
+`PriorityQueue<System.Int32,System.Single>`, `FixedCapacityArray<System.Object>`,
+`SparseDataSet<System.Int32>`, `NativeSparseDataSet<System.Single>`,
+`OrderedDictionary<,>`, `ImmutableList<>`, `FastParallelArrayEnumerator<,>`).
+Preuve de sortie : `serveur/analysis/_coll_generic_addrs.tsv`,
+`_coll_addrs_summary.txt`, `_dis_coll_generics.u8.txt`.
 
 ---
 
@@ -86,8 +124,11 @@ Exemples vérifiés dans ce lot :
   apparaissent dans `_collections_dis2.txt` suivis de plusieurs corps
   concaténés (UnityEngine.UI / Array.Copy) : seule la **première** fonction
   (tête de `.pdata`) est la bonne ;
-- `0x183110D50` (`EntityComponentBuffers.SimFrameUpdate`) affiche un corps
-  d'événement UI : le vrai corps est **invisible** (fusionné) ;
+- `0x183110D50` (`EntityComponentBuffers.SimFrameUpdate`) : **faux alias** —
+  le corps réel au VA `0x183110D50` est bien `_lastFrameBuffers = last ;
+  _currentFrameBuffers = current` (deux stores + barrière GC). La table
+  `il2cpp.json` confirme l'adresse ; ne pas conclure à l'alias depuis un dump
+  qui concatène des fonctions voisines ;
 - `0x1804CB580` (`RingBuffer<T>.Pop`) n'a **pas** de nom dans l'index (code
   générique partagé) mais est appelé directement par
   `SimFrameCollection.PopFrame` (`jmp 0x1804CB580`), ce qui l'identifie.
@@ -152,16 +193,15 @@ Prouvé par les comparaisons `cmp eax, 3 / 1 / 2` dans
 
 | Sujet | Statut | Raison |
 |---|---|---|
-| corps des méthodes génériques (`SparseDataSet<T>.Add`, `FixedCapacityArray<T>.Add`, `Pool<T>.Get`, `PriorityQueue<,>.Dequeue`) | **prouvé (structure) / non indexé (corps)** | code partagé IL2CPP ; prouvés par les instanciations concrètes et les ctors |
-| `EntityComponentBuffers.SimFrameUpdate` (`0x183110D50`) | **limite** | VA fusionnée avec un corps UI (`identical code folding`) |
-| `Pool<T>` : champs | **prouvé par source + ctor** | aucun corps non générique indexé |
-| sémantique exacte du champ `EntityConfig+0x20` utilisé par `PickBestLeader` | **observé** | lu comme score de comparaison ; nom de champ non résolu |
-| axes exacts du `FlipPerspective` | **observé** | `xorps` avec masque de signe sur les composantes ; appliqué dans `Populate*` |
-| valeurs runtime des buffers (positions, PV réels) | **runtime** | nécessite une capture de partie |
+| corps des méthodes **génériques** (`RingBuffer<T>`, `Pool<T>`, `PriorityQueue<,>`, `FixedCapacityArray<T>`, `SparseDataSet<T>`, `NativeSparseDataSet<T>`, `OrderedDictionary<,>`, `ImmutableList<T>`, `FastParallelArrayEnumerator<,>`) | **résolu** | adresses des instanciations concrètes obtenues par `il2cpp.json` (`addressMap`), puis désassemblées (§2.3) |
+| `EntityComponentBuffers.SimFrameUpdate` (`0x183110D50`) | **résolu** | corps = `_lastFrameBuffers = last ; _currentFrameBuffers = current` |
+| sémantique du champ `EntityConfig+0x20` utilisé par `PickBestLeader` | **résolu** | c'est **`EntityConfig.LeaderPriority`** (dump managé) |
+| axes exacts du `FlipPerspective` | **résolu** | vecteurs → **`(-x, y, -z)`** ; masque de signe `-0.0f` (`0x1864E5E00`) |
+| valeurs runtime des buffers (positions, PV réels) | **runtime** | nécessite une capture de partie (mesure, pas description) |
 
-**Aucune de ces limites ne bloque la reproduction du contrat ni l'écriture de
-code de lecture** : elles portent sur des noms internes ou des valeurs
-d'exécution.
+**Aucune limite ne reste ouverte sur le contrat, les structures ou les
+algorithmes** : les seules mesures restantes sont des **valeurs d'exécution**
+(positions/PV réels), obtenues au runtime.
 
 ---
 

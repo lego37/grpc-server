@@ -195,16 +195,9 @@ public class SparseDataSet<T> : IReadOnlySparseDataSet<T>, ISparseDataSet_Common
 
     public void Add(uint id, T value)
     {
-        if (_ids.Add(id, out int index))
-        {
-            _values[index] = value;
-            _version++;
-        }
-        else
-        {
-            _values[_ids.GetIndex(id)] = value;     // remplace
-            _version++;
-        }
+        bool added = _ids.Add(id, out int index);   // index = nouvel index OU index existant
+        _values[index] = value;                     // ajout OU remplacement
+        if (added) _version++;                       // version++ seulement à l'ajout
     }
 
     internal void AddUnchecked(uint id, T value)
@@ -263,3 +256,8 @@ internal sealed class SparseDataSetDebugView<T>
 
 Preuves : `_values@0x10`/`_ids@0x18` (`0x183788600`), ctors
 `SparseDataSet<T>(SparseSet)` et `(int,int)`, `Fill_Unchecked` (ids+values).
+Corps prouvés via `SparseDataSet<System.Int32>` / `<System.Object>` :
+`Add` `0x1825E4270`/`0x1825E66C0`, `Remove` `0x1825E5020`, `TryGetValue`
+`0x1825DA3F0`, `get_Item` `0x1825DA4B0`, `Contains` `0x1825DA470`,
+`get_Ids` `0x1825D95E0`, `get_Values` `0x1825D9510`, `GetEnumerator`
+`0x1825DA990`.

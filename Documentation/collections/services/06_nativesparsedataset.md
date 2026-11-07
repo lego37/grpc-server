@@ -264,4 +264,10 @@ public class NativeSparseDataSet<T> : IReadOnlyNativeSparseDataSet<T>, ISparseDa
 Preuves : ctors `0x1821D7F90`/`0x1821D8030`/`0x1821D7FC0` ; offsets prouvés ;
 messages `0x1821D83B0`/`0x1821D8460`/`0x1821D87C0` ; `Clear` `0x1821D88E0` ;
 `Contains` `0x1821D8640` ; `get_Item` `0x1821D8680` ; `TryGet` `0x1821D8700` ;
-`get_Count` `0x1821D82F0`.
+`get_Count` `0x1821D82F0`. Corps prouvés via `NativeSparseDataSet<System.Single>` :
+`Add` `0x1821D96B0` (`_ids.Add(id,out index)`, `_valuesArray[index]=value`,
+`_version++` si ajouté), `AddUnchecked` `0x1821D9600` (`_valuesArray[_ids.Count]=value`,
+`_ids.AddUnchecked(id)`, `_version++`), `TryGet` `0x1821D97F0` (lecture via
+`_valuesSlice`), `MarshallForJob` `0x1821D81C0` (`_sparse`=`_ids._sparse`,
+`_dense`=`_ids.ValuesAsSlice`, `_valueMask`=`_ids.ValueMask` `@0x1C`,
+`_data`=`_valuesSlice`).

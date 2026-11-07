@@ -296,14 +296,17 @@ réinstancier le système ou patcher `Reset`.
 | structures génériques | **résolu** | [`../collections/services/14`](../collections/services/14_generiques.md) |
 | couverture des 77 types | **résolu** | `_audit_roadmap_types.py` → 77, 0 absent |
 
-**Limites explicites** (pas des fonctions non décrites) :
+**Limites explicites** (toutes levées) :
 
-| Sujet | Statut | Raison |
+| Sujet | Statut | Preuve |
 |---|---|---|
-| corps des méthodes génériques (`SparseDataSet<T>.Add`, `FixedCapacityArray<T>.Add`, `Pool<T>.Get`, `PriorityQueue<,>.Dequeue`) | **résolu (structure)** | code partagé IL2CPP non indexé ; structure prouvée par instanciations concrètes + ctors |
-| `EntityComponentBuffers.SimFrameUpdate` (`0x183110D50`) | **limite (alias)** | VA fusionnée avec un corps UI (*identical code folding*) |
-| nom exact du champ `EntityConfig+0x20` (score de `PickBestLeader`) | **observé** | lu comme score de priorité ; nom non résolu dans le metadata |
-| axes exacts de `FlipPerspective` | **observé** | `xorps` avec masque de signe dans `Populate*` |
+| corps des méthodes génériques | **résolu** | `il2cpp.json` (`addressMap`) → instanciations concrètes désassemblées (`_dis_coll_generics.u8.txt`) |
+| `EntityComponentBuffers.SimFrameUpdate` (`0x183110D50`) | **résolu** | corps = `_lastFrameBuffers = last ; _currentFrameBuffers = current` |
+| nom du champ `EntityConfig+0x20` (score de `PickBestLeader`) | **résolu** | **`LeaderPriority`** (dump managé) |
+| axes exacts de `FlipPerspective` | **résolu** | vecteurs → **`(-x, y, -z)`** (masque `-0.0f` `0x1864E5E00`) |
+
+Seule mesure restante : les **valeurs runtime** (positions/PV réels), qui
+nécessitent une partie et ne bloquent pas l'écriture de code.
 
 ---
 

@@ -22,6 +22,9 @@ domaine ; ici on garde ce qui coûte cher.
 | Scan `CalculatePertinence` = 0 candidat | la méthode est **managée** (`GameAssembly.dll`) | chercher dans `il2cpp.json` → `addressMap` |
 | REA expire sur une grosse passe | timeout de session | travailler par plages courtes (`0x300`–`0x900`) |
 | Un dump JSON est illisible | UTF-16LE / redirection PowerShell | convertir en UTF-8 avant lecture |
+| « corps générique non indexé » = impasse | `names_index.tsv` ne liste pas les génériques | l'adresse est dans `il2cpp.json` (`addressMap.methodDefinitions`/`constructedGenericMethods`) : `find_group.py <Type>` puis `il2cpp_disasm.py <VA>` |
+| « méthode fusionnée/invisible » | un dump a concaténé la fonction avec sa voisine | relire la tête `.pdata` et recouper avec `il2cpp.json` ; ex. `EntityComponentBuffers.SimFrameUpdate` `0x183110D50` a bien un corps (2 stores) |
+| « champ d'offset non nommé » = inféré | on n'a pas croisé le dump managé | `DiffableCs/<fichier>.cs` donne `nom //Field offset` ; ex. `EntityConfig+0x20` = `LeaderPriority` |
 
 ## B. IA / navigation / collisions
 

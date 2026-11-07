@@ -17,32 +17,43 @@ avec les artefacts disponibles.
 | `Burst`/Jobs | `MarshallForJob()` renvoie une struct blittable | `NativeSparseSetJobData<T>` |
 | `Span<T>`/`Memory<T>` | API de lecture moderne ; pas d'allocation | `FixedCapacityArray<T>.Span/Memory`, `ComponentArrayBuffer<T>.get_Item` |
 | `Range` (`System.Range`) | `ComponentArrayBuffer` indexe par `Range` | `ComponentBuffer<Range> _rangeBuffer` |
-| pas de `Dictionary<TKey,TValue>` non ordonné pour la sélection | `UnitSelectionSet` utilise `Dictionary<IntKey<UnitType>, LedUnitSet>` (ordre non garanti) | dump managé |
+| `Dictionary<IntKey<UnitType>, LedUnitSet>` | ordre d'itération non garanti | dump managé |
 
 ---
 
 ## 2. IL2CPP / code générique
 
-**Contrainte majeure** : les méthodes des types génériques
-(`SparseDataSet<T>`, `NativeSparseDataSet<T>`, `RingBuffer<T>`,
-`FixedCapacityArray<T>`, `Pool<T>`, `PriorityQueue<,>`, `OrderedDictionary<,>`,
-`ImmutableList<T>`) sont **partagées** (ou inlinées) et **n'apparaissent pas**
-dans `names_index.tsv`. Conséquence :
+**Contrainte** : les méthodes des types génériques (`SparseDataSet<T>`,
+`NativeSparseDataSet<T>`, `RingBuffer<T>`, `FixedCapacityArray<T>`, `Pool<T>`,
+`PriorityQueue<,>`, `OrderedDictionary<,>`, `ImmutableList<T>`) sont
+**partagées** (ou inlinées) et **n'apparaissent pas** dans `names_index.tsv`.
 
-- on ne peut pas désassembler `SparseDataSet<T>.Add` par son nom ;
-- on **doit** passer par une **instanciation concrète** (type valeur) ou par un
-  appel depuis une méthode non générique.
+**Résolution (prouvée)** : `serveur/Il2CppInspector_output/il2cpp.json`
+contient la table `addressMap` avec une entrée `{virtualAddress, name, signature,
+dotNetSignature, group}` pour **chaque** instanciation générique
+(`constructedGenericMethods`). On lit donc l'**adresse** de chaque corps
+générique, puis on le désassemble normalement (`il2cpp_disasm.py`).
 
-Instanciations concrètes indexées utilisables comme preuve :
+```powershell
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+python -u find_group.py "Collections/Pool"      # adresse de chaque méthode
+python -u il2cpp_disasm.py 0x1822BB710          # GetRaw
+```
 
-| Méthode | VA | Prouve |
-|---|---|---|
-| `ComponentBuffer<Range>.Fill_Unchecked` | `0x183788600` | `SparseDataSet<T>._values @0x10`, `._ids @0x18` |
-| `ComponentArrayBuffer<StatusEffectData>.AddValuesAndMapRange` | `0x182C1C3B0` | layout `ComponentArrayBuffer` |
-| `ComponentArrayBuffer<StatusEffectData>.TryGetValue` | `0x182C1CA00` | `FixedCapacityArray.Count @0x10`, `._data @0x18` |
-| `ComponentArrayBuffer<StatusEffectData>.Remove` | `0x182C1CCD0` | `_version @0x20` |
-| `NativeSparseDataSet<Quaternion>` ctors | `0x1821D7F90`/`0x1821D8030`/`0x1821D7FC0` | layout `NativeSparseDataSet` |
-| `RingBuffer<…>.Pop` (appelé par `PopFrame`) | `0x1804CB580` | layout `RingBuffer` |
+Instanciations concrètes utilisées comme preuve :
+
+| Instanciation | Méthodes prouvées (VA) |
+|---|---|
+| `RingBuffer<System.Object>` | ctor `0x182505110`, `Push` `0x1825053C0`, `Pop` `0x182505320`, `TryGet` `0x1825051C0`, `Clear` `0x182505610`, `Contains` `0x182505550` |
+| `Pool<System.Object>` | `Init` `0x1822BB580`, `GetRaw` `0x1822BB710`, `Get` `0x1822BBC50`, `Release` `0x1822BB790`, `Reserve` `0x1822BB820` |
+| `PriorityQueue<System.Int32,System.Single>` | `Enqueue` `0x1822DD260`, `Dequeue` `0x1822DD4E0`, `Peek` `0x1822DD460`, `Heapify` `0x1822DE4C0` |
+| `FixedCapacityArray<System.Object>` | `Add` `0x181713870`, `RemoveAt` `0x1817138B0`, `CopyFrom` `0x181713C10`, `Clear` `0x181713B10` |
+| `SparseDataSet<System.Int32>` / `<System.Object>` | `Add` `0x1825E4270`, `Remove` `0x1825E5020`, `TryGetValue` `0x1825DA3F0` |
+| `NativeSparseDataSet<System.Single>` | `Add` `0x1821D96B0`, `AddUnchecked` `0x1821D9600`, `TryGet` `0x1821D97F0`, `MarshallForJob` `0x1821D81C0` |
+| `OrderedDictionary<,>` | `Add` `0x182275EC0`, `get_Item` `0x1822766B0`, `Insert` `0x182275020`, `GetAt` `0x182274A20` |
+| `ImmutableList<>` | ctor `0x1818AE9F0`, `get_Item` `0x1818AEAE0` |
+| `FastParallelArrayEnumerator<System.UInt32,System.Int32>` | `MoveNext` `0x1816F4370` |
+| `ComponentBuffer<Range>`, `ComponentArrayBuffer<StatusEffectData>`, `NativeSparseDataSet<Quaternion>` | `0x183788600`, `0x182C1C3B0`, `0x1821D7F90` |
 
 ---
 
@@ -104,16 +115,18 @@ Instanciations concrètes indexées utilisables comme preuve :
 
 ---
 
-## 7. Ce qui est impossible avec les artefacts
+## 7. Ce qui n'est pas dérivable des artefacts seuls
 
-| Impossible | Raison | Contournement |
+Tout le **contrat, les structures et les algorithmes** sont dérivés (voir
+`00_sources_et_preuves.md` §6, aucune limite ouverte). Il ne reste que des
+**mesures** :
+
+| Non mesuré ici | Raison | Contournement |
 |---|---|---|
-| désassembler un corps générique par nom | code partagé | instanciation concrète / ctor |
-| lire un champ privé sans offset prouvé | pas de PDB | désassembler un ctor/une méthode |
-| observer `EntityComponentBuffers.SimFrameUpdate` | VA fusionnée (`0x183110D50`) | lire via ses propriétés |
-| garantir l'ordre du `Dictionary<IntKey<UnitType>,…>` | ordre d'itération non garanti | trier explicitement |
-| reproduire une valeur runtime sans partie | état de simulation | lancer le jeu + Frida |
-| exécuter le code managé hors du build | IL2CPP natif | harnais Frida sur `GameAssembly.dll` |
+| valeurs runtime (positions, PV, statuts réels) | état de simulation | lancer le jeu + Frida |
+| exécution du code managé hors du build | IL2CPP natif | harnais Frida sur `GameAssembly.dll` |
+| ordre d'itération du `Dictionary<IntKey<UnitType>,…>` | non garanti par .NET | trier explicitement |
+| valeurs backend retail | backend non livré | FrontEmu / protos |
 
 ---
 

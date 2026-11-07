@@ -131,6 +131,16 @@ flatbuffer fourni par `Simulation` ; ils sont **exposés en lecture seule**
 > d'**écrire du code** (remplacer une fonction « juste appelée »), pas seulement
 > de décrire le fonctionnement.
 
+> **Corps des génériques prouvés** : les méthodes des types génériques
+> (`RingBuffer<T>`, `Pool<T>`, `PriorityQueue<,>`, `FixedCapacityArray<T>`,
+> `SparseDataSet<T>`, `NativeSparseDataSet<T>`, `OrderedDictionary<,>`,
+> `ImmutableList<T>`, `FastParallelArrayEnumerator<,>`) sont désormais
+> **désassemblées** : `serveur/Il2CppInspector_output/il2cpp.json`
+> (`addressMap`) fournit l'adresse de chaque instanciation concrète
+> (outil `serveur/analysis/find_group.py`). Voir
+> [`00_sources_et_preuves.md`](00_sources_et_preuves.md) §2.3 et
+> [`services/14_generiques.md`](services/14_generiques.md) §13.
+
 Toute fiche dont l'état n'est pas « complet » est un **bug de documentation** :
 voir [`../LEDGER/09_roadmap_documentation.md`](../LEDGER/09_roadmap_documentation.md)
 (lot LOT-02).

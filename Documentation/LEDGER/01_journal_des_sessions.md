@@ -649,6 +649,42 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-02 : levée des limites par la table d'adresses IL2CPP (session 19c)
+- **Outils archivés exploités** : `serveur/Il2CppInspector_output/il2cpp.json`
+  (produit par `Il2CppInspectorRedux.CLI`) contient `addressMap` avec une entrée
+  `{virtualAddress, name, signature, dotNetSignature, group}` pour **chaque**
+  méthode, y compris les **instanciations génériques** (`constructedGenericMethods`).
+  Nouvel outil : `serveur/analysis/find_group.py <Type>` (grep linéaire du JSON
+  prettifié, sans charger 298 Mo). `UnityPy` est installé (module `UnityPy`)
+  mais n'a pas été nécessaire ici.
+- **Corps des génériques prouvés** (désassemblés, `_dis_coll_generics.u8.txt`) :
+  `RingBuffer<System.Object>` (ctor `0x182505110`, `Push` `0x1825053C0`,
+  `Pop` `0x182505320`, `Peek` `0x182505280`, `TryGet` `0x1825051C0`,
+  `Clear` `0x182505610`, `Contains` `0x182505550`) ; `Pool<System.Object>`
+  (`Init` `0x1822BB580`, `GetRaw` `0x1822BB710`, `Get` `0x1822BBC50`,
+  `Release` `0x1822BB790`, `Reserve` `0x1822BB820`) ;
+  `PriorityQueue<Int32,Single>` (`Enqueue` `0x1822DD260`, `Dequeue`
+  `0x1822DD4E0`, `Heapify` `0x1822DE4C0`) ; `FixedCapacityArray<Object>`
+  (`Add` `0x181713870`, `RemoveAt` `0x1817138B0`, `CopyFrom` `0x181713C10`) ;
+  `SparseDataSet<Int32>` (`Add` `0x1825E4270`, `Remove` `0x1825E5020`) ;
+  `NativeSparseDataSet<Single>` (`Add` `0x1821D96B0`, `MarshallForJob`
+  `0x1821D81C0`) ; `OrderedDictionary<,>` ; `ImmutableList<>` ;
+  `FastParallelArrayEnumerator<,>`.
+- **Limites levées** :
+  - `EntityComponentBuffers.SimFrameUpdate` `0x183110D50` = **2 stores**
+    (`_lastFrameBuffers = last ; _currentFrameBuffers = current`) : l'ancienne
+    conclusion « alias/fusionné » était une **erreur de lecture** (dump ayant
+    concaténé la fonction voisine) ;
+  - `EntityConfig+0x20` = **`LeaderPriority`** (dump managé `EntityConfig.cs`) ;
+  - `FlipPerspective` : vecteurs → **`(-x, y, -z)`** (masque `-0.0f`
+    `0x1864E5E00`).
+- Fiches corrigées : `collections/00`, `05`, `07`, `README`,
+  `services/05`, `06`, `10`, `13`, `14` ; `LEDGER/02`, `04`.
+- Vérification : `_audit_roadmap_types.py` → 77 types, 0 absent ; liens 0 cassé ;
+  fences paires.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

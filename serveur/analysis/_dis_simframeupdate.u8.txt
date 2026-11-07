@@ -1,0 +1,60 @@
+==============================================================================================================
+### Void SimFrameUpdate(IReadOnlySimFrameComponentBuffers, IReadOnlySimFrameComponentBuffers)   (0x183110D50, taille max 0x1200)
+   0x183110D50: mov eax, dword ptr [rip + 0x3d356f2]   0x186E46448
+   0x183110D56: lea r9, [rcx + 0x18]
+   0x183110D5A: mov qword ptr [r9], rdx
+   0x183110D5D: mov r10, r8
+   0x183110D60: lea r11, [rip + 0x3d59359]             0x186E6A0C0
+   0x183110D67: mov r8, rcx
+   0x183110D6A: test eax, eax
+   0x183110D6C: je 0x183110daf
+   0x183110D6E: shr r9, 0xc
+   0x183110D72: and r9d, 0x1fffff
+   0x183110D79: mov eax, r9d
+   0x183110D7C: shr rax, 6
+   0x183110D80: and r9d, 0x3f
+   0x183110D84: lea rdx, [r11 + rax*8]
+   0x183110D88: prefetchw byte ptr [rdx + 0x462e0]
+   0x183110D8F: nop
+   0x183110D90: mov rax, qword ptr [rdx + 0x462e0]
+   0x183110D97: mov rcx, rax
+   0x183110D9A: bts rcx, r9
+   0x183110D9E: lock cmpxchg qword ptr [rdx + 0x462e0], rcx
+   0x183110DA7: jne 0x183110d90
+   0x183110DA9: mov eax, dword ptr [rip + 0x3d35699]   0x186E46448
+   0x183110DAF: add r8, 0x20
+   0x183110DB3: mov qword ptr [r8], r10
+   0x183110DB6: test eax, eax
+   0x183110DB8: je 0x183110df9
+   0x183110DBA: shr r8, 0xc
+   0x183110DBE: and r8d, 0x1fffff
+   0x183110DC5: mov eax, r8d
+   0x183110DC8: shr rax, 6
+   0x183110DCC: and r8d, 0x3f
+   0x183110DD0: lea rdx, [r11 + rax*8]
+   0x183110DD4: prefetchw byte ptr [rdx + 0x462e0]
+   0x183110DDB: nop dword ptr [rax + rax]
+   0x183110DE0: mov rax, qword ptr [rdx + 0x462e0]
+   0x183110DE7: mov rcx, rax
+   0x183110DEA: bts rcx, r8
+   0x183110DEE: lock cmpxchg qword ptr [rdx + 0x462e0], rcx
+   0x183110DF7: jne 0x183110de0
+   0x183110DF9: ret
+   0x183110DFA: int3
+   0x183110DFB: int3
+   0x183110DFC: int3
+   0x183110DFD: int3
+   0x183110DFE: int3
+   0x183110DFF: int3
+   0x183110E00: mov qword ptr [rsp + 8], rbx
+   0x183110E05: mov qword ptr [rsp + 0x10], rsi
+   0x183110E0A: push rdi
+   0x183110E0B: sub rsp, 0x30
+   0x183110E0F: mov rbx, qword ptr [rcx + 0x18]
+   0x183110E13: mov rsi, rdx
+   0x183110E16: mov rdi, rcx
+   0x183110E19: xor edx, edx
+   0x183110E1B: mov rcx, qword ptr [rcx + 0x10]
+   0x183110E1F: call 0x184e255d0                       0x184E255D0  ;= Int32 op_Implicit(ExposedProperty)
+   0x183110E24: test rbx, rbx
+   0x183110E27: je 0x183110e95

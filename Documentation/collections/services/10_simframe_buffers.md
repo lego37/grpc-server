@@ -192,8 +192,10 @@ Propriétés : `ArmyId`, `EntityId`, `LocationAtFrameStart/End`,
 `RotationAtFrameStart/End`, `VelocityAtFrameEnd`, `PrevState`, `State`,
 `UnitType`, `ResourceBuildingData`, `TechInfo`.
 
-> `SimFrameUpdate` (`0x183110D50`) est une VA **fusionnée** (alias UI) : le
-> corps exact n'est pas lisible ; les sorties sont prouvées par les propriétés.
+> `SimFrameUpdate` (`0x183110D50`) : corps **prouvé** (deux stores d'indices) —
+> `_lastFrameBuffers = last`, `_currentFrameBuffers = current`. `Initialize`
+> pose `EntityId` puis appelle `SimFrameUpdate(current, current)` (les deux vues
+> pointent la frame initiale).
 
 ---
 
@@ -439,7 +441,11 @@ public void FlipPerspective(bool flipPerspective)
 }
 ```
 
-Preuve : `0x18378BE90`.
+Preuve : `0x18378BE90`. Les `Populate*` appliquent un `xorps` avec le masque de
+signe `-0.0f` en chaque lane (constante `0x1864E5E00` = `00000080`×4) ; après
+réassemblage via `unpcklps`, un vecteur position/vélocité devient **`(-x, y, -z)`**
+(négation de X et Z, Y conservé = symétrie par rapport à l'axe Y / rotation 180°
+autour de Y).
 
 ### 10.6 `GatherMetrics`
 
@@ -586,8 +592,9 @@ public sealed class EntityComponentBuffers
         SimFrameUpdate(current, current);   // les deux vues pointent la frame initiale
     }
 
-    // corps de SimFrameUpdate aliasé (VA 0x183110D50) ; la sémantique prouvée est :
-    // _lastFrameBuffers = last ; _currentFrameBuffers = current
+    // SimFrameUpdate (0x183110D50) : corps PROUVÉ — deux stores
+    //   _lastFrameBuffers (+0x18) = last
+    //   _currentFrameBuffers (+0x20) = current   (barrière d'écriture GC)
     public void SimFrameUpdate(IReadOnlySimFrameComponentBuffers last,
                                IReadOnlySimFrameComponentBuffers current)
     {
