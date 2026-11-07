@@ -29,6 +29,7 @@ DEFAULT_ROOTS = [
     "HDRP",
     "collections",
     "objectives",
+    "animation",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

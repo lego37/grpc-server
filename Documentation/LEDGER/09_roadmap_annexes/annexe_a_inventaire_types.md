@@ -708,7 +708,7 @@ frontière de code.
 |---|---:|---|
 | Capacités et combat | 96 | `AbilityButtonActivationStatus`, `AbilityCostResult`, `AbilityDefinitionToProto`, `AbilityGroupType`, `AbilityGroupUIVisibilityState` — **lot LOT-04** : 118 types documentés dans [`../../abilities/`](../../abilities/README.md) |
 | Config, définitions, prédicats | 81 | `ABTestingBotConfigDefinition`, `AIManagementConfigDefinition`, `AIPlayerNameManagementConfigDefinition`, `AIS_EnabledConfig`, `ActivateTransformLabelEventConfig` |
-| Animation et playables | 36 | `AnimancerComponentClip`, `AnimancerPerfRig`, `AnimancerTestRig`, `AnimationEventHandle`, `AnimationEventLabelDelegate` |
+| Animation et playables | 36 | `AnimancerComponentClip`, `AnimancerPerfRig`, `AnimancerTestRig`, `AnimationEventHandle`, `AnimationEventLabelDelegate` — **lot LOT-06** : 51 types documentés dans [`../../animation/`](../../animation/README.md) |
 | Unités et sélection | 43 | `AllUnitsIdleCondition`, `AllUnitsKilledCondition`, `BaseSelectionCircle`, `CollectionUnitItemModel`, `ControlGroupButtonAction` |
 | Audio | 33 | `ActiveSoundEventSorter`, `AlertEventAnnouncerAudioPair`, `AudioChannelHelpers`, `AudioCollision`, `AudioContainerSourceComponent` |
 | États, labels, présentation | 55 | `AIUpdateLabelDelegate`, `AutoPanState`, `BindingState`, `BoomStreakStateRequirement`, `CachedLabelSet` |

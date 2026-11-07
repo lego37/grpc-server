@@ -235,6 +235,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2l. Animation, Animancer et événements (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| N1 | Cartographie (51 types + enums) | **COMPLETED** | [`../animation/01_cartographie_stack.md`](../animation/01_cartographie_stack.md) |
+| N2 | Flux d'exécution (événement → Animancer) | **COMPLETED** | [`../animation/02_flux_execution.md`](../animation/02_flux_execution.md) |
+| N3 | Dépendances | **COMPLETED** | [`../animation/03_dependances.md`](../animation/03_dependances.md) |
+| N4 | Points d'entrée et extensions | **COMPLETED** | [`../animation/04_points_entree_et_extensions.md`](../animation/04_points_entree_et_extensions.md) |
+| N5 | Contraintes (Unity, Animancer) | **COMPLETED** | [`../animation/05_contraintes.md`](../animation/05_contraintes.md) |
+| N6 | Recettes reproductibles | **COMPLETED** | [`../animation/06_recettes.md`](../animation/06_recettes.md) |
+| N7 | Pièges et limites | **COMPLETED** | [`../animation/07_pieges_et_limites.md`](../animation/07_pieges_et_limites.md) |
+| N8 | Vérifications exécutables | **COMPLETED** | [`../animation/08_verifications.md`](../animation/08_verifications.md) |
+| N9 | Modèle + pont + événements + composants | **COMPLETED** | [`../animation/09`](../animation/09_modele_de_donnees.md) … [`12`](../animation/12_composants_et_audio.md) |
+| N10 | 8 fiches de service + 5 fonctions | **COMPLETED** | [`../animation/services/README.md`](../animation/services/README.md), [`../animation/fonctions/README.md`](../animation/fonctions/README.md) |
+| N11 | Couverture des 51 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _anim_types.txt` → 51, 0 absent |
+| N12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `animation/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

@@ -441,3 +441,31 @@ Scripting) : définitions, exécution, unités de graphe, UI, popups.
 | 7 fonctions | [`.../fonctions/README.md`](../objectives/fonctions/README.md) | complet |
 | Dump des graphes | [`.../annexes/graphes.md`](../objectives/annexes/graphes.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _objectives_types.txt` → 119, 0 absent | complet |
+
+---
+
+## 20. Animation, Animancer et événements (8 fiches de service + 5 fonctions)
+
+Index : [`animation/README.md`](../animation/README.md). Couvre **51 types**
+`Uncapped` : configs/événements, clips, pont Animancer, timeline, sync,
+composants, audio playable.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`animation/00`](../animation/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../animation/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../animation/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../animation/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../animation/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../animation/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../animation/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../animation/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../animation/08_verifications.md) | complet |
+| Modèle de données | [`.../09_modele_de_donnees.md`](../animation/09_modele_de_donnees.md) | complet |
+| Pont Animancer | [`.../10_animancer_et_bridge.md`](../animation/10_animancer_et_bridge.md) | complet |
+| Événements/timeline | [`.../11_evenements_et_timeline.md`](../animation/11_evenements_et_timeline.md) | complet |
+| Composants/audio | [`.../12_composants_et_audio.md`](../animation/12_composants_et_audio.md) | complet |
+| 8 fiches de service | [`.../services/README.md`](../animation/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../animation/fonctions/README.md) | complet |
+| Annexe Animancer | [`.../annexes/animancer.md`](../animation/annexes/animancer.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _anim_types.txt` → 51, 0 absent | complet |

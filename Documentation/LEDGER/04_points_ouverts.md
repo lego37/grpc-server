@@ -375,6 +375,26 @@ périmètre (LOT-11) ; l'édition des graphes nécessite l'éditeur Unity.
 
 ---
 
+## 5quinquies. Animation, Animancer et événements (LOT-06) — résolu
+
+**Statut** : **résolu** pour le pont Animancer, les événements, la timeline et la
+synchronisation.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| pont Animancer | **résolu** | `PlayInternal` `0x183BA48B0` |
+| `Trigger` ≠ lecture | **résolu** | `0x183BA20A0` (`jmp 0x183BB8410`) |
+| choix single/random | **résolu** | `CommonAnimationComponent.Play` `0x183B9C0F0` |
+| modes de sync | **résolu** | `AnimationSimSyncMode` + logs |
+| marqueurs de timeline | **résolu** | `AnimationEventPostUpdater` `0x183BAA220` |
+| couverture des 51 types | **résolu** | `_audit_roadmap_types.py --types-file _anim_types.txt` → 51, 0 absent |
+| handles poolés | **résolu** | `UnsafeGenericPool<>` |
+
+**Limites explicites** : la bibliothèque Animancer n'est documentée qu'au niveau
+contrat ; le pipeline d'événements est dans LOT VFX.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

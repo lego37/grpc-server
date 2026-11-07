@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **69 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **70 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **69 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 589 (**69 %**) |
-| Types jamais mentionnés | **1 175** |
+| Types mentionnés dans `Documentation/` | 2 647 (**70 %**) |
+| Types jamais mentionnés | **1 117** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 973 | **61 %** | partiel (capacités + objectifs couverts) |
+| `Uncapped` | 1 406 | 1 607 | 1 031 | **64 %** | partiel (capacités + objectifs + animation couverts) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -159,7 +159,7 @@ peut les compléter par des renvois.
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
 | LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds — **terminé** : [`../objectives/`](../objectives/README.md) |
-| LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés |
+| LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés — **terminé** : [`../animation/`](../animation/README.md) |
 | LOT-07 | Audio (containers, mixers, announcer) | 36 | L | tout le pipeline audio |
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | dégâts, portée, stats, conditions |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay |
@@ -520,6 +520,12 @@ des graphes Visual Scripting (types d'unités utilisés, transitions).
 ---
 
 ### LOT-06 — Animation et événements d'animation (P1)
+
+> **Statut : terminé (2026-11-07)** — livrables dans [`../animation/`](../animation/README.md).
+> Couverture : **51 types, 0 absent** (fichiers `Uncapped` d'animation). Le pont
+> Animancer, le choix single/random, les marqueurs de timeline et la
+> synchronisation sim sont **prouvés** par désassemblage. Limites explicites :
+> [`../animation/07_pieges_et_limites.md`](../animation/07_pieges_et_limites.md).
 
 **Volume** : 47 types de `Uncapped` + 14 fichiers liés à Animancer.
 **Charge : L.**
@@ -1118,7 +1124,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
 | LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `7d59ff8` (119 types + 207 assets) |
-| LOT-06 animation | à faire | — | — | — |
+| LOT-06 animation | terminé | 2026-11-07 | 2026-11-07 | `(à venir)` (51 types) |
 | LOT-07 audio | à faire | — | — | — |
 | LOT-08 entity config | à faire | — | — | — |
 | LOT-09 fog of war | à faire | — | — | — |

@@ -267,3 +267,15 @@ Ces trois points sont listés dans
 | `EnterOpponentObjective.Await` | [`../objectives/fonctions/05_enter_opponent_objective.md`](../objectives/fonctions/05_enter_opponent_objective.md) |
 | chargement des StateGraph et transitions | [`../objectives/fonctions/06_graph_loading_et_etats.md`](../objectives/fonctions/06_graph_loading_et_etats.md) |
 | focus UI, tips, clavier flottant | [`../objectives/fonctions/07_ui_focus_et_tips.md`](../objectives/fonctions/07_ui_focus_et_tips.md) |
+
+---
+
+## 17. Animation, Animancer et événements
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `AnimationEventConfig.Trigger`, `Play`, `CreateEventHandle` | [`../animation/fonctions/01_event_trigger_and_play.md`](../animation/fonctions/01_event_trigger_and_play.md) |
+| `AnimationEventRunTime.PlayInternal` (Animancer) | [`../animation/fonctions/02_play_internal.md`](../animation/fonctions/02_play_internal.md) |
+| `AnimationEventPostUpdater`, `AnimationSyncPostUpdater` | [`../animation/fonctions/03_post_updaters.md`](../animation/fonctions/03_post_updaters.md) |
+| `CommonAnimationComponent.Play` | [`../animation/fonctions/04_common_animation_play.md`](../animation/fonctions/04_common_animation_play.md) |
+| `OneOffAnimation.Play`, `AudioContainerPlayable` | [`../animation/fonctions/05_oneoff_and_audio.md`](../animation/fonctions/05_oneoff_and_audio.md) |

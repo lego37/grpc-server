@@ -807,6 +807,36 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-06 : animation, Animancer et événements (session 23)
+- **Livrable** : `Documentation/animation/` — `README` + 13 fiches transverses
+  (`00`–`12`) + `services/` (**8 fiches**) + `fonctions/` (**5 fiches**) +
+  `annexes/animancer.md` = 30 fichiers. Couverture : **51 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage) :
+  - `AnimationEventConfig.Trigger` (`0x183BA20A0`) ne joue **pas** : il passe
+    par `TriggerUpdatableAndMonitorRequirement` (`0x183BB8410`) ;
+  - `AnimationEventConfig.Play` (`0x183BA2110`) itère les
+    `IEventOwnerAnimationComponent` de l'owner ;
+  - `AnimationEventConfig.CreateEventHandle` (`0x183BA22C0`) : handle **poolé**
+    (`UnsafeGenericPool<AnimationEventHandle>`) ;
+  - `CommonAnimationComponent.Play` (`0x183B9C0F0`) choisit
+    `AnimationEventSingleRunTime` ou `AnimationEventRandomRunTime` et applique
+    `AnimationSimSyncMode` (`None`/`SetupTime`/`Activation`/`TechTimer`, sinon
+    log `"No logic specified for sync mechanism: {0}"`) ;
+  - `PlayInternal` (`0x183BA48B0`) joue via **Animancer**
+    (`AnimancerState Play(ITransition)` `0x180700C80`, `set_NormalizedTime`
+    `0x18070D750`, `CopyFrom(AnimancerEvent.Sequence)` `0x1806FDE30`,
+    `AnimationEventLabelDelegate` `0x1822F6900`) ;
+  - `AnimationEventPostUpdater`/`AnimationSyncPostUpdater` lisent
+    `NormalizedTimeD` (`0x18070D7A0`) et déclenchent/poussent.
+- **Nouveaux outils** : `_anim_discover.py`, `_anim_types.py`,
+  `_anim_extract.py`, `_anim_table.py`.
+- **Vérifications** : audit **51, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 178 liens) ; `_check_fences.py --root animation` →
+  **odd_fences 0** (30 fichiers).
+- **Couverture globale** : 2 647 / 3 764 types (70 %) ; `Uncapped` 1 031/1 607 (64 %).
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

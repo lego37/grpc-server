@@ -72,6 +72,8 @@ deux copies.
 | `_objectives_table.py` / `_objectives_units.py` | tables Markdown (types, unités) | `serveur/analysis/` (LOT-05) |
 | `_objectives_graph.py` | résumé des graphes Visual Scripting (états, transitions, unités) | `serveur/analysis/` (LOT-05) |
 | `_objectives_assets.py` | inventaire des assets par **(fileID, GUID)** | `serveur/analysis/` (LOT-05) |
+| `_anim_types.py` | fige la liste LOT-06 (51 types d'animation) | `serveur/analysis/` (LOT-06) |
+| `_anim_extract.py` / `_anim_table.py` | API + table Markdown des types d'animation | `serveur/analysis/` (LOT-06) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |
