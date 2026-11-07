@@ -55,6 +55,26 @@ deux copies.
 | `il2cpp_disasm.py` | désassemblage **managé annoté** (nom + signature de chaque `call`, chaînes) | `serveur/analysis/` |
 | `names_index.tsv` | RVA + signature de **toutes** les méthodes managées | `serveur/analysis/` |
 | `trace_dis.py` (temp) | extrait la trace compacte d'un dump `il2cpp_disasm` | `%TEMP%\opencode\` |
+| `find_group.py` | adresses des méthodes (dont **génériques**) via `il2cpp.json` (`addressMap`) | `serveur/analysis/` |
+| `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
+| UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
+| `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |
+
+### 4.1 Code managé générique (résolu)
+
+`names_index.tsv` ne liste que les méthodes **non génériques**. Pour les
+génériques (`RingBuffer<T>`, `Pool<T>`, `PriorityQueue<,>`, …) l'adresse du
+corps est dans `il2cpp.json` → `addressMap.methodDefinitions` /
+`constructedGenericMethods` :
+
+```powershell
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+python -u find_group.py "Collections/Pool"     # {VA, dotNetSignature, group}
+python -u il2cpp_disasm.py 0x1822BB710         # désassembler le corps
+```
+
+Aucune limitation « non indexé » ne doit être écrite sans avoir tenté cette
+voie (voir `AGENTS.md` §8).
 
 ## 5. Niveaux de preuve
 
