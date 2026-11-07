@@ -61,9 +61,9 @@ Sim_FrameUpdatedEvent(sender, args):
         entityId       = unit.EntityId
         expansionOrder = building.ExpansionOrder          // GetUint
         si _mapSystem.TryGetMapBaseFund(args, entityId, expansionOrder, out var baseFund):
-            total  = building.MaxWorkersTotalMiningTime    // GetFloat
-            left   = building.MaxWorkersTotalMiningTimeLeft // GetFloat
-            fraction = left / total                        // (voir note)
+            total  = building.MaxWorkersTotalMiningTime    // GetFloat, __offset(0xA)
+            left   = building.MaxWorkersTotalMiningTimeLeft // GetFloat, __offset(0xC)
+            fraction = left / total                        // divss xmm6,xmm0
             pour chaque ore de baseFund.Ore:               // IReadOnlyCollection<Ore>
                 ore.SetRemainingResources(fraction)        // 0x183BE69F0
 ```
@@ -72,10 +72,13 @@ Sim_FrameUpdatedEvent(sender, args):
 (FlatBuffers `Table`), `SetRemainingResources` `0x183BE69F0`,
 `IReadOnlyUnitSet`, `ComponentArrayBuffer<Ore>`, `MapBaseFund.Ore`.
 
-> **Note** : les deux `GetFloat` lus sont `MaxWorkersTotalMiningTime` et
-> `MaxWorkersTotalMiningTimeLeft` (`ResourceBuildingData`) ; l'ordre exact du
-> ratio (`left/total` ou `1 - left/total`) n'est pas nécessaire pour reproduire
-> le contrat, mais dépend du signe attendu par `Ore.SetRemainingResources`.
+> **Preuve du sens** : le code lit `__offset(0xA)` (champ 3 =
+> `max_workers_total_mining_time`) puis `__offset(0xC)` (champ 4 =
+> `max_workers_total_mining_time_left`), et fait `divss xmm6, xmm0` avec
+> `xmm6` = valeur du champ 4 : c'est donc **`left / total`**, la fraction
+> **restante**. `Ore.SetRemainingResources` la compare à 0 (`comiss`/`seta`) :
+> `> 0` active `_remainingResourcesContent`, `<= 0` active
+> `_emptyResourcesContent`. Les deux sens concordent.
 
 ### 3.3 Signaux et reset
 
@@ -155,6 +158,6 @@ n'appartient qu'à une base.
 | `Ore.SetRemainingResources(float)` | prouvé | `0x183BE69F0` |
 | abonnements | prouvé | constructeur `0x183C252C0` |
 | champs lus (`IsBuilt`, `ExpansionOrder`, `MaxWorkersTotalMiningTime*`) | prouvé | accès flatbuffer `GetUint`/`GetFloat` |
-| ratio exact (`left/total` ou `1 - left/total`) | inféré | signe attendu par `SetRemainingResources` |
+| ratio `left / total` | prouvé | `divss` après `__offset(0xC)`/`__offset(0xA)` (`0x183C25BD0`→`0x183C25C1D`) |
 
 **État** : complet.

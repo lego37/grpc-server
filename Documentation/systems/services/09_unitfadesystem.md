@@ -76,11 +76,14 @@ UnitFadeSystem(deps):
 ```text
 pour chaque unité:
     labels = presentationLabelCache[entityId]        // CachedLabelSet<PresentationLabelType>
-    dansBrouillard = labels.SetContains(UnitInFogLabel)
-    cible = dansBrouillard ? 0 : 1
-    facteur = MoveTowards(record.Fade, cible, FadeFactorDecayPerSimFrame)
-    record.Fade = facteur
-    ApplyFadeFactorToMaterial(entityId, facteur)
+    dansBrouillard = labels.SetContains(UnitInFogLabel)   // 0x183C5288B
+    si dansBrouillard:
+        facteur = record.Fade - settings.FadeFactorDecayPerSimFrame
+        facteur = max(facteur, 0)                    // comiss + movaps
+        record.Fade = facteur
+        ApplyFadeFactorToMaterial(entityId, facteur) // 0x183C5293A
+    sinon:
+        ApplyFadeFactorToMaterial(entityId, 1.0f)    // 0x183C52574 (lot d'ids)
 ```
 
 **Preuves** : `IReadOnlySparseDataSet<CachedLabelSet<PresentationLabelType>>`,
@@ -163,6 +166,6 @@ unitFade.ApplyFadeFactorToMaterial(entityId, 0f);
 | fondu par label de brouillard | prouvé | `SetContains` + settings |
 | passe par `SetFloatMaterialShaderParam` | prouvé | `0x183BB01F0` |
 | reset à 1 | prouvé | `0x183C52FC0` |
-| formule exacte d'interpolation | inféré | pas de constante lue |
+| formule de fondu | prouvé | brouillard : `fade -= FadeFactorDecayPerSimFrame`, clamp 0 (`0x183C528F2`→`0x183C52914`) ; sinon `1.0` (`0x183C52557`→`0x183C52574`) |
 
 **État** : complet.

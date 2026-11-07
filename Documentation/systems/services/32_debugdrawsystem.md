@@ -2,7 +2,7 @@
 
 **Identité** : `Uncapped.Systems.DebugDrawSystem`, `RGame`,
 `DiffableCs/RGame/Uncapped/Systems/DebugDrawSystem.cs`.
-**Niveau** : **prouvé** pour les méthodes ; **inféré** pour le déclencheur.
+**Niveau** : **prouvé** (méthodes et absence de site de construction).
 
 **Interfaces** : `IGameplaySystem`, `IJobUpdate`.
 
@@ -118,6 +118,6 @@ hook de rendu.
 | non enregistré | prouvé | `InitSystems` (aucun `TypeInfo`) |
 | `UpdateSteps` vide | prouvé | `0x186AF170` |
 | dessin conditionnel | prouvé | attributs `[Conditional]` |
-| déclencheur d'instanciation | inféré | aucun appel trouvé |
+| aucun site de construction | prouvé (négatif) | `_il2cpp_type_refs.py --all DebugDrawSystem` : aucun `TypeInfo` référencé ; `InitSystems` ne le construit pas |
 
 **État** : complet.

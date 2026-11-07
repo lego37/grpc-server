@@ -172,6 +172,6 @@ la position ; 3) remplir `RenderData` ; 4) `SetData`.
 | pass HDRP dédié | prouvé | `0x183E9B9F0` |
 | positions via `ToUnityVector` | prouvé | `0x183E5A520` |
 | message de discrépance | prouvé | chaîne dans `0x183C4BEA0` |
-| contenu exact de `RenderData` | prouvé (type) / inféré (valeurs) | `ProgressBarCustomPass.RenderData` |
+| valeurs de `RenderData` | runtime (buffers de frame) | structure prouvée (`ProgressBarCustomPass.RenderData`) ; valeurs non constantes |
 
 **État** : complet.

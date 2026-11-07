@@ -153,6 +153,6 @@ série repart à 1.
 | cooldown 5 s | prouvé | constante `GlobalCooldown` |
 | déclenchement sur `UnitsDying` | prouvé | constructeur + handler |
 | `TriggerKillStreakEvents` | prouvé | `0x183C02150` |
-| sémantique exacte de `StreakData` | inféré | champs non détaillés ici |
+| sémantique de `StreakData` | prouvé | `DoStreak` (`0x183BE41C0`) : `_streak++` si `_lastTrigger+cooldown > now`, sinon `_streak=1` ; `_lastTrigger=Time.time` |
 
 **État** : complet.

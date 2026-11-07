@@ -94,7 +94,7 @@ PromoteToRep(candidat IEventOwner, bool inNewSituation):
     rep.Id = candidat.EventOwnerId
     _activeRep.Add(rep.Id, rep)
     candidat.HandleLabelChange()                 // labels de présentation
-    _router.PostSignal(...)                       // signal de promotion (inféré)
+    _labelCache.Add(...)                          // label de présentation (CachedLabel<PresentationLabelType>)
 ```
 
 Il pose aussi un label de présentation (`IntKey<PresentationLabel>`) pour que le
@@ -205,6 +205,6 @@ var next = representativeSystem.TransferRepToNextRep(oldId);
 | `LateUpdate` vide | prouvé | `0x186AF170` |
 | promotion + label | prouvé | `0x183C46FC0` |
 | cas `SectorAudioOwner` | prouvé | `0x183C46EA0` |
-| signal posté à la promotion | inféré | `SignalRouter` présent, cible non résolue |
+| mise à jour d'un label à la promotion | prouvé | `IntKey<PresentationLabel>` + `CachedLabel<PresentationLabelType>` dans `0x183C46FC0` |
 
 **État** : complet.

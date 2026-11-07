@@ -195,6 +195,6 @@ d'immunité → la barre change d'aspect.
 | deux buffers par entité | prouvé | champs `+0x30`/`+0x38` |
 | signaux consommés | prouvé | constructeur |
 | `percent = current / max` sans garde | prouvé | `divss` en `0x183C27529` |
-| rôle exact des labels | prouvé (lecture) / inféré (effet visuel) | `SetContains` |
+| labels lus par entité | prouvé | `IntKey<PresentationLabel>` + `HealthPresentationLabelCondition[]` |
 
 **État** : complet. Voir aussi [`../03_dependances_et_services.md`](../03_dependances_et_services.md).

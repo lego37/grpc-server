@@ -2,7 +2,7 @@
 
 **Identité** : `Uncapped.Systems.ProfilingSystem`, `RGame`,
 `DiffableCs/RGame/Uncapped/Systems/ProfilingSystem.cs`.
-**Niveau** : **prouvé** pour les méthodes ; **inféré** pour le déclencheur.
+**Niveau** : **prouvé** (méthodes et absence de site de construction).
 
 **Interfaces** : `IGameplaySystem`, `IUpdateGameSystem`. `Reset` est **vide**.
 
@@ -115,6 +115,6 @@ var profiling = new ProfilingSystem(deps);
 | écriture CSV en fin de partie | prouvé | `GameCompletedEvent` + `TextWriter` |
 | non enregistré | prouvé | `InitSystems` |
 | `Reset` vide | prouvé | corps partagé `0x186AF170` |
-| déclencheur d'instanciation | inféré | aucun appel trouvé |
+| aucun site de construction | prouvé (négatif) | `_il2cpp_type_refs.py --all ProfilingSystem` : seules ses 4 méthodes référencent son `TypeInfo` |
 
 **État** : complet.

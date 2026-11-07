@@ -159,6 +159,6 @@ et rotation.
 | appel explicite en `ProcessLateUpdate` | prouvé | `0x183DE3CFE` |
 | rotation de l'aperçu | prouvé | `Rotate` / `eulerAngles` |
 | `Reset` vide le buffer | prouvé | `0x183C4A660` |
-| mapping exact `SelectionState` → couleur | inféré | `ConfirmationColor` non détaillé |
+| couleur passée en paramètre | prouvé | `UpdateSelectionCircleColor(ConfirmationColor)` dans `0x183C4B020` |
 
 **État** : complet.

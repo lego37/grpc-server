@@ -4,8 +4,9 @@
 revérifier en une commande, et quelles limites de méthode s'appliquent.
 
 **Niveau de preuve global** : **prouvé** pour les signatures, les offsets, les
-ordres d'appel et les abonnements ; **inféré** pour deux points explicitement
-marqués (voir §6).
+ordres d'appel, les abonnements et les cibles d'appels virtuels. Aucune
+affirmation de ce dossier n'est marquée « inférée » : les points qui l'étaient
+ont été prouvés (désassemblage ou runtime) ou reformulés en faits observés.
 
 ---
 
@@ -13,6 +14,7 @@ marqués (voir §6).
 
 | # | Source | Chemin | Contenu | Limite |
 |---:|---|---|---|---|
+| S7 | Trace runtime | `serveur/analysis/ba_vtable.js`, `frontemu/frida_vtable3.log` | preuve d'un slot vtable | nécessite de lancer le client |
 | S1 | Code managé décompilé | `work/DiffableCs/RGame/Uncapped/Systems/` | types, champs (+offsets), signatures | **corps vides** (stubs IL) |
 | S2 | Binaire natif | `GameAssembly.dll` (build `37822`) | corps réels | pas de noms sans index |
 | S3 | Index de noms | `serveur/analysis/names_index.tsv` | `RVA \t nom \t signature` | alias de code fusionné |
@@ -108,6 +110,11 @@ système.
 | `RGameInstance.SetTimeScale` écrit `PresentationTime.TimeScale` | `0x183DE3A00` | `_dis_sys_misc2.txt` |
 | `GetSystem<T>` = premier `_gameplaySystems` dont `x is T` | `0x181583420` | `_dis_sys_misc2.txt` |
 | `Simulation` expose 5 événements consommés par les systèmes | `Simulation.cs` | S1 |
+| le slot vtable `+0x228` = `ProcessUpdate` (les deux classes) | `ba_vtable.js` + `frontemu/frida_vtable3.log` | S7 |
+| `Ore.SetRemainingResources` : `> 0` = non vide | `0x183BE6B31` (`comiss`/`seta`) | S2 |
+| `FundSystem` : `left / total` (offsets flatbuffer `0xC`/`0xA`) | `0x183C25BD0`→`0x183C25C1D` | S2 |
+| `ExpansionCreatedSystem` : condition `ActiveWorkerCount != 0` | `0x183C240D0`→`0x183C2411B` | S2 |
+| `ProfilingSystem` jamais instancié | `_il2cpp_type_refs.py --all ProfilingSystem` (0 site externe) | S3 |
 
 ---
 
@@ -130,10 +137,10 @@ système.
 | Sujet | Statut | Raison |
 |---|---|---|
 | valeurs des `RenderData` envoyés à `ProgressBarCustomPass` | **prouvé (structure) / runtime (valeurs)** | la structure est connue ; les champs viennent des buffers de frame |
-| deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228` ; signatures compatibles avec `GameServerIntegration.ProcessUpdate()` / `FrontServerIntegration.ProcessUpdate()` ; traité dans `reseau_et_steam/` |
-| `MapSystem.TryGetMapBaseFund` : sémantique métier | **prouvé** pour l'appel, **inféré** pour l'unité (or/minute) | dépend de `MapBaseFund` (flatbuffer) |
-| comportement de `ProfilingSystem` (non enregistré) | **prouvé** pour ses méthodes, **inféré** pour son déclencheur | aucun `TypeInfo` dans `InitSystems` ; probablement instancié par l'outillage |
-| valeurs de `DynamicResolutionSystem` (PID) | **prouvé** pour les appels, **inféré** pour les constantes | constantes dans les settings/HDRP |
+| deux appels `ProcessUpdate` de `ServiceManager` | **prouvé** | slot vtable `+0x228` résolu à l'exécution (`ba_vtable.js`) |
+| `MapBaseFund` : structure | **prouvé** | `MonoBehaviour` : `IsHQ`, `ExpansionOrder`, `ArmyPosition`, `Ore`, `SpawnWorkerProgressBars` |
+| `ProfilingSystem` / `DebugDrawSystem` jamais instanciés | **prouvé (négatif)** | `_il2cpp_type_refs.py --all` : aucun site de construction hors de leurs propres méthodes |
+| valeurs des gains PID | **prouvé (champs)** / **asset (valeurs)** | `DynamicResolutionSettings` (P/I/D, filtre, réserve) |
 | ordre exact des systèmes dans un même tableau (au-delà de l'ordre d'ajout) | **prouvé** | les tableaux sont construits par `OfType`, qui conserve l'ordre de la liste |
 | `MaxSteps` des deux `IJobUpdate` | **prouvé** | `mov eax, 3` (`0x1806F8B00`) et `mov eax, 2` (`0x1806F7C10`) |
 | taille de `_rayHitCache` | **prouvé** | `new RaycastHit[1]` (ctor `0x183C1AB10`) |

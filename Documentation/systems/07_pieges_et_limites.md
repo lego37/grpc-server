@@ -70,13 +70,13 @@ explicites de cette documentation.
 
 | Sujet | Statut | Raison |
 |---|---|---|
-| deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228` ; signatures compatibles |
+| deux appels `ProcessUpdate` de `ServiceManager` | **prouvé** | slot `+0x228` lu à l'exécution (`frida_vtable3.log`) |
 | `MaxSteps` de `DirectionalSectorSystem` | **prouvé** | `mov eax, 3 ; ret` (`0x1806F8B00`) |
 | `MaxSteps` de `UnitInterpolationSystem` | **prouvé** | `mov eax, 2 ; ret` (`0x1806F7C10`) |
 | taille de `_rayHitCache` | **prouvé** | `new RaycastHit[1]` |
-| ordre des lumières à priorité égale | **inféré** | `PriorityQueue` instable |
+| ordre des lumières à priorité égale | **prouvé (non garanti)** | `PriorityQueue<,>` ne stocke aucun numéro d'insertion (`Arity=4`, `_nodes`, `_size`, `_version`) |
 | formule de vie | **prouvé** | `percent = current / max` (`divss`) |
-| déclencheur de `ProfilingSystem` | **inféré** | non enregistré |
+| déclencheur de `ProfilingSystem` | **prouvé (négatif)** | aucun site de construction |
 | payload des signaux consommés | **résolu** | table [`03_dependances_et_services.md`](03_dependances_et_services.md) §2.1 |
 
 Ces limites portent sur des **valeurs d'exécution**, pas sur le contrat ni sur

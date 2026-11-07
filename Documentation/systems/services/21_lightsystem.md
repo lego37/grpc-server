@@ -135,6 +135,6 @@ signalRouter.PostSignal(new LightRequestSignal { /* ... */ });
 | `LateUpdate` actif | prouvé | `0x183C35D80` |
 | extinction par `set_enabled(false)` | prouvé | `0x1850846B0` |
 | `Reset` désactive tout | prouvé | `0x183C35AA0` |
-| source exacte des `Light` | inféré | pool non identifié |
+| source des `Light` | prouvé | `ValidatedLightSignal.Light` (struct) → `OnLightEvent` → `ActiveLight` |
 
 **État** : complet.

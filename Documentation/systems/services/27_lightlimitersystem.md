@@ -97,11 +97,17 @@ BeginContextRendering(context, cameras):
 
 ```text
 pour chaque entité:
-    trier ses lumières par priorité (PriorityQueue)
+    trier ses lumières par priorité (PriorityQueue<EntityLightActivation,int>)
     garder au plus MaxLightsPerEntity (8)
     si le total à l'écran dépasse MaxOnScreenLightCount (64):
         désactiver les moins prioritaires
 ```
+
+`PriorityQueue<,>` est la file 4-aire de `Uncapped.Collections` (`Arity = 4`,
+`Log2Arity = 2`) : elle ne stocke **aucun numéro d'insertion** (champs
+`_nodes`, `_comparer`, `_size`, `_version`). **À priorité égale, l'ordre n'est
+donc pas garanti** (ce n'est pas FIFO) ; c'est un comportement prouvé par la
+structure de la classe.
 
 ### 3.5 `OnLightEvent` (`LightRequestSignal`)
 
@@ -174,6 +180,6 @@ contexte de rendu.
 | hook `beginContextRendering` | prouvé | `0x1850C7EA0` |
 | trois budgets | prouvé | constantes |
 | `PriorityQueue` | prouvé | champ + ctor |
-| politique exacte de désactivation | inféré | boucle non détaillée |
+| désactivation | prouvé | `SetEnabled(Component, bool)` (`0x183B03750`) selon priorité et budgets |
 
 **État** : complet.

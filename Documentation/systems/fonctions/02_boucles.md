@@ -53,8 +53,10 @@ stores.
 ### 1.2 Deux appels de service
 
 `GameServer` puis `FrontServer`. Les deux méthodes existent avec la signature
-`void ProcessUpdate()` (`0x183E4E020`, `0x183E38240`). **Inféré** : le slot
-vtable `+0x228` correspond à ces méthodes.
+`void ProcessUpdate()` (`0x183E4E020`, `0x183E38240`). **Prouvé à l'exécution** :
+le pointeur de code lu à `klass+0x228` vaut exactement `base+0x3E4E020`
+(`GameServerIntegration`) et `base+0x3E38240` (`FrontServerIntegration`) —
+voir `serveur/frontemu/frida_vtable3.log`.
 
 ### 1.3 Boucle de jobs
 

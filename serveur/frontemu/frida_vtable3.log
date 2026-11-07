@@ -1,0 +1,16 @@
+[01:51:29.138] agent    : E:\Battle Aces (Beta)\work\serveur\analysis\ba_vtable.js
+[01:51:29.139] journal  : E:\Battle Aces (Beta)\work\serveur\frontemu\frida_vtable3.log
+[01:51:29.139] frida    : C:\Users\lego37\AppData\Local\Temp\opencode\frida-install
+[01:51:29.139] attente de Battle Aces.exe / Battle Aces (max 60s)
+[01:51:29.719] processus trouve: Battle Aces.exe pid=22140 ; attachement...
+[01:51:29.862] EVT {"ev":"VT","msg":"module ok","base":"0x7ffdc0550000"}
+[01:51:29.863] hooks installes.
+[01:51:49.864] EVT {"ev":"VT","cls":"FrontServerIntegration","rva":"3e38240","klass":"0x1eb63320c40","offsets":["0x228"],"slot228":"3e38240","slot230":"0x1eb66b92da8"}
+[01:51:49.864] EVT {"ev":"VT","cls":"GameServerIntegration","rva":"3e4e020","klass":"0x1eb638443b0","offsets":["0x228"],"slot228":"3e4e020","slot230":"0x1eb68b6c828"}
+[01:51:49.866] EVT {"ev":"VT","cls":"FrontServerIntegration","rva":"3e39960","klass":"0x1eb63320c40","offsets":["0x1e8"],"slot228":"3e38240","slot230":"0x1eb66b92da8"}
+[01:51:49.866] EVT {"ev":"VT","cls":"FrontServerIntegration","rva":"3e39d30","klass":"0x1eb63320c40","offsets":["0x238"],"slot228":"3e38240","slot230":"0x1eb66b92da8"}
+[01:51:49.867] EVT {"ev":"VT","cls":"FrontServerIntegration","rva":"3e38070","klass":"0x1eb63320c40","offsets":["0x218"],"slot228":"3e38240","slot230":"0x1eb66b92da8"}
+[01:51:49.867] EVT {"ev":"VT","cls":"GameServerIntegration","rva":"3e4e5b0","klass":"0x1eb638443b0","offsets":["0x238"],"slot228":"3e4e020","slot230":"0x1eb68b6c828"}
+[01:51:49.867] EVT {"ev":"VT","cls":"GameServerIntegration","rva":"3e4dfb0","klass":"0x1eb638443b0","offsets":[],"slot228":"3e4e020","slot230":"0x1eb68b6c828"}
+[01:52:09.882] script detruit
+[01:52:09.883] fin de trace

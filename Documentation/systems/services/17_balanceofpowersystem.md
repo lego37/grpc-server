@@ -179,6 +179,6 @@ déclencher une seule fois par état.
 | deux flags one-shot | prouvé | champs + `ProcessBalanceOfPower` |
 | `Reset` vide | prouvé | `0x186AF170` |
 | annonce via `AnnouncerManager` | prouvé | `0x183B27DC0` |
-| condition exacte de `IsAliased` | inféré | getter non détaillé |
+| condition `IsAliased == false` | prouvé | getter `0x1839FF1C0` appelé puis branche dans `0x183C13000` |
 
 **État** : complet.

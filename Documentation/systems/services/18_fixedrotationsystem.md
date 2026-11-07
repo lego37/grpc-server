@@ -119,6 +119,6 @@ simulation.
 |---|---|---|
 | `Update` applique la rotation | prouvé | `0x183C24640` |
 | `Reset` vide la liste | prouvé | `0x183C24840` |
-| mécanisme d'enregistrement exact | inféré | `Action<FixedRotationComponent>` dans le ctor |
+| enregistrement | prouvé | délégué `Action<FixedRotationComponent>` construit dans le ctor et affecté via `IGameDependenciesProvider` (slot `0x24`) ; seule méthode compatible de la classe : `Add` |
 
 **État** : complet.

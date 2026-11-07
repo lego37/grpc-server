@@ -155,6 +155,6 @@ VariableRegister.Instance["CapFrameRateInMenus"].Set(true);
 | 60 fps en menu | prouvé | constante |
 | deux variables observées | prouvé | `add_OnChanged` |
 | `Dispose` désabonne | prouvé | `remove_OnChanged` |
-| algorithme de détection VSync | inféré | délai + `Update` |
+| détection VSync | prouvé | `Update` attend `_restartVsyncDetectionTime`, calcule `(valeur/delta)*0.001`, compare avec tolérance `0.004`, puis lit/écrit `VariableRegister` (`0x183C25040`) |
 
 **État** : complet.

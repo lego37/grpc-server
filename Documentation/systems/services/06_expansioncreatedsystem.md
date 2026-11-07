@@ -68,12 +68,16 @@ OnUnitsInitialized(sender, args):
 ```text
 OnFrameUpdated(sender, args):
     pour chaque expansion suivie:
-        lire ResourceBuildingData (IReadOnlySparseDataSet_Common<ResourceBuildingData>)
-        si construction terminée (GetShort/GetUint) :
-            _signalRouter.PostSignal(new ExpansionBuiltSignal(entityId, ...))
+        b = frame.ResourceBuildings[entityId]        // IReadOnlySparseDataSet_Common<ResourceBuildingData>
+        si b.ActiveWorkerCount != 0:                 // champ 0, __offset(4), GetUint
+            _signalRouter.PostSignal(new ExpansionBuiltSignal(entityId))
             _expansionIdsToRemove.Add(entityId)
     retirer _expansionIdsToRemove de _trackedJustBuiltExpansions
 ```
+
+La condition est **prouvée** par l'arithmétique FlatBuffers : le code appelle
+`__offset(4)` (champ 0 du schéma = `active_worker_count`), lit l'entier et teste
+`!= 0` (`0x183C240D0` → `0x183C2411B`).
 
 **Preuves** : `IReadOnlySparseDataSet_Common<ResourceBuildingData>`,
 `GetUint`/`GetShort`, `MoveNext` de l'énumérateur.
@@ -139,7 +143,7 @@ construction, une seule fois.
 |---|---|---|
 | 3 abonnements | prouvé | constructeur `0x183C235A0` |
 | `EntityIdSet` anti-doublon | prouvé | champ + `Add` |
-| signal émis à la fin de construction | inféré | lecture `ResourceBuildingData` + `PostSignal` |
+| condition d'émission | prouvé | `ActiveWorkerCount != 0` (`__offset(4)` + `GetUint`) |
 | payload du signal | prouvé | `ExpansionBuiltSignal { uint EntityId }` (struct à un champ) |
 
 **État** : complet (le payload du signal est documenté dans LOT-03).

@@ -1,0 +1,119 @@
+==============================================================================================================
+### Void DoStreak(Single)   (0x183BE41C0, taille max 0xD0)
+   0x183BE41C0: push rbx
+   0x183BE41C2: sub rsp, 0x40
+   0x183BE41C6: mov rax, qword ptr [rip + 0x3280c83]   0x186E64E50
+   0x183BE41CD: mov rbx, rcx
+   0x183BE41D0: movaps xmmword ptr [rsp + 0x30], xmm6
+   0x183BE41D5: movss xmm6, dword ptr [rcx + 0x14]
+   0x183BE41DA: movaps xmmword ptr [rsp + 0x20], xmm7
+   0x183BE41DF: movaps xmm7, xmm1
+   0x183BE41E2: movss dword ptr [rcx + 0x18], xmm7
+   0x183BE41E7: test rax, rax
+   0x183BE41EA: jne 0x183be4204
+   0x183BE41EC: lea rcx, [rip + 0x1b10245]             0x1856F4438
+   0x183BE41F3: call 0x180617190
+   0x183BE41F8: test rax, rax
+   0x183BE41FB: je 0x183be4256
+   0x183BE41FD: mov qword ptr [rip + 0x3280c4c], rax   0x186E64E50
+   0x183BE4204: addss xmm6, xmm7
+   0x183BE4208: call rax
+   0x183BE420A: comiss xmm6, xmm0
+   0x183BE420D: ja 0x183be4218
+   0x183BE420F: mov dword ptr [rbx + 0x10], 1
+   0x183BE4216: jmp 0x183be421b
+   0x183BE4218: inc dword ptr [rbx + 0x10]
+   0x183BE421B: mov rax, qword ptr [rip + 0x3280c2e]   0x186E64E50
+   0x183BE4222: test rax, rax
+   0x183BE4225: jne 0x183be423f
+   0x183BE4227: lea rcx, [rip + 0x1b1020a]             0x1856F4438
+   0x183BE422E: call 0x180617190
+   0x183BE4233: test rax, rax
+   0x183BE4236: je 0x183be426d
+   0x183BE4238: mov qword ptr [rip + 0x3280c11], rax   0x186E64E50
+   0x183BE423F: call rax
+   0x183BE4241: movaps xmm6, xmmword ptr [rsp + 0x30]
+   0x183BE4246: movaps xmm7, xmmword ptr [rsp + 0x20]
+   0x183BE424B: movss dword ptr [rbx + 0x14], xmm0
+   0x183BE4250: add rsp, 0x40
+   0x183BE4254: pop rbx
+   0x183BE4255: ret
+   0x183BE4256: lea rcx, [rip + 0x1b101db]             0x1856F4438
+   0x183BE425D: call 0x180616df0
+   0x183BE4262: mov rcx, rax
+   0x183BE4265: xor edx, edx
+   0x183BE4267: call 0x180614fd0
+   0x183BE426C: int3
+   0x183BE426D: lea rcx, [rip + 0x1b101c4]             0x1856F4438
+   0x183BE4274: call 0x180616df0
+   0x183BE4279: mov rcx, rax
+   0x183BE427C: xor edx, edx
+   0x183BE427E: call 0x180614fd0
+   0x183BE4283: int3
+   0x183BE4284: int3
+   0x183BE4285: int3
+   0x183BE4286: int3
+   0x183BE4287: int3
+   0x183BE4288: int3
+   0x183BE4289: int3
+   0x183BE428A: int3
+   0x183BE428B: int3
+   0x183BE428C: int3
+   0x183BE428D: int3
+   0x183BE428E: int3
+   0x183BE428F: int3
+==============================================================================================================
+### Boolean get_IsAliased()   (0x1839FF1C0, taille max 0x90)
+   0x1839FF1C0: push rbx
+   0x1839FF1C2: sub rsp, 0x30
+   0x1839FF1C6: xor r8d, r8d
+   0x1839FF1C9: mov rbx, rcx
+   0x1839FF1CC: lea edx, [r8 + 6]
+   0x1839FF1D0: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x1839FF1D5: test eax, eax
+   0x1839FF1D7: je 0x1839ff231
+   0x1839FF1D9: mov rdx, qword ptr [rbx + 8]
+   0x1839FF1DD: test rdx, rdx
+   0x1839FF1E0: je 0x1839ff23f
+   0x1839FF1E2: mov ebx, dword ptr [rbx]
+   0x1839FF1E4: mov rdx, qword ptr [rdx + 0x10]
+   0x1839FF1E8: add ebx, eax
+   0x1839FF1EA: test rdx, rdx
+   0x1839FF1ED: je 0x1839ff23f
+   0x1839FF1EF: mov r8, qword ptr [rdx]
+   0x1839FF1F2: lea rcx, [rsp + 0x20]
+   0x1839FF1F7: mov rax, qword ptr [r8 + 0x188]
+   0x1839FF1FE: mov r8, qword ptr [r8 + 0x190]
+   0x1839FF205: call rax
+   0x1839FF207: movups xmm0, xmmword ptr [rax]
+   0x1839FF20A: movups xmmword ptr [rsp + 0x20], xmm0
+   0x1839FF20F: psrldq xmm0, 8
+   0x1839FF214: movd eax, xmm0
+   0x1839FF218: cmp ebx, eax
+   0x1839FF21A: jae 0x1839ff239
+   0x1839FF21C: mov rax, qword ptr [rsp + 0x20]
+   0x1839FF221: movsxd rcx, ebx
+   0x1839FF224: cmp byte ptr [rcx + rax], 0
+   0x1839FF228: seta al
+   0x1839FF22B: add rsp, 0x30
+   0x1839FF22F: pop rbx
+   0x1839FF230: ret
+   0x1839FF231: xor al, al
+   0x1839FF233: add rsp, 0x30
+   0x1839FF237: pop rbx
+   0x1839FF238: ret
+   0x1839FF239: call 0x1805e4700
+   0x1839FF23E: int3
+   0x1839FF23F: call 0x1805e46f0
+   0x1839FF244: int3
+   0x1839FF245: int3
+   0x1839FF246: int3
+   0x1839FF247: int3
+   0x1839FF248: int3
+   0x1839FF249: int3
+   0x1839FF24A: int3
+   0x1839FF24B: int3
+   0x1839FF24C: int3
+   0x1839FF24D: int3
+   0x1839FF24E: int3
+   0x1839FF24F: int3

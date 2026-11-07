@@ -160,7 +160,7 @@ consommateurs réagissent à la frame suivante.
 |---|---|---|
 | deux buffers courant/précédent | prouvé | champs `+0x38/+0x40` |
 | signaux accumulés | prouvé | `_accumulatedSignals` |
-| notification sur changement | inféré | `_changingIds` + cache |
+| conversion et application des labels | prouvé | `MapToPresentation` (`0x183C3AC61`) + `AddToSet` (`0x183C3AE67`) |
 | ordre relatif aux consommateurs | prouvé | ordre `InitSystems` |
 
 **État** : complet.

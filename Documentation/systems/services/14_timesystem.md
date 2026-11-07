@@ -156,6 +156,6 @@ appliquer le facteur à ses propres horloges.
 | deux collections | prouvé | champs `+0x10/+0x18` |
 | `OnGameSpeedChanged` → `SetTimeScale` | prouvé | `jmp` |
 | `LocalArmyChanged` vide | prouvé | `Clear` |
-| sémantique « permanent » | inféré | test `is IPresentationTime` |
+| sémantique « permanent » | prouvé | `Add` teste `is IPresentationTime` → `_permanentTimePresenters` (`0x183C518B0`) |
 
 **État** : complet.

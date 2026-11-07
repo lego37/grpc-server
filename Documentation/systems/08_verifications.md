@@ -159,7 +159,7 @@ Attendu : `broken 0`.
 | `_updateSystems` | 6 |
 | `_lateUpdateSystems` | 7 |
 | `IJobUpdate` enregistrés | 2 |
-| `_maxJobSteps` | 3 (inféré) |
+| `_maxJobSteps` | 3 (prouvé : max(3, 2)) |
 | `LateUpdate` vides | 3 (`DirectionalSector`, `Representative`, `LargeGroupAudio`) |
 | `Reset` vides | 3 (`BalanceOfPower`, `DynamicResolution`, `Profiling`) |
 | types du lot | 105, 0 absent |

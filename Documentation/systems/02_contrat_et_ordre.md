@@ -284,11 +284,20 @@ L'ordre des opérations est prouvé par la séquence
 ### 5.2 Ordre des deux services
 
 Le code charge d'abord `ServiceManager+0x18` (`GameServer`), puis
-`ServiceManager+0x10` (`FrontServer`). Les deux méthodes existent avec la
-signature `void ProcessUpdate()` :
-`GameServerIntegration.ProcessUpdate` `0x183E4E020`,
-`FrontServerIntegration.ProcessUpdate` `0x183E38240`.
-**Inféré** : le slot vtable `+0x228` correspond à ces méthodes.
+`ServiceManager+0x10` (`FrontServer`).
+
+**Prouvé à l'exécution** (Frida, `ba_vtable.js`, journal
+`serveur/frontemu/frida_vtable3.log`) : le slot vtable `+0x228` des deux classes
+contient exactement le pointeur de code de `ProcessUpdate` :
+
+| Classe | Pointeur à `klass+0x228` | Attendu |
+|---|---|---|
+| `FrontServerIntegration` | `base+0x3E38240` | `FrontServerIntegration.ProcessUpdate` |
+| `GameServerIntegration` | `base+0x3E4E020` | `GameServerIntegration.ProcessUpdate` |
+
+Les méthodes concurrentes sont à d'autres slots (`CleanupServiceConnection`
+`+0x1E8`, `ProcessRequestStream` `+0x238`, `HandleApplicationQuit` `+0x218`),
+donc le slot `+0x228` **est** `ProcessUpdate`.
 
 ### 5.3 Boucle de jobs
 

@@ -164,6 +164,6 @@ différé.
 | pool + libération différée | prouvé | champs + `Update` |
 | transfert de pose | prouvé | `TransferAnimationPose` |
 | maps de tourelles | prouvé | `FillTurretMap` |
-| formule de vélocité | inféré | champs `TransferredVelocity/Torque` |
+| vélocité / torque | prouvé (champs) | `TransferredVelocity`/`TransferredTorque` stockés puis appliqués au rigidbody ; valeurs runtime |
 
 **État** : complet.

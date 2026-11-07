@@ -1,0 +1,135 @@
+==============================================================================================================
+### UInt32 get_Input()   (0x1839F42B0, taille max 0x50)
+   0x1839F42B0: push rbx
+   0x1839F42B2: sub rsp, 0x20
+   0x1839F42B6: xor r8d, r8d
+   0x1839F42B9: mov rbx, rcx
+   0x1839F42BC: lea edx, [r8 + 4]
+   0x1839F42C0: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x1839F42C5: test eax, eax
+   0x1839F42C7: je 0x1839f42e3
+   0x1839F42C9: mov rcx, qword ptr [rbx + 8]
+   0x1839F42CD: mov edx, dword ptr [rbx]
+   0x1839F42CF: test rcx, rcx
+   0x1839F42D2: je 0x1839f42eb
+   0x1839F42D4: add edx, eax
+   0x1839F42D6: xor r8d, r8d
+   0x1839F42D9: add rsp, 0x20
+   0x1839F42DD: pop rbx
+   0x1839F42DE: jmp 0x180af5c60                        0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x1839F42E3: xor eax, eax
+   0x1839F42E5: add rsp, 0x20
+   0x1839F42E9: pop rbx
+   0x1839F42EA: ret
+   0x1839F42EB: call 0x1805e46f0
+   0x1839F42F0: int3
+   0x1839F42F1: int3
+   0x1839F42F2: int3
+   0x1839F42F3: int3
+   0x1839F42F4: int3
+   0x1839F42F5: int3
+   0x1839F42F6: int3
+   0x1839F42F7: int3
+   0x1839F42F8: int3
+   0x1839F42F9: int3
+   0x1839F42FA: int3
+   0x1839F42FB: int3
+   0x1839F42FC: int3
+   0x1839F42FD: int3
+   0x1839F42FE: int3
+   0x1839F42FF: int3
+==============================================================================================================
+### UInt32 get_PortraitId()   (0x1839FFC60, taille max 0x50)
+   0x1839FFC60: push rbx
+   0x1839FFC62: sub rsp, 0x20
+   0x1839FFC66: xor r8d, r8d
+   0x1839FFC69: mov rbx, rcx
+   0x1839FFC6C: lea edx, [r8 + 0xe]
+   0x1839FFC70: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x1839FFC75: test eax, eax
+   0x1839FFC77: je 0x1839ffc93
+   0x1839FFC79: mov rcx, qword ptr [rbx + 8]
+   0x1839FFC7D: mov edx, dword ptr [rbx]
+   0x1839FFC7F: test rcx, rcx
+   0x1839FFC82: je 0x1839ffc9b
+   0x1839FFC84: add edx, eax
+   0x1839FFC86: xor r8d, r8d
+   0x1839FFC89: add rsp, 0x20
+   0x1839FFC8D: pop rbx
+   0x1839FFC8E: jmp 0x180af5c60                        0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x1839FFC93: xor eax, eax
+   0x1839FFC95: add rsp, 0x20
+   0x1839FFC99: pop rbx
+   0x1839FFC9A: ret
+   0x1839FFC9B: call 0x1805e46f0
+   0x1839FFCA0: int3
+   0x1839FFCA1: int3
+   0x1839FFCA2: int3
+   0x1839FFCA3: int3
+   0x1839FFCA4: int3
+   0x1839FFCA5: int3
+   0x1839FFCA6: int3
+   0x1839FFCA7: int3
+   0x1839FFCA8: int3
+   0x1839FFCA9: int3
+   0x1839FFCAA: int3
+   0x1839FFCAB: int3
+   0x1839FFCAC: int3
+   0x1839FFCAD: int3
+   0x1839FFCAE: int3
+   0x1839FFCAF: int3
+==============================================================================================================
+### Boolean get_IsBuilt()   (0x183A09BC0, taille max 0x90)
+   0x183A09BC0: push rbx
+   0x183A09BC2: sub rsp, 0x30
+   0x183A09BC6: xor r8d, r8d
+   0x183A09BC9: mov rbx, rcx
+   0x183A09BCC: lea edx, [r8 + 0x12]
+   0x183A09BD0: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183A09BD5: test eax, eax
+   0x183A09BD7: je 0x183a09c31
+   0x183A09BD9: mov rdx, qword ptr [rbx + 8]
+   0x183A09BDD: test rdx, rdx
+   0x183A09BE0: je 0x183a09c3f
+   0x183A09BE2: mov ebx, dword ptr [rbx]
+   0x183A09BE4: mov rdx, qword ptr [rdx + 0x10]
+   0x183A09BE8: add ebx, eax
+   0x183A09BEA: test rdx, rdx
+   0x183A09BED: je 0x183a09c3f
+   0x183A09BEF: mov r8, qword ptr [rdx]
+   0x183A09BF2: lea rcx, [rsp + 0x20]
+   0x183A09BF7: mov rax, qword ptr [r8 + 0x188]
+   0x183A09BFE: mov r8, qword ptr [r8 + 0x190]
+   0x183A09C05: call rax
+   0x183A09C07: movups xmm0, xmmword ptr [rax]
+   0x183A09C0A: movups xmmword ptr [rsp + 0x20], xmm0
+   0x183A09C0F: psrldq xmm0, 8
+   0x183A09C14: movd eax, xmm0
+   0x183A09C18: cmp ebx, eax
+   0x183A09C1A: jae 0x183a09c39
+   0x183A09C1C: mov rax, qword ptr [rsp + 0x20]
+   0x183A09C21: movsxd rcx, ebx
+   0x183A09C24: cmp byte ptr [rcx + rax], 0
+   0x183A09C28: seta al
+   0x183A09C2B: add rsp, 0x30
+   0x183A09C2F: pop rbx
+   0x183A09C30: ret
+   0x183A09C31: xor al, al
+   0x183A09C33: add rsp, 0x30
+   0x183A09C37: pop rbx
+   0x183A09C38: ret
+   0x183A09C39: call 0x1805e4700
+   0x183A09C3E: int3
+   0x183A09C3F: call 0x1805e46f0
+   0x183A09C44: int3
+   0x183A09C45: int3
+   0x183A09C46: int3
+   0x183A09C47: int3
+   0x183A09C48: int3
+   0x183A09C49: int3
+   0x183A09C4A: int3
+   0x183A09C4B: int3
+   0x183A09C4C: int3
+   0x183A09C4D: int3
+   0x183A09C4E: int3
+   0x183A09C4F: int3

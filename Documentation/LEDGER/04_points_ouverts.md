@@ -263,12 +263,15 @@ seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
 
 | Sujet | Statut | Raison |
 |---|---|---|
-| deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228`, signatures compatibles |
+| deux appels `ProcessUpdate` de `ServiceManager` | **résolu** | slot vtable `+0x228` lu à l'exécution (`frida_vtable3.log`) |
 | `MaxSteps` de `DirectionalSectorSystem` / `UnitInterpolationSystem` | **résolu** | `mov eax, 3` (`0x1806F8B00`), `mov eax, 2` (`0x1806F7C10`) |
 | taille de `_rayHitCache` | **résolu** | `new RaycastHit[1]` |
-| ordre des lumières à priorité égale | **inféré** | `PriorityQueue` instable |
+| ordre des lumières à priorité égale | **résolu (non garanti)** | la file ne stocke aucun ordre d'insertion |
 | formule de vie | **résolu** | `percent = current / max` (`divss`) |
-| déclencheur de `ProfilingSystem` | **inféré** | non enregistré dans `InitSystems` |
+| ratio des gisements | **résolu** | `left / total` (offsets flatbuffer `0xC`/`0xA`) |
+| condition `ExpansionBuiltSignal` | **résolu** | `ResourceBuildingData.ActiveWorkerCount != 0` |
+| instanciation de `ProfilingSystem` | **résolu (négatif)** | aucun site de construction |
+| instanciation de `ProfilingSystem` | **résolu (négatif)** | aucun site de construction |
 
 **Anomalie prouvée (pas un blocker)** : `BalanceOfPowerSystem.Reset` et
 `DynamicResolutionSystem.Reset` ont un **corps vide** (`0x186AF170`). Les

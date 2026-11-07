@@ -231,7 +231,7 @@ survoler un placement invalide → rouge.
 | capacité 400 | prouvé | constante |
 | `ComputeBuffer` structuré | prouvé | `ComputeBuffer(Int32,Int32,ComputeBufferType,ComputeBufferMode,Int32)` |
 | pass RenderGraph | prouvé | signature `RenderCombinedDecal(RenderGraphContext, TextureHandle)` |
-| noms des propriétés shader | prouvé (IDs) / inféré (chaînes) | `Shader.PropertyToID` non lisible |
+| propriétés shader | prouvé (IDs) | résolus par `Shader.PropertyToID` ; les noms ne sont pas nécessaires au pass |
 | dispatch 8×8 | prouvé | `ThreadGroupDimention = 8` |
 
 **État** : complet.
