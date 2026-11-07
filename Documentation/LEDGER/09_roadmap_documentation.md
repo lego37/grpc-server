@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-07, build retail `37822`, après LOT-04 (commit
-`9f14293`).
+**Dernière mesure** : 2026-11-07, build retail `37822`, après LOT-05 (commit
+`7d59ff8`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1117,7 +1117,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `(à venir)` (119 types + 207 assets) |
+| LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `7d59ff8` (119 types + 207 assets) |
 | LOT-06 animation | à faire | — | — | — |
 | LOT-07 audio | à faire | — | — | — |
 | LOT-08 entity config | à faire | — | — | — |
