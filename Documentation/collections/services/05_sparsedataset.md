@@ -2,12 +2,13 @@
 
 **Identité** : `Uncapped.Collections.SparseDataSet<T>`, `RGame.Collections`,
 `DiffableCs/RGame.Collections/Uncapped/Collections/SparseDataSet`1.cs`.
-**Niveau** : **prouvé (structure)** — le corps des méthodes génériques n'est pas
-indexé ; les offsets sont prouvés par les **instanciations concrètes**.
+**Niveau** : **prouvé (structure et corps)** — offsets et corps prouvés via les
+**instanciations concrètes** (`il2cpp.json` → adresse, puis désassemblage).
 
 **Adresses utilisées comme preuve** : `ComponentBuffer<Range>.Fill_Unchecked`
-`0x183788600` (extension), ctors `SparseDataSet<T>` (génériques non indexés),
-`NativeSparseDataSet<Quaternion>` ctors `0x21d7f90`/`0x21d8030`/`0x21d7fc0`.
+`0x183788600` (extension), ctors `SparseDataSet<T>` (adresses via `il2cpp.json`,
+cf. [`../00_sources_et_preuves.md`](../00_sources_et_preuves.md) §2.3),
+`SparseDataSet<System.Int32>`/`<System.Object>` `Add` `0x1825E4270`/`0x1825E66C0`.
 
 **État** : **complet**.
 
@@ -154,8 +155,8 @@ par `SimFrameComponentBuffers.ArmyResourcesBuffer`) a la même disposition.
 | `Fill_Unchecked` (ids+values) | prouvé | `0x183788600` → `Fill_Unchecked` |
 | interface de lecture | prouvé | `IReadOnlySparseDataSet`1.cs` |
 
-**État** : complet (structure) ; corps génériques non indexés (voir
-[`../05_contraintes.md`](../05_contraintes.md) §2).
+**État** : complet ; corps génériques **prouvés** via `il2cpp.json`
+(cf. [`../05_contraintes.md`](../05_contraintes.md) §2).
 
 ---
 

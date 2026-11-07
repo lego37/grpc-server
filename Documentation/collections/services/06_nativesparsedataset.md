@@ -2,7 +2,7 @@
 
 **Identité** : `Uncapped.Collections.NativeSparseDataSet<T>`, `RGame.Collections`,
 `DiffableCs/RGame.Collections/Uncapped/Collections/NativeSparseDataSet`1.cs`.
-**Niveau** : **prouvé (structure)**.
+**Niveau** : **prouvé (structure et corps)**.
 
 **Adresses** : ctors `0x1821D7F90` (`NativeSparseSet`),
 `0x1821D8030` (`NativeSparseSet`, `NativeArray<T>`),

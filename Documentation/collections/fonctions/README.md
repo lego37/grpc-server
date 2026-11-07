@@ -47,8 +47,8 @@ fiche. Les algorithmes des fiches `fonctions/` y renvoient.
 
 - `VA = 0x180000000 + RVA`.
 - **prouvé** : lu dans le désassemblage.
-- Un corps générique non indexé est noté ; la preuve passe par une
-  instanciation concrète.
+- Un corps générique est prouvé via l'adresse de son instanciation
+  (`il2cpp.json` → `find_group.py`), pas par la recherche du nom.
 
 ---
 

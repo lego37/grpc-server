@@ -82,7 +82,7 @@ EntityIdSet(capacity, maxEntityId)`.
 `NativeSparseDataSet<T>(NativeSparseSet idSet)` /
 `(NativeSparseSet idSet, NativeArray<T> values)` /
 `(NativeSparseSet idSet, NativeSlice<T> readOnlyValues)` — prouvés par 3 ctors
-à `0x21d7f90`, `0x21d8030`, `0x21d7fc0`.
+à `0x1821D7F90`, `0x1821D8030`, `0x1821D7FC0`.
 
 ### 2.3 Buffers de composants
 
@@ -165,7 +165,8 @@ copient un span d'entities + un tableau de valeurs :
   entitySpan, int dataOffset, int dataLength, string bufferName)`
   (**prouvé** `0x18378CB90`) ;
 - `PopulateQuaternionBuffer` `0x18378C7D0` ;
-- `PopulatePrimitiveBuffer<T>` (générique, non indexé).
+- `PopulatePrimitiveBuffer<T>` (générique ; adresse via `il2cpp.json` si besoin,
+  cf. [`00_sources_et_preuves.md`](00_sources_et_preuves.md) §2.3).
 
 `FlipPerspective(bool)` `0x18378BE90` : écrit `_isPerspectiveFlipped` (@0x28)
 puis relance `UpdatePositionBuffer`, `UpdateVelocityBuffer`,

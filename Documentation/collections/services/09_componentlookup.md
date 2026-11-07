@@ -5,7 +5,7 @@
 `DiffableCs/RGame.Collections/Uncapped/Collections/ComponentBuffers/ComponentLookup.cs`.
 **Niveau** : **prouvé**.
 
-**Adresses** : ctor (générique non indexé), `Rebuild` `0x183788CD0`,
+**Adresses** : ctor `0x183788960`, `Rebuild` `0x183788CD0`,
 `GetOrCreateEntitySet` `0x183788A80`, `GetEntitiesByValue` `0x183788BB0`,
 `GetEntitySetByValue` `0x183788C50`.
 

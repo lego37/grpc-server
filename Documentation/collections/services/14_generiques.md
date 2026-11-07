@@ -1,8 +1,8 @@
 # 14 — Structures génériques (`FixedCapacityArray`, `RingBuffer`, `Pool`, `PriorityQueue`, `OrderedDictionary`, …)
 
 **Identité** : `Uncapped.Collections.*`, `RGame.Collections`.
-**Niveau** : **prouvé (structure / signatures)** — corps génériques non indexés,
-sauf `RingBuffer.Pop` et `FixedCapacityArray` (prouvés par instanciation).
+**Niveau** : **prouvé (structure / signatures / corps)** — corps des génériques
+obtenus via `il2cpp.json` (`addressMap`) puis désassemblés.
 
 **État** : **complet**.
 
@@ -245,8 +245,8 @@ string key0 = od.GetAt(0);        // "b"
 | `IndexSetCollection` caches | prouvé | dump managé |
 | `FastParallelArrayEnumerator` | prouvé | dump managé |
 
-**État** : complet (structures et signatures) ; corps des méthodes génériques
-non indexés (voir [`../05_contraintes.md`](../05_contraintes.md) §2).
+**État** : complet (structures, signatures **et corps** des génériques, via
+`il2cpp.json` — voir [`../05_contraintes.md`](../05_contraintes.md) §2).
 
 ---
 

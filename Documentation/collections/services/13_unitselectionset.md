@@ -160,7 +160,7 @@ bestScore = int.MinValue (0x80000000)
 pour chaque unité de _allUnits (@0x20 de LedUnitSet ? non : itération sur _allUnits) :
     si !HasPosition(entityId): continuer
     cfg = staticGameData.GetEntityConfig(unit.UnitType)
-    score = cfg[+0x20]                       // champ « priorité » (nom non résolu)
+    score = cfg[+0x20]                       // = cfg.LeaderPriority (prouvé)
     si best == 0xFFFFFFFF ou score > bestScore:
         best = entityId ; bestScore = score
 return best

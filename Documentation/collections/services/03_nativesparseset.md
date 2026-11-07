@@ -167,7 +167,7 @@ finally
 **Observer** : `python -u il2cpp_disasm.py 0x183787550 0x183787770 0x183787710 0x1837876B0`.
 
 **Vérifier une frame** : `NativeSparseDataSet<Quaternion>` ctors à
-`0x21d7f90`/`0x21d8030`/`0x21d7fc0`.
+`0x1821D7F90`/`0x1821D8030`/`0x1821D7FC0`.
 
 ---
 
