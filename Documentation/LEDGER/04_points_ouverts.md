@@ -264,10 +264,10 @@ seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
 | Sujet | Statut | Raison |
 |---|---|---|
 | deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228`, signatures compatibles |
-| `MaxSteps` de `DirectionalSectorSystem` / `UnitInterpolationSystem` | **inféré** | pas 0/1/last ; valeur non lue |
-| taille de `_rayHitCache` | **inféré** | `new RaycastHit[N]` |
-| politique de désactivation des lumières | **inféré** | boucle non détaillée |
-| formule de lissage de `PresentedHealth` | **inféré** | constantes non lues |
+| `MaxSteps` de `DirectionalSectorSystem` / `UnitInterpolationSystem` | **résolu** | `mov eax, 3` (`0x1806F8B00`), `mov eax, 2` (`0x1806F7C10`) |
+| taille de `_rayHitCache` | **résolu** | `new RaycastHit[1]` |
+| ordre des lumières à priorité égale | **inféré** | `PriorityQueue` instable |
+| formule de vie | **résolu** | `percent = current / max` (`divss`) |
 | déclencheur de `ProfilingSystem` | **inféré** | non enregistré dans `InitSystems` |
 
 **Anomalie prouvée (pas un blocker)** : `BalanceOfPowerSystem.Reset` et

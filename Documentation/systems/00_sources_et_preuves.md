@@ -135,6 +135,9 @@ système.
 | comportement de `ProfilingSystem` (non enregistré) | **prouvé** pour ses méthodes, **inféré** pour son déclencheur | aucun `TypeInfo` dans `InitSystems` ; probablement instancié par l'outillage |
 | valeurs de `DynamicResolutionSystem` (PID) | **prouvé** pour les appels, **inféré** pour les constantes | constantes dans les settings/HDRP |
 | ordre exact des systèmes dans un même tableau (au-delà de l'ordre d'ajout) | **prouvé** | les tableaux sont construits par `OfType`, qui conserve l'ordre de la liste |
+| `MaxSteps` des deux `IJobUpdate` | **prouvé** | `mov eax, 3` (`0x1806F8B00`) et `mov eax, 2` (`0x1806F7C10`) |
+| taille de `_rayHitCache` | **prouvé** | `new RaycastHit[1]` (ctor `0x183C1AB10`) |
+| pourcentage de vie | **prouvé** | `divss` `0x183C27529`, aucune interpolation |
 
 **Aucune de ces limites ne bloque la reproduction** : elles portent sur des
 valeurs d'exécution, pas sur le contrat ou l'ordre.

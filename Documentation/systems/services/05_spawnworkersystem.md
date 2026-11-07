@@ -61,20 +61,32 @@ SpawnWorkerSystem(deps):
 
 ```text
 Sim_FrameUpdatedEvent(sender, args):
-    file = args.Frame
-    buildings = file.ResourceBuildings        // IReadOnlyComponentBuffer<ResourceBuildingData>
-    queues    = file.UnitProduction?          // IReadOnlySparseDataSet<ResourceBuildingData>
-    units     = _unitManager.Units            // IReadOnlyUnitSet
+    buildings = frame.ResourceBuildings      // IReadOnlyComponentBuffer<ResourceBuildingData>
+    units     = _unitManager.Units           // IReadOnlyUnitSet
+    bars      = baseFund.SpawnWorkerProgressBars // IReadOnlyCollection<SpawnWorkerProgressBarComponent>
 
-    positions.Clear(); colors.Clear();
-    pour chaque bâtiment qui produit:
-        pos = WorkerSpawnLocations(index)     // flatbuffer Vec3
-        pos = Map.ToUnityVector(pos, perspective)
-        couleur = ArmyColorsManager.GetHealthbarColor(armyId)
-        positions.Add(pos); colors.Add(couleur)
-        data = new ProgressBarCustomPass.RenderData { position, color, progress }
-    _radialProgressBarPass.SetData(_progressBarRenderData, count);
+    _progressBarCount = 0
+    pour chaque bâtiment de ressources:
+        si !building.IsBuilt: continue
+        armyId      = ...
+        expansion   = building.ExpansionOrder
+        si !_mapSystem.TryGetMapBaseFund(args, entityId, expansion, out var baseFund): continue
+        pour chaque bar de baseFund.SpawnWorkerProgressBars:
+            pos = building.WorkerSpawnLocations(index)   // Vec3? (flatbuffer)
+            pos = Map.ToUnityVector(pos, perspective)
+            pos += bar.ProgressBarOffset
+            couleur = ArmyColorsManager.GetHealthbarColor(armyId)
+            progress = (compteurs/minuteries de ResourceBuildingData)
+            _progressBarRenderData[i++] = new RenderData { position = pos, color = couleur, progress = progress }
+    _radialProgressBarPass.SetData(_progressBarRenderData, _progressBarCount);   // 0x183CCB2F0
 ```
+
+Champs de `ResourceBuildingData` utilisés : `IsBuilt`, `ExpansionOrder`,
+`ActiveWorkerCount`, `MaximumWorkerCount`, `MaxWorkersTotalMiningTime`,
+`MaxWorkersTotalMiningTimeLeft`, `WorkerSpawnLocations(int)`.
+
+`SpawnWorkerProgressBarComponent` ne porte que `ProgressBarOffset`
+(`Vector3`).
 
 **Preuves** : `ProgressBarCustomPass.get_SpawnWorkerProgressBarPass`
 (`0x183E9B9F0`), `Map.ToUnityVector` (`0x183E5A520`),

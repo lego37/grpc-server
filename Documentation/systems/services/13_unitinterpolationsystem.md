@@ -149,8 +149,15 @@ UpdateSteps(step, lastStep):
 **Preuve** : `GetScaledSimTimeStepSeconds` (`0x183E4FAA0`), appels
 `StartInterpolatedFrameJobs` (`0x183C5BA40` et `0x183C591C0`).
 
-`MaxSteps` : getter **non lu** (adresse partagée par plusieurs getters) ; la
-valeur est **inférée** à `1` (ou 2) car un seul pas fait du travail.
+`MaxSteps` : getter `0x1806F7C10` — **prouvé** : `mov eax, 2 ; ret`.
+
+Répartition réelle des pas (prouvée par les branches de `0x183C56300`) :
+
+| Pas | Travail |
+|---:|---|
+| 0 | démarre l'interpolation (temps de présentation, `StartInterpolatedFrameJobs`) |
+| 1 | rien (retour immédiat) |
+| 2 (= `lastStep`) | `EnsureJobsComplete()` puis finalisation de `_interpolatedPositions` |
 
 ### 3.4 `UnitManager_UnitsInitialized` / `UnitsReleased`
 
@@ -253,7 +260,7 @@ entre les frames au lieu de sauter.
 | interpolation par jobs Burst | prouvé | 14 jobs `[BurstCompile]` |
 | `TransformAccessArray` + `Allocate` | prouvé | `0x1850A7C00` |
 | `EnsureJobsComplete` avant modification | prouvé | `UnitsReleased`, `Reset`, `Dispose` |
-| valeur de `MaxSteps` | inféré | un seul pas utile |
+| `MaxSteps == 2` | prouvé | `mov eax, 2 ; ret` (`0x1806F7C10`) |
 | formule exacte de `t` | prouvé partiellement | `GetScaledSimTimeStepSeconds` + `PercentageOfTimeBetweenFrames` |
 
 **État** : complet.

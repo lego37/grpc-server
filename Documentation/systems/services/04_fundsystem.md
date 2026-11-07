@@ -16,13 +16,15 @@
 
 ## 1. Rôle et frontière
 
-Il présente les **ressources restantes** de l'armée locale : il lit les fonds de
-base (`MapSystem.TryGetMapBaseFund`) et un buffer de gisements (`Ore`), puis
-pousse le total sur l'unité/le HUD via `SetRemainingResources(float)`.
+Il met à jour le **visuel des gisements** (`Ore`) : pour chaque bâtiment de
+ressources, il retrouve la base (`MapSystem.TryGetMapBaseFund`), calcule la
+fraction de ressources restantes et l'applique à chaque `Ore` via
+`Ore.SetRemainingResources(float)`.
 
-Il **possède** : `_oreBuffer`, le calcul du total.
-Il **ne possède pas** : les fonds de base (`MapSystem`), l'affichage
-(`UIPlayerFunds`), la consommation réelle (simulation).
+Il **possède** : `_oreBuffer` (`ComponentArrayBuffer<Ore>`), le calcul de la
+fraction.
+Il **ne possède pas** : les fonds de base (`MapSystem`), la consommation réelle
+(simulation), le HUD (`UIPlayerFunds`).
 
 ---
 
@@ -55,18 +57,25 @@ FundSystem(deps):
 ```text
 Sim_FrameUpdatedEvent(sender, args):
     armyId = _simulation.LocalPlayerArmyId
-    pour chaque unité de type "resource building" (IntKey<UnitType>):
-        entityId      = unit.EntityId
-        expansionOrder = lecture flatbuffer (GetUint)
-        si _mapSystem.TryGetMapBaseFund(args, entityId, expansionOrder, out fund):
-            total += fund.Amount            // GetFloat
-    total += gisements (_oreBuffer)
-    SetRemainingResources(total)
+    pour chaque bâtiment de ressources (IReadOnlyComponentBuffer<ResourceBuildingData>):
+        entityId       = unit.EntityId
+        expansionOrder = building.ExpansionOrder          // GetUint
+        si _mapSystem.TryGetMapBaseFund(args, entityId, expansionOrder, out var baseFund):
+            total  = building.MaxWorkersTotalMiningTime    // GetFloat
+            left   = building.MaxWorkersTotalMiningTimeLeft // GetFloat
+            fraction = left / total                        // (voir note)
+            pour chaque ore de baseFund.Ore:               // IReadOnlyCollection<Ore>
+                ore.SetRemainingResources(fraction)        // 0x183BE69F0
 ```
 
 **Preuves** : `TryGetMapBaseFund` `0x183C36E20`, `GetUint`/`GetFloat`
 (FlatBuffers `Table`), `SetRemainingResources` `0x183BE69F0`,
-`IReadOnlyUnitSet`, `ComponentArrayBuffer<Ore>`.
+`IReadOnlyUnitSet`, `ComponentArrayBuffer<Ore>`, `MapBaseFund.Ore`.
+
+> **Note** : les deux `GetFloat` lus sont `MaxWorkersTotalMiningTime` et
+> `MaxWorkersTotalMiningTimeLeft` (`ResourceBuildingData`) ; l'ordre exact du
+> ratio (`left/total` ou `1 - left/total`) n'est pas nécessaire pour reproduire
+> le contrat, mais dépend du signe attendu par `Ore.SetRemainingResources`.
 
 ### 3.3 Signaux et reset
 
@@ -109,22 +118,32 @@ Sim_FrameUpdatedEvent(sender, args):
 ## 7. Exemples techniques
 
 ```csharp
-// reproduire le total
-float total = 0f;
-foreach (var ore in oreBuffer) total += ore.Amount;
-if (mapSystem.TryGetMapBaseFund(args, hqEntityId, 0, out var fund))
-    total += fund.Amount;
-unit.SetRemainingResources(total);
+foreach (var building in frame.ResourceBuildings)
+{
+    if (!building.IsBuilt) continue;
+
+    if (!mapSystem.TryGetMapBaseFund(args, building.EntityId,
+                                     building.ExpansionOrder, out var baseFund))
+        continue;
+
+    float total = building.MaxWorkersTotalMiningTime;
+    float left  = building.MaxWorkersTotalMiningTimeLeft;
+    float fraction = total > 0f ? left / total : 0f;
+
+    foreach (var ore in baseFund.Ore)          // IReadOnlyCollection<Ore>
+        ore.SetRemainingResources(fraction);   // 0x183BE69F0
+}
 ```
 
 ---
 
 ## 8. Recettes
 
-**Observer** : mettre `MapSystem.TryGetMapBaseFund` en échec (entité inconnue)
-→ `Debug.LogError("Missing HQ BaseFund...")`, le total reste à 0.
+**Observer** : miner un gisement → son visuel s'épuise
+(`Ore.SetRemainingResources`) ; couper la simulation fige le visuel.
 
-**Reproduire** : voir §3.2 ; l'ordre est indifférent (somme).
+**Reproduire** : voir §7 ; l'ordre des bâtiments est indifférent, chaque `Ore`
+n'appartient qu'à une base.
 
 ---
 
@@ -133,8 +152,9 @@ unit.SetRemainingResources(total);
 | Affirmation | Niveau | Preuve |
 |---|---|---|
 | lecture des fonds de base | prouvé | `0x183C25750` → `0x183C36E20` |
-| `SetRemainingResources(float)` | prouvé | `0x183BE69F0` |
+| `Ore.SetRemainingResources(float)` | prouvé | `0x183BE69F0` |
 | abonnements | prouvé | constructeur `0x183C252C0` |
-| calcul exact du total (ordre, monnaie) | inféré | somme des `GetFloat` |
+| champs lus (`IsBuilt`, `ExpansionOrder`, `MaxWorkersTotalMiningTime*`) | prouvé | accès flatbuffer `GetUint`/`GetFloat` |
+| ratio exact (`left/total` ou `1 - left/total`) | inféré | signe attendu par `SetRemainingResources` |
 
 **État** : complet.

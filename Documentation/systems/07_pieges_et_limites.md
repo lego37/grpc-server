@@ -71,11 +71,11 @@ explicites de cette documentation.
 | Sujet | Statut | Raison |
 |---|---|---|
 | deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228` ; signatures compatibles |
-| `MaxSteps` de `DirectionalSectorSystem` | **inféré** | trois pas, valeur non lue |
-| `MaxSteps` de `UnitInterpolationSystem` | **inféré** | un seul pas utile |
-| taille exacte de `_rayHitCache` | **inféré** | `new RaycastHit[N]` |
-| politique de désactivation des lumières | **inféré** | boucle non détaillée |
-| formule de lissage de `PresentedHealth` | **inféré** | constantes non lues |
+| `MaxSteps` de `DirectionalSectorSystem` | **prouvé** | `mov eax, 3 ; ret` (`0x1806F8B00`) |
+| `MaxSteps` de `UnitInterpolationSystem` | **prouvé** | `mov eax, 2 ; ret` (`0x1806F7C10`) |
+| taille de `_rayHitCache` | **prouvé** | `new RaycastHit[1]` |
+| ordre des lumières à priorité égale | **inféré** | `PriorityQueue` instable |
+| formule de vie | **prouvé** | `percent = current / max` (`divss`) |
 | déclencheur de `ProfilingSystem` | **inféré** | non enregistré |
 | payload exact de certains signaux | **partiel** | documenté au LOT-03 |
 

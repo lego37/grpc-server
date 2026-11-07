@@ -105,10 +105,11 @@ HealthSystem(deps):
 ```text
 pour chaque entité ayant une barre:
     (current, max) = frame.Health[entityId]          // IReadOnlyComponentBuffer<ValueTuple<int,int>>
+    percent = (float)current / (float)max            // divss, prouvé
+    _presentedHealthBuffer[entityId] = new PresentedHealth(current, percent)
     labels = labelCache[entityId]
-    présenté = _presentedHealthBuffer[entityId]      // lissage
     couleur = _healthbarComponentDataBuffer[entityId].Color
-    render[i] = { position + Offset, HalfSize, présenté.Percent, couleur }
+    render[i] = { position + Offset, HalfSize, percent, couleur }
 ```
 
 Les labels d'immunité/impact (`CachedLabel<PresentationLabelType>`) modifient la
@@ -143,7 +144,7 @@ Vide les buffers (`ComponentBuffer`/`SparseDataSet`) et remet
 | Objectif | Point |
 |---|---|
 | changer la couleur | `PerspectiveArmyColorsChangedSignal` ou `HealthbarComponentData.Color` |
-| changer le lissage | `PresentedHealth` + code de `Sim_FrameUpdatedEvent` |
+| changer le calcul du pourcentage | `Sim_FrameUpdatedEvent` (`current / max`) |
 | ajouter un label (bouclier, poison) | `HealthPresentationLabelCondition[]` et les caches |
 | changer le rendu | `HealthbarBarPass` |
 
@@ -152,8 +153,10 @@ Vide les buffers (`ComponentBuffer`/`SparseDataSet`) et remet
 ## 6. Contraintes
 
 - **Deux buffers indexés par entité** : `_healthbarComponentDataBuffer` (géométrie
-  + couleur) et `_presentedHealthBuffer` (valeurs lissées) doivent rester
-  synchronisés ; une entité sans l'un des deux est ignorée.
+  + couleur) et `_presentedHealthBuffer` (`(current, percent)` recalculé à chaque
+  frame) doivent rester synchronisés ; une entité sans l'un des deux est ignorée.
+- **Division par zéro** : `percent = current / max` sans garde ; un `max == 0`
+  produit `NaN`/`Infinity` (barre invalide).
 - **`Update` après la simulation** : si `Update` est appelé avant
   `PresentAvailableSimFrame`, les PV affichés ont une frame de retard.
 - **Labels** : les caches sont des `SparseDataSet` ; un label non enregistré
@@ -191,7 +194,7 @@ d'immunité → la barre change d'aspect.
 | pass HUD dédié | prouvé | `0x183E9B920` |
 | deux buffers par entité | prouvé | champs `+0x30`/`+0x38` |
 | signaux consommés | prouvé | constructeur |
-| formule de lissage | inféré | pas de constante lue |
+| `percent = current / max` sans garde | prouvé | `divss` en `0x183C27529` |
 | rôle exact des labels | prouvé (lecture) / inféré (effet visuel) | `SetContains` |
 
 **État** : complet. Voir aussi [`../03_dependances_et_services.md`](../03_dependances_et_services.md).

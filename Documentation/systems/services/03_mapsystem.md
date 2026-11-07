@@ -54,7 +54,7 @@ fonds dynamiques par unité (`FundSystem`), le rendu.
 
 | Type | Source | Champs utiles |
 |---|---|---|
-| `MapBaseFund` | flatbuffer `MapFrame` | entité, `armyId`, `expansionOrder`, montant |
+| `MapBaseFund` | **MonoBehaviour** (mapping armée/expansion) | `IsHQ`, `ExpansionOrder`, `ArmyPosition`, `Ore` (`IReadOnlyCollection<Ore>`), `SpawnWorkerProgressBars` |
 | `MapTechBuilding` | flatbuffer | alliance, position, type |
 | `MapExpansionActivation` | flatbuffer | expansion, état |
 | `Ore` | `ComponentArrayBuffer<Ore>` | gisements |
@@ -183,7 +183,7 @@ et appelle `ClearAllMapTechBuildingCachedInfo()`. Au prochain
 
 - **Init unique** : si `Sim_FrameUpdatedEvent` n'est jamais appelé (partie sans
   map), tous les buffers restent vides et `TryGetMapBaseFund` loggue une erreur.
-- **Flatbuffers** : les montants sont lus par `__offset`/`GetUint`/`GetFloat` ;
+- **Flatbuffers** : les données de `MapFrame` sont lues par `__offset`/`GetUint`/`GetFloat` ;
   un décalage de schéma casse silencieusement les valeurs.
 - **Perspective** : toute conversion de coordonnée doit passer par
   `GetMapPerspective` ; sinon les expansions sont en miroir.
@@ -195,9 +195,12 @@ et appelle `ClearAllMapTechBuildingCachedInfo()`. Au prochain
 ## 7. Exemples techniques
 
 ```csharp
-// fond d'une base (HQ : expansionOrder = 0)
+// base d'une entité (HQ : expansionOrder = 0)
 if (mapSystem.TryGetMapBaseFund(args, entityId, 0, out MapBaseFund hq))
-    Debug.Log($"HQ fund = {hq.Amount}");
+{
+    Debug.Log($"HQ={hq.IsHQ} order={hq.ExpansionOrder}");
+    foreach (var ore in hq.Ore) ore.SetRemainingResources(1f);
+}
 
 // bâtiments tech d'une alliance
 ReadOnlySpan<MapTechBuilding> techs = mapSystem.GetAllianceMapTechBuildings(allianceId);
@@ -227,6 +230,6 @@ le message exact identifie le cas (HQ vs expansion).
 | `TryGetMapBaseFund` + messages d'erreur | prouvé | `0x183C36E20` |
 | `LocalArmyChanged` → `Reset` | prouvé | `jmp 0x183C36A30` |
 | quatre buffers | prouvé | champs + `Initialize*` |
-| montant en or vs minerai | inféré | structure `MapBaseFund` non détaillée ici |
+| `MapBaseFund` = MonoBehaviour portant `Ore` et `SpawnWorkerProgressBars` | prouvé | `MapBaseFund.cs` (`IsHQ`, `ExpansionOrder`, `Ore`, `SpawnWorkerProgressBars`) |
 
 **État** : complet.

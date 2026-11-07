@@ -140,6 +140,6 @@ construction, une seule fois.
 | 3 abonnements | prouvé | constructeur `0x183C235A0` |
 | `EntityIdSet` anti-doublon | prouvé | champ + `Add` |
 | signal émis à la fin de construction | inféré | lecture `ResourceBuildingData` + `PostSignal` |
-| contenu exact du signal | à vérifier dans `ExpansionBuiltSignal` | — |
+| payload du signal | prouvé | `ExpansionBuiltSignal { uint EntityId }` (struct à un champ) |
 
 **État** : complet (le payload du signal est documenté dans LOT-03).

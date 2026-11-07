@@ -44,7 +44,7 @@ Il **ne possède pas** : la décision de promotion d'un représentant
 | `+0x28` | `_presentationBuffers` | `PresentationComponentBuffers` | buffers de présentation |
 | `+0x30` | `_clientGlobalConfig` | `ClientGlobalConfigDefinition` | tuning |
 | `+0x38` | `_camera` | `Camera` | centre et direction des secteurs |
-| `+0x40` | `_rayHitCache` | `RaycastHit[]` | raycast sol |
+| `+0x40` | `_rayHitCache` | `RaycastHit[1]` | raycast sol (un seul hit) |
 | `+0x48` | `_lastGroundDistance` | `float` | distance sol |
 | `+0x4C` | `_lookAtPos` | `float2` | centre des secteurs |
 | `+0x58` | `_memberClusterIdMap` | `NativeParallelMultiHashMap<int, SectorMember>` | unités par secteur |
@@ -158,8 +158,8 @@ else return;              // pas de travail pour les autres pas
 Preuve : `test edx,edx` → step 0 ; `cmp edx,1` → step 1 ; `cmp edx,r8d` →
 `JobStep3` ; sinon `ret`.
 
-`MaxSteps` : getter à `0x1806F8B00` (corps partagé) — la valeur n'est pas lue
-dans le désassemblage fourni ; **inféré** : `3`, cohérent avec les trois pas.
+`MaxSteps` : getter `0x1806F8B00` — **prouvé** : `mov eax, 3 ; ret`.
+La boucle de jobs exécute donc exactement trois pas.
 
 | Pas | Méthode | Ce qu'elle fait | Types lus |
 |---:|---|---|---|
@@ -283,7 +283,7 @@ le plus simple est de vider `_groupingRequirement` et de mettre
 | `GetSectorCenter` lit `+0x4C/+0x50` | prouvé | `0x183C1AAF0` |
 | `Reset` remet `_lastProcessedSimFrame=0` et, en hard, libère le natif | prouvé | `0x183C1CBC0` |
 | `LateUpdate` vide | prouvé | `0x186AF170` |
-| `MaxSteps == 3` | inféré | cohérence des trois pas |
-| taille de `_rayHitCache` | inféré | `new RaycastHit[N]`, N non lu |
+| `MaxSteps == 3` | prouvé | `mov eax, 3 ; ret` (`0x1806F8B00`) |
+| taille de `_rayHitCache` | prouvé | `new RaycastHit[1]` : `mov edx, 1` avant `il2cpp_array_new` |
 
 **État** : complet. Voir [`../08_verifications.md`](../08_verifications.md).
