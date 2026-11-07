@@ -469,3 +469,31 @@ composants, audio playable.
 | 5 fonctions | [`.../fonctions/README.md`](../animation/fonctions/README.md) | complet |
 | Annexe Animancer | [`.../annexes/animancer.md`](../animation/annexes/animancer.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _anim_types.txt` → 51, 0 absent | complet |
+
+---
+
+## 21. Audio, mixage, announcer et musique (10 fiches de service + 6 fonctions)
+
+Index : [`audio/README.md`](../audio/README.md). Couvre **79 types** `Uncapped` :
+conteneurs, collections, playback, canaux, mixage, announcer, musique,
+localisation.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`audio/00`](../audio/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../audio/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../audio/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../audio/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../audio/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../audio/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../audio/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../audio/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../audio/08_verifications.md) | complet |
+| Modèle de données | [`.../09_modele_de_donnees.md`](../audio/09_modele_de_donnees.md) | complet |
+| Chargement et assets | [`.../10_chargement_et_assets.md`](../audio/10_chargement_et_assets.md) | complet |
+| Mixage et canaux | [`.../11_mixage_et_canaux.md`](../audio/11_mixage_et_canaux.md) | complet |
+| Announcer et musique | [`.../12_announcer_et_musique.md`](../audio/12_announcer_et_musique.md) | complet |
+| Composants et événements | [`.../13_composants_et_evenements.md`](../audio/13_composants_et_evenements.md) | complet |
+| 10 fiches de service | [`.../services/README.md`](../audio/services/README.md) | complet |
+| 6 fonctions | [`.../fonctions/README.md`](../audio/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _audio_types.txt` → 79, 0 absent | complet |

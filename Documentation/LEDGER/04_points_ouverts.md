@@ -395,6 +395,29 @@ contrat ; le pipeline d'événements est dans LOT VFX.
 
 ---
 
+## 5sexies. Audio, mixage, announcer et musique (LOT-07) — résolu
+
+**Statut** : **résolu** pour la lecture, le pool, les canaux, le mixage,
+l'announcer, la musique et la localisation.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| point unique de lecture | **résolu** | `AudioManager.PlayAudio` `0x183B3A090` |
+| contexte poolé | **résolu** | `TryGetPlaybackContext` `0x183B3A7C0` |
+| pool de sources (512) | **résolu** | `AudioSourceManager.GetAvailableAudioSource` `0x183B9F5D0` |
+| dispatch des conteneurs | **résolu** | 6 états (`0x183B2DCE0` … `0x183B2FA20`) |
+| sélection de clip | **résolu** | `SoundCollectionState.GetNextSoundClip` `0x183CBD0C0` |
+| canaux et limites | **résolu** | `AudioChannelState.CanPlaySound` `0x183B29C10` |
+| mixage | **résolu** | `AudioManager.PlayMixerEvent` `0x183B38E60` |
+| announcer | **résolu** | `AnnouncerManager.TriggerAlertEvent` `0x183B28040` |
+| musique | **résolu** | `MusicManager` (`0x183CB9A00`, `0x183CBA070`, `0x183CBB4A0`) |
+| couverture des 79 types | **résolu** | `_audit_roadmap_types.py --types-file _audio_types.txt` → 79, 0 absent |
+
+**Limites explicites** : `AudioContainerPlayable` (Timeline) = LOT-06 ; audio UI
+= LOT-12 ; `LargeGroupAudioSystem` = LOT-01.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

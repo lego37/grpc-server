@@ -200,6 +200,10 @@ corréler les quatre au même horodatage.
 | `_objectives_assets.py` | inventaire des assets par **(fileID, GUID)** |
 | `_anim_types.py` | fige la liste LOT-06 (51 types d'animation) |
 | `_anim_extract.py` / `_anim_table.py` | API + table Markdown des types d'animation |
+| `_audio_types.py` | fige la liste LOT-07 (79 types audio) |
+| `_audio_extract.py` / `_audio_table.py` | API + table Markdown des types audio |
+| `_audio_discover.py` | découverte initiale des types audio |
+| `_audio_u8.py` | convertit les preuves audio UTF-16 en UTF-8 |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

@@ -710,7 +710,7 @@ frontière de code.
 | Config, définitions, prédicats | 81 | `ABTestingBotConfigDefinition`, `AIManagementConfigDefinition`, `AIPlayerNameManagementConfigDefinition`, `AIS_EnabledConfig`, `ActivateTransformLabelEventConfig` |
 | Animation et playables | 36 | `AnimancerComponentClip`, `AnimancerPerfRig`, `AnimancerTestRig`, `AnimationEventHandle`, `AnimationEventLabelDelegate` — **lot LOT-06** : 51 types documentés dans [`../../animation/`](../../animation/README.md) |
 | Unités et sélection | 43 | `AllUnitsIdleCondition`, `AllUnitsKilledCondition`, `BaseSelectionCircle`, `CollectionUnitItemModel`, `ControlGroupButtonAction` |
-| Audio | 33 | `ActiveSoundEventSorter`, `AlertEventAnnouncerAudioPair`, `AudioChannelHelpers`, `AudioCollision`, `AudioContainerSourceComponent` |
+| Audio | 33 | `ActiveSoundEventSorter`, `AlertEventAnnouncerAudioPair`, `AudioChannelHelpers`, `AudioCollision`, `AudioContainerSourceComponent` — **lot LOT-07** : 79 types documentés dans [`../../audio/`](../../audio/README.md) |
 | États, labels, présentation | 55 | `AIUpdateLabelDelegate`, `AutoPanState`, `BindingState`, `BoomStreakStateRequirement`, `CachedLabelSet` |
 | Conditions et exigences | 59 | `ActiveQuestsFilter`, `AlertEventRequirementElement`, `AllQuestsFilter`, `AnyTechUpCondition`, `ArmyAllianceCondition` |
 | Événements et contextes | 62 | `AlertContext`, `AlertEventCreator`, `AlertPingSignal`, `CadenceHandle`, `CameraShakeEventData` |

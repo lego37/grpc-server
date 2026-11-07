@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-07, build retail `37822`, après LOT-06 (commit
-`fdd52e4`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-07 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **70 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **72 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **70 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 647 (**70 %**) |
-| Types jamais mentionnés | **1 117** |
+| Types mentionnés dans `Documentation/` | 2 694 (**72 %**) |
+| Types jamais mentionnés | **1 070** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 031 | **64 %** | partiel (capacités + objectifs + animation couverts) |
+| `Uncapped` | 1 406 | 1 607 | 1 078 | **67 %** | partiel (capacités + objectifs + animation + audio couverts) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -160,7 +160,7 @@ peut les compléter par des renvois.
 |---|---|---:|---|---|
 | LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds — **terminé** : [`../objectives/`](../objectives/README.md) |
 | LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés — **terminé** : [`../animation/`](../animation/README.md) |
-| LOT-07 | Audio (containers, mixers, announcer) | 36 | L | tout le pipeline audio |
+| LOT-07 | Audio (containers, mixers, announcer) | 36 | L | pipeline audio — **terminé** : [`../audio/`](../audio/README.md) |
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | dégâts, portée, stats, conditions |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay |
 | LOT-10 | IA managée (profils, règles) | 22 | M | authoring IA, difficulté |
@@ -567,38 +567,48 @@ des graphes Visual Scripting (types d'unités utilisés, transitions).
 
 ### LOT-07 — Audio (P1)
 
-**Volume** : 36 types de `Uncapped` + assets `AudioContainer`/`SoundCollection`.
-**Charge : L.**
+> **Statut : terminé (2026-11-08)** — livrables dans [`../audio/`](../audio/README.md).
+> Couverture : **79 types, 0 absent** (le périmètre réel dépasse l'estimation de
+> 36). Le flux `PlayAudio`, le dispatch des conteneurs, le pool de sources, les
+> canaux/limites, le mixage, l'announcer et la musique sont **prouvés** par
+> désassemblage.
 
-**Code** : `DiffableCs/RGame/Uncapped/Audio*.cs`, `.../Audio/`,
-`RGame/Uncapped/Announcer*.cs`.
+**Volume réel** : 79 types de `Uncapped` + assets `AudioContainer`/
+`SoundCollection`/announcer. **Charge : L → XL.**
 
-**État actuel** : aucun domaine audio dédié. `../ui_menus/` couvre les réglages
-de volume ; `../vfx/` cite `LargeGroupAudioSystem`.
+**Code** : `DiffableCs/RGame/Uncapped/Audio*.cs`, `.../Sound*.cs`,
+`.../Announcer*.cs`, `.../Mixer*.cs`, `.../MusicManager.cs`,
+`.../Localized*`, `.../Loop*/Parallel*/Random*/Sequence*Container*.cs`.
 
-**Ce qui manque** :
+**Faits structurants** :
 
-- containers : `AudioContainer`, `AudioContainerSourceComponent`,
-  `AudioContainerState`, `AudioContainerTrack`, `LoopContainerState`,
-  `MixerContainerState`, `ParallelContainerState`, `RandomContainerState`,
-  `SequenceContainerState`, `NullContainerState` ;
-- lecture : `AudioSourcePool`, `AudioSourceState`, `AudioLoopHandle`,
-  `ActiveSoundEventSorter`, `LargeGroupAudioElement`, `AudioOnSpawn` ;
-- localisation : `AudioLocTable`, `AudioLocalizationHelpers` ;
-- announcer : `FTUEAnnouncer`, `AlertEventAnnouncerAudioPair`,
-  `FTUEAnnouncerAudioPair` ;
-- mixage : `AudioMixerParams`, `AudioMenuOptions`, `IAudioStateManager`,
-  `IAudioStateCondition`, `IAudioProperty`.
+- `AudioManager.PlayAudio` (`0x183B3A090`) est le **point unique** de lecture :
+  `CanPlaySoundEvent` (`0x183B38A20`) puis `TryGetPlaybackContext`
+  (`0x183B3A7C0`, contexte **poolé**) ;
+- `AudioManager.LateUpdate` (`0x183B392C0`) met à jour sources + canaux ; toute
+  exception logge « AUDIO CRASHED » et fait `set_enabled(false)` ;
+- 6 états de conteneur : `Loop` `0x183B2DCE0`, `Parallel` `0x183B30530`,
+  `Random` `0x183B31F00`, `Sequence` `0x183B32500`, `Mixer` `0x183B2EEF0`,
+  `Null` `0x183B2FA20` ;
+- `AudioSourceManager.MaxAudioObjectCount = 512` ;
+- `SoundCollectionState.GetNextSoundClip` (`0x183CBD0C0`) =
+  `ResetState` + `RandomCollection.GetNextItem(RandomStyle)` ;
+- `AudioEventConfig.Trigger` (`0x183BAB0D0`) délègue au pipeline d'événements ;
+  `Play` (`0x183BAB180`) applique les `IAudioProperty` puis `PlayAudio` ;
+- `MusicManager` joue des `AudioContainer` via un `AudioOwner` dédié.
 
-**Débloque** : tout le son du jeu (unités, announcer, musique, mixage),
-et les `AudioEventConfig` du pipeline d'événements.
+**Débloque** : tout le son du jeu (unités, announcer, musique, mixage), et les
+`AudioEventConfig` du pipeline d'événements.
 
-**Dépend de** : LOT-03, LOT-11.
+**Dépend de** : LOT-03, LOT-06 (Timeline/playables), LOT-11.
 
-**Livrables** : `Documentation/audio/` — `README.md`, `01_cartographie.md`,
-`02_containers_et_etats.md`, `03_lecture_et_pools.md`, `04_announcer_et_alertes.md`,
-`05_mixage_et_reglages.md`, `06_localisation.md`, `07_recettes.md`,
-`08_pieges_et_limites.md`, `fonctions/` (4 fiches).
+**Livrables** : `Documentation/audio/` — `README.md`, `00_sources_et_preuves.md`,
+`01_cartographie_stack.md`, `02_flux_execution.md`, `03_dependances.md`,
+`04_points_entree_et_extensions.md`, `05_contraintes.md`, `06_recettes.md`,
+`07_pieges_et_limites.md`, `08_verifications.md`, `09_modele_de_donnees.md`,
+`10_chargement_et_assets.md`, `11_mixage_et_canaux.md`,
+`12_announcer_et_musique.md`, `13_composants_et_evenements.md`,
+`services/` (10 fiches), `fonctions/` (6 fiches).
 
 ---
 
@@ -1125,7 +1135,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `7d59ff8` (119 types + 207 assets) |
 | LOT-06 animation | terminé | 2026-11-07 | 2026-11-07 | `fdd52e4` (51 types) |
-| LOT-07 audio | à faire | — | — | — |
+| LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (79 types) |
 | LOT-08 entity config | à faire | — | — | — |
 | LOT-09 fog of war | à faire | — | — | — |
 | LOT-10 IA managée | à faire | — | — | — |

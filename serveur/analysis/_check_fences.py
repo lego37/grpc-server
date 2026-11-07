@@ -30,6 +30,7 @@ DEFAULT_ROOTS = [
     "collections",
     "objectives",
     "animation",
+    "audio",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

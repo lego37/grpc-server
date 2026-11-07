@@ -279,3 +279,16 @@ Ces trois points sont listés dans
 | `AnimationEventPostUpdater`, `AnimationSyncPostUpdater` | [`../animation/fonctions/03_post_updaters.md`](../animation/fonctions/03_post_updaters.md) |
 | `CommonAnimationComponent.Play` | [`../animation/fonctions/04_common_animation_play.md`](../animation/fonctions/04_common_animation_play.md) |
 | `OneOffAnimation.Play`, `AudioContainerPlayable` | [`../animation/fonctions/05_oneoff_and_audio.md`](../animation/fonctions/05_oneoff_and_audio.md) |
+
+---
+
+## 18. Audio, mixage, announcer et musique
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `AudioManager.PlayAudio`, `CanPlaySoundEvent`, `TryGetPlaybackContext` | [`../audio/fonctions/01_play_audio.md`](../audio/fonctions/01_play_audio.md) |
+| `AudioSourceManager.GetAvailableAudioSource`, `InternalUpdate`, `ActiveAudioSource.FadeIn`/`ScheduleEndTime` | [`../audio/fonctions/02_playback_sources.md`](../audio/fonctions/02_playback_sources.md) |
+| `AudioContainerState.Play` (6 états), `SoundCollectionState.GetNextSoundClip` | [`../audio/fonctions/03_container_play.md`](../audio/fonctions/03_container_play.md) |
+| `AudioChannelState.CanPlaySound`/`ProcessUpdate`, `AudioManager.ApplyLimitLoop` | [`../audio/fonctions/04_canaux_et_limites.md`](../audio/fonctions/04_canaux_et_limites.md) |
+| `AudioEventConfig.Trigger`/`Play`/`CreateEventHandle` | [`../audio/fonctions/05_evenement_audio.md`](../audio/fonctions/05_evenement_audio.md) |
+| `AnnouncerManager.PlayFTUEAnnouncerAudio`/`TriggerAlertEvent`, `MusicManager` | [`../audio/fonctions/06_announcer_et_musique.md`](../audio/fonctions/06_announcer_et_musique.md) |

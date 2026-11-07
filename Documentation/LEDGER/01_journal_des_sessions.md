@@ -837,6 +837,34 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+---
+
+## 2026-11-08 — LOT-07 : audio, mixage, announcer, musique (session 24)
+- **Livrable** : `Documentation/audio/` — `README` + 14 fiches transverses
+  (`00`–`13`) + `services/` (**10 fiches**) + `fonctions/` (**6 fiches**) =
+  33 fichiers. Couverture : **79 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage) :
+  - `AudioManager.PlayAudio` (`0x183B3A090`) = `CanPlaySoundEvent`
+    (`0x183B38A20`) + `TryGetPlaybackContext` (`0x183B3A7C0`, contexte poolé) ;
+  - `AudioManager.LateUpdate` (`0x183B392C0`) défensif : « AUDIO CRASHED » +
+    `set_enabled(false)` ;
+  - 6 états de conteneur : `Loop` `0x183B2DCE0`, `Parallel` `0x183B30530`,
+    `Random` `0x183B31F00`, `Sequence` `0x183B32500`, `Mixer` `0x183B2EEF0`,
+    `Null` `0x183B2FA20` ;
+  - `SoundCollectionState.GetNextSoundClip` (`0x183CBD0C0`) =
+    `ResetState` + `RandomCollection.GetNextItem(RandomStyle)` ;
+  - `AudioSourceManager.MaxAudioObjectCount = 512` ;
+  - `AudioEventConfig.Play` (`0x183BAB180`) applique les `IAudioProperty` puis
+    `PlayAudio` ; `Trigger` (`0x183BAB0D0`) délègue au pipeline d'événements ;
+  - `AudioManager.PlayMixerEvent` (`0x183B38E60`) = `AudioMixer.SetFloat` par
+    `MixerSetting`.
+- **Nouveaux outils** : `_audio_discover.py`, `_audio_types.py`,
+  `_audio_extract.py`, `_audio_table.py` (+ preuves `_dis_audio_*`).
+- **Vérifications** : audit **79, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 364 liens) ; `_check_fences.py --root audio` →
+  **odd_fences 0** (33 fichiers).
+- **Couverture globale** : 2 694 / 3 764 types (72 %) ; `Uncapped` 1 078/1 607 (67 %).
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

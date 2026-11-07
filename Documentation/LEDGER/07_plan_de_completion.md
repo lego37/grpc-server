@@ -254,6 +254,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2m. Audio, mixage, announcer et musique (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| O1 | Cartographie (79 types + enums) | **COMPLETED** | [`../audio/01_cartographie_stack.md`](../audio/01_cartographie_stack.md) |
+| O2 | Flux d'exécution (init → PlayAudio → pool → canaux) | **COMPLETED** | [`../audio/02_flux_execution.md`](../audio/02_flux_execution.md) |
+| O3 | Dépendances | **COMPLETED** | [`../audio/03_dependances.md`](../audio/03_dependances.md) |
+| O4 | Points d'entrée et extensions | **COMPLETED** | [`../audio/04_points_entree_et_extensions.md`](../audio/04_points_entree_et_extensions.md) |
+| O5 | Contraintes (Unity, pool, canaux) | **COMPLETED** | [`../audio/05_contraintes.md`](../audio/05_contraintes.md) |
+| O6 | Recettes reproductibles | **COMPLETED** | [`../audio/06_recettes.md`](../audio/06_recettes.md) |
+| O7 | Pièges et limites | **COMPLETED** | [`../audio/07_pieges_et_limites.md`](../audio/07_pieges_et_limites.md) |
+| O8 | Vérifications exécutables | **COMPLETED** | [`../audio/08_verifications.md`](../audio/08_verifications.md) |
+| O9 | Modèle + assets + mixage + announcer + composants | **COMPLETED** | [`../audio/09`](../audio/09_modele_de_donnees.md) ... [`13`](../audio/13_composants_et_evenements.md) |
+| O10 | 10 fiches de service + 6 fonctions | **COMPLETED** | [`../audio/services/README.md`](../audio/services/README.md), [`../audio/fonctions/README.md`](../audio/fonctions/README.md) |
+| O11 | Couverture des 79 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _audio_types.txt` → 79, 0 absent |
+| O12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `audio/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non
