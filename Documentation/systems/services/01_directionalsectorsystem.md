@@ -94,7 +94,7 @@ DirectionalSectorSystem(deps):
     _presentationBuffers  = deps.PresentationComponentBuffers
     _clientGlobalConfig   = deps.ClientGlobalConfig
     _camera               = Camera (deps)
-    _rayHitCache          = new RaycastHit[32]      // taille exacte non prouvée
+    _rayHitCache          = new RaycastHit[1]       // prouvé : mov edx, 1
     _electedRepresentativeAddedSituation = new ComponentBuffer<uint>()
     _groupingRequirement  = new List<IDirectionalSectorRequirement>()
     deps.Simulation.FrameUpdatedEvent += Simulation_FrameUpdatedEvent
