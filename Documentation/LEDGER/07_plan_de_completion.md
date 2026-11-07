@@ -273,6 +273,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2n. EntityConfig, valeurs, prédicats, tables et conversion (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| P1 | Cartographie (89 types + enums) | **COMPLETED** | [`../entity_config/01_cartographie_stack.md`](../entity_config/01_cartographie_stack.md) |
+| P2 | Flux d'exécution (asset → proto → runtime) | **COMPLETED** | [`../entity_config/02_flux_execution.md`](../entity_config/02_flux_execution.md) |
+| P3 | Dépendances | **COMPLETED** | [`../entity_config/03_dependances.md`](../entity_config/03_dependances.md) |
+| P4 | Points d'entrée et extensions | **COMPLETED** | [`../entity_config/04_points_entree_et_extensions.md`](../entity_config/04_points_entree_et_extensions.md) |
+| P5 | Contraintes (Unity, protobuf, tables) | **COMPLETED** | [`../entity_config/05_contraintes.md`](../entity_config/05_contraintes.md) |
+| P6 | Recettes reproductibles | **COMPLETED** | [`../entity_config/06_recettes.md`](../entity_config/06_recettes.md) |
+| P7 | Pièges et limites | **COMPLETED** | [`../entity_config/07_pieges_et_limites.md`](../entity_config/07_pieges_et_limites.md) |
+| P8 | Vérifications exécutables | **COMPLETED** | [`../entity_config/08_verifications.md`](../entity_config/08_verifications.md) |
+| P9 | Modèle + valeurs + tables + conversion + définitions | **COMPLETED** | [`../entity_config/09`](../entity_config/09_modele_entityconfig.md) ... [`14`](../entity_config/14_assets_et_chargement.md) |
+| P10 | 8 fiches de service + 6 fonctions | **COMPLETED** | [`../entity_config/services/README.md`](../entity_config/services/README.md), [`../entity_config/fonctions/README.md`](../entity_config/fonctions/README.md) |
+| P11 | Couverture des 89 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _entityconfig_types.txt` → 89, 0 absent |
+| P12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `entity_config/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

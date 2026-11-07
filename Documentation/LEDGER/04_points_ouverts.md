@@ -418,6 +418,29 @@ l'announcer, la musique et la localisation.
 
 ---
 
+## 5septies. EntityConfig, valeurs, prédicats, tables et conversion (LOT-08) — résolu
+
+**Statut** : **résolu** pour `EntityConfig`, les valeurs, prédicats,
+modificateurs, `IntKey`/`IntTable`/`IntegerElement`, les filtres de labels et la
+conversion `GlobalConfig`.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| `EntityConfig.FromProto` | **résolu** | `0x183E6CB70` |
+| attributs | **résolu** | `0x183E6DD90` / `0x183E6DDF0` |
+| prédicats | **résolu** | `0x1806D5BA0` … `0x183B8C740` |
+| modificateurs | **résolu** | `0x183B8D1A0` … `0x183B8D9A0` |
+| `IntKey`/`IntTable` | **résolu** | `0x1818FCB40` / `0x1818FDFA0` |
+| filtres de labels | **résolu** | `0x1817D18A0` / `0x1817D15E0` |
+| conversion globale | **résolu** | `0x183DB25E0` / `0x183E6F820` |
+| couverture des 89 types | **résolu** | `_audit_roadmap_types.py --types-file _entityconfig_types.txt` → 89, 0 absent |
+
+**Limites explicites** : `AbilityDefinition`/`AttackDefinition`/`UnitDefinition`
+= LOT-04 ; `ProvingGroundsDefinition` = LOT-05 ; `AI*Definition` = LOT-10 ;
+runtime quêtes/social/régions = LOT-14.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

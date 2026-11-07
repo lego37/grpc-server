@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-07 (commit
-`17b7486`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-08 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **72 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **73 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **72 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 694 (**72 %**) |
-| Types jamais mentionnés | **1 070** |
+| Types mentionnés dans `Documentation/` | 2 765 (**73 %**) |
+| Types jamais mentionnés | **999** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 078 | **67 %** | partiel (capacités + objectifs + animation + audio couverts) |
+| `Uncapped` | 1 406 | 1 607 | 1 147 | **71 %** | partiel (capacités + objectifs + animation + audio + données couverts) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -161,7 +161,7 @@ peut les compléter par des renvois.
 | LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds — **terminé** : [`../objectives/`](../objectives/README.md) |
 | LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés — **terminé** : [`../animation/`](../animation/README.md) |
 | LOT-07 | Audio (containers, mixers, announcer) | 36 | L | pipeline audio — **terminé** : [`../audio/`](../audio/README.md) |
-| LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | dégâts, portée, stats, conditions |
+| LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay |
 | LOT-10 | IA managée (profils, règles) | 22 | M | authoring IA, difficulté |
 | LOT-11 | Conditions, exigences, labels | 85 | L | tout le système de conditions |
@@ -614,29 +614,34 @@ des graphes Visual Scripting (types d'unités utilisés, transitions).
 
 ### LOT-08 — `EntityConfig`, données et prédicats (P1)
 
-**Volume** : ~69 types de `Uncapped`. **Charge : L.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../entity_config/`](../entity_config/README.md). Couverture : **89 types,
+> 0 absent** (le périmètre réel dépasse l'estimation de 69). `FromProto`,
+> attributs, prédicats, modificateurs, tables `IntKey`/`IntTable` et conversion
+> `GlobalConfig` sont **prouvés** par désassemblage.
 
-**Code** : `DiffableCs/RGame/Uncapped/EntityConfig*.cs`, `.../*Definition.cs`,
-`.../*Predicate.cs`, `RGame.Generated/GamePb/UnitConfig.cs`.
+**Volume réel** : 89 types (`Uncapped` + `GamePb`). **Charge : L → XL.**
 
-**État actuel** : partiel et dispersé. `../deck_unite/` cite `EntityConfig` sans
-le détailler ; [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) Q19–Q20
-reconnaît que le format `IntegerElement` et la conversion
-`GlobalConfigDefinition → GameConfig` ne sont pas documentés.
+**Code** : `DiffableCs/RGame/Uncapped/EntityConfig*.cs`, `.../IEntityConfig*.cs`,
+`.../IntegerElement`2.cs`, `.../IntTable`2.cs`, `.../IntKey`1.cs`,
+`.../*LabelFilter*.cs`, `.../GlobalConfig*.cs`, `.../GameDataConverter.cs`,
+`.../*ToProto.cs`, `.../*Definition.cs` (32), `RGame.Generated/GamePb/`.
 
-**Ce qui manque** :
+**Faits structurants** :
 
-- `EntityConfig` et ses champs calculés : `EntityConfigAttributeFieldValue`,
-  `EntityConfigAttackDpsFieldValue`, `EntityConfigAttackRangeFieldValue`,
-  `EntityConfigAlwaysFailsPredicate`, `EntityConfigCanTargetLabelPredicate`,
-  `EntityConfigDoesBonusDamageToLabelPredicate`,
-  `EntityConfigConditionalValueMultiplier`, `EntityConfigOverrideUnitRange` ;
-- définitions transverses : `FreeUnitRotationDefinition`,
-  `AttackModifierDefinition`, `DeckRecommendationDefinition`,
-  `DailyLoginRewardTrackDefinition`, `DailyQuestsDefinition` ;
-- format des tables : `IntegerElement`, `IntTable`, `IntKey`, `LabelFilter` ;
-- conversion config : `GlobalConfigDefinition`, `GameDataConverter`,
-  `GlobalConfigToProto`, `DevGlobalConfigToProto`, `FTUEGlobalConfigToProto`.
+- `EntityConfig.FromProto` (`0x183E6CB70`) construit le runtime : labels →
+  `SparseSet`, abilities via `StaticTables.GetAbilityConfig` (`0x183E722D0`),
+  `AttackConfig.FromProto` (`0x1837AFAD0`) ; warning si `UnitType` introuvable ;
+- `EntityConfig.GetAttributeValue` (`0x183E6DD90`) renvoie `0` si absent ;
+- `IntegerElement` : `_edit`@`0x10`, `_id`@`0x14` ; `IntKey` : `0` invalide,
+  `0xFFFFFFFF` custom ;
+- prédicats : `AlwaysFails` = `false`, `DoesSplashDamage` =
+  `AttrSplashDamageRadius > 0`, `HasLabel` = `PassCriteria` (au moins un / tous) ;
+- modificateurs : `ConditionalValueMultiplier`, `PerCost`, `PerSupply`,
+  `OverrideUnitRange` ;
+- `GlobalConfigToProto.ToProto` (`0x183DB25E0`) : temps float →
+  `GameTimeConversion.FloatTimeToFixed64Time` (`0x183AFE3F0`) ; `FromProto`
+  (`0x183E6F820`) copie les `long` en `int` et convertit 3 `LabelFilter`.
 
 **Débloque** :
 
@@ -644,12 +649,16 @@ reconnaît que le format `IntegerElement` et la conversion
 - répondre à Q19–Q20 (`IntegerElement`, `GlobalConfigDefinition → GameConfig`) ;
 - débloquer LOT-04 (aptitudes) et LOT-10 (IA).
 
-**Dépend de** : LOT-02.
+**Dépend de** : LOT-02, LOT-04 (abilities/attack/unit).
 
 **Livrables** : `Documentation/entity_config/` — `README.md`,
-`01_modele_entityconfig.md`, `02_valeurs_calculees.md`, `03_predicats.md`,
-`04_tables_et_integer_element.md`, `05_conversion_config.md`, `06_recettes.md`,
-`07_pieges_et_limites.md`.
+`00_sources_et_preuves.md`, `01_cartographie_stack.md`, `02_flux_execution.md`,
+`03_dependances.md`, `04_points_entree_et_extensions.md`, `05_contraintes.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
+`09_modele_entityconfig.md`, `10_valeurs_calculees_et_predicats.md`,
+`11_tables_et_integer_element.md`, `12_conversion_config.md`,
+`13_definitions_transverses.md`, `14_assets_et_chargement.md`,
+`services/` (8 fiches), `fonctions/` (6 fiches).
 
 ---
 
@@ -1136,7 +1145,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `7d59ff8` (119 types + 207 assets) |
 | LOT-06 animation | terminé | 2026-11-07 | 2026-11-07 | `fdd52e4` (51 types) |
 | LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `17b7486` (79 types) |
-| LOT-08 entity config | à faire | — | — | — |
+| LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (89 types) |
 | LOT-09 fog of war | à faire | — | — | — |
 | LOT-10 IA managée | à faire | — | — | — |
 | LOT-11 conditions | à faire | — | — | — |

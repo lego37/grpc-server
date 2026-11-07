@@ -865,6 +865,39 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   **odd_fences 0** (33 fichiers).
 - **Couverture globale** : 2 694 / 3 764 types (72 %) ; `Uncapped` 1 078/1 607 (67 %).
 
+---
+
+## 2026-11-08 — LOT-08 : EntityConfig, valeurs, prédicats et conversion (session 25)
+- **Livrable** : `Documentation/entity_config/` — `README` + 15 fiches
+  transverses (`00`–`14`) + `services/` (**8 fiches**) + `fonctions/`
+  (**6 fiches**) = 32 fichiers. Couverture : **89 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage) :
+  - `EntityConfig.FromProto` (`0x183E6CB70`) : labels → `SparseSet`, abilities
+    via `StaticTables.GetAbilityConfig` (`0x183E722D0`), `AttackConfig.FromProto`
+    (`0x1837AFAD0`), warning si `UnitType` introuvable ;
+  - `GetAttributeValue`/`TryGetAttributeValue` (`0x183E6DD90`/`0x183E6DDF0`)
+    renvoient `0`/`false` si absent ;
+  - `IntegerElement` : `_edit`@`0x10`, `_id`@`0x14` (`0x180856A20`,
+    `0x180856A30`, `0x18080CCA0`) ; `IntKey` : `0` invalide, `0xFFFFFFFF`
+    custom (`0x1818FCB40`) ; `IntTable.RebuildFastLookup` (`0x1818FDFA0`) ;
+  - prédicats : `AlwaysFails` = `xor al,al; ret` (`0x1806D5BA0`),
+    `DoesSplashDamage` = `AttrSplashDamageRadius > 0` (`0x183B8C6D0`),
+    `HasLabel` = `PassCriteria` (`0x183B8C740`), `CanTargetLabel`
+    (`0x183B8C500`), `DoesBonusDamageToLabel` (`0x183B8C620`) ;
+  - modificateurs : `ConditionalValueMultiplier` (`0x183B8D1A0`), `PerCost`
+    (`0x183B8D220`), `PerSupply` (`0x183B8D3B0`), `OverrideUnitRange`
+    (`0x183B8D9A0`) ;
+  - `GlobalConfigToProto.ToProto` (`0x183DB25E0`) : temps float →
+    `GameTimeConversion.FloatTimeToFixed64Time` (`0x183AFE3F0`) ;
+    `GlobalConfig.FromProto` (`0x183E6F820`) copie les `long` en `int` et
+    convertit 3 `LabelFilter`.
+- **Nouveaux outils** : `_entityconfig_types.py`, `_entityconfig_extract.py`,
+  `_entityconfig_table.py`, `_entityconfig_u8.py`, `_dis_fixed.py`.
+- **Vérifications** : audit **89, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 552 liens) ; `_check_fences.py --root entity_config` →
+  **odd_fences 0** (32 fichiers).
+- **Couverture globale** : 2 765 / 3 764 types (73 %) ; `Uncapped` 1 147/1 607 (71 %).
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

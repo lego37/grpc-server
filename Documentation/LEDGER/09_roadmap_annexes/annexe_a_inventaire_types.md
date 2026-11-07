@@ -707,7 +707,7 @@ frontière de code.
 | Thème | Types | Exemples |
 |---|---:|---|
 | Capacités et combat | 96 | `AbilityButtonActivationStatus`, `AbilityCostResult`, `AbilityDefinitionToProto`, `AbilityGroupType`, `AbilityGroupUIVisibilityState` — **lot LOT-04** : 118 types documentés dans [`../../abilities/`](../../abilities/README.md) |
-| Config, définitions, prédicats | 81 | `ABTestingBotConfigDefinition`, `AIManagementConfigDefinition`, `AIPlayerNameManagementConfigDefinition`, `AIS_EnabledConfig`, `ActivateTransformLabelEventConfig` |
+| Config, définitions, prédicats | 81 | `ABTestingBotConfigDefinition`, `AIManagementConfigDefinition`, `AIPlayerNameManagementConfigDefinition`, `AIS_EnabledConfig`, `ActivateTransformLabelEventConfig` — **lot LOT-08** : 89 types documentés dans [`../../entity_config/`](../../entity_config/README.md) |
 | Animation et playables | 36 | `AnimancerComponentClip`, `AnimancerPerfRig`, `AnimancerTestRig`, `AnimationEventHandle`, `AnimationEventLabelDelegate` — **lot LOT-06** : 51 types documentés dans [`../../animation/`](../../animation/README.md) |
 | Unités et sélection | 43 | `AllUnitsIdleCondition`, `AllUnitsKilledCondition`, `BaseSelectionCircle`, `CollectionUnitItemModel`, `ControlGroupButtonAction` |
 | Audio | 33 | `ActiveSoundEventSorter`, `AlertEventAnnouncerAudioPair`, `AudioChannelHelpers`, `AudioCollision`, `AudioContainerSourceComponent` — **lot LOT-07** : 79 types documentés dans [`../../audio/`](../../audio/README.md) |

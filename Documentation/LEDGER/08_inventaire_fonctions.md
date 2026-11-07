@@ -292,3 +292,16 @@ Ces trois points sont listés dans
 | `AudioChannelState.CanPlaySound`/`ProcessUpdate`, `AudioManager.ApplyLimitLoop` | [`../audio/fonctions/04_canaux_et_limites.md`](../audio/fonctions/04_canaux_et_limites.md) |
 | `AudioEventConfig.Trigger`/`Play`/`CreateEventHandle` | [`../audio/fonctions/05_evenement_audio.md`](../audio/fonctions/05_evenement_audio.md) |
 | `AnnouncerManager.PlayFTUEAnnouncerAudio`/`TriggerAlertEvent`, `MusicManager` | [`../audio/fonctions/06_announcer_et_musique.md`](../audio/fonctions/06_announcer_et_musique.md) |
+
+---
+
+## 19. EntityConfig, valeurs, tables et conversion
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `EntityConfig.FromProto` | [`../entity_config/fonctions/01_entityconfig_fromproto.md`](../entity_config/fonctions/01_entityconfig_fromproto.md) |
+| `GetAttributeValue`, `HasLabel`, `DoesSplashDamage`, `ConditionalValueMultiplier`, `PerCost`, `PerSupply`, `OverrideUnitRange` | [`../entity_config/fonctions/02_valeurs_et_predicats.md`](../entity_config/fonctions/02_valeurs_et_predicats.md) |
+| `IntegerElement`, `IntKey`, `IntTable` | [`../entity_config/fonctions/03_tables_et_cles.md`](../entity_config/fonctions/03_tables_et_cles.md) |
+| `GenericLabelFilter.Passes`/`PassesFilter`/`FromProto`/`ToProto`, `LabelFilterPrereq.Evaluate` | [`../entity_config/fonctions/04_label_filters.md`](../entity_config/fonctions/04_label_filters.md) |
+| `GlobalConfigToProto.ToProto`, `GlobalConfig.FromProto`, `GameTimeConversion` | [`../entity_config/fonctions/05_conversion_global.md`](../entity_config/fonctions/05_conversion_global.md) |
+| `ServiceDataConfigDefinition.ToProto`, `ProgressionManagementConfigDefinition.ToProto` | [`../entity_config/fonctions/06_service_data.md`](../entity_config/fonctions/06_service_data.md) |

@@ -204,6 +204,10 @@ corréler les quatre au même horodatage.
 | `_audio_extract.py` / `_audio_table.py` | API + table Markdown des types audio |
 | `_audio_discover.py` | découverte initiale des types audio |
 | `_audio_u8.py` | convertit les preuves audio UTF-16 en UTF-8 |
+| `_entityconfig_types.py` | fige la liste LOT-08 (89 types) |
+| `_entityconfig_extract.py` / `_entityconfig_table.py` | API + table Markdown |
+| `_dis_fixed.py` | désassemblage à plage fixe (génériques) |
+| `_entityconfig_u8.py` | conversions UTF-8 des preuves |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

@@ -37,6 +37,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Objectifs / FTUE / Proving Grounds | 119 types + 207 assets + 2 StateGraph Visual Scripting : définitions, cycle de vie, unités, UI | `objectives/` | [`objectives/README.md`](objectives/README.md) |
 | Animation | 51 types : configs, clips, événements, timeline, sync, pont Animancer, composants | `animation/` | [`animation/README.md`](animation/README.md) |
 | Audio | 79 types : conteneurs, collections, playback, canaux, mixage, announcer, musique, localisation | `audio/` | [`audio/README.md`](audio/README.md) |
+| EntityConfig | 89 types : données d'unité, valeurs, prédicats, tables, config globale, conversion protobuf, définitions | `entity_config/` | [`entity_config/README.md`](entity_config/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -119,6 +120,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Ajouter une étape FTUE/objectif | `ObjectiveDefinition`, `ObjectiveController`, StateGraph | [`objectives/04`](objectives/04_points_entree_et_extensions.md), [`objectives/10`](objectives/10_assets_et_graphes.md) |
 | Ajouter une animation/événement | `AnimationEventConfig`, `CommonAnimationComponent`, Animancer | [`animation/04`](animation/04_points_entree_et_extensions.md), [`animation/10`](animation/10_animancer_et_bridge.md) |
 | Ajouter un son / un canal / une musique | `AudioContainer`, `AudioEventConfig`, `AudioManager`, `MusicManager` | [`audio/04`](audio/04_points_entree_et_extensions.md), [`audio/11`](audio/11_mixage_et_canaux.md), [`audio/12`](audio/12_announcer_et_musique.md) |
+| Ajouter une valeur, un prédicat, une définition ou un convertisseur | `IEntityConfig*`, `IntKey`, `IntTable`, `BaseToProto` | [`entity_config/04`](entity_config/04_points_entree_et_extensions.md), [`entity_config/11`](entity_config/11_tables_et_integer_element.md), [`entity_config/12`](entity_config/12_conversion_config.md) |
 | Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
 | Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
 | Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
@@ -166,7 +168,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Objectifs / FTUE / Proving Grounds | [`objectives/README.md`](objectives/README.md) | complet | 14 fiches transverses + 11 fiches de service (119 types) + 7 fonctions + annexe graphes : définitions, cycle de vie, unités Visual Scripting, UI, 207 assets |
 | Animation | [`animation/README.md`](animation/README.md) | complet | 13 fiches transverses + 8 fiches de service (51 types) + 5 fonctions + annexe Animancer : événements, clips, timeline, sync, composants |
 | Audio | [`audio/README.md`](audio/README.md) | complet | 14 fiches transverses + 10 fiches de service (79 types) + 6 fonctions : conteneurs, playback, canaux, mixage, announcer, musique |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : IA, UI, protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation et LOT-07 audio terminés) |
+| EntityConfig | [`entity_config/README.md`](entity_config/README.md) | complet | 15 fiches transverses + 8 fiches de service (89 types) + 6 fonctions : valeurs, prédicats, tables, conversion, définitions |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : IA, UI, protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio et LOT-08 données terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

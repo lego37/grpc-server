@@ -497,3 +497,32 @@ localisation.
 | 10 fiches de service | [`.../services/README.md`](../audio/services/README.md) | complet |
 | 6 fonctions | [`.../fonctions/README.md`](../audio/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _audio_types.txt` → 79, 0 absent | complet |
+
+---
+
+## 22. EntityConfig, données et prédicats (8 fiches de service + 6 fonctions)
+
+Index : [`entity_config/README.md`](../entity_config/README.md). Couvre **89 types**
+`Uncapped` + `GamePb` : EntityConfig, valeurs, prédicats, tables, labels,
+configuration globale, conversion, définitions.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`entity_config/00`](../entity_config/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../entity_config/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../entity_config/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../entity_config/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../entity_config/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../entity_config/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../entity_config/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../entity_config/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../entity_config/08_verifications.md) | complet |
+| Modèle EntityConfig | [`.../09_modele_entityconfig.md`](../entity_config/09_modele_entityconfig.md) | complet |
+| Valeurs et prédicats | [`.../10_valeurs_calculees_et_predicats.md`](../entity_config/10_valeurs_calculees_et_predicats.md) | complet |
+| Tables et clés | [`.../11_tables_et_integer_element.md`](../entity_config/11_tables_et_integer_element.md) | complet |
+| Conversion | [`.../12_conversion_config.md`](../entity_config/12_conversion_config.md) | complet |
+| Définitions | [`.../13_definitions_transverses.md`](../entity_config/13_definitions_transverses.md) | complet |
+| Assets | [`.../14_assets_et_chargement.md`](../entity_config/14_assets_et_chargement.md) | complet |
+| 8 fiches de service | [`.../services/README.md`](../entity_config/services/README.md) | complet |
+| 6 fonctions | [`.../fonctions/README.md`](../entity_config/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _entityconfig_types.txt` → 89, 0 absent | complet |

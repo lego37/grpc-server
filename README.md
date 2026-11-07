@@ -38,6 +38,7 @@ Repository for the gRPC Server project
 - [Objectifs, FTUE et Proving Grounds - définitions, graphes Visual Scripting, cycle de vie](Documentation/objectives/README.md)
 - [Animation - événements, clips, timeline, synchronisation, pont Animancer](Documentation/animation/README.md)
 - [Audio - conteneurs, playback, canaux, mixage, announcer, musique](Documentation/audio/README.md)
+- [EntityConfig - données d'unité, valeurs, prédicats, tables, conversion protobuf](Documentation/entity_config/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)

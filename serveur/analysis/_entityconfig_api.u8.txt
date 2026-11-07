@@ -1,0 +1,1316 @@
+===== EntityConfig (class) RGame.Generated\GamePb\EntityConfig.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  M public <>c() { }
+  M internal EntityConfig <.cctor>b__167_0() { }
+  F private static readonly MessageParser<EntityConfig> _parser; //Field offset: 0x0
+  F public const int OutOfCombatUpgradesFieldNumber = 12; //Field offset: 0x0
+  F public const int FowPersistenceFieldNumber = 13; //Field offset: 0x0
+  F public const int UseGridLockedPlacementRulesFieldNumber = 31; //Field offset: 0x0
+  F public const int OverrideActivationTimeFieldNumber = 15; //Field offset: 0x0
+  F public const int ResourceCostFieldNumber = 16; //Field offset: 0x0
+  F public const int PrerequisiteFieldNumber = 17; //Field offset: 0x0
+  F public const int ChargesFieldNumber = 18; //Field offset: 0x0
+  F public const int ValidPlacementRadiusFieldNumber = 20; //Field offset: 0x0
+  F public const int HardpointsFieldNumber = 11; //Field offset: 0x0
+  F public const int DeckSlotFlagsFieldNumber = 21; //Field offset: 0x0
+  F public const int AimingReturnDelayFieldNumber = 23; //Field offset: 0x0
+  F public const int LeaderPriorityFieldNumber = 24; //Field offset: 0x0
+  F public const int SelectableFieldNumber = 25; //Field offset: 0x0
+  F public const int TargetableFieldNumber = 26; //Field offset: 0x0
+  F public const int PlacementRandomRotationFieldNumber = 27; //Field offset: 0x0
+  F public const int AttackConfigFieldNumber = 28; //Field offset: 0x0
+  F public const int CastTypeFieldNumber = 29; //Field offset: 0x0
+  F public const int PlacementNeedsVisionFieldNumber = 30; //Field offset: 0x0
+  F public const int AimingTurnSpeedFieldNumber = 22; //Field offset: 0x0
+  F public const int UpgradesFieldNumber = 10; //Field offset: 0x0
+  F public const int PlacementRadiusFieldNumber = 14; //Field offset: 0x0
+  F public const int UnitRadiusFieldNumber = 2; //Field offset: 0x0
+  F public const int LabelsFieldNumber = 9; //Field offset: 0x0
+  F public const int TurnSpeedFieldNumber = 5; //Field offset: 0x0
+  F public const int EntityTypeFieldNumber = 1; //Field offset: 0x0
+  F public const int VisionRangeFieldNumber = 6; //Field offset: 0x0
+  F public const int AttributesFieldNumber = 8; //Field offset: 0x0
+  F public const int AbilitiesFieldNumber = 7; //Field offset: 0x0
+  F public const int SupplyCostFieldNumber = 4; //Field offset: 0x0
+  F private static readonly FieldCodec<UInt32> _repeated_abilities_codec; //Field offset: 0x8
+  F private static readonly FieldCodec<EntityAttribute> _repeated_attributes_codec; //Field offset: 0x10
+  F private static readonly FieldCodec<UInt32> _repeated_labels_codec; //Field offset: 0x18
+  F private static readonly FieldCodec<UnitUpgrade> _repeated_upgrades_codec; //Field offset: 0x20
+  F private static readonly FieldCodec<Hardpoint> _repeated_hardpoints_codec; //Field offset: 0x28
+  F private static readonly FieldCodec<OutOfCombatUpgrade> _repeated_outOfCombatUpgrades_codec; //Field offset: 0x30
+  F private UnknownFieldSet _unknownFields; //Field offset: 0x10
+  F private uint entityType_; //Field offset: 0x18
+  F private long unitRadius_; //Field offset: 0x20
+  F private long supplyCost_; //Field offset: 0x28
+  F private long turnSpeed_; //Field offset: 0x30
+  F private long visionRange_; //Field offset: 0x38
+  F private readonly RepeatedField<UInt32> abilities_; //Field offset: 0x40
+  F private readonly RepeatedField<EntityAttribute> attributes_; //Field offset: 0x48
+  F private readonly RepeatedField<UInt32> labels_; //Field offset: 0x50
+  F private readonly RepeatedField<UnitUpgrade> upgrades_; //Field offset: 0x58
+  F private readonly RepeatedField<Hardpoint> hardpoints_; //Field offset: 0x60
+  F private readonly RepeatedField<OutOfCombatUpgrade> outOfCombatUpgrades_; //Field offset: 0x68
+  F private FoWPersistenceType fowPersistence_; //Field offset: 0x70
+  F private long placementRadius_; //Field offset: 0x78
+  F private long overrideActivationTime_; //Field offset: 0x80
+  F private ResourceCost resourceCost_; //Field offset: 0x88
+  F private Prerequisite prerequisite_; //Field offset: 0x90
+  F private Charges charges_; //Field offset: 0x98
+  F private long validPlacementRadius_; //Field offset: 0xA0
+  F private uint deckSlotFlags_; //Field offset: 0xA8
+  F private long aimingTurnSpeed_; //Field offset: 0xB0
+  F private long aimingReturnDelay_; //Field offset: 0xB8
+  F private long leaderPriority_; //Field offset: 0xC0
+  F private bool selectable_; //Field offset: 0xC8
+  F private bool targetable_; //Field offset: 0xC9
+  F private long placementRandomRotation_; //Field offset: 0xD0
+  F private AttackConfig attackConfig_; //Field offset: 0xD8
+  F private EntityCast castType_; //Field offset: 0xE0
+  F private bool placementNeedsVision_; //Field offset: 0xE4
+  F private bool useGridLockedPlacementRules_; //Field offset: 0xE5
+  M public EntityConfig() { }
+  M public EntityConfig(EntityConfig other) { }
+  M public override int CalculateSize() { }
+  M public override EntityConfig Clone() { }
+  M public override bool Equals(EntityConfig other) { }
+  M public virtual bool Equals(object other) { }
+  M public RepeatedField<UInt32> get_Abilities() { }
+  M public long get_AimingReturnDelay() { }
+  M public long get_AimingTurnSpeed() { }
+  M public AttackConfig get_AttackConfig() { }
+  M public RepeatedField<EntityAttribute> get_Attributes() { }
+  M public EntityCast get_CastType() { }
+  M public Charges get_Charges() { }
+  M public uint get_DeckSlotFlags() { }
+  M public static MessageDescriptor get_Descriptor() { }
+  M public uint get_EntityType() { }
+  M public FoWPersistenceType get_FowPersistence() { }
+  M public RepeatedField<Hardpoint> get_Hardpoints() { }
+  M public RepeatedField<UInt32> get_Labels() { }
+  M public long get_LeaderPriority() { }
+  M public RepeatedField<OutOfCombatUpgrade> get_OutOfCombatUpgrades() { }
+  M public long get_OverrideActivationTime() { }
+  M public static MessageParser<EntityConfig> get_Parser() { }
+  M public bool get_PlacementNeedsVision() { }
+  M public long get_PlacementRadius() { }
+  M public long get_PlacementRandomRotation() { }
+  M public Prerequisite get_Prerequisite() { }
+  M public ResourceCost get_ResourceCost() { }
+  M public bool get_Selectable() { }
+  M public long get_SupplyCost() { }
+  M public bool get_Targetable() { }
+  M public long get_TurnSpeed() { }
+  M public long get_UnitRadius() { }
+  M public RepeatedField<UnitUpgrade> get_Upgrades() { }
+  M public bool get_UseGridLockedPlacementRules() { }
+  M public long get_ValidPlacementRadius() { }
+  M public long get_VisionRange() { }
+  M public virtual int GetHashCode() { }
+  M public override void MergeFrom(CodedInputStream input) { }
+  M public override void MergeFrom(EntityConfig other) { }
+  M public void set_AimingReturnDelay(long value) { }
+  M public void set_AimingTurnSpeed(long value) { }
+  M public void set_AttackConfig(AttackConfig value) { }
+  M public void set_CastType(EntityCast value) { }
+  M public void set_Charges(Charges value) { }
+  M public void set_DeckSlotFlags(uint value) { }
+  M public void set_EntityType(uint value) { }
+  M public void set_FowPersistence(FoWPersistenceType value) { }
+  M public void set_LeaderPriority(long value) { }
+  M public void set_OverrideActivationTime(long value) { }
+  M public void set_PlacementNeedsVision(bool value) { }
+  M public void set_PlacementRadius(long value) { }
+  M public void set_PlacementRandomRotation(long value) { }
+  M public void set_Prerequisite(Prerequisite value) { }
+  M public void set_ResourceCost(ResourceCost value) { }
+  M public void set_Selectable(bool value) { }
+  M public void set_SupplyCost(long value) { }
+  M public void set_Targetable(bool value) { }
+  M public void set_TurnSpeed(long value) { }
+  M public void set_UnitRadius(long value) { }
+  M public void set_UseGridLockedPlacementRules(bool value) { }
+  M public void set_ValidPlacementRadius(long value) { }
+  M public void set_VisionRange(long value) { }
+  M public virtual string ToString() { }
+  M public override void WriteTo(CodedOutputStream output) { }
+
+===== GlobalConfig (class) RGame.Generated\GamePb\GlobalConfig.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  M public <>c() { }
+  M internal GlobalConfig <.cctor>b__272_0() { }
+  F private static readonly MessageParser<GlobalConfig> _parser; //Field offset: 0x0
+  F public const int SprayCadenceRulesFieldNumber = 37; //Field offset: 0x0
+  F public const int OutOfCombatFieldNumber = 20; //Field offset: 0x0
+  F public const int FleeDistanceFieldNumber = 21; //Field offset: 0x0
+  F public const int HqHealthIncreasePerSupplyFieldNumber = 22; //Field offset: 0x0
+  F public const int GameLengthFieldNumber = 23; //Field offset: 0x0
+  F public const int DeckConfigFieldNumber = 24; //Field offset: 0x0
+  F public const int BalanceOfPowerLengthFieldNumber = 25; //Field offset: 0x0
+  F public const int PingAdditionalCadenceRulesFieldNumber = 50; //Field offset: 0x0
+  F public const int SuddenDeathRulesFieldNumber = 26; //Field offset: 0x0
+  F public const int AllowIssueAnyArmyCommandFieldNumber = 49; //Field offset: 0x0
+  F public const int GameStartShowDecksLengthFieldNumber = 27; //Field offset: 0x0
+  F public const int EmoteCadenceRulesFieldNumber = 48; //Field offset: 0x0
+  F public const int GameStartShowDecksFieldNumber = 28; //Field offset: 0x0
+  F public const int AllowDualResearchFieldNumber = 47; //Field offset: 0x0
+  F public const int HqEntityTypeFieldNumber = 18; //Field offset: 0x0
+  F public const int DelayedCommandTimeFieldNumber = 29; //Field offset: 0x0
+  F public const int SurrenderCooldownTimeFieldNumber = 30; //Field offset: 0x0
+  F public const int HqShockwaveDelayFieldNumber = 45; //Field offset: 0x0
+  F public const int PingCadenceRulesFieldNumber = 31; //Field offset: 0x0
+  F public const int HqShockwaveSpeedFieldNumber = 44; //Field offset: 0x0
+  F public const int GameFiltersFieldNumber = 32; //Field offset: 0x0
+  F public const int HqShockwaveRadiusFieldNumber = 43; //Field offset: 0x0
+  F public const int MaxQueuedCommandsFieldNumber = 33; //Field offset: 0x0
+  F public const int Player0AlwaysWinBalanceOfPowerFieldNumber = 42; //Field offset: 0x0
+  F public const int AllowSpawnCheatFieldNumber = 34; //Field offset: 0x0
+  F public const int ShowDynamicTutorialFieldNumber = 41; //Field offset: 0x0
+  F public const int AllowBuildAnyArmyExpansionFieldNumber = 35; //Field offset: 0x0
+  F public const int AiAutoJoinFieldNumber = 40; //Field offset: 0x0
+  F public const int HideGameClockFieldNumber = 36; //Field offset: 0x0
+  F public const int AllowResourcesCheatFieldNumber = 39; //Field offset: 0x0
+  F public const int StickyTargetForgetRangeFieldNumber = 46; //Field offset: 0x0
+  F public const int HqFundBaseMultiplierFieldNumber = 17; //Field offset: 0x0
+  F public const int TimeUntilOutOfCombatFieldNumber = 19; //Field offset: 0x0
+  F public const int InheritLabelsToLingerVisionFieldNumber = 16; //Field offset: 0x0
+  F public const int MaxEntityFollowDistanceFieldNumber = 1; //Field offset: 0x0
+  F public const int MinEntityAgroRangeFieldNumber = 2; //Field offset: 0x0
+  F public const int CallForHelpDistanceFieldNumber = 3; //Field offset: 0x0
+  F public const int ActivationTimeFieldNumber = 4; //Field offset: 0x0
+  F public const int StartingAmountPrimaryResourceFieldNumber = 5; //Field offset: 0x0
+  F public const int StartingAmountSecondaryResourceFieldNumber = 6; //Field offset: 0x0
+  F public const int IdleTimeBeforeReturningToOriginFieldNumber = 7; //Field offset: 0x0
+  F public const int IdleTimeAfterArrivalAcceptingDisplacementFieldNumber = 8; //Field offset: 0x0
+  F public const int VisionLingerTimeFieldNumber = 9; //Field offset: 0x0
+  F public const int WorkerBuildTimeFieldNumber = 11; //Field offset: 0x0
+  F public const int SupplyCapacityFieldNumber = 12; //Field offset: 0x0
+  F public const int WorkerEntityTypeFieldNumber = 10; //Field offset: 0x0
+  F public const int IsFtueModeFieldNumber = 38; //Field offset: 0x0
+  F public const int FlyingHeightFieldNumber = 15; //Field offset: 0x0
+  F public const int ExpansionBuiltEntityTypeFieldNumber = 13; //Field offset: 0x0
+  F public const int ExpansionDormantEntityTypeFieldNumber = 14; //Field offset: 0x0
+  F private static readonly FieldCodec<SuddenDeathRules> _repeated_suddenDeathRules_codec; //Field offset: 0x8
+  F private UnknownFieldSet _unknownFields; //Field offset: 0x10
+  F private long maxEntityFollowDistance_; //Field offset: 0x18
+  F private long minEntityAgroRange_; //Field offset: 0x20
+  F private long callForHelpDistance_; //Field offset: 0x28
+  F private long activationTime_; //Field offset: 0x30
+  F private long startingAmountPrimaryResource_; //Field offset: 0x38
+  F private long startingAmountSecondaryResource_; //Field offset: 0x40
+  F private long idleTimeBeforeReturningToOrigin_; //Field offset: 0x48
+  F private long idleTimeAfterArrivalAcceptingDisplacement_; //Field offset: 0x50
+  F private long visionLingerTime_; //Field offset: 0x58
+  F private uint workerEntityType_; //Field offset: 0x60
+  F private long workerBuildTime_; //Field offset: 0x68
+  F private long supplyCapacity_; //Field offset: 0x70
+  F private uint expansionBuiltEntityType_; //Field offset: 0x78
+  F private uint expansionDormantEntityType_; //Field offset: 0x7C
+  F private long flyingHeight_; //Field offset: 0x80
+  F private bool inheritLabelsToLingerVision_; //Field offset: 0x88
+  F private long hqFundBaseMultiplier_; //Field offset: 0x90
+  F private uint hqEntityType_; //Field offset: 0x98
+  F private long timeUntilOutOfCombat_; //Field offset: 0xA0
+  F private GlobalOutOfCombat outOfCombat_; //Field offset: 0xA8
+  F private long fleeDistance_; //Field offset: 0xB0
+  F private long hqHealthIncreasePerSupply_; //Field offset: 0xB8
+  F private long gameLength_; //Field offset: 0xC0
+  F private DeckConfig deckConfig_; //Field offset: 0xC8
+  F private long balanceOfPowerLength_; //Field offset: 0xD0
+  F private readonly RepeatedField<SuddenDeathRules> suddenDeathRules_; //Field offset: 0xD8
+  F private long gameStartShowDecksLength_; //Field offset: 0xE0
+  F private bool gameStartShowDecks_; //Field offset: 0xE8
+  F private long delayedCommandTime_; //Field offset: 0xF0
+  F private long surrenderCooldownTime_; //Field offset: 0xF8
+  F private CadenceRules pingCadenceRules_; //Field offset: 0x100
+  F private GameFilters gameFilters_; //Field offset: 0x108
+  F private int maxQueuedCommands_; //Field offset: 0x110
+  F private bool allowSpawnCheat_; //Field offset: 0x114
+  F private bool allowBuildAnyArmyExpansion_; //Field offset: 0x115
+  F private bool hideGameClock_; //Field offset: 0x116
+  F private CadenceRules sprayCadenceRules_; //Field offset: 0x118
+  F private bool isFtueMode_; //Field offset: 0x120
+  F private bool allowResourcesCheat_; //Field offset: 0x121
+  F private bool aiAutoJoin_; //Field offset: 0x122
+  F private bool showDynamicTutorial_; //Field offset: 0x123
+  F private bool player0AlwaysWinBalanceOfPower_; //Field offset: 0x124
+  F private long hqShockwaveRadius_; //Field offset: 0x128
+  F private long hqShockwaveSpeed_; //Field offset: 0x130
+  F private long hqShockwaveDelay_; //Field offset: 0x138
+  F private long stickyTargetForgetRange_; //Field offset: 0x140
+  F private bool allowDualResearch_; //Field offset: 0x148
+  F private CadenceRules emoteCadenceRules_; //Field offset: 0x150
+  F private bool allowIssueAnyArmyCommand_; //Field offset: 0x158
+  F private CadenceRules pingAdditionalCadenceRules_; //Field offset: 0x160
+  M public GlobalConfig() { }
+  M public GlobalConfig(GlobalConfig other) { }
+  M public override int CalculateSize() { }
+  M public override GlobalConfig Clone() { }
+  M public override bool Equals(GlobalConfig other) { }
+  M public virtual bool Equals(object other) { }
+  M public long get_ActivationTime() { }
+  M public bool get_AiAutoJoin() { }
+  M public bool get_AllowBuildAnyArmyExpansion() { }
+  M public bool get_AllowDualResearch() { }
+  M public bool get_AllowIssueAnyArmyCommand() { }
+  M public bool get_AllowResourcesCheat() { }
+  M public bool get_AllowSpawnCheat() { }
+  M public long get_BalanceOfPowerLength() { }
+  M public long get_CallForHelpDistance() { }
+  M public DeckConfig get_DeckConfig() { }
+  M public long get_DelayedCommandTime() { }
+  M public static MessageDescriptor get_Descriptor() { }
+  M public CadenceRules get_EmoteCadenceRules() { }
+  M public uint get_ExpansionBuiltEntityType() { }
+  M public uint get_ExpansionDormantEntityType() { }
+  M public long get_FleeDistance() { }
+  M public long get_FlyingHeight() { }
+  M public GameFilters get_GameFilters() { }
+  M public long get_GameLength() { }
+  M public bool get_GameStartShowDecks() { }
+  M public long get_GameStartShowDecksLength() { }
+  M public bool get_HideGameClock() { }
+  M public uint get_HqEntityType() { }
+  M public long get_HqFundBaseMultiplier() { }
+  M public long get_HqHealthIncreasePerSupply() { }
+  M public long get_HqShockwaveDelay() { }
+  M public long get_HqShockwaveRadius() { }
+  M public long get_HqShockwaveSpeed() { }
+  M public long get_IdleTimeAfterArrivalAcceptingDisplacement() { }
+  M public long get_IdleTimeBeforeReturningToOrigin() { }
+  M public bool get_InheritLabelsToLingerVision() { }
+  M public bool get_IsFtueMode() { }
+  M public long get_MaxEntityFollowDistance() { }
+  M public int get_MaxQueuedCommands() { }
+  M public long get_MinEntityAgroRange() { }
+  M public GlobalOutOfCombat get_OutOfCombat() { }
+  M public static MessageParser<GlobalConfig> get_Parser() { }
+  M public CadenceRules get_PingAdditionalCadenceRules() { }
+  M public CadenceRules get_PingCadenceRules() { }
+  M public bool get_Player0AlwaysWinBalanceOfPower() { }
+  M public bool get_ShowDynamicTutorial() { }
+  M public CadenceRules get_SprayCadenceRules() { }
+  M public long get_StartingAmountPrimaryResource() { }
+  M public long get_StartingAmountSecondaryResource() { }
+  M public long get_StickyTargetForgetRange() { }
+  M public RepeatedField<SuddenDeathRules> get_SuddenDeathRules() { }
+  M public long get_SupplyCapacity() { }
+  M public long get_SurrenderCooldownTime() { }
+  M public long get_TimeUntilOutOfCombat() { }
+  M public long get_VisionLingerTime() { }
+  M public long get_WorkerBuildTime() { }
+  M public uint get_WorkerEntityType() { }
+  M public virtual int GetHashCode() { }
+  M public override void MergeFrom(CodedInputStream input) { }
+  M public override void MergeFrom(GlobalConfig other) { }
+  M public void set_ActivationTime(long value) { }
+  M public void set_AiAutoJoin(bool value) { }
+  M public void set_AllowBuildAnyArmyExpansion(bool value) { }
+  M public void set_AllowDualResearch(bool value) { }
+  M public void set_AllowIssueAnyArmyCommand(bool value) { }
+  M public void set_AllowResourcesCheat(bool value) { }
+  M public void set_AllowSpawnCheat(bool value) { }
+  M public void set_BalanceOfPowerLength(long value) { }
+  M public void set_CallForHelpDistance(long value) { }
+  M public void set_DeckConfig(DeckConfig value) { }
+  M public void set_DelayedCommandTime(long value) { }
+  M public void set_EmoteCadenceRules(CadenceRules value) { }
+  M public void set_ExpansionBuiltEntityType(uint value) { }
+  M public void set_ExpansionDormantEntityType(uint value) { }
+  M public void set_FleeDistance(long value) { }
+  M public void set_FlyingHeight(long value) { }
+  M public void set_GameFilters(GameFilters value) { }
+  M public void set_GameLength(long value) { }
+  M public void set_GameStartShowDecks(bool value) { }
+  M public void set_GameStartShowDecksLength(long value) { }
+  M public void set_HideGameClock(bool value) { }
+  M public void set_HqEntityType(uint value) { }
+  M public void set_HqFundBaseMultiplier(long value) { }
+  M public void set_HqHealthIncreasePerSupply(long value) { }
+  M public void set_HqShockwaveDelay(long value) { }
+  M public void set_HqShockwaveRadius(long value) { }
+  M public void set_HqShockwaveSpeed(long value) { }
+  M public void set_IdleTimeAfterArrivalAcceptingDisplacement(long value) { }
+  M public void set_IdleTimeBeforeReturningToOrigin(long value) { }
+  M public void set_InheritLabelsToLingerVision(bool value) { }
+  M public void set_IsFtueMode(bool value) { }
+  M public void set_MaxEntityFollowDistance(long value) { }
+  M public void set_MaxQueuedCommands(int value) { }
+  M public void set_MinEntityAgroRange(long value) { }
+  M public void set_OutOfCombat(GlobalOutOfCombat value) { }
+  M public void set_PingAdditionalCadenceRules(CadenceRules value) { }
+  M public void set_PingCadenceRules(CadenceRules value) { }
+  M public void set_Player0AlwaysWinBalanceOfPower(bool value) { }
+  M public void set_ShowDynamicTutorial(bool value) { }
+  M public void set_SprayCadenceRules(CadenceRules value) { }
+  M public void set_StartingAmountPrimaryResource(long value) { }
+  M public void set_StartingAmountSecondaryResource(long value) { }
+  M public void set_StickyTargetForgetRange(long value) { }
+  M public void set_SupplyCapacity(long value) { }
+  M public void set_SurrenderCooldownTime(long value) { }
+  M public void set_TimeUntilOutOfCombat(long value) { }
+  M public void set_VisionLingerTime(long value) { }
+  M public void set_WorkerBuildTime(long value) { }
+  M public void set_WorkerEntityType(uint value) { }
+  M public virtual string ToString() { }
+  M public override void WriteTo(CodedOutputStream output) { }
+
+===== LabelFilter (class) RGame.Generated\GamePb\LabelFilter.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  M public <>c() { }
+  M internal LabelFilter <.cctor>b__32_0() { }
+  F private static readonly MessageParser<LabelFilter> _parser; //Field offset: 0x0
+  F public const int RequiredLabelsFieldNumber = 1; //Field offset: 0x0
+  F public const int UndesirableLabelsFieldNumber = 2; //Field offset: 0x0
+  F private static readonly FieldCodec<UInt32> _repeated_requiredLabels_codec; //Field offset: 0x8
+  F private static readonly FieldCodec<UInt32> _repeated_undesirableLabels_codec; //Field offset: 0x10
+  F private UnknownFieldSet _unknownFields; //Field offset: 0x10
+  F private readonly RepeatedField<UInt32> requiredLabels_; //Field offset: 0x18
+  F private readonly RepeatedField<UInt32> undesirableLabels_; //Field offset: 0x20
+  M public LabelFilter() { }
+  M public LabelFilter(LabelFilter other) { }
+  M public override int CalculateSize() { }
+  M public override LabelFilter Clone() { }
+  M public virtual bool Equals(object other) { }
+  M public override bool Equals(LabelFilter other) { }
+  M public static MessageDescriptor get_Descriptor() { }
+  M public static MessageParser<LabelFilter> get_Parser() { }
+  M public RepeatedField<UInt32> get_RequiredLabels() { }
+  M public RepeatedField<UInt32> get_UndesirableLabels() { }
+  M public virtual int GetHashCode() { }
+  M public override void MergeFrom(LabelFilter other) { }
+  M public override void MergeFrom(CodedInputStream input) { }
+  M public virtual string ToString() { }
+  M public override void WriteTo(CodedOutputStream output) { }
+
+===== ABTestingBotConfigDefinition (class) RGame\Uncapped\ABTestingBotConfigDefinition.cs =====
+  F private ABTestingPostPGBotConfig _postPGConfig; //Field offset: 0x18
+  F private ABTestingInPGBotConfig _inPGConfig; //Field offset: 0x20
+  M public ABTestingBotConfigDefinition() { }
+  M public ABTestingInPGBotConfig get_InPGConfig() { }
+  M public ABTestingPostPGBotConfig get_PostPGConfig() { }
+  M public ABTestingBotConfig ToProto() { }
+
+===== AISmokeTestTwoVsTwoArmyToProto (class) RGame\Uncapped\AISmokeTestTwoVsTwoArmyToProto.cs =====
+  F protected ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x18
+  F public Deck[] Deck; //Field offset: 0x20
+  F public IntKey<AIProfile>[] AIProfile; //Field offset: 0x28
+  M public AISmokeTestTwoVsTwoArmyToProto() { }
+  M public virtual void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public virtual void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics cosmetics) { }
+
+===== AbilityDefinitionToProto (class) RGame\Uncapped\AbilityDefinitionToProto.cs =====
+  M public AbilityDefinitionToProto() { }
+  M protected virtual AbilityConfig ToProto(AbilityDefinition abilityDef) { }
+
+===== ArmyToProto (class) RGame\Uncapped\ArmyToProto.cs =====
+  M public ArmyToProto() { }
+  M protected virtual ArmyConfig ToProto(ArmySetup armyStup) { }
+
+===== AttackModifierDefinition (class) RGame\Uncapped\AttackModifierDefinition.cs =====
+  F private LabelFilter _attackFilter; //Field offset: 0x18
+  F private LabelFilter _targetFilter; //Field offset: 0x20
+  F private AttributeModifierType _damageModifierType; //Field offset: 0x28
+  F private float _damageModifierValue; //Field offset: 0x2C
+  M public AttackModifierDefinition() { }
+  M public LabelFilter get_AttackFilter() { }
+  M public AttributeModifierType get_DamageModifierType() { }
+  M public float get_DamageModifierValue() { }
+  M public LabelFilter get_TargetFilter() { }
+
+===== BaseToProto (class) RGame\Uncapped\BaseToProto`2.cs =====
+  M protected BaseToProto`2() { }
+  M public override void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public override void Inject(Cosmetics cosmetics) { }
+  M protected abstract T1 ToProto(T source) { }
+  M public override void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics cosmetics) { }
+
+===== BattlePassDefinition (class) RGame\Uncapped\BattlePassDefinition.cs =====
+  F private IntKey<ProgressionItem> _freeBattlePass; //Field offset: 0x10
+  F private IntKey<ProgressionItem> _paidBattlePass; //Field offset: 0x14
+  F private IntKey<Entitlement> _paidBattlePassEntitlement; //Field offset: 0x18
+  M public BattlePassDefinition() { }
+  M public IntKey<ProgressionItem> get_FreeBattlePass() { }
+  M public IntKey<ProgressionItem> get_PaidBattlePass() { }
+  M public IntKey<Entitlement> get_PaidBattlePassEntitlement() { }
+  M public BattlePassConfig ToProto() { }
+
+===== BattlePassProgressionDefinition (class) RGame\Uncapped\BattlePassProgressionDefinition.cs =====
+  M public BattlePassProgressionDefinition() { }
+
+===== BundleDefinition (class) RGame\Uncapped\BundleDefinition.cs =====
+  F private BundleItemDescriptor[] _items; //Field offset: 0x10
+  M public BundleDefinition() { }
+  M public BundleItemDescriptor[] get_Items() { }
+  M public string ToJson() { }
+
+===== ClientGlobalConfigDefinition (class) RGame\Uncapped\ClientGlobalConfigDefinition.cs =====
+  F public AllArmyColors AllArmyColors; //Field offset: 0x18
+  F public GlobalProgressBarConfig ProgressBarConfig; //Field offset: 0x20
+  F private float _deathRagdollPercentage; //Field offset: 0x48
+  F private SelectionVisualConfig _selectionVisualConfig; //Field offset: 0x50
+  F public AbilityGroup MoveAbilityGroup; //Field offset: 0x58
+  F public AbilityGroup RallyPointAbilityGroup; //Field offset: 0x60
+  F public AbilityGroup AttackAbilityGroup; //Field offset: 0x68
+  F public AbilityGroup TransportAbilityGroup; //Field offset: 0x70
+  F public AbilityGroup SprayAbilityGroup; //Field offset: 0x78
+  F public LocalizedString MissingAbility; //Field offset: 0x80
+  F public AbilityGroup Foundry; //Field offset: 0x88
+  F public AbilityGroup AdvFoundry; //Field offset: 0x90
+  F public AbilityGroup StarForge; //Field offset: 0x98
+  F public AbilityGroup AdvStarForge; //Field offset: 0xA0
+  F public AssetReferenceT<EnumToColorKeyTransformer> EntitlementRarityEnumToColorTransformer; //Field offset: 0xA8
+  F public AssetReferenceT<EnumToColorKeyTransformer> EntitlementRarityEnumToColorTintTransformer; //Field offset: 0xB0
+  F public Deck[] PremadeDecks; //Field offset: 0xB8
+  F public Cosmetics[] PremadeCosmetics; //Field offset: 0xC0
+  F public IntKey<CosmeticSlot> FatalityCosmeticSlot; //Field offset: 0xC8
+  F public IntKey<CosmeticSlot> ArmyColorCosmeticSlot; //Field offset: 0xCC
+  F public IntKey<CosmeticSlot> HQSkinCosmeticSlot; //Field offset: 0xD0
+  F public IntKey<CosmeticSlot> ExpansionSkinCosmeticSlot; //Field offset: 0xD4
+  F public IntKey<CosmeticSlot> WorkerSkinCosmeticSlot; //Field offset: 0xD8
+  F public IntKey<CosmeticSlot> PortraitCosmeticSlot; //Field offset: 0xDC
+  F public IntKey<CosmeticSlot> BannerCosmeticSlot; //Field offset: 0xE0
+  F public IntKey<CosmeticSlot> EmoteCosmeticSlot1; //Field offset: 0xE4
+  F public IntKey<CosmeticSlot> EmoteCosmeticSlot2; //Field offset: 0xE8
+  F public IntKey<CosmeticSlot> EmoteCosmeticSlot3; //Field offset: 0xEC
+  F public IntKey<CosmeticSlot> EmoteCosmeticSlot4; //Field offset: 0xF0
+  F public IntKey<CosmeticSlot> SprayCosmeticSlot; //Field offset: 0xF4
+  F public CosmeticSlotLabelFilter EmoteCosmeticSlotLabelFilter; //Field offset: 0xF8
+  F public ProvingGroundsDefinition ProvingGrounds; //Field offset: 0x100
+  F public IntKey<SeasonSource> CurrentSeason; //Field offset: 0x108
+  F public UnitSlotClientConfigDefinition UnitSlotClientConfig; //Field offset: 0x110
+  F public UnitCounterClientConfig UnitCounterClientConfig; //Field offset: 0x118
+  F public DamageModifierDisplayConfig DamageModifierDisplayConfig; //Field offset: 0x120
+  F public LocalizedString AIName; //Field offset: 0x128
+  F public MapMarkerDef EnemyHQMarker; //Field offset: 0x130
+  F public ReconnectingClientConfig ReconnectingClientConfig; //Field offset: 0x138
+  F public float RepresentativeRadius; //Field offset: 0x140
+  F public IntKey<Ability>[] RepresentativeAbilityRequirement; //Field offset: 0x148
+  F public IntKey<PresentationLabel> RepresentativeLabel; //Field offset: 0x150
+  F public IntKey<PresentationLabel> ContinuationRepresentativeLabel; //Field offset: 0x154
+  F public int StompFurthestThresholdSqrMag; //Field offset: 0x158
+  F public int UnitSFXLimitThreshold; //Field offset: 0x15C
+  F public int UnitSFXMaxSoundEvents; //Field offset: 0x160
+  F public int UnitSFXLoopLimitThreshold; //Field offset: 0x164
+  F public SpectatorPlaybackSettings SpectatorPlaybackSettings; //Field offset: 0x168
+  F public SpectatorCameraSettings SpectatorCameraSettings; //Field offset: 0x170
+  F public GameSystemSettings GameSystemSettings; //Field offset: 0x178
+  F public TailoredUXConfiguration TailoredUxConfig; //Field offset: 0x180
+  F public LoadingTooltips LoadingTooltips; //Field offset: 0x188
+  F public Render3DUnitConfig UIRender3DUnitConfig; //Field offset: 0x190
+  F public IntKey<Entitlement>[] CBTOnlyEntitlements; //Field offset: 0x198
+  F public DeckRecommendationDefinition[] RecommendedDecks; //Field offset: 0x1A0
+  M public ClientGlobalConfigDefinition() { }
+  M public float get_DeathRagdollPercentage() { }
+  M public SelectionVisualConfig get_SelectionVisualConfig() { }
+
+===== CosmeticDefinition (class) RGame\Uncapped\CosmeticDefinition.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<CosmeticItemArmyColorsReference, CosmeticArmyColors> <>9__23_0; //Field offset: 0x8
+  F public static Func<CosmeticItemPortraitEmotions, RefLinqEnumerable`2<PortraitEmotion, ArrayEnumerator`1<PortraitEmotion>>> <>9__27_0; //Field offset: 0x10
+  M public <>c() { }
+  M internal CosmeticArmyColors <get_ArmyColors>b__23_0(CosmeticItemArmyColorsReference armyColors) { }
+  M internal RefLinqEnumerable<PortraitEmotion, ArrayEnumerator`1<PortraitEmotion>> <TryGetPortraitEmotionMaterialAssetReference>b__27_0(CosmeticItemPortraitEmotions portraitEmotions) { }
+  F public Emotion emotion; //Field offset: 0x10
+  M public <>c__DisplayClass27_0() { }
+  M internal bool <TryGetPortraitEmotionMaterialAssetReference>b__1(PortraitEmotion portraitEmotion) { }
+  F private LocalizedString _localizedName; //Field offset: 0x18
+  F private LocalizedString _localizedDesc; //Field offset: 0x20
+  F private RarityType <ExplicitRarity>k__BackingField; //Field offset: 0x28
+  F public IntKey<CosmeticSlotLabel> Label; //Field offset: 0x2C
+  F private string _devName; //Field offset: 0x30
+  F public IntKey<FactionType> Faction; //Field offset: 0x38
+  F public ICosmeticItemMetadata[] Metadata; //Field offset: 0x40
+  F private CosmeticArmyColors _cachedArmyColors; //Field offset: 0x48
+  F public float InGamePreviewFOVOffset; //Field offset: 0x50
+  F public IntKey<Entitlement> EntitlementKey; //Field offset: 0x54
+  M public CosmeticDefinition() { }
+  M public CosmeticArmyColors get_ArmyColors() { }
+  M public LocalizedString get_Description() { }
+  M public RarityType get_ExplicitRarity() { }
+  M public bool get_IsRarityInferredFromEntitlement() { }
+  M public LocalizedString get_Name() { }
+  M public string GetDevName() { }
+  M public string GetLocalizedDevName() { }
+  M public virtual string ToString() { }
+  M public bool TryGetAnimationAssetReference(out AssetReferenceT<AnimationClip>& assetReferenceAnimation) { }
+  M public bool TryGetAnnoucerAssetReference(out CosmeticAnnouncerAssetReference annoucerReference) { }
+  M public bool TryGetEmoteAssetReference(out CosmeticEmoteAssetReference emoteAssetReference) { }
+  M public bool TryGetMaterialAssetReference(out AssetReferenceT<Material>& assetReferenceMaterial) { }
+  M public bool TryGetPortraitEmotionMaterialAssetReference(Emotion emotion, out AssetReferenceT<Material>& assetReferenceMaterial) { }
+  M public bool TryGetSpriteAssetReference(out AssetReferenceSprite assetReferenceSprite) { }
+  M public bool TryGetVideoAssetReference(out CosmeticItemAssetReferenceVideo assetReferenceVideo) { }
+
+===== CosmeticSlotLabelFilter (class) RGame\Uncapped\CosmeticSlotLabelFilter.cs =====
+  M public CosmeticSlotLabelFilter() { }
+
+===== DailyLoginRewardItemDefinition (class) RGame\Uncapped\DailyLoginRewardItemDefinition.cs =====
+  F private bool _edit; //Field offset: 0x10
+  F private uint _id; //Field offset: 0x14
+  F private Reward _reward; //Field offset: 0x18
+  M public DailyLoginRewardItemDefinition() { }
+  M public override int CompareTo(object obj) { }
+  M public override int CompareTo(DailyLoginRewardItemDefinition other) { }
+  M public virtual bool Equals(object obj) { }
+  M public override bool Equals(DailyLoginRewardItemDefinition other) { }
+  M public uint get_ID() { }
+  M public Reward get_Reward() { }
+  M public virtual int GetHashCode() { }
+  M public void set_ID(uint value) { }
+  M public DailyLoginRewardItemConfig ToProto() { }
+
+===== DailyLoginRewardTrackDefinition (class) RGame\Uncapped\DailyLoginRewardTrackDefinition.cs =====
+  F private DailyLoginRewardItemDefinition[] _items; //Field offset: 0x18
+  M public DailyLoginRewardTrackDefinition() { }
+  M public DailyLoginRewardItemDefinition[] get_Items() { }
+  M public uint GetNextAvailableId(DailyLoginRewardItemDefinition newItem) { }
+
+===== DailyQuestsDefinition (class) RGame\Uncapped\DailyQuestsDefinition.cs =====
+  F private UncappedDateTime _startTime; //Field offset: 0x10
+  F private ABTestingGroupDailyQuestGroup _abQuestGroups; //Field offset: 0x18
+  M public DailyQuestsDefinition() { }
+  M public ABTestingGroupDailyQuestGroup get_ABQuestGroups() { }
+  M public UncappedDateTime get_StartTime() { }
+  M public DailyQuestsConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== DailyQuestsManagementConfigDefinition (class) RGame\Uncapped\DailyQuestsManagementConfigDefinition.cs =====
+  F private DailyQuestsDefinition[] _dailyQuests; //Field offset: 0x18
+  M public DailyQuestsManagementConfigDefinition() { }
+  M public DailyQuestsDefinition[] get_DailyQuests() { }
+  M public DailyQuestsManagementConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== DeckRecommendationDefinition (class) RGame\Uncapped\DeckRecommendationDefinition.cs =====
+  F public const int NUMBER_OF_TIPS = 3; //Field offset: 0x0
+  F public LocalizedString DeckName; //Field offset: 0x10
+  F public Deck Deck; //Field offset: 0x18
+  F public LocalizedString PlayStyleTip; //Field offset: 0x20
+  F public DeckTip[] Tips; //Field offset: 0x28
+  M public DeckRecommendationDefinition() { }
+
+===== DevGlobalConfigToProto (class) RGame\Uncapped\DevGlobalConfigToProto.cs =====
+  F public int GameLengthOverride; //Field offset: 0x18
+  F public int StartingAmountPrimaryResource; //Field offset: 0x1C
+  F public int StartingAmountSecondaryResource; //Field offset: 0x20
+  M public DevGlobalConfigToProto() { }
+  M protected virtual GlobalConfig ToProto(GlobalConfigDefinition globalConfig) { }
+
+===== EntitlementDefinition (class) RGame\Uncapped\EntitlementDefinition.cs =====
+  F private string _devName; //Field offset: 0x18
+  F private bool _hidden; //Field offset: 0x20
+  F private RarityType _rarity; //Field offset: 0x24
+  F private SteamPrice _price; //Field offset: 0x28
+  F private EntitlementType _itemType; //Field offset: 0x2C
+  F private GeneratorDefinition _generator; //Field offset: 0x30
+  F private BundleDefinition _bundle; //Field offset: 0x38
+  F private ExchangeRules _exchangeRules; //Field offset: 0x40
+  M public EntitlementDefinition() { }
+  M public BundleDefinition get_Bundle() { }
+  M public ExchangeRules get_ExchangeRules() { }
+  M public GeneratorDefinition get_Generator() { }
+  M public bool get_Hidden() { }
+  M public EntitlementType get_ItemType() { }
+  M public string get_Name() { }
+  M public SteamPrice get_Price() { }
+  M public RarityType get_Rarity() { }
+  M public void set_Price(SteamPrice value) { }
+  M public void set_Rarity(RarityType value) { }
+  M public virtual string ToString() { }
+
+===== EntityConfig (class) RGame\Uncapped\EntityConfig.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<EntityLabel>, UInt32> <>9__38_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal uint <FromProto>b__38_0(IntKey<EntityLabel> label) { }
+  F public AbilityGroup abilityGroup; //Field offset: 0x10
+  M public <>c__DisplayClass42_0() { }
+  M internal bool <GetActiveAbility>b__0(ActiveAbilityGroup activeAbilityGroup) { }
+  F public AbilityConfig ability; //Field offset: 0x10
+  M public <>c__DisplayClass43_0() { }
+  M internal bool <GetActiveAbilityGroups>b__0(ActiveAbilityGroup group) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private ActiveAbilityGroup <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public EntityConfig <>4__this; //Field offset: 0x28
+  F private AbilityConfig[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <GetActiveAbilityGroups>d__43(int <>1__state) { }
+  F public IntKey<UnitType> UnitType; //Field offset: 0x10
+  F public float UnitRadius; //Field offset: 0x14
+  F public float SupplyCost; //Field offset: 0x18
+  F public float VisionRange; //Field offset: 0x1C
+  F public int LeaderPriority; //Field offset: 0x20
+  F public bool Selectable; //Field offset: 0x24
+  F public bool Targetable; //Field offset: 0x25
+  F public float OverrideActivationTime; //Field offset: 0x28
+  F public bool IsHQ; //Field offset: 0x2C
+  F public bool IsBuiltExpansion; //Field offset: 0x2D
+  F public bool IsWorker; //Field offset: 0x2E
+  F public UnitPlacementRules UnitPlacementRules; //Field offset: 0x30
+  F public ResourceCost ResourceCost; //Field offset: 0x38
+  F public Prerequisite Prerequisite; //Field offset: 0x40
+  F public Charges Charges; //Field offset: 0x48
+  F public GameAttribute[] Attributes; //Field offset: 0x50
+  F public AbilityCastType CastType; //Field offset: 0x58
+  F public DeckSlotFlags DeckSlotFlags; //Field offset: 0x5C
+  F public IntKey<EntityLabel>[] Labels; //Field offset: 0x60
+  F private IReadOnlySparseSet <LabelSet>k__BackingField; //Field offset: 0x68
+  F public FoWPersistenceType FowPersistence; //Field offset: 0x70
+  F public AttackConfig AttackConfig; //Field offset: 0x78
+  F public AbilityConfig[] Abilities; //Field offset: 0x80
+  F private IntKey<AbilityPresentationElement> <CreateUnitAbilityVisual>k__BackingField; //Field offset: 0x88
+  M public EntityConfig() { }
+  M public void FromProto(EntityConfig entityConfig, StaticGameData staticGameData) { }
+  M public IntKey<AbilityPresentationElement> get_CreateUnitAbilityVisual() { }
+  M public IReadOnlySparseSet get_LabelSet() { }
+  M public AbilityConfig GetActiveAbility() { }
+  M public IEnumerable<ActiveAbilityGroup> GetActiveAbilityGroups() { }
+  M public float GetAttributeValue(AttributeType attributeType) { }
+  M public bool IsValidInBuildReleaseForSlot(DeckSlotFlags slotType) { }
+  M public bool TryGetAttributeValue(AttributeType attributeType, out float value) { }
+
+===== EntityConfigAlwaysFailsPredicate (class) RGame\Uncapped\EntityConfigAlwaysFailsPredicate.cs =====
+  M public EntityConfigAlwaysFailsPredicate() { }
+
+===== EntityConfigAttackDpsFieldValue (class) RGame\Uncapped\EntityConfigAttackDpsFieldValue.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<AbilityConfig, AttackAbilityConfig> <>9__0_0; //Field offset: 0x8
+  F public static Func<AttackAbilityConfig, Boolean> <>9__0_1; //Field offset: 0x10
+  M public <>c() { }
+  M internal AttackAbilityConfig <Uncapped.IEntityConfigFieldValueCalculator.GetValue>b__0_0(AbilityConfig ability) { }
+  M internal bool <Uncapped.IEntityConfigFieldValueCalculator.GetValue>b__0_1(AttackAbilityConfig a) { }
+  M public EntityConfigAttackDpsFieldValue() { }
+
+===== EntityConfigAttackRangeFieldValue (class) RGame\Uncapped\EntityConfigAttackRangeFieldValue.cs =====
+  M public EntityConfigAttackRangeFieldValue() { }
+
+===== EntityConfigAttributeFieldValue (class) RGame\Uncapped\EntityConfigAttributeFieldValue.cs =====
+  F private AttributeType _attributeType; //Field offset: 0x10
+  M public EntityConfigAttributeFieldValue() { }
+
+===== EntityConfigCanTargetLabelPredicate (class) RGame\Uncapped\EntityConfigCanTargetLabelPredicate.cs =====
+  F private IntKey<EntityLabel>[] _mustTargetLabels; //Field offset: 0x10
+  F private IntKey<EntityLabel>[] _cannotTargetLabels; //Field offset: 0x18
+  M public EntityConfigCanTargetLabelPredicate() { }
+
+===== EntityConfigConditionalValueMultiplier (class) RGame\Uncapped\EntityConfigConditionalValueMultiplier.cs =====
+  F private IEntityConfigPredicate _condition; //Field offset: 0x10
+  F private float _multiply; //Field offset: 0x18
+  M public EntityConfigConditionalValueMultiplier() { }
+
+===== EntityConfigDoesBonusDamageToLabelPredicate (class) RGame\Uncapped\EntityConfigDoesBonusDamageToLabelPredicate.cs =====
+  F private IntKey<EntityLabel> _bonusDamageLabel; //Field offset: 0x10
+  M public EntityConfigDoesBonusDamageToLabelPredicate() { }
+
+===== EntityConfigDoesSplashDamagePredicate (class) RGame\Uncapped\EntityConfigDoesSplashDamagePredicate.cs =====
+  M public EntityConfigDoesSplashDamagePredicate() { }
+
+===== EntityConfigHasLabelPredicate (class) RGame\Uncapped\EntityConfigHasLabelPredicate.cs =====
+  F private PassCriteria _passCriteria; //Field offset: 0x10
+  F private IntKey<EntityLabel>[] _labels; //Field offset: 0x18
+  M public EntityConfigHasLabelPredicate() { }
+
+===== EntityConfigOverrideUnitRange (class) RGame\Uncapped\EntityConfigOverrideUnitRange.cs =====
+  F private IntKey<UnitType> _unitType; //Field offset: 0x10
+  F private int _overrideRange; //Field offset: 0x14
+  M public EntityConfigOverrideUnitRange() { }
+
+===== EntityConfigPerCostValueModifier (class) RGame\Uncapped\EntityConfigPerCostValueModifier.cs =====
+  M public EntityConfigPerCostValueModifier() { }
+
+===== EntityConfigPerSupplyValueModifier (class) RGame\Uncapped\EntityConfigPerSupplyValueModifier.cs =====
+  M public EntityConfigPerSupplyValueModifier() { }
+
+===== EntityConfigPredicateElement (class) RGame\Uncapped\EntityConfigPredicateElement.cs =====
+  F public string Name; //Field offset: 0x18
+  F public IEntityConfigPredicate Predicate; //Field offset: 0x20
+  M public EntityConfigPredicateElement() { }
+  M public virtual string GetName() { }
+
+===== EntityConfigPredicateTable (class) RGame\Uncapped\EntityConfigPredicateTable.cs =====
+  M public EntityConfigPredicateTable() { }
+
+===== EventCollectionLabelFilter (class) RGame\Uncapped\EventCollectionLabelFilter.cs =====
+  M public EventCollectionLabelFilter() { }
+
+===== FTUEArmyToProto (class) RGame\Uncapped\FTUEArmyToProto.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<UnitType>, Boolean> <>9__7_0; //Field offset: 0x8
+  F public static Func<IntKey`1<UnitType>, Boolean> <>9__7_1; //Field offset: 0x10
+  M public <>c() { }
+  M internal bool <UpdateDynamicConfig>b__7_0(IntKey<UnitType> unit) { }
+  M internal bool <UpdateDynamicConfig>b__7_1(IntKey<UnitType> unit) { }
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x18
+  F public Deck PlayerDeck; //Field offset: 0x20
+  F public Cosmetics PlayerCosmetics; //Field offset: 0x28
+  F public LocalizedString EnemyPlayerName; //Field offset: 0x30
+  F public Deck EnemyDeck; //Field offset: 0x38
+  F public Cosmetics EnemyCosmetics; //Field offset: 0x40
+  M public FTUEArmyToProto() { }
+  M public virtual void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M protected virtual ArmyConfig ToProto(ArmySetup armySetup) { }
+  M public virtual void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics cosmetics) { }
+
+===== FTUEGlobalConfigToProto (class) RGame\Uncapped\FTUEGlobalConfigToProto.cs =====
+  F public int GameLengthOverride; //Field offset: 0x18
+  F public int StartingAmountPrimaryResource; //Field offset: 0x1C
+  F public int StartingAmountSecondaryResource; //Field offset: 0x20
+  F public int SupplyCapacity; //Field offset: 0x24
+  F public int HqHealthIncreasePerSupply; //Field offset: 0x28
+  F public int WorkerBuildTime; //Field offset: 0x2C
+  F public int CallForHelpDistance; //Field offset: 0x30
+  F public int MaxFollowDistance; //Field offset: 0x34
+  M public FTUEGlobalConfigToProto() { }
+  M protected virtual GlobalConfig ToProto(GlobalConfigDefinition globalConfig) { }
+
+===== FTUEInitialActionToProto (class) RGame\Uncapped\FTUEInitialActionToProto.cs =====
+  F public int TotalFundTimeInMin; //Field offset: 0x18
+  M public FTUEInitialActionToProto() { }
+  M protected virtual InputAction ToProto(InitialUnitSetup initialUnit) { }
+
+===== FTUEOneVsOneArmyToProto (class) RGame\Uncapped\FTUEOneVsOneArmyToProto.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<UnitType>, Boolean> <>9__7_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal bool <UpdateDynamicConfig>b__7_0(IntKey<UnitType> unit) { }
+  F protected ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x18
+  F public Deck Deck; //Field offset: 0x20
+  F public LocalizedString AIName; //Field offset: 0x28
+  F public Cosmetics EnemyCosmetics; //Field offset: 0x30
+  F public Deck EnemyDeck; //Field offset: 0x38
+  F public IntKey<AIProfile> EnemyAIProfile; //Field offset: 0x40
+  M public FTUEOneVsOneArmyToProto() { }
+  M public virtual void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public virtual void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics playerCosmetics) { }
+
+===== FreeUnitRotationDefinition (class) RGame\Uncapped\FreeUnitRotationDefinition.cs =====
+  F public UncappedDateTime StartTime; //Field offset: 0x10
+  F private IntKey<UnitType>[] _coreUnits; //Field offset: 0x18
+  F private IntKey<UnitType>[] _foundryUnits; //Field offset: 0x20
+  F private IntKey<UnitType>[] _advancedFoundryUnits; //Field offset: 0x28
+  F private IntKey<UnitType>[] _starforgeUnits; //Field offset: 0x30
+  F private IntKey<UnitType>[] _advancedStarforgeUnits; //Field offset: 0x38
+  M public FreeUnitRotationDefinition() { }
+  M public IntKey<UnitType>[] get_AdvancedFoundryUnits() { }
+  M public IntKey<UnitType>[] get_AdvancedStarforgeUnits() { }
+  M public IntKey<UnitType>[] get_CoreUnits() { }
+  M public IntKey<UnitType>[] get_FoundryUnits() { }
+  M public IntKey<UnitType>[] get_StarforgeUnits() { }
+  M public FreeUnitRotationConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== FreeUnitRotationManagementConfigDefinition (class) RGame\Uncapped\FreeUnitRotationManagementConfigDefinition.cs =====
+  F private FreeUnitRotationDefinition[] _freeUnitRotations; //Field offset: 0x18
+  M public FreeUnitRotationManagementConfigDefinition() { }
+  M public FreeUnitRotationDefinition[] get_FreeUnitRotations() { }
+  M public FreeUnitRotationManagementConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== GameDataConverter (class) RGame\Uncapped\GameDataConverter.cs =====
+  F public static readonly <>c__8<T1, T2> <>9; //Field offset: 0x0
+  F public static Func<Type, Boolean> <>9__8_0; //Field offset: 0x0
+  F public static Func<Type, Boolean> <>9__8_1; //Field offset: 0x0
+  F public static Func<Type, Boolean> <>9__8_2; //Field offset: 0x0
+  F public static Func<Type, Boolean> <>9__8_3; //Field offset: 0x0
+  M public <>c__8`2() { }
+  M internal bool <GetConfigTypeList>b__8_0(Type x) { }
+  M internal bool <GetConfigTypeList>b__8_1(Type x) { }
+  M internal bool <GetConfigTypeList>b__8_2(Type x) { }
+  M internal bool <GetConfigTypeList>b__8_3(Type x) { }
+  F public IToProtoConverter GlobalConfigConverter; //Field offset: 0x18
+  F public IToProtoConverter AbilityConfigConverter; //Field offset: 0x20
+  F public IToProtoConverter ArmiesConverter; //Field offset: 0x28
+  F public IToProtoConverter InitialActionConverter; //Field offset: 0x30
+  M public GameDataConverter() { }
+
+===== GenericLabelFilter (class) RGame\Uncapped\GenericLabelFilter`1.cs =====
+  F public static readonly <>c<TElement> <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__7_0; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__11_0; //Field offset: 0x0
+  M public <>c() { }
+  M internal uint <get_ExcludedLabelSet>b__11_0(IntKey<TElement> label) { }
+  M internal uint <get_RequiredLabelSet>b__7_0(IntKey<TElement> label) { }
+  F public IntKey<TElement>[] RequiredLabels; //Field offset: 0x0
+  F public IntKey<TElement>[] ExcludedLabels; //Field offset: 0x0
+  F private IReadOnlySparseSet _requiredLabelSet; //Field offset: 0x0
+  F private IReadOnlySparseSet _excludedLabelSet; //Field offset: 0x0
+  M public GenericLabelFilter`1() { }
+  M public GenericLabelFilter`1(IntKey<TElement>[] requiredLabels, IntKey<TElement>[] excludedLabels) { }
+  M public void FromProto(LabelFilter labelFilter) { }
+  M public IReadOnlySparseSet get_ExcludedLabelSet() { }
+  M public bool get_HasNoLabels() { }
+  M public IReadOnlySparseSet get_RequiredLabelSet() { }
+  M public bool Passes(IntKey<TElement> singleLabel) { }
+  M public bool PassesFilter(IntKey<TElement>[] labels) { }
+  M public override bool PassesFilter(IReadOnlySparseSet setContent) { }
+  M public LabelFilter ToProto() { }
+
+===== GlobalConfig (class) RGame\Uncapped\GlobalConfig.cs =====
+  F public int GameLength; //Field offset: 0x10
+  F public int PregameCountdownLength; //Field offset: 0x14
+  F public int BalanceOfPowerLength; //Field offset: 0x18
+  F public IntKey<UnitType> HQUnitType; //Field offset: 0x1C
+  F public IntKey<UnitType> ExpansionBuiltUnitType; //Field offset: 0x20
+  F public IntKey<UnitType> ExpansionDormantEntityType; //Field offset: 0x24
+  F public IntKey<UnitType> WorkerEntityType; //Field offset: 0x28
+  F public LabelFilter IncludeInSelectAllArmy; //Field offset: 0x30
+  F public LabelFilter ImmobileFilter; //Field offset: 0x38
+  F public LabelFilter FlyingFilter; //Field offset: 0x40
+  F public DeckConfiguration DeckConfiguration; //Field offset: 0x48
+  F public CadenceRules PingCadenceRules; //Field offset: 0x50
+  F public CadenceRules PingAdditionalCadenceRules; //Field offset: 0x58
+  F public CadenceRules SprayCadenceRules; //Field offset: 0x60
+  F public CadenceRules EmoteCadenceRules; //Field offset: 0x68
+  F public int MaxQueuedCommands; //Field offset: 0x70
+  F public float ActivationTime; //Field offset: 0x74
+  F public int SupplyCapacity; //Field offset: 0x78
+  F public bool HideGameClock; //Field offset: 0x7C
+  F public bool IsFtueMode; //Field offset: 0x7D
+  F public bool AIAutoJoin; //Field offset: 0x7E
+  F public bool ShowDynamicTutorial; //Field offset: 0x7F
+  F public bool AllowDualResearch; //Field offset: 0x80
+  M public GlobalConfig() { }
+  M public GlobalConfig(GlobalConfig globalConfig) { }
+  M public void FromProto(GlobalConfig globalConfig) { }
+
+===== GlobalConfigDefinition (class) RGame\Uncapped\GlobalConfigDefinition.cs =====
+  F private DeckConfiguration _deckConfiguration; //Field offset: 0x18
+  F private IntKey<UnitType> _workerUnitType; //Field offset: 0x20
+  F private IntKey<UnitType> _hqUnitType; //Field offset: 0x24
+  F private IntKey<UnitType> _expansionBuiltUnitType; //Field offset: 0x28
+  F private IntKey<UnitType> _expansionDormantUnitType; //Field offset: 0x2C
+  F private IntKey<PresentationLabel> _unitHitByAttackLabel; //Field offset: 0x30
+  F private float _delayedCommandTime; //Field offset: 0x34
+  F private int _pregameCountdownLength; //Field offset: 0x38
+  F private int _gameLength; //Field offset: 0x3C
+  F private int _surrenderCooldownTime; //Field offset: 0x40
+  F private int _balanceOfPowerLength; //Field offset: 0x44
+  F private int _maxQueuedCommands; //Field offset: 0x48
+  F private SuddenDeathRules[] _suddenDeathRules; //Field offset: 0x50
+  F private CadenceRules _pingCadenceRules; //Field offset: 0x58
+  F private CadenceRules _pingAdditionalCadenceRules; //Field offset: 0x60
+  F private CadenceRules _sprayCadenceRules; //Field offset: 0x68
+  F private CadenceRules _emoteCadenceRules; //Field offset: 0x70
+  F private GlobalOutOfCombat _outOfCombat; //Field offset: 0x78
+  F private float _timeUntilOutOfCombat; //Field offset: 0x80
+  F private float _workerBuildTime; //Field offset: 0x84
+  F private int _hqHealthIncreasePerSupply; //Field offset: 0x88
+  F private int _supplyCapacity; //Field offset: 0x8C
+  F private float _hqResourceBaseMultiplier; //Field offset: 0x90
+  F private int _primaryFundPerWorkerPerMinute; //Field offset: 0x94
+  F private int _secondaryFundPerWorkerPerMinute; //Field offset: 0x98
+  F private int _startingAmountPrimaryResource; //Field offset: 0x9C
+  F private int _startingAmountSecondaryResource; //Field offset: 0xA0
+  F private float _maxEntityFollowDistance; //Field offset: 0xA4
+  F private float _minEntityAgroRange; //Field offset: 0xA8
+  F private float _stickyTargetForgetRange; //Field offset: 0xAC
+  F private float _callForHelpDistance; //Field offset: 0xB0
+  F private float _fleeDistance; //Field offset: 0xB4
+  F private float _activationTime; //Field offset: 0xB8
+  F private float _idleTimeBeforeReturningToOrigin; //Field offset: 0xBC
+  F private float _idleTimeAfterArrivalAcceptingDisplacement; //Field offset: 0xC0
+  F private float _visionLingerTime; //Field offset: 0xC4
+  F private bool _inheritLabelsToLingerVision; //Field offset: 0xC8
+  F private float _flyingHeight; //Field offset: 0xCC
+  F private float _hqShockWaveRadius; //Field offset: 0xD0
+  F private float _hqShockWaveSpeed; //Field offset: 0xD4
+  F private float _hqShockWaveDelay; //Field offset: 0xD8
+  F private GameFilters _gameFilters; //Field offset: 0xE0
+  F private bool _allowDualResearch; //Field offset: 0xE8
+  M public GlobalConfigDefinition() { }
+  M public float get_ActivationTime() { }
+  M public bool get_AllowDualResearch() { }
+  M public int get_BalanceOfPowerLength() { }
+  M public float get_CallForHelpDistance() { }
+  M public DeckConfiguration get_DeckConfiguration() { }
+  M public float get_DelayedCommandTime() { }
+  M public CadenceRules get_EmoteCadenceRules() { }
+  M public IntKey<UnitType> get_ExpansionBuiltUnitType() { }
+  M public IntKey<UnitType> get_ExpansionDormantUnitType() { }
+  M public float get_FleeDistance() { }
+  M public float get_FlyingHeight() { }
+  M public GameFilters get_GameFilters() { }
+  M public int get_GameLength() { }
+  M public int get_HQHealthIncreasePerSupply() { }
+  M public float get_HqResourceBaseMultiplier() { }
+  M public float get_HqShockWaveDelay() { }
+  M public float get_HqShockWaveRadius() { }
+  M public float get_HqShockWaveSpeed() { }
+  M public IntKey<UnitType> get_HQUnitType() { }
+  M public float get_IdleTimeAfterArrivalAcceptingDisplacement() { }
+  M public float get_IdleTimeBeforeReturningToOrigin() { }
+  M public bool get_InheritLabelsToLingerVision() { }
+  M public float get_MaxEntityFollowDistance() { }
+  M public int get_MaxQueuedCommands() { }
+  M public float get_MinEntityAgroRange() { }
+  M public GlobalOutOfCombat get_OutOfCombat() { }
+  M public CadenceRules get_PingAdditionalCadenceRules() { }
+  M public CadenceRules get_PingCadenceRules() { }
+  M public int get_PregameCountdownLength() { }
+  M public int get_PrimaryFundPerWorkerPerMinute() { }
+  M public int get_SecondaryFundPerWorkerPerMinute() { }
+  M public CadenceRules get_SprayCadenceRules() { }
+  M public int get_StartingAmountPrimaryResource() { }
+  M public int get_StartingAmountSecondaryResource() { }
+  M public float get_StickyTargetForgetRange() { }
+  M public SuddenDeathRules[] get_SuddenDeathRules() { }
+  M public int get_SupplyCapacity() { }
+  M public int get_SurrenderCooldownTime() { }
+  M public float get_TimeUntilOutOfCombat() { }
+  M public IntKey<PresentationLabel> get_UnitHitByAttackLabel() { }
+  M public float get_VisionLingerTime() { }
+  M public float get_WorkerBuildTime() { }
+  M public IntKey<UnitType> get_WorkerUnitType() { }
+
+===== GlobalConfigToProto (class) RGame\Uncapped\GlobalConfigToProto.cs =====
+  F public bool AiAutoJoin; //Field offset: 0x10
+  F public bool ShowDynamicTutorial; //Field offset: 0x11
+  F public bool AllowSkippingPregameCountdown; //Field offset: 0x12
+  F public bool Player0AlwaysWinBalanceOfPower; //Field offset: 0x13
+  M public GlobalConfigToProto() { }
+  M protected virtual GlobalConfig ToProto(GlobalConfigDefinition globalConfig) { }
+
+===== IEntityConfigFieldValueCalculator (interface) RGame\Uncapped\IEntityConfigFieldValueCalculator.cs =====
+  M public float GetValue(EntityConfig entityConfig) { }
+
+===== IEntityConfigPredicate (interface) RGame\Uncapped\IEntityConfigPredicate.cs =====
+  M public bool PassesCondition(EntityConfig entityConfig) { }
+
+===== IEntityConfigRangeModifier (interface) RGame\Uncapped\IEntityConfigRangeModifier.cs =====
+  M public int ModifyRange(EntityConfig entityConfig, int range) { }
+
+===== IEntityConfigValueModifier (interface) RGame\Uncapped\IEntityConfigValueModifier.cs =====
+  M public float ModifyValue(EntityConfig entityConfig, float value) { }
+
+===== IGenericLabelFilter (interface) RGame\Uncapped\IGenericLabelFilter.cs =====
+  M public bool PassesFilter(IReadOnlySparseSet setContent) { }
+
+===== IIntKey (interface) RGame\Uncapped\IIntKey.cs =====
+  M public uint get_ID() { }
+  M public string get_Name() { }
+  M public uint ToProto() { }
+
+===== IIntTable (interface) RGame\Uncapped\IIntTable.cs =====
+  M public bool Contains(uint id) { }
+  M public IIntegerElement[] get_Elements() { }
+  M public Type get_ElementType() { }
+  M public string get_FirstElementName() { }
+  M public bool get_HasCustomKey() { }
+  M public Type get_TableType() { }
+  M public IIntegerElement GetElementByID(uint id) { }
+  M public void RebuildFastLookup() { }
+
+===== IIntegerElement (interface) RGame\Uncapped\IIntegerElement.cs =====
+  M public uint get_ID() { }
+  M public string GetName() { }
+
+===== IToProtoConverter (interface) RGame\Uncapped\IToProtoConverter.cs =====
+  M public void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public object ToProto(object source) { }
+  M public void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics cosmetics) { }
+
+===== InitialActionToProto (class) RGame\Uncapped\InitialActionToProto.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<WorkerHardPoint, Hardpoint> <>9__0_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal Hardpoint <ToProto>b__0_0(WorkerHardPoint spawnLoc) { }
+  M public InitialActionToProto() { }
+  M protected virtual InputAction ToProto(InitialUnitSetup initialUnit) { }
+
+===== IntKeyConsts (class) RGame\Uncapped\IntKeyConsts.cs =====
+  F public const uint InvalidKeyId = 0; //Field offset: 0x0
+  F public const uint CustomKeyId = 4294967295; //Field offset: 0x0
+
+===== IntKeyTypeSelectorAttribute (class) RGame\Uncapped\IntKeyTypeSelectorAttribute.cs =====
+  M public IntKeyTypeSelectorAttribute() { }
+
+===== IntKeyValueDropdownSourceAttribute (class) RGame\Uncapped\IntKeyValueDropdownSourceAttribute.cs =====
+  F private readonly string <DropdownValuesGetter>k__BackingField; //Field offset: 0x10
+  M public IntKeyValueDropdownSourceAttribute(string dropdownValuesGetter) { }
+  M public string get_DropdownValuesGetter() { }
+
+===== IntKey (struct) RGame\Uncapped\IntKey`1.cs =====
+  F public static readonly IntKey<TElement> InvalidKey; //Field offset: 0x0
+  F public static readonly IntKey<TElement> CustomKey; //Field offset: 0x0
+  F private uint _id; //Field offset: 0x0
+  M public IntKey`1(uint incomingID) { }
+  M public override int CompareTo(IntKey<TElement> other) { }
+  M public virtual bool Equals(object obj) { }
+  M public override bool Equals(IntKey<TElement> other) { }
+  M public override uint get_ID() { }
+  M public override string get_Name() { }
+  M public static Type get_TableType() { }
+  M public virtual int GetHashCode() { }
+  M public bool IsValid() { }
+  M public static bool op_Equality(IntKey<TElement> lhs, IntKey<TElement> rhs) { }
+  M public static bool op_Inequality(IntKey<TElement> lhs, IntKey<TElement> rhs) { }
+  M public override uint ToProto() { }
+  M public virtual string ToString() { }
+
+===== IntTable (class) RGame\Uncapped\IntTable`2.cs =====
+  F public const string InvalidName = "INVALID_SELECTION"; //Field offset: 0x0
+  F public const string InvalidNameID0 = "0 - INVALID_SELECTION"; //Field offset: 0x0
+  F private Dictionary<UInt32, TElement> _fastLookUp; //Field offset: 0x0
+  F protected TElement[] _elements; //Field offset: 0x0
+  M protected IntTable`2() { }
+  M public override bool Contains(uint id) { }
+  M public TElement[] get_Elements() { }
+  M public override string get_FirstElementName() { }
+  M public override bool get_HasCustomKey() { }
+  M protected override bool get_ReplacePrimaryElementTableListDisplay() { }
+  M public TElement GetElementByID(uint id) { }
+  M public uint GetMaxId(TElement excludeElement = null) { }
+  M public override void RebuildFastLookup() { }
+  M public bool TryFindFirstIdMatching(Predicate<TElement> elementMatcher, out uint foundId) { }
+
+===== IntegerElement (class) RGame\Uncapped\IntegerElement`2.cs =====
+  F private bool _edit; //Field offset: 0x0
+  F private uint _id; //Field offset: 0x0
+  M protected IntegerElement`2() { }
+  M public virtual bool Equals(object obj) { }
+  M public override uint get_ID() { }
+  M public bool get_IsMarkedForEdit() { }
+  M public IntKey<TElement> get_Key() { }
+  M public virtual int GetHashCode() { }
+  M public abstract string GetName() { }
+  M public void OnDuplicateKeyFound(uint newKey) { }
+  M protected void SetIsMarkedForEdit(bool edit) { }
+  M public virtual string ToString() { }
+
+===== KeyboardTranslationDefinition (class) RGame\Uncapped\KeyboardTranslationDefinition.cs =====
+  F private KeyDisplayNamePair[] _keyDisplayNamePairs; //Field offset: 0x18
+  M public KeyboardTranslationDefinition() { }
+  M public KeyDisplayNamePair[] get_KeyDisplayNamePairs() { }
+
+===== LabelFilter (class) RGame\Uncapped\LabelFilter.cs =====
+  M public LabelFilter() { }
+
+===== LabelFilterPrereq (class) RGame\Uncapped\LabelFilterPrereq.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<EntityLabel>, String> <>9__13_0; //Field offset: 0x8
+  F public static Func<IntKey`1<PresentationLabel>, String> <>9__13_1; //Field offset: 0x10
+  F public static Func<IntKey`1<EntityLabel>, String> <>9__13_2; //Field offset: 0x18
+  F public static Func<IntKey`1<PresentationLabel>, String> <>9__13_3; //Field offset: 0x20
+  M public <>c() { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_0(IntKey<EntityLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_1(IntKey<PresentationLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_2(IntKey<EntityLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_3(IntKey<PresentationLabel> label) { }
+  F public LabelFilter LabelFilter; //Field offset: 0x10
+  F public PresentationLabelFilter PresentationLabelFilter; //Field offset: 0x18
+  M public LabelFilterPrereq() { }
+  M public override bool Evaluate(EventContext context) { }
+
+===== MatchmakingRegionManagementConfigDefinition (class) RGame\Uncapped\MatchmakingRegionManagementConfigDefinition.cs =====
+  F private MatchmakingRegionMapping[] _matchmakingRegionMappings; //Field offset: 0x18
+  M public MatchmakingRegionManagementConfigDefinition() { }
+  M public MatchmakingRegionMapping[] get_MatchmakingRegionMappings() { }
+  M public MatchmakingRegionManagementConfig ToProto() { }
+
+===== OverrideToProto (class) RGame\Uncapped\OverrideToProto`2.cs =====
+  F public static readonly <>c<T, T1> <>9; //Field offset: 0x0
+  F public static Func<Type, Boolean> <>9__3_0; //Field offset: 0x0
+  M public <>c() { }
+  M internal bool <GetConverterList>b__3_0(Type x) { }
+  F protected IToProtoConverter _baseConverter; //Field offset: 0x0
+  M protected OverrideToProto`2() { }
+  M public virtual void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M protected virtual T1 ToProto(T source) { }
+
+===== PresentationLabelFilter (class) RGame\Uncapped\PresentationLabelFilter.cs =====
+  M public PresentationLabelFilter() { }
+
+===== ProgressionDefinition (class) RGame\Uncapped\ProgressionDefinition.cs =====
+  F private ProgressionRewardItemDefinition[] _items; //Field offset: 0x18
+  M public ProgressionDefinition() { }
+  M public ProgressionRewardItemDefinition[] get_Items() { }
+  M public uint GetNextAvailableId(ProgressionRewardItemDefinition newItem) { }
+
+===== ProgressionManagementConfigDefinition (class) RGame\Uncapped\ProgressionManagementConfigDefinition.cs =====
+  F private ProvingGroundsManagementConfig _provingGrounds; //Field offset: 0x18
+  F private IntKey<DailyLoginRewardTrackItem> _dailyLoginRewardsTrack; //Field offset: 0x20
+  F private OnboardingGraduationConditionsConfig _onboardingGraduationConditionsConfig; //Field offset: 0x28
+  F private MatchmakingQueueRewardConditions[] _matchmakingQueueRewardConditions; //Field offset: 0x30
+  F private SoftCurrencyGrantBundleSize[] _softCurrencyBundleSizes; //Field offset: 0x38
+  F private SeasonManagementConfigDefinition _seasonConfigDefinition; //Field offset: 0x40
+  F private DailyQuestsManagementConfigDefinition _dailyQuestsManagementDefinition; //Field offset: 0x48
+  M public ProgressionManagementConfigDefinition() { }
+  M public IntKey<DailyLoginRewardTrackItem> get_DailyLoginRewardsTrack() { }
+  M public DailyQuestsManagementConfigDefinition get_DailyQuestsManagementDefinition() { }
+  M public MatchmakingQueueRewardConditions[] get_MatchmakingQueueRewardConditions() { }
+  M public OnboardingGraduationConditionsConfig get_OnboardingGraduationConditionsConfig() { }
+  M public ProvingGroundsManagementConfig get_ProvingGrounds() { }
+  M public SeasonManagementConfigDefinition get_SeasonConfigDefinition() { }
+  M public SoftCurrencyGrantBundleSize[] get_SoftCurrencyBundleSizes() { }
+  M public ProgressionManagementConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== ProgressionRewardItemDefinition (class) RGame\Uncapped\ProgressionRewardItemDefinition.cs =====
+  F private bool _edit; //Field offset: 0x10
+  F private uint _id; //Field offset: 0x14
+  F private Reward _reward; //Field offset: 0x18
+  F private ProgressionCriteria _criteria; //Field offset: 0x20
+  M public ProgressionRewardItemDefinition() { }
+  M public override int CompareTo(object obj) { }
+  M public override int CompareTo(ProgressionRewardItemDefinition other) { }
+  M public virtual bool Equals(object obj) { }
+  M public override bool Equals(ProgressionRewardItemDefinition other) { }
+  M public ProgressionCriteria get_Criteria() { }
+  M public uint get_ID() { }
+  M public Reward get_Reward() { }
+  M public virtual int GetHashCode() { }
+  M public void set_ID(uint value) { }
+  M public ProgressionItemConfig ToProto() { }
+
+===== QuestDefinition (class) RGame\Uncapped\QuestDefinition.cs =====
+  F private GameMode[] _validGameModes; //Field offset: 0x18
+  F private GameMode _queueType; //Field offset: 0x20
+  F private List<Reward> _rewards; //Field offset: 0x28
+  F private ProgressionCriteria _criteria; //Field offset: 0x30
+  M public QuestDefinition() { }
+  M public ProgressionCriteria get_Criteria() { }
+  M public GameMode get_QueueType() { }
+  M public List<Reward> get_Rewards() { }
+
+===== RestrictedRegionManagementConfigDefinition (class) RGame\Uncapped\RestrictedRegionManagementConfigDefinition.cs =====
+  F private Region[] _nameRestrictedRegions; //Field offset: 0x18
+  F private String[] _nameRestrictedCountryCodes; //Field offset: 0x20
+  F private MatchmakingRegionMapping[] _regionMappings; //Field offset: 0x28
+  F private PlayerNameCategoryWeightsByCountryCode[] _nameCategoryWeightsByCountryCode; //Field offset: 0x30
+  F private PlayerNameCategoryWeight[] _nameCategoryDefaultWeights; //Field offset: 0x38
+  F private String[] _chineseNames; //Field offset: 0x40
+  F private String[] _koreanNames; //Field offset: 0x48
+  F private String[] _japaneseNames; //Field offset: 0x50
+  F private String[] _thaiNames; //Field offset: 0x58
+  F private String[] _englishNames; //Field offset: 0x60
+  M public RestrictedRegionManagementConfigDefinition() { }
+  M public String[] get_ChineseNames() { }
+  M public String[] get_EnglishNames() { }
+  M public String[] get_JapaneseNames() { }
+  M public String[] get_KoreanNames() { }
+  M public PlayerNameCategoryWeight[] get_NameCategoryDefaultWeights() { }
+  M public PlayerNameCategoryWeightsByCountryCode[] get_NameCategoryWeightsByCountryCode() { }
+  M public String[] get_NameRestrictedCountryCodes() { }
+  M public Region[] get_NameRestrictedRegions() { }
+  M public MatchmakingRegionMapping[] get_RegionMappings() { }
+  M public String[] get_ThaiNames() { }
+  M public RestrictedRegionManagementConfig ToProto() { }
+
+===== SeasonDefinition (class) RGame\Uncapped\SeasonDefinition.cs =====
+  F private BattlePassDefinition _battlePass; //Field offset: 0x18
+  M public SeasonDefinition() { }
+  M public BattlePassDefinition get_BattlePass() { }
+
+===== SeasonManagementConfigDefinition (class) RGame\Uncapped\SeasonManagementConfigDefinition.cs =====
+  F private IntKey<SeasonSource> _currentSeason; //Field offset: 0x18
+  F private WeeklyQuestsManagementConfigDefinition _weeklyQuestsManagementDefinition; //Field offset: 0x20
+  M public SeasonManagementConfigDefinition() { }
+  M public IntKey<SeasonSource> get_CurrentSeason() { }
+  M public WeeklyQuestsManagementConfigDefinition get_WeeklyQuestsManagementDefinition() { }
+  M public SeasonManagementConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== ServiceDataConfigDefinition (class) RGame\Uncapped\ServiceDataConfigDefinition.cs =====
+  F private ServiceGeneralSettingsDefinition _serviceGeneralSettings; //Field offset: 0x18
+  F private SurveyManagementConfigDefinition _surveyManagement; //Field offset: 0x20
+  F private ProgressionManagementConfigDefinition _progressionManagement; //Field offset: 0x28
+  F private FreeUnitRotationManagementConfigDefinition _freeUnitRotationManagement; //Field offset: 0x30
+  F private MatchmakingRegionManagementConfigDefinition _matchmakingRegionManagement; //Field offset: 0x38
+  F private AIManagementConfigDefinition _aiManagement; //Field offset: 0x40
+  F private SocialLinkConfigDefinition _socialLinkConfig; //Field offset: 0x48
+  F private RestrictedRegionManagementConfigDefinition _restrictedRegionConfig; //Field offset: 0x50
+  M public ServiceDataConfigDefinition() { }
+  M public AIManagementConfigDefinition get_AiManagement() { }
+  M public FreeUnitRotationManagementConfigDefinition get_FreeUnitRotationManagement() { }
+  M public MatchmakingRegionManagementConfigDefinition get_MatchmakingRegionManagement() { }
+  M public ProgressionManagementConfigDefinition get_ProgressionManagement() { }
+  M public ServiceGeneralSettingsDefinition get_ServiceGeneralSettings() { }
+  M public SurveyManagementConfigDefinition get_SurveyManagement() { }
+  M public ServiceDataConfig ToProto() { }
+
+===== ServiceGeneralSettingsDefinition (class) RGame\Uncapped\ServiceGeneralSettingsDefinition.cs =====
+  F public UncappedDateTime ServiceEventTimeOffset; //Field offset: 0x10
+  M public ServiceGeneralSettingsDefinition() { }
+  M public ServiceGeneralSettingsConfig ToProto() { }
+
+===== SocialLinkConfigDefinition (class) RGame\Uncapped\SocialLinkConfigDefinition.cs =====
+  F public SocialLinkRewardItemDefinition[] Items; //Field offset: 0x18
+  M public SocialLinkConfigDefinition() { }
+  M public SocialLinkConfig ToProto() { }
+
+===== SocialLinkRewardItemDefinition (class) RGame\Uncapped\SocialLinkRewardItemDefinition.cs =====
+  F private bool _edit; //Field offset: 0x10
+  F public uint Id; //Field offset: 0x14
+  F public Reward Reward; //Field offset: 0x18
+  M public SocialLinkRewardItemDefinition() { }
+  M public override int CompareTo(object obj) { }
+  M public override int CompareTo(SocialLinkRewardItemDefinition other) { }
+  M public override bool Equals(SocialLinkRewardItemDefinition other) { }
+  M public virtual bool Equals(object obj) { }
+  M public virtual int GetHashCode() { }
+  M public SocialLinkRewardItemConfig ToProto() { }
+
+===== SurveyConfigDefinition (class) RGame\Uncapped\SurveyConfigDefinition.cs =====
+  F private string _surveyId; //Field offset: 0x10
+  F private string _surveyURL; //Field offset: 0x18
+  F private SurveyNumber _surveyNumber; //Field offset: 0x20
+  M public SurveyConfigDefinition() { }
+  M public string get_SurveyId() { }
+  M public SurveyNumber get_SurveyNumber() { }
+  M public string get_SurveyURL() { }
+  M public SurveyConfig ToProto() { }
+
+===== SurveyEnvironmentConfigDefinition (class) RGame\Uncapped\SurveyEnvironmentConfigDefinition.cs =====
+  F private SurveyConfigDefinition _survey1A; //Field offset: 0x10
+  F private SurveyConfigDefinition _survey1B; //Field offset: 0x18
+  F private SurveyConfigDefinition _survey2; //Field offset: 0x20
+  F private SurveyConfigDefinition _survey3; //Field offset: 0x28
+  F private ulong _gamesWonBeforeShowingFirstSurvey; //Field offset: 0x30
+  F private ulong _gamesWonBeforeShowingFirstSurveyRPB; //Field offset: 0x38
+  F private long _daysBeforeSurvey1BShown; //Field offset: 0x40
+  F private long _daysBetweenSurveys; //Field offset: 0x48
+  M public SurveyEnvironmentConfigDefinition() { }
+  M public long get_DaysBeforeSurvey1BShown() { }
+  M public long get_DaysBetweenSurveys() { }
+  M public ulong get_GamesWonBeforeShowingFirstSurvey() { }
+  M public ulong get_GamesWonBeforeShowingFirstSurveyRPB() { }
+  M public SurveyConfigDefinition get_Survey1A() { }
+  M public SurveyConfigDefinition get_Survey1B() { }
+  M public SurveyConfigDefinition get_Survey2() { }
+  M public SurveyConfigDefinition get_Survey3() { }
+  M public SurveyEnvironmentConfig ToProto() { }
+
+===== SurveyManagementConfigDefinition (class) RGame\Uncapped\SurveyManagementConfigDefinition.cs =====
+  F private SurveyEnvironmentConfigDefinition _development; //Field offset: 0x10
+  F private SurveyEnvironmentConfigDefinition _production; //Field offset: 0x18
+  M public SurveyManagementConfigDefinition() { }
+  M public SurveyEnvironmentConfigDefinition get_Development() { }
+  M public SurveyEnvironmentConfigDefinition get_Production() { }
+  M public SurveyManagementConfig ToProto() { }
+
+===== UnitDamageTestToProto (class) RGame\Uncapped\UnitDamageTestToProto.cs =====
+  F public float AttackerHealthMultipler; //Field offset: 0x10
+  M public UnitDamageTestToProto() { }
+  M protected virtual ArmyConfig ToProto(ArmySetup armySetup) { }
+
+===== UnitTypeLabelFilter (class) RGame\Uncapped\UnitTypeLabelFilter.cs =====
+  M public UnitTypeLabelFilter() { }
+
+===== WeeklyQuestsDefinition (class) RGame\Uncapped\WeeklyQuestsDefinition.cs =====
+  F private bool _edit; //Field offset: 0x10
+  F private uint _id; //Field offset: 0x14
+  F private UncappedDateTime _startTime; //Field offset: 0x18
+  F private ABTestingGroupWeeklyQuestGroup _abQuestGroups; //Field offset: 0x20
+  M public WeeklyQuestsDefinition() { }
+  M public override int CompareTo(object obj) { }
+  M public override int CompareTo(WeeklyQuestsDefinition other) { }
+  M public virtual bool Equals(object obj) { }
+  M public override bool Equals(WeeklyQuestsDefinition other) { }
+  M public ABTestingGroupWeeklyQuestGroup get_ABQuestGroups() { }
+  M public uint get_ID() { }
+  M public UncappedDateTime get_StartTime() { }
+  M public virtual int GetHashCode() { }
+  M public void set_ID(uint value) { }
+  M public WeeklyQuestsConfig ToProto(ServiceDataConfig serviceConfig) { }
+
+===== WeeklyQuestsManagementConfigDefinition (class) RGame\Uncapped\WeeklyQuestsManagementConfigDefinition.cs =====
+  F private WeeklyQuestsDefinition[] _weeklyQuests; //Field offset: 0x18
+  M public WeeklyQuestsManagementConfigDefinition() { }
+  M public WeeklyQuestsDefinition[] get_WeeklyQuests() { }
+  M public uint GetNextAvailableId(WeeklyQuestsDefinition newWeekly) { }
+  M public WeeklyQuestsManagementConfig ToProto(ServiceDataConfig serviceConfig) { }
+
