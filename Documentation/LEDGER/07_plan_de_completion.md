@@ -153,6 +153,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2h. Collections et component buffers (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| L1 | Cartographie de la stack (77 types, champs, offsets) | **COMPLETED** | [`../collections/01_cartographie_stack.md`](../collections/01_cartographie_stack.md) |
+| L2 | Flux d'exécution (création, remplissage, lecture, reset) | **COMPLETED** | [`../collections/02_flux_execution.md`](../collections/02_flux_execution.md) |
+| L3 | Dépendances et contrats implicites | **COMPLETED** | [`../collections/03_dependances.md`](../collections/03_dependances.md) |
+| L4 | Points d'entrée et extensions | **COMPLETED** | [`../collections/04_points_entree_et_extensions.md`](../collections/04_points_entree_et_extensions.md) |
+| L5 | Contraintes (Unity, NativeArray, IL2CPP, threading) | **COMPLETED** | [`../collections/05_contraintes.md`](../collections/05_contraintes.md) |
+| L6 | Recettes reproductibles | **COMPLETED** | [`../collections/06_recettes.md`](../collections/06_recettes.md) |
+| L7 | Pièges et limites | **COMPLETED** | [`../collections/07_pieges_et_limites.md`](../collections/07_pieges_et_limites.md) |
+| L8 | Vérifications exécutables | **COMPLETED** | [`../collections/08_verifications.md`](../collections/08_verifications.md) |
+| L9 | 14 fiches de service (77 types) | **COMPLETED** | [`../collections/services/README.md`](../collections/services/README.md) |
+| L10 | Comportement par méthode | **COMPLETED** | [`../collections/fonctions/README.md`](../collections/fonctions/README.md) (5 fiches) |
+| L11 | Couverture des 77 types | **COMPLETED** | `_audit_roadmap_types.py Uncapped.Collections Uncapped.Collections.ComponentBuffers` → 77, 0 absent |
+| L12 | Aucune affirmation « inférée » non prouvée | **COMPLETED** | offsets génériques prouvés par instanciations concrètes ; limites explicites en `04` §5f |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

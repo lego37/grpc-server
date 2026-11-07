@@ -333,3 +333,28 @@ enregistres, les 2 non enregistres, les settings et les helpers.
 | Systems non enregistres | [`.../services/32_debugdrawsystem.md`](../systems/services/32_debugdrawsystem.md), [`.../33_profilingsystem.md`](../systems/services/33_profilingsystem.md) | complet |
 | Settings | [`.../settings/README.md`](../systems/settings/README.md) | complet |
 | Comportement par methode | [`.../fonctions/README.md`](../systems/fonctions/README.md) | complet |
+
+---
+
+## 16. Collections et component buffers (14 fiches + 5 fonctions)
+
+Index : [`collections/README.md`](../collections/README.md). Couvre les 77 types
+de `Uncapped.Collections` (56) et `Uncapped.Collections.ComponentBuffers` (21) :
+sparse sets, sparse data sets, entity IDs versionnés, buffers de composants
+indexés par entité, buffers de frame de simulation, sélection d'unités et
+structures génériques.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`collections/00`](../collections/00_sources_et_preuves.md) | complet |
+| Cartographie de la stack | [`.../01_cartographie_stack.md`](../collections/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../collections/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../collections/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../collections/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../collections/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../collections/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../collections/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../collections/08_verifications.md) | complet |
+| 14 fiches de service (77 types) | [`.../services/README.md`](../collections/services/README.md) | complet |
+| Comportement par méthode | [`.../fonctions/README.md`](../collections/fonctions/README.md) | complet |
+| Couverture des 77 types | `_audit_roadmap_types.py Uncapped.Collections Uncapped.Collections.ComponentBuffers` → 77, 0 absent | complet |

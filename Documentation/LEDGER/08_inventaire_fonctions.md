@@ -215,3 +215,15 @@ Ces trois points sont listés dans
 | Contrats `IGameplaySystem`, `IUpdateGameSystem`, `ILateUpdateGameSystem`, `IJobUpdate`, `ResetMode`, requetes | [`../systems/fonctions/04_contrats_par_interface.md`](../systems/fonctions/04_contrats_par_interface.md) |
 | `TryGetMapBaseFund`, `TransferEventHandle`, `SetFloatMaterialShaderParam`, `ScheduleBatchedJobs`, `PresentAvailableSimFrame`, `UnitManager.Reset` | [`../systems/fonctions/05_helpers_partages.md`](../systems/fonctions/05_helpers_partages.md) |
 | Les 31 systemes (ctor, Reset, Update/LateUpdate, handlers) | [`../systems/services/README.md`](../systems/services/README.md) |
+
+---
+
+## 13. Collections et component buffers
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `AbstractSparseSet.Lookup`, `Add`, `GetIndex`, `TryFindIndex`, `Contains`, `Remove`, `AddUnchecked`, `RemoveUnchecked`, `Fill*`, opérations d'ensembles | [`../collections/fonctions/01_sparse_core.md`](../collections/fonctions/01_sparse_core.md) |
+| `EntityIdSet.CreateVersionedId`, `GetMaskedId`, `GetVersionNum` | [`../collections/fonctions/02_entityid.md`](../collections/fonctions/02_entityid.md) |
+| `UnitSelectionSet.GetSelectionLeader`, `PickBestLeader`, `CalculateCentermostUnit`, `FindControlGroupFocusUnit`, `StreamSubsetByAbilityGroup`, `GetUnitsOfType` | [`../collections/fonctions/03_selection.md`](../collections/fonctions/03_selection.md) |
+| `ComponentArrayBuffer.AddValuesAndMapRange/MapRange/Remove/TryGetValue/Clear`, `ComponentBufferExtensions.Fill_Unchecked`, `ComponentLookup.Rebuild`, `SimFrameComponentBuffers.Update/FlipPerspective/Populate*`, `RingBuffer.Pop` | [`../collections/fonctions/04_component_buffers.md`](../collections/fonctions/04_component_buffers.md) |
+| Constructeurs des sparse sets/data sets, capacités, `Dispose`, `MarshallForJob` | [`../collections/fonctions/05_constructeurs_et_capacites.md`](../collections/fonctions/05_constructeurs_et_capacites.md) |

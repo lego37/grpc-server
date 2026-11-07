@@ -281,6 +281,32 @@ réinstancier le système ou patcher `Reset`.
 
 ---
 
+## 5f. Collections et component buffers
+
+**Statut** : **résolu** pour la structure, les algorithmes et les 77 types.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| indexation sparse (`Lookup` 0/1/2/3) | **résolu** | [`../collections/fonctions/01_sparse_core.md`](../collections/fonctions/01_sparse_core.md) ; `0x183781CE0`, `0x1837884C0`, `0x183787770` |
+| offsets `SparseSet` / `NativeSparseSet` | **résolu** | ctors `0x183787BB0` / `0x183787550` |
+| identité versionnée (20/12 bits) | **résolu** | [`../collections/fonctions/02_entityid.md`](../collections/fonctions/02_entityid.md) ; `0x1837863E0` |
+| buffers de composants (`ComponentBuffer`, `ComponentArrayBuffer`) | **résolu** | [`../collections/services/07`](../collections/services/07_componentbuffer.md), [`08`](../collections/services/08_componentarraybuffer.md) |
+| frame de simulation + historique | **résolu** | [`../collections/services/10`](../collections/services/10_simframe_buffers.md), [`11`](../collections/services/11_simframecollection.md) |
+| sélection et leader | **résolu** | [`../collections/fonctions/03_selection.md`](../collections/fonctions/03_selection.md) |
+| structures génériques | **résolu** | [`../collections/services/14`](../collections/services/14_generiques.md) |
+| couverture des 77 types | **résolu** | `_audit_roadmap_types.py` → 77, 0 absent |
+
+**Limites explicites** (pas des fonctions non décrites) :
+
+| Sujet | Statut | Raison |
+|---|---|---|
+| corps des méthodes génériques (`SparseDataSet<T>.Add`, `FixedCapacityArray<T>.Add`, `Pool<T>.Get`, `PriorityQueue<,>.Dequeue`) | **résolu (structure)** | code partagé IL2CPP non indexé ; structure prouvée par instanciations concrètes + ctors |
+| `EntityComponentBuffers.SimFrameUpdate` (`0x183110D50`) | **limite (alias)** | VA fusionnée avec un corps UI (*identical code folding*) |
+| nom exact du champ `EntityConfig+0x20` (score de `PickBestLeader`) | **observé** | lu comme score de priorité ; nom non résolu dans le metadata |
+| axes exacts de `FlipPerspective` | **observé** | `xorps` avec masque de signe dans `Populate*` |
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

@@ -31,6 +31,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Cosmétiques | slots/labels/items, loadout 12 slots (profil), `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, `UnitPreviewRT`/`CosmeticPreviewRT`, couleurs d'armée, emotes/sprays | `cosmetiques/` | [`cosmetiques/README.md`](cosmetiques/README.md) |
 | VFX | événements, `VisualEffectManager`/pool, `InstancedVFXSystem`/binders GPU, tracers, décalques/sprays/emotes, matériaux, VFX UI, 1 098 assets VFX, scènes | `vfx/` | [`vfx/README.md`](vfx/README.md) |
 | Systèmes de gameplay | 31 systèmes managés, contrat, ordre d'init/update, jobs, reset, HUD/capteurs | `systems/` | [`systems/README.md`](systems/README.md) |
+| Collections / buffers | 77 types : sparse sets, entity IDs versionnés, `ComponentBuffer<T>`, buffers de frame, sélection, génériques | `collections/` | [`collections/README.md`](collections/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -107,6 +108,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Ajouter une carte | `MapMeta`, scène, `.cells.bytes` | [`HDRP/03_scenes_et_cartes.md`](HDRP/03_scenes_et_cartes.md) |
 | Modifier l'IA / le pathfinding / les collisions | `Simulation.dll`, `aiprogram.dll` | [`IA_Navigation_Collisions/`](IA_Navigation_Collisions/README.md) |
 | Modifier un shader | `ui_menus/shaders/` | [`ui_menus/shaders/README.md`](ui_menus/shaders/README.md) |
+| Lire l'état de simulation (PV, position, statuts) | `ComponentBuffer<T>`, `SimFrameComponentBuffers` | [`collections/services/07`](collections/services/07_componentbuffer.md), [`collections/services/10`](collections/services/10_simframe_buffers.md) |
 | Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
 | Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
 | Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
@@ -148,7 +150,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
 | VFX | [`vfx/README.md`](vfx/README.md) | complet | 16 fiches + 5 fonctions : événements, manager/pool, instanced GPU, tracers, décalques/sprays/emotes, matériaux, UI, assets, scènes |
 | Systèmes de gameplay | [`systems/README.md`](systems/README.md) | complet | 9 fiches transverses + 31 fiches système + 2 non enregistrés + settings + 5 fonctions : contrat, ordre, dépendances, recettes |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 22 lots P0–P3 : systèmes, collections, signaux, aptitudes, objectifs, animation, audio, IA, UI, protos, intégrations |
+| Collections / buffers | [`collections/README.md`](collections/README.md) | complet | 9 fiches transverses + 14 fiches de service (77 types) + 5 fonctions : sparse sets, entity IDs, buffers de composants, frame de simulation, sélection |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : signaux, aptitudes, objectifs, animation, audio, IA, UI, protos, intégrations (LOT-01 systèmes et LOT-02 collections terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

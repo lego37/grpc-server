@@ -261,6 +261,13 @@ système non VFX).
 
 ### LOT-02 — Collections et component buffers (P0)
 
+> **Statut : terminé (2026-11-07)** — livrables dans [`../collections/`](../collections/README.md).
+> Couverture : `Uncapped.Collections` + `Uncapped.Collections.ComponentBuffers`
+> = **77 types, 0 absent**. Toutes les affirmations sont **prouvées** par
+> désassemblage (concrete instantiations pour les génériques) ; les limites
+> restantes sont explicites dans
+> [`../collections/07_pieges_et_limites.md`](../collections/07_pieges_et_limites.md).
+
 **Volume** : `Uncapped.Collections` 56 types + `ComponentBuffers` 21 types,
 53 fichiers. **Charge : L.**
 
@@ -1080,7 +1087,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
 | LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `70792eb` (105/105 types) |
-| LOT-02 collections | à faire | — | — | — |
+| LOT-02 collections | terminé | 2026-11-07 | 2026-11-07 | `63d73cb` (77/77 types) |
 | LOT-03 signaux | à faire | — | — | — |
 | LOT-04 aptitudes | à faire | — | — | — |
 

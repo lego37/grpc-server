@@ -561,6 +561,51 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-02 : collections et component buffers (session 19)
+- Création de `Documentation/collections/` : 9 fiches transverses
+  (`README`, `00`–`08`) + `services/` (14 fiches) + `fonctions/` (5 fiches) —
+  **77 types** de `Uncapped.Collections` (56) + `Uncapped.Collections.ComponentBuffers`
+  (21), **0 absent**.
+- Aucune affirmation « inférée » : les offsets des **génériques** (non indexés
+  dans `names_index.tsv`) sont prouvés par les **instanciations concrètes**.
+- Prouvé : `Lookup` → `LookupResult` 0/1/2/3 (`0x1837884C0` managé,
+  `0x183787770` natif) ; `Add(item,out index)` (`0x183781CE0`) avec messages
+  exacts (`"{0} exceeds the maximum allowable value '{1}'"`,
+  `"Cannot add {0} to SparseSet as it has already reached its capacity ({1})"`).
+- Prouvé : `AbstractSparseSet` (`Count@0x10`,`Capacity@0x14`,`MaxValue@0x18`,
+  `ValueMask@0x1C`,`_version@0x20`) ; `SparseSet._dense@0x28`,`_sparse@0x30` ;
+  `NativeSparseSet._dense@0x28` (NativeArray),`_sparse@0x38` (ctors
+  `0x183781C30`,`0x183787BB0`,`0x183787550`).
+- Prouvé : `EntityIdSet.CreateVersionedId` = `(version<<20)|localId` (`0x1837863E0`) ;
+  `GetMaskedId`=`&0xFFFFF`, `GetVersionNum`=`>>20` ; constantes
+  2048/2560/`0xFFFFF`.
+- Prouvé : `UnitSet` `_units@0x10`,`_entityIds@0x18`,`_version@0x20` ;
+  `Add` (`0x183C6C280`), `Remove` swap-remove (`0x183C6C550`).
+- Prouvé : `ComponentArrayBuffer` `_rangeBuffer@0x10`,`_allComponentValues@0x18`,
+  `_version@0x20` ; `TryGetValue`/`Remove`/`Clear`/`AddValuesAndMapRange`
+  (`0x182C1CA00`, `0x182C1CCD0`, `0x182C1D010`, `0x182C1C3B0`) ;
+  `FixedCapacityArray` `Count@0x10`,`_data@0x18`.
+- Prouvé : `NativeSparseDataSet<T>` `_valuesArray@0x10`,`_valuesSlice@0x20`,
+  `_ids@0x30`,`_version@0x38` (ctors `0x1821D7F90`/`0x1821D8030`/`0x1821D7FC0`).
+- Prouvé : `SimFrameComponentBuffers` 30+ buffers (offsets managés) et l'ordre
+  de remplissage (`Update` `0x18378B170`) ; `FlipPerspective` (`0x18378BE90`) ;
+  `PopulateVectorBuffer`/`PopulateQuaternionBuffer` (`0x18378CB90`,
+  `0x18378C7D0`).
+- Prouvé : `SimFrameCollection` `_frames@0x10` ; `Current =
+  _buffer[_mostRecent]` (`0x183789110`), `Previous =
+  _buffer[(_mostRecent-1) mod capacity]` (`0x183789090`) ; `RingBuffer` layout
+  et `Pop` (`0x1804CB580`, `"Ring buffer is empty!"`).
+- Prouvé : `ComponentLookup.Rebuild` (`0x183788CD0`) reconstruit
+  `EntityIdSet(2048,2560,0xFFFFF)` ; `UnitSelectionSet.GetSelectionLeader`
+  (`0x183C63DF0`), `PickBestLeader` (`0x183C65CD0`),
+  `CalculateCentermostUnit` (`0x183C650E0`),
+  `StreamSubsetByAbilityGroup` (`0x183C658A0`) et messages d'erreur.
+- Vérification : `_audit_roadmap_types.py` → **77 types, 0 absent** ;
+  `_check_ui_links.py` → **0 cassé** ; 31 fichiers `collections/`, 0 fence
+  impaire.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

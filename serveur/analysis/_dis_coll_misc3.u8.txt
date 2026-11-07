@@ -1,0 +1,175 @@
+==============================================================================================================
+### SimFrameComponentBuffers get_Current()   (0x183789110, taille max 0x60)
+   0x183789110: push rbx                               
+   0x183789112: sub rsp, 0x20                          
+   0x183789116: cmp byte ptr [rip + 0x36cd059], 0      0x186E56176
+   0x18378911D: mov rbx, rcx                           
+   0x183789120: jne 0x18378913a                        
+   0x183789122: lea rcx, [rip + 0x3340457]             0x186AC9580
+   0x183789129: call 0x18061cc00                       
+   0x18378912E: lock or dword ptr [rsp], 0             
+   0x183789133: mov byte ptr [rip + 0x36cd03c], 1      0x186E56176
+   0x18378913A: mov rax, qword ptr [rbx + 0x10]        
+   0x18378913E: test rax, rax                          
+   0x183789141: je 0x183789160                         
+   0x183789143: mov rcx, qword ptr [rax + 0x20]        
+   0x183789147: test rcx, rcx                          
+   0x18378914A: je 0x183789160                         
+   0x18378914C: movsxd rdx, dword ptr [rax + 0x18]     
+   0x183789150: cmp edx, dword ptr [rcx + 0x18]        
+   0x183789153: jae 0x183789166                        
+   0x183789155: mov rax, qword ptr [rcx + rdx*8 + 0x20] 
+   0x18378915A: add rsp, 0x20                          
+   0x18378915E: pop rbx                                
+   0x18378915F: ret                                    
+   0x183789160: call 0x1805e46f0                       
+   0x183789165: int3                                   
+   0x183789166: call 0x1805e4700                       
+   0x18378916B: int3                                   
+   0x18378916C: int3                                   
+   0x18378916D: int3                                   
+   0x18378916E: int3                                   
+   0x18378916F: int3                                   
+==============================================================================================================
+### SimFrameComponentBuffers get_Previous()   (0x183789090, taille max 0x70)
+   0x183789090: push rbx                               
+   0x183789092: sub rsp, 0x20                          
+   0x183789096: cmp byte ptr [rip + 0x36cd0d8], 0      0x186E56175
+   0x18378909D: mov rbx, rcx                           
+   0x1837890A0: jne 0x1837890ba                        
+   0x1837890A2: lea rcx, [rip + 0x33404ef]             0x186AC9598
+   0x1837890A9: call 0x18061cc00                       
+   0x1837890AE: lock or dword ptr [rsp], 0             
+   0x1837890B3: mov byte ptr [rip + 0x36cd0bb], 1      0x186E56175
+   0x1837890BA: mov rax, qword ptr [rbx + 0x10]        
+   0x1837890BE: test rax, rax                          
+   0x1837890C1: je 0x1837890f3                         
+   0x1837890C3: mov rcx, qword ptr [rax + 0x20]        
+   0x1837890C7: mov eax, dword ptr [rax + 0x18]        
+   0x1837890CA: test eax, eax                          
+   0x1837890CC: jle 0x1837890d7                        
+   0x1837890CE: dec eax                                
+   0x1837890D0: test rcx, rcx                          
+   0x1837890D3: je 0x1837890f3                         
+   0x1837890D5: jmp 0x1837890e1                        
+   0x1837890D7: test rcx, rcx                          
+   0x1837890DA: je 0x1837890f3                         
+   0x1837890DC: mov eax, dword ptr [rcx + 0x18]        
+   0x1837890DF: dec eax                                
+   0x1837890E1: cmp eax, dword ptr [rcx + 0x18]        
+   0x1837890E4: jae 0x1837890f9                        
+   0x1837890E6: cdqe                                   
+   0x1837890E8: mov rax, qword ptr [rcx + rax*8 + 0x20] 
+   0x1837890ED: add rsp, 0x20                          
+   0x1837890F1: pop rbx                                
+   0x1837890F2: ret                                    
+   0x1837890F3: call 0x1805e46f0                       
+   0x1837890F8: int3                                   
+   0x1837890F9: call 0x1805e4700                       
+   0x1837890FE: int3                                   
+   0x1837890FF: int3                                   
+==============================================================================================================
+### Int32 get_Count()   (0x1837892D0, taille max 0x50)
+   0x1837892D0: push rbx                               
+   0x1837892D2: sub rsp, 0x20                          
+   0x1837892D6: cmp byte ptr [rip + 0x36cce9b], 0      0x186E56178
+   0x1837892DD: mov rbx, rcx                           
+   0x1837892E0: jne 0x1837892fa                        
+   0x1837892E2: lea rcx, [rip + 0x33402c7]             0x186AC95B0
+   0x1837892E9: call 0x18061cc00                       
+   0x1837892EE: lock or dword ptr [rsp], 0             
+   0x1837892F3: mov byte ptr [rip + 0x36cce7e], 1      0x186E56178
+   0x1837892FA: mov rax, qword ptr [rbx + 0x10]        
+   0x1837892FE: test rax, rax                          
+   0x183789301: je 0x18378930c                         
+   0x183789303: mov eax, dword ptr [rax + 0x28]        
+   0x183789306: add rsp, 0x20                          
+   0x18378930A: pop rbx                                
+   0x18378930B: ret                                    
+   0x18378930C: call 0x1805e46f0                       
+   0x183789311: int3                                   
+   0x183789312: int3                                   
+   0x183789313: int3                                   
+   0x183789314: int3                                   
+   0x183789315: int3                                   
+   0x183789316: int3                                   
+   0x183789317: int3                                   
+   0x183789318: int3                                   
+   0x183789319: int3                                   
+   0x18378931A: int3                                   
+   0x18378931B: int3                                   
+   0x18378931C: int3                                   
+   0x18378931D: int3                                   
+   0x18378931E: int3                                   
+   0x18378931F: int3                                   
+==============================================================================================================
+### AbstractSparseSet(Int32)   (0x183781C00, taille max 0x30)
+   0x183781C00: sub rsp, 0x38                          
+   0x183781C04: lea r8d, [rdx + 1]                     
+   0x183781C08: mov qword ptr [rsp + 0x20], 0          
+   0x183781C11: mov r9d, 0xffffffff                    
+   0x183781C17: call 0x183781c30                       0x183781C30  ;= AbstractSparseSet(Int32, Int32, UInt32)
+   0x183781C1C: add rsp, 0x38                          
+   0x183781C20: ret                                    
+   0x183781C21: int3                                   
+   0x183781C22: int3                                   
+   0x183781C23: int3                                   
+   0x183781C24: int3                                   
+   0x183781C25: int3                                   
+   0x183781C26: int3                                   
+   0x183781C27: int3                                   
+   0x183781C28: int3                                   
+   0x183781C29: int3                                   
+   0x183781C2A: int3                                   
+   0x183781C2B: int3                                   
+   0x183781C2C: int3                                   
+   0x183781C2D: int3                                   
+   0x183781C2E: int3                                   
+   0x183781C2F: int3                                   
+==============================================================================================================
+### AbstractSparseSet(Int32, Int32, UInt32)   (0x183781C30, taille max 0x90)
+   0x183781C30: sub rsp, 0x28                          
+   0x183781C34: test edx, edx                          
+   0x183781C36: js 0x183781c50                         
+   0x183781C38: xor eax, eax                           
+   0x183781C3A: mov dword ptr [rcx + 0x14], r8d        
+   0x183781C3E: mov dword ptr [rcx + 0x20], eax        
+   0x183781C41: mov dword ptr [rcx + 0x10], eax        
+   0x183781C44: mov dword ptr [rcx + 0x18], edx        
+   0x183781C47: mov dword ptr [rcx + 0x1c], r9d        
+   0x183781C4B: add rsp, 0x28                          
+   0x183781C4F: ret                                    
+   0x183781C50: mov qword ptr [rsp + 0x30], rbx        
+   0x183781C55: lea rcx, [rip + 0x338f924]             0x186B11580  ;= TypeInfo:ArgumentOutOfRangeException
+   0x183781C5C: mov qword ptr [rsp + 0x20], rdi        
+   0x183781C61: call 0x1805e4280                       
+   0x183781C66: mov rcx, rax                           
+   0x183781C69: call 0x1805e46a0                       
+   0x183781C6E: lea rcx, [rip + 0x3347cbb]             0x186AC9930  ;= "Max value must be positive"
+   0x183781C75: mov rdi, rax                           
+   0x183781C78: call 0x1805e4280                       
+   0x183781C7D: lea rcx, [rip + 0x33ba19c]             0x186B3BE20  ;= "maxValue"
+   0x183781C84: mov rbx, rax                           
+   0x183781C87: call 0x1805e4280                       
+   0x183781C8C: xor r9d, r9d                           
+   0x183781C8F: mov r8, rbx                            
+   0x183781C92: mov rdx, rax                           
+   0x183781C95: mov rcx, rdi                           
+   0x183781C98: call 0x1834dd980                       0x1834DD980  ;= ArgumentOutOfRangeException(String, String)
+   0x183781C9D: lea rcx, [rip + 0x3347c9c]             0x186AC9940
+   0x183781CA4: call 0x1805e4280                       
+   0x183781CA9: mov rdx, rax                           
+   0x183781CAC: mov rcx, rdi                           
+   0x183781CAF: call 0x1805e46b0                       
+   0x183781CB4: mov rdi, qword ptr [rsp + 0x20]        
+   0x183781CB9: mov rbx, qword ptr [rsp + 0x30]        
+   0x183781CBE: int3                                   
+   0x183781CBF: int3                                   
+==============================================================================================================
+### Void Initialize(UInt32, IReadOnlySimFrameComponentBuffers)   (0x183C6E940, taille max 0x10)
+   0x183C6E940: mov dword ptr [rcx + 0x10], edx        
+   0x183C6E943: xor r9d, r9d                           
+   0x183C6E946: mov rdx, r8                            
+   0x183C6E949: jmp 0x183110d50                        0x183110D50  ;= Void SimFrameUpdate(IReadOnlySimFrameComponentBuffers, IReadOnlySimFrameComponentBuffers)
+   0x183C6E94E: int3                                   
+   0x183C6E94F: int3                                   
