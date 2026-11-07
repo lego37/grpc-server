@@ -283,7 +283,9 @@ public class ComponentArrayBuffer<T> : IReadOnlyComponentArrayBuffer<T>
         {
             int tail = _allComponentValues.Count - end;
             if (tail > 0)
-                Array.Copy(...);                     // décale [end, Count) vers start
+                Array.Copy(_allComponentValues._data, end,
+                           _allComponentValues._data, start, tail);
+            Array.Clear(_allComponentValues._data, _allComponentValues.Count - len, len);
             _allComponentValues.Count -= len;
         }
         _rangeBuffer.Remove(id);
@@ -311,8 +313,30 @@ public class ComponentArrayBuffer<T> : IReadOnlyComponentArrayBuffer<T>
         private readonly int _version;
         private int _index;
         private (uint, ReadOnlyMemory<T>) _current;
-        // MoveNext : vérifie _version, avance sur _rangeBuffer.Ids et renvoie
-        //            (id, Span.Slice(range).ToArray() en ReadOnlyMemory)
+
+        internal Enumerator(ComponentArrayBuffer<T> buffer)
+        {
+            _buffer = buffer;
+            _version = buffer._version;
+            _index = 0;
+            _current = default;
+        }
+
+        public bool MoveNext()
+        {
+            if (_version != _buffer._version)
+                throw new InvalidOperationException("Collection was modified; enumeration operation may not execute");
+            if (_index >= _buffer.Count) return false;
+
+            uint id = _buffer._rangeBuffer.Ids[_index];
+            _buffer.TryGetValue(id, out ReadOnlySpan<T> span);
+            _current = (id, span.ToArray());   // ReadOnlyMemory<T>
+            _index++;
+            return true;
+        }
+
+        public (uint id, ReadOnlyMemory<T> values) Current => _current;
+        public void Dispose() { }
     }
 }
 ```
