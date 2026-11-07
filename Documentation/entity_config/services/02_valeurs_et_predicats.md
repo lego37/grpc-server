@@ -17,7 +17,7 @@
 |---|---|---|---|
 | `EntityConfigAttributeFieldValue` | `_attributeType`@`0x10` | `0x183B8D130` | renvoie l'attribut `_attributeType` (0 si absent) |
 | `EntityConfigAttackRangeFieldValue` | — | `0x183B8D100` | `AttackConfig.TargetAbilityConstraint.Range` |
-| `EntityConfigAttackDpsFieldValue` | — | `0x183B8C930` | agrège les `AttackAbilityConfig` de `Abilities` |
+| `EntityConfigAttackDpsFieldValue` | — | `0x183B8C930` | agrège les `AttackAbilityConfig` de `Abilities` (projection `0x183B8D080`, filtre `0x18085FFF0`) |
 
 ## Prédicats (5)
 

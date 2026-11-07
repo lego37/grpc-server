@@ -60,8 +60,19 @@ return entityConfig.AttackConfig                 // +0x78
 Structure prouvée : projette `entityConfig.Abilities` (`+0x80`) avec
 `Func<AbilityConfig, AttackAbilityConfig>` puis filtre avec
 `Func<AttackAbilityConfig, bool>` et agrège en `float` (LINQ `Select`/`Where`/
-`Sum`). Le calcul exact est compilé en appels de délégués (non déroulables en
-arithmétique lisible) ; le contrat `GetValue` renvoie un `float` de DPS.
+`Sum`).
+
+Preuves désassemblées :
+
+| Élément | VA | Comportement |
+|---|---|---|
+| `GetValue` | `0x183B8C930` | accède `Abilities` (`+0x80`), chaîne LINQ |
+| projection `b__0_0` | `0x183B8D080` | `AbilityConfig as AttackAbilityConfig` (`isinst`) |
+| filtre `b__0_1` | `0x18085FFF0` | `a != null` (`test rdx,rdx; setne al`) |
+
+L'agrégation finale est un `Sum` LINQ compilé : le désassembleur ne la déroule
+pas en `divss`/`mulss` lisibles (délégué générique `0x18083B380`). Le contrat
+`IEntityConfigFieldValueCalculator.GetValue` renvoie un `float` de DPS.
 
 ```csharp
 // reconstruction (structure prouvée, arithmétique compilée LINQ)
