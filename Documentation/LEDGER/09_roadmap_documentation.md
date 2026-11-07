@@ -1087,7 +1087,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
 | LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `70792eb` (105/105 types) |
-| LOT-02 collections | terminé | 2026-11-07 | 2026-11-07 | `463b89e` (77/77 types) |
+| LOT-02 collections | terminé | 2026-11-07 | 2026-11-07 | `463b89e`→`db96258` (77/77 types) |
 | LOT-03 signaux | à faire | — | — | — |
 | LOT-04 aptitudes | à faire | — | — | — |
 
