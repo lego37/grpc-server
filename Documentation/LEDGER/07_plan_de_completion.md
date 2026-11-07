@@ -214,6 +214,27 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2k. Objectifs, FTUE et Proving Grounds (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| O1 | Cartographie (119 types + enums) | **COMPLETED** | [`../objectives/01_cartographie_stack.md`](../objectives/01_cartographie_stack.md) |
+| O2 | Flux d'exécution (mission → graphe → objectif) | **COMPLETED** | [`../objectives/02_flux_execution.md`](../objectives/02_flux_execution.md) |
+| O3 | Dépendances | **COMPLETED** | [`../objectives/03_dependances.md`](../objectives/03_dependances.md) |
+| O4 | Points d'entrée et extensions | **COMPLETED** | [`../objectives/04_points_entree_et_extensions.md`](../objectives/04_points_entree_et_extensions.md) |
+| O5 | Contraintes (Unity, Visual Scripting) | **COMPLETED** | [`../objectives/05_contraintes.md`](../objectives/05_contraintes.md) |
+| O6 | Recettes reproductibles | **COMPLETED** | [`../objectives/06_recettes.md`](../objectives/06_recettes.md) |
+| O7 | Pièges et limites | **COMPLETED** | [`../objectives/07_pieges_et_limites.md`](../objectives/07_pieges_et_limites.md) |
+| O8 | Vérifications exécutables | **COMPLETED** | [`../objectives/08_verifications.md`](../objectives/08_verifications.md) |
+| O9 | Modèle + assets + graphes | **COMPLETED** | [`../objectives/09`](../objectives/09_modele_de_donnees.md) … [`10`](../objectives/10_assets_et_graphes.md) |
+| O10 | Cycle de vie + unités + UI | **COMPLETED** | [`../objectives/11`](../objectives/11_cycle_de_vie_objectif.md) … [`13`](../objectives/13_ui_et_popups.md) |
+| O11 | 11 fiches de service + 7 fonctions | **COMPLETED** | [`../objectives/services/README.md`](../objectives/services/README.md), [`../objectives/fonctions/README.md`](../objectives/fonctions/README.md) |
+| O12 | Couverture des 119 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _objectives_types.txt` → 119, 0 absent |
+| O13 | 207 assets prouvés | **COMPLETED** | `_objectives_assets.py` (fileID + GUID) |
+| O14 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `objectives/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

@@ -67,6 +67,11 @@ deux copies.
 | `_abilities_table.py` | table Markdown de la cartographie capacités | `serveur/analysis/` (LOT-04) |
 | `_abilities_protos.py` | messages `GamePb` (champs + `FieldNumber`) | `serveur/analysis/` (LOT-04) |
 | `_abilities_assets.py` / `_abilities_assets2.py` | inventaire des assets de capacités | `serveur/analysis/` (LOT-04) |
+| `_objectives_types.py` | fige la liste LOT-05 (119 types) | `serveur/analysis/` (LOT-05) |
+| `_objectives_extract.py` | API des types d'objectifs | `serveur/analysis/` (LOT-05) |
+| `_objectives_table.py` / `_objectives_units.py` | tables Markdown (types, unités) | `serveur/analysis/` (LOT-05) |
+| `_objectives_graph.py` | résumé des graphes Visual Scripting (états, transitions, unités) | `serveur/analysis/` (LOT-05) |
+| `_objectives_assets.py` | inventaire des assets par **(fileID, GUID)** | `serveur/analysis/` (LOT-05) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |

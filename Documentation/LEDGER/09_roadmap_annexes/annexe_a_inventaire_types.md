@@ -391,7 +391,7 @@ Dossier : `DiffableCs/RGame/Uncapped/Signals/`.
 
 ### A.7 `Uncapped.ObjectiveFramework` (119 types)
 
-**Namespace** : `Uncapped.ObjectiveFramework` — 112 fichiers, **119 types**, 113 absents de la documentation.
+**Namespace** : `Uncapped.ObjectiveFramework` — 112 fichiers, **119 types**, **0 absent** de la documentation (LOT-05 : [`../../objectives/`](../../objectives/README.md)).
 
 Dossiers : `DiffableCs/RGame/Uncapped/ObjectiveFramework/` (92 fichiers) et `DiffableCs/RGame.ObjectiveFramework/` (24 fichiers).
 
@@ -668,13 +668,20 @@ Preuve : [`serveur/analysis/_audit_asset_signatures.py`](../../../serveur/analys
 | `MenuObjectiveStepDefinition` | `-444890791` | 22 | étape de tutoriel menu (highlighter + texte) |
 | `DynamicTutorialTipGroupDefinition` | `579520227` | 16 | groupe de tips séquencés |
 | `OpponentObjectiveDefinition` | `-1104367014` | 1 | objectif avec production d'unités adverses |
-| `OpponentObjectiveDefinition` (FTUE) | `-1457404357` | 2 | `FTUEtutorial`, `MainMenuTutorial` |
+| **StateGraph** (Visual Scripting) | `-1457404357` (GUID `6eb707c…`, ≠ GUID du jeu) | 2 | `FTUEtutorial`, `MainMenuTutorial` |
 | `ProvingGroundsDefinition` | `-569478085` | 2 | définition des Proving Grounds |
 | `ObjectiveController` | `1646351328` | 1 | contrôleur de mission (`RGame/Content/FTUE/ObjectiveController.asset`) |
 | `MissionDefinition` | `1070452320` | 1 | `DefaultFTUETutorialMission` |
 
 **Total vérifié** : 136 + 26 + 22 + 16 + 1 + 2 + 2 + 1 + 1 = **207 assets**
 structurants.
+
+> **Correction LOT-05** : les 2 assets `fileID -1457404357` ne sont **pas** des
+> `OpponentObjectiveDefinition` mais des `StateGraphAsset` Visual Scripting
+> (GUID `6eb707c38b47581331543c5818683537`) : `FTUEtutorial` et
+> `MainMenuTutorial`. Un comptage par fileID **seul** les confond ; utiliser le
+> couple (fileID, GUID). Voir
+> [`../../objectives/07_pieges_et_limites.md`](../../objectives/07_pieges_et_limites.md) §2.
 
 Hors périmètre de ce total mais liés au même pipeline (déjà documentés dans
 [`../../vfx/03_evenements_et_eventowner.md`](../../vfx/03_evenements_et_eventowner.md)) :

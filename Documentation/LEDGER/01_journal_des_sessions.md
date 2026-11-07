@@ -776,6 +776,37 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-05 : objectifs, FTUE et Proving Grounds (session 22)
+- **Livrable** : `Documentation/objectives/` — `README` + 14 fiches transverses
+  (`00`–`13`) + `services/` (**11 fiches**) + `fonctions/` (**7 fiches**) +
+  `annexes/graphes.md` = 36 fichiers. Couverture : **119 types, 0 absent** ;
+  **207 assets**.
+- **Découverte structurante** : la logique des missions est dans des
+  **StateGraph Visual Scripting** sérialisés en JSON (`_json`) :
+  - `FTUEtutorial` : 3 états, 3 transitions (`Tutorial1`, `Tutorial2`) ;
+  - `MainMenuTutorial` : 6 états, 10 transitions ;
+  - macros `AttackMissionCommon` (40 éléments) et `ObjectiveStage` (52).
+  `ObjectiveController.StartMission(eventName)` (`0x183D73AD0`) ne fait que
+  déclencher la `StateMachine` (`+0x88`) après `_loadingFinished` (`+0x90`).
+- **Correction d'asset** : les 2 assets `fileID -1457404357` sont des
+  **StateGraphAsset** (GUID `6eb707c…`), **pas** des
+  `OpponentObjectiveDefinition` ; le comptage par fileID seul était faux.
+  `_objectives_assets.py` distingue désormais **(fileID, GUID)**.
+- **Cycle prouvé** : `EnterObjective` journalise `"Enter Objective: "`,
+  `StartFocus` `0x183AEE2E0`, `DisplayKeyboardOnDefaultBinding` `0x183D80840` ;
+  `ExitObjective` journalise `"Exit Objective: {0} reason {1}"`,
+  `ObjectiveCleanUp` `0x183D786A0`, Release Addressables, `UpdateActiveTask`.
+- **Nouveaux outils** : `_objectives_types.py`, `_objectives_extract.py`,
+  `_objectives_table.py`, `_objectives_graph.py`, `_objectives_assets.py`,
+  `_objectives_units.py`.
+- **Vérifications** : audit **119, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 006 liens) ; `_check_fences.py --root objectives` →
+  **odd_fences 0** (36 fichiers).
+- **Couverture globale** : 2 589 / 3 764 types (69 %) ;
+  `Uncapped.ObjectiveFramework` 119/119 (100 %).
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

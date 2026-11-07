@@ -253,3 +253,17 @@ Ces trois points sont listés dans
 | `AbilityConfig.MetCost`, `CanCast`, `SimAbilityChargeExtensions.CanCast` | [`../abilities/fonctions/04_metcost_et_can_cast.md`](../abilities/fonctions/04_metcost_et_can_cast.md) |
 | `TargetPassesRuntimeConstraint`, `PlaceUnitAbilityCaster.ProcessMapInput` | [`../abilities/fonctions/05_ciblage_et_placement.md`](../abilities/fonctions/05_ciblage_et_placement.md) |
 | `TargetAbilityConstraintConfig.FromProto`, `StatusEffect.ToProto`, `TargetPriorityFilterConfig.FromProto` | [`../abilities/fonctions/06_conversion_proto.md`](../abilities/fonctions/06_conversion_proto.md) |
+
+---
+
+## 16. Objectifs, FTUE et Proving Grounds
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `ObjectiveController.Init`, `StartMission`, `ProcessLateUpdate` | [`../objectives/fonctions/01_objective_controller.md`](../objectives/fonctions/01_objective_controller.md) |
+| `ObjectiveOwner.EnterObjective`, `ExitObjective`, `UpdateActiveTask`, `LoadAsset`, `CleanUpTaskHistory` | [`../objectives/fonctions/02_objective_owner_enter_exit.md`](../objectives/fonctions/02_objective_owner_enter_exit.md) |
+| `ObjectiveOwner.CheckConditions`, `PrewarmConditions`, `ObjectiveExtensions.RefreshIContextValue` | [`../objectives/fonctions/03_conditions_et_meta.md`](../objectives/fonctions/03_conditions_et_meta.md) |
+| `ObjectiveUpdateNode.Await/GetStatus` | [`../objectives/fonctions/04_objective_update_node.md`](../objectives/fonctions/04_objective_update_node.md) |
+| `EnterOpponentObjective.Await` | [`../objectives/fonctions/05_enter_opponent_objective.md`](../objectives/fonctions/05_enter_opponent_objective.md) |
+| chargement des StateGraph et transitions | [`../objectives/fonctions/06_graph_loading_et_etats.md`](../objectives/fonctions/06_graph_loading_et_etats.md) |
+| focus UI, tips, clavier flottant | [`../objectives/fonctions/07_ui_focus_et_tips.md`](../objectives/fonctions/07_ui_focus_et_tips.md) |

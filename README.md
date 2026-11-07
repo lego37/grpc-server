@@ -35,6 +35,7 @@ Repository for the gRPC Server project
 - [Collections et component buffers - sparse sets, entity IDs, buffers de frame, sélection](Documentation/collections/README.md)
 - [Signaux - bus `SignalRouter`, 86 signaux, producteurs/abonnés, ordre de distribution](Documentation/signals/README.md)
 - [Capacités et combat - définitions, casters, ciblage, coûts, statuts, protos](Documentation/abilities/README.md)
+- [Objectifs, FTUE et Proving Grounds - définitions, graphes Visual Scripting, cycle de vie](Documentation/objectives/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)

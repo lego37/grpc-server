@@ -28,6 +28,7 @@ DEFAULT_ROOTS = [
     "LEDGER",
     "HDRP",
     "collections",
+    "objectives",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

@@ -1,0 +1,18 @@
+assets (fileID, GUID) du domaine :
+  868490889      ObjectiveDefinition               136  (jeu)  0_AttackFailure.asset, 0_IntelligenceBarHide.asset, 10_BuildAnArmy_1_BigArmy_SelectHQ.asset
+  501694324      DynamicTutorialTipDefinition       26  (jeu)  PG00_Tip_Expand.asset, PG00_Tip_Expand_Menu.asset, PG01_Tip_Build_Butterfly.asset
+  -444890791     MenuObjectiveStepDefinition        22  (jeu)  DeckEdit_GuardianShield_01_UnitSlotStep.asset, DeckEdit_GuardianShield_02_SelectUnitStep.asset, DeckEdit_GuardianShield_03_SelectUnitEquipStep.asset
+  579520227      DynamicTutorialTipGroupDefinition   16  (jeu)  PG00_Tip_01.asset, PG00_Tip_01_1v1.asset, PG01_Tip_1v1.asset
+  -569478085     ProvingGroundsDefinition            2  (jeu)  ProvingGroundsDefinition.asset, ProvingGroundsDefinitionTestGroup.asset
+  -1104367014    OpponentObjectiveDefinition         1  (jeu)  2_8_OpponentBuildCounter.asset
+  1070452320     MissionDefinition                   1  (jeu)  DefaultFTUETutorialMission.asset
+  1646351328     ObjectiveController                 1  (jeu)  ObjectiveController.asset
+TOTAL assets structurants (hors graphes) : 205
+
+  Macro      AttackMissionCommon.asset 40 elements
+  StateGraph FTUEtutorial.asset       3 etats, 3 transitions
+  StateGraph MainMenuTutorial.asset   6 etats, 10 transitions
+  Macro      ObjectiveStage.asset     52 elements
+
+StateGraph : FTUEtutorial.asset, MainMenuTutorial.asset
+Macros     : AttackMissionCommon.asset, ObjectiveStage.asset

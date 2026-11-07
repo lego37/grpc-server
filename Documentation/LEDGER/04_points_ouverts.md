@@ -354,6 +354,27 @@ référencées, pas redocumentées.
 
 ---
 
+## 5quater. Objectifs, FTUE et Proving Grounds (LOT-05) — résolu
+
+**Statut** : **résolu** pour le modèle, l'exécution, les graphes et les 207
+assets.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| `StartMission` = déclenchement du graphe | **résolu** | `0x183D73AD0` (StateMachine `+0x88`) |
+| cycle `Enter`/`Exit` | **résolu** | `0x183D7D500` / `0x183D7E8A0` |
+| états et transitions FTUE | **résolu** | `FTUEtutorial` : 3 états, `Tutorial1`/`Tutorial2` |
+| états et transitions menu | **résolu** | `MainMenuTutorial` : 6 états, 10 transitions |
+| unités de graphe | **résolu** | 45 unités (`_objectives_units.txt`), ports + `Await` |
+| 207 assets | **résolu** | `_objectives_assets.py` (fileID + GUID) |
+| couverture des 119 types | **résolu** | `_audit_roadmap_types.py --types-file _objectives_types.txt` → 119, 0 absent |
+| piège fileID/GUID | **résolu** | 2 StateGraph ≠ `OpponentObjectiveDefinition` |
+
+**Limites explicites** : les conditions concrètes (`Condition`) sont hors
+périmètre (LOT-11) ; l'édition des graphes nécessite l'éditeur Unity.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

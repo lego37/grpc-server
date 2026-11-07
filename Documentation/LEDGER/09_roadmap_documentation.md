@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **66 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **69 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **66 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 475 (**66 %**) |
-| Types jamais mentionnés | **1 289** |
+| Types mentionnés dans `Documentation/` | 2 589 (**69 %**) |
+| Types jamais mentionnés | **1 175** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,9 +73,9 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 963 | **60 %** | partiel (capacités couvertes, reste : config/IA/conditions) |
+| `Uncapped` | 1 406 | 1 607 | 973 | **61 %** | partiel (capacités + objectifs couverts) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
-| `Uncapped.ObjectiveFramework` | 112 | 119 | 8 | **7 %** | **absent** |
+| `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
 | `Uncapped.Signals` | 84 | 86 | 86 | **100 %** | **complet** (LOT-03) |
 | `Uncapped.Collections` | 34 | 56 | 23 | 41 % | **absent** |
@@ -158,7 +158,7 @@ peut les compléter par des renvois.
 
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
-| LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds |
+| LOT-05 | `ObjectiveFramework` + 207 assets | 119 | XL | FTUE, tutoriels, Proving Grounds — **terminé** : [`../objectives/`](../objectives/README.md) |
 | LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés |
 | LOT-07 | Audio (containers, mixers, announcer) | 36 | L | tout le pipeline audio |
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | dégâts, portée, stats, conditions |
@@ -436,6 +436,12 @@ assets `AbilityDefinition`/`AbilityGroup` par `fileID` de `m_Script`.
 ## 7. Phase 2 — P1 (contenu de partie)
 
 ### LOT-05 — ObjectiveFramework (FTUE et Proving Grounds) (P1)
+
+> **Statut : terminé (2026-11-07)** — livrables dans [`../objectives/`](../objectives/README.md).
+> Couverture : **119 types, 0 absent** + **207 assets** (dont 2 StateGraph
+> Visual Scripting). Le modèle, le flux, les unités de graphe et les états sont
+> documentés et prouvés (désassemblage + JSON des graphes). Limites explicites :
+> [`../objectives/07_pieges_et_limites.md`](../objectives/07_pieges_et_limites.md).
 
 **Volume** : 119 types (112 fichiers) + **207 assets** structurants.
 **Charge : XL.**
@@ -1111,7 +1117,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-05 objectifs | à faire | — | — | — |
+| LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `(à venir)` (119 types + 207 assets) |
 | LOT-06 animation | à faire | — | — | — |
 | LOT-07 audio | à faire | — | — | — |
 | LOT-08 entity config | à faire | — | — | — |

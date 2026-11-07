@@ -412,3 +412,32 @@ ciblage, coûts/charges, statuts, commandes, UI.
 | 6 fonctions | [`.../fonctions/README.md`](../abilities/fonctions/README.md) | complet |
 | Protos + flatbuffers | [`.../annexes/`](../abilities/annexes/protos.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _abilities_types.txt` → 118, 0 absent | complet |
+
+---
+
+## 19. Objectifs, FTUE et Proving Grounds (11 fiches de service + 7 fonctions)
+
+Index : [`objectives/README.md`](../objectives/README.md). Couvre **119 types**
+`Uncapped.ObjectiveFramework` + **207 assets** (dont 2 StateGraph Visual
+Scripting) : définitions, exécution, unités de graphe, UI, popups.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`objectives/00`](../objectives/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../objectives/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../objectives/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../objectives/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../objectives/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../objectives/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../objectives/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../objectives/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../objectives/08_verifications.md) | complet |
+| Modèle de données | [`.../09_modele_de_donnees.md`](../objectives/09_modele_de_donnees.md) | complet |
+| Assets et graphes | [`.../10_assets_et_graphes.md`](../objectives/10_assets_et_graphes.md) | complet |
+| Cycle de vie | [`.../11_cycle_de_vie_objectif.md`](../objectives/11_cycle_de_vie_objectif.md) | complet |
+| Unités de graphe | [`.../12_unites_visual_scripting.md`](../objectives/12_unites_visual_scripting.md) | complet |
+| UI et popups | [`.../13_ui_et_popups.md`](../objectives/13_ui_et_popups.md) | complet |
+| 11 fiches de service | [`.../services/README.md`](../objectives/services/README.md) | complet |
+| 7 fonctions | [`.../fonctions/README.md`](../objectives/fonctions/README.md) | complet |
+| Dump des graphes | [`.../annexes/graphes.md`](../objectives/annexes/graphes.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _objectives_types.txt` → 119, 0 absent | complet |
