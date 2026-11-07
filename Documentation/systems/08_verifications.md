@@ -141,6 +141,29 @@ Attendu : `TOTAL 105 types, 0 absents de la documentation`.
 
 ---
 
+## 10b. Preuve runtime du slot vtable
+
+```powershell
+# jeu au menu (GameAssembly.dll chargé)
+$env:BA_RUN_MS='40000'
+node 'E:\Battle Aces (Beta)\work\serveur\analysis\frida_run.mjs' `
+     'E:\Battle Aces (Beta)\work\serveur\analysis\ba_vtable.js' `
+     'E:\Battle Aces (Beta)\work\serveur\frontemu\frida_vtable3.log'
+```
+
+Attendu :
+
+```text
+FrontServerIntegration  offsets ["0x228"]  slot228 3e38240
+GameServerIntegration   offsets ["0x228"]  slot228 3e4e020
+```
+
+Les candidats concurrents tombent sur d'autres offsets : `0x1E8`
+(`CleanupServiceConnection`), `0x238` (`ProcessRequestStream`), `0x218`
+(`HandleApplicationQuit`).
+
+---
+
 ## 11. Cohérence documentaire
 
 ```powershell

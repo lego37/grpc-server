@@ -42,6 +42,7 @@ Tous dans `E:\Battle Aces (Beta)\work\serveur\analysis` sauf mention contraire.
 | `_il2cpp_type_refs.py` | trouver qui référence un `TypeInfo` | `python -u _il2cpp_type_refs.py --all FundSystem` |
 | `_audit_roadmap_types.py` | vérifier qu'un lot couvre bien les types | `python -u _audit_roadmap_types.py Uncapped.Systems` |
 | `_audit_doc_coverage.py` | mesurer la couverture documentaire | `python -u _audit_doc_coverage.py` |
+| `ba_vtable.js` | prouver le slot vtable `+0x228` à l'exécution | `node analysis/frida_run.mjs analysis/ba_vtable.js frontemu/frida_vtable3.log` |
 
 ### 2.1 `_sys_extract.py`
 
@@ -56,6 +57,19 @@ Le squelette suffit dans la majorité des cas : il donne la séquence
 `TypeInfo` / appels (`;= TypeInfo:...`, `;= Void Method(...)`) qui décrit le
 flux. Le `.dis.txt` sert quand un test de branche ou un offset de champ est
 nécessaire.
+
+### 2.1.1 Preuve runtime d'un slot vtable
+
+`ba_vtable.js` résout `il2cpp_class_from_name` (export de `GameAssembly.dll`),
+puis cherche dans le bloc `Il2CppClass` l'offset où se trouve le pointeur de
+code de `ProcessUpdate`. Journal versionné :
+`serveur/frontemu/frida_vtable3.log` (force-add, les `*.log` sont ignorés par
+défaut). Sortie attendue :
+
+```text
+{"cls":"FrontServerIntegration","rva":"3e38240","offsets":["0x228"],"slot228":"3e38240"}
+{"cls":"GameServerIntegration","rva":"3e4e020","offsets":["0x228"],"slot228":"3e4e020"}
+```
 
 ### 2.2 Sortie du désassembleur
 

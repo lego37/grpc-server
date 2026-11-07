@@ -535,6 +535,30 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   squelette annoté) ; preuves dans `serveur/analysis/_extract/`.
 - Vérification : **2 293 liens, 0 cassé** ; 242 fichiers, 0 fence impaire.
 
+## 2026-11-07 — LOT-01 : preuve de tous les points inférés (session 18b)
+- **Slot vtable** : `ba_vtable.js` (Frida) résout `il2cpp_class_from_name` et
+  lit le bloc `Il2CppClass` à l'exécution. Résultat : `ProcessUpdate` est à
+  **`klass+0x228`** pour `FrontServerIntegration` (`base+0x3E38240`) et
+  `GameServerIntegration` (`base+0x3E4E020`). Journal :
+  `serveur/frontemu/frida_vtable3.log`. Les candidats concurrents sont à
+  `0x1E8`/`0x238`/`0x218`.
+- **Ratio des gisements** : `FundSystem` lit `__offset(0xC)` (champ 4,
+  `MaxWorkersTotalMiningTimeLeft`) puis `__offset(0xA)` (champ 3,
+  `MaxWorkersTotalMiningTime`) et divise → `left/total` ; `Ore.SetRemainingResources`
+  teste `> 0` (`comiss`/`seta`) → fraction restante.
+- **`ExpansionBuiltSignal`** : émis quand `ResourceBuildingData.ActiveWorkerCount != 0`
+  (champ 0, `__offset(4)`, `GetUint` + `test`).
+- **`StreakData`** : `DoStreak` (`0x183BE41C0`) incrémente si
+  `_lastTrigger + cooldown > now`, sinon remet à 1 ; `_lastTrigger = Time.time`.
+- **`PriorityQueue<,>`** : 4-aire, aucun champ d'ordre d'insertion → priorité
+  égale non garantie (FIFO exclu par construction).
+- **`ProfilingSystem` / `DebugDrawSystem`** : aucun site de construction
+  (`_il2cpp_type_refs.py --all`).
+- Résultat : **plus aucune affirmation marquée « inférée »** dans
+  `Documentation/systems/` (hors définitions du glossaire).
+- Vérification : 2 269 liens, 0 cassé ; 242 fichiers, 0 fence impaire ;
+  `_audit_roadmap_types` → 105 types, 0 absent.
+
 ---
 
 ## Prochaine session - checklist
