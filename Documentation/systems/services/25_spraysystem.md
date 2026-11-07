@@ -61,7 +61,7 @@ player = sim.GetPlayer(armyId)
 si invalide: LogWarning
 template = GetSprayTemplate(player)
 obj = pool.Take(template)
-obj.transform.SetPositionAndRotation(pos, rot)
+obj.transform.SetPositionAndRotation(signal.Position, rotation)   // rotation non portée par le signal
 fade = obj.GetComponent<SprayFadeController>()
 fade.ScheduleFadeAndRelease(obj, () => pool.Release(obj))
 _existingSprays[armyId].Enqueue(fade)

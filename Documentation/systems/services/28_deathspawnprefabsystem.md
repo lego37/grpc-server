@@ -139,7 +139,9 @@ Libère tous les `_pendingRelease`, vide `_pendingSpawns` et `_turretMaps`.
 
 ```csharp
 signalRouter.PostSignal(new SpawnPrefabSignal {
-    Prefab = deathPrefab, Owner = unit, /* ... */
+    EventConfig = deathSpawnPrefabEventConfig,   // DeathSpawnPrefabEventConfig
+    EventOwner  = unit,
+    Velocity    = new Vector3(0, 2, 0),
 });
 ```
 

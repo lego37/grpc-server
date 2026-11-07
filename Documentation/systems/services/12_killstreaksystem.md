@@ -131,7 +131,7 @@ doivent être ré-enregistrés par `RegisterKillStreakSignal`).
 ## 7. Exemples techniques
 
 ```csharp
-signalRouter.PostSignal(new RegisterKillStreakSignal { UnitType = new IntKey<UnitType>(42) });
+signalRouter.PostSignal(new RegisterKillStreakSignal(new IntKey<UnitType>(42)));
 StreakData d = killStreak.GetKillStreakData(armyId, unitType);
 ```
 

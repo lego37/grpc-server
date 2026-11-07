@@ -129,7 +129,7 @@ système.
 
 | Sujet | Statut | Raison |
 |---|---|---|
-| contenu exact des `RenderData` envoyés à `ProgressBarCustomPass` | **prouvé partiellement** | la structure est connue (`ProgressBarCustomPass.RenderData`), les valeurs dépendent des buffers de frame |
+| valeurs des `RenderData` envoyés à `ProgressBarCustomPass` | **prouvé (structure) / runtime (valeurs)** | la structure est connue ; les champs viennent des buffers de frame |
 | deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228` ; signatures compatibles avec `GameServerIntegration.ProcessUpdate()` / `FrontServerIntegration.ProcessUpdate()` ; traité dans `reseau_et_steam/` |
 | `MapSystem.TryGetMapBaseFund` : sémantique métier | **prouvé** pour l'appel, **inféré** pour l'unité (or/minute) | dépend de `MapBaseFund` (flatbuffer) |
 | comportement de `ProfilingSystem` (non enregistré) | **prouvé** pour ses méthodes, **inféré** pour son déclencheur | aucun `TypeInfo` dans `InitSystems` ; probablement instancié par l'outillage |

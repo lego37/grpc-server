@@ -155,9 +155,19 @@ Répartition réelle des pas (prouvée par les branches de `0x183C56300`) :
 
 | Pas | Travail |
 |---:|---|
-| 0 | démarre l'interpolation (temps de présentation, `StartInterpolatedFrameJobs`) |
+| 0 | calcule `t`, démarre l'interpolation (`StartInterpolatedFrameJobs`) |
 | 1 | rien (retour immédiat) |
 | 2 (= `lastStep`) | `EnsureJobsComplete()` puis finalisation de `_interpolatedPositions` |
+
+Formule de `t` (prouvée, `0x183C56419` → `0x183C56507`) :
+
+```csharp
+float step = simulation.GetScaledSimTimeStepSeconds();     // 0x183E4FAA0
+float t;
+if (step == 0f) t = 0f;
+else t = (presentationTime.Now - _interpolationStartTime) / step;
+t = Mathf.Clamp(t, 0f, 1f);                                // constante 1.0 (0x1864E44C8)
+```
 
 ### 3.4 `UnitManager_UnitsInitialized` / `UnitsReleased`
 
@@ -245,7 +255,7 @@ entre les frames au lieu de sauter.
 **Reproduire** :
 
 1. par frame de simulation : copier `from` (frame N-1) et `to` (frame N) ;
-2. calculer `t = (Now - frameTime) / simStep` ;
+2. calculer `t = clamp((Now - frameStart) / simStep, 0, 1)` ;
 3. `lerp` positions / `slerp` rotations dans des jobs ;
 4. écrire dans les transforms via `IJobParallelForTransform` ;
 5. pour les tourelles, extraire l'angle cible, interpoler, écrire la rotation
@@ -261,6 +271,6 @@ entre les frames au lieu de sauter.
 | `TransformAccessArray` + `Allocate` | prouvé | `0x1850A7C00` |
 | `EnsureJobsComplete` avant modification | prouvé | `UnitsReleased`, `Reset`, `Dispose` |
 | `MaxSteps == 2` | prouvé | `mov eax, 2 ; ret` (`0x1806F7C10`) |
-| formule exacte de `t` | prouvé partiellement | `GetScaledSimTimeStepSeconds` + `PercentageOfTimeBetweenFrames` |
+| formule de `t` | prouvé | `(Now - start) / simStep`, clamp `[0,1]` (`0x183C56419`→`0x183C56507`) |
 
 **État** : complet.

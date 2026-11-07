@@ -77,7 +77,7 @@ explicites de cette documentation.
 | ordre des lumières à priorité égale | **inféré** | `PriorityQueue` instable |
 | formule de vie | **prouvé** | `percent = current / max` (`divss`) |
 | déclencheur de `ProfilingSystem` | **inféré** | non enregistré |
-| payload exact de certains signaux | **partiel** | documenté au LOT-03 |
+| payload des signaux consommés | **résolu** | table [`03_dependances_et_services.md`](03_dependances_et_services.md) §2.1 |
 
 Ces limites portent sur des **valeurs d'exécution**, pas sur le contrat ni sur
 l'ordre ; elles n'empêchent pas de reproduire la pile.

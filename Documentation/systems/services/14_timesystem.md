@@ -87,7 +87,7 @@ SetTimeScale(scale):
 ### 3.4 `OnGameSpeedChanged` — `0x183C518A0`
 
 ```text
-OnGameSpeedChanged(signal) => SetTimeScale(signal.TimeScale)   // jmp direct
+OnGameSpeedChanged(signal) => SetTimeScale(signal.GameSpeed)   // jmp direct
 ```
 
 **Preuve** : `jmp 0x183C514A0`.
@@ -134,7 +134,7 @@ présentateurs restants (preuve : boucle `ITimePresenter` + `Clear`).
 
 ```csharp
 signalRouter.PostSignal(new AddTimePresenterSignal { TimePresenter = myTween });
-signalRouter.PostSignal(new GameSpeedChangedSignal { TimeScale = 0.5f });
+signalRouter.PostSignal(new GameSpeedChangedSignal(0.5f));   // champ `GameSpeed`
 ```
 
 ---

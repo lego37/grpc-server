@@ -71,6 +71,38 @@ par `ISystemAccessor.GetSystem<T>()`.
 
 ---
 
+## 2.1 Signaux consommés (payload exact)
+
+| Signal | Champs | Système consommateur |
+|---|---|---|
+| `AddTimePresenterSignal` | `ITimePresenter TimePresenter` | `TimeSystem` |
+| `RemoveTimePresenterSignal` | `ITimePresenter TimePresenter` | `TimeSystem` |
+| `GameSpeedChangedSignal` | `float GameSpeed` | `TimeSystem`, `MapSystem` |
+| `LocalArmyChangedSignal` | `uint ArmyId`, `uint AllianceId`, `bool PerspectiveChanged`, `Perspective Perspective` | `MapSystem`, `FundSystem`, `SpawnWorkerSystem`, `TimeSystem` |
+| `CosmeticArmyColorsLoadedSignal` | `uint ArmyId`, `CosmeticArmyColors ArmyColors` | `MapSystem` |
+| `ExpansionBuiltSignal` | `uint EntityId` | `MapSystem`, objectifs |
+| `CapacityInitializedSignal` | `CapacityComponent CapacityComponent` | `CapacitySystem` |
+| `CapacityReleaseSignal` | `CapacityComponent CapacityComponent` | `CapacitySystem` |
+| `HealthComponentInitializedSignal` | `uint EntityId`, `HealthComponent HealthComponent` | `HealthSystem` |
+| `HealthPresenterInitializedSignal` | `uint EntityId`, `HealthPresentationLabelCondition[] Timeline`, `IntKey<PresentationLabel> ImmunityLabel`, `IntKey<PresentationLabel> HitLabel` | `HealthSystem` |
+| `PerspectiveArmyColorsChangedSignal` | (vide) | `HealthSystem` |
+| `RegisterKillStreakSignal` | `IntKey<UnitType> TargetUnitType` | `KillStreakSystem` |
+| `RegisterTimelineSignal` | `IEventOwner EventOwner` | `TimelineSystem` |
+| `LightRequestSignal` | `Light Light`, `float? Duration`, `uint EntityId`, `int Priority` | `LightLimiterSystem` |
+| `ValidatedLightSignal` | `Light Light`, `float? Duration`, `uint OwnerId` | `LightSystem` |
+| `RegisterEmoteSignal` / `UnregisterEmoteSignal` | `UIEmoteDisplay EmoteDisplay` | `EmoteSystem` |
+| `EmoteSignal` | `SimPlayer Player`, `uint Index` | `EmoteSystem` |
+| `SpraySignal` | `SimPlayer SprayPlayer`, `Vector3 Position` | `SpraySystem` |
+| `SpawnPrefabSignal` | `DeathSpawnPrefabEventConfig EventConfig`, `IEventOwner EventOwner`, `Vector3? Velocity` | `DeathSpawnPrefabSystem` |
+| `AddPresentationLabelSignal` | `uint EntityId`, `CachedLabel<PresentationLabelType> Label` | `PresentationLabelsSystem` |
+| `ToggleDynamicResolutionTuningSignal` | (vide) | `DynamicResolutionSystem` |
+| `DebugDrawPopupTextSignal` | `string Text`, `Vector3 StartPos` | `DebugDrawSystem` |
+
+**Preuves** : `DiffableCs/RGame/Uncapped/Signals/*.cs` (champs et offsets) +
+constructeurs des systèmes (abonnements).
+
+---
+
 ## 3. Ordre d'initialisation des dépendances
 
 ```text
