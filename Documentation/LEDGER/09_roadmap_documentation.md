@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-07 (commit
-`(à venir)`).
+`17b7486`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1135,7 +1135,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-05 objectifs | terminé | 2026-11-07 | 2026-11-07 | `7d59ff8` (119 types + 207 assets) |
 | LOT-06 animation | terminé | 2026-11-07 | 2026-11-07 | `fdd52e4` (51 types) |
-| LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (79 types) |
+| LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `17b7486` (79 types) |
 | LOT-08 entity config | à faire | — | — | — |
 | LOT-09 fog of war | à faire | — | — | — |
 | LOT-10 IA managée | à faire | — | — | — |
