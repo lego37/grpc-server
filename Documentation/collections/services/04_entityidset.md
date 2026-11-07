@@ -146,3 +146,59 @@ local identique version 2 ; comparer `GetVersionNum`.
 | collision de version | prouvé | `AbstractSparseSet.Add` `0x183781CE0` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class EntityIdSet : SparseSet
+{
+    public const int DefaultCapacity    = 2048;
+    public const int DefaultMaxEntityId = 2560;
+    public const uint EntityIdMask      = 0xFFFFF;      // 20 bits
+    private const uint EntityVersionMask = 0xFFF00000;  // 12 bits
+
+    public EntityIdSet() : this(DefaultCapacity, DefaultMaxEntityId) { }
+    public EntityIdSet(int capacity) : this(capacity, DefaultMaxEntityId) { }
+
+    public EntityIdSet(int capacity, int maxEntityId)
+        : base(maxEntityId, capacity, EntityIdMask) { }
+
+    public static uint CreateVersionedId(uint version, uint localId)
+        => (version << 20) | (localId & EntityIdMask);
+
+    public static uint GetMaskedId(uint entityId)   => entityId & EntityIdMask;
+    public static uint GetVersionNum(uint entityId) => entityId >> 20;
+}
+```
+
+### 10.1 `EntityIdSetDebugView`
+
+```csharp
+internal sealed class EntityIdSetDebugView
+{
+    private readonly IReadOnlySparseSet _sparseSet;
+    public EntityIdSetDebugView(SparseSet sparseSet) => _sparseSet = sparseSet;
+
+    public uint[] Simple_View => _sparseSet.Values.ToArray();
+
+    public string[] Detail_View
+    {
+        get
+        {
+            var result = new string[_sparseSet.Count];
+            for (int i = 0; i < result.Length; i++)
+            {
+                uint id = _sparseSet.Values[i];
+                result[i] = $"entity {EntityIdSet.GetMaskedId(id)} | ver.{EntityIdSet.GetVersionNum(id)}";
+            }
+            return result;
+        }
+    }
+}
+```
+
+Preuves : `CreateVersionedId` `0x1837863E0`, `GetMaskedId` `0x1832B8EF0`,
+`GetVersionNum` `0x1832B8EE0`, ctor masque `0x183786420` ; `Detail_View`
+`0x1837855B0` (chaînes `"entity "`, `" | ver."`).

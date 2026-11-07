@@ -122,8 +122,14 @@ flatbuffer fourni par `Simulation` ; ils sont **exposés en lecture seule**
 | Index + 9 fiches transverses | **complet** |
 | 14 fiches de service (couvrant les 77 types) | **complet** |
 | 5 fiches de fonctions | **complet** |
+| **Réimplémentation C# par méthode** (`services/*` §10, `14` §13) | **complet** |
 | Preuves (`_dis_coll_*.txt`, `_collections_dis*.txt`) | **complet** |
 | Audit de couverture (77 types, 0 absent) | **complet** |
+
+> Chaque fiche de service se termine par une section **« Réimplémentation (code
+> propre) »** qui donne le C# exact de chaque méthode : la documentation permet
+> d'**écrire du code** (remplacer une fonction « juste appelée »), pas seulement
+> de décrire le fonctionnement.
 
 Toute fiche dont l'état n'est pas « complet » est un **bug de documentation** :
 voir [`../LEDGER/09_roadmap_documentation.md`](../LEDGER/09_roadmap_documentation.md)

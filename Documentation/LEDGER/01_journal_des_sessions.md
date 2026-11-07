@@ -606,6 +606,49 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-02 : réimplémentation par méthode (session 19b)
+- Seconde passe : **chaque** fiche de service se termine par une section
+  **« Réimplémentation (code propre) »** (C# exact de chaque méthode), pour
+  répondre à « je ne peux pas écrire de code sur une fonction qui est juste
+  appelée ».
+- Nouvelles preuves de comportement (désassemblage `GameAssembly.dll`) :
+  - **opérations d'ensembles** `AbstractSparseSet` : `UnionWith`
+    `0x183782FA0`, `ExceptWith` `0x183782C10`, `IntersectWith` `0x183783420`
+    (boucle dense décroissante + `Remove`), `SymmetricExceptWith`
+    `0x183783EA0`, `ContainsAllElements` `0x183784890`, `Overlaps`
+    `0x183783C40`, `IsSubsetOfOtherSet` `0x1837844C0`,
+    `SetEquals` `0x183783DA0`/`0x183783DE0`,
+    `CheckUniqueAndMissingElements` `0x1837849F0`/`0x183784D60` ;
+  - **`BitHelper`** : `ToIntArrayLength` `0x1837852C0` (`ceil(n/32)`),
+    `MarkBit` `0x1837851F0`, `IsMarked` `0x183785250` ;
+  - **`UnitSet`** : opérations `Unit`/`uint` (`0x183C6C7E0`, `0x183C6CB10`,
+    `0x183C6CCE0`, `0x183C6D3C0`…`0x183C6DA50`) ;
+  - **`UnitSelectionSet`** : `MarkCountAsDirty` `0x183C63DE0`
+    (`_lastFrameCountRecalculated = -1`), `HasType` `0x183C63C80`,
+    `HasPosition` `0x183C63D30`, `BuildLocalSpatialClusterBuff` `0x183C63E90`,
+    `ValidateClusterSubsets` `0x183C641D0`, `ToString` `0x183C65F40`
+    (format exact + `"None"`), `GetUnitsWithAbility` `0x183C65880`,
+    `GetUnitTypes` `0x1836340D0`, opérations d'ensembles `0x183C66EC0`… ;
+  - **`ComponentLookup`** : ctor `0x183788960` (`new EntityIdSet[maxValue+1]`
+    puis `Rebuild`) ;
+  - **`EntityComponentBuffers`** : tous les getters (`0x183C6E950`…`0x183C6F1E0`),
+    replis `0x1F` (ArmyId), `(EntityState)uint.MaxValue` (State/PrevState),
+    `Vector3.zero`/`Quaternion.identity`, comparaison `State == 0x0E`
+    (FrameStart) ;
+  - **`SimFrameComponentBuffersExtensions`** : `GetHeadQuartersId`
+    `0x183C6F290`, `TryGetArmyTechInfo` `0x183C6F480`, `TryGetAbilityCharge`
+    `0x183C6F5A0`, `TryGetEntityStatus` `0x183C6F800`,
+    `HaveLabelsChangedThisSimFrame` `0x183C6F9D0` ;
+  - **`Update*Buffer`** représentatifs : `UpdateTypeBuffer` `0x18378CE20`,
+    `UpdateArmyBuffer` `0x18378D030`, `UpdatePositionBuffer` `0x18378DA40`,
+    `UpdateHealthBuffers` `0x18378D560` (schéma miroir `__offset(6)`/`GetUint`).
+- Fiches enrichies : `services/01`…`services/14` (§10 ; `14` §13) et
+  `fonctions/README.md` (table de renvoi vers le code).
+- Vérification : liens 0 cassé ; 31 fichiers `collections/`, 0 fence impaire ;
+  `_audit_roadmap_types.py` → 77 types, 0 absent.
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

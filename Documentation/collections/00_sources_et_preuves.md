@@ -20,7 +20,7 @@ désassemblage ou reformulés en faits observés.
 | S2 | Binaire natif | `GameAssembly.dll` build `37822` | corps réels | pas de noms sans index |
 | S3 | Index de noms | `serveur/analysis/names_index.tsv` | `RVA \t nom \t signature` | alias de code fusionné ; backtick encodé `\u0060` |
 | S4 | Métadonnées IL2CPP | `serveur/analysis/Il2CppInspector_output/il2cpp.json` | résolution `TypeInfo`/chaînes | — |
-| S5 | Désassemblages produits | `serveur/analysis/_dis_coll_core.txt`, `_dis_coll_fill.txt`, `_dis_coll_ctor.txt`, `_dis_coll_cab2.txt`, `_dis_coll_misc3.txt` | preuves horodatées | artefacts générés (UTF-16) ; conversions `*.u8.txt` |
+| S5 | Désassemblages produits | `serveur/analysis/_dis_coll_core.txt`, `_dis_coll_fill.txt`, `_dis_coll_ctor.txt`, `_dis_coll_cab2.txt`, `_dis_coll_misc3.txt`, `_dis_coll_nsds.txt`, `_dis_coll_ops.u8.txt`, `_dis_coll_ops2.u8.txt`, `_dis_coll_batchA.u8.txt`, `_dis_coll_update.u8.txt`, `_coll_ctor.u8.txt` | preuves horodatées | artefacts générés (UTF-16) ; conversions `*.u8.txt` |
 | S6 | Désassemblages bruts LOT-02 | `%TEMP%/opencode/_collections_dis.txt`, `_collections_dis2.txt` | 140 + 16 méthodes | `_collections_dis3.txt` **vide** (noms génériques non indexés) |
 | S7 | Dumps résumés | `%TEMP%/opencode/_collections_methods.txt`, `_collections_methods2.txt` | calls/types/consts/strs par méthode | — |
 

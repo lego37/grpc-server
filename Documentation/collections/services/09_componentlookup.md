@@ -160,3 +160,70 @@ dont la valeur vaut `v`.
 | `GetEntitySetByValue` = `?? Empty` | prouvé | `0x183788C50` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public sealed class ComponentLookup
+{
+    private readonly EntityIdSet[] _entitiesByValue;
+    private readonly IReadOnlyComponentBuffer<uint> _componentBuffer;
+
+    public ComponentLookup(IReadOnlyComponentBuffer<uint> componentBuffer, uint maxValue)
+    {
+        _entitiesByValue = new EntityIdSet[maxValue + 1];
+        _componentBuffer = componentBuffer;
+        Rebuild();
+    }
+
+    public void Rebuild()
+    {
+        // 1) vider les ensembles existants (version++ invalide les énumérateurs)
+        foreach (EntityIdSet set in _entitiesByValue)
+        {
+            if (set == null) continue;
+            set._version++;
+            set.Count = 0;
+        }
+
+        // 2) réindexer : pour chaque paire (entityId, value), ajouter entityId
+        //    dans l'ensemble de `value`
+        foreach (var (entityId, value) in _componentBuffer)
+        {
+            EntityIdSet set = _entitiesByValue[value];
+            if (set == null)
+            {
+                set = new EntityIdSet(2048, 2560);   // mask 0xFFFFF
+                _entitiesByValue[value] = set;
+            }
+            set.AddUnchecked(entityId);
+        }
+    }
+
+    private EntityIdSet GetOrCreateEntitySet(uint value)
+    {
+        EntityIdSet set = _entitiesByValue[value];
+        if (set == null)
+            _entitiesByValue[value] = set = new EntityIdSet(2048, 2560);
+        return set;
+    }
+
+    public ReadOnlySpan<uint> GetEntitiesByValue(uint value)
+    {
+        EntityIdSet set = _entitiesByValue[value];
+        return set == null ? ReadOnlySpan<uint>.Empty : set.Values;
+    }
+
+    public IReadOnlySet<uint> GetEntitySetByValue(uint value)
+        => (IReadOnlySet<uint>)_entitiesByValue[value] ?? SparseSet.Empty;
+}
+```
+
+**Preuves** : ctor `0x183788960` (`new EntityIdSet[maxValue+1]`, `_componentBuffer`
+à `+0x18`, puis `jmp Rebuild`), `Rebuild` `0x183788CD0` (boucle de nettoyage
+`_version++`/`Count=0`, puis itération `_componentBuffer` avec
+`EntityIdSet(2048,2560,0xFFFFF)` et `AddUnchecked`), `GetOrCreateEntitySet`
+`0x183788A80`, `GetEntitiesByValue` `0x183788BB0`, `GetEntitySetByValue`
+`0x183788C50`.

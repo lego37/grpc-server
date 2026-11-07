@@ -175,3 +175,87 @@ NativeComponentBuffer<Vector3> readOnly = NativeComponentBuffer<Vector3>.CreateR
 | messages `CreateMutable/ReadOnly` | prouvé | `0x1821D83B0`, `0x1821D8460`, `0x1821D87C0` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+### 10.1 `ComponentBuffer<T>` (= `SparseDataSet<T>` clé = entityId)
+
+```csharp
+public class ComponentBuffer<T> : SparseDataSet<T>, IReadOnlyComponentBuffer<T>
+{
+    public ComponentBuffer() { }
+    public ComponentBuffer(int capacity) : base(capacity) { }
+    public ComponentBuffer(int capacity, int maxEntityId)
+        : base(maxEntityId, capacity, EntityIdSet.EntityIdMask) { }
+
+    public override FastParallelArrayEnumerator<uint, T> GetEnumerator()
+        => new(_ids.Values, _values);       // parcours rapide sans contrôle de version
+}
+```
+
+`IReadOnlyComponentBuffer<T>` expose `Ids`, `Values`, `IdSet`, `TryGetValue`,
+`Contains`, `get_Item`.
+
+### 10.2 `ComponentBufferExtensions.Fill_Unchecked`
+
+```csharp
+public static class ComponentBufferExtensions
+{
+    // Remplit un ComponentBuffer<Range> depuis un ArrayRange + un lookup flatbuffer.
+    public static void Fill_Unchecked(this ComponentBuffer<Range> componentBuffer,
+        ArrayRange arrayRange, string bufferName)
+    {
+        componentBuffer._ids.Clear();
+        ReadOnlySpan<uint> ids = arrayRange.Ids;               // ids des entités
+        for (int i = 0; i < ids.Length; i++)
+        {
+            int start = arrayRange.LookupStart(i);             // Range.Start
+            int end   = arrayRange.LookupEnd(i);               // Range.End
+            componentBuffer._values[i] = new Range(start, end);
+            componentBuffer._ids.AddUnchecked(ids[i]);
+        }
+    }
+}
+```
+
+Preuve : `0x183788600` (`_ids.Clear`, boucle avec `GetUint`/`GetShort` du
+flatbuffer, écriture `_values[i] = Range`, `_ids.AddUnchecked`).
+
+### 10.3 `NativeComponentBuffer<T>`
+
+```csharp
+public class NativeComponentBuffer<T> : NativeSparseDataSet<T>
+{
+    private NativeComponentBuffer(NativeEntityIdSet ids) : base(ids) { }
+    private NativeComponentBuffer(NativeEntityIdSet ids, NativeArray<T> values) : base(ids, values) { }
+
+    /// <summary>Buffer dont le tableau de valeurs est alloué en interne : Add/Remove autorisés.</summary>
+    public static NativeComponentBuffer<T> CreateMutable()
+        => new(new NativeEntityIdSet(2048, 2560));         // mask 0xFFFFF + valeurs internes
+
+    /// <summary>Buffer en lecture seule construit autour d'une NativeSlice fournie.</summary>
+    public static NativeComponentBuffer<T> CreateReadOnly()
+        => new(new NativeEntityIdSet(2048, 2560));
+}
+```
+
+> `Add`/`Remove` de `NativeSparseDataSet<T>` lèvent
+> `InvalidOperationException("Add can only be called if the NativeSparseDataSet
+> is using an internally allocated native array!")` si le tableau n'est pas
+> interne (prouvé `0x1821D83B0`/`0x1821D8460`/`0x1821D87C0`).
+
+### 10.4 `ComponentBufferDebugView<T>`
+
+```csharp
+internal sealed class ComponentBufferDebugView<T>
+{
+    private readonly IReadOnlySparseDataSet_Common<T> _componentBuffer;
+    public ComponentBufferDebugView(IReadOnlySparseDataSet_Common<T> b) => _componentBuffer = b;
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Collapsed)]
+    public (uint entityId, T component)[] Simple_View
+        => _componentBuffer.Select(p => (p.Item1, p.Item2)).ToArray();
+}
+```

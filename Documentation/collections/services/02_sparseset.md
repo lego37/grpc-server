@@ -196,3 +196,87 @@ delà du bit 1 (ex. `4` et `8`) → deuxième ajout lève
 | `SparseSetCollisionException` (champs) | prouvé | dump managé + `0x183781A70` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class SparseSet : AbstractSparseSet
+{
+    private static readonly SparseSet s_empty = new SparseSet(0, 0, uint.MaxValue);
+    public static SparseSet Empty => s_empty;
+
+    private uint[] _dense;    // +0x28
+    private int[]  _sparse;   // +0x30
+
+    public SparseSet(int maxValue) : this(maxValue, maxValue + 1, uint.MaxValue) { }
+
+    public SparseSet(int maxValue, int capacity, uint valueMask = uint.MaxValue)
+        : base(maxValue, capacity, valueMask)
+    {
+        _dense  = new uint[capacity];
+        _sparse = new int[maxValue + 1];       // -1 = libre
+    }
+
+    protected override LookupResult Lookup(uint item, out int index)
+    {
+        index = -1;
+        int sparseIndex = (int)(item & ValueMask);
+        if (sparseIndex >= _sparse.Length) return LookupResult.OutOfRange;
+        int denseIndex = _sparse[sparseIndex];
+        index = denseIndex;
+        if (denseIndex < 0 || denseIndex >= Count) return LookupResult.NotFound;
+        return _dense[denseIndex] == item ? LookupResult.Found : LookupResult.Collision;
+    }
+
+    protected override void AddUnchecked(uint item)
+    {
+        _dense[Count] = item;
+        _sparse[(int)(item & ValueMask)] = Count;
+        Count++; _version++;
+    }
+
+    protected override void RemoveUnchecked(uint item, int index)
+    {
+        Count--;
+        uint last = _dense[Count];
+        _dense[index] = last;
+        _sparse[(int)(last & ValueMask)] = index;
+        _version++;
+    }
+
+    protected override void Fill_Unchecked(ReadOnlySpan<uint> distinctItems)
+    {
+        _version++;
+        Count = 0;
+        for (int i = 0; i < distinctItems.Length; i++)
+            _sparse[(int)(distinctItems[i] & ValueMask)] = i;
+        Count = distinctItems.Length;
+    }
+
+    public override ReadOnlySpan<uint> Values => _dense.AsSpan(0, Count);
+    public override uint this[int index] => _dense[index];
+
+    public static IReadOnlySparseSet EncapsulateImmutable(ReadOnlySpan<uint> distinctItems,
+                                                          uint valueMask = uint.MaxValue)
+        => EncapsulateImmutable(distinctItems.ToArray(), valueMask);
+
+    public static IReadOnlySparseSet EncapsulateImmutable(IEnumerable<uint> distinctItems,
+                                                          uint valueMask = uint.MaxValue)
+    {
+        uint[] items = distinctItems.ToArray();
+        int max = 0;
+        foreach (uint v in items) { if (v > max) max = (int)v; }
+        var set = new SparseSet(max, items.Length, valueMask);
+        set.Fill(items);
+        return set;
+    }
+}
+```
+
+Preuves : `_dense@0x28`/`_sparse@0x30` ctor `0x183787BB0` ; `Lookup`
+`0x1837884C0` ; `AddUnchecked` `0x1837882C0` ; `RemoveUnchecked` `0x183788320` ;
+`Fill_Unchecked` `0x183788390` ; `EncapsulateImmutable` `0x183787DA0`/
+`0x183788010` (alloue `int[maxValue].Length` + `SparseSet`, `Add` ; message
+`"SparseSet: value ({0}) being encapsulated is too big!"`).

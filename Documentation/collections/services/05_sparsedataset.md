@@ -156,3 +156,110 @@ par `SimFrameComponentBuffers.ArmyResourcesBuffer`) a la même disposition.
 
 **État** : complet (structure) ; corps génériques non indexés (voir
 [`../05_contraintes.md`](../05_contraintes.md) §2).
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class SparseDataSet<T> : IReadOnlySparseDataSet<T>, ISparseDataSet_Common<T>
+{
+    protected T[] _values;     // +0x10
+    protected SparseSet _ids;  // +0x18
+    private int _version;      // +0x20
+
+    public SparseDataSet(int maxValue)
+        : this(new SparseSet(maxValue)) { }
+
+    public SparseDataSet(int maxValue, int capacity)
+        : this(new SparseSet(maxValue, capacity)) { }
+
+    public SparseDataSet(SparseSet idSet)
+    {
+        _ids = idSet;
+        _values = new T[idSet.MaxValue + 1];
+    }
+
+    public int Count => _ids.Count;
+    public IReadOnlySparseSet IdSet => _ids;
+    public ReadOnlySpan<uint> Ids => _ids.Values;
+    public ReadOnlySpan<T> Values => _values.AsSpan(0, _ids.Count);
+
+    public T this[in uint id]
+    {
+        get => _values[_ids.GetIndex(id)];         // lève si absent
+        set { Add(id, value); }
+    }
+
+    public bool Contains(uint id) => _ids.Contains(id);
+
+    public void Add(uint id, T value)
+    {
+        if (_ids.Add(id, out int index))
+        {
+            _values[index] = value;
+            _version++;
+        }
+        else
+        {
+            _values[_ids.GetIndex(id)] = value;     // remplace
+            _version++;
+        }
+    }
+
+    internal void AddUnchecked(uint id, T value)
+    {
+        _ids.AddUnchecked(id);
+        _values[_ids.GetIndex(id)] = value;
+    }
+
+    public bool Remove(uint id)
+    {
+        if (!_ids.Remove(id, out int index)) return false;
+        _values[index] = _values[_ids.Count];       // swap-remove
+        _values[_ids.Count] = default;
+        _version++;
+        return true;
+    }
+
+    public bool TryGetValue(uint id, out T value)
+    {
+        if (_ids.Lookup(id, out int index) == LookupResult.Found) { value = _values[index]; return true; }
+        value = default; return false;
+    }
+
+    public void Clear()
+    {
+        Array.Clear(_values, 0, _values.Length);
+        _ids.Clear();
+        _version++;
+    }
+
+    public void CopyTo(T[] array) => Values.CopyTo(array);
+
+    internal void Fill_Unchecked(ReadOnlySpan<uint> ids, ReadOnlySpan<T> values)
+    {
+        _ids.Fill_Unchecked(ids);
+        values.CopyTo(_values.AsSpan());
+        _version++;
+    }
+
+    public SlowEnumerator<T> GetEnumerator() => new(this);
+}
+```
+
+### 10.1 `SparseDataSetDebugView<T>`
+
+```csharp
+internal sealed class SparseDataSetDebugView<T>
+{
+    private readonly IReadOnlySparseDataSet<T> _dataset;
+    public SparseDataSetDebugView(IReadOnlySparseDataSet<T> dataSet) => _dataset = dataSet;
+
+    public (uint id, T value)[] Simple_View
+        => _dataset.Select(p => (p.Item1, p.Item2)).ToArray();
+}
+```
+
+Preuves : `_values@0x10`/`_ids@0x18` (`0x183788600`), ctors
+`SparseDataSet<T>(SparseSet)` et `(int,int)`, `Fill_Unchecked` (ids+values).

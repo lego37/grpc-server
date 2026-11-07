@@ -183,3 +183,125 @@ finally
 | `NativeSliceExtensions` | prouvé | dump managé |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class NativeSparseSet : AbstractSparseSet, IDisposable
+{
+    private NativeArray<uint> _dense;    // +0x28 (buffer +0x28, length +0x30)
+    private NativeArray<int>  _sparse;   // +0x38 (buffer +0x38, length +0x40)
+
+    public NativeSparseSet(int maxValue) : this(maxValue, maxValue + 1, uint.MaxValue) { }
+
+    public NativeSparseSet(int maxValue, int capacity, uint valueMask = uint.MaxValue)
+        : base(maxValue, capacity, valueMask)
+    {
+        _dense  = new NativeArray<uint>(capacity, Allocator.Persistent);
+        _sparse = new NativeArray<int>(maxValue + 1, Allocator.Persistent);
+        for (int i = 0; i < _sparse.Length; i++) _sparse[i] = -1;
+    }
+
+    public NativeSlice<uint> ValuesAsSlice => new NativeSlice<uint>(_dense, 0, Count);
+    public override ReadOnlySpan<uint> Values => _dense.AsSpan(0, Count);
+
+    protected override LookupResult Lookup(uint item, out int index)
+    {
+        index = -1;
+        int sparseIndex = (int)(item & ValueMask);
+        if (sparseIndex >= _sparse.Length) return LookupResult.OutOfRange;
+        int denseIndex = _sparse[sparseIndex];
+        index = denseIndex;
+        if (denseIndex < 0 || denseIndex >= Count) return LookupResult.NotFound;
+        return _dense[denseIndex] == item ? LookupResult.Found : LookupResult.Collision;
+    }
+
+    protected override void AddUnchecked(uint item)
+    {
+        _dense[Count] = item;
+        _sparse[(int)(item & ValueMask)] = Count;
+        Count++; _version++;
+    }
+
+    protected override void RemoveUnchecked(uint item, int index)
+    {
+        Count--;
+        uint last = _dense[Count];
+        _dense[index] = last;
+        _sparse[(int)(last & ValueMask)] = index;
+        _version++;
+    }
+
+    protected override void Fill_Unchecked(ReadOnlySpan<uint> distinctItems)
+    {
+        _version++;
+        Count = 0;
+        distinctItems.CopyTo(_dense.AsSpan());
+        for (int i = 0; i < distinctItems.Length; i++)
+            _sparse[(int)(distinctItems[i] & ValueMask)] = i;
+        Count = distinctItems.Length;
+    }
+
+    public void Dispose()
+    {
+        if (_dense.IsCreated)  _dense.Dispose();
+        if (_sparse.IsCreated) _sparse.Dispose();
+    }
+}
+```
+
+### 10.1 `NativeEntityIdSet`
+
+```csharp
+public class NativeEntityIdSet : NativeSparseSet
+{
+    public NativeEntityIdSet() : this(2048, 2560) { }
+    public NativeEntityIdSet(int capacity) : this(capacity, 2560) { }
+    public NativeEntityIdSet(int capacity, int maxEntityId)
+        : base(maxEntityId, capacity, EntityIdSet.EntityIdMask) { }
+}
+```
+
+### 10.2 `NativeSliceExtensions`
+
+```csharp
+public static class NativeSliceExtensions
+{
+    public static void CopyFrom<T>(this NativeSlice<T> dst, NativeArray<T> src, int length)
+        => NativeSlice<T>.Copy(src, 0, dst, 0, length);
+
+    public static void CopyTo<T>(this NativeSlice<T> src, NativeArray<T> dst, int length)
+        => NativeSlice<T>.Copy(src, 0, dst, 0, length);
+}
+```
+
+### 10.3 `NativeSparseSetJobData<T>`
+
+```csharp
+public struct NativeSparseSetJobData<T> where T : struct
+{
+    [ReadOnly] internal ReadOnly<int>      _sparse;
+    [ReadOnly] internal NativeSlice<uint>  _dense;
+    [ReadOnly] internal uint               _valueMask;
+    [ReadOnly] internal NativeSlice<T>     _data;
+
+    public T this[int index] => _data[index];
+
+    public bool ResolveIndex(uint item, out int index)
+    {
+        index = -1;
+        int sparseIndex = (int)(item & _valueMask);
+        if (sparseIndex >= _sparse.Length) return false;
+        int denseIndex = _sparse[sparseIndex];
+        index = denseIndex;
+        if (denseIndex < 0 || denseIndex >= _dense.Length) return false;
+        return _dense[denseIndex] == item;
+    }
+}
+```
+
+Preuves : ctors `0x183787520`/`0x183787550`, `Lookup` `0x183787770`,
+`AddUnchecked` `0x183787710`, `RemoveUnchecked` `0x183787740`,
+`Fill_Unchecked` `0x1837877C0`, `Dispose` `0x1837876B0`.

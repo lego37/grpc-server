@@ -184,3 +184,197 @@ units.Remove(entityId);
 | `TryGet` sûr | prouvé | `0x183C6C380` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+### 10.1 `Add` / `Remove`
+
+```csharp
+public bool Add(Unit unit)
+{
+    bool added = _entityIds.Add(unit.EntityId, out int index);
+    _units[index] = unit;                 // écrit même si l'id existait déjà
+    if (added) _version++;
+    return added;
+}
+
+public bool Remove(uint entityId)
+{
+    if (_entityIds.Lookup(entityId, out int index) != LookupResult.Found) return false;
+
+    _entityIds.RemoveUnchecked(entityId, index);
+    // swap-remove dans _units
+    _units[index] = _units[_entityIds.Count];
+    Array.Clear(_units, _entityIds.Count, 1);
+    _version++;
+    return true;
+}
+
+public bool Remove(Unit unit) => Remove(unit.EntityId);
+```
+
+### 10.2 `TryGet` / `Contains` / `get_Item` / `Clear`
+
+```csharp
+public bool TryGet(uint entityId, out Unit unit)
+{
+    if (_entityIds.Lookup(entityId, out int index) != LookupResult.Found)
+    { unit = null; return false; }
+    unit = _units[index];
+    return unit != null;
+}
+
+public bool Contains(uint entityId) => _entityIds.Contains(entityId);
+public bool Contains(Unit unit)     => Contains(unit.EntityId);
+
+public Unit this[in uint entityId]
+{
+    get
+    {
+        int index = _entityIds.GetIndex(entityId);   // lève KeyNotFoundException si absent
+        return _units[index];
+    }
+}
+
+public void Clear()
+{
+    Array.Clear(_units, 0, _units.Length);
+    _entityIds.Clear();
+    _version++;
+}
+```
+
+### 10.3 Vues
+
+```csharp
+public ReadOnlySpan<Unit>   AsSpan    => _units.AsSpan(0, _entityIds.Count);
+public ReadOnlySpan<uint>   EntityIds => _entityIds.Values;
+public IReadOnlySet<uint>   EntitySet => _entityIds;
+public int Count => _entityIds.Count;
+```
+
+### 10.4 Opérations d'ensembles (versions `uint`)
+
+Délèguent à `_entityIds` :
+
+```csharp
+public void UnionWith(IEnumerable<uint> other)       => _entityIds.UnionWith(other);
+public void IntersectWith(IEnumerable<uint> other)   => _entityIds.IntersectWith(other);
+public void ExceptWith(IEnumerable<uint> other)      => _entityIds.ExceptWith(other);
+public void SymmetricExceptWith(IEnumerable<uint> o) => _entityIds.SymmetricExceptWith(o);
+public bool IsSubsetOf(IEnumerable<uint> other)      => _entityIds.IsSubsetOf(other);
+public bool IsSupersetOf(IEnumerable<uint> other)    => _entityIds.IsSupersetOf(other);
+public bool Overlaps(IEnumerable<uint> other)        => _entityIds.Overlaps(other);
+public bool SetEquals(IEnumerable<uint> other)       => _entityIds.SetEquals(other);
+public void CopyTo(uint[] array, int arrayIndex)     => _entityIds.CopyTo(array, arrayIndex);
+```
+
+### 10.5 Opérations d'ensembles (versions `Unit`)
+
+Mappent `Unit → EntityId` ; les variantes `UnitSet` sont plus rapides que les
+`IEnumerable<Unit>`.
+
+```csharp
+public void UnionWith(UnitSet other)
+{
+    foreach (Unit u in other)
+    {
+        bool added = _entityIds.Add(u.EntityId, out int index);
+        _units[index] = u;
+        if (added) _version++;
+    }
+}
+
+public void ExceptWith(UnitSet other)
+{
+    foreach (Unit u in other) Remove(u.EntityId);
+}
+
+public void IntersectWith(IEnumerable<Unit> other)
+{
+    var keep = new HashSet<uint>();
+    foreach (Unit u in other) keep.Add(u.EntityId);
+    for (int i = _entityIds.Count - 1; i >= 0; i--)
+        if (!keep.Contains(_entityIds.Values[i]))
+            Remove(_entityIds.Values[i]);
+    // le binaire compacte ensuite _units (Array.Clear des slots libérés)
+}
+
+public void SymmetricExceptWith(IEnumerable<Unit> other)
+{
+    foreach (Unit u in other)
+        if (!Remove(u.EntityId)) Add(u);
+}
+
+public bool IsSubsetOf(UnitSet other)
+{
+    if (Count > other.Count) return false;
+    foreach (Unit u in this)
+        if (!other.Contains(u.EntityId)) return false;
+    return true;
+}
+
+public bool IsSupersetOf(UnitSet other) => other.IsSubsetOf(this);
+
+public bool Overlaps(UnitSet other)
+{
+    foreach (Unit u in this)
+        if (other.Contains(u.EntityId)) return true;
+    return false;
+}
+
+public bool SetEquals(UnitSet other)
+{
+    if (Count != other.Count) return false;
+    foreach (Unit u in this)
+        if (!other.Contains(u.EntityId)) return false;
+    return true;
+}
+```
+
+**Preuves** : `UnionWith(Unit)` `0x183C6C7E0`, `ExceptWith(Unit)` `0x183C6CB10`,
+`IntersectWith(Unit)` `0x183C6CCE0` (utilise `Array.Clear`), `SymmetricExceptWith`
+`0x183C6DC40`/`0x183C6DD80`, `IsSubsetOf` `0x183C6D3C0`/`0x183C6D3F0`,
+`IsSupersetOf` `0x183C6D5E0`/`0x183C6D610`, `Overlaps` `0x183C6D800`/`0x183C6D830`,
+`SetEquals` `0x183C6DA20`/`0x183C6DA50`. Les variantes `IEnumerable<Unit>` de
+ces opérations **sélectionnent `EntityId`** (`Select(u => u.EntityId)`, visible
+comme un appel de délégué `Func<Unit,uint>`) puis délèguent aux versions `uint`.
+
+### 10.6 `Enumerator`
+
+```csharp
+public struct Enumerator : IEnumerator<Unit>
+{
+    private readonly UnitSet _set;
+    private readonly int _version;
+    private int _index;
+    private Unit _current;
+
+    public bool MoveNext()
+    {
+        if (_version != _set._version) throw new InvalidOperationException(
+            "Collection was modified; enumeration operation may not execute");
+        if (++_index >= _set.Count) return false;
+        _current = _set.AsSpan[_index];
+        return true;
+    }
+
+    public Unit Current => _current;
+    public void Dispose() { }
+}
+```
+
+### 10.7 `UnitSetDebugView`
+
+```csharp
+internal sealed class UnitSetDebugView
+{
+    private readonly IReadOnlyUnitSet _unitset;
+    public UnitSetDebugView(IReadOnlyUnitSet unitset) => _unitset = unitset;
+
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
+    public Unit[] View => _unitset.AsSpan.ToArray();
+}
+```

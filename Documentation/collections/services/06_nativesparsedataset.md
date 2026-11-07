@@ -161,3 +161,107 @@ ids.Dispose();
 | `NativeSparseSetJobData<T>` | prouvé | dump managé |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class NativeSparseDataSet<T> : IReadOnlyNativeSparseDataSet<T>, ISparseDataSet_Common<T>, IDisposable
+{
+    protected NativeArray<T> _valuesArray;   // +0x10
+    private NativeSlice<T> _valuesSlice;      // +0x20
+    protected NativeSparseSet _ids;           // +0x30
+    private int _version;                     // +0x38
+
+    public NativeSparseDataSet(NativeSparseSet idSet)                                   // 0x1821D7F90
+        { _ids = idSet; }
+
+    public NativeSparseDataSet(NativeSparseSet idSet, NativeArray<T> values)            // 0x1821D8030
+        { _ids = idSet; _valuesArray = values; _valuesSlice = new NativeSlice<T>(values); }
+
+    public NativeSparseDataSet(NativeSparseSet idSet, NativeSlice<T> readOnlyValues)    // 0x1821D7FC0
+        { _ids = idSet; _valuesSlice = readOnlyValues; }
+
+    public int Count => _ids.Count;
+    public IReadOnlySparseSet IdSet => _ids;
+    public ReadOnlySpan<uint> Ids => _ids.Values;
+    public NativeSlice<T> Values => _valuesSlice;
+
+    public void Add(uint id, T value)
+    {
+        if (_valuesArray.Length == 0)
+            throw new InvalidOperationException(
+                "Add can only be called if the NativeSparseDataSet is using an " +
+                "internally allocated native array!");
+        if (_ids.Add(id, out int index)) { _valuesArray[index] = value; _version++; }
+    }
+
+    public void AddUnchecked(uint id, T value)
+    {
+        if (_valuesArray.Length == 0)
+            throw new InvalidOperationException(
+                "AddUnchecked can only be called if the NativeSparseDataSet is using an " +
+                "internally allocated native array!");
+        _ids.AddUnchecked(id);
+        _valuesArray[_ids.GetIndex(id)] = value;
+        _version++;
+    }
+
+    public bool Remove(uint id)
+    {
+        if (_valuesArray.Length == 0)
+            throw new InvalidOperationException(
+                "Remove can only be called if the NativeSparseDataSet is using an " +
+                "internally allocated native array!");
+        if (_ids.Lookup(id, out int index) != LookupResult.Found) return false;
+        _ids.RemoveUnchecked(id, index);
+        _valuesArray[index] = _valuesArray[_ids.Count];        // swap-remove
+        _version++;
+        return true;
+    }
+
+    public Nullable<T> TryGet(uint id)
+        => _ids.Lookup(id, out int index) == LookupResult.Found
+            ? _valuesArray[index] : (Nullable<T>)null;
+
+    public T this[in uint id] => _valuesSlice[_ids.GetIndex(id)];
+    public bool Contains(uint id) => _ids.Contains(id);
+
+    public void Clear() { _ids._version++; _ids.Count = 0; _version++; }
+    public void Reslice() => _valuesSlice = new NativeSlice<T>(_valuesArray);
+    public void CopyTo(NativeArray<T> dst) => _valuesSlice.CopyTo(dst, _ids.Count);
+    public void CopyTo(T[] array) => Values.ToArray().CopyTo(array, 0);
+
+    internal void Fill_Unchecked(ReadOnlySpan<uint> ids, NativeSlice<T> values)
+    {
+        _ids.Fill_Unchecked(ids);
+        NativeSlice<T>.Copy(values, 0, _valuesSlice, 0, ids.Length);
+        _version++;
+    }
+
+    public NativeSparseSetJobData<T> MarshallForJob() => new NativeSparseSetJobData<T>
+    {
+        _sparse    = new ReadOnly<int>(_ids.SparseArray),
+        _dense     = _ids.ValuesAsSlice,
+        _valueMask = _ids.ValueMask,
+        _data      = _valuesSlice,
+    };
+
+    public FastParallelArrayEnumerator<uint, T> GetEnumerator()
+        => new(_ids.Values, _valuesSlice);
+
+    public void Dispose()
+    {
+        _ids.Dispose();
+        if (_valuesArray.IsCreated) _valuesArray.Dispose();
+    }
+}
+```
+
+> `T` doit être **blittable** (`NativeArray<T>`).
+
+Preuves : ctors `0x1821D7F90`/`0x1821D8030`/`0x1821D7FC0` ; offsets prouvés ;
+messages `0x1821D83B0`/`0x1821D8460`/`0x1821D87C0` ; `Clear` `0x1821D88E0` ;
+`Contains` `0x1821D8640` ; `get_Item` `0x1821D8680` ; `TryGet` `0x1821D8700` ;
+`get_Count` `0x1821D82F0`.

@@ -209,3 +209,140 @@ commands.Remove(entityId, removeComponentValues: true);
 | `AddValuesAndMapRange` | prouvé (corps) | `0x182C1C3B0` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class ComponentArrayBuffer<T> : IReadOnlyComponentArrayBuffer<T>
+{
+    internal ComponentBuffer<Range> _rangeBuffer;          // +0x10
+    internal FixedCapacityArray<T> _allComponentValues;    // +0x18
+    private int _version;                                  // +0x20
+
+    public ComponentArrayBuffer() : this(0, 0) { }
+    public ComponentArrayBuffer(int capacity) : this(capacity, capacity) { }
+
+    public ComponentArrayBuffer(int rangeCapacity, int allComponentValuesCapacity)
+    {
+        _rangeBuffer        = new ComponentBuffer<Range>(rangeCapacity);
+        _allComponentValues = new FixedCapacityArray<T>(allComponentValuesCapacity);
+    }
+
+    public int Count => _rangeBuffer.Count;                 // nb d'entités
+    public ReadOnlySpan<uint> Ids => _rangeBuffer.Ids;
+    public IReadOnlySparseSet IdSet => _rangeBuffer.IdSet;
+    public ReadOnlySpan<T> Values => _allComponentValues.Span;
+
+    public bool Contains(uint id) => _rangeBuffer.Contains(id);
+
+    public ReadOnlySpan<T> this[in uint id] => TryGetSpan(id);
+
+    /// <summary>Ajoute N valeurs à la suite et mappe id -> [start, end).</summary>
+    public int AddValuesAndMapRange(uint id, IEnumerable<T> values)
+    {
+        int start = _allComponentValues.Count;
+        foreach (T v in values) _allComponentValues.Add(v);
+        int end = _allComponentValues.Count;
+
+        var range = new Range(start, end);
+        if (_rangeBuffer.Contains(id)) _rangeBuffer[id] = range;
+        else                           _rangeBuffer.Add(id, range);
+        return start;
+    }
+
+    /// <summary>Remplace la plage de id sans toucher aux valeurs.</summary>
+    public void MapRange(uint id, Range range)
+    {
+        if (_rangeBuffer.Contains(id)) _rangeBuffer[id] = range;
+        else                           _rangeBuffer.Add(id, range);
+    }
+
+    public bool TryGetValue(uint id, out ReadOnlySpan<T> value)
+    {
+        if (!_rangeBuffer.TryGetValue(id, out Range r)) { value = default; return false; }
+        value = _allComponentValues.Span.Slice(r.Start.Value, r.End.Value - r.Start.Value);
+        return true;
+    }
+
+    private ReadOnlySpan<T> TryGetSpan(uint id)
+    {
+        if (!TryGetValue(id, out ReadOnlySpan<T> v))
+            throw new KeyNotFoundException();
+        return v;
+    }
+
+    /// <summary>Retire id ; si removeComponentValues, compacte les valeurs.</summary>
+    public bool Remove(uint id, bool removeComponentValues)
+    {
+        if (!_rangeBuffer.TryGetValue(id, out Range r)) return false;
+
+        int start = r.Start.Value, end = r.End.Value, len = end - start;
+        if (removeComponentValues)
+        {
+            int tail = _allComponentValues.Count - end;
+            if (tail > 0)
+                Array.Copy(...);                     // décale [end, Count) vers start
+            _allComponentValues.Count -= len;
+        }
+        _rangeBuffer.Remove(id);
+        _version++;
+        return true;
+    }
+
+    public void Clear()
+    {
+        _rangeBuffer.Clear();
+        _allComponentValues.Clear();
+        _version++;
+    }
+
+    public void CopyComponentValues(ReadOnlySpan<T> allComponentValues)
+        => _allComponentValues.CopyFrom(allComponentValues, allowResize: false);
+
+    public int Version => _version;
+
+    public Enumerator GetEnumerator() => new(this);
+
+    public struct Enumerator : IEnumerator<(uint id, ReadOnlyMemory<T> values)>
+    {
+        private readonly ComponentArrayBuffer<T> _buffer;
+        private readonly int _version;
+        private int _index;
+        private (uint, ReadOnlyMemory<T>) _current;
+        // MoveNext : vérifie _version, avance sur _rangeBuffer.Ids et renvoie
+        //            (id, Span.Slice(range).ToArray() en ReadOnlyMemory)
+    }
+}
+```
+
+Preuves : ctor `0x182C1D1C0`, `TryGetValue` `0x182C1CA00`, `Remove`
+`0x182C1CCD0` (décale + `_version++`), `Clear` `0x182C1D010`, `Contains`
+`0x182C1CC50`, `get_Count` `0x182C1C1A0`, `get_Ids` `0x182C1BE80`,
+`get_IdSet` `0x182C1BF00`, `get_Item` `0x182C1BF50`, `get_Values` `0x182C192D0`,
+`CopyComponentValues` `0x182C1C1F0`, `AddValuesAndMapRange` `0x182C1C3B0`,
+`MapRange` `0x182C1C300`, `GetEnumerator` `0x25DE000`.
+
+### 10.1 `ComponentArrayBufferDebugView<T>`
+
+```csharp
+internal sealed class ComponentArrayBufferDebugView<T>
+{
+    private readonly ComponentArrayBuffer<T> _buffer;
+    public ComponentArrayBufferDebugView(ComponentArrayBuffer<T> b) => _buffer = b;
+
+    [DebuggerBrowsable(DebuggerBrowsableState.Collapsed)]
+    public (uint entityId, T[] components)[] Simple_View
+    {
+        get
+        {
+            var ids = _buffer.Ids;
+            var result = new (uint, T[])[ids.Length];
+            for (int i = 0; i < ids.Length; i++)
+                result[i] = (ids[i], _buffer[ids[i]].ToArray());
+            return result;
+        }
+    }
+}
+```

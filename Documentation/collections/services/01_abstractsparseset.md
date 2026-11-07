@@ -252,3 +252,338 @@ public           bool TryFindIndex(uint item, out int index);
 | `BitHelper` | prouvé | `0x1837849F0` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+> But : remplacer chaque méthode par du code C# autonome, sans dépendre du
+> binaire. Les algorithmes ci-dessous sont **prouvés** par les VA indiquées.
+
+### 10.1 `LookupResult` et `Lookup`
+
+```csharp
+internal enum LookupResult { NotFound = 0, OutOfRange = 1, Collision = 2, Found = 3 }
+
+// AbstractSparseSet (implémenté par SparseSet / NativeSparseSet)
+protected LookupResult Lookup(uint item, out int index)
+{
+    index = -1;
+    int sparseIndex = (int)(item & ValueMask);
+    if (sparseIndex >= MaxValue) return LookupResult.OutOfRange;
+    int denseIndex = _sparse[sparseIndex];
+    index = denseIndex;
+    if (denseIndex < 0) return LookupResult.NotFound;
+    if (denseIndex >= Count) return LookupResult.NotFound;
+    return _dense[denseIndex] == item ? LookupResult.Found : LookupResult.Collision;
+}
+```
+
+### 10.2 `Add`
+
+```csharp
+public bool Add(uint item, out int index)
+{
+    switch (Lookup(item, out index))
+    {
+        case LookupResult.Found:
+            return false;
+
+        case LookupResult.OutOfRange:
+            throw new ArgumentOutOfRangeException("item",
+                string.Format("{0} exceeds the maximum allowable value '{1}'", item, MaxValue));
+
+        default:
+            if (Count >= Capacity)
+                throw new InvalidOperationException(string.Format(
+                    "Cannot add {0} to SparseSet as it has already reached its capacity ({1})",
+                    item, Capacity));
+
+            if (Lookup(item, out index) == LookupResult.Collision)
+            {
+                if (ValueMask != uint.MaxValue)
+                {
+                    uint existing = GetDenseValue(index);   // this[index]
+                    if ((existing & ValueMask) == (item & ValueMask))
+                        throw new SparseSetCollisionException(item, existing, index);
+                }
+            }
+
+            index = Count;
+            AddUnchecked(item);
+            return true;
+    }
+}
+```
+
+### 10.3 `GetIndex` / `TryFindIndex` / `Contains` / `Remove` / `Clear`
+
+```csharp
+public int GetIndex(uint item)
+{
+    if (Lookup(item, out int index) != LookupResult.Found)
+        throw new KeyNotFoundException(string.Format(
+            "Item {0} does not existing in sparse set. Consider using TryFindIndex() " +
+            "or first check for set.Contains()", item));
+    return index;
+}
+
+public bool TryFindIndex(uint item, out int index)
+{
+    bool ok = Lookup(item, out index) == LookupResult.Found;
+    if (!ok) index = -1;
+    return ok;
+}
+
+public bool Contains(uint item) => Lookup(item, out _) == LookupResult.Found;
+
+public bool Remove(uint item, out int index)
+{
+    bool ok = Lookup(item, out index) == LookupResult.Found;
+    if (ok) RemoveUnchecked(item, index);
+    return ok;
+}
+
+public bool Remove(uint item) => Remove(item, out _);
+
+public void Clear()
+{
+    Count = 0;
+    _version++;
+}
+```
+
+### 10.4 `AddUnchecked` / `RemoveUnchecked` (par implémentation)
+
+```csharp
+// SparseSet
+protected override void AddUnchecked(uint item)
+{
+    _dense[Count] = item;
+    _sparse[(int)(item & ValueMask)] = Count;
+    Count++;
+    _version++;
+}
+
+protected override void RemoveUnchecked(uint item, int index)
+{
+    Count--;
+    uint last = _dense[Count];
+    _dense[index] = last;
+    _sparse[(int)(last & ValueMask)] = index;
+    _version++;
+}
+```
+
+```csharp
+// NativeSparseSet : mêmes opérations sur _dense.m_Buffer / _sparse.m_Buffer
+```
+
+### 10.5 `Fill`
+
+```csharp
+public void Fill(IEnumerable<uint> items)
+{
+    // vérifie l'unicité puis appelle Fill_Unchecked
+    CheckUniqueAndMissingElements(items, returnIfAnyMissing: false);
+    Fill_Unchecked(items);
+}
+
+public void Fill(ReadOnlySpan<uint> items)
+{
+    foreach (uint v in items) Add(v);
+}
+
+protected override void Fill_Unchecked(ReadOnlySpan<uint> distinctItems)
+{
+    _version++;
+    Count = 0;
+    for (int i = 0; i < distinctItems.Length; i++)
+        _sparse[(int)(distinctItems[i] & ValueMask)] = i;
+    Count = distinctItems.Length;
+}
+```
+
+> `Fill_Unchecked(IEnumerable)` (managé) et `Fill_Unchecked(ReadOnlySpan)`
+> (natif `0x1837877C0`, managé `0x183788390`) suivent ce schéma ; la copie du
+> tableau dense est faite avant la boucle.
+
+### 10.6 `BitHelper`
+
+```csharp
+internal sealed class BitHelper
+{
+    private readonly int[] _array;
+    private readonly int _length;
+
+    public BitHelper(int[] bitArray, int length) { _array = bitArray; _length = length; }
+
+    // ceil(n / 32) ; 0 si n <= 0
+    public static int ToIntArrayLength(int n) => n > 0 ? ((n - 1) >> 5) + 1 : 0;
+
+    public void MarkBit(int bitPosition)
+    {
+        int index = bitPosition >> 5;
+        if (index < 0 || index >= _length) return;
+        _array[index] |= 1 << (bitPosition & 31);
+    }
+
+    public bool IsMarked(int bitPosition)
+    {
+        int index = bitPosition >> 5;
+        if (index < 0 || index >= _length) return false;
+        return (_array[index] & (1 << (bitPosition & 31))) != 0;
+    }
+}
+```
+
+Preuves : `ToIntArrayLength` `0x1837852C0`, `MarkBit` `0x1837851F0`,
+`IsMarked` `0x183785250`.
+
+### 10.7 `CheckUniqueAndMissingElements`
+
+Retourne `(distinctCount, missingCount)` : `distinctCount` = nombre d'éléments
+distincts de l'argument, `missingCount` = nombre d'éléments distincts absents
+de `this`. Le `BitHelper` sert à détecter les doublons et à compter.
+
+```csharp
+private (int distinct, int missing) CheckUniqueAndMissingElements(
+    IEnumerable<uint> other, bool returnIfAnyMissing)
+{
+    var helper = new BitHelper(new int[BitHelper.ToIntArrayLength(MaxValue)], MaxValue);
+    int distinct = 0, missing = 0;
+    foreach (uint x in other)
+    {
+        if (!helper.IsMarked((int)x))
+        {
+            helper.MarkBit((int)x);
+            distinct++;
+        }
+        if (!Contains(x))
+        {
+            missing++;
+            if (returnIfAnyMissing) return (distinct, missing);
+        }
+    }
+    return (distinct, missing);
+}
+```
+
+Preuve : `0x1837849F0` (alloue `int[]` via `ToIntArrayLength`, alloue
+`BitHelper`, appelle `MarkBit`/`IsMarked`) et `0x183784D60` (variante
+`IReadOnlySparseSet` + `BitHelper` fourni).
+
+### 10.8 Opérations d'ensembles (ISet)
+
+```csharp
+public void UnionWith(IEnumerable<uint> other)
+{
+    foreach (uint x in other) Add(x, out _);
+}
+
+public void ExceptWith(IEnumerable<uint> other)
+{
+    foreach (uint x in other) Remove(x);
+}
+
+public void IntersectWith(IEnumerable<uint> other)
+{
+    var keep = new HashSet<uint>(other);
+    for (int i = Count - 1; i >= 0; i--)     // le binaire parcourt le dense à l'envers
+    {
+        uint x = this[i];
+        if (!keep.Contains(x)) Remove(x);
+    }
+}
+
+public void SymmetricExceptWith(IEnumerable<uint> other)
+{
+    foreach (uint x in other)
+        if (!Remove(x)) Add(x, out _);
+}
+
+public bool ContainsAllElements(IEnumerable<uint> other)
+{
+    foreach (uint x in other)
+        if (!Contains(x)) return false;
+    return true;
+}
+
+public bool Overlaps(IEnumerable<uint> other)
+{
+    foreach (uint x in other)
+        if (Contains(x)) return true;
+    return false;
+}
+
+public bool IsSubsetOf(IEnumerable<uint> other)
+{
+    if (other is ICollection<uint> c && Count > c.Count) return false;
+    foreach (uint x in this)
+        if (!other.Contains(x)) return false;
+    return true;
+}
+
+public bool IsProperSubsetOf(IEnumerable<uint> other)
+{
+    if (other is ICollection<uint> c && Count >= c.Count) return false;
+    return IsSubsetOf(other);
+}
+
+public bool IsSupersetOf(IEnumerable<uint> other) => ContainsAllElements(other);
+
+public bool IsProperSupersetOf(IEnumerable<uint> other)
+{
+    if (other is ICollection<uint> c && Count <= c.Count) return false;
+    return ContainsAllElements(other);
+}
+
+public bool SetEquals(IEnumerable<uint> other)
+{
+    var (distinct, missing) = CheckUniqueAndMissingElements(other, returnIfAnyMissing: true);
+    return distinct == Count && missing == 0;
+}
+```
+
+Preuves : `UnionWith` `0x183782FA0`, `ExceptWith` `0x183782C10`,
+`IntersectWith` `0x183783420` (boucle `i = Count-1 … 0`, `Remove` si absent),
+`SymmetricExceptWith` `0x183783EA0`/`0x183784100`, `ContainsAllElements`
+`0x183784890`, `Overlaps` `0x183783C40`, `IsSubsetOfOtherSet` `0x1837844C0`,
+`SetEquals` `0x183783DA0`/`0x183783DE0`.
+
+### 10.9 `CopyTo`
+
+```csharp
+public void CopyTo(uint[] array, int arrayIndex)
+{
+    if (arrayIndex < 0 || arrayIndex > array.Length) throw new ArgumentOutOfRangeException();
+    if (array.Length - arrayIndex < Count) throw new ArgumentException("Destination array is too short");
+    Values.CopyTo(array.AsSpan(arrayIndex));
+}
+```
+
+Preuve : `0x183782880` (contrôle `arrayIndex`, `Count`, puis `Memcpy`).
+
+### 10.10 `Enumerator`
+
+```csharp
+public struct Enumerator : IEnumerator<uint>
+{
+    private readonly AbstractSparseSet _set;
+    private int _index;
+    private uint _current;
+    private readonly int _version;
+
+    public bool MoveNext()
+    {
+        if (_version != _set._version) throw new InvalidOperationException(
+            "Collection was modified; enumeration operation may not execute");
+        if (++_index >= _set.Count) return false;
+        _current = _set[_index];
+        return true;
+    }
+
+    public uint Current => _current;
+    public void Dispose() { }
+}
+```

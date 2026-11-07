@@ -203,3 +203,61 @@ chaîne `"Ring buffer is empty!"`.
 | `DisposeFrames` | prouvé | `0x183789330` |
 
 **État** : complet.
+
+---
+
+## 10. Réimplémentation (code propre)
+
+```csharp
+public class SimFrameCollection : IReadOnlySimFrameCollection, IDisposable
+{
+    private RingBuffer<SimFrameComponentBuffers> _frames;   // +0x10
+
+    public SimFrameCollection(int frameCount, bool overwrite)
+    {
+        _frames = new RingBuffer<SimFrameComponentBuffers>(frameCount, overwrite);
+    }
+
+    public int Count => _frames.Count;
+
+    public SimFrameComponentBuffers Current  => _frames._buffer[_frames._mostRecent];
+    public SimFrameComponentBuffers Previous
+    {
+        get
+        {
+            int i = _frames._mostRecent;
+            if (i > 0) i -= 1;
+            else       i = _frames._buffer.Length - 1;
+            return _frames._buffer[i];
+        }
+    }
+
+    IReadOnlySimFrameComponentBuffers IReadOnlySimFrameCollection.Current  => Current;
+    IReadOnlySimFrameComponentBuffers IReadOnlySimFrameCollection.Previous => Previous;
+
+    public void PushFrame(SimFrameComponentBuffers frame) => _frames.Push(frame);
+
+    public SimFrameComponentBuffers PopFrame() => _frames.Pop();
+
+    public bool TryPopFrame(out SimFrameComponentBuffers frame)
+    {
+        if (_frames.Count == 0) { frame = null; return false; }
+        frame = _frames.Pop();
+        return true;
+    }
+
+    public void DisposeFrames()
+    {
+        // parcourt l'anneau et libère chaque frame ; vide ensuite l'anneau
+        for (int i = 0; i < _frames.Count; i++)
+            _frames._buffer[(_frames._head + i) % _frames._buffer.Length]?.Dispose();
+        _frames.Clear();
+    }
+}
+```
+
+Preuves : ctor `0x183789170` (`_frames @+0x10`, `_buffer = new
+SimFrameComponentBuffers[frameCount]`), `get_Current` `0x183789110`,
+`get_Previous` `0x183789090`, `get_Count` `0x1837892D0`, `PushFrame`
+`0x1837896B0`, `PopFrame` `0x183789540` → `RingBuffer.Pop` (`0x1804CB580`),
+`TryPopFrame` `0x183789590`, `DisposeFrames` `0x183789330`.
