@@ -172,6 +172,26 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2i. Signaux (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| G1 | Cartographie de la stack (86 types + routeur, champs, offsets) | **COMPLETED** | [`../signals/01_cartographie_stack.md`](../signals/01_cartographie_stack.md) |
+| G2 | Flux d'exécution (boot, post, distribution, cycle) | **COMPLETED** | [`../signals/02_flux_execution.md`](../signals/02_flux_execution.md) |
+| G3 | Dépendances et propriété du bus | **COMPLETED** | [`../signals/03_dependances.md`](../signals/03_dependances.md) |
+| G4 | Points d'entrée et extensions | **COMPLETED** | [`../signals/04_points_entree_et_extensions.md`](../signals/04_points_entree_et_extensions.md) |
+| G5 | Contraintes (struct/class, boxing, thread, Unity) | **COMPLETED** | [`../signals/05_contraintes.md`](../signals/05_contraintes.md) |
+| G6 | Recettes reproductibles | **COMPLETED** | [`../signals/06_recettes.md`](../signals/06_recettes.md) |
+| G7 | Pièges et limites | **COMPLETED** | [`../signals/07_pieges_et_limites.md`](../signals/07_pieges_et_limites.md) |
+| G8 | Vérifications exécutables | **COMPLETED** | [`../signals/08_verifications.md`](../signals/08_verifications.md) |
+| G9 | 12 fiches de service (86 types) | **COMPLETED** | [`../signals/services/README.md`](../signals/services/README.md) |
+| G10 | Comportement par fonction (+ carte producteurs/abonnés) | **COMPLETED** | [`../signals/fonctions/README.md`](../signals/fonctions/README.md) (5 fiches) |
+| G11 | Couverture des 86 types | **COMPLETED** | `_audit_roadmap_types.py Uncapped.Signals` → 86, 0 absent |
+| G12 | Ordre de distribution prouvé (ex-« inféré ») | **COMPLETED** | `HandlerCollection<T>.Handle` `0x1817E67A0` |
+| G13 | Aucune affirmation « inférée » non prouvée | **COMPLETED** | 0 « inféré » dans `signals/` ; limites explicites en `07` §3 |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

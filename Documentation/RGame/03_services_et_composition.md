@@ -345,11 +345,17 @@ signalRouter.RemoveSignalReceiver<MySignal>(OnMySignal);
 ```
 
 Il est utilisé partout : navigation UI, connexion de partie, tutoriels,
-audio, replay. Les 84 fichiers de `Uncapped/Signals` définissent les messages ;
+audio, replay. Les 84 fichiers de `Uncapped/Signals` définissent **86 types**
+de messages (voir [`../signals/`](../signals/README.md)) ;
 les 10 fichiers de `Uncapped/UI/Signals` sont spécifiques à l'UI.
 
 **Prouvé** : `AddSignalReceiver`, `PostSignal`, `RemoveSignalReceiver` et les
-types de signaux. **Inféré** : ordre de distribution aux receivers.
+types de signaux. **Prouvé (LOT-03)** : l'ordre de distribution est l'**ordre
+d'abonnement** (`HandlerCollection<T>.Handle` désassemblé, VA `0x1817E67A0`) et
+les Add/Remove survenant pendant la distribution sont **différés**
+(`_pendingCollectionChanges`, `0x1817E6BC0`). Voir
+[`../signals/02_flux_execution.md`](../signals/02_flux_execution.md) et
+[`../signals/fonctions/02_handler_collection_et_ordre.md`](../signals/fonctions/02_handler_collection_et_ordre.md).
 
 ---
 

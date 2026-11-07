@@ -310,6 +310,28 @@ nécessitent une partie et ne bloquent pas l'écriture de code.
 
 ---
 
+## 5bis. Signaux (LOT-03) — résolu
+
+**Statut** : **résolu** pour le mécanisme, l'ordre de distribution, les 86 types
+et la carte producteurs/abonnés.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| ordre de distribution (autrefois « inféré ») | **résolu** | `HandlerCollection<T>.Handle` `0x1817E67A0` → itère `_handlers` dans l'ordre d'abonnement |
+| Add/Remove pendant distribution | **résolu** | `_pendingCollectionChanges` ; `Add` `0x1817E63F0`, `Remove` `0x1817E65F0`, application `0x1817E6BC0` |
+| unbox de `PostSignal(object)` | **résolu** | `IHandlerCollection.Handle(object)` `0x1817E6980` (compare `[box+0x40]`, lève `0x1805E4D90`) |
+| instantiations génériques partagées | **résolu** | `AddSignalReceiver<T>` 1 VA `0x1811F2090` (120 inst.) ; `RemoveSignalReceiver<T>` 1 VA `0x1811F4D00` (75 inst.) |
+| couverture des 86 types | **résolu** | `_audit_roadmap_types.py Uncapped.Signals` → 86, 0 absent |
+| carte producteurs/abonnés | **résolu** | `_signals_map.tsv` (628 entrées) + [`../signals/fonctions/04`](../signals/fonctions/04_carte_producteurs_consommateurs.md) |
+| signaux morts / orphelins | **résolu** | 2 absents, 4 postés sans abonné, 3 écoutés sans producteur : [`../signals/services/12`](../signals/services/12_signaux_morts_et_generiques.md) |
+
+**Limites explicites** : les signaux **génériques** (`UIObjectRequestSignal<T>`)
+n'ont pas de `MethodInfo` par `T` (contexte `rgctx`) ; usage prouvé par
+`UIObjectAccessorComponent<T>` + 678 occurrences dans `il2cpp.json`. Ce n'est
+pas une fonction non décrite.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

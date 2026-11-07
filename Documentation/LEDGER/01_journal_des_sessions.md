@@ -706,6 +706,46 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-03 : signaux et bus `SignalRouter` (session 20)
+- **Livrable** : `Documentation/signals/` — `README` + 9 fiches transverses
+  (`00`–`08`) + `services/` (**12 fiches**) + `fonctions/` (**5 fiches**) =
+  29 fichiers. Couverture : `Uncapped.Signals` = **86 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage `GameAssembly.dll`) :
+  `SignalRouter` (`_typeLookup@0x10` `Dictionary<Type,int>`,
+  `_handlerCollections@0x18` `List<IHandlerCollection>`) ;
+  `AddSignalReceiver<T>` **une** VA `0x1811F2090` (120 instantiations),
+  `RemoveSignalReceiver<T>` **une** VA `0x1811F4D00` (75),
+  `PostSignal<T>` **11** variantes ABI (117), `PostSignal(object)`
+  `0x183E57C80`.
+- **Ordre de distribution — ex-« inféré » de `RGame/03` §8 — désormais
+  prouvé** : `HandlerCollection<MapLoadedSignal>.Handle` `0x1817E67A0` itère
+  `_handlers` dans l'ordre d'abonnement ; Add/Remove survenant pendant
+  `Handle` sont mis dans `_pendingCollectionChanges@0x18` et appliqués par
+  `0x1817E6BC0` (bloc `finally`). `IHandlerCollection.Handle(object)`
+  `0x1817E6980` déballe avec vérification (`InvalidCastException`
+  `0x1805E4D90`).
+- **Nouveaux outils** : `_signals_map.py` (scan des `MethodInfo*` des
+  instantiations génériques ; **326 cibles, 51 153 méthodes, 68,8 s**),
+  `_signals_report.py`, `_signals_table.py`. `_check_fences.py` étendu à
+  `signals/`.
+- **Découvertes** :
+  - 2 signaux **absents du binaire** (0 occurrence `il2cpp.json`) :
+    `UIPostGamePGRewardDismissSignal`, `UIPostGamePGUnitChoicePopupSignal` ;
+  - 4 signaux **postés sans abonné** : `UIPostGamePopUpDismissSignal`,
+    `UIPostGamePGUnitChoiceSelectedSignal`, `UIShopRewardUnlockContinueSignal`,
+    `UIShopRewardUnlockEquipSignal` ;
+  - 3 signaux **écoutés sans producteur** : `CycleLoadingScreenTipSignal`,
+    `ToggleDynamicResolutionTuningSignal`, `DebugDrawPopupTextSignal` ;
+  - `UIObjectRequestSignal<T>` générique (contexte `rgctx`, pas de
+    `MethodInfo` par `T`) utilisé par `UIObjectAccessorComponent<T>`.
+- **Vérifications** : `_audit_roadmap_types.py Uncapped.Signals` → **86, 0
+  absent** ; `_check_ui_links.py --root Documentation` → **broken 0**
+  (2 582 liens) ; `_check_fences.py` → **odd_fences 0** (29 fichiers signals).
+- **Correction croisée** : `RGame/03` §8 ne dit plus « inféré » (renvoie à
+  `signals/02` + `fonctions/02`), et « 84 fichiers » → « 86 types ».
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

@@ -7,7 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-06, build retail `37822`, HEAD `00ed1f7`.
+**Dernière mesure** : 2026-11-07, build retail `37822`, après LOT-03 (HEAD
+`6fdf20b` + commit LOT-03).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -44,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **63 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -59,8 +60,8 @@ sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 249 (**60 %**) |
-| Types jamais mentionnés | **1 515** |
+| Types mentionnés dans `Documentation/` | 2 367 (**63 %**) |
+| Types jamais mentionnés | **1 397** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -76,7 +77,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 8 | **7 %** | **absent** |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
-| `Uncapped.Signals` | 84 | 86 | 53 | 62 % | partiel |
+| `Uncapped.Signals` | 84 | 86 | 86 | **100 %** | **complet** (LOT-03) |
 | `Uncapped.Collections` | 34 | 56 | 23 | 41 % | **absent** |
 | `Uncapped.Collections.ComponentBuffers` | 19 | 21 | 8 | 38 % | **absent** |
 | `IE.RichFX` | 46 | 63 | 23 | 37 % | absent |
@@ -150,7 +151,7 @@ peut les compléter par des renvois.
 |---|---|---:|---|---|
 | LOT-01 | Systèmes de gameplay (31 enregistrés) | 105 | XL | la boucle de partie, l'ordre d'update, `Reset` — **terminé** : [`../systems/`](../systems/README.md) |
 | LOT-02 | Collections + component buffers | 77 | L | lecture/écriture de l'état de simulation |
-| LOT-03 | Catalogue des 86 signaux | 86 | M | câblage services ↔ systèmes, flux de boot |
+| LOT-03 | Catalogue des 86 signaux | 86 | M | câblage services ↔ systèmes, flux de boot — **terminé** : [`../signals/`](../signals/README.md) |
 | LOT-04 | Capacités, ciblage, coûts, statuts | ~91 | XL | cast, cooldowns, HUD d'aptitudes, règles IA |
 
 ### Phase 2 — P1, contenu de partie
@@ -186,7 +187,7 @@ peut les compléter par des renvois.
 | LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
 | LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
 
-**Total des types non mentionnés couverts par les lots** : ~1 515 (les lots se
+**Total des types non mentionnés couverts par les lots** : ~1 397 (les lots se
 recoupent : un type de `Uncapped.Systems` peut aussi être cité par LOT-02).
 
 ---
@@ -316,14 +317,23 @@ producteurs/consommateurs, tests de lecture sur une capture de frame.
 
 ### LOT-03 — Catalogue des signaux (P0)
 
+> **Statut : terminé (2026-11-07)** — livrables dans [`../signals/`](../signals/README.md).
+> Couverture : `Uncapped.Signals` = **86 types, 0 absent**. Le mécanisme, l'ordre
+> de distribution (ex-« inféré »), le cycle d'abonnement et la carte
+> producteurs/abonnés sont **prouvés** par désassemblage + `il2cpp.json`.
+> Limites explicites : [`../signals/07_pieges_et_limites.md`](../signals/07_pieges_et_limites.md).
+
 **Volume** : `Uncapped.Signals` 86 types, 84 fichiers ; + `Uncapped.UI.Signals`
 10 (lot UI). **Charge : M.**
 
 **Code** : `DiffableCs/RGame/Uncapped/Signals/`.
 
-**État actuel** : le **mécanisme** `SignalRouter` est documenté
-([`../RGame/03_services_et_composition.md`](../RGame/03_services_et_composition.md) §1),
-mais **45 signaux sur 86 ne sont même pas nommés** dans la documentation.
+**État actuel** : **complet** — le mécanisme `SignalRouter` est documenté
+([`../signals/services/01_signalrouter.md`](../signals/services/01_signalrouter.md))
+et les **86 types** le sont dans
+[`../signals/services/`](../signals/services/README.md) ; la carte
+producteurs/abonnés est en
+[`../signals/fonctions/04`](../signals/fonctions/04_carte_producteurs_consommateurs.md).
 
 **Ce qui manque** : pour chaque signal — champs, type, émetteur(s), abonné(s),
 thread, moment du cycle de vie.
@@ -1069,7 +1079,7 @@ prouver l'absence de composants dans les prefabs → LOT-22.
 | conclure depuis `RGame.dll` | corps IL = **stubs** | désassembler `GameAssembly.dll` |
 | confondre deux `ObjectiveFramework` | `RGame.ObjectiveFramework` (assembly) ≠ `Uncapped.ObjectiveFramework` (namespace) | toujours préciser l'assembly |
 | compter les assets par nom de champ | `Highlighter:` matche 33 assets pour 22 vrais `MenuObjectiveStepDefinition` | identifier par `fileID` de `m_Script` |
-| croire qu'un type cité est documenté | 57 % « mentionnés » ≠ 57 % documentés | lire la fiche, pas la mesure |
+| croire qu'un type cité est documenté | 63 % « mentionnés » ≠ 63 % documentés | lire la fiche, pas la mesure |
 | `names_index.tsv` ambigu | plusieurs méthodes partagent une VA (`identical code folding`) | vérifier le corps |
 | attribuer un type à un mauvais namespace | `Uncapped.UI` est séparé de `Uncapped` | vérifier `namespace` dans le fichier |
 | oublier la base d'adresse | VA = `0x180000000` + RVA | vérifier avec `il2cpp_disasm.py` |
@@ -1088,7 +1098,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `70792eb` (105/105 types) |
 | LOT-02 collections | terminé | 2026-11-07 | 2026-11-07 | `463b89e`→`db96258` (77/77 types) |
-| LOT-03 signaux | à faire | — | — | — |
+| LOT-03 signaux | terminé | 2026-11-07 | 2026-11-07 | `(à venir)` (86/86 types) |
 | LOT-04 aptitudes | à faire | — | — | — |
 
 ### Phase 2 — P1

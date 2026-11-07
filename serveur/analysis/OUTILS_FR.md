@@ -185,6 +185,9 @@ corréler les quatre au même horodatage.
 | `build_names_index.py` | reconstruit `names_index.tsv` (~1 min, 414 k méthodes) |
 | `make_asm_hooks.py` | génère `asm_hooks*.json` pour le traceur ASM |
 | `_il2cpp_type_refs.py` | quelles méthodes référencent un `TypeInfo` : `python _il2cpp_type_refs.py LootBoxInfoModel` (option `--filter REGEX`) |
+| `_signals_map.py` | producteurs/abonnés des signaux : scanne les `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` (TSV) |
+| `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` |
+| `_signals_table.py` | table Markdown des 86 signaux à partir de `_signals_report.u8.tsv` |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
@@ -339,6 +342,7 @@ ou utiliser `Out-File -Encoding utf8`.
 | `_loc_audit.py` | audite IDs, clés, orphelines et valeurs vides par table et par locale |
 | `_loc_orphans.py` | classe les orphelines `en-US` en doublons d'une valeur courante et en obsolètes |
 | `_check_ui_links.py` | vérifie les liens relatifs de `work/Documentation/ui_menus/` et `work/Documentation/deck_unite/` (récursif, `--root`) |
+| `_check_fences.py` | vérifie la parité des fences Markdown de `Documentation/` (récursif, `--root`, défaut = treize dossiers) |
 | `_ui_shader_inventory.py` | shaders UI : propriétés, mots-clés, passes, valeurs de matériaux |
 | `_ui_shader_disasm.py` | passe → blob → DXBC → `.asm` annoté (`_ui_shader_asm_annotated/`, 392 fichiers) |
 | `_ui_ssu_param_blobs.py` | layouts de constant buffers SSU par variante de mots-clés |

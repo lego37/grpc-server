@@ -295,7 +295,8 @@ Dossiers : `DiffableCs/RGame/Uncapped/Collections/ComponentBuffers/` et `Diffabl
 
 ### A.6 `Uncapped.Signals` (86 types)
 
-**Namespace** : `Uncapped.Signals` — 84 fichiers, **86 types**, 45 absents de la documentation.
+**Namespace** : `Uncapped.Signals` — 84 fichiers, **86 types**, **0 absent** de
+la documentation (LOT-03 : [`../../signals/`](../../signals/README.md)).
 
 Dossier : `DiffableCs/RGame/Uncapped/Signals/`.
 

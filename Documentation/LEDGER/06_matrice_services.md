@@ -358,3 +358,27 @@ structures génériques.
 | 14 fiches de service (77 types) | [`.../services/README.md`](../collections/services/README.md) | complet |
 | Comportement par méthode | [`.../fonctions/README.md`](../collections/fonctions/README.md) | complet |
 | Couverture des 77 types | `_audit_roadmap_types.py Uncapped.Collections Uncapped.Collections.ComponentBuffers` → 77, 0 absent | complet |
+
+---
+
+## 17. Signaux (12 fiches de service + 5 fonctions)
+
+Index : [`signals/README.md`](../signals/README.md). Couvre les **86 types** de
+`Uncapped.Signals` + le mécanisme `Uncapped.SignalRouter` : bus typé,
+`HandlerCollection<T>`, ordre de distribution, cycle d'abonnement, carte
+producteurs/abonnés, signaux morts et génériques.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`signals/00`](../signals/00_sources_et_preuves.md) | complet |
+| Cartographie de la stack | [`.../01_cartographie_stack.md`](../signals/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../signals/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../signals/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../signals/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../signals/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../signals/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../signals/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../signals/08_verifications.md) | complet |
+| 12 fiches de service (86 types) | [`.../services/README.md`](../signals/services/README.md) | complet |
+| Comportement par fonction | [`.../fonctions/README.md`](../signals/fonctions/README.md) | complet |
+| Couverture des 86 types | `_audit_roadmap_types.py Uncapped.Signals` → 86, 0 absent | complet |

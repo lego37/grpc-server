@@ -1,0 +1,629 @@
+caller_va	caller_group	caller_sig	kind	signal
+1837A2630	RGame.dll/Uncapped/PingGroundCaster	CasterInputResult ProcessMapInput(UnitSelectionSet, Vector3, Boolean)	post	PlayerPingSignal
+1837A2B80	RGame.dll/Uncapped/PingInstantCaster	CasterInputResult ProcessInput(Boolean)	post	PlayerPingSignal
+1837A6580	RGame.dll/Uncapped/PlaceUnitAbilityCaster	CasterInputResult ProcessMapInput(UnitSelectionSet, Vector3, Boolean)	post	InsufficientResourcesSignal
+1837A6580	RGame.dll/Uncapped/PlaceUnitAbilityCaster	CasterInputResult ProcessMapInput(UnitSelectionSet, Vector3, Boolean)	post	InvalidUnitPlacementSignal
+1837A8CE0	RGame.dll/Uncapped/SprayGroundCaster	CasterInputResult ProcessMapInput(UnitSelectionSet, Vector3, Boolean)	post	SprayCooldownSignal
+1837A8CE0	RGame.dll/Uncapped/SprayGroundCaster	CasterInputResult ProcessMapInput(UnitSelectionSet, Vector3, Boolean)	post	SpraySignal
+1837AB660	RGame.dll/Uncapped/TargetUnitAbilityCaster	CasterInputResult ProcessPointerInput(UnitSelectionSet, Vector2, Boolean)	post	CastAtTargetSignal
+183B1C020	RGame.dll/Uncapped/HealthTimeline	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	post	HealthPresenterInitializedSignal
+183B222F0	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_GameCreated(Object, GameCreatedEventArgs)	add	ExpansionBuiltSignal
+183B222F0	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_GameCreated(Object, GameCreatedEventArgs)	add	InsufficientResourcesSignal
+183B222F0	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_GameCreated(Object, GameCreatedEventArgs)	add	InvalidUnitPlacementSignal
+183B222F0	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_GameCreated(Object, GameCreatedEventArgs)	add	PlayerPingSignal
+183B222F0	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_GameCreated(Object, GameCreatedEventArgs)	add	SprayCooldownSignal
+183B22840	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_SimulationShutdown(Object, SimulationShutdownEventArgs)	remove	ExpansionBuiltSignal
+183B22840	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_SimulationShutdown(Object, SimulationShutdownEventArgs)	remove	InsufficientResourcesSignal
+183B22840	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_SimulationShutdown(Object, SimulationShutdownEventArgs)	remove	InvalidUnitPlacementSignal
+183B22840	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_SimulationShutdown(Object, SimulationShutdownEventArgs)	remove	PlayerPingSignal
+183B22840	RGame.dll/Uncapped/AlertEventCreator	Void Simulation_SimulationShutdown(Object, SimulationShutdownEventArgs)	remove	SprayCooldownSignal
+183B25550	RGame.dll/Uncapped/AmbienceManager	Void Init(IGameDependenciesProvider)	add	MapLoadedSignal
+183B28040	RGame.dll/Uncapped/AnnouncerManager	Void TriggerAlertEvent(EventContext, AlertEvent)	post	AlertPingSignal
+183B343B0	RGame.dll/Uncapped/AudioManager	Void Init(AudioSourceManager, IGameDependenciesProvider, Simulation)	add	ControlGroupChangedSignal
+183B343B0	RGame.dll/Uncapped/AudioManager	Void Init(AudioSourceManager, IGameDependenciesProvider, Simulation)	add	HideLoadingScreenSignal
+183B343B0	RGame.dll/Uncapped/AudioManager	Void Init(AudioSourceManager, IGameDependenciesProvider, Simulation)	add	LooseAudioSignal
+183B343B0	RGame.dll/Uncapped/AudioManager	Void Init(AudioSourceManager, IGameDependenciesProvider, Simulation)	add	ShowLoadingScreenSignal
+183B3B930	RGame.dll/Uncapped/CommandPanel	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ExpansionBuiltSignal
+183B3B930	RGame.dll/Uncapped/CommandPanel	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ExpansionWorkersCreatedSignal
+183B3B930	RGame.dll/Uncapped/CommandPanel	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	InGameUICreatedSignal
+183B3B930	RGame.dll/Uncapped/CommandPanel	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	InsufficientResourcesSignal
+183B3F190	RGame.dll/Uncapped/CommandPanel	Void OnInsufficientResources(InsufficientResourcesSignal)	post	PingStartInputSignal
+183B43590	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	GameConnectionLost
+183B43590	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	LocalArmyChangedSignal
+183B43590	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	QuitFTUESignal
+183B43590	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	UIHideInGameSelectorSignal
+183B43E40	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	GameConnectionLost
+183B43E40	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	LocalArmyChangedSignal
+183B43E40	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	QuitFTUESignal
+183B43E40	RGame.dll/Uncapped/ConcedeFlowUIController	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	UIHideInGameSelectorSignal
+183B44490	RGame.dll/Uncapped/ConcedeFlowUIController	Void TryShowOptionsConcedeView()	post	UIHideInGameSelectorSignal
+183B45800	RGame.dll/Uncapped/ConcedeFlowUIController	Void ShowConfirmationModal()	post	UIModalPopupDisplay
+183B45850	RGame.dll/Uncapped/ConcedeFlowUIController	Void HideConfirmationModal()	post	UIModalPopupDisplay
+183B45A30	RGame.dll/Uncapped/ControlGroupButtonAction	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ControlGroupChangedSignal
+183B464F0	RGame.dll/Uncapped/ControlGroupButtonAction	Void OnStringLoadComplete(AsyncOperationHandle`1[System.String])	post	ShowAbilityTooltipSignalSimple
+183B465D0	RGame.dll/Uncapped/ControlGroupButtonAction	Void UnityEngine.EventSystems.IPointerExitHandler.OnPointerExit(PointerEventData)	post	HideAbilityTooltipSignal
+183B46880	RGame.dll/Uncapped/ControlGroupPanel	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	LocalArmyChangedSignal
+183B485E0	RGame.dll/Uncapped/SelectHQButton	Void OnStringLoadComplete(AsyncOperationHandle`1[System.String])	post	ShowAbilityTooltipSignalSimple
+183B486C0	RGame.dll/Uncapped/SelectHQButton	Void UnityEngine.EventSystems.IPointerExitHandler.OnPointerExit(PointerEventData)	post	HideAbilityTooltipSignal
+183B48A00	RGame.dll/Uncapped/UIPlayerDeck	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	PointerEndHoverPlayerDeckUnitSignal
+183B48B10	RGame.dll/Uncapped/UIPlayerDeck	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	PointerEndHoverPlayerDeckUnitSignal
+183B4AA60	RGame.dll/Uncapped/UIPlayerDeckUnit	Void OnPointerEnter(PointerEventData)	post	PointerStartHoverPlayerDeckUnitSignal
+183B4AC40	RGame.dll/Uncapped/UIPlayerDeckUnit	Void OnPointerExit(PointerEventData)	post	PointerEndHoverPlayerDeckUnitSignal
+183B4CB80	RGame.dll/Uncapped/MinimapManager	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	AlertPingSignal
+183B4CB80	RGame.dll/Uncapped/MinimapManager	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	PerspectiveArmyColorsChangedSignal
+183B4D070	RGame.dll/Uncapped/MinimapManager	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	AlertPingSignal
+183B4D070	RGame.dll/Uncapped/MinimapManager	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	PerspectiveArmyColorsChangedSignal
+183B4F2C0	RGame.dll/Uncapped/MinimapRenderer	Void Uncapped.IInjectGameDependencies.Inject(IGameDependenciesProvider)	add	InGameUICreatedSignal
+183B55480	RGame.dll/Uncapped/OverlayCanvasController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	CycleLoadingScreenTipSignal
+183B55480	RGame.dll/Uncapped/OverlayCanvasController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	HideLoadingScreenSignal
+183B55480	RGame.dll/Uncapped/OverlayCanvasController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ReadyToPlaySignal
+183B55480	RGame.dll/Uncapped/OverlayCanvasController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ShowLoadingScreenSignal
+183B5C910	RGame.dll/Uncapped/UIDynamicTutorialController	Void Init(IMenuDependenciesProvider, IGameDependenciesProvider, AsyncOperationHandle`1[UnityEngine.GameObject])	add	GameIntroCompletedSignal
+183B5D750	RGame.dll/Uncapped/UIDynamicTutorialController	Void CleanUp()	remove	GameIntroCompletedSignal
+183B5F900	RGame.dll/Uncapped/UIGameController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	HideInGameUISignal
+183B5F900	RGame.dll/Uncapped/UIGameController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ShowInGameUISignal
+183B5FAE0	RGame.dll/Uncapped/UIGameController	Void Uncapped.Lifecycle.IDestroyHandler.Destroy()	remove	HideInGameUISignal
+183B5FAE0	RGame.dll/Uncapped/UIGameController	Void Uncapped.Lifecycle.IDestroyHandler.Destroy()	remove	ShowInGameUISignal
+183B603D0	RGame.dll/Uncapped/UIGameController	Void OnShowInGameUI(ShowInGameUISignal)	post	InGameUICreatedSignal
+183B603D0	RGame.dll/Uncapped/UIGameController	Void OnShowInGameUI(ShowInGameUISignal)	post	LoadedGameUISignal
+183B60D80	RGame.dll/Uncapped/UIGameController+<>c__DisplayClass30_0	Void <OnShowInGameUI>b__0(AsyncOperationHandle`1[UnityEngine.Timeline.TimelineAsset])	post	LoadedGameUISignal
+183B616A0	RGame.dll/Uncapped/InputBindManager	Void RemoveAllBindingOverridesOnPlayerInputActions()	post	HotkeyBindingResultModel
+183B62F20	RGame.dll/Uncapped/InputBindManager+BindingState+<>c__DisplayClass0_0	Void <TransitionIn>b__0(InputActionRebindingExtensions+RebindingOperation)	post	InvalidKeyBindRequestSignal
+183B63210	RGame.dll/Uncapped/InputBindManager+BindingState+<>c__DisplayClass0_0	Void <TransitionIn>b__1(InputActionRebindingExtensions+RebindingOperation)	post	HotkeyBindingResultModel
+183B636D0	RGame.dll/Uncapped/InputBindManager+BindingState+<>c__DisplayClass0_0	Void <TransitionIn>b__2(InputActionRebindingExtensions+RebindingOperation)	post	HotkeyBindingResultModel
+183B66160	RGame.dll/Uncapped/UICollectionScreen	Void Create()	add	SelectNextCollectionUnitSignal
+183B66850	RGame.dll/Uncapped/UICollectionScreen	Void Destroy()	remove	SelectNextCollectionUnitSignal
+183B66FE0	RGame.dll/Uncapped/UICollectionScreen	Boolean TrySelectInSlot(CollectionUnitsBySlot, Int32, EntityConfig, SelectNextCollectionUnitSignal)	post	SelectedCollectionUnitSignal
+183B671E0	RGame.dll/Uncapped/UICollectionScreen	Void SelectNextUnit(Boolean, Int32, Int32)	post	SelectedCollectionUnitSignal
+183B69EA0	RGame.dll/Uncapped/SelectCosmeticItemVM	Void OnSelectAndConfirm()	post	ConfirmSelectCosmeticItemSignal
+183B69F20	RGame.dll/Uncapped/SelectCosmeticItemVM	Void OnSelect()	post	SelectCosmeticItemSignal
+183B6A940	RGame.dll/Uncapped/SelectCosmeticSlotVM	Void Initialize()	add	CosmeticSlotSelectedSignal
+183B6ABA0	RGame.dll/Uncapped/SelectCosmeticSlotVM	Void Release()	remove	CosmeticSlotSelectedSignal
+183B6AC50	RGame.dll/Uncapped/SelectCosmeticSlotVM	Void OnSelected()	post	CosmeticSlotSelectedSignal
+183B6C0D0	RGame.dll/Uncapped/EntitlementUnlockSourceVM	Void Initialize()	add	SteamServersConnectedSignal
+183B6C0D0	RGame.dll/Uncapped/EntitlementUnlockSourceVM	Void Initialize()	add	SteamServersDisconnectedSignal
+183B6C2A0	RGame.dll/Uncapped/EntitlementUnlockSourceVM	Void Release()	remove	SteamServersConnectedSignal
+183B6C2A0	RGame.dll/Uncapped/EntitlementUnlockSourceVM	Void Release()	remove	SteamServersDisconnectedSignal
+183B6CF10	RGame.dll/Uncapped/EntitlementModel	Void Uncapped.UI.IObservableModel.Observe(IModelObserver)	add	SteamInventoryUpdatedSignal
+183B6D0C0	RGame.dll/Uncapped/EntitlementModel	Void Uncapped.UI.IObservableModel.Unobserve(IModelObserver)	remove	SteamInventoryUpdatedSignal
+183B76B90	RGame.dll/Uncapped/NavigationStack	Void OnCancel(Signal)	post	UIBackSignal
+183B77170	RGame.dll/Uncapped/PlayerInputHandler	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	PlayerCanIssueInputCommandsSignal
+183B77B20	RGame.dll/Uncapped/PlayerInputHandler	Void Uncapped.Lifecycle.IDestroyHandler.Destroy()	remove	PlayerCanIssueInputCommandsSignal
+183B79730	RGame.dll/Uncapped/UIPostGameController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ShowLoadingScreenSignal
+183B79B50	RGame.dll/Uncapped/UIPostGameController	Void ProcessUpdate()	post	UIPostGameFlowEndSignal
+183B79C50	RGame.dll/Uncapped/UIPostGameController	Void Initialize()	add	EnterCustomGameLobbySignal
+183B79E40	RGame.dll/Uncapped/UIPostGameController	Void Release(Boolean)	remove	EnterCustomGameLobbySignal
+183B79FE0	RGame.dll/Uncapped/UIPostGameController	Void OnEnterCustomGameLobbySignal(EnterCustomGameLobbySignal)	post	UIPostGameFlowEndSignal
+183B7A040	RGame.dll/Uncapped/UIPostGameController+BasePostGameFSMState	Void TransitionIn()	add	UIPostGameFlowSignal
+183B7A110	RGame.dll/Uncapped/UIPostGameController+BasePostGameFSMState	Void TransitionOut()	remove	UIPostGameFlowSignal
+183B7FA90	RGame.dll/Uncapped/TailoredUXManager	Void Init(IMenuDependenciesProvider)	add	ReturnedToMainMenuSignal
+183B7FA90	RGame.dll/Uncapped/TailoredUXManager	Void Init(IMenuDependenciesProvider)	add	UIFlowGraphNavigationCompleteSignal
+183B82E40	RGame.dll/Uncapped/TailoredUXManager	Void Post(UXTailoringType)	post	UXTailoringStatusChangedSignal
+183B83310	RGame.dll/Uncapped/TailoredUXResponseHandler	Void Initialize()	add	UXTailoringStatusChangedSignal
+183B833F0	RGame.dll/Uncapped/TailoredUXResponseHandler	Void Release()	remove	UXTailoringStatusChangedSignal
+183B83AF0	RGame.dll/Uncapped/AbilityTooltip	Void Initialize()	add	HideAbilityTooltipSignal
+183B83AF0	RGame.dll/Uncapped/AbilityTooltip	Void Initialize()	add	InGameUICreatedSignal
+183B83AF0	RGame.dll/Uncapped/AbilityTooltip	Void Initialize()	add	ShowAbilityTooltipSignal
+183B83AF0	RGame.dll/Uncapped/AbilityTooltip	Void Initialize()	add	ShowAbilityTooltipSignalSimple
+183B83E00	RGame.dll/Uncapped/AbilityTooltip	Void Release()	remove	HideAbilityTooltipSignal
+183B83E00	RGame.dll/Uncapped/AbilityTooltip	Void Release()	remove	InGameUICreatedSignal
+183B83E00	RGame.dll/Uncapped/AbilityTooltip	Void Release()	remove	ShowAbilityTooltipSignal
+183B83E00	RGame.dll/Uncapped/AbilityTooltip	Void Release()	remove	ShowAbilityTooltipSignalSimple
+183B866D0	RGame.dll/Uncapped/TutorialBotMatchScreenVM	Void OnContinue()	post	UITutorialBotMatchDialogDismissSignal
+183B86760	RGame.dll/Uncapped/UIMenuTutorialController	Void Init(IGameDependenciesProvider, IMenuDependenciesProvider, GameObject)	add	CinematicFinishedSignal
+183B86760	RGame.dll/Uncapped/UIMenuTutorialController	Void Init(IGameDependenciesProvider, IMenuDependenciesProvider, GameObject)	add	MainMenuEntryPopupFlowStateSignal
+183B86760	RGame.dll/Uncapped/UIMenuTutorialController	Void Init(IGameDependenciesProvider, IMenuDependenciesProvider, GameObject)	add	PlayCinematicSignal
+183B86EB0	RGame.dll/Uncapped/UIMenuTutorialController	Void Release()	remove	CinematicFinishedSignal
+183B86EB0	RGame.dll/Uncapped/UIMenuTutorialController	Void Release()	remove	MainMenuEntryPopupFlowStateSignal
+183B86EB0	RGame.dll/Uncapped/UIMenuTutorialController	Void Release()	remove	PlayCinematicSignal
+183B8E820	RGame.dll/Uncapped/VideoPlayerCanvasController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	PlayCinematicSignal
+183B8E8D0	RGame.dll/Uncapped/VideoPlayerCanvasController	Void Uncapped.Lifecycle.IDestroyHandler.Destroy()	remove	PlayCinematicSignal
+183B8EA10	RGame.dll/Uncapped/VideoPlayerCanvasController	Void PlayCinematic(PlayCinematicSignal)	post	ShowLoadingScreenSignal
+183B8ECF0	RGame.dll/Uncapped/VideoPlayerCanvasController	Void OnVideoReadyToPlay(VideoPlayer)	post	HideLoadingScreenSignal
+183B8F100	RGame.dll/Uncapped/VideoPlayerCanvasController	Void ReleaseVideo()	post	CinematicFinishedSignal
+183B9BA40	RGame.dll/Uncapped/CommonAnimationComponent	Void PerformLifetimeInitialization()	post	AddTimePresenterSignal
+183B9BAE0	RGame.dll/Uncapped/CommonAnimationComponent	Void Uncapped.Lifecycle.IReleaseHandler.Release()	post	RemoveTimePresenterSignal
+183BACF70	RGame.dll/Uncapped/CapacityComponent	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	post	CapacityInitializedSignal
+183BAD020	RGame.dll/Uncapped/CapacityComponent	Void Uncapped.Lifecycle.IReleaseHandler.Release()	post	CapacityReleaseSignal
+183BAD940	RGame.dll/Uncapped/FixedRotationComponent	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	post	FixedRotationComponent
+183BADC20	RGame.dll/Uncapped/HealthComponent	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	post	HealthComponentInitializedSignal
+183BB4A20	RGame.dll/Uncapped/UnitAnimationComponent	Void PerformLifetimeInitialization()	post	AddTimePresenterSignal
+183BBC670	RGame.dll/Uncapped/ClearAttachedVFXEventConfig	Void Trigger(EventContext)	post	ClearRootedVFXSignal
+183BD0200	RGame.dll/Uncapped/DeathSpawnPrefabEventConfig	Void Trigger(EventContext)	post	SpawnPrefabSignal
+183BD3FB0	RGame.dll/Uncapped/EventOwnerComponent	Void Init(IEventOwner, IGameDependenciesProvider)	post	AddTimePresenterSignal
+183BD4300	RGame.dll/Uncapped/EventOwnerComponent	Void InitWithoutRegistration(IGameDependenciesProvider)	post	AddTimePresenterSignal
+183BD4580	RGame.dll/Uncapped/EventOwnerComponent	Void Uncapped.Lifecycle.IReleaseHandler.Release()	post	RemoveTimePresenterSignal
+183BDA960	RGame.dll/Uncapped/InstancedVFXEventConfig	Void Trigger(EventContext)	post	RootedVFXSignal
+183BDC2C0	RGame.dll/Uncapped/LightEventConfig	Void Trigger(EventContext)	post	LightRequestSignal
+183BE4290	RGame.dll/Uncapped/TimelineEventConfig	Void Trigger(EventContext)	post	RegisterTimelineSignal
+183BECBB0	RGame.dll/Uncapped/UnitSelector	Void Init(IGameDependenciesProvider, ServiceManager, CursorManager, UIUnitSelectionBox)	add	InGameUICreatedSignal
+183BECBB0	RGame.dll/Uncapped/UnitSelector	Void Init(IGameDependenciesProvider, ServiceManager, CursorManager, UIUnitSelectionBox)	add	LocalArmyChangedSignal
+183BECBB0	RGame.dll/Uncapped/UnitSelector	Void Init(IGameDependenciesProvider, ServiceManager, CursorManager, UIUnitSelectionBox)	add	PingStartInputSignal
+183BECBB0	RGame.dll/Uncapped/UnitSelector	Void Init(IGameDependenciesProvider, ServiceManager, CursorManager, UIUnitSelectionBox)	add	SprayStartInputSignal
+183BF4260	RGame.dll/Uncapped/UnitSelector	Boolean ProcessActiveAbilityCaster_Minimap(Vector3)	post	AlertPingSignal
+183BF5150	RGame.dll/Uncapped/UnitSelector	Void ProcessContextualRightClick_Minimap(Vector3)	post	AlertPingSignal
+183BF5370	RGame.dll/Uncapped/UnitSelector	Void CreateMinimapNotification(IAbilityCaster, Vector3)	post	AlertPingSignal
+183BF6320	RGame.dll/Uncapped/UnitSelector	Void PopActiveAbility()	post	CasterDeactivatedSignal
+183BF6960	RGame.dll/Uncapped/UnitSelector	Void ActivateAbility(AbilityButton, ButtonActivationInfo)	post	CasterActivatedSignal
+183BF6960	RGame.dll/Uncapped/UnitSelector	Void ActivateAbility(AbilityButton, ButtonActivationInfo)	post	CasterDeactivatedSignal
+183BF82C0	RGame.dll/Uncapped/UnitSelector	Void OnPing(PingStartInputSignal)	post	CasterActivatedSignal
+183BF85B0	RGame.dll/Uncapped/UnitSelector	Void OnSpray(SprayStartInputSignal)	post	CasterActivatedSignal
+183BFF0B0	RGame.dll/Uncapped/Unit	Void TriggerUnitHitsAnother(Unit, Unit, Boolean, IReadOnlySimFrameComponentBuffers)	post	AddPresentationLabelSignal
+183C05790	RGame.dll/Uncapped/UnitManager	Void Init(UnitPresentationFactory, Simulation, StaticGameData, IGameDependenciesProvider)	add	CosmeticArmyColorsLoadedSignal
+183C05790	RGame.dll/Uncapped/UnitManager	Void Init(UnitPresentationFactory, Simulation, StaticGameData, IGameDependenciesProvider)	add	PerspectiveArmyColorsChangedSignal
+183C06930	RGame.dll/Uncapped/UnitManager	Void OnUnitFinishLoading(IntKey`1[UnitType])	post	PrewarmVFXSignal
+183C06930	RGame.dll/Uncapped/UnitManager	Void OnUnitFinishLoading(IntKey`1[UnitType])	post	RegisterKillStreakSignal
+183C11790	RGame.dll/Uncapped/Utils/RGameMainListenerStack	Void RegisterListeners()	add	DisconnectQuitGameSignal
+183C11790	RGame.dll/Uncapped/Utils/RGameMainListenerStack	Void RegisterListeners()	add	UIPostGameFlowEndSignal
+183C118F0	RGame.dll/Uncapped/Utils/RGameMainListenerStack	Void UnregisterListeners()	remove	DisconnectQuitGameSignal
+183C118F0	RGame.dll/Uncapped/Utils/RGameMainListenerStack	Void UnregisterListeners()	remove	UIPostGameFlowEndSignal
+183C13910	RGame.dll/Uncapped/Systems/CapacitySystem	CapacitySystem(IGameDependenciesProvider)	add	CapacityInitializedSignal
+183C13910	RGame.dll/Uncapped/Systems/CapacitySystem	CapacitySystem(IGameDependenciesProvider)	add	CapacityReleaseSignal
+183C17480	RGame.dll/Uncapped/Systems/DeathSpawnPrefabSystem	DeathSpawnPrefabSystem(IGameDependenciesProvider)	add	SpawnPrefabSignal
+183C1A110	RGame.dll/Uncapped/Systems/DebugDrawSystem	DebugDrawSystem(IGameDependenciesProvider)	add	DebugDrawPopupTextSignal
+183C21970	RGame.dll/Uncapped/Systems/DynamicResolutionSystem	DynamicResolutionSystem(IGameDependenciesProvider)	add	ToggleDynamicResolutionTuningSignal
+183C220E0	RGame.dll/Uncapped/Systems/EmoteSystem	EmoteSystem(IGameDependenciesProvider)	add	EmoteSignal
+183C220E0	RGame.dll/Uncapped/Systems/EmoteSystem	EmoteSystem(IGameDependenciesProvider)	add	RegisterEmoteSignal
+183C220E0	RGame.dll/Uncapped/Systems/EmoteSystem	EmoteSystem(IGameDependenciesProvider)	add	UnregisterEmoteSignal
+183C23A30	RGame.dll/Uncapped/Systems/ExpansionCreatedSystem	Void OnUnitsInitialized(Object, UnitEventArgs)	post	ExpansionBuiltSignal
+183C23D80	RGame.dll/Uncapped/Systems/ExpansionCreatedSystem	Void OnFrameUpdated(Object, FrameUpdatedEventArgs)	post	ExpansionWorkersCreatedSignal
+183C24440	RGame.dll/Uncapped/Systems/FixedRotationSystem	FixedRotationSystem(IGameDependenciesProvider)	add	FixedRotationComponent
+183C252C0	RGame.dll/Uncapped/Systems/FundSystem	FundSystem(IGameDependenciesProvider)	add	LocalArmyChangedSignal
+183C25D30	RGame.dll/Uncapped/Systems/HealthSystem	HealthSystem(IGameDependenciesProvider)	add	HealthComponentInitializedSignal
+183C25D30	RGame.dll/Uncapped/Systems/HealthSystem	HealthSystem(IGameDependenciesProvider)	add	HealthPresenterInitializedSignal
+183C25D30	RGame.dll/Uncapped/Systems/HealthSystem	HealthSystem(IGameDependenciesProvider)	add	PerspectiveArmyColorsChangedSignal
+183C271E0	RGame.dll/Uncapped/Systems/HealthSystem	Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)	post	AddPresentationLabelSignal
+183C28130	RGame.dll/Uncapped/Systems/InstancedVFXSystem	InstancedVFXSystem(IGameDependenciesProvider)	add	ClearRootedVFXSignal
+183C28130	RGame.dll/Uncapped/Systems/InstancedVFXSystem	InstancedVFXSystem(IGameDependenciesProvider)	add	GameSpeedChangedSignal
+183C28130	RGame.dll/Uncapped/Systems/InstancedVFXSystem	InstancedVFXSystem(IGameDependenciesProvider)	add	LooseVFXSignal
+183C28130	RGame.dll/Uncapped/Systems/InstancedVFXSystem	InstancedVFXSystem(IGameDependenciesProvider)	add	PrewarmVFXSignal
+183C28130	RGame.dll/Uncapped/Systems/InstancedVFXSystem	InstancedVFXSystem(IGameDependenciesProvider)	add	RootedVFXSignal
+183C2DB70	RGame.dll/Uncapped/Systems/KillStreakSystem	KillStreakSystem(IGameDependenciesProvider)	add	RegisterKillStreakSignal
+183C32DE0	RGame.dll/Uncapped/Systems/LightLimiterSystem	LightLimiterSystem(IGameDependenciesProvider)	add	LightRequestSignal
+183C33C10	RGame.dll/Uncapped/Systems/LightLimiterSystem	Void LimitEntityLightsBasedOnPriority()	post	ValidatedLightSignal
+183C35650	RGame.dll/Uncapped/Systems/LightSystem	LightSystem(IGameDependenciesProvider)	add	ValidatedLightSignal
+183C36540	RGame.dll/Uncapped/Systems/MapSystem	MapSystem(IGameDependenciesProvider)	add	CosmeticArmyColorsLoadedSignal
+183C36540	RGame.dll/Uncapped/Systems/MapSystem	MapSystem(IGameDependenciesProvider)	add	ExpansionBuiltSignal
+183C36540	RGame.dll/Uncapped/Systems/MapSystem	MapSystem(IGameDependenciesProvider)	add	GameSpeedChangedSignal
+183C36540	RGame.dll/Uncapped/Systems/MapSystem	MapSystem(IGameDependenciesProvider)	add	LocalArmyChangedSignal
+183C39DA0	RGame.dll/Uncapped/Systems/PresentationLabelsSystem	PresentationLabelsSystem(IGameDependenciesProvider)	add	AddPresentationLabelSignal
+183C46FC0	RGame.dll/Uncapped/Systems/RepresentativeSystem	Void PromoteToRep(IEventOwner, Boolean)	post	AddPresentationLabelSignal
+183C478F0	RGame.dll/Uncapped/Systems/RepresentativeSystem	Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)	post	AddPresentationLabelSignal
+183C4B8E0	RGame.dll/Uncapped/Systems/SpawnWorkerSystem	SpawnWorkerSystem(IGameDependenciesProvider)	add	LocalArmyChangedSignal
+183C4D230	RGame.dll/Uncapped/Systems/SpraySystem	SpraySystem(IGameDependenciesProvider)	add	SpraySignal
+183C50350	RGame.dll/Uncapped/Systems/TimelineSystem	TimelineSystem(IGameDependenciesProvider)	add	RegisterTimelineSignal
+183C50E90	RGame.dll/Uncapped/Systems/TimeSystem	TimeSystem(IGameDependenciesProvider)	add	AddTimePresenterSignal
+183C50E90	RGame.dll/Uncapped/Systems/TimeSystem	TimeSystem(IGameDependenciesProvider)	add	GameSpeedChangedSignal
+183C50E90	RGame.dll/Uncapped/Systems/TimeSystem	TimeSystem(IGameDependenciesProvider)	add	LocalArmyChangedSignal
+183C50E90	RGame.dll/Uncapped/Systems/TimeSystem	TimeSystem(IGameDependenciesProvider)	add	RemoveTimePresenterSignal
+183C5E090	RGame.dll/Uncapped/Systems/TracerSystem	TracerSystem(IGameDependenciesProvider)	add	TracerEvent
+183C604E0	RGame.dll/Uncapped/Systems/TracerSystem	Void PlayHit(VisualEffect, Vector3, Vector3, Nullable`1[Int32], Nullable`1[Single])	post	LooseVFXSignal
+183C61C90	RGame.dll/Uncapped/Systems/TracerSystem	Boolean ProcessState(TracerSystem+TracerState)	post	RootedVFXSignal
+183C71850	RGame.dll/Uncapped/UI/ProvingGroundsMatchResultVM	Void GetReward()	post	UIPostGameFlowSignal
+183C72550	RGame.dll/Uncapped/UI/ProvingGroundsMatchResultVM	Void RefreshViewModel()	post	UIShowSimpleDialogSignal
+183C72A80	RGame.dll/Uncapped/UI/ProvingGroundsMatchResultVM	Void OnContinue()	post	UIPostGameFlowSignal
+183C73D40	RGame.dll/Uncapped/UI/ProvingGroundsUnitChoiceDialogVM	Void OnSelectionConfirm()	post	UIPostGamePGUnitChoiceSelectedSignal
+183C77C50	RGame.dll/Uncapped/UI/BoundButtonHotkeyVM	Void Initialize()	add	HotkeyBindingResultModel
+183C77D30	RGame.dll/Uncapped/UI/BoundButtonHotkeyVM	Void Release()	remove	HotkeyBindingResultModel
+183C7F450	RGame.dll/Uncapped/UI/UIAudioEventConfig	Void Uncapped.UI.IUIEventConfig.Trigger(UIEventContextData)	post	LooseAudioSignal
+183C7FF00	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void Initialize()	add	LocalArmyChangedSignal
+183C7FF00	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void Initialize()	add	UIHideInGameSelectorSignal
+183C80240	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void Release()	remove	LocalArmyChangedSignal
+183C80240	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void Release()	remove	UIHideInGameSelectorSignal
+183C80450	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void TryToggleEmoteSpraySelector()	post	UIHideInGameSelectorSignal
+183C80530	RGame.dll/Uncapped/UI/UICosmeticAbilities	Void StartPerformSpray()	post	SprayStartInputSignal
+183C80D90	RGame.dll/Uncapped/UI/UIEmoteDisplay	Void Initialize()	post	RegisterEmoteSignal
+183C80E40	RGame.dll/Uncapped/UI/UIEmoteDisplay	Void Release()	post	UnregisterEmoteSignal
+183C81500	RGame.dll/Uncapped/UI/UIPerformEmoteButton	Void PerformEmote()	post	EmoteSignal
+183C81500	RGame.dll/Uncapped/UI/UIPerformEmoteButton	Void PerformEmote()	post	UIHideInGameSelectorSignal
+183C81AF0	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Initialize()	add	CountdownFinishedSignal
+183C81AF0	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Initialize()	add	PointerEndHoverPlayerDeckUnitSignal
+183C81AF0	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Initialize()	add	PointerStartHoverPlayerDeckUnitSignal
+183C81E20	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Release()	remove	CountdownFinishedSignal
+183C81E20	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Release()	remove	PointerEndHoverPlayerDeckUnitSignal
+183C81E20	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void Release()	remove	PointerStartHoverPlayerDeckUnitSignal
+183C829A0	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void OnShowDeckUIPeformed(InputAction+CallbackContext)	post	UIIntelligenceBarVisibilitySignal
+183C82BC0	RGame.dll/Uncapped/UI/UIIntelligenceBar	Void OnShowDeckUICanceled(InputAction+CallbackContext)	post	UIIntelligenceBarVisibilitySignal
+183C83D90	RGame.dll/Uncapped/UI/InGamePlayerProfileDataVM	Void Initialize()	add	LocalArmyChangedSignal
+183C83D90	RGame.dll/Uncapped/UI/InGamePlayerProfileDataVM	Void Initialize()	add	PointerStartHoverUnitDeckSlotSignal
+183C84070	RGame.dll/Uncapped/UI/InGamePlayerProfileDataVM	Void Release()	remove	LocalArmyChangedSignal
+183C84070	RGame.dll/Uncapped/UI/InGamePlayerProfileDataVM	Void Release()	remove	PointerStartHoverUnitDeckSlotSignal
+183C85920	RGame.dll/Uncapped/UI/PingButtonVM	Void StartPerformPing()	post	PingStartInputSignal
+183C86480	RGame.dll/Uncapped/UI/UIPingController	Void Initialize()	add	LocalArmyChangedSignal
+183C86540	RGame.dll/Uncapped/UI/UIPingController	Void Release()	remove	LocalArmyChangedSignal
+183C86600	RGame.dll/Uncapped/UI/UIPingController	Void TryTogglePingSelector()	post	UIHideInGameSelectorSignal
+183C86790	RGame.dll/Uncapped/UI/UIPingController	Void Show()	add	PingStartInputSignal
+183C86790	RGame.dll/Uncapped/UI/UIPingController	Void Show()	add	UIHideInGameSelectorSignal
+183C86B10	RGame.dll/Uncapped/UI/UIPingController	Void Hide(Boolean)	remove	PingStartInputSignal
+183C86B10	RGame.dll/Uncapped/UI/UIPingController	Void Hide(Boolean)	remove	UIHideInGameSelectorSignal
+183C87850	RGame.dll/Uncapped/UI/UIBoundButtonHotkeyText	Void Initialize()	add	HotkeyBindingResultModel
+183C87930	RGame.dll/Uncapped/UI/UIBoundButtonHotkeyText	Void Release()	remove	HotkeyBindingResultModel
+183C87E00	RGame.dll/Uncapped/UI/UIGameCompletedContent	Void Release()	post	UIHideSpinnerDialogSignal
+183C88BC0	RGame.dll/Uncapped/UI/UIGameCompletedContent+<Coroutine_EndSimulation>d__21	Boolean MoveNext()	post	UIHideSpinnerDialogSignal
+183C88BC0	RGame.dll/Uncapped/UI/UIGameCompletedContent+<Coroutine_EndSimulation>d__21	Boolean MoveNext()	post	UIShowSpinnerDialogSignal
+183C895B0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnQuitGame()	post	DisconnectQuitGameSignal
+183C896B0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnStartJoiningGame()	add	GameConnectionActionReceiveDelayed
+183C896B0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnStartJoiningGame()	add	GameConnectionActionReceiveRestored
+183C896B0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnStartJoiningGame()	add	GameConnectionLost
+183C896B0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnStartJoiningGame()	add	GameConnectionRestablished
+183C899D0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnGameStateCleanedUp(RGameConsts+SimulationShutdownReason)	remove	GameConnectionActionReceiveDelayed
+183C899D0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnGameStateCleanedUp(RGameConsts+SimulationShutdownReason)	remove	GameConnectionActionReceiveRestored
+183C899D0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnGameStateCleanedUp(RGameConsts+SimulationShutdownReason)	remove	GameConnectionLost
+183C899D0	RGame.dll/Uncapped/UI/UIGameConnectionStatus	Void OnGameStateCleanedUp(RGameConsts+SimulationShutdownReason)	remove	GameConnectionRestablished
+183C8BC30	RGame.dll/Uncapped/UI/UIInGameContent	Void Initialize()	add	CountdownFinishedSignal
+183C8C000	RGame.dll/Uncapped/UI/UIInGameContent	Void Release()	remove	CountdownFinishedSignal
+183C8D3D0	RGame.dll/Uncapped/UI/UIInGameContent+<GameIntroCompleted>d__48	Boolean MoveNext()	post	GameIntroCompletedSignal
+183C93490	RGame.dll/Uncapped/UI/BattlepassFinalRewardVM	Void Initialize()	add	BattlepassFinalRewardSelectedSignal
+183C93490	RGame.dll/Uncapped/UI/BattlepassFinalRewardVM	Void Initialize()	add	SelectedProgressionRewardItemChangedSignal
+183C935E0	RGame.dll/Uncapped/UI/BattlepassFinalRewardVM	Void Release()	remove	BattlepassFinalRewardSelectedSignal
+183C935E0	RGame.dll/Uncapped/UI/BattlepassFinalRewardVM	Void Release()	remove	SelectedProgressionRewardItemChangedSignal
+183C94F20	RGame.dll/Uncapped/UI/BattlepassPostGameVM	Void OnContinue()	post	UIPostGameFlowSignal
+183C96400	RGame.dll/Uncapped/UI/BundleItemPreviewVM	Void OnItemSelected()	post	SelectedBundleItemChangedSignal
+183C96D30	RGame.dll/Uncapped/UI/BundlePreviewVM	Void Initialize()	add	SelectedBundleItemChangedSignal
+183C96E00	RGame.dll/Uncapped/UI/BundlePreviewVM	Void Release()	remove	SelectedBundleItemChangedSignal
+183C97160	RGame.dll/Uncapped/UI/BundlePreviewVM	Void AutoSelectFirstItem()	post	SelectedBundleItemChangedSignal
+183C97FB0	RGame.dll/Uncapped/UI/BundlePreviewVM	Void RefreshViewModel()	post	SelectedBundleItemChangedSignal
+183C9C470	RGame.dll/Uncapped/UI/UICollectionUnitInfoScreen	Void Initialize()	add	SelectedCollectionUnitSignal
+183C9C540	RGame.dll/Uncapped/UI/UICollectionUnitInfoScreen	Void Release()	remove	SelectedCollectionUnitSignal
+183C9C6A0	RGame.dll/Uncapped/UI/UICollectionUnitInfoScreen	Void SelectNextUnit(Boolean)	post	SelectNextCollectionUnitSignal
+183C9D1F0	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitItemVM	Void OnPerformedAction(InputAction+CallbackContext)	post	SelectedArmyColorUnitSignal
+183C9E080	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void Initialize()	add	SelectCosmeticItemSignal
+183C9E080	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void Initialize()	add	SelectedArmyColorUnitSignal
+183C9E080	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void Initialize()	post	SelectedArmyColorUnitSignal
+183C9E2E0	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void Release()	remove	SelectCosmeticItemSignal
+183C9E2E0	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void Release()	remove	SelectedArmyColorUnitSignal
+183C9E510	RGame.dll/Uncapped/UI/SelectArmyColorPreviewUnitVM	Void OnSelectNextUnit(Boolean)	post	SelectedArmyColorUnitSignal
+183CA3E70	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Initialize()	add	ConfirmSelectCosmeticItemSignal
+183CA3E70	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Initialize()	add	CosmeticSlotSelectedSignal
+183CA3E70	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Initialize()	add	SelectCosmeticItemSignal
+183CA4340	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Release()	remove	ConfirmSelectCosmeticItemSignal
+183CA4340	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Release()	remove	CosmeticSlotSelectedSignal
+183CA4340	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void Release()	remove	SelectCosmeticItemSignal
+183CA4AD0	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void RefreshViewModel()	post	CosmeticSlotSelectedSignal
+183CA4AD0	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void RefreshViewModel()	post	SelectCosmeticItemSignal
+183CA5DE0	RGame.dll/Uncapped/UI/SelectCosmeticVM	Void OnSelectAndConfirm(ConfirmSelectCosmeticItemSignal)	post	SelectCosmeticItemSignal
+183CA7440	RGame.dll/Uncapped/UI/SelectUnitCosmeticPreviewVM	Void Initialize()	add	SelectCosmeticItemSignal
+183CA7510	RGame.dll/Uncapped/UI/SelectUnitCosmeticPreviewVM	Void Release()	remove	SelectCosmeticItemSignal
+183CAA4E0	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void Initialize()	add	ConnectionStatusSignal
+183CAA4E0	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void Initialize()	post	EnterCustomGameLobbySignal
+183CAAB80	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void Release()	remove	ConnectionStatusSignal
+183CAB820	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void LeaveLobby(Boolean)	post	PredictJoiningGameFailedSignal
+183CAC770	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void OnLobbyCreated(Error)	post	PredictJoiningGameFailedSignal
+183CACF90	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void OnLobbyClosed(LobbyCloseType)	post	PredictJoiningGameFailedSignal
+183CAD040	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void OnCustomGameCreated(Error)	post	PredictJoiningGameFailedSignal
+183CAD7C0	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void ValidateActionsAndPredictNewState(List`1[FrontPb.LobbyStateUpdateAction], List`1[FrontPb.LobbyStateUpdateAction])	post	PredictJoiningGameFailedSignal
+183CAEDE0	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void PredictTryingToEnterGame()	post	PredictJoiningGameSignal
+183CAEE70	RGame.dll/Uncapped/UI/CustomGameLobbyManager	Void PredictEnterGameFailed()	post	PredictJoiningGameFailedSignal
+183CB0560	RGame.dll/Uncapped/UI/CustomGameMainScreenVM	Void Initialize()	add	ConnectionStatusSignal
+183CB0B20	RGame.dll/Uncapped/UI/CustomGameMainScreenVM	Void Release()	remove	ConnectionStatusSignal
+183CD9A80	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void Release()	post	PointerStopHoverActiveAbilitySignal
+183CDA100	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void UnityEngine.EventSystems.IPointerEnterHandler.OnPointerEnter(PointerEventData)	post	PointerStartHoverActiveAbilitySignal
+183CDA160	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void UnityEngine.EventSystems.IPointerExitHandler.OnPointerExit(PointerEventData)	post	PointerStopHoverActiveAbilitySignal
+183CDA1D0	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void UnityEngine.EventSystems.IBeginDragHandler.OnBeginDrag(PointerEventData)	post	PointerStartHoverActiveAbilitySignal
+183CDA240	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void UnityEngine.EventSystems.IDragHandler.OnDrag(PointerEventData)	post	PointerStartHoverActiveAbilitySignal
+183CDA2B0	RGame.dll/Uncapped/UI/AbilityDeckSlotVM	Void UnityEngine.EventSystems.IEndDragHandler.OnEndDrag(PointerEventData)	post	PointerStopHoverActiveAbilitySignal
+183CDB1F0	RGame.dll/Uncapped/UI/DeckRecommendationDialogVM	Void OnLoadDeck()	post	DeckChangedEvent
+183CDB4A0	RGame.dll/Uncapped/UI/DeckRecommendationDialogVM	Void OnAnyRecommendedDeckClicked()	post	AnyRecommendedDeckSelectedSignal
+183CDCB90	RGame.dll/Uncapped/UI/EditDeckVM	Void Initialize()	add	SelectUnitDeckSlotSignal
+183CDCFB0	RGame.dll/Uncapped/UI/EditDeckVM	Void Release()	remove	SelectUnitDeckSlotSignal
+183CDF1F0	RGame.dll/Uncapped/UI/ImportDeckVM	Void Initialize()	add	MatchmakingStatusSignal
+183CDF400	RGame.dll/Uncapped/UI/ImportDeckVM	Void Release()	remove	MatchmakingStatusSignal
+183CE1330	RGame.dll/Uncapped/UI/LoadSaveDeckVM	Void Initialize()	add	MatchmakingStatusSignal
+183CE18B0	RGame.dll/Uncapped/UI/LoadSaveDeckVM	Void Release()	remove	MatchmakingStatusSignal
+183CE2350	RGame.dll/Uncapped/UI/LoadSaveDeckVM	Void Load()	post	DeckChangedEvent
+183CE7640	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void Initialize()	add	MatchmakingStatusSignal
+183CE7640	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void Initialize()	add	SteamInventoryUpdatedSignal
+183CE78E0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void Release()	remove	MatchmakingStatusSignal
+183CE78E0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void Release()	remove	SteamInventoryUpdatedSignal
+183CE7EA0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void Back()	post	UIBackSignal
+183CE7F00	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void OnRemoveButton()	post	UIBackSignal
+183CE7FA0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void PerformConfirm()	post	UIBackSignal
+183CE80B0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void SwapUnit(IntKey`1[UnitType], Int32)	post	DeckChangedEvent
+183CE83F0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void EquipUnit(IntKey`1[UnitType], Int32, Boolean)	post	DeckChangedEvent
+183CE86C0	RGame.dll/Uncapped/UI/SelectDeckUnitVM	Void RemoveUnit(Int32)	post	DeckChangedEvent
+183CEF080	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Initialize()	add	PointerEndHoverUnitDeckSlotSignal
+183CEF080	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Initialize()	add	PointerStartHoverActiveAbilitySignal
+183CEF080	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Initialize()	add	PointerStopHoverActiveAbilitySignal
+183CEF230	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Release()	remove	PointerEndHoverUnitDeckSlotSignal
+183CEF230	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Release()	remove	PointerStartHoverActiveAbilitySignal
+183CEF230	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void Release()	remove	PointerStopHoverActiveAbilitySignal
+183CEF450	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void OnSelectSlot()	post	SelectUnitDeckSlotSignal
+183CEF740	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void OnPointerEnterDeckSlot()	post	PointerStartHoverUnitDeckSlotSignal
+183CEF800	RGame.dll/Uncapped/UI/UnitDeckSlotVM	Void OnPointerExitDeckSlot()	post	PointerEndHoverUnitDeckSlotSignal
+183CFC250	RGame.dll/Uncapped/UI/UnitVM	Void Initialize()	add	SteamInventoryUpdatedSignal
+183CFC250	RGame.dll/Uncapped/UI/UnitVM	Void Initialize()	add	UXTailoringStatusChangedSignal
+183CFC3D0	RGame.dll/Uncapped/UI/UnitVM	Void Release()	remove	SteamInventoryUpdatedSignal
+183CFC3D0	RGame.dll/Uncapped/UI/UnitVM	Void Release()	remove	UXTailoringStatusChangedSignal
+183D01AE0	RGame.dll/Uncapped/UI/FriendVM	Void OnInviteTo1v1CustomGame()	post	UIShowSimpleDialogSignal
+183D01D20	RGame.dll/Uncapped/UI/FriendVM	Void OnInviteTo2v2()	post	UIShowSimpleDialogSignal
+183D02170	RGame.dll/Uncapped/UI/FriendVM	Void OnInviteTo2vAI()	post	UIShowSimpleDialogSignal
+183D025C0	RGame.dll/Uncapped/UI/FriendVM	Void OnSpectate()	post	JoiningGameSignal
+183D043C0	RGame.dll/Uncapped/UI/UIFriendsListMainScreen	Void Initialize()	add	MatchmakingStatusSignal
+183D047A0	RGame.dll/Uncapped/UI/UIFriendsListMainScreen	Void Release()	remove	MatchmakingStatusSignal
+183D04F20	RGame.dll/Uncapped/UI/ItemPreviewerVM	Void Initialize()	add	ShopPreviewItemClickedSignal
+183D04FF0	RGame.dll/Uncapped/UI/ItemPreviewerVM	Void Release()	remove	ShopPreviewItemClickedSignal
+183D057D0	RGame.dll/Uncapped/UI/KoreanComplianceDialogVM	Void Initialize()	add	ConnectionStatusSignal
+183D05900	RGame.dll/Uncapped/UI/KoreanComplianceDialogVM	Void Release()	remove	ConnectionStatusSignal
+183D06B20	RGame.dll/Uncapped/UI/UILoginFlowController	Void Initialize()	add	ConnectionStatusSignal
+183D06BF0	RGame.dll/Uncapped/UI/UILoginFlowController	Void Release()	remove	ConnectionStatusSignal
+183D07FD0	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow	Void Initialize()	add	ConnectionStatusSignal
+183D08390	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow	Void Release()	remove	ConnectionStatusSignal
+183D08C60	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow	Void StopPopupFlow()	post	MainMenuEntryPopupFlowStateSignal
+183D09340	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow	Void OnSucceededToJoinGame(GameData, GameConnectionInfo)	post	JoiningGameSignal
+183D0A660	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow+<EntryPopupFlow>d__32	Boolean MoveNext()	post	MainMenuEntryPopupFlowStateSignal
+183D0ABB0	RGame.dll/Uncapped/UI/UIMainMenuEntryPopupFlow+<ProcessUpdateHandle>d__23	Boolean MoveNext()	post	MainMenuEntryPopupFlowStateSignal
+183D0B590	RGame.dll/Uncapped/UI/ActiveBindingHotkeyVM	Void Initialize()	add	HotkeyBindingItemModel
+183D0B590	RGame.dll/Uncapped/UI/ActiveBindingHotkeyVM	Void Initialize()	add	InvalidKeyBindRequestSignal
+183D0B6D0	RGame.dll/Uncapped/UI/ActiveBindingHotkeyVM	Void Release()	remove	HotkeyBindingItemModel
+183D0B6D0	RGame.dll/Uncapped/UI/ActiveBindingHotkeyVM	Void Release()	remove	InvalidKeyBindRequestSignal
+183D0ECE0	RGame.dll/Uncapped/UI/FogOfWarSettingModel	Void ApplyChange(Int32)	post	RefreshFogOfWarModeSignal
+183D11CB0	RGame.dll/Uncapped/UI/HotkeyBindingItemVM	Void OnHotkeyBindRequested()	post	HotkeyBindingItemModel
+183D12BF0	RGame.dll/Uncapped/UI/HotkeyBindingResultVM	Void Initialize()	add	HotkeyBindingResultModel
+183D12CD0	RGame.dll/Uncapped/UI/HotkeyBindingResultVM	Void Release()	remove	HotkeyBindingResultModel
+183D13C50	RGame.dll/Uncapped/UI/IngameMusicSelectionVM	Void Initialize()	add	PlayerMusicSelectionChangedSignal
+183D13C50	RGame.dll/Uncapped/UI/IngameMusicSelectionVM	Void Initialize()	add	PreviewMusicTrackChangedSignal
+183D14320	RGame.dll/Uncapped/UI/IngameMusicSelectionVM	Void Release()	remove	PlayerMusicSelectionChangedSignal
+183D14320	RGame.dll/Uncapped/UI/IngameMusicSelectionVM	Void Release()	remove	PreviewMusicTrackChangedSignal
+183D15C70	RGame.dll/Uncapped/UI/IngameMusicTrackVM	Void OnStartPreviewMusicTrack()	post	PreviewMusicTrackChangedSignal
+183D15F80	RGame.dll/Uncapped/UI/IngameMusicTrackVM	Void OnMusicTrackSelectionChanged(Boolean)	post	PlayerMusicSelectionChangedSignal
+183D16420	RGame.dll/Uncapped/UI/IngameMusicTrackVM	Void ResetMusicSelection()	post	PlayerMusicSelectionChangedSignal
+183D16970	RGame.dll/Uncapped/UI/InputActionLocalizationVM	Void Initialize()	add	HotkeyBindingResultModel
+183D16A50	RGame.dll/Uncapped/UI/InputActionLocalizationVM	Void Release()	remove	HotkeyBindingResultModel
+183D19780	RGame.dll/Uncapped/UI/OptionPresetEnumDropdownVM	Void Initialize()	add	RefreshPresetDisplaySignal
+183D19840	RGame.dll/Uncapped/UI/OptionPresetEnumDropdownVM	Void Release()	remove	RefreshPresetDisplaySignal
+183D26160	RGame.dll/Uncapped/UI/PlayScreenVM	Void Initialize()	add	MainMenuEntryPopupFlowStateSignal
+183D26620	RGame.dll/Uncapped/UI/PlayScreenVM	Void Release()	remove	MainMenuEntryPopupFlowStateSignal
+183D29200	RGame.dll/Uncapped/UI/PlayerProfileModel	Void Uncapped.UI.IObservableModel.Observe(IModelObserver)	add	SteamInventoryUpdatedSignal
+183D293B0	RGame.dll/Uncapped/UI/PlayerProfileModel	Void Uncapped.UI.IObservableModel.Unobserve(IModelObserver)	remove	SteamInventoryUpdatedSignal
+183D2E3C0	RGame.dll/Uncapped/UI/ProgressionRewardItemVM	Void OnItemSelected()	post	SelectedProgressionRewardItemChangedSignal
+183D32AF0	RGame.dll/Uncapped/UI/ProgressionVM	Void Initialize()	add	SelectedBundleItemChangedSignal
+183D32AF0	RGame.dll/Uncapped/UI/ProgressionVM	Void Initialize()	add	SelectedProgressionRewardItemChangedSignal
+183D32C40	RGame.dll/Uncapped/UI/ProgressionVM	Void Release()	remove	SelectedBundleItemChangedSignal
+183D32C40	RGame.dll/Uncapped/UI/ProgressionVM	Void Release()	remove	SelectedProgressionRewardItemChangedSignal
+183D33300	RGame.dll/Uncapped/UI/ProgressionVM	Void SelectItemByLevel(UInt32, Boolean)	post	SelectedProgressionRewardItemChangedSignal
+183D33550	RGame.dll/Uncapped/UI/ProgressionVM	Void AutoSelectItem()	post	BattlepassFinalRewardSelectedSignal
+183D37620	RGame.dll/Uncapped/UI/RewardGrantedDialogVM	Void Continue()	post	UIPostGameFlowSignal
+183D3BA30	RGame.dll/Uncapped/UI/UIUnit3DRenderer	Void Initialize()	add	ResetSystemsAndManagersSignal
+183D3BB60	RGame.dll/Uncapped/UI/UIUnit3DRenderer	Void Release()	remove	ResetSystemsAndManagersSignal
+183D3EFC0	RGame.dll/Uncapped/UI/DigitalCurrencyVM	Void Initialize()	add	SteamInventoryUpdatedSignal
+183D3F120	RGame.dll/Uncapped/UI/DigitalCurrencyVM	Void Release()	remove	SteamInventoryUpdatedSignal
+183D3FE60	RGame.dll/Uncapped/UI/PurchaseProcessingVM	Void Initialize()	add	SteamCraftItemsResults
+183D400A0	RGame.dll/Uncapped/UI/PurchaseProcessingVM	Void Release()	remove	SteamCraftItemsResults
+183D40330	RGame.dll/Uncapped/UI/PurchaseProcessingVM	Void PurchaseCompleteInternal(SteamCraftItemsResults)	post	UIShowPurchaseErrorDialogSignal
+183D40870	RGame.dll/Uncapped/UI/PurchaseProcessingVM	Void ShowErrorPopup(SteamInventory+CraftItemStatus)	post	UIShowPurchaseErrorDialogSignal
+183D413F0	RGame.dll/Uncapped/UI/RewardItemVM	Void OnShopPreviewItemClicked()	post	ShopPreviewItemClickedSignal
+183D42E20	RGame.dll/Uncapped/UI/ShopItemPreviewScreenVM	Void RefreshViewModel()	post	ShopPreviewItemClickedSignal
+183D47CF0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void Initialize()	add	SteamServersConnectedSignal
+183D47CF0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void Initialize()	add	SteamServersDisconnectedSignal
+183D47EC0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void Release()	remove	SteamServersConnectedSignal
+183D47EC0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void Release()	remove	SteamServersDisconnectedSignal
+183D486A0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void FinalizePurchase()	post	UIShowPurchaseErrorDialogSignal
+183D48AC0	RGame.dll/Uncapped/UI/ShopPurchaseItemVM	Void ShowErrorPopup(SteamInventory+CraftItemStatus)	post	UIShowPurchaseErrorDialogSignal
+183D4B250	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Initialize()	add	SteamCraftItemsResults
+183D4B250	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Initialize()	add	SteamDuplicateToCurrencyResults
+183D4B250	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Initialize()	add	SteamInventoryUpdatedSignal
+183D4B460	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Release()	remove	SteamCraftItemsResults
+183D4B460	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Release()	remove	SteamDuplicateToCurrencyResults
+183D4B460	RGame.dll/Uncapped/UI/UIShopOpenLootBoxVM	Void Release()	remove	SteamInventoryUpdatedSignal
+183D4DFF0	RGame.dll/Uncapped/UI/UIShopRewardUnlockVM	Void OnEquipButtonClicked()	post	UIShopRewardUnlockEquipSignal
+183D4E040	RGame.dll/Uncapped/UI/UIShopRewardUnlockVM	Void OnContinueButtonClicked()	post	UIShopRewardUnlockContinueSignal
+183D4E2F0	RGame.dll/Uncapped/UI/UIBackListenerComponent	Void Initialize()	add	UIBackSignal
+183D4E3F0	RGame.dll/Uncapped/UI/UIBackListenerComponent	Void Release()	remove	UIBackSignal
+183D4F320	RGame.dll/Uncapped/UI/UIFTUEQuitButton	Void QuitToMainMenu()	post	QuitFTUESignal
+183D502F0	RGame.dll/Uncapped/UI/UIMenuController	Void Initialize()	add	MatchmakingStatusSignal
+183D502F0	RGame.dll/Uncapped/UI/UIMenuController	Void Initialize()	add	UIFlowGraphNavigationCompleteSignal
+183D50610	RGame.dll/Uncapped/UI/UIMenuController	Void Release()	remove	MatchmakingStatusSignal
+183D50610	RGame.dll/Uncapped/UI/UIMenuController	Void Release()	remove	UIFlowGraphNavigationCompleteSignal
+183D51570	RGame.dll/Uncapped/UI/UIRestartFTUEButton	Void RestartSerializedCallback()	post	RestartFTUESignal
+183D51C70	RGame.dll/Uncapped/UI/MenuFlowController	Void Init(SignalRouter, FlowGraph)	post	UIFlowGraphNavigationCompleteSignal
+183D52050	RGame.dll/Uncapped/UI/MenuFlowController	Void OnActiveNodeChanged()	post	UIFlowGraphNavigationCompleteSignal
+183D55DF0	RGame.dll/Uncapped/UI/ShowUIObjectNode	Void StartListeners()	add	UIBackSignal
+183D56570	RGame.dll/Uncapped/UI/ShowUIObjectNode	Void StopListeners()	remove	UIBackSignal
+183D56BF0	RGame.dll/Uncapped/UI/ShowUIObjectNode	Void OnUIButtonSignal(UIButtonSignalData)	post	UIBackSignal
+183D583B0	RGame.dll/Uncapped/UI/CustomGameNotification	Void OnLobbyClosed(LobbyCloseType)	post	UIShowSimpleDialogSignal
+183D58620	RGame.dll/Uncapped/UI/CustomGameNotification	Void OnLobbyCreationFailed()	post	UIShowSimpleDialogSignal
+183D58810	RGame.dll/Uncapped/UI/CustomGameNotification	Void UpdateStatusVisibility()	post	DismissUINotificationSignal
+183D58810	RGame.dll/Uncapped/UI/CustomGameNotification	Void UpdateStatusVisibility()	post	UINotificationDataSignal
+183D58DF0	RGame.dll/Uncapped/UI/MatchmakingNotification	MatchmakingNotification(SignalRouter, IUIObjectPool)	add	MatchmakingStatusSignal
+183D59040	RGame.dll/Uncapped/UI/MatchmakingNotification	Void Finalize()	remove	MatchmakingStatusSignal
+183D59320	RGame.dll/Uncapped/UI/MatchmakingNotification	MatchmakingStatusPanelVM InitViewModelIfNecessary()	post	UINotificationDataSignal
+183D59650	RGame.dll/Uncapped/UI/MatchmakingNotification	Void OnMatchmakingSignal(MatchmakingStatusSignal)	post	DismissUINotificationSignal
+183D5D850	RGame.dll/Uncapped/UI/LeaguePromotionVM	Void OnContinue()	post	UIPostGameFlowSignal
+183D5F1E0	RGame.dll/Uncapped/UI/MatchPlayerProfileVM	Void InviteTo2PlayerParty(GameMode)	post	UIShowSimpleDialogSignal
+183D5F400	RGame.dll/Uncapped/UI/MatchPlayerProfileVM	Void ViewProfile()	post	UIPostGameFlowEndSignal
+183D60040	RGame.dll/Uncapped/UI/MatchResultVM	Void Initialize()	add	PointerStartHoverUnitDeckSlotSignal
+183D60120	RGame.dll/Uncapped/UI/MatchResultVM	Void Release()	remove	PointerStartHoverUnitDeckSlotSignal
+183D610C0	RGame.dll/Uncapped/UI/MatchResultVM	Void OnContinue()	post	UIPostGameFlowSignal
+183D61880	RGame.dll/Uncapped/UI/PostGameLevelUpNoticeVM	Void OnCancel()	post	UIPostGamePopUpDismissSignal
+183D618D0	RGame.dll/Uncapped/UI/PostGameLevelUpNoticeVM	Void OnOk()	post	UIPostGamePopUpDismissSignal
+183D627E0	RGame.dll/Uncapped/UI/QuestProgressVM	Void OnContinue()	post	UIPostGameFlowSignal
+183D65080	RGame.dll/Uncapped/UI/UINotificationController	Void Init(IMenuDependenciesProvider)	add	DismissAllUINotificationsSignal
+183D65080	RGame.dll/Uncapped/UI/UINotificationController	Void Init(IMenuDependenciesProvider)	add	DismissUINotificationSignal
+183D65080	RGame.dll/Uncapped/UI/UINotificationController	Void Init(IMenuDependenciesProvider)	add	UINotificationDataSignal
+183D66B90	RGame.dll/Uncapped/UI/UIOptionsMenu	Void OnPlayFTUEButtonClicked()	post	StartFTUESignal
+183D671D0	RGame.dll/Uncapped/UI/UIOptionsMenu	Void ResetGraphicsSettings(IResetOptionItem[], ModalConfirmVM)	post	RefreshPresetDisplaySignal
+183D67620	RGame.dll/Uncapped/UI/UIOptionsMenu	Void OnWatchCinematicButtonClicked()	post	PlayCinematicSignal
+183D67820	RGame.dll/Uncapped/UI/UIPopupController	Void Init(IMenuDependenciesProvider)	add	UIHideSpinnerDialogSignal
+183D67820	RGame.dll/Uncapped/UI/UIPopupController	Void Init(IMenuDependenciesProvider)	add	UIShowPurchaseErrorDialogSignal
+183D67820	RGame.dll/Uncapped/UI/UIPopupController	Void Init(IMenuDependenciesProvider)	add	UIShowServerErrorDialogSignal
+183D67820	RGame.dll/Uncapped/UI/UIPopupController	Void Init(IMenuDependenciesProvider)	add	UIShowSimpleDialogSignal
+183D67820	RGame.dll/Uncapped/UI/UIPopupController	Void Init(IMenuDependenciesProvider)	add	UIShowSpinnerDialogSignal
+183D69130	RGame.dll/Uncapped/UI/UIShowContextMenu	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	DragAndDropStartedSignal
+183D69210	RGame.dll/Uncapped/UI/UIShowContextMenu	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	DragAndDropStartedSignal
+183D6B6B0	RGame.dll/Uncapped/UI/DragAndDrop/DragAndDropVM	Void OnBeginDrag(DraggableVM, PointerEventData)	post	DragAndDropStartedSignal
+183D73B10	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveController	Void GameIntroCompleted(GameIntroCompletedSignal)	post	CountdownFinishedSignal
+183D73B10	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveController	Void GameIntroCompleted(GameIntroCompletedSignal)	remove	GameIntroCompletedSignal
+183D73E30	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveController+<Init>d__27	Boolean MoveNext()	add	GameIntroCompletedSignal
+183D73E30	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveController+<Init>d__27	Boolean MoveNext()	post	HideLoadingScreenSignal
+183D75DA0	RGame.dll/Uncapped/ObjectiveFramework/TriggerAnnouncerEvent	Void Execute(IObjectiveContextProvider, IEventOwner, IGameDependenciesProvider)	post	AlertPingSignal
+183D76670	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveOwner	Void Init(Camera, IMenuDependenciesProvider, IGameDependenciesProvider, IObjectiveController)	add	UIModalPopupDisplay
+183D77CC0	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveOwner	Void CleanUp()	remove	UIModalPopupDisplay
+183D7F9F0	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveOwner+<ProcessReady>d__39	Boolean MoveNext()	post	ReadyToPlaySignal
+183D7F9F0	RGame.dll/Uncapped/ObjectiveFramework/ObjectiveOwner+<ProcessReady>d__39	Boolean MoveNext()	post	ShowInGameUISignal
+183D82650	RGame.dll/Uncapped/ObjectiveFramework/FocusFirePopupUITrigger	Void Init(TargetedPopupUIDependencies)	add	CastAtTargetSignal
+183D82730	RGame.dll/Uncapped/ObjectiveFramework/FocusFirePopupUITrigger	Void Release()	remove	CastAtTargetSignal
+183D85820	RGame.dll/Uncapped/ObjectiveFramework/TutorialTargetPopup	Void Init(ObjectiveOwner, IGameDependenciesProvider, IMenuDependenciesProvider, Camera, Canvas)	add	GameIntroCompletedSignal
+183D85D70	RGame.dll/Uncapped/ObjectiveFramework/TutorialTargetPopup	Void CleanUp()	remove	GameIntroCompletedSignal
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	add	DeckChangedEvent
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	add	UIBackSignal
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	remove	DeckChangedEvent
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	remove	UIBackSignal
+183D8D550	RGame.dll/Uncapped/ObjectiveFramework/HighlightAbilityFromUnitSelect+<Await>d__30	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D8EF90	RGame.dll/Uncapped/ObjectiveFramework/HighlightDeckAbilitySlot+<Await>d__22	Boolean MoveNext()	add	UIBackSignal
+183D8EF90	RGame.dll/Uncapped/ObjectiveFramework/HighlightDeckAbilitySlot+<Await>d__22	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D8EF90	RGame.dll/Uncapped/ObjectiveFramework/HighlightDeckAbilitySlot+<Await>d__22	Boolean MoveNext()	remove	UIBackSignal
+183D8EF90	RGame.dll/Uncapped/ObjectiveFramework/HighlightDeckAbilitySlot+<Await>d__22	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	add	DeckChangedEvent
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	add	UIBackSignal
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	remove	DeckChangedEvent
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	remove	UIBackSignal
+183D924B0	RGame.dll/Uncapped/ObjectiveFramework/HighlightEquipFromUnitSelect+<Await>d__25	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D94620	RGame.dll/Uncapped/ObjectiveFramework/HighlightProvingGroundsReward+<Await>d__16	Boolean MoveNext()	add	UIBackSignal
+183D94620	RGame.dll/Uncapped/ObjectiveFramework/HighlightProvingGroundsReward+<Await>d__16	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D94620	RGame.dll/Uncapped/ObjectiveFramework/HighlightProvingGroundsReward+<Await>d__16	Boolean MoveNext()	remove	UIBackSignal
+183D94620	RGame.dll/Uncapped/ObjectiveFramework/HighlightProvingGroundsReward+<Await>d__16	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	add	DeckChangedEvent
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	add	UIBackSignal
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	remove	DeckChangedEvent
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	remove	UIBackSignal
+183D96B50	RGame.dll/Uncapped/ObjectiveFramework/SelectUnitFromUnitSelect+<Await>d__20	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D9ADE0	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyRecommendedDeckSelected+<Await>d__10	Boolean MoveNext()	add	AnyRecommendedDeckSelectedSignal
+183D9ADE0	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyRecommendedDeckSelected+<Await>d__10	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D9ADE0	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyRecommendedDeckSelected+<Await>d__10	Boolean MoveNext()	remove	AnyRecommendedDeckSelectedSignal
+183D9ADE0	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyRecommendedDeckSelected+<Await>d__10	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D9B570	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyScreenTransition+<Await>d__1	Boolean MoveNext()	add	UIBackSignal
+183D9B570	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyScreenTransition+<Await>d__1	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D9B570	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyScreenTransition+<Await>d__1	Boolean MoveNext()	remove	UIBackSignal
+183D9B570	RGame.dll/Uncapped/ObjectiveFramework/WaitForAnyScreenTransition+<Await>d__1	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D9C8B0	RGame.dll/Uncapped/ObjectiveFramework/WaitForScreenTransition+<Await>d__15	Boolean MoveNext()	add	UIFlowGraphNavigationCompleteSignal
+183D9C8B0	RGame.dll/Uncapped/ObjectiveFramework/WaitForScreenTransition+<Await>d__15	Boolean MoveNext()	remove	UIFlowGraphNavigationCompleteSignal
+183D9E680	RGame.dll/Uncapped/FogOfWar/FogOfWarManager	Void Init(Simulation, UnitManager, MapManager, SignalRouter, PresentationComponentBuffers)	add	LocalArmyChangedSignal
+183D9E680	RGame.dll/Uncapped/FogOfWar/FogOfWarManager	Void Init(Simulation, UnitManager, MapManager, SignalRouter, PresentationComponentBuffers)	add	MapLoadedSignal
+183D9E680	RGame.dll/Uncapped/FogOfWar/FogOfWarManager	Void Init(Simulation, UnitManager, MapManager, SignalRouter, PresentationComponentBuffers)	add	RefreshFogOfWarModeSignal
+183DBBFE0	RGame.dll/Uncapped/MapManager+<InitMap>d__19	Boolean MoveNext()	post	MapLoadedSignal
+183DD56C0	RGame.dll/Uncapped/ProvingGroundsRuntime	Void Init(IMenuDependenciesProvider)	add	SteamInventoryUpdatedSignal
+183DDB740	RGame.dll/Uncapped/Replay	Void set_PlaybackSpeed(Single)	post	GameSpeedChangedSignal
+183DDCAD0	RGame.dll/Uncapped/Replay	Void Reset()	post	GameSpeedChangedSignal
+183DDCD80	RGame.dll/Uncapped/Replay	Void GoLive()	post	GameSpeedChangedSignal
+183DDCF50	RGame.dll/Uncapped/Replay	Void Pause()	post	GameSpeedChangedSignal
+183DDEDD0	RGame.dll/Uncapped/Replay	Void <CreateReplayGame>b__62_1()	post	ReadyToPlaySignal
+183DDEEF0	RGame.dll/Uncapped/Replay	Void <CreateSpectatorGame>b__63_1()	post	ReadyToPlaySignal
+183DDF0C0	RGame.dll/Uncapped/Replay+SeekingLiveReplayState	Void TransitionIn()	post	GameSpeedChangedSignal
+183DDF170	RGame.dll/Uncapped/Replay+SeekingLiveReplayState	FSMStatus Update()	post	GameSpeedChangedSignal
+183DDF250	RGame.dll/Uncapped/Replay+SeekingLiveReplayState	Void TransitionOut()	post	GameSpeedChangedSignal
+183DE1510	RGame.dll/Uncapped/RGameInstance	Void InitSystems(IGameDependenciesProvider)	add	FixedRotationComponent
+183DE4350	RGame.dll/Uncapped/RGameSingleton	Void ResetSystemsAndManagers(ResetMode)	post	ResetSystemsAndManagersSignal
+183DE6B00	RGame.dll/Uncapped/RGameSingleton	Void Init()	add	GameSpeedChangedSignal
+183DE9060	RGame.dll/Uncapped/RGameSingleton	Void Simulation_GamePresentationStartedUIFlow()	post	ShowInGameUISignal
+183DE9FD0	RGame.dll/Uncapped/RGameSingleton	Void ReturnToMainMenuFlow()	post	ReturnedToMainMenuSignal
+183DECF20	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionIn()	add	JoiningGameSignal
+183DECF20	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionIn()	add	PredictJoiningGameSignal
+183DECF20	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionIn()	add	StartFTUESignal
+183DED3F0	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionOut()	remove	JoiningGameSignal
+183DED3F0	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionOut()	remove	PredictJoiningGameSignal
+183DED3F0	RGame.dll/Uncapped/RGameSingleton+RGameMainMenuState	Void TransitionOut()	remove	StartFTUESignal
+183DED710	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionIn()	add	JoiningGameSignal
+183DED710	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionIn()	add	PredictJoiningGameFailedSignal
+183DED710	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionIn()	post	ShowLoadingScreenSignal
+183DED9D0	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionOut()	post	HideLoadingScreenSignal
+183DED9D0	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionOut()	remove	JoiningGameSignal
+183DED9D0	RGame.dll/Uncapped/RGameSingleton+RGamePredictJoiningGameState	Void TransitionOut()	remove	PredictJoiningGameFailedSignal
+183DEDC10	RGame.dll/Uncapped/RGameSingleton+RGameJoiningGameState	Void TransitionIn()	post	ShowLoadingScreenSignal
+183DEDC90	RGame.dll/Uncapped/RGameSingleton+RGameJoiningGameState	FSMStatus Update()	post	HideLoadingScreenSignal
+183DEE1B0	RGame.dll/Uncapped/RGameSingleton+RGameLoadingGameState	Void Simulation_SimulationShutdownUIFlow(Object, SimulationShutdownEventArgs)	post	HideLoadingScreenSignal
+183DEE2D0	RGame.dll/Uncapped/RGameSingleton+RGameLoadingGameUIState	Void TransitionIn()	add	LoadedGameUISignal
+183DEE570	RGame.dll/Uncapped/RGameSingleton+RGameLoadingGameUIState	Void TransitionOut()	post	HideLoadingScreenSignal
+183DEE570	RGame.dll/Uncapped/RGameSingleton+RGameLoadingGameUIState	Void TransitionOut()	remove	LoadedGameUISignal
+183DEE740	RGame.dll/Uncapped/RGameSingleton+RGameLoadingGameUIState	Void Simulation_SimulationShutdownUIFlow(Object, SimulationShutdownEventArgs)	post	HideInGameUISignal
+183DEEA70	RGame.dll/Uncapped/RGameSingleton+RGameInGameState	Void TransitionOut()	post	HideInGameUISignal
+183DEEC00	RGame.dll/Uncapped/RGameSingleton+RGamePostGameState	Void TransitionIn()	add	JoiningGameSignal
+183DEEF70	RGame.dll/Uncapped/RGameSingleton+RGamePostGameState	Void TransitionOut()	remove	JoiningGameSignal
+183DEF240	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void TransitionIn()	add	ResetSystemsAndManagersSignal
+183DEF240	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void TransitionIn()	add	RestartFTUESignal
+183DEF8A0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void Simulation_SimulationShutdownUIFlow(Object, SimulationShutdownEventArgs)	post	HideInGameUISignal
+183DEFA30	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void StartFTUE()	post	ShowLoadingScreenSignal
+183DF04A0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void TransitionOut()	remove	ResetSystemsAndManagersSignal
+183DF04A0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial01State	Void TransitionOut()	remove	RestartFTUESignal
+183DF15F0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void TransitionIn()	add	ResetSystemsAndManagersSignal
+183DF15F0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void TransitionIn()	add	RestartFTUESignal
+183DF1910	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void ShowTutorial2Dialog()	add	UITutorialBotMatchDialogDismissSignal
+183DF1B20	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void HandleDialogContinue(UITutorialBotMatchDialogDismissSignal)	post	ShowLoadingScreenSignal
+183DF1B20	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void HandleDialogContinue(UITutorialBotMatchDialogDismissSignal)	remove	UITutorialBotMatchDialogDismissSignal
+183DF1EE0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void Simulation_GamePresentationStartedUIFlow()	post	ShowInGameUISignal
+183DF2170	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void Simulation_SimulationShutdownUIFlow(Object, SimulationShutdownEventArgs)	post	HideInGameUISignal
+183DF27D0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void TransitionOut()	remove	ResetSystemsAndManagersSignal
+183DF27D0	RGame.dll/Uncapped/RGameSingleton+RGameTutorial02State	Void TransitionOut()	remove	RestartFTUESignal
+183DF3710	RGame.dll/Uncapped/RGameSingleton+RGameLegacyTutorial02State	Void ShowBotMatchDialog()	add	UITutorialBotMatchDialogDismissSignal
+183DF39C0	RGame.dll/Uncapped/RGameSingleton+RGameLegacyTutorial02State	Void HandleDialogContinue(UITutorialBotMatchDialogDismissSignal)	remove	UITutorialBotMatchDialogDismissSignal
+183DF3DE0	RGame.dll/Uncapped/RGameSingleton+RGameLegacyTutorial02State	Void Simulation_SimulationShutdownUIFlow(Object, SimulationShutdownEventArgs)	post	HideInGameUISignal
+183DF8730	RGame.dll/Uncapped/RGameSingleton+<ProcessUpdate>d__315	Boolean MoveNext()	post	UIPostGameFlowEndSignal
+183DFA830	RGame.dll/Uncapped/InGameTimelineController	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	ShowInGameUISignal
+183DFA940	RGame.dll/Uncapped/InGameTimelineController	Void Uncapped.Lifecycle.IDestroyHandler.Destroy()	remove	ShowInGameUISignal
+183E29900	RGame.dll/Uncapped/AccountService	Void Init(IMenuDependenciesProvider)	add	ConnectionStatusSignal
+183E35CD0	RGame.dll/Uncapped/FrontServerIntegration	Void UpdateMatchmakingStatus(Error)	post	MatchmakingStatusSignal
+183E361D0	RGame.dll/Uncapped/FrontServerIntegration	Void UpdateConnectionStatus()	post	ConnectionStatusSignal
+183E36630	RGame.dll/Uncapped/FrontServerIntegration	Void Init(IMenuDependenciesProvider, IGameDependenciesProvider, TelemetryDataProvider)	add	DeckChangedEvent
+183E36630	RGame.dll/Uncapped/FrontServerIntegration	Void Init(IMenuDependenciesProvider, IGameDependenciesProvider, TelemetryDataProvider)	add	SteamGameRichPresenceJoinRequestedSignal
+183E36630	RGame.dll/Uncapped/FrontServerIntegration	Void Init(IMenuDependenciesProvider, IGameDependenciesProvider, TelemetryDataProvider)	add	SteamInventoryUpdatedSignal
+183E38070	RGame.dll/Uncapped/FrontServerIntegration	Void HandleApplicationQuit()	remove	SteamGameRichPresenceJoinRequestedSignal
+183E38E30	RGame.dll/Uncapped/FrontServerIntegration	Void ProcessCreateGameResponse(CreateGameResponse, Error)	post	JoiningGameSignal
+183E38F70	RGame.dll/Uncapped/FrontServerIntegration	Void ProcessMatchmakingGameFound(MatchmakingGameFoundNotification, Error)	post	JoiningGameSignal
+183E39E60	RGame.dll/Uncapped/FrontServerIntegration	Void ProcessMessage(FrontClientConsumer)	post	JoiningGameSignal
+183E40410	RGame.dll/Uncapped/FrontServerIntegration	Void ProcessCustomGameCreatedNotification(CustomGameCreatedNotification, Error)	post	JoiningGameSignal
+183E4CDB0	RGame.dll/Uncapped/GameServerIntegration	Void Init(FrontServerIntegration, AccountService, SignalRouter, Simulation, Replay, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics, CameraController, AIManager, TelemetryDataProvider, UInt32)	add	EmoteSignal
+183E4CDB0	RGame.dll/Uncapped/GameServerIntegration	Void Init(FrontServerIntegration, AccountService, SignalRouter, Simulation, Replay, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics, CameraController, AIManager, TelemetryDataProvider, UInt32)	add	PlayerPingSignal
+183E4CDB0	RGame.dll/Uncapped/GameServerIntegration	Void Init(FrontServerIntegration, AccountService, SignalRouter, Simulation, Replay, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics, CameraController, AIManager, TelemetryDataProvider, UInt32)	add	ReadyToPlaySignal
+183E4CDB0	RGame.dll/Uncapped/GameServerIntegration	Void Init(FrontServerIntegration, AccountService, SignalRouter, Simulation, Replay, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics, CameraController, AIManager, TelemetryDataProvider, UInt32)	add	SpraySignal
+183E4CDB0	RGame.dll/Uncapped/GameServerIntegration	Void Init(FrontServerIntegration, AccountService, SignalRouter, Simulation, Replay, GlobalConfigDefinition, ClientGlobalConfigDefinition, IDeckSelector, ICrashReporter, Cosmetics, CameraController, AIManager, TelemetryDataProvider, UInt32)	add	UIIntelligenceBarVisibilitySignal
+183E4DC50	RGame.dll/Uncapped/GameServerIntegration	Void CleanupServiceConnection()	post	GameConnectionLost
+183E4E280	RGame.dll/Uncapped/GameServerIntegration	Void UpdateConnectionDelayStatus()	post	GameConnectionActionReceiveDelayed
+183E4E280	RGame.dll/Uncapped/GameServerIntegration	Void UpdateConnectionDelayStatus()	post	GameConnectionActionReceiveRestored
+183E4F020	RGame.dll/Uncapped/GameServerIntegration	Void ProcessMessage(GameClientConsumer)	post	UIShowServerErrorDialogSignal
+183E506B0	RGame.dll/Uncapped/GameServerIntegration	Void ProcessJoinedGame(Error, JoinedGame)	post	GameConnectionRestablished
+183E51620	RGame.dll/Uncapped/GameServerIntegration	Void ProcessEndOfGameResponse(EndOfGameResponse, Error)	post	UIShowServerErrorDialogSignal
+183E51BA0	RGame.dll/Uncapped/GameServerIntegration	Void CleanupGameState(RGameConsts+SimulationShutdownReason, Boolean)	post	GameConnectionActionReceiveRestored
+183E52D30	RGame.dll/Uncapped/GameServerIntegration	Void ProcessInputActions(InputActions, Boolean)	post	GameSpeedChangedSignal
+183E53D70	RGame.dll/Uncapped/GameServerIntegration	Void SignalReadyToPlay()	post	ReadyToPlaySignal
+183E57F70	RGame.dll/Uncapped/ArmyColorsManager	Void Init(IGameDependenciesProvider)	add	LocalArmyChangedSignal
+183E58820	RGame.dll/Uncapped/ArmyColorsManager	Void OnLocalArmyChanged(LocalArmyChangedSignal)	post	PerspectiveArmyColorsChangedSignal
+183E59320	RGame.dll/Uncapped/ArmyColorsManager	Void SetArmyColorCosmetic(UInt32, IntKey`1[CosmeticItem])	post	CosmeticArmyColorsLoadedSignal
+183E64A60	RGame.dll/Uncapped/Simulation	Void OnPlayerJoined(SimPlayer)	post	LocalArmyChangedSignal
+183E661B0	RGame.dll/Uncapped/Simulation	Void SetSpectatorArmyId(UInt32)	post	LocalArmyChangedSignal
+183E668E0	RGame.dll/Uncapped/Simulation	Void HandleUICommands(InputActions)	post	EmoteSignal
+183E668E0	RGame.dll/Uncapped/Simulation	Void HandleUICommands(InputActions)	post	PlayerPingSignal
+183E668E0	RGame.dll/Uncapped/Simulation	Void HandleUICommands(InputActions)	post	SpraySignal
+183E67190	RGame.dll/Uncapped/Simulation	Void CheckForInsufficiencies()	post	InsufficientResourcesSignal
+183E6AE00	RGame.dll/Uncapped/Simulation+<CheckForCountdownFinish>d__197	Boolean MoveNext()	post	CountdownFinishedSignal
+183E6AE00	RGame.dll/Uncapped/Simulation+<CheckForCountdownFinish>d__197	Boolean MoveNext()	post	PlayerCanIssueInputCommandsSignal
+183E7ACB0	RGame.dll/Uncapped/TailoredUXTracking	Void Uncapped.UncappedSteamRemoteStorageSync.ISteamRemoteFileDataAccessor.Setup()	add	SteamInventoryUpdatedSignal
+183E7ACB0	RGame.dll/Uncapped/TailoredUXTracking	Void Uncapped.UncappedSteamRemoteStorageSync.ISteamRemoteFileDataAccessor.Setup()	remove	SteamInventoryUpdatedSignal
+183E91C10	RGame.dll/Uncapped/UncappedSteamManager	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	SteamDefinitionsUpdatedSignal
+183E91DD0	RGame.dll/Uncapped/UncappedSteamManager	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	SteamDefinitionsUpdatedSignal
+183E98A40	RGame.dll/Uncapped/TracerEffectEventConfig	Void Trigger(EventContext)	post	TracerEvent
+183E9C170	RGame.dll/Uncapped/CameraController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	CountdownFinishedSignal
+183E9C170	RGame.dll/Uncapped/CameraController	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	LocalArmyChangedSignal
+183EA6D90	RGame.dll/Uncapped/ControlGroup+ControlGroupChangeHelper	Void OnRaiseEvent()	post	ControlGroupChangedSignal
+183EA7300	RGame.dll/Uncapped/CursorManager	Void Init(IGameDependenciesProvider, CameraController, UnitSelector)	add	InGameUICreatedSignal
+183EA7C20	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void Start()	add	SteamCraftItemsResults
+183EA7C20	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void Start()	add	SteamDefinitionsUpdatedSignal
+183EA7C20	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void Start()	add	SteamDuplicateToCurrencyResults
+183EA7C20	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void Start()	add	SteamGeneratorContext
+183EA7C20	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void Start()	add	SteamInventoryUpdatedSignal
+183EA8AD0	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void OnDestroy()	remove	SteamCraftItemsResults
+183EA8AD0	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void OnDestroy()	remove	SteamDefinitionsUpdatedSignal
+183EA8AD0	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void OnDestroy()	remove	SteamDuplicateToCurrencyResults
+183EA8AD0	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void OnDestroy()	remove	SteamGeneratorContext
+183EA8AD0	RGame.dll/Uncapped/DebugInventoryServiceUIController	Void OnDestroy()	remove	SteamInventoryUpdatedSignal
+183EAE3B0	RGame.dll/Uncapped/UIPlayerFunds	Void Uncapped.Lifecycle.IInitializeHandler.Initialize()	add	InsufficientResourcesSignal
+183EAE460	RGame.dll/Uncapped/UIPlayerFunds	Void Uncapped.Lifecycle.IReleaseHandler.Release()	remove	InsufficientResourcesSignal
+183EB05F0	RGame.dll/Uncapped/AbilityButtonAction	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	HideAbilityTooltipSignal
+183EB05F0	RGame.dll/Uncapped/AbilityButtonAction	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ShowAbilityTooltipSignal
+183EB05F0	RGame.dll/Uncapped/AbilityButtonAction	Void Uncapped.Lifecycle.ICreateHandler.Create()	add	ShowAbilityTooltipSignalSimple
+183EB0B60	RGame.dll/Uncapped/AbilityButtonAction	Void OnDisable()	post	HideAbilityTooltipSignal
+183EB12C0	RGame.dll/Uncapped/AbilityButtonAction	Void UpdateTooltip()	post	HideAbilityTooltipSignal
+183EB12C0	RGame.dll/Uncapped/AbilityButtonAction	Void UpdateTooltip()	post	ShowAbilityTooltipSignal
+183EB1C10	RGame.dll/Uncapped/AbilityButtonAction	Void OnPointerExit(PointerEventData)	post	HideAbilityTooltipSignal
+183EB2C20	RGame.dll/Uncapped/AbilityButtonAction	Boolean PassesClientPredictedResourceCheck(AbilityConfig, Boolean)	post	InsufficientResourcesSignal

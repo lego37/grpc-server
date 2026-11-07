@@ -227,3 +227,16 @@ Ces trois points sont listés dans
 | `UnitSelectionSet.GetSelectionLeader`, `PickBestLeader`, `CalculateCentermostUnit`, `FindControlGroupFocusUnit`, `StreamSubsetByAbilityGroup`, `GetUnitsOfType` | [`../collections/fonctions/03_selection.md`](../collections/fonctions/03_selection.md) |
 | `ComponentArrayBuffer.AddValuesAndMapRange/MapRange/Remove/TryGetValue/Clear`, `ComponentBufferExtensions.Fill_Unchecked`, `ComponentLookup.Rebuild`, `SimFrameComponentBuffers.Update/FlipPerspective/Populate*`, `RingBuffer.Pop` | [`../collections/fonctions/04_component_buffers.md`](../collections/fonctions/04_component_buffers.md) |
 | Constructeurs des sparse sets/data sets, capacités, `Dispose`, `MarshallForJob` | [`../collections/fonctions/05_constructeurs_et_capacites.md`](../collections/fonctions/05_constructeurs_et_capacites.md) |
+
+---
+
+## 14. Signaux
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `SignalRouter..ctor`, `PostSignal<T>`, `PostSignal(object)`, `AddSignalReceiver<T>`, `RemoveSignalReceiver<T>` | [`../signals/fonctions/01_signalrouter_core.md`](../signals/fonctions/01_signalrouter_core.md) |
+| `HandlerCollection<T>.Handle/Add/Remove/HandlePendingCollectionChanges`, `IHandlerCollection.Handle(object)` | [`../signals/fonctions/02_handler_collection_et_ordre.md`](../signals/fonctions/02_handler_collection_et_ordre.md) |
+| Cycle d'abonnement (Initialize/Release, objectifs `Await`, objets poolés) | [`../signals/fonctions/03_cycle_abonnement.md`](../signals/fonctions/03_cycle_abonnement.md) |
+| Carte des 86 signaux (producteurs, abonnés, retraits) | [`../signals/fonctions/04_carte_producteurs_consommateurs.md`](../signals/fonctions/04_carte_producteurs_consommateurs.md) |
+| Ajouter un signal (type, producteur, abonné, tests) | [`../signals/fonctions/05_ajouter_un_signal.md`](../signals/fonctions/05_ajouter_un_signal.md) |
+| Signaux morts / orphelins / génériques | [`../signals/services/12_signaux_morts_et_generiques.md`](../signals/services/12_signaux_morts_et_generiques.md) |
