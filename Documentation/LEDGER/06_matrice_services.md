@@ -382,3 +382,33 @@ producteurs/abonnés, signaux morts et génériques.
 | 12 fiches de service (86 types) | [`.../services/README.md`](../signals/services/README.md) | complet |
 | Comportement par fonction | [`.../fonctions/README.md`](../signals/fonctions/README.md) | complet |
 | Couverture des 86 types | `_audit_roadmap_types.py Uncapped.Signals` → 86, 0 absent | complet |
+
+---
+
+## 18. Capacités et combat (12 fiches de service + 6 fonctions)
+
+Index : [`abilities/README.md`](../abilities/README.md). Couvre **118 types**
+`Uncapped` + **57 messages** `GamePb` : définitions, configs, groupes, casters,
+ciblage, coûts/charges, statuts, commandes, UI.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`abilities/00`](../abilities/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../abilities/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../abilities/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../abilities/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../abilities/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../abilities/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../abilities/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../abilities/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../abilities/08_verifications.md) | complet |
+| Modèle de données | [`.../09_modele_de_donnees.md`](../abilities/09_modele_de_donnees.md) | complet |
+| Assets et chargement | [`.../10_assets_et_chargement.md`](../abilities/10_assets_et_chargement.md) | complet |
+| Ciblage | [`.../11_ciblage_et_filtres.md`](../abilities/11_ciblage_et_filtres.md) | complet |
+| Coûts et charges | [`.../12_couts_charges_et_cooldowns.md`](../abilities/12_couts_charges_et_cooldowns.md) | complet |
+| Statuts | [`.../13_statuts_et_modifiers.md`](../abilities/13_statuts_et_modifiers.md) | complet |
+| Aptitudes | [`.../14_aptitudes_specifiques.md`](../abilities/14_aptitudes_specifiques.md) | complet |
+| 12 fiches de service | [`.../services/README.md`](../abilities/services/README.md) | complet |
+| 6 fonctions | [`.../fonctions/README.md`](../abilities/fonctions/README.md) | complet |
+| Protos + flatbuffers | [`.../annexes/`](../abilities/annexes/protos.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _abilities_types.txt` → 118, 0 absent | complet |

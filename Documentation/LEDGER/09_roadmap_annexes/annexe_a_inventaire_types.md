@@ -699,7 +699,7 @@ frontière de code.
 
 | Thème | Types | Exemples |
 |---|---:|---|
-| Capacités et combat | 96 | `AbilityButtonActivationStatus`, `AbilityCostResult`, `AbilityDefinitionToProto`, `AbilityGroupType`, `AbilityGroupUIVisibilityState` |
+| Capacités et combat | 96 | `AbilityButtonActivationStatus`, `AbilityCostResult`, `AbilityDefinitionToProto`, `AbilityGroupType`, `AbilityGroupUIVisibilityState` — **lot LOT-04** : 118 types documentés dans [`../../abilities/`](../../abilities/README.md) |
 | Config, définitions, prédicats | 81 | `ABTestingBotConfigDefinition`, `AIManagementConfigDefinition`, `AIPlayerNameManagementConfigDefinition`, `AIS_EnabledConfig`, `ActivateTransformLabelEventConfig` |
 | Animation et playables | 36 | `AnimancerComponentClip`, `AnimancerPerfRig`, `AnimancerTestRig`, `AnimationEventHandle`, `AnimationEventLabelDelegate` |
 | Unités et sélection | 43 | `AllUnitsIdleCondition`, `AllUnitsKilledCondition`, `BaseSelectionCircle`, `CollectionUnitItemModel`, `ControlGroupButtonAction` |

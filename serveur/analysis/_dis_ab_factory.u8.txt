@@ -1,0 +1,404 @@
+==============================================================================================================
+### IAbilityCaster GetAbilityCaster(AbilityGroup)   (0x18379DE40, taille max 0xD0)
+   0x18379DE40: mov qword ptr [rsp + 0x10], rbx        
+   0x18379DE45: push rdi                               
+   0x18379DE46: sub rsp, 0x30                          
+   0x18379DE4A: cmp byte ptr [rip + 0x36b83c5], 0      0x186E56216
+   0x18379DE51: mov rdi, rdx                           
+   0x18379DE54: mov rbx, rcx                           
+   0x18379DE57: jne 0x18379de82                        
+   0x18379DE59: lea rcx, [rip + 0x3335160]             0x186AD2FC0
+   0x18379DE60: call 0x18061cc00                       
+   0x18379DE65: lock or dword ptr [rsp], 0             
+   0x18379DE6A: lea rcx, [rip + 0x3334f87]             0x186AD2DF8
+   0x18379DE71: call 0x18061cc00                       
+   0x18379DE76: lock or dword ptr [rsp], 0             
+   0x18379DE7B: mov byte ptr [rip + 0x36b8394], 1      0x186E56216
+   0x18379DE82: mov rcx, qword ptr [rbx + 0x80]        
+   0x18379DE89: mov qword ptr [rsp + 0x40], 0          
+   0x18379DE92: test rcx, rcx                          
+   0x18379DE95: je 0x18379df0a                         
+   0x18379DE97: mov r9, qword ptr [rip + 0x3335122]    0x186AD2FC0
+   0x18379DE9E: lea r8, [rsp + 0x40]                   
+   0x18379DEA3: mov rdx, rdi                           
+   0x18379DEA6: call 0x182d73750                       
+   0x18379DEAB: test al, al                            
+   0x18379DEAD: jne 0x18379defa                        
+   0x18379DEAF: xor r8d, r8d                           
+   0x18379DEB2: mov rdx, rdi                           
+   0x18379DEB5: mov rcx, rbx                           
+   0x18379DEB8: call 0x18379df10                       0x18379DF10  ;= IAbilityCaster InstantiateCasterForAbility(AbilityGroup)
+   0x18379DEBD: mov rcx, qword ptr [rbx + 0x80]        
+   0x18379DEC4: mov qword ptr [rsp + 0x40], rax        
+   0x18379DEC9: test rcx, rcx                          
+   0x18379DECC: je 0x18379df0a                         
+   0x18379DECE: mov rdx, qword ptr [rip + 0x3334f23]   0x186AD2DF8
+   0x18379DED5: mov r9b, 1                             
+   0x18379DED8: mov r8, qword ptr [rdx + 0x20]         
+   0x18379DEDC: mov rdx, qword ptr [r8 + 0xc0]         
+   0x18379DEE3: mov r8, qword ptr [rdx + 0x110]        
+   0x18379DEEA: mov rdx, rdi                           
+   0x18379DEED: mov qword ptr [rsp + 0x20], r8         
+   0x18379DEF2: mov r8, rax                            
+   0x18379DEF5: call 0x182d8fc20                       
+   0x18379DEFA: mov rax, qword ptr [rsp + 0x40]        
+   0x18379DEFF: mov rbx, qword ptr [rsp + 0x48]        
+   0x18379DF04: add rsp, 0x30                          
+   0x18379DF08: pop rdi                                
+   0x18379DF09: ret                                    
+   0x18379DF0A: call 0x1805e46f0                       
+   0x18379DF0F: int3                                   
+==============================================================================================================
+### IAbilityCaster InstantiateCasterForAbility(AbilityGroup)   (0x18379DF10, taille max 0x650)
+   0x18379DF10: mov qword ptr [rsp + 0x10], rdx        
+   0x18379DF15: push rbx                               
+   0x18379DF16: push r12                               
+   0x18379DF18: sub rsp, 0x88                          
+   0x18379DF1F: cmp byte ptr [rip + 0x36b82f1], 0      0x186E56217
+   0x18379DF26: mov r12, rdx                           
+   0x18379DF29: mov rbx, rcx                           
+   0x18379DF2C: jne 0x18379dfc1                        
+   0x18379DF32: lea rcx, [rip + 0x3334ec7]             0x186AD2E00  ;= TypeInfo:InstantAbilityCaster
+   0x18379DF39: call 0x18061cc00                       
+   0x18379DF3E: lock or dword ptr [rsp], 0             
+   0x18379DF43: lea rcx, [rip + 0x3334e8e]             0x186AD2DD8  ;= TypeInfo:PingGroundCaster
+   0x18379DF4A: call 0x18061cc00                       
+   0x18379DF4F: lock or dword ptr [rsp], 0             
+   0x18379DF54: lea rcx, [rip + 0x3334e85]             0x186AD2DE0  ;= TypeInfo:PingInstantCaster
+   0x18379DF5B: call 0x18061cc00                       
+   0x18379DF60: lock or dword ptr [rsp], 0             
+   0x18379DF65: lea rcx, [rip + 0x3334e7c]             0x186AD2DE8  ;= TypeInfo:PlaceUnitAbilityCaster
+   0x18379DF6C: call 0x18061cc00                       
+   0x18379DF71: lock or dword ptr [rsp], 0             
+   0x18379DF76: lea rcx, [rip + 0x3334e73]             0x186AD2DF0  ;= TypeInfo:SprayGroundCaster
+   0x18379DF7D: call 0x18061cc00                       
+   0x18379DF82: lock or dword ptr [rsp], 0             
+   0x18379DF87: lea rcx, [rip + 0x3334e8a]             0x186AD2E18  ;= TypeInfo:TargetGroundAbilityCaster
+   0x18379DF8E: call 0x18061cc00                       
+   0x18379DF93: lock or dword ptr [rsp], 0             
+   0x18379DF98: lea rcx, [rip + 0x3334e81]             0x186AD2E20  ;= TypeInfo:TargetGroundOrUnitAbilityCaster
+   0x18379DF9F: call 0x18061cc00                       
+   0x18379DFA4: lock or dword ptr [rsp], 0             
+   0x18379DFA9: lea rcx, [rip + 0x3334e78]             0x186AD2E28  ;= TypeInfo:TargetUnitAbilityCaster
+   0x18379DFB0: call 0x18061cc00                       
+   0x18379DFB5: lock or dword ptr [rsp], 0             
+   0x18379DFBA: mov byte ptr [rip + 0x36b8256], 1      0x186E56217
+   0x18379DFC1: mov qword ptr [rsp + 0xa0], rbp        
+   0x18379DFC9: mov qword ptr [rsp + 0x80], rsi        
+   0x18379DFD1: mov qword ptr [rsp + 0x78], rdi        
+   0x18379DFD6: mov qword ptr [rsp + 0x70], r13        
+   0x18379DFDB: mov qword ptr [rsp + 0x68], r14        
+   0x18379DFE0: mov qword ptr [rsp + 0x60], r15        
+   0x18379DFE5: test r12, r12                          
+   0x18379DFE8: je 0x18379e49d                         
+   0x18379DFEE: mov rdx, qword ptr [r12]               
+   0x18379DFF2: mov rcx, r12                           
+   0x18379DFF5: mov rax, qword ptr [rdx + 0x1c8]       
+   0x18379DFFC: mov rdx, qword ptr [rdx + 0x1d0]       
+   0x18379E003: call rax                               
+   0x18379E005: add eax, -2                            
+   0x18379E008: cmp eax, 8                             
+   0x18379E00B: ja 0x18379e4a3                         
+   0x18379E011: lea rdx, [rip - 0x379e018]             0x180000000
+   0x18379E018: cdqe                                   
+   0x18379E01A: mov ecx, dword ptr [rdx + rax*4 + 0x379e538] 
+   0x18379E021: add rcx, rdx                           
+   0x18379E024: jmp rcx                                
+   0x18379E026: mov rsi, qword ptr [rbx + 0x60]        
+   0x18379E02A: mov rcx, qword ptr [rip + 0x3334dcf]   0x186AD2E00  ;= TypeInfo:InstantAbilityCaster
+   0x18379E031: mov rbx, qword ptr [rbx + 0x28]        
+   0x18379E035: call 0x180601aa0                       
+   0x18379E03A: mov r9, rbx                            
+   0x18379E03D: mov qword ptr [rsp + 0x20], 0          
+   0x18379E046: mov r8, rsi                            
+   0x18379E049: mov rdx, r12                           
+   0x18379E04C: mov rcx, rax                           
+   0x18379E04F: mov rdi, rax                           
+   0x18379E052: call 0x1837a1cc0                       0x1837A1CC0  ;= InstantAbilityCaster(AbilityGroup, CursorManager, UnitManager)
+   0x18379E057: mov rax, rdi                           
+   0x18379E05A: mov r15, qword ptr [rsp + 0x60]        
+   0x18379E05F: mov r14, qword ptr [rsp + 0x68]        
+   0x18379E064: mov r13, qword ptr [rsp + 0x70]        
+   0x18379E069: mov rdi, qword ptr [rsp + 0x78]        
+   0x18379E06E: mov rsi, qword ptr [rsp + 0x80]        
+   0x18379E076: mov rbp, qword ptr [rsp + 0xa0]        
+   0x18379E07E: add rsp, 0x88                          
+   0x18379E085: pop r12                                
+   0x18379E087: pop rbx                                
+   0x18379E088: ret                                    
+   0x18379E089: mov r14, qword ptr [rbx + 0x60]        
+   0x18379E08D: mov rbp, qword ptr [rbx + 0x20]        
+   0x18379E091: mov rdi, qword ptr [rbx + 0x28]        
+   0x18379E095: mov rcx, qword ptr [rip + 0x3334d8c]   0x186AD2E28  ;= TypeInfo:TargetUnitAbilityCaster
+   0x18379E09C: mov rbx, qword ptr [rbx + 0x48]        
+   0x18379E0A0: call 0x180601aa0                       
+   0x18379E0A5: mov qword ptr [rsp + 0x30], 0          
+   0x18379E0AE: mov r9, rbp                            
+   0x18379E0B1: mov qword ptr [rsp + 0x28], rbx        
+   0x18379E0B6: mov r8, r14                            
+   0x18379E0B9: mov rdx, r12                           
+   0x18379E0BC: mov qword ptr [rsp + 0x20], rdi        
+   0x18379E0C1: mov rcx, rax                           
+   0x18379E0C4: mov rsi, rax                           
+   0x18379E0C7: call 0x1837ab570                       0x1837AB570  ;= TargetUnitAbilityCaster(AbilityGroup, CursorManager, Simulation, UnitManager, SignalRouter)
+   0x18379E0CC: mov rax, rsi                           
+   0x18379E0CF: jmp 0x18379e05a                        
+   0x18379E0D1: mov r15, qword ptr [rbx + 0x10]        
+   0x18379E0D5: mov r14, qword ptr [rbx + 0x60]        
+   0x18379E0D9: mov rsi, qword ptr [rbx + 0x20]        
+   0x18379E0DD: mov rdi, qword ptr [rbx + 0x28]        
+   0x18379E0E1: mov rcx, qword ptr [rip + 0x3334d30]   0x186AD2E18  ;= TypeInfo:TargetGroundAbilityCaster
+   0x18379E0E8: mov rbx, qword ptr [rbx + 0x48]        
+   0x18379E0EC: call 0x180601aa0                       
+   0x18379E0F1: mov qword ptr [rsp + 0x38], 0          
+   0x18379E0FA: mov r9, r14                            
+   0x18379E0FD: mov qword ptr [rsp + 0x30], rbx        
+   0x18379E102: mov r8, r15                            
+   0x18379E105: mov qword ptr [rsp + 0x28], rdi        
+   0x18379E10A: mov rdx, r12                           
+   0x18379E10D: mov rcx, rax                           
+   0x18379E110: mov qword ptr [rsp + 0x20], rsi        
+   0x18379E115: mov rbp, rax                           
+   0x18379E118: call 0x1837aa430                       0x1837AA430  ;= TargetGroundAbilityCaster(AbilityGroup, ConfirmationWidgetPool, CursorManager, Simulation, UnitManager, SignalRouter)
+   0x18379E11D: mov rax, rbp                           
+   0x18379E120: jmp 0x18379e05a                        
+   0x18379E125: mov rax, qword ptr [rbx + 0x10]        
+   0x18379E129: mov rcx, qword ptr [rip + 0x3334cf0]   0x186AD2E20  ;= TypeInfo:TargetGroundOrUnitAbilityCaster
+   0x18379E130: mov rbp, qword ptr [rbx + 0x60]        
+   0x18379E134: mov r14, qword ptr [rbx + 0x20]        
+   0x18379E138: mov r15, qword ptr [rbx + 0x28]        
+   0x18379E13C: mov r13, qword ptr [rbx + 0x48]        
+   0x18379E140: mov qword ptr [rsp + 0xb8], rax        
+   0x18379E148: call 0x180601aa0                       
+   0x18379E14D: cmp byte ptr [rip + 0x36b8102], 0      0x186E56256
+   0x18379E154: mov rdi, rax                           
+   0x18379E157: jne 0x18379e182                        
+   0x18379E159: lea rcx, [rip + 0x3334cb8]             0x186AD2E18  ;= TypeInfo:TargetGroundAbilityCaster
+   0x18379E160: call 0x18061cc00                       
+   0x18379E165: lock or dword ptr [rsp], 0             
+   0x18379E16A: lea rcx, [rip + 0x3334cb7]             0x186AD2E28  ;= TypeInfo:TargetUnitAbilityCaster
+   0x18379E171: call 0x18061cc00                       
+   0x18379E176: lock or dword ptr [rsp], 0             
+   0x18379E17B: mov byte ptr [rip + 0x36b80d4], 1      0x186E56256
+   0x18379E182: xor r8d, r8d                           
+   0x18379E185: mov rcx, rdi                           
+   0x18379E188: lea edx, [r8 + 2]                      
+   0x18379E18C: call 0x18379eee0                       0x18379EEE0  ;= CompositeAbilityCaster(Int32)
+   0x18379E191: mov rcx, qword ptr [rip + 0x3334c80]   0x186AD2E18  ;= TypeInfo:TargetGroundAbilityCaster
+   0x18379E198: call 0x180601aa0                       
+   0x18379E19D: mov r8, qword ptr [rsp + 0xb8]         
+   0x18379E1A5: xor ebx, ebx                           
+   0x18379E1A7: mov qword ptr [rsp + 0x38], rbx        
+   0x18379E1AC: mov r9, rbp                            
+   0x18379E1AF: mov qword ptr [rsp + 0x30], r13        
+   0x18379E1B4: mov rdx, r12                           
+   0x18379E1B7: mov qword ptr [rsp + 0x28], r15        
+   0x18379E1BC: mov rcx, rax                           
+   0x18379E1BF: mov qword ptr [rsp + 0x20], r14        
+   0x18379E1C4: mov rsi, rax                           
+   0x18379E1C7: call 0x1837aa430                       0x1837AA430  ;= TargetGroundAbilityCaster(AbilityGroup, ConfirmationWidgetPool, CursorManager, Simulation, UnitManager, SignalRouter)
+   0x18379E1CC: cmp byte ptr [rip + 0x36b8050], bl     0x186E56222
+   0x18379E1D2: jne 0x18379e1fb                        
+   0x18379E1D4: lea rcx, [rip + 0x3334be5]             0x186AD2DC0  ;= TypeInfo:IAbilityCaster
+   0x18379E1DB: call 0x18061cc00                       
+   0x18379E1E0: lock or dword ptr [rsp], ebx           
+   0x18379E1E4: lea rcx, [rip + 0x3334c7d]             0x186AD2E68
+   0x18379E1EB: call 0x18061cc00                       
+   0x18379E1F0: lock or dword ptr [rsp], ebx           
+   0x18379E1F4: mov byte ptr [rip + 0x36b8027], 1      0x186E56222
+   0x18379E1FB: test rsi, rsi                          
+   0x18379E1FE: je 0x18379e49d                         
+   0x18379E204: movzx r9d, byte ptr [rdi + 0x20]       
+   0x18379E209: mov ecx, 4                             
+   0x18379E20E: mov rdx, qword ptr [rip + 0x3334bab]   0x186AD2DC0  ;= TypeInfo:IAbilityCaster
+   0x18379E215: mov r8, rsi                            
+   0x18379E218: call 0x180017f90                       
+   0x18379E21D: mov rcx, qword ptr [rdi + 0x10]        
+   0x18379E221: test rcx, rcx                          
+   0x18379E224: je 0x18379e49d                         
+   0x18379E22A: mov r8, qword ptr [rip + 0x3334c37]    0x186AD2E68
+   0x18379E231: mov rdx, rsi                           
+   0x18379E234: call 0x18261a000                       
+   0x18379E239: mov rcx, qword ptr [rip + 0x3334be8]   0x186AD2E28  ;= TypeInfo:TargetUnitAbilityCaster
+   0x18379E240: call 0x180601aa0                       
+   0x18379E245: mov qword ptr [rsp + 0x30], rbx        
+   0x18379E24A: mov r9, r14                            
+   0x18379E24D: mov qword ptr [rsp + 0x28], r13        
+   0x18379E252: mov r8, rbp                            
+   0x18379E255: mov rdx, r12                           
+   0x18379E258: mov qword ptr [rsp + 0x20], r15        
+   0x18379E25D: mov rcx, rax                           
+   0x18379E260: mov rsi, rax                           
+   0x18379E263: call 0x1837ab570                       0x1837AB570  ;= TargetUnitAbilityCaster(AbilityGroup, CursorManager, Simulation, UnitManager, SignalRouter)
+   0x18379E268: cmp byte ptr [rip + 0x36b7fb4], bl     0x186E56222
+   0x18379E26E: jne 0x18379e297                        
+   0x18379E270: lea rcx, [rip + 0x3334b49]             0x186AD2DC0  ;= TypeInfo:IAbilityCaster
+   0x18379E277: call 0x18061cc00                       
+   0x18379E27C: lock or dword ptr [rsp], ebx           
+   0x18379E280: lea rcx, [rip + 0x3334be1]             0x186AD2E68
+   0x18379E287: call 0x18061cc00                       
+   0x18379E28C: lock or dword ptr [rsp], ebx           
+   0x18379E290: mov byte ptr [rip + 0x36b7f8b], 1      0x186E56222
+   0x18379E297: test rsi, rsi                          
+   0x18379E29A: je 0x18379e49d                         
+   0x18379E2A0: movzx r9d, byte ptr [rdi + 0x20]       
+   0x18379E2A5: mov ecx, 4                             
+   0x18379E2AA: mov rdx, qword ptr [rip + 0x3334b0f]   0x186AD2DC0  ;= TypeInfo:IAbilityCaster
+   0x18379E2B1: mov r8, rsi                            
+   0x18379E2B4: call 0x180017f90                       
+   0x18379E2B9: mov rcx, qword ptr [rdi + 0x10]        
+   0x18379E2BD: test rcx, rcx                          
+   0x18379E2C0: je 0x18379e49d                         
+   0x18379E2C6: mov r8, qword ptr [rip + 0x3334b9b]    0x186AD2E68
+   0x18379E2CD: mov rdx, rsi                           
+   0x18379E2D0: call 0x18261a000                       
+   0x18379E2D5: jmp 0x18379e057                        
+   0x18379E2DA: mov rax, qword ptr [rbx + 0x10]        
+   0x18379E2DE: mov r13, qword ptr [rbx + 0x60]        
+   0x18379E2E2: mov r12, qword ptr [rbx + 0x48]        
+   0x18379E2E6: mov r15, qword ptr [rbx + 0x20]        
+   0x18379E2EA: mov rbp, qword ptr [rbx + 0x28]        
+   0x18379E2EE: mov rsi, qword ptr [rbx + 0x18]        
+   0x18379E2F2: mov rdi, qword ptr [rbx + 0x50]        
+   0x18379E2F6: mov rcx, qword ptr [rip + 0x3334aeb]   0x186AD2DE8  ;= TypeInfo:PlaceUnitAbilityCaster
+   0x18379E2FD: mov rbx, qword ptr [rbx + 0x70]        
+   0x18379E301: mov qword ptr [rsp + 0xb8], rax        
+   0x18379E309: call 0x180601aa0                       
+   0x18379E30E: mov r8, qword ptr [rsp + 0xb8]         
+   0x18379E316: mov r9, r13                            
+   0x18379E319: mov rdx, qword ptr [rsp + 0xa8]        
+   0x18379E321: mov rcx, rax                           
+   0x18379E324: mov qword ptr [rsp + 0x50], 0          
+   0x18379E32D: mov r14, rax                           
+   0x18379E330: mov qword ptr [rsp + 0x48], rbx        
+   0x18379E335: mov qword ptr [rsp + 0x40], rdi        
+   0x18379E33A: mov qword ptr [rsp + 0x38], rsi        
+   0x18379E33F: mov qword ptr [rsp + 0x30], rbp        
+   0x18379E344: mov qword ptr [rsp + 0x28], r15        
+   0x18379E349: mov qword ptr [rsp + 0x20], r12        
+   0x18379E34E: call 0x1837a2f00                       0x1837A2F00  ;= PlaceUnitAbilityCaster(AbilityGroup, ConfirmationWidgetPool, CursorManager, SignalRouter, Simulation, UnitManager, UnitSelector, IGameObjectPool, IMaterialInstancePool)
+   0x18379E353: mov rax, r14                           
+   0x18379E356: jmp 0x18379e05a                        
+   0x18379E35B: mov r15, qword ptr [rbx + 0x60]        
+   0x18379E35F: mov r14, qword ptr [rbx + 0x20]        
+   0x18379E363: mov rsi, qword ptr [rbx + 0x28]        
+   0x18379E367: mov rdi, qword ptr [rbx + 0x48]        
+   0x18379E36B: mov rcx, qword ptr [rip + 0x3334a66]   0x186AD2DD8  ;= TypeInfo:PingGroundCaster
+   0x18379E372: mov rbx, qword ptr [rbx + 0x78]        
+   0x18379E376: call 0x180601aa0                       
+   0x18379E37B: mov qword ptr [rsp + 0x38], 0          
+   0x18379E384: mov r9, r14                            
+   0x18379E387: mov qword ptr [rsp + 0x30], rbx        
+   0x18379E38C: mov r8, r15                            
+   0x18379E38F: mov qword ptr [rsp + 0x28], rdi        
+   0x18379E394: mov rdx, r12                           
+   0x18379E397: mov rcx, rax                           
+   0x18379E39A: mov qword ptr [rsp + 0x20], rsi        
+   0x18379E39F: mov rbp, rax                           
+   0x18379E3A2: call 0x1837a2470                       0x1837A2470  ;= PingGroundCaster(AbilityGroup, CursorManager, Simulation, UnitManager, SignalRouter, MapSystem)
+   0x18379E3A7: mov rax, rbp                           
+   0x18379E3AA: jmp 0x18379e05a                        
+   0x18379E3AF: mov rax, qword ptr [rbx + 0x68]        
+   0x18379E3B3: mov rbp, qword ptr [rbx + 0x60]        
+   0x18379E3B7: mov r14, qword ptr [rbx + 0x20]        
+   0x18379E3BB: mov r15, qword ptr [rbx + 0x28]        
+   0x18379E3BF: mov r13, qword ptr [rbx + 0x48]        
+   0x18379E3C3: mov qword ptr [rsp + 0xa8], rax        
+   0x18379E3CB: mov rax, qword ptr [rbx + 0x58]        
+   0x18379E3CF: test rax, rax                          
+   0x18379E3D2: je 0x18379e49d                         
+   0x18379E3D8: mov rdi, qword ptr [rax + 0x178]       
+   0x18379E3DF: test rdi, rdi                          
+   0x18379E3E2: je 0x18379e49d                         
+   0x18379E3E8: mov rcx, qword ptr [rip + 0x3334a01]   0x186AD2DF0  ;= TypeInfo:SprayGroundCaster
+   0x18379E3EF: mov rdi, qword ptr [rdi + 0x18]        
+   0x18379E3F3: mov rbx, qword ptr [rbx + 0x50]        
+   0x18379E3F7: call 0x180601aa0                       
+   0x18379E3FC: mov qword ptr [rsp + 0x48], 0          
+   0x18379E405: mov rsi, rax                           
+   0x18379E408: mov rax, qword ptr [rsp + 0xa8]        
+   0x18379E410: mov r9, r14                            
+   0x18379E413: mov qword ptr [rsp + 0x40], rbx        
+   0x18379E418: mov r8, rbp                            
+   0x18379E41B: mov qword ptr [rsp + 0x38], rdi        
+   0x18379E420: mov rdx, r12                           
+   0x18379E423: mov qword ptr [rsp + 0x30], rax        
+   0x18379E428: mov rcx, rsi                           
+   0x18379E42B: mov qword ptr [rsp + 0x28], r13        
+   0x18379E430: mov qword ptr [rsp + 0x20], r15        
+   0x18379E435: call 0x1837a8b00                       0x1837A8B00  ;= SprayGroundCaster(AbilityGroup, CursorManager, Simulation, UnitManager, SignalRouter, SpraySystem, SpraySystemSettings, IGameObjectPool)
+   0x18379E43A: mov rax, rsi                           
+   0x18379E43D: jmp 0x18379e05a                        
+   0x18379E442: xor eax, eax                           
+   0x18379E444: jmp 0x18379e05a                        
+   0x18379E449: mov r15, qword ptr [rbx + 0x60]        
+   0x18379E44D: mov r14, qword ptr [rbx + 0x28]        
+   0x18379E451: mov rsi, qword ptr [rbx + 0x20]        
+   0x18379E455: mov rdi, qword ptr [rbx + 0x48]        
+   0x18379E459: mov rcx, qword ptr [rip + 0x3334980]   0x186AD2DE0  ;= TypeInfo:PingInstantCaster
+   0x18379E460: mov rbx, qword ptr [rbx + 0x78]        
+   0x18379E464: call 0x180601aa0                       
+   0x18379E469: mov qword ptr [rsp + 0x38], 0          
+   0x18379E472: mov r9, r14                            
+   0x18379E475: mov qword ptr [rsp + 0x30], rbx        
+   0x18379E47A: mov r8, r15                            
+   0x18379E47D: mov qword ptr [rsp + 0x28], rdi        
+   0x18379E482: mov rdx, r12                           
+   0x18379E485: mov rcx, rax                           
+   0x18379E488: mov qword ptr [rsp + 0x20], rsi        
+   0x18379E48D: mov rbp, rax                           
+   0x18379E490: call 0x1837a2980                       0x1837A2980  ;= PingInstantCaster(AbilityGroup, CursorManager, UnitManager, Simulation, SignalRouter, MapSystem)
+   0x18379E495: mov rax, rbp                           
+   0x18379E498: jmp 0x18379e05a                        
+   0x18379E49D: call 0x1805e46f0                       
+   0x18379E4A2: int3                                   
+   0x18379E4A3: mov rcx, r12                           
+   0x18379E4A6: call 0x180010040                       
+   0x18379E4AB: mov ecx, 9                             
+   0x18379E4B0: mov rdx, r12                           
+   0x18379E4B3: call 0x180013cd0                       
+   0x18379E4B8: lea rcx, [rip + 0x3334971]             0x186AD2E30  ;= TypeInfo:AbilityCastType
+   0x18379E4BF: mov dword ptr [rsp + 0xa8], eax        
+   0x18379E4C6: call 0x1805e4280                       
+   0x18379E4CB: mov rcx, rax                           
+   0x18379E4CE: lea rdx, [rsp + 0xa8]                  
+   0x18379E4D6: call 0x1805ddb50                       
+   0x18379E4DB: lea rcx, [rip + 0x3334926]             0x186AD2E08  ;= "No Implementation for '{0}' Ability Caster"
+   0x18379E4E2: mov rbx, rax                           
+   0x18379E4E5: call 0x1805e4280                       
+   0x18379E4EA: mov rcx, rax                           
+   0x18379E4ED: xor r8d, r8d                           
+   0x18379E4F0: mov rdx, rbx                           
+   0x18379E4F3: call 0x1833889f0                       0x1833889F0  ;= String Format(String, Object)
+   0x18379E4F8: lea rcx, [rip + 0x337cf09]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x18379E4FF: mov rbx, rax                           
+   0x18379E502: call 0x1805e4280                       
+   0x18379E507: mov rcx, rax                           
+   0x18379E50A: call 0x1805e46a0                       
+   0x18379E50F: xor r8d, r8d                           
+   0x18379E512: mov rdx, rbx                           
+   0x18379E515: mov rcx, rax                           
+   0x18379E518: mov rdi, rax                           
+   0x18379E51B: call 0x1835964b0                       0x1835964B0  ;= NotImplementedException(String)
+   0x18379E520: lea rcx, [rip + 0x33348e9]             0x186AD2E10
+   0x18379E527: call 0x1805e4280                       
+   0x18379E52C: mov rdx, rax                           
+   0x18379E52F: mov rcx, rdi                           
+   0x18379E532: call 0x1805e46b0                       
+   0x18379E537: int3                                   
+   0x18379E538: loopne 0x18379e5b4                     
+   0x18379E53B: add ecx, dword ptr [rcx - 0x2efc8620]  
+   0x18379E541: loopne 0x18379e5bc                     
+   0x18379E543: add esp, dword ptr [rip - 0x25fc861f]  0x15D7D5F2A
+   0x18379E549: loop 0x18379e5c4                       
+   0x18379E54B: add ebx, dword ptr [rbx - 0x1d]        
+   0x18379E54E: jns 0x18379e553                        
+   0x18379E550: scasd eax, dword ptr [rdi]             
+   0x18379E551: jrcxz 0x18379e5cc                      
+   0x18379E553: add eax, dword ptr [rdx - 0x1c]        
+   0x18379E556: jns 0x18379e55b                        
+   0x18379E558: in al, 0x79                            
+   0x18379E55B: add ecx, esp                           
+   0x18379E55D: int3                                   
+   0x18379E55E: int3                                   
+   0x18379E55F: int3                                   

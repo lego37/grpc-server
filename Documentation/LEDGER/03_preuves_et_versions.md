@@ -62,6 +62,11 @@ deux copies.
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` | `serveur/analysis/` (LOT-03) |
 | `_signals_table.py` | génère la table Markdown des 86 signaux | `serveur/analysis/` (LOT-03) |
+| `_abilities_types.py` | fige la liste LOT-04 (118 types) | `serveur/analysis/` (LOT-04) |
+| `_abilities_extract.py` | API (champs/offsets, méthodes) des types d'un lot | `serveur/analysis/` (LOT-04) |
+| `_abilities_table.py` | table Markdown de la cartographie capacités | `serveur/analysis/` (LOT-04) |
+| `_abilities_protos.py` | messages `GamePb` (champs + `FieldNumber`) | `serveur/analysis/` (LOT-04) |
+| `_abilities_assets.py` / `_abilities_assets2.py` | inventaire des assets de capacités | `serveur/analysis/` (LOT-04) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |

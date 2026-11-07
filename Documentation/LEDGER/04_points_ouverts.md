@@ -332,6 +332,28 @@ pas une fonction non décrite.
 
 ---
 
+## 5ter. Capacités et combat (LOT-04) — résolu
+
+**Statut** : **résolu** pour le cast, le ciblage, les coûts, les charges et les
+statuts.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| choix du caster par `AbilityCastType` | **résolu** | `AbilityCasterFactory.InstantiateCasterForAbility` `0x18379DF10` (9 cas, `Passive` → `null`) |
+| `TargetUnitOrGround` (composite) | **résolu** | `CompositeAbilityCaster` LIFO `0x18379F050` (unité avant sol) |
+| coût des ressources | **résolu** | `AbilityConfig.MetCost(..., out)` `0x183E6BB90` (retour `primary && secondary`) |
+| charges / cooldown | **résolu** | `SimAbilityChargeExtensions.CanCast` `0x183E5AE80` |
+| contrainte de ciblage | **résolu** | `TargetAbilityConstraintConfig.FromProto` `0x1837B5C70` |
+| statuts | **résolu** | `StatusEffect.ToProto` `0x183DC18D0` |
+| couverture du lot | **résolu** | `_audit_roadmap_types.py --types-file _abilities_types.txt` → 118, 0 absent |
+| assets | **résolu** | `_abilities_assets2.py` (`AbilityGroup*`, `AttackAbility`, `UnitAbility_*`) |
+
+**Limites explicites** : les définitions de `Modifier`/`AttackModifier`
+(LOT-08) et les conditions complètes (LOT-11) sont hors périmètre ; elles sont
+référencées, pas redocumentées.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

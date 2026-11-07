@@ -240,3 +240,16 @@ Ces trois points sont listés dans
 | Carte des 86 signaux (producteurs, abonnés, retraits) | [`../signals/fonctions/04_carte_producteurs_consommateurs.md`](../signals/fonctions/04_carte_producteurs_consommateurs.md) |
 | Ajouter un signal (type, producteur, abonné, tests) | [`../signals/fonctions/05_ajouter_un_signal.md`](../signals/fonctions/05_ajouter_un_signal.md) |
 | Signaux morts / orphelins / génériques | [`../signals/services/12_signaux_morts_et_generiques.md`](../signals/services/12_signaux_morts_et_generiques.md) |
+
+---
+
+## 15. Capacités et combat
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `AbilityDefinition.ToProto`, `AbilityConfig.CreateAbilityByType/FromProto` | [`../abilities/fonctions/01_ability_lifecycle.md`](../abilities/fonctions/01_ability_lifecycle.md) |
+| `AbilityCasterFactory.GetAbilityCaster/InstantiateCasterForAbility` | [`../abilities/fonctions/02_caster_factory.md`](../abilities/fonctions/02_caster_factory.md) |
+| `CompositeAbilityCaster.AddToStack/ProcessPointerInput` | [`../abilities/fonctions/03_composite_caster.md`](../abilities/fonctions/03_composite_caster.md) |
+| `AbilityConfig.MetCost`, `CanCast`, `SimAbilityChargeExtensions.CanCast` | [`../abilities/fonctions/04_metcost_et_can_cast.md`](../abilities/fonctions/04_metcost_et_can_cast.md) |
+| `TargetPassesRuntimeConstraint`, `PlaceUnitAbilityCaster.ProcessMapInput` | [`../abilities/fonctions/05_ciblage_et_placement.md`](../abilities/fonctions/05_ciblage_et_placement.md) |
+| `TargetAbilityConstraintConfig.FromProto`, `StatusEffect.ToProto`, `TargetPriorityFilterConfig.FromProto` | [`../abilities/fonctions/06_conversion_proto.md`](../abilities/fonctions/06_conversion_proto.md) |

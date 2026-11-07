@@ -93,7 +93,25 @@ def main():
     parser.add_argument("namespaces", nargs="*", default=None)
     parser.add_argument("--full", action="store_true",
                         help="liste aussi les types deja mentionnes")
+    parser.add_argument("--types-file",
+                        help="audite une liste explicite (nom<TAB>genre<TAB>chemin)")
     args = parser.parse_args()
+
+    if args.types_file:
+        rows = []
+        for line in open(args.types_file, encoding="utf-8"):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 3:
+                rows.append(parts)
+        corpus = doc_corpus()
+        missing = [r for r in rows if r[0] not in corpus]
+        print("=== %s : %d types, %d absents ===" % (
+            os.path.basename(args.types_file), len(rows), len(missing)))
+        for kind, name, path in [(r[1], r[0], r[2]) for r in missing]:
+            print("   -  %-8s %-46s %s" % (kind, name, path))
+        print("\nTOTAL %d types, %d absents de la documentation"
+              % (len(rows), len(missing)))
+        return
 
     targets = set(args.namespaces or DEFAULT)
     corpus = doc_corpus()

@@ -188,6 +188,11 @@ corréler les quatre au même horodatage.
 | `_signals_map.py` | producteurs/abonnés des signaux : scanne les `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` (TSV) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` |
 | `_signals_table.py` | table Markdown des 86 signaux à partir de `_signals_report.u8.tsv` |
+| `_abilities_types.py` | fige la liste LOT-04 (118 types) dans `_abilities_types.txt` |
+| `_abilities_extract.py` | API (champs/offsets, méthodes) des types d'un lot |
+| `_abilities_table.py` | table Markdown de la cartographie capacités |
+| `_abilities_protos.py` | messages `GamePb` (champs + `FieldNumber`) |
+| `_abilities_assets2.py` | inventaire des assets de capacités par signature de champ |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

@@ -192,6 +192,28 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2j. Capacités et combat (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| A1 | Cartographie (118 types + enums) | **COMPLETED** | [`../abilities/01_cartographie_stack.md`](../abilities/01_cartographie_stack.md) |
+| A2 | Flux d'exécution (asset → commande) | **COMPLETED** | [`../abilities/02_flux_execution.md`](../abilities/02_flux_execution.md) |
+| A3 | Dépendances | **COMPLETED** | [`../abilities/03_dependances.md`](../abilities/03_dependances.md) |
+| A4 | Points d'entrée et extensions | **COMPLETED** | [`../abilities/04_points_entree_et_extensions.md`](../abilities/04_points_entree_et_extensions.md) |
+| A5 | Contraintes (Unity, protobuf, fixed-point) | **COMPLETED** | [`../abilities/05_contraintes.md`](../abilities/05_contraintes.md) |
+| A6 | Recettes reproductibles | **COMPLETED** | [`../abilities/06_recettes.md`](../abilities/06_recettes.md) |
+| A7 | Pièges et limites | **COMPLETED** | [`../abilities/07_pieges_et_limites.md`](../abilities/07_pieges_et_limites.md) |
+| A8 | Vérifications exécutables | **COMPLETED** | [`../abilities/08_verifications.md`](../abilities/08_verifications.md) |
+| A9 | Modèle de données + assets | **COMPLETED** | [`../abilities/09`](../abilities/09_modele_de_donnees.md), [`10`](../abilities/10_assets_et_chargement.md) |
+| A10 | Ciblage, coûts, statuts, aptitudes | **COMPLETED** | [`../abilities/11`](../abilities/11_ciblage_et_filtres.md) … [`14`](../abilities/14_aptitudes_specifiques.md) |
+| A11 | 12 fiches de service + 6 fonctions | **COMPLETED** | [`../abilities/services/README.md`](../abilities/services/README.md), [`fonctions/README.md`](../abilities/fonctions/README.md) |
+| A12 | Protos + flatbuffers | **COMPLETED** | [`../abilities/annexes/protos.md`](../abilities/annexes/protos.md) |
+| A13 | Couverture des 118 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _abilities_types.txt` → 118, 0 absent |
+| A14 | Mapping `CastType` prouvé | **COMPLETED** | `0x18379DF10` |
+| A15 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `abilities/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

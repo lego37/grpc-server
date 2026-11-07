@@ -746,6 +746,36 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-04 : capacités, ciblage, coûts et statuts (session 21)
+- **Livrable** : `Documentation/abilities/` — `README` + 15 fiches transverses
+  (`00`–`14`) + `services/` (**12 fiches**) + `fonctions/` (**6 fiches**) +
+  `annexes/` (protos, flatbuffers) = 38 fichiers. Couverture : **118 types**
+  `Uncapped` + **57 messages** `GamePb`, **0 absent**
+  (`_audit_roadmap_types.py --types-file _abilities_types.txt`).
+- **Mécanisme prouvé** (désassemblage) :
+  - `AbilityCasterFactory.InstantiateCasterForAbility` `0x18379DF10` : switch
+    `CastType - 2` (2..10) → 9 classes concrètes ; `Passive` (9) → `null` ;
+    hors plage → `NotImplementedException("No Implementation for '{0}' Ability
+    Caster")` ; `TargetUnitOrGround` = `CompositeAbilityCaster(2)` + sol + unité ;
+  - `CompositeAbilityCaster` parcourt une `Stack` en **LIFO** (`0x18379F050`) :
+    l'unité est testée avant le sol ;
+  - `AbilityConfig.MetCost(..., out AbilityCostResult)` `0x183E6BB90` retourne
+    **primary && secondary** ; la supply est calculée mais exclue du booléen ;
+  - `SimAbilityChargeExtensions.CanCast` `0x183E5AE80` : seuil
+    `CurrentCharges >= 1.0f`, sinon `MaxCharges > 0` → false, sinon cooldown ;
+  - `TargetAbilityConstraintConfig.FromProto` `0x1837B5C70` : `Range = long × 2^-32` ;
+  - `StatusEffect.ToProto` `0x183DC18D0` → `StatusEffectConfig`.
+- **Nouveaux outils** : `_abilities_types.py` (118 types figés),
+  `_abilities_extract.py`, `_abilities_table.py`, `_abilities_protos.py`,
+  `_abilities_assets.py`, `_abilities_assets2.py` ;
+  `_audit_roadmap_types.py` étendu (`--types-file`).
+- **Vérifications** : audit **118, 0 absent** ; `_check_ui_links.py --root
+  Documentation` → **broken 0** (2 808 liens) ; `_check_fences.py --root
+  abilities` → **odd_fences 0** (38 fichiers).
+- **Couverture globale** : 2 475 / 3 764 types (66 %) ; `Uncapped` 963/1 607 (60 %).
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

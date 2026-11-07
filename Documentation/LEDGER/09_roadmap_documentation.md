@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **63 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **66 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **63 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 367 (**63 %**) |
-| Types jamais mentionnés | **1 397** |
+| Types mentionnés dans `Documentation/` | 2 475 (**66 %**) |
+| Types jamais mentionnés | **1 289** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 841 | 52 % | partiel |
+| `Uncapped` | 1 406 | 1 607 | 963 | **60 %** | partiel (capacités couvertes, reste : config/IA/conditions) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 8 | **7 %** | **absent** |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -152,7 +152,7 @@ peut les compléter par des renvois.
 | LOT-01 | Systèmes de gameplay (31 enregistrés) | 105 | XL | la boucle de partie, l'ordre d'update, `Reset` — **terminé** : [`../systems/`](../systems/README.md) |
 | LOT-02 | Collections + component buffers | 77 | L | lecture/écriture de l'état de simulation |
 | LOT-03 | Catalogue des 86 signaux | 86 | M | câblage services ↔ systèmes, flux de boot — **terminé** : [`../signals/`](../signals/README.md) |
-| LOT-04 | Capacités, ciblage, coûts, statuts | ~91 | XL | cast, cooldowns, HUD d'aptitudes, règles IA |
+| LOT-04 | Capacités, ciblage, coûts, statuts | ~91 | XL | cast, cooldowns, HUD d'aptitudes, règles IA — **terminé** : [`../abilities/`](../abilities/README.md) |
 
 ### Phase 2 — P1, contenu de partie
 
@@ -383,6 +383,12 @@ Signaux critiques non documentés (extrait) :
 
 **Volume** : ~91 types de `Uncapped` (heuristique) + protos `GamePb`
 (`AbilityConfig`, `ProjectileConfig`, …). **Charge : XL.**
+
+> **Statut : terminé (2026-11-07)** — livrables dans [`../abilities/`](../abilities/README.md).
+> Couverture : **118 types** `Uncapped` + **57 messages** `GamePb` (0 absent).
+> Mapping `CastType` → caster, ordre du composite, `MetCost`/`CanCast` et
+> conversions proto↔runtime **prouvés** par désassemblage ; limites explicites :
+> [`../abilities/07_pieges_et_limites.md`](../abilities/07_pieges_et_limites.md).
 
 **Code** : `DiffableCs/RGame/Uncapped/Ability*.cs`, `.../Condition*Ability*.cs`,
 `RGame.Generated/GamePb/AbilityConfig.cs`.
@@ -1099,7 +1105,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `70792eb` (105/105 types) |
 | LOT-02 collections | terminé | 2026-11-07 | 2026-11-07 | `463b89e`→`db96258` (77/77 types) |
 | LOT-03 signaux | terminé | 2026-11-07 | 2026-11-07 | `9bb6635` (86/86 types) |
-| LOT-04 aptitudes | à faire | — | — | — |
+| LOT-04 aptitudes | terminé | 2026-11-07 | 2026-11-07 | `(à venir)` (118 types + 57 protos) |
 
 ### Phase 2 — P1
 
