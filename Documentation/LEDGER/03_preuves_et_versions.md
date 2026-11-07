@@ -56,6 +56,9 @@ deux copies.
 | `names_index.tsv` | RVA + signature de **toutes** les méthodes managées | `serveur/analysis/` |
 | `trace_dis.py` (temp) | extrait la trace compacte d'un dump `il2cpp_disasm` | `%TEMP%\opencode\` |
 | `find_group.py` | adresses des méthodes (dont **génériques**) via `il2cpp.json` (`addressMap`) | `serveur/analysis/` |
+| `_check_fences.py` | parité des fences Markdown de `Documentation/` (bloc de code non fermé) | `serveur/analysis/` |
+| `_check_ui_links.py` | liens relatifs Markdown cassés d'un dossier de `Documentation/` | `serveur/analysis/` |
+| `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |

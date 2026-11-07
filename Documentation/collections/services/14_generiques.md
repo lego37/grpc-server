@@ -280,8 +280,11 @@ public sealed class FixedCapacityArray<T>
     public Span<T> Span => _data.AsSpan(0, _count);
     public Memory<T> Memory => _data.AsMemory(0, _count);
 
-    public void Add(T data)          // 0x181713870 : NON vérifié (borne contrôlée par CopyFrom)
+    public void Add(T data)          // 0x181713870 : prouvé
     {
+        // sub rsp,0x28 ; movsxd r8,[rcx+0x10] (=_count) ; mov r9,[rcx+0x18] (=_data)
+        // lea eax,[r8+1] ; mov [rcx+0x10],eax ; test r9,r9 ; je throw_NRE
+        // jmp 0x180010110 (stelem générique : cmp edx,[rcx+0x18] + jae throw)
         _data[_count] = data;
         _count++;
     }

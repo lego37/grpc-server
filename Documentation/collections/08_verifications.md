@@ -198,18 +198,17 @@ python -u _check_ui_links.py --root 'E:\Battle Aces (Beta)\work\Documentation'
 
 Attendu : `broken 0`.
 
-Et pour les fences Markdown de ce dossier :
+Et pour les fences Markdown de tout `Documentation/` (script durable
+[`serveur/analysis/_check_fences.py`](../../serveur/analysis/_check_fences.py)) :
 
 ```powershell
-Get-ChildItem 'E:\Battle Aces (Beta)\work\Documentation\collections' -Recurse -Filter *.md |
-  ForEach-Object {
-    $f = [string][char]0x60 * 3
-    $t = Get-Content $_.FullName -Raw
-    if (($t.Split($f).Count - 1) % 2) { "IMPAIR: $($_.Name)" }
-  }
+python -u _check_fences.py --root collections systems
 ```
 
-Attendu : aucune ligne `IMPAIR`.
+Attendu : `files N odd_fences 0`.
+
+> La version qui parcourt **tout** `Documentation/` (372 fichiers, dont ce
+> dossier) donne aussi `odd_fences 0` : `python -u _check_fences.py`.
 
 ---
 

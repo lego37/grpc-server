@@ -685,6 +685,27 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-07 — LOT-02 : clôture (session 19d)
+- **Reprise sur brief périmé** (compaction du 15:08) : l'état réel (commits
+  `463b89e`→`be44c15`) montrait LOT-02 déjà rédigé et commité ; la session
+  s'est donc limitée à la **clôture** (vérifier, corriger le dernier marqueur
+  « non vérifié », relier, commiter).
+- **Dernier point « non vérifié » levé** : `FixedCapacityArray<T>.Add`
+  (`0x181713870`) est **prouvé** — `_count@0x10` lu/incrémenté, `_data@0x18`
+  testé non nul (`je` → `NullReferenceException` `0x1805E46F0`), écriture via
+  `stelem` générique `0x180010110` (borne `cmp edx,[rcx+0x18]`/`jae`, barrière
+  GC). Fiche `collections/services/14` corrigée (plus aucun « non vérifié »).
+- **Outil rendu durable** : `serveur/analysis/_check_fences.py`
+  (parité des fences Markdown, racine `Documentation/`) — 372 fichiers,
+  `odd_fences 0`. Référencé dans `collections/08` §12 et `LEDGER/03` §4.
+- **Lien manquant ajouté** : `README.md` racine → `Documentation/collections/`.
+- **Vérifications de clôture** : `_audit_roadmap_types.py
+  Uncapped.Collections Uncapped.Collections.ComponentBuffers` → **77 types,
+  0 absent** ; `_check_ui_links.py --root Documentation` → **broken 0**
+  (2 417 liens) ; `_check_fences.py` → **odd_fences 0** (372 fichiers).
+
+---
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

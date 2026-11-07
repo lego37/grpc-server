@@ -32,6 +32,7 @@ Repository for the gRPC Server project
 - [Cosmétiques - modèle, loadout 12 slots, écrans, aperçus et scènes](Documentation/cosmetiques/README.md)
 - [VFX - événements, manager/pool, instanced GPU, tracers, décalques, matériaux, UI](Documentation/vfx/README.md)
 - [Systèmes de gameplay - contrat, ordre d'init/update, 31 systèmes, jobs, reset](Documentation/systems/README.md)
+- [Collections et component buffers - sparse sets, entity IDs, buffers de frame, sélection](Documentation/collections/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)
