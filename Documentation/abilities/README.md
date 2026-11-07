@@ -22,8 +22,8 @@ flatbuffer** de simulation.
 - ce n'est pas une deuxième fiche deck : les **slots** d'aptitudes du deck sont
   dans [`../deck_unite/`](../deck_unite/README.md) ; ici on documente le **cast** ;
 - ce n'est pas une fiche EntityConfig : les `ModifierDefinition`,
-  `AttackModifierDefinition`, `EntityConfig` et prédicats sont dans LOT-08
-  ([`../RGame/`](../RGame/README.md), à compléter) ; ici on documente leur
+  `AttackModifierDefinition`, `EntityConfig` et prédicats sont **hors périmètre**
+  de ce lot (LOT-08) ; ici on documente leur
   **utilisation** par les capacités ;
 - ce n'est pas une fiche IA : les règles IA qui choisissent une aptitude sont
   dans [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md) ;

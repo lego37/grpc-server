@@ -65,8 +65,8 @@ Simulation (natif)                exécute les InputAction, renvoie les buffers
 | Domaine | Où c'est documenté |
 |---|---|
 | Slots du deck, `ActiveAbilityGroupTable` | [`../deck_unite/`](../deck_unite/README.md) |
-| `EntityConfig`, `ModifierDefinition`, `AttackModifierDefinition` | LOT-08 (à venir) |
-| Conditions (`FromAbilityCondition`, `CastAbilityCondition`) | LOT-11 (à venir) |
+| `EntityConfig`, `ModifierDefinition`, `AttackModifierDefinition` | LOT-08 (hors périmètre de LOT-04) |
+| Conditions (`FromAbilityCondition`, `CastAbilityCondition`) | LOT-11 (hors périmètre de LOT-04) |
 | Signaux `CastAtTargetSignal`, `ShowAbilityTooltipSignal` | [`../signals/`](../signals/README.md) |
 | Règles IA (`UnitAbilityRule`) | [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md) |
 | Simulation native (exécution des commandes) | [`../HDRP/02_simulation_native.md`](../HDRP/02_simulation_native.md) |
