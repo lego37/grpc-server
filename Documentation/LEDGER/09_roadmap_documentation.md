@@ -59,8 +59,8 @@ sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 247 (**60 %**) |
-| Types jamais mentionnés | **1 517** |
+| Types mentionnés dans `Documentation/` | 2 249 (**60 %**) |
+| Types jamais mentionnés | **1 515** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -186,7 +186,7 @@ peut les compléter par des renvois.
 | LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
 | LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
 
-**Total des types non mentionnés couverts par les lots** : ~1 622 (les lots se
+**Total des types non mentionnés couverts par les lots** : ~1 515 (les lots se
 recoupent : un type de `Uncapped.Systems` peut aussi être cité par LOT-02).
 
 ---
