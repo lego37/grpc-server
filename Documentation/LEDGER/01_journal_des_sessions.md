@@ -533,7 +533,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `_audit_roadmap_types.py` → **105 types, 0 absent**.
 - Outils : `_method_index.py`, `_sys_extract.py` (désassemblage par classe +
   squelette annoté) ; preuves dans `serveur/analysis/_extract/`.
-- Vérification : **2 226 liens, 0 cassé** ; 191 fichiers, 0 fence impaire.
+- Vérification : **2 293 liens, 0 cassé** ; 242 fichiers, 0 fence impaire.
 
 ---
 

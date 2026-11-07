@@ -59,8 +59,8 @@ sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 244 (**60 %**) |
-| Types jamais mentionnés | **1 520** |
+| Types mentionnés dans `Documentation/` | 2 247 (**60 %**) |
+| Types jamais mentionnés | **1 517** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -1079,7 +1079,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `Documentation/systems/` (105/105 types) |
+| LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `70792eb` (105/105 types) |
 | LOT-02 collections | à faire | — | — | — |
 | LOT-03 signaux | à faire | — | — | — |
 | LOT-04 aptitudes | à faire | — | — | — |
