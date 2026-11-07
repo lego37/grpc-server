@@ -59,8 +59,8 @@ sont donc : **57 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 142 (**57 %**) |
-| Types jamais mentionnés | **1 622** |
+| Types mentionnés dans `Documentation/` | 2 244 (**60 %**) |
+| Types jamais mentionnés | **1 520** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -72,12 +72,12 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 810 | 50 % | partiel |
+| `Uncapped` | 1 406 | 1 607 | 841 | 52 % | partiel |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
-| `Uncapped.ObjectiveFramework` | 112 | 119 | 6 | **5 %** | **absent** |
-| `Uncapped.Systems` | 50 | 99 | 53 | 54 % | partiel |
-| `Uncapped.Signals` | 84 | 86 | 41 | 48 % | partiel |
-| `Uncapped.Collections` | 34 | 56 | 16 | 29 % | **absent** |
+| `Uncapped.ObjectiveFramework` | 112 | 119 | 8 | **7 %** | **absent** |
+| `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
+| `Uncapped.Signals` | 84 | 86 | 53 | 62 % | partiel |
+| `Uncapped.Collections` | 34 | 56 | 23 | 41 % | **absent** |
 | `Uncapped.Collections.ComponentBuffers` | 19 | 21 | 8 | 38 % | **absent** |
 | `IE.RichFX` | 46 | 63 | 23 | 37 % | absent |
 | `Uncapped.FogOfWar` | 8 | 9 | 4 | 44 % | partiel |
@@ -148,7 +148,7 @@ peut les compléter par des renvois.
 
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
-| LOT-01 | Systèmes de gameplay (31 enregistrés) | 105 | XL | la boucle de partie, l'ordre d'update, `Reset` |
+| LOT-01 | Systèmes de gameplay (31 enregistrés) | 105 | XL | la boucle de partie, l'ordre d'update, `Reset` — **terminé** : [`../systems/`](../systems/README.md) |
 | LOT-02 | Collections + component buffers | 77 | L | lecture/écriture de l'état de simulation |
 | LOT-03 | Catalogue des 86 signaux | 86 | M | câblage services ↔ systèmes, flux de boot |
 | LOT-04 | Capacités, ciblage, coûts, statuts | ~91 | XL | cast, cooldowns, HUD d'aptitudes, règles IA |
@@ -1079,7 +1079,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-01 systèmes | à faire | — | — | — |
+| LOT-01 systèmes | terminé | 2026-11-07 | 2026-11-07 | `Documentation/systems/` (105/105 types) |
 | LOT-02 collections | à faire | — | — | — |
 | LOT-03 signaux | à faire | — | — | — |
 | LOT-04 aptitudes | à faire | — | — | — |

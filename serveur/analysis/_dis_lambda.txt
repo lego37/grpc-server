@@ -1,0 +1,26 @@
+==============================================================================================================
+### Int32 <InitSystems>b__59_0(IJobUpdate)   (0x183DE4080, taille max 0x50)
+   0x183DE4080: push rbx
+   0x183DE4082: sub rsp, 0x20
+   0x183DE4086: cmp byte ptr [rip + 0x3075d77], 0      0x186E59E04
+   0x183DE408D: mov rbx, rdx
+   0x183DE4090: jne 0x183de40aa
+   0x183DE4092: lea rcx, [rip + 0x2ce16f7]             0x186AC5790  ;= TypeInfo:IJobUpdate
+   0x183DE4099: call 0x18061cc00
+   0x183DE409E: lock or dword ptr [rsp], 0
+   0x183DE40A3: mov byte ptr [rip + 0x3075d5a], 1      0x186E59E04
+   0x183DE40AA: test rbx, rbx
+   0x183DE40AD: je 0x183de40c5
+   0x183DE40AF: mov rdx, qword ptr [rip + 0x2ce16da]   0x186AC5790  ;= TypeInfo:IJobUpdate
+   0x183DE40B6: xor ecx, ecx
+   0x183DE40B8: mov r8, rbx
+   0x183DE40BB: add rsp, 0x20
+   0x183DE40BF: pop rbx
+   0x183DE40C0: jmp 0x180014140
+   0x183DE40C5: call 0x1805e46f0
+   0x183DE40CA: int3
+   0x183DE40CB: int3
+   0x183DE40CC: int3
+   0x183DE40CD: int3
+   0x183DE40CE: int3
+   0x183DE40CF: int3

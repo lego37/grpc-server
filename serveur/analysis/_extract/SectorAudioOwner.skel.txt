@@ -1,0 +1,99 @@
+### Int32 GetEnvSliceSize()   (0x18085D7A0, taille max 0x10)
+### Void set_QuestRewardStatus(RewardState)   (0x1809407A0, taille max 0x10)
+### IEventOwnerAnimationComponent[] Uncapped.IEventOwner.get_AnimationComponents()   (0x183C31CA0, taille max 0x40)
+   0x183C31CA6: lea rcx, [rip + 0x2ee975b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31CC2: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### PlayableDirector Uncapped.IEventOwner.get_PlayableDirector()   (0x183C31CE0, taille max 0x40)
+   0x183C31CE6: lea rcx, [rip + 0x2ee971b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31D02: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### PresentationEventReceiver Uncapped.IEventOwner.get_PresentationEventReceiver()   (0x183C31D20, taille max 0x40)
+   0x183C31D26: lea rcx, [rip + 0x2ee96db]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31D42: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### LightCookieManager get_lightCookieManager()   (0x180717FA0, taille max 0x10)
+### Transform Uncapped.IEventOwner.get_Transform()   (0x183C31D60, taille max 0x140)
+   0x183C31D76: lea rcx, [rip + 0x2edf663]             0x186B113E0  ;= TypeInfo:Object
+   0x183C31D9F: mov rcx, qword ptr [rip + 0x2edf63a]   0x186B113E0  ;= TypeInfo:Object
+   0x183C31DC1: lea rcx, [rip + 0x2edf618]             0x186B113E0  ;= TypeInfo:Object
+   0x183C31DD9: mov rcx, qword ptr [rip + 0x2edf600]   0x186B113E0  ;= TypeInfo:Object
+   0x183C31DF7: lea rcx, [rip + 0x2edf5e2]             0x186B113E0  ;= TypeInfo:Object
+   0x183C31E14: mov rcx, qword ptr [rip + 0x2edf5c5]   0x186B113E0  ;= TypeInfo:Object
+### IReadOnlyList`1[Uncapped.MaterialPropertyEffectComponent] Uncapped.IEventOwner.get_MaterialPropertyEffectComponent()   (0x183C31EA0, taille max 0x40)
+   0x183C31EA6: lea rcx, [rip + 0x2ee955b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31EC2: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### AimingRotationComponent Uncapped.IEventOwner.get_AimingRotationComponent()   (0x183C31EE0, taille max 0x40)
+   0x183C31EE6: lea rcx, [rip + 0x2ee951b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31F02: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Boolean IsDefferedMaterial()   (0x1806D5BA0, taille max 0x10)
+### UInt32 Uncapped.IEventOwner.get_SimEntityId()   (0x183C31F20, taille max 0x40)
+   0x183C31F26: lea rcx, [rip + 0x2ee94db]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31F42: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### EntityComponentBuffers Uncapped.IEventOwner.get_ComponentData()   (0x183C31F60, taille max 0x40)
+   0x183C31F66: lea rcx, [rip + 0x2ee949b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31F82: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### IntKey`1[CosmeticItem] Uncapped.IEventOwner.get_ArmyColorsKey()   (0x183C31FA0, taille max 0x40)
+   0x183C31FA6: lea rcx, [rip + 0x2ee945b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C31FC2: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Color Uncapped.IEventOwner.get_HealthbarArmyColor()   (0x183C31FE0, taille max 0x40)
+   0x183C31FE6: lea rcx, [rip + 0x2ee941b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32002: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### UInt32 Uncapped.IEventOwner.get_ArmyId()   (0x183C32020, taille max 0x40)
+   0x183C32026: lea rcx, [rip + 0x2ee93db]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32042: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Vector3 Uncapped.IEventOwner.get_MovementDirection()   (0x183C32060, taille max 0x40)
+   0x183C32066: lea rcx, [rip + 0x2ee939b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32082: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Vector3 Uncapped.IEventOwner.get_LastHitDirection()   (0x183C320A0, taille max 0x40)
+   0x183C320A6: lea rcx, [rip + 0x2ee935b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C320C2: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### IEventRequirement Uncapped.IEventRequirementMonitor.get_Requirement()   (0x183C320E0, taille max 0x40)
+   0x183C320E6: lea rcx, [rip + 0x2ee931b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32102: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Int32 Uncapped.IEventOwner.OwnerPlayVFX(VisualEffectManager, VisualEffect, Vector3, Quaternion, Transform, CosmeticArmyColors, Boolean)   (0x183C32120, taille max 0x40)
+   0x183C32126: lea rcx, [rip + 0x2ee92db]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32142: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Void Uncapped.IEventOwner.TriggerTimelineEvent(IntKey`1[PresentationLabel])   (0x183C32160, taille max 0x40)
+   0x183C32166: lea rcx, [rip + 0x2ee929b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32182: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Void Uncapped.IEventOwner.HandleLabelChange()   (0x183C321A0, taille max 0x40)
+   0x183C321A6: lea rcx, [rip + 0x2ee925b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C321C2: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### List`1[UnityEngine.Transform] Uncapped.IMultipleTransformsProvider.GetTransformsByLabel(IntKey`1[TransformLabel], Boolean)   (0x183C321E0, taille max 0x40)
+   0x183C321E6: lea rcx, [rip + 0x2ee921b]             0x186B1B408  ;= TypeInfo:NotImplementedException
+   0x183C32202: call 0x183596460                       0x183596460  ;= NotImplementedException()
+### Transform Uncapped.ITransformProvider.GetTransformByLabel(IntKey`1[TransformLabel], Boolean)   (0x183C32220, taille max 0x80)
+### Void Start(IDisposable, PoolObject`1[UnityEngine.GameObject], EventHandleManager, IGameDependenciesProvider, LargeGroupAudioElement)   (0x183C322A0, taille max 0x490)
+   0x183C322CB: lea rcx, [rip + 0x2ebb3ce]             0x186AED6A0  ;= TypeInfo:AudioOwner
+   0x183C322ED: lea rcx, [rip + 0x2eef154]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183C322FE: lea rcx, [rip + 0x2ed076b]             0x186B02A70  ;= TypeInfo:IEvent
+   0x183C32331: lea rcx, [rip + 0x2ebb3a0]             0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C324A5: mov rcx, qword ptr [rip + 0x2ebb1f4]   0x186AED6A0  ;= TypeInfo:AudioOwner
+   0x183C3251C: call 0x18508fa50                       0x18508FA50  ;= Int32 GetInstanceID()
+   0x183C3258B: call 0x183bb6710                       0x183BB6710  ;= Void RegisterToUseEvent(IEventOwner)
+   0x183C32590: mov rcx, qword ptr [rip + 0x2ebb141]   0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C3264E: call 0x183bd0060                       0x183BD0060  ;= RequirementContextData Create(IEventRequirementMonitor)
+   0x183C32696: mov rdx, qword ptr [rip + 0x2ed03d3]   0x186B02A70  ;= TypeInfo:IEvent
+   0x183C326AF: mov rdx, qword ptr [rip + 0x2eeed92]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C326C9: mov rdx, qword ptr [rip + 0x2eeed78]   0x186B21448  ;= TypeInfo:IDisposable
+### Void ProcessUpdate(IPresentationTime, SectorAudioData, Single)   (0x183C32730, taille max 0x4D0)
+   0x183C32762: lea rcx, [rip + 0x2ee3f6f]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C327B8: call 0x183cb54e0                       0x183CB54E0  ;= Single GetVolume()
+   0x183C32A0F: mov rdx, qword ptr [rip + 0x2ee3cc2]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C32ADC: call 0x183cb5800                       0x183CB5800  ;= Single GetGoalVolume()
+   0x183C32AFB: call 0x183cb51c0                       0x183CB51C0  ;= Void FadeToVolume(Single, Single)
+### Void FadeToVolume(Single, Single)   (0x183C32C00, taille max 0x70)
+   0x183C32C2D: call 0x183cb5800                       0x183CB5800  ;= Single GetGoalVolume()
+   0x183C32C4B: call 0x183cb51c0                       0x183CB51C0  ;= Void FadeToVolume(Single, Single)
+### Void Release()   (0x183C32C70, taille max 0x130)
+   0x183C32C82: lea rcx, [rip + 0x2eee7bf]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183C32C93: lea rcx, [rip + 0x2f0277e]             0x186B35418  ;= TypeInfo:Id
+   0x183C32CD6: call 0x183cb48e0                       0x183CB48E0  ;= Void Release(Boolean, Single)
+   0x183C32CFE: call 0x183bb6820                       0x183BB6820  ;= Void Unregister(IEventOwner)
+   0x183C32D03: mov rax, qword ptr [rip + 0x2f0270e]   0x186B35418  ;= TypeInfo:Id
+   0x183C32D1B: mov rax, qword ptr [rip + 0x2f026f6]   0x186B35418  ;= TypeInfo:Id
+   0x183C32D3B: mov rdx, qword ptr [rip + 0x2eee706]   0x186B21448  ;= TypeInfo:IDisposable
+### Void Stop()   (0x183C32DA0, taille max 0x10)
+### Boolean ReadyForRelease()   (0x183C32DB0, taille max 0x30)
+   0x183C32DBF: call 0x183cb5e10                       0x183CB5E10  ;= Boolean AnyActiveSound()
+### Boolean get_affectsTransparency()   (0x18088A2E0, taille max 0x10)
+### Boolean IsDefferedMaterial()   (0x1806D5BA0, taille max 0x10)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)

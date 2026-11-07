@@ -1,0 +1,58 @@
+### UnitFadeSystem(IGameDependenciesProvider)   (0x183C51CC0, taille max 0x5C0)
+   0x183C51CFC: lea rcx, [rip + 0x2edebd5]             0x186B308D8  ;= TypeInfo:ComponentBuffer<UnitFadeRecord>
+   0x183C51D0D: lea rcx, [rip + 0x2f0cb3c]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C51D1E: lea rcx, [rip + 0x2e80df3]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C51D2F: lea rcx, [rip + 0x2ea1952]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C51D40: lea rcx, [rip + 0x2eadf11]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C51D62: lea rcx, [rip + 0x2edeb87]             0x186B308F0  ;= TypeInfo:SparseDataSet<IReadOnlyList<MaterialPropertyEffectComponent>>
+   0x183C51DAD: mov rcx, qword ptr [rip + 0x2edeb24]   0x186B308D8  ;= TypeInfo:ComponentBuffer<UnitFadeRecord>
+   0x183C51DCC: lea rcx, [rip + 0x2f0ca7d]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C51DE4: mov rcx, qword ptr [rip + 0x2f0ca65]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C51E04: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C51E79: mov rcx, qword ptr [rip + 0x2f0c9d0]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C51E99: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C51E9E: mov rcx, qword ptr [rip + 0x2edea4b]   0x186B308F0  ;= TypeInfo:SparseDataSet<IReadOnlyList<MaterialPropertyEffectComponent>>
+   0x183C51F12: mov rdx, qword ptr [rip + 0x2eadd3f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C51F99: mov rdx, qword ptr [rip + 0x2eadcb8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C51FF9: mov rdx, qword ptr [rip + 0x2eadc58]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C52119: mov rdx, qword ptr [rip + 0x2eadb38]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C52189: mov rdx, qword ptr [rip + 0x2eadac8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C5219D: mov rcx, qword ptr [rip + 0x2e80974]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C521D6: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C521E3: mov rcx, qword ptr [rip + 0x2ea149e]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C52218: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C52225: mov rcx, qword ptr [rip + 0x2ea145c]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C52272: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C52280, taille max 0x7A0)
+   0x183C522D8: lea rcx, [rip + 0x2e80691]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C522E9: lea rcx, [rip + 0x2ee4c80]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C522FA: lea rcx, [rip + 0x2ee4c27]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C5230B: lea rcx, [rip + 0x2ed6ac6]             0x186B28DD8  ;= TypeInfo:IReadOnlySparseDataSet<CachedLabelSet<PresentationLabelType>>
+   0x183C5232D: lea rcx, [rip + 0x2e7fd14]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C52408: mov rdx, qword ptr [rip + 0x2ee4b61]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C5242C: mov r9, qword ptr [rip + 0x2ee4af5]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C5249E: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C52574: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+   0x183C52606: mov rdx, qword ptr [rip + 0x2ee4963]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C52620: mov rdx, qword ptr [rip + 0x2ee4901]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C5263D: mov r8, qword ptr [rip + 0x2e8032c]    0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C52861: mov rcx, qword ptr [rip + 0x2e7f7e0]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C5288B: call 0x18377ffb0                       0x18377FFB0  ;= Boolean SetContains(CachedLabelSet`1[PresentationLabelType], CachedLabel`1[PresentationLabelType])
+   0x183C5293A: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+   0x183C5296A: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+   0x183C529D3: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+### Void ApplyFadeFactorToMaterial(UInt32, Single)   (0x183C52A20, taille max 0x220)
+   0x183C52A45: lea rcx, [rip + 0x2ec3cc4]             0x186B16710  ;= TypeInfo:IReadOnlyCollection<MaterialPropertyEffectComponent>
+   0x183C52A56: lea rcx, [rip + 0x2ec3ccb]             0x186B16728  ;= TypeInfo:IReadOnlyList<MaterialPropertyEffectComponent>
+   0x183C52AC2: call 0x183782430                       0x183782430  ;= Int32 GetIndex(UInt32)
+   0x183C52AF9: mov r9, qword ptr [rip + 0x2ec3c10]    0x186B16710  ;= TypeInfo:IReadOnlyCollection<MaterialPropertyEffectComponent>
+   0x183C52B62: mov r9, qword ptr [rip + 0x2ec3bbf]    0x186B16728  ;= TypeInfo:IReadOnlyList<MaterialPropertyEffectComponent>
+   0x183C52BCB: call 0x183bb01f0                       0x183BB01F0  ;= Void SetFloatMaterialShaderParam(IntKey`1[MaterialPropertyName], Single)
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C52C40, taille max 0x170)
+   0x183C52C57: lea rcx, [rip + 0x2e80102]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C52D44: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C52DB0, taille max 0x210)
+   0x183C52DC7: lea rcx, [rip + 0x2e7ff92]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C52EA6: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C52FC0, taille max 0x140)
+   0x183C53096: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)

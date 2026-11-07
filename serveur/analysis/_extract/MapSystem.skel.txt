@@ -1,0 +1,173 @@
+### DebugViewVarying get_debugViewVarying()   (0x18086F7D0, taille max 0x10)
+### Void set_CastType(AbilityCastType)   (0x18086F7E0, taille max 0x10)
+### MapSystem(IGameDependenciesProvider)   (0x183C36540, taille max 0x470)
+   0x183C3655D: lea rcx, [rip + 0x2ebd334]             0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+   0x183C3656E: lea rcx, [rip + 0x2eb7233]             0x186AED7A8  ;= TypeInfo:Action<ExpansionBuiltSignal>
+   0x183C3657F: lea rcx, [rip + 0x2ee9d7a]             0x186B20300  ;= TypeInfo:Action<CosmeticArmyColorsLoadedSignal>
+   0x183C36590: lea rcx, [rip + 0x2ef4a51]             0x186B2AFE8  ;= TypeInfo:Action<GameSpeedChangedSignal>
+   0x183C365A1: lea rcx, [rip + 0x2e9c570]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C365B2: lea rcx, [rip + 0x2ec969f]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C36676: mov rdx, qword ptr [rip + 0x2ec95db]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C367A9: mov rdx, qword ptr [rip + 0x2ec94a8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C3680B: mov rcx, qword ptr [rip + 0x2e9c306]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C3684A: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C3684F: mov rdx, qword ptr [rip + 0x2ec9402]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C36863: mov rcx, qword ptr [rip + 0x2ebd02e]   0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+   0x183C368A2: mov rdx, qword ptr [rip + 0x2ec93af]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C368B6: mov rcx, qword ptr [rip + 0x2eb6eeb]   0x186AED7A8  ;= TypeInfo:Action<ExpansionBuiltSignal>
+   0x183C368F5: mov rdx, qword ptr [rip + 0x2ec935c]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C36909: mov rcx, qword ptr [rip + 0x2ee99f0]   0x186B20300  ;= TypeInfo:Action<CosmeticArmyColorsLoadedSignal>
+   0x183C36944: mov rdx, qword ptr [rip + 0x2ec930d]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C36958: mov rcx, qword ptr [rip + 0x2ef4689]   0x186B2AFE8  ;= TypeInfo:Action<GameSpeedChangedSignal>
+### Void OnLocalArmyChanged(LocalArmyChangedSignal)   (0x183C369B0, taille max 0x10)
+   0x183C369B5: jmp 0x183c36a30                        0x183C36A30  ;= Void Reset(ResetMode)
+### Void ClearAllMapTechBuildingCachedInfo()   (0x183C369C0, taille max 0x70)
+### Void Reset(ResetMode)   (0x183C36A30, taille max 0x3B0)
+   0x183C36A75: lea rcx, [rip + 0x2eda964]             0x186B113E0  ;= TypeInfo:Object
+   0x183C36ABA: mov rcx, qword ptr [rip + 0x2eda91f]   0x186B113E0  ;= TypeInfo:Object
+   0x183C36ADC: lea rcx, [rip + 0x2eda8fd]             0x186B113E0  ;= TypeInfo:Object
+   0x183C36AF4: mov rcx, qword ptr [rip + 0x2eda8e5]   0x186B113E0  ;= TypeInfo:Object
+   0x183C36B12: lea rcx, [rip + 0x2eda8c7]             0x186B113E0  ;= TypeInfo:Object
+   0x183C36B35: mov rcx, qword ptr [rip + 0x2eda8a4]   0x186B113E0  ;= TypeInfo:Object
+   0x183C36B58: call 0x183c369c0                       0x183C369C0  ;= Void ClearAllMapTechBuildingCachedInfo()
+### Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C36DE0, taille max 0x40)
+   0x183C36DF1: call 0x183c38310                       0x183C38310  ;= Void InitializeBaseFundBuffers()
+   0x183C36DFB: call 0x183c376d0                       0x183C376D0  ;= Void InitializeTechBuildingBuffer()
+   0x183C36E05: call 0x183c37270                       0x183C37270  ;= Void InitializeArmyColors()
+   0x183C36E0F: call 0x183c38d60                       0x183C38D60  ;= Void InitializeExpansionActivationBuffer()
+### Boolean TryGetMapBaseFund(FrameUpdatedEventArgs, UInt32, UInt32, MapBaseFund ByRef)   (0x183C36E20, taille max 0x3D0)
+   0x183C36E64: lea rcx, [rip + 0x2edfc5d]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C36E75: lea rcx, [rip + 0x2f000f4]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C36E86: lea rcx, [rip + 0x2f0009b]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C36E97: lea rcx, [rip + 0x2f0007a]             0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C36EEC: lea rcx, [rip + 0x2f1423d]             0x186B4B130  ;= TypeInfo:uint
+   0x183C36EFD: lea rcx, [rip + 0x2ef3474]             0x186B2A378  ;= "Missing HQ BaseFund in Map for armyId:{0}"
+   0x183C36F0E: lea rcx, [rip + 0x2ef3453]             0x186B2A368  ;= "Missing Expansion BaseFund in Map for armyId:{0}, expansionOrder:{1}"
+   0x183C36F42: mov rdx, qword ptr [rip + 0x2f00027]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C36F5C: mov rdx, qword ptr [rip + 0x2efffc5]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C36F79: mov rdx, qword ptr [rip + 0x2efff98]   0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C36F90: mov rdx, qword ptr [rip + 0x2efffd9]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C36FAD: mov rdx, qword ptr [rip + 0x2efff74]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C37035: mov rcx, qword ptr [rip + 0x2f140f4]   0x186B4B130  ;= TypeInfo:uint
+   0x183C37049: mov rcx, qword ptr [rip + 0x2f140e0]   0x186B4B130  ;= TypeInfo:uint
+   0x183C37061: mov rdi, qword ptr [rip + 0x2ef3300]   0x186B2A368  ;= "Missing Expansion BaseFund in Map for armyId:{0}, expansionOrder:{1}"
+   0x183C37080: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183C370A1: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C370A6: mov rcx, qword ptr [rip + 0x2edfa1b]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C370C3: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183C3715B: mov rcx, qword ptr [rip + 0x2f13fce]   0x186B4B130  ;= TypeInfo:uint
+   0x183C37171: mov rbx, qword ptr [rip + 0x2ef3200]   0x186B2A378  ;= "Missing HQ BaseFund in Map for armyId:{0}"
+   0x183C3718D: call 0x1835a45b0                       0x1835A45B0  ;= ParamsArray(Object)
+   0x183C371AE: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C371B3: mov rcx, qword ptr [rip + 0x2edf90e]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C371D0: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+### ReadOnlySpan`1[Uncapped.MapTechBuilding] GetAllianceMapTechBuildings(UInt32)   (0x183C371F0, taille max 0x80)
+### Void InitializeArmyColors()   (0x183C37270, taille max 0x170)
+   0x183C372A7: lea rcx, [rip + 0x2f0a0ba]             0x186B41368  ;= TypeInfo:StaticTables
+   0x183C37319: call 0x183c39950                       0x183C39950  ;= UInt32 GetLocalAlliancePerspectiveArmyId(IMapLocalArmyPerspective)
+   0x183C37330: call 0x183e582e0                       0x183E582E0  ;= IntKey`1[CosmeticItem] GetCosmeticArmyColorsKey(UInt32)
+   0x183C37337: mov rcx, qword ptr [rip + 0x2f0a02a]   0x186B41368  ;= TypeInfo:StaticTables
+   0x183C3736A: call 0x183e0fa50                       0x183E0FA50  ;= CosmeticArmyColors get_ArmyColors()
+   0x183C3737D: call 0x183dba040                       0x183DBA040  ;= Void UpdateArmyColors(CosmeticArmyColors)
+### Void OnExpansionBuilt(ExpansionBuiltSignal)   (0x183C373E0, taille max 0x220)
+   0x183C37409: lea rcx, [rip + 0x2effb60]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3741A: lea rcx, [rip + 0x2effb07]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3742B: lea rcx, [rip + 0x2e9b79e]             0x186AD2BD0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ResourceBuildingData>
+   0x183C3743C: lea rcx, [rip + 0x2effad5]             0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C37497: mov rdx, qword ptr [rip + 0x2effad2]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C374AE: mov rdx, qword ptr [rip + 0x2effa73]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C374CB: mov rdx, qword ptr [rip + 0x2effa46]   0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C37501: mov rdx, qword ptr [rip + 0x2effa68]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C37518: mov rdx, qword ptr [rip + 0x2effa09]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3755A: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C3757C: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C375C9: call 0x183dbaf00                       0x183DBAF00  ;= Void TriggerEvent(IUnitEventData)
+### Void OnCosmeticArmyColorsLoaded(CosmeticArmyColorsLoadedSignal)   (0x183C37600, taille max 0xD0)
+   0x183C37661: call 0x183c39950                       0x183C39950  ;= UInt32 GetLocalAlliancePerspectiveArmyId(IMapLocalArmyPerspective)
+   0x183C3767A: call 0x183dba040                       0x183DBA040  ;= Void UpdateArmyColors(CosmeticArmyColors)
+### Void InitializeTechBuildingBuffer()   (0x183C376D0, taille max 0xC40)
+   0x183C37719: lea rcx, [rip + 0x2ef2820]             0x186B29F40  ;= TypeInfo:ComponentArrayBuffer<MapTechBuilding>
+   0x183C378B1: lea rcx, [rip + 0x2ef2888]             0x186B2A140  ;= TypeInfo:UnsafeGenericPool<List<MapTechBuilding>>
+   0x183C378C2: lea rcx, [rip + 0x2ef289f]             0x186B2A168  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapTechBuilding>>>
+   0x183C3793D: mov rcx, qword ptr [rip + 0x2ef2824]   0x186B2A168  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapTechBuilding>>>
+   0x183C379BB: lea rcx, [rip + 0x2ef2426]             0x186B29DE8  ;= TypeInfo:IMapLocalAlliancePerspective
+   0x183C37A52: mov rdx, qword ptr [rip + 0x2ef238f]   0x186B29DE8  ;= TypeInfo:IMapLocalAlliancePerspective
+   0x183C37AC9: mov rcx, qword ptr [rip + 0x2ef2670]   0x186B2A140  ;= TypeInfo:UnsafeGenericPool<List<MapTechBuilding>>
+   0x183C37C50: mov rcx, qword ptr [rip + 0x2ef22e9]   0x186B29F40  ;= TypeInfo:ComponentArrayBuffer<MapTechBuilding>
+   0x183C38161: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C38166: mov rcx, qword ptr [rip + 0x2ef1fd3]   0x186B2A140  ;= TypeInfo:UnsafeGenericPool<List<MapTechBuilding>>
+   0x183C381D9: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C381FA: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C38203: mov rcx, qword ptr [rip + 0x2ef1f5e]   0x186B2A168  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapTechBuilding>>>
+   0x183C382C3: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+### Void InitializeBaseFundBuffers()   (0x183C38310, taille max 0xA50)
+   0x183C3833A: lea rcx, [rip + 0x2ef1e3f]             0x186B2A180  ;= TypeInfo:Comparison<MapBaseFund>
+   0x183C3836D: lea rcx, [rip + 0x2ef1cdc]             0x186B2A050  ;= TypeInfo:ComponentArrayBuffer<MapBaseFund>
+   0x183C38428: lea rcx, [rip + 0x2ef1c99]             0x186B2A0C8  ;= TypeInfo:IReadOnlyCollection<Ore>
+   0x183C3849F: lea rcx, [rip + 0x2ef187a]             0x186B29D20  ;= TypeInfo:SparseDataSet<MapBaseFund>
+   0x183C384B0: lea rcx, [rip + 0x2f09339]             0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C384D2: lea rcx, [rip + 0x2ef185f]             0x186B29D38  ;= TypeInfo:__c
+   0x183C38549: lea rcx, [rip + 0x2ef1858]             0x186B29DA8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapBaseFund>>>
+   0x183C3855A: lea rcx, [rip + 0x2ef183f]             0x186B29DA0  ;= TypeInfo:UnsafeGenericPool<List<MapBaseFund>>
+   0x183C3856B: lea rcx, [rip + 0x2ef184e]             0x186B29DC0  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, MapBaseFund>>
+   0x183C385B5: mov rcx, qword ptr [rip + 0x2ef17ec]   0x186B29DA8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapBaseFund>>>
+   0x183C385DD: mov rcx, qword ptr [rip + 0x2ef17dc]   0x186B29DC0  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, MapBaseFund>>
+   0x183C3865D: call 0x183c39950                       0x183C39950  ;= UInt32 GetLocalAlliancePerspectiveArmyId(IMapLocalArmyPerspective)
+   0x183C3869B: mov rcx, qword ptr [rip + 0x2ef16fe]   0x186B29DA0  ;= TypeInfo:UnsafeGenericPool<List<MapBaseFund>>
+   0x183C387B6: mov rdx, qword ptr [rip + 0x2ef190b]   0x186B2A0C8  ;= TypeInfo:IReadOnlyCollection<Ore>
+   0x183C387DF: mov rcx, qword ptr [rip + 0x2f0900a]   0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C38805: call 0x183787bb0                       0x183787BB0  ;= SparseSet(Int32, Int32, UInt32)
+   0x183C3880A: mov rcx, qword ptr [rip + 0x2ef150f]   0x186B29D20  ;= TypeInfo:SparseDataSet<MapBaseFund>
+   0x183C388C2: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C388E2: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C388EA: mov rcx, qword ptr [rip + 0x2ef14cf]   0x186B29DC0  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, MapBaseFund>>
+   0x183C3890E: mov rcx, qword ptr [rip + 0x2ef173b]   0x186B2A050  ;= TypeInfo:ComponentArrayBuffer<MapBaseFund>
+   0x183C38B21: mov rcx, qword ptr [rip + 0x2ef1210]   0x186B29D38  ;= TypeInfo:__c
+   0x183C38B36: mov rcx, qword ptr [rip + 0x2ef11fb]   0x186B29D38  ;= TypeInfo:__c
+   0x183C38B5A: mov rcx, qword ptr [rip + 0x2ef11d7]   0x186B29D38  ;= TypeInfo:__c
+   0x183C38B6B: mov rcx, qword ptr [rip + 0x2ef160e]   0x186B2A180  ;= TypeInfo:Comparison<MapBaseFund>
+   0x183C38B8A: call 0x1817b03e0                       0x1817B03E0  ;= NativeMethods+Delegates+grpcsharp_call_send_close_from_client_delegate(Object, IntPtr)
+   0x183C38B8F: mov rax, qword ptr [rip + 0x2ef11a2]   0x186B29D38  ;= TypeInfo:__c
+   0x183C38BA1: mov rax, qword ptr [rip + 0x2ef1190]   0x186B29D38  ;= TypeInfo:__c
+   0x183C38C0F: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C38C14: mov rcx, qword ptr [rip + 0x2ef1185]   0x186B29DA0  ;= TypeInfo:UnsafeGenericPool<List<MapBaseFund>>
+   0x183C38C73: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C38C94: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C38C9D: mov rcx, qword ptr [rip + 0x2ef1104]   0x186B29DA8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapBaseFund>>>
+### Void InitializeExpansionActivationBuffer()   (0x183C38D60, taille max 0xB80)
+   0x183C38DA9: lea rcx, [rip + 0x2ef0ed0]             0x186B29C80  ;= TypeInfo:ComponentArrayBuffer<MapExpansionActivation>
+   0x183C38F41: lea rcx, [rip + 0x2ef0f90]             0x186B29ED8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapExpansionActivation>>>
+   0x183C38F52: lea rcx, [rip + 0x2ef0fa7]             0x186B29F00  ;= TypeInfo:UnsafeGenericPool<List<MapExpansionActivation>>
+   0x183C38FCD: mov rcx, qword ptr [rip + 0x2ef0f04]   0x186B29ED8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapExpansionActivation>>>
+   0x183C3904A: call 0x183c39950                       0x183C39950  ;= UInt32 GetLocalAlliancePerspectiveArmyId(IMapLocalArmyPerspective)
+   0x183C3908B: mov rcx, qword ptr [rip + 0x2ef0e6e]   0x186B29F00  ;= TypeInfo:UnsafeGenericPool<List<MapExpansionActivation>>
+   0x183C39220: mov rcx, qword ptr [rip + 0x2ef0a59]   0x186B29C80  ;= TypeInfo:ComponentArrayBuffer<MapExpansionActivation>
+   0x183C39751: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C39756: mov rcx, qword ptr [rip + 0x2ef07a3]   0x186B29F00  ;= TypeInfo:UnsafeGenericPool<List<MapExpansionActivation>>
+   0x183C397C8: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C397E8: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C397F0: mov rcx, qword ptr [rip + 0x2ef06e1]   0x186B29ED8  ;= TypeInfo:UnsafeGenericPool<Dictionary<uint, List<MapExpansionActivation>>>
+   0x183C39888: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+### Map+Perspective GetMapPerspective()   (0x183C398E0, taille max 0x70)
+### UInt32 GetLocalAlliancePerspectiveArmyId(IMapLocalArmyPerspective)   (0x183C39950, taille max 0xF0)
+   0x183C3996E: lea rcx, [rip + 0x2ef0593]             0x186B29F08  ;= TypeInfo:IMapLocalArmyPerspective
+   0x183C3998B: call 0x183c398e0                       0x183C398E0  ;= Map+Perspective GetMapPerspective()
+   0x183C3999B: mov rdx, qword ptr [rip + 0x2ef0566]   0x186B29F08  ;= TypeInfo:IMapLocalArmyPerspective
+   0x183C39A39: call 0x1835bae20                       0x1835BAE20  ;= Void ThrowArgumentOutOfRange_IndexException()
+### UInt32 GetLocalAlliancePerspectiveAllianceId(IMapLocalAlliancePerspective)   (0x183C39A40, taille max 0x90)
+   0x183C39A5E: lea rcx, [rip + 0x2ef0383]             0x186B29DE8  ;= TypeInfo:IMapLocalAlliancePerspective
+   0x183C39A7B: call 0x183c398e0                       0x183C398E0  ;= Map+Perspective GetMapPerspective()
+   0x183C39A87: mov rdx, qword ptr [rip + 0x2ef035a]   0x186B29DE8  ;= TypeInfo:IMapLocalAlliancePerspective
+### Void OnGameSpeedChangedSignal(GameSpeedChangedSignal)   (0x183C39AD0, taille max 0x1F0)
+   0x183C39AEB: lea rcx, [rip + 0x2ed78ee]             0x186B113E0  ;= TypeInfo:Object
+   0x183C39B15: mov rcx, qword ptr [rip + 0x2ed78c4]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39B37: lea rcx, [rip + 0x2ed78a2]             0x186B113E0  ;= TypeInfo:Object
+   0x183C39B4F: mov rcx, qword ptr [rip + 0x2ed788a]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39B6D: lea rcx, [rip + 0x2ed786c]             0x186B113E0  ;= TypeInfo:Object
+   0x183C39B8E: mov rcx, qword ptr [rip + 0x2ed784b]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39BC8: mov rcx, qword ptr [rip + 0x2ed7811]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39BEA: lea rcx, [rip + 0x2ed77ef]             0x186B113E0  ;= TypeInfo:Object
+   0x183C39C02: mov rcx, qword ptr [rip + 0x2ed77d7]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39C20: lea rcx, [rip + 0x2ed77b9]             0x186B113E0  ;= TypeInfo:Object
+   0x183C39C3D: mov rcx, qword ptr [rip + 0x2ed779c]   0x186B113E0  ;= TypeInfo:Object
+   0x183C39C7D: call 0x183de1290                       0x183DE1290  ;= Single GetScaledValue(Single)

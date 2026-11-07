@@ -1,0 +1,240 @@
+### float2[] Uncapped.Systems.IDirectionalSectorQuery.get_GetSectorDirections()   (0x183C1AA90, taille max 0x60)
+   0x183C1AA9D: lea rcx, [rip + 0x2f02804]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1AAB5: mov rax, qword ptr [rip + 0x2f027ec]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1AACD: mov rax, qword ptr [rip + 0x2f027d4]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+### float2 Uncapped.Systems.IDirectionalSectorQuery.get_GetSectorCenter()   (0x183C1AAF0, taille max 0x20)
+### LTCLightingModel GetLightingModel()   (0x1806F8B00, taille max 0x10)
+### DirectionalSectorSystem(IGameDependenciesProvider)   (0x183C1AB10, taille max 0x520)
+   0x183C1AB49: lea rcx, [rip + 0x2f027c0]             0x186B1D310  ;= TypeInfo:ComponentBuffer<uint>
+   0x183C1AB6B: lea rcx, [rip + 0x2eb7fa6]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C1AB7C: lea rcx, [rip + 0x2ee50d5]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1AB9E: lea rcx, [rip + 0x2f02a7b]             0x186B1D620  ;= TypeInfo:List<IDirectionalSectorRequirement>
+   0x183C1ABAF: lea rcx, [rip + 0x2f2dda2]             0x186B48958  ;= TypeInfo:RaycastHit[]
+   0x183C1ABC7: mov rcx, qword ptr [rip + 0x2f2dd8a]   0x186B48958  ;= TypeInfo:RaycastHit[]
+   0x183C1AC29: mov rcx, qword ptr [rip + 0x2f026e0]   0x186B1D310  ;= TypeInfo:ComponentBuffer<uint>
+   0x183C1AC99: mov rcx, qword ptr [rip + 0x2f02980]   0x186B1D620  ;= TypeInfo:List<IDirectionalSectorRequirement>
+   0x183C1AD79: mov rdx, qword ptr [rip + 0x2ee4ed8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1ADD9: mov rcx, qword ptr [rip + 0x2eb7d38]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C1AE13: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C1AEB9: mov rdx, qword ptr [rip + 0x2ee4d98]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1AF19: mov rdx, qword ptr [rip + 0x2ee4d38]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1AF99: mov rdx, qword ptr [rip + 0x2ee4cb8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1B018: jmp 0x183c1c8b0                        0x183C1C8B0  ;= Void InitNativeMemory()
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C1B030, taille max 0x1200)
+   0x183C1B07E: lea rcx, [rip + 0x2f0260b]             0x186B1D690  ;= TypeInfo:CollectionPool<List<uint>, uint>
+   0x183C1B139: lea rcx, [rip + 0x2ee8208]             0x186B03348  ;= TypeInfo:IReadOnlyComponentArrayBuffer<SimCommand>
+   0x183C1B14A: lea rcx, [rip + 0x2eb7abf]             0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1B15B: lea rcx, [rip + 0x2f1be0e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B16C: lea rcx, [rip + 0x2f1bdb5]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1B17D: lea rcx, [rip + 0x2eb7a9c]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1B286: mov rcx, qword ptr [rip + 0x2f02403]   0x186B1D690  ;= TypeInfo:CollectionPool<List<uint>, uint>
+   0x183C1B361: mov r9, qword ptr [rip + 0x2f1bc08]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B3D1: mov r9, qword ptr [rip + 0x2f1bb50]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1B444: mov r9, qword ptr [rip + 0x2ee7efd]    0x186B03348  ;= TypeInfo:IReadOnlyComponentArrayBuffer<SimCommand>
+   0x183C1B4D1: mov rdx, qword ptr [rip + 0x2f1ba98]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B4EE: mov rdx, qword ptr [rip + 0x2f1ba33]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1B50B: mov rdx, qword ptr [rip + 0x2eb770e]   0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1B53E: mov rdx, qword ptr [rip + 0x2f1ba2b]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B555: call 0x183c209b0                       0x183C209B0  ;= UInt32 GetRepSituationHash(UInt32, IReadOnlySimFrameComponentBuffers)
+   0x183C1B582: mov rdx, qword ptr [rip + 0x2f1b9e7]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B59F: mov rdx, qword ptr [rip + 0x2f1b982]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1B7F3: call 0x183c1c230                       0x183C1C230  ;= Void RemoveRepresentative(UInt32)
+   0x183C1B8FD: mov r9, qword ptr [rip + 0x2f1b66c]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1B95F: mov r9, qword ptr [rip + 0x2f1b5c2]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1B9C2: mov r9, qword ptr [rip + 0x2ee797f]    0x186B03348  ;= TypeInfo:IReadOnlyComponentArrayBuffer<SimCommand>
+   0x183C1BA60: mov r9, qword ptr [rip + 0x2f1b509]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1BACF: mov r9, qword ptr [rip + 0x2f1b452]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1BB32: mov r9, qword ptr [rip + 0x2ee780f]    0x186B03348  ;= TypeInfo:IReadOnlyComponentArrayBuffer<SimCommand>
+   0x183C1BCB7: mov r9, qword ptr [rip + 0x2f1b2b2]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1BD1F: mov r9, qword ptr [rip + 0x2f1b202]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1BD82: mov r9, qword ptr [rip + 0x2eb6e87]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1BE24: mov rdx, qword ptr [rip + 0x2f1b145]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1BE3C: call 0x183c209b0                       0x183C209B0  ;= UInt32 GetRepSituationHash(UInt32, IReadOnlySimFrameComponentBuffers)
+   0x183C1BF63: mov rdx, qword ptr [rip + 0x2f1b006]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1BF80: mov rdx, qword ptr [rip + 0x2f1afa1]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1C0D2: mov rdx, qword ptr [rip + 0x2f1ae97]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1C0EA: call 0x183c209b0                       0x183C209B0  ;= UInt32 GetRepSituationHash(UInt32, IReadOnlySimFrameComponentBuffers)
+   0x183C1C1D1: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+### Void RemoveRepresentative(UInt32)   (0x183C1C230, taille max 0x2B0)
+   0x183C1C2EA: call 0x183782430                       0x183782430  ;= Int32 GetIndex(UInt32)
+### Void UpdateDirection()   (0x183C1C4E0, taille max 0x3D0)
+   0x183C1C4F5: lea rcx, [rip + 0x2f00dac]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C506: lea rcx, [rip + 0x2f0104b]             0x186B1D558  ;= TypeInfo:float2[]
+   0x183C1C517: lea rcx, [rip + 0x2f01082]             0x186B1D5A0  ;= TypeInfo:float2
+   0x183C1C52F: mov rcx, qword ptr [rip + 0x2f00d72]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C544: mov rcx, qword ptr [rip + 0x2f00d5d]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C587: mov rcx, qword ptr [rip + 0x2f00d1a]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C5D2: mov rcx, qword ptr [rip + 0x2f00f7f]   0x186B1D558  ;= TypeInfo:float2[]
+   0x183C1C5E0: mov rcx, qword ptr [rip + 0x2f00cc1]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C5F8: mov rcx, qword ptr [rip + 0x2f00ca9]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C612: mov rax, qword ptr [rip + 0x2f00c8f]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C655: mov rax, qword ptr [rip + 0x2f00c4c]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C663: mov rax, qword ptr [rip + 0x2f00f36]   0x186B1D5A0  ;= TypeInfo:float2
+   0x183C1C770: lea rcx, [rip + 0x2f0f021]             0x186B2B798  ;= TypeInfo:Vector2
+   0x183C1C788: mov rax, qword ptr [rip + 0x2f0f009]   0x186B2B798  ;= TypeInfo:Vector2
+   0x183C1C7E5: call 0x18507bd50                       0x18507BD50  ;= Vector3 op_Multiply(Quaternion, Vector3)
+   0x183C1C7F4: mov rax, qword ptr [rip + 0x2f00aad]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1C80C: mov rax, qword ptr [rip + 0x2f00a95]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+### Void InitNativeMemory()   (0x183C1C8B0, taille max 0x1F0)
+   0x183C1C91B: call 0x183c1c4e0                       0x183C1C4E0  ;= Void UpdateDirection()
+### Void Dispose()   (0x183C1CAA0, taille max 0x120)
+   0x183C1CACC: lea rcx, [rip + 0x2eb6045]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C1CB28: mov rcx, qword ptr [rip + 0x2eb5fe9]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C1CB5E: call 0x183e5f920                       0x183E5F920  ;= Void remove_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C1CBC0, taille max 0x1A0)
+### Int32 Uncapped.Systems.IDirectionalSectorQuery.GetSectorInfoStateCount(IDirectionalSectorRequirement, Int32, float2 ByRef)   (0x183C1CD60, taille max 0x2D0)
+   0x183C1CD82: lea rcx, [rip + 0x2f0051f]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1CD93: lea rcx, [rip + 0x2effe26]             0x186B1CBC0  ;= TypeInfo:IDirectionalSectorRequirement
+   0x183C1CDC6: lea rcx, [rip + 0x2f007d3]             0x186B1D5A0  ;= TypeInfo:float2
+   0x183C1CDDE: mov rax, qword ptr [rip + 0x2f007bb]   0x186B1D5A0  ;= TypeInfo:float2
+   0x183C1CE1C: mov r9, qword ptr [rip + 0x2effd9d]    0x186B1CBC0  ;= TypeInfo:IDirectionalSectorRequirement
+   0x183C1CFBF: mov rax, qword ptr [rip + 0x2f002e2]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1CFD7: mov rax, qword ptr [rip + 0x2f002ca]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+### Void DebugDrawUpdateByClusterMemeber()   (0x183C1D030, taille max 0x1130)
+   0x183C1D052: lea rcx, [rip + 0x2ef471f]             0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1D063: lea rcx, [rip + 0x2f0023e]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D074: lea rcx, [rip + 0x2ef482d]             0x186B118A8  ;= TypeInfo:DrawingManager
+   0x183C1D096: lea rcx, [rip + 0x2f19ed3]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1D0A7: lea rcx, [rip + 0x2f19e7a]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1D0B8: lea rcx, [rip + 0x2eb5b61]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1D0C9: lea rcx, [rip + 0x2f1df30]             0x186B3B000  ;= TypeInfo:IReadOnlySparseSet
+   0x183C1D0DA: lea rcx, [rip + 0x2ef97e7]             0x186B168C8  ;= TypeInfo:int
+   0x183C1D1B7: lea rcx, [rip + 0x2effb5a]             0x186B1CD18  ;= "G[{0}]"
+   0x183C1D1C8: lea rcx, [rip + 0x2effb31]             0x186B1CD00  ;= "REP - G[{0}]"
+   0x183C1D24B: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C1D25E: call 0x183b0f3b0                       0x183B0F3B0  ;= RGameConsts+DebugRenderFlags get_DebugRenderFlags()
+   0x183C1D32C: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1D38E: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1D3EC: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1D3F1: mov rax, qword ptr [rip + 0x2effeb0]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D409: mov rax, qword ptr [rip + 0x2effe98]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D47E: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1D490: mov rcx, qword ptr [rip + 0x2effe11]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D4A5: mov rcx, qword ptr [rip + 0x2effdfc]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D4E0: mov rcx, qword ptr [rip + 0x2effdc1]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1D5B5: mov r9, qword ptr [rip + 0x2f199b4]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1D625: mov r9, qword ptr [rip + 0x2f198fc]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1D697: mov r9, qword ptr [rip + 0x2eb5582]    0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1D707: mov r9, qword ptr [rip + 0x2f1d8f2]    0x186B3B000  ;= TypeInfo:IReadOnlySparseSet
+   0x183C1D7D1: mov rcx, qword ptr [rip + 0x2ef90f0]   0x186B168C8  ;= TypeInfo:int
+   0x183C1D7F0: mov rcx, qword ptr [rip + 0x2eff521]   0x186B1CD18  ;= "G[{0}]"
+   0x183C1D808: call 0x1833889f0                       0x1833889F0  ;= String Format(String, Object)
+   0x183C1D878: call 0x184627df0                       0x184627DF0  ;= ConversionError Utf16ToUtf8(Char*, Int32, Byte*, Int32 ByRef, Int32)
+   0x183C1D92C: mov rcx, qword ptr [rip + 0x2eff3cd]   0x186B1CD00  ;= "REP - G[{0}]"
+   0x183C1D944: call 0x1833889f0                       0x1833889F0  ;= String Format(String, Object)
+   0x183C1D9B0: call 0x184627df0                       0x184627DF0  ;= ConversionError Utf16ToUtf8(Char*, Int32, Byte*, Int32 ByRef, Int32)
+   0x183C1DA1B: mov rcx, qword ptr [rip + 0x2ef3e86]   0x186B118A8  ;= TypeInfo:DrawingManager
+   0x183C1DA3C: call 0x1806e25c0                       0x1806E25C0  ;= CommandBuilder GetBuilder(Boolean)
+   0x183C1DA41: mov rcx, qword ptr [rip + 0x2ef3d30]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DA72: lea rcx, [rip + 0x2ef3cff]             0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DA8A: mov rcx, qword ptr [rip + 0x2ef3ce7]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DAA8: lea rcx, [rip + 0x2ef3cc9]             0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DAEA: mov rcx, qword ptr [rip + 0x2ef3c87]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DB0C: mov rcx, qword ptr [rip + 0x2ef3c65]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1DB3B: call 0x18462ef30                       0x18462EF30  ;= Void SetCapacity(Int32)
+   0x183C1DD66: call 0x1806af890                       0x1806AF890  ;= Void DisposeAfter(JobHandle)
+   0x183C1E03A: lea rcx, [rip + 0x2ef8da7]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183C1E04E: lea rcx, [rip + 0x2ebb583]             0x186AD95D8  ;= "The NativeArray can not be Disposed because it was not allocated with a valid allocator."
+   0x183C1E066: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+   0x183C1E08E: lea rcx, [rip + 0x2ef8d53]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183C1E0A2: lea rcx, [rip + 0x2ebb52f]             0x186AD95D8  ;= "The NativeArray can not be Disposed because it was not allocated with a valid allocator."
+   0x183C1E0BA: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+   0x183C1E0E2: lea rcx, [rip + 0x2ef8cff]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183C1E0F6: lea rcx, [rip + 0x2ebb4db]             0x186AD95D8  ;= "The NativeArray can not be Disposed because it was not allocated with a valid allocator."
+   0x183C1E10E: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+   0x183C1E11F: lea rcx, [rip + 0x2ef8cc2]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183C1E133: lea rcx, [rip + 0x2ebb49e]             0x186AD95D8  ;= "The NativeArray can not be Disposed because it was not allocated with a valid allocator."
+   0x183C1E14B: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)
+### Void Uncapped.Systems.IJobUpdate.UpdateSteps(Int32, Int32)   (0x183C1E160, taille max 0x30)
+   0x183C1E170: jmp 0x183c20180                        0x183C20180  ;= Void JobStep3_CalculateAvgPositionOfEachSituationGroup()
+   0x183C1E177: jmp 0x183c1f620                        0x183C1F620  ;= Void JobStep2_CalculateSizeOfSituationGroup()
+   0x183C1E17E: jmp 0x183c1e190                        0x183C1E190  ;= Void JobStep1_AssignEntityToSector()
+### Void JobStep1_AssignEntityToSector()   (0x183C1E190, taille max 0x1380)
+   0x183C1E1B2: lea rcx, [rip + 0x2eff0ef]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E1D4: lea rcx, [rip + 0x2eb4a35]             0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1E1E5: lea rcx, [rip + 0x2f18d84]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1E1F6: lea rcx, [rip + 0x2f18d2b]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1E207: lea rcx, [rip + 0x2eaddc2]             0x186ACBFD0  ;= TypeInfo:Layer
+   0x183C1E28F: lea rcx, [rip + 0x2f2a7ca]             0x186B48A60  ;= TypeInfo:Physics
+   0x183C1E414: call 0x18509d530                       0x18509D530  ;= Vector3 get_forward()
+   0x183C1E462: lea rcx, [rip + 0x2ef249f]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C1E47A: mov rax, qword ptr [rip + 0x2ef2487]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C1E4D9: mov rax, qword ptr [rip + 0x2eadaf0]   0x186ACBFD0  ;= TypeInfo:Layer
+   0x183C1E4F6: mov rax, qword ptr [rip + 0x2eadad3]   0x186ACBFD0  ;= TypeInfo:Layer
+   0x183C1E4FD: mov rcx, qword ptr [rip + 0x2f2a55c]   0x186B48A60  ;= TypeInfo:Physics
+   0x183C1E553: call 0x185123800                       0x185123800  ;= Int32 RaycastNonAlloc(Ray, RaycastHit[], Single, Int32)
+   0x183C1E66E: mov rax, qword ptr [rip + 0x2efec33]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E686: mov rax, qword ptr [rip + 0x2efec1b]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E701: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1E720: mov rcx, qword ptr [rip + 0x2efeb81]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E735: mov rcx, qword ptr [rip + 0x2efeb6c]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E770: mov rcx, qword ptr [rip + 0x2efeb31]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1E801: mov rdx, qword ptr [rip + 0x2f18768]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1E818: mov rdx, qword ptr [rip + 0x2f18709]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1E83F: mov r9, qword ptr [rip + 0x2eb43ca]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1E8DF: mov rdx, qword ptr [rip + 0x2f1868a]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1E8F6: mov rdx, qword ptr [rip + 0x2f1862b]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1E91D: mov r9, qword ptr [rip + 0x2eb42ec]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1EA12: mov rdx, qword ptr [rip + 0x2f18557]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1EA29: mov rdx, qword ptr [rip + 0x2f184f8]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1EA50: mov r9, qword ptr [rip + 0x2eb41b9]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1EB9D: mov rdx, qword ptr [rip + 0x2f183cc]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1EBB4: mov rdx, qword ptr [rip + 0x2f1836d]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1EBDB: mov r9, qword ptr [rip + 0x2eb402e]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1EC96: mov r9, qword ptr [rip + 0x2f182d3]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1ED06: mov r9, qword ptr [rip + 0x2f1821b]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1ED78: mov r9, qword ptr [rip + 0x2eb3e91]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1EE22: mov r9, qword ptr [rip + 0x2f18147]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1EE95: mov r9, qword ptr [rip + 0x2f1808c]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1EF07: mov r9, qword ptr [rip + 0x2eb3d02]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1F1CA: mov rdx, qword ptr [rip + 0x2f17d9f]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1F1E1: mov rdx, qword ptr [rip + 0x2f17d40]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1F207: mov r9, qword ptr [rip + 0x2eb3a02]    0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C1F271: mov rax, qword ptr [rip + 0x2efe030]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C1F297: mov rax, qword ptr [rip + 0x2efe00a]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+### Boolean Step1_CompleteAndCleanUp()   (0x183C1F510, taille max 0x110)
+### Void JobStep2_CalculateSizeOfSituationGroup()   (0x183C1F620, taille max 0x980)
+   0x183C1F654: lea rcx, [rip + 0x2ee3cc5]             0x186B03320  ;= TypeInfo:IReadOnlyNativeSparseDataSet<EntityState>
+   0x183C1F665: lea rcx, [rip + 0x2f17904]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1F676: lea rcx, [rip + 0x2f178ab]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1F687: lea rcx, [rip + 0x2eb3592]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1F698: lea rcx, [rip + 0x2f1b961]             0x186B3B000  ;= TypeInfo:IReadOnlySparseSet
+   0x183C1F8C9: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1F950: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C1F9A3: mov r9, qword ptr [rip + 0x2f175c6]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1FA05: mov r9, qword ptr [rip + 0x2f1751c]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1FA68: mov r9, qword ptr [rip + 0x2eb31b1]    0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C1FAE3: mov r9, qword ptr [rip + 0x2f1b516]    0x186B3B000  ;= TypeInfo:IReadOnlySparseSet
+   0x183C1FB5B: mov r9, qword ptr [rip + 0x2f173c6]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1FBD3: mov r9, qword ptr [rip + 0x2ee3746]    0x186B03320  ;= TypeInfo:IReadOnlyNativeSparseDataSet<EntityState>
+   0x183C1FD2C: call 0x183c206b0                       0x183C206B0  ;= UInt32 GetSectorFilterHash(UInt32)
+### Boolean Step2_CompleteAndCleanup()   (0x183C1FFA0, taille max 0x1E0)
+### Void JobStep3_CalculateAvgPositionOfEachSituationGroup()   (0x183C20180, taille max 0x530)
+### UInt32 GetSectorFilterHash(UInt32)   (0x183C206B0, taille max 0x300)
+   0x183C20710: lea rcx, [rip + 0x2efc4a9]             0x186B1CBC0  ;= TypeInfo:IDirectionalSectorRequirement
+   0x183C20721: lea rcx, [rip + 0x2eb2638]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C20743: lea rcx, [rip + 0x2efc1ce]             0x186B1C918  ;= TypeInfo:IntKey<DirectionalSectorPriorityFilterType>
+   0x183C2089A: mov r9, qword ptr [rip + 0x2efc31f]    0x186B1CBC0  ;= TypeInfo:IDirectionalSectorRequirement
+   0x183C2096E: mov rax, qword ptr [rip + 0x2efbfa3]   0x186B1C918  ;= TypeInfo:IntKey<DirectionalSectorPriorityFilterType>
+   0x183C20986: mov rax, qword ptr [rip + 0x2efbf8b]   0x186B1C918  ;= TypeInfo:IntKey<DirectionalSectorPriorityFilterType>
+### UInt32 GetRepSituationHash(UInt32, IReadOnlySimFrameComponentBuffers)   (0x183C209B0, taille max 0x2A0)
+   0x183C209D9: lea rcx, [rip + 0x2ee2968]             0x186B03348  ;= TypeInfo:IReadOnlyComponentArrayBuffer<SimCommand>
+   0x183C209EA: lea rcx, [rip + 0x2eb1f7f]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C209FB: lea rcx, [rip + 0x2eb220e]             0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C20A0C: lea rcx, [rip + 0x2f16515]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C20A2E: lea rcx, [rip + 0x2f1a5bb]             0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C20A9B: mov rax, qword ptr [rip + 0x2f1a54e]   0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C20AB3: mov rax, qword ptr [rip + 0x2f1a536]   0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C20ACC: mov rdx, qword ptr [rip + 0x2f16455]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C20B3C: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C20B43: mov rdx, qword ptr [rip + 0x2f163de]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C20B78: mov rdx, qword ptr [rip + 0x2f163a9]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+### UInt32 GetRepSituationHash(UInt32, UInt32, Boolean)   (0x183C20C50, taille max 0x40)
+### Void Uncapped.Systems.IDirectionalSectorQuery.AddGroupingFilter(IDirectionalSectorRequirement)   (0x183C20C90, taille max 0xA0)
+### Void GetReps(UInt32, ComponentBuffer`1[Uncapped.Systems.Rep], IntKey`1[Ability][])   (0x183C20D30, taille max 0x250)
+   0x183C20DBE: lea rcx, [rip + 0x2f1a22b]             0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C20E41: mov rcx, qword ptr [rip + 0x2f1a1a8]   0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+### DirectionalSectorSystem()   (0x183C20F80, taille max 0x40)
+   0x183C20F8D: lea rcx, [rip + 0x2efc314]             0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem
+   0x183C20FA5: mov rax, qword ptr [rip + 0x2efc2fc]   0x186B1D2A8  ;= TypeInfo:DirectionalSectorSystem

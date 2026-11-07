@@ -1,0 +1,36 @@
+### TimelineSystem(IGameDependenciesProvider)   (0x183C50350, taille max 0x340)
+   0x183C50379: lea rcx, [rip + 0x2ee0730]             0x186B30AB0  ;= TypeInfo:Action<RegisterTimelineSignal>
+   0x183C5038A: lea rcx, [rip + 0x2eaf8c7]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C503AC: lea rcx, [rip + 0x2ee0705]             0x186B30AB8  ;= TypeInfo:List<ActiveTimeline>
+   0x183C503E6: mov rcx, qword ptr [rip + 0x2ee06cb]   0x186B30AB8  ;= TypeInfo:List<ActiveTimeline>
+   0x183C504D2: mov rdx, qword ptr [rip + 0x2eaf77f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C504E6: mov rcx, qword ptr [rip + 0x2ee05c3]   0x186B30AB0  ;= TypeInfo:Action<RegisterTimelineSignal>
+   0x183C50609: mov rdx, qword ptr [rip + 0x2eaf648]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C50690, taille max 0x60)
+### Void Uncapped.Systems.ILateUpdateGameSystem.LateUpdate()   (0x183C506F0, taille max 0x170)
+   0x183C507BA: call 0x183c50af0                       0x183C50AF0  ;= Boolean TrySyncTimelineSpeedToTimeScale(TimelineSystem+ActiveTimeline)
+   0x183C5084B: call 0x1835bae20                       0x1835BAE20  ;= Void ThrowArgumentOutOfRange_IndexException()
+### Void OnRegisterTimeline(RegisterTimelineSignal)   (0x183C50860, taille max 0x290)
+   0x183C5087C: lea rcx, [rip + 0x2e9d8fd]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183C5088D: lea rcx, [rip + 0x2ec5e44]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C508F3: mov rdx, qword ptr [rip + 0x2e9d886]   0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183C5090F: call 0x183c50d20                       0x183C50D20  ;= Boolean IsValidTimelineForTimeScaling(PlayableDirector)
+   0x183C509CD: mov rdx, qword ptr [rip + 0x2ec5d04]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C509FD: mov rdx, qword ptr [rip + 0x2e9d77c]   0x186AEE180  ;= TypeInfo:IEventOwner
+### Boolean TrySyncTimelineSpeedToTimeScale(TimelineSystem+ActiveTimeline)   (0x183C50AF0, taille max 0x230)
+   0x183C50B09: lea rcx, [rip + 0x2e9d670]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183C50B1A: lea rcx, [rip + 0x2ec5bb7]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C50B2B: lea rcx, [rip + 0x2ec6926]             0x186B17458  ;= TypeInfo:IReadOnlySparseDataSet<IEventOwner>
+   0x183C50B3C: lea rcx, [rip + 0x2ee48d5]             0x186B35418  ;= TypeInfo:Id
+   0x183C50B80: mov rcx, qword ptr [rip + 0x2ee4891]   0x186B35418  ;= TypeInfo:Id
+   0x183C50BCD: mov rdx, qword ptr [rip + 0x2e9d5ac]   0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183C50BE6: call 0x183c50d20                       0x183C50D20  ;= Boolean IsValidTimelineForTimeScaling(PlayableDirector)
+   0x183C50C88: mov rdx, qword ptr [rip + 0x2ec5a49]   0x186B166D8  ;= TypeInfo:IPresentationTime
+### Boolean IsValidTimelineForTimeScaling(PlayableDirector)   (0x183C50D20, taille max 0x170)
+   0x183C50D32: lea rcx, [rip + 0x2ec06a7]             0x186B113E0  ;= TypeInfo:Object
+   0x183C50D4A: mov rcx, qword ptr [rip + 0x2ec068f]   0x186B113E0  ;= TypeInfo:Object
+   0x183C50D68: lea rcx, [rip + 0x2ec0671]             0x186B113E0  ;= TypeInfo:Object
+   0x183C50D80: mov rcx, qword ptr [rip + 0x2ec0659]   0x186B113E0  ;= TypeInfo:Object
+   0x183C50D9E: lea rcx, [rip + 0x2ec063b]             0x186B113E0  ;= TypeInfo:Object
+   0x183C50DBF: mov rcx, qword ptr [rip + 0x2ec061a]   0x186B113E0  ;= TypeInfo:Object
+   0x183C50E3C: call 0x1850ddcb0                       0x1850DDCB0  ;= DirectorUpdateMode get_timeUpdateMode()

@@ -30,6 +30,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Deck d'unité | modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, aperçu 3D UI, scène Hangar + `UnitPreviewRT`, chargement des unités | `deck_unite/` | [`deck_unite/README.md`](deck_unite/README.md) |
 | Cosmétiques | slots/labels/items, loadout 12 slots (profil), `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, `UnitPreviewRT`/`CosmeticPreviewRT`, couleurs d'armée, emotes/sprays | `cosmetiques/` | [`cosmetiques/README.md`](cosmetiques/README.md) |
 | VFX | événements, `VisualEffectManager`/pool, `InstancedVFXSystem`/binders GPU, tracers, décalques/sprays/emotes, matériaux, VFX UI, 1 098 assets VFX, scènes | `vfx/` | [`vfx/README.md`](vfx/README.md) |
+| Systèmes de gameplay | 31 systèmes managés, contrat, ordre d'init/update, jobs, reset, HUD/capteurs | `systems/` | [`systems/README.md`](systems/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -146,6 +147,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Steam | [`steam/README.md`](steam/README.md) | complet | 16 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes |
 | Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
 | VFX | [`vfx/README.md`](vfx/README.md) | complet | 16 fiches + 5 fonctions : événements, manager/pool, instanced GPU, tracers, décalques/sprays/emotes, matériaux, UI, assets, scènes |
+| Systèmes de gameplay | [`systems/README.md`](systems/README.md) | complet | 9 fiches transverses + 31 fiches système + 2 non enregistrés + settings + 5 fonctions : contrat, ordre, dépendances, recettes |
 | **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 22 lots P0–P3 : systèmes, collections, signaux, aptitudes, objectifs, animation, audio, IA, UI, protos, intégrations |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |

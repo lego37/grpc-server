@@ -509,6 +509,32 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `_audit_asset_signatures.py` (excluent `09_roadmap*` du corpus de mesure).
 - Décision en attente : ordre d'exécution des lots (proposition §10).
 
+## 2026-11-07 — LOT-01 : systèmes de gameplay (session 18)
+- Création de `Documentation/systems/` : 9 fiches transverses + 31 fiches
+  système + 2 systèmes non enregistrés + `settings/` + `fonctions/` (5 fiches).
+- Prouvé : `RGameInstance.InitSystems` (`0x183DE1510`) construit **31**
+  systèmes dans un ordre exact, avec 11 champs dédiés (`+0x28`…`+0x78`),
+  `_maxJobSteps = Max(x => x.MaxSteps)` et les tableaux `OfType`.
+- Prouvé : `ProcessUpdate` (`0x183DE3A20`) = temps → `GameServer`/`FrontServer`
+  → `PresentAvailableSimFrame` → jobs (pas **externe**, systèmes **interne**,
+  `ScheduleBatchedJobs` après chaque pas) → `Update`.
+- Prouvé : `ProcessLateUpdate` (`0x183DE3CC0`) appelle d'abord
+  `SelectionCircleSystem.UpdateSelectionAndPreviewCircleVisuals`, puis les 7
+  `ILateUpdateGameSystem`.
+- Prouvé : `ResetSystems` (`0x183DE2810`) = 31 `Reset` puis
+  `UnitManager.Reset()`.
+- Prouvé : **no-ops** par adresse partagée `0x186AF170` —
+  `DirectionalSector.LateUpdate`, `Representative.LateUpdate`,
+  `LargeGroupAudio.LateUpdate`, `BalanceOfPower.Reset`,
+  `DynamicResolution.Reset`, `Profiling.Reset`.
+- Prouvé : `RGameInstance.SetTimeScale` (`0x183DE3A00`) écrit seulement
+  `PresentationTime.TimeScale` (aucune propagation).
+- Couverture : `Uncapped.Systems` **96/99** + `Systems.Settings` **6/6** ;
+  `_audit_roadmap_types.py` → **105 types, 0 absent**.
+- Outils : `_method_index.py`, `_sys_extract.py` (désassemblage par classe +
+  squelette annoté) ; preuves dans `serveur/analysis/_extract/`.
+- Vérification : **2 226 liens, 0 cassé** ; 191 fichiers, 0 fence impaire.
+
 ---
 
 ## Prochaine session - checklist

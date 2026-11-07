@@ -1,0 +1,39 @@
+### TimeSystem(IGameDependenciesProvider)   (0x183C50E90, taille max 0x610)
+   0x183C50EB6: lea rcx, [rip + 0x2edfc8b]             0x186B30B48  ;= TypeInfo:Action<RemoveTimePresenterSignal>
+   0x183C50EC7: lea rcx, [rip + 0x2edfc8a]             0x186B30B58  ;= TypeInfo:Action<AddTimePresenterSignal>
+   0x183C50ED8: lea rcx, [rip + 0x2ea29b9]             0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+   0x183C50EE9: lea rcx, [rip + 0x2eda0f8]             0x186B2AFE8  ;= TypeInfo:Action<GameSpeedChangedSignal>
+   0x183C50F0B: lea rcx, [rip + 0x2edfc5e]             0x186B30B70  ;= TypeInfo:HashSet<ITimePresenter>
+   0x183C50F1C: lea rcx, [rip + 0x2eaed35]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C50F4F: lea rcx, [rip + 0x2edfc22]             0x186B30B78  ;= TypeInfo:List<ITimePresenter>
+   0x183C50FEF: mov rcx, qword ptr [rip + 0x2edfb7a]   0x186B30B70  ;= TypeInfo:HashSet<ITimePresenter>
+   0x183C51069: mov rcx, qword ptr [rip + 0x2edfb08]   0x186B30B78  ;= TypeInfo:List<ITimePresenter>
+   0x183C510E7: mov rdx, qword ptr [rip + 0x2eaeb6a]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C510FB: mov rcx, qword ptr [rip + 0x2edfa56]   0x186B30B58  ;= TypeInfo:Action<AddTimePresenterSignal>
+   0x183C511CF: mov rdx, qword ptr [rip + 0x2eaea82]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C511E3: mov rcx, qword ptr [rip + 0x2edf95e]   0x186B30B48  ;= TypeInfo:Action<RemoveTimePresenterSignal>
+   0x183C512B2: mov rdx, qword ptr [rip + 0x2eae99f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C512C6: mov rcx, qword ptr [rip + 0x2ed9d1b]   0x186B2AFE8  ;= TypeInfo:Action<GameSpeedChangedSignal>
+   0x183C51305: mov rdx, qword ptr [rip + 0x2eae94c]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C51319: mov rcx, qword ptr [rip + 0x2ea2578]   0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+   0x183C5141C: mov rdx, qword ptr [rip + 0x2eae835]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+### Void SetTimeScale(Single)   (0x183C514A0, taille max 0x400)
+   0x183C51549: lea rcx, [rip + 0x2edf440]             0x186B30990  ;= TypeInfo:ITimePresenter
+   0x183C5165D: mov r9, qword ptr [rip + 0x2edf32c]    0x186B30990  ;= TypeInfo:ITimePresenter
+   0x183C517D7: mov r9, qword ptr [rip + 0x2edf1b2]    0x186B30990  ;= TypeInfo:ITimePresenter
+### Void OnGameSpeedChanged(GameSpeedChangedSignal)   (0x183C518A0, taille max 0x10)
+   0x183C518A7: jmp 0x183c514a0                        0x183C514A0  ;= Void SetTimeScale(Single)
+### Void Add(AddTimePresenterSignal)   (0x183C518B0, taille max 0xC0)
+   0x183C518DA: lea rcx, [rip + 0x2ec4df7]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C518EB: lea rcx, [rip + 0x2edf09e]             0x186B30990  ;= TypeInfo:ITimePresenter
+   0x183C51936: mov rdx, qword ptr [rip + 0x2ec4d9b]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C51949: mov rdx, qword ptr [rip + 0x2edf040]   0x186B30990  ;= TypeInfo:ITimePresenter
+### Void Remove(RemoveTimePresenterSignal)   (0x183C51970, taille max 0x60)
+### Void OnLocalArmyChanged(LocalArmyChangedSignal)   (0x183C519D0, taille max 0x80)
+   0x183C51A15: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C51A2C: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C51A50, taille max 0x270)
+   0x183C51ABC: lea rcx, [rip + 0x2edeecd]             0x186B30990  ;= TypeInfo:ITimePresenter
+   0x183C51BB7: mov r9, qword ptr [rip + 0x2ededd2]    0x186B30990  ;= TypeInfo:ITimePresenter
+   0x183C51C63: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C51C7A: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)

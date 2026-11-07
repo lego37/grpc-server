@@ -133,6 +133,26 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2g. Systèmes de gameplay (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| S1 | Contrat (`IGameplaySystem`, `IUpdateGameSystem`, `ILateUpdateGameSystem`, `IJobUpdate`, `ResetMode`) | **COMPLETED** | [`../systems/02_contrat_et_ordre.md`](../systems/02_contrat_et_ordre.md), [`fonctions/04`](../systems/fonctions/04_contrats_par_interface.md) |
+| S2 | Ordre exact d'`InitSystems` (31 systèmes) | **COMPLETED** | [`fonctions/01`](../systems/fonctions/01_initsystems.md) |
+| S3 | Boucles (`ProcessUpdate`, `ProcessLateUpdate`, `ResetSystems`, `Dispose`) | **COMPLETED** | [`fonctions/02`](../systems/fonctions/02_boucles.md) |
+| S4 | Les 31 systèmes (rôle, champs, flux, dépendances) | **COMPLETED** | [`../systems/services/`](../systems/services/README.md) (31 fiches) |
+| S5 | Systèmes non enregistrés (`DebugDraw`, `Profiling`) | **COMPLETED** | [`services/32`](../systems/services/32_debugdrawsystem.md), [`services/33`](../systems/services/33_profilingsystem.md) |
+| S6 | Settings (6 classes) | **COMPLETED** | [`../systems/settings/README.md`](../systems/settings/README.md) |
+| S7 | Dépendances et matrice service → système | **COMPLETED** | [`../systems/03_dependances_et_services.md`](../systems/03_dependances_et_services.md) |
+| S8 | Points d'entrée et extensions | **COMPLETED** | [`../systems/04_points_entree_et_extensions.md`](../systems/04_points_entree_et_extensions.md) |
+| S9 | Contraintes (Unity, IL2CPP, Burst, HDRP, threading) | **COMPLETED** | [`../systems/05_contraintes.md`](../systems/05_contraintes.md) |
+| S10 | Recettes reproductibles | **COMPLETED** | [`../systems/06_recettes.md`](../systems/06_recettes.md) |
+| S11 | Pièges et limites | **COMPLETED** | [`../systems/07_pieges_et_limites.md`](../systems/07_pieges_et_limites.md) |
+| S12 | Vérifications exécutables | **COMPLETED** | [`../systems/08_verifications.md`](../systems/08_verifications.md) |
+| S13 | Couverture des 105 types | **COMPLETED** | `_audit_roadmap_types.py Uncapped.Systems Uncapped.Systems.Settings` → 105, 0 absent |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

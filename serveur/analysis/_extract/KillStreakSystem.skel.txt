@@ -1,0 +1,45 @@
+### KillStreakSystem(IGameDependenciesProvider)   (0x183C2DB70, taille max 0x460)
+   0x183C2DB9B: lea rcx, [rip + 0x2efcf8e]             0x186B2AB30  ;= TypeInfo:Action<RegisterKillStreakSignal>
+   0x183C2DBBD: lea rcx, [rip + 0x2efcf74]             0x186B2AB38  ;= TypeInfo:ComponentBuffer<ValueTuple<uint, uint, uint>>
+   0x183C2DBDF: lea rcx, [rip + 0x2efd082]             0x186B2AC68  ;= TypeInfo:Dictionary<uint, Dictionary<uint, StreakData>>
+   0x183C2DBF0: lea rcx, [rip + 0x2ec5a91]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C2DC01: lea rcx, [rip + 0x2ed2050]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2DC56: lea rcx, [rip + 0x2f13b93]             0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C2DC78: lea rcx, [rip + 0x2f136e9]             0x186B41368  ;= TypeInfo:StaticTables
+   0x183C2DC90: mov rcx, qword ptr [rip + 0x2efcfd1]   0x186B2AC68  ;= TypeInfo:Dictionary<uint, Dictionary<uint, StreakData>>
+   0x183C2DD09: mov rcx, qword ptr [rip + 0x2efce28]   0x186B2AB38  ;= TypeInfo:ComponentBuffer<ValueTuple<uint, uint, uint>>
+   0x183C2DD28: lea rcx, [rip + 0x2f30b21]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C2DD40: mov rcx, qword ptr [rip + 0x2f30b09]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C2DD60: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C2DDC9: mov rcx, qword ptr [rip + 0x2f13598]   0x186B41368  ;= TypeInfo:StaticTables
+   0x183C2DE00: mov rcx, qword ptr [rip + 0x2f139e9]   0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C2DE28: call 0x183787bb0                       0x183787BB0  ;= SparseSet(Int32, Int32, UInt32)
+   0x183C2DE8A: mov rcx, qword ptr [rip + 0x2ec57f7]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C2DEC3: call 0x183c04c10                       0x183C04C10  ;= Void add_UnitsDying(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C2DEC8: mov rdx, qword ptr [rip + 0x2ed1d89]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2DEDC: mov rcx, qword ptr [rip + 0x2efcc4d]   0x186B2AB30  ;= TypeInfo:Action<RegisterKillStreakSignal>
+### Void Register(RegisterKillStreakSignal)   (0x183C2DFD0, taille max 0x90)
+   0x183C2DFF9: lea rcx, [rip + 0x2ea4c60]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C2E011: mov rcx, qword ptr [rip + 0x2ea4c48]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C2E044: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void UnitManager_UnitsDying(Object, UnitEventArgs)   (0x183C2E060, taille max 0x6F0)
+   0x183C2E0A5: lea rcx, [rip + 0x2ea48c4]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C2E0B6: lea rcx, [rip + 0x2f08e6b]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C2E0C7: lea rcx, [rip + 0x2ea4c92]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C2E171: lea rcx, [rip + 0x2efcb48]             0x186B2ACC0  ;= TypeInfo:UnitManager
+   0x183C2E1C4: mov rdx, qword ptr [rip + 0x2efcaf5]   0x186B2ACC0  ;= TypeInfo:UnitManager
+   0x183C2E297: mov r9, qword ptr [rip + 0x2ea4ac2]    0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C2E360: mov rdx, qword ptr [rip + 0x2f08bc1]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C2E3D9: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C2E56A: call 0x183784fb0                       0x183784FB0  ;= Boolean MoveNext()
+   0x183C2E583: call 0x183c2e750                       0x183C2E750  ;= Void ProcessUnitData(UInt32, Unit)
+   0x183C2E662: mov r9, qword ptr [rip + 0x2ea46f7]    0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C2E6DA: call 0x183c02150                       0x183C02150  ;= Void TriggerKillStreakEvents()
+### Void ProcessUnitData(UInt32, Unit)   (0x183C2E750, taille max 0x1C0)
+   0x183C2E819: call 0x183c2e910                       0x183C2E910  ;= StreakData GetKillStreakData(UInt32, UInt32)
+### StreakData GetKillStreakData(UInt32, UInt32)   (0x183C2E910, taille max 0x1C0)
+   0x183C2E985: lea rcx, [rip + 0x2efc29c]             0x186B2AC28  ;= TypeInfo:Dictionary<uint, StreakData>
+   0x183C2E996: lea rcx, [rip + 0x2efc2ab]             0x186B2AC48  ;= TypeInfo:StreakData
+   0x183C2E9E3: mov rcx, qword ptr [rip + 0x2efc23e]   0x186B2AC28  ;= TypeInfo:Dictionary<uint, StreakData>
+   0x183C2EA5F: mov rcx, qword ptr [rip + 0x2efc1e2]   0x186B2AC48  ;= TypeInfo:StreakData
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C2EAD0, taille max 0x90)

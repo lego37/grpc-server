@@ -1,0 +1,28 @@
+### DynamicResolutionSystem(IGameDependenciesProvider)   (0x183C21970, taille max 0x480)
+   0x183C21990: lea rcx, [rip + 0x2f09e69]             0x186B2B800  ;= TypeInfo:Action<ToggleDynamicResolutionTuningSignal>
+   0x183C219A1: lea rcx, [rip + 0x2f09e50]             0x186B2B7F8  ;= TypeInfo:DynamicResolutionHandler
+   0x183C219D4: lea rcx, [rip + 0x2ede27d]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C219E5: lea rcx, [rip + 0x2f09e54]             0x186B2B840  ;= TypeInfo:PIDController
+   0x183C219F6: lea rcx, [rip + 0x2f09e2b]             0x186B2B828  ;= TypeInfo:PerformDynamicRes
+   0x183C21A29: lea rcx, [rip + 0x2eb9078]             0x186ADAAA8  ;= "GPU Frame Time"
+   0x183C21A69: mov rdx, qword ptr [rip + 0x2ede1e8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C21AEB: mov rdx, qword ptr [rip + 0x2ede166]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C21AFF: mov rcx, qword ptr [rip + 0x2f09cfa]   0x186B2B800  ;= TypeInfo:Action<ToggleDynamicResolutionTuningSignal>
+   0x183C21BDB: mov rax, qword ptr [rip + 0x2eb8ec6]   0x186ADAAA8  ;= "GPU Frame Time"
+   0x183C21C4E: call 0x183aeaf00                       0x183AEAF00  ;= Int32 GetHashCodeImpl()
+   0x183C21CAD: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C21CFE: mov rcx, qword ptr [rip + 0x2f09b3b]   0x186B2B840  ;= TypeInfo:PIDController
+   0x183C21D7C: mov rcx, qword ptr [rip + 0x2f09aa5]   0x186B2B828  ;= TypeInfo:PerformDynamicRes
+   0x183C21D9B: call 0x181799640                       0x181799640  ;= PerformDynamicRes(Object, IntPtr)
+   0x183C21DA0: mov rcx, qword ptr [rip + 0x2f09a51]   0x186B2B7F8  ;= TypeInfo:DynamicResolutionHandler
+   0x183C21DE5: jmp 0x184952810                        0x184952810  ;= Void SetDynamicResScaler(PerformDynamicRes, DynamicResScalePolicyType)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)
+### Void Uncapped.Systems.IUpdateGameSystem.Update()   (0x183C21DF0, taille max 0x2C0)
+   0x183C21E4E: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C21E93: lea rcx, [rip + 0x2ef5406]             0x186B172A0  ;= TypeInfo:Application
+   0x183C21ED5: mov rcx, qword ptr [rip + 0x2ef53c4]   0x186B172A0  ;= TypeInfo:Application
+   0x183C21F1D: call 0x183c10500                       0x183C10500  ;= Single GetEffectiveTargetFrameRate(Int32, Int32)
+### Single get_innerSpotPercent()   (0x180906290, taille max 0x10)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)
+### Single GetTargetGpuFrameTimeSeconds(Single)   (0x183C220B0, taille max 0x30)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)

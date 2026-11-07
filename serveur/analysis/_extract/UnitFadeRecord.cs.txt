@@ -1,0 +1,13 @@
+========== UnitFadeRecord.cs
+namespace Uncapped.Systems;
+[IsReadOnly]
+public struct UnitFadeRecord
+{
+	private readonly float <FadeFactor>k__BackingField; //Field offset: 0x0
+	public float FadeFactor
+	{
+		 get { }
+	}
+	public UnitFadeRecord(float fadeFactor) { }
+	public float get_FadeFactor() { }
+}

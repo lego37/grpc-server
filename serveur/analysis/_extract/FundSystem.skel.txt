@@ -1,0 +1,42 @@
+### FundSystem(IGameDependenciesProvider)   (0x183C252C0, taille max 0x2B0)
+   0x183C252DD: lea rcx, [rip + 0x2ece5b4]             0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+   0x183C252EE: lea rcx, [rip + 0x2ead823]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C252FF: lea rcx, [rip + 0x2ece382]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C25343: lea rcx, [rip + 0x2eda90e]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C253E9: mov rdx, qword ptr [rip + 0x2eda868]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C25471: mov rcx, qword ptr [rip + 0x2ece210]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C254AA: call 0x183c04ef0                       0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C254AF: mov rdx, qword ptr [rip + 0x2eda7a2]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C254C3: mov rcx, qword ptr [rip + 0x2ead64e]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C254F8: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C254FD: mov rdx, qword ptr [rip + 0x2eda754]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C25511: mov rcx, qword ptr [rip + 0x2ece380]   0x186AF3898  ;= TypeInfo:Action<LocalArmyChangedSignal>
+### Void Reset(ResetMode)   (0x183C25570, taille max 0xA0)
+### Void OnLocalArmyChanged(LocalArmyChangedSignal)   (0x183C25610, taille max 0x50)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C25660, taille max 0xF0)
+   0x183C2568A: lea rcx, [rip + 0x2ead6cf]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C25750, taille max 0x5E0)
+   0x183C257C9: lea rcx, [rip + 0x2f05b50]             0x186B2B320  ;= TypeInfo:ComponentArrayBuffer<Ore>
+   0x183C257FC: lea rcx, [rip + 0x2ead415]             0x186AD2C18  ;= TypeInfo:IReadOnlyComponentBuffer<ResourceBuildingData>
+   0x183C2580D: lea rcx, [rip + 0x2ead15c]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C2581E: lea rcx, [rip + 0x2f1174b]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C2582F: lea rcx, [rip + 0x2f116f2]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C25840: lea rcx, [rip + 0x2ead519]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C25862: lea rcx, [rip + 0x2ead3f7]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C258DA: mov rcx, qword ptr [rip + 0x2f05a3f]   0x186B2B320  ;= TypeInfo:ComponentArrayBuffer<Ore>
+   0x183C25962: mov rdx, qword ptr [rip + 0x2f11607]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C2597F: mov rdx, qword ptr [rip + 0x2f115a2]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C259FB: mov rdx, qword ptr [rip + 0x2f1156e]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C25A18: mov rdx, qword ptr [rip + 0x2f11509]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C25A62: mov rcx, qword ptr [rip + 0x2ead1f7]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C25A88: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C25AAC: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C25AFC: mov rdx, qword ptr [rip + 0x2ead25d]   0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C25B20: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C25B3B: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C25B7E: call 0x183c36e20                       0x183C36E20  ;= Boolean TryGetMapBaseFund(FrameUpdatedEventArgs, UInt32, UInt32, MapBaseFund ByRef)
+   0x183C25BC4: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C25BDF: call 0x180af5eb0                       0x180AF5EB0  ;= Single GetFloat(Int32)
+   0x183C25BF8: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C25C13: call 0x180af5eb0                       0x180AF5EB0  ;= Single GetFloat(Int32)
+   0x183C25C80: call 0x183be69f0                       0x183BE69F0  ;= Void SetRemainingResources(Single)

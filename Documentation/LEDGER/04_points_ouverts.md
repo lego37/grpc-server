@@ -248,6 +248,36 @@ seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
 
 ---
 
+## 5e. Systèmes de gameplay
+
+**Statut** : **résolu** pour le contrat, l'ordre et les 31 systèmes.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| contrat et ordre d'`InitSystems` | **résolu** | [`../systems/02_contrat_et_ordre.md`](../systems/02_contrat_et_ordre.md) |
+| boucles `ProcessUpdate`/`ProcessLateUpdate`/`Reset` | **résolu** | [`../systems/fonctions/02_boucles.md`](../systems/fonctions/02_boucles.md) |
+| 31 systèmes | **résolu** | [`../systems/services/`](../systems/services/README.md) |
+| settings | **résolu** | [`../systems/settings/README.md`](../systems/settings/README.md) |
+
+**Limites explicites** :
+
+| Sujet | Statut | Raison |
+|---|---|---|
+| deux appels `ProcessUpdate` de `ServiceManager` | **inféré** | slot vtable `+0x228`, signatures compatibles |
+| `MaxSteps` de `DirectionalSectorSystem` / `UnitInterpolationSystem` | **inféré** | pas 0/1/last ; valeur non lue |
+| taille de `_rayHitCache` | **inféré** | `new RaycastHit[N]` |
+| politique de désactivation des lumières | **inféré** | boucle non détaillée |
+| formule de lissage de `PresentedHealth` | **inféré** | constantes non lues |
+| déclencheur de `ProfilingSystem` | **inféré** | non enregistré dans `InitSystems` |
+
+**Anomalie prouvée (pas un blocker)** : `BalanceOfPowerSystem.Reset` et
+`DynamicResolutionSystem.Reset` ont un **corps vide** (`0x186AF170`). Les
+alertes de balance of power ne se réarment donc pas entre deux parties dans le
+même processus ; le réglage de résolution dynamique persiste. Contournement :
+réinstancier le système ou patcher `Reset`.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

@@ -1,0 +1,45 @@
+========== TechSystem.cs
+namespace Uncapped.Systems;
+public class TechSystem : IGameplaySystem
+{
+	{
+		private readonly uint <ArmyId>k__BackingField; //Field offset: 0x10
+		private readonly TechBuilding <TechBuilding>k__BackingField; //Field offset: 0x14
+		private readonly TechTier <TechTier>k__BackingField; //Field offset: 0x18
+		private readonly Vector3 <Position>k__BackingField; //Field offset: 0x1C
+		public uint ArmyId
+		{
+			 get { }
+		}
+		public Vector3 Position
+		{
+			 get { }
+		}
+		public TechBuilding TechBuilding
+		{
+			 get { }
+		}
+		public TechTier TechTier
+		{
+			 get { }
+		}
+		public TechResearchEventArgs(uint armyId, TechBuilding techBuilding, TechTier techTier, Vector3 position) { }
+		public uint get_ArmyId() { }
+		public Vector3 get_Position() { }
+		public TechBuilding get_TechBuilding() { }
+		public TechTier get_TechTier() { }
+	}
+	private ProgressBarCustomPass _progressBarCustomPass; //Field offset: 0x10
+	private int _progressBarCount; //Field offset: 0x18
+	private RenderData[] _progressBarRenderData; //Field offset: 0x20
+	private SparseDataSet<HeadQuarters> _hqBuffer; //Field offset: 0x28
+	private MapSystem _mapSystem; //Field offset: 0x30
+	private Simulation _simulation; //Field offset: 0x38
+	private GlobalProgressBarConfig _progressBarConfig; //Field offset: 0x40
+	public Action<TechResearchEventArgs> ResearchStarted; //Field offset: 0x68
+	public Action<TechResearchEventArgs> ResearchCompleted; //Field offset: 0x70
+	public TechSystem(IGameDependenciesProvider deps) { }
+	private void InitBuffer(object sender, FrameUpdatedEventArgs e) { }
+	public override void Reset(ResetMode resetMode) { }
+	private void Sim_FrameUpdatedEvent(object sender, FrameUpdatedEventArgs args) { }
+}

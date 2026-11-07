@@ -202,3 +202,16 @@ Ces trois points sont listés dans
 | `InstancedVFXSystem..ctor/LateUpdate/ExecuteRootedVFXSignal/OnRootedVFXEvent`, `VFXAttachBinder` | [`../vfx/fonctions/03_instanced_vfx.md`](../vfx/fonctions/03_instanced_vfx.md) |
 | `TracerEffectEventConfig.Trigger/CreateEventHandle`, `TracerSystem..ctor/OnTracerEvent/LateUpdate/ProcessState/PlayHit` | [`../vfx/fonctions/04_tracer_system.md`](../vfx/fonctions/04_tracer_system.md) |
 | `SpraySystem.OnSpray/GetSprayTemplate`, `SprayFadeController.ScheduleFadeAndRelease`, `EmoteSystem.TriggerEmote`, `GroundDecalController.Awake` | [`../vfx/fonctions/05_spray_emote_decal.md`](../vfx/fonctions/05_spray_emote_decal.md) |
+
+---
+
+## 12. Systemes de gameplay
+
+| Fonction | Comportement documente dans |
+|---|---|
+| `RGameInstance.InitSystems` | [`../systems/fonctions/01_initsystems.md`](../systems/fonctions/01_initsystems.md) |
+| `RGameInstance.ProcessUpdate`, `ProcessLateUpdate`, `ResetSystems`, `Dispose` | [`../systems/fonctions/02_boucles.md`](../systems/fonctions/02_boucles.md) |
+| `RGameInstance.Init`, `ISystemAccessor.GetSystem<T>`, `SetTimeScale`, `HandleApplicationQuit`, `Load/UnloadPlayerAssets` | [`../systems/fonctions/03_init_getsystem_timescale.md`](../systems/fonctions/03_init_getsystem_timescale.md) |
+| Contrats `IGameplaySystem`, `IUpdateGameSystem`, `ILateUpdateGameSystem`, `IJobUpdate`, `ResetMode`, requetes | [`../systems/fonctions/04_contrats_par_interface.md`](../systems/fonctions/04_contrats_par_interface.md) |
+| `TryGetMapBaseFund`, `TransferEventHandle`, `SetFloatMaterialShaderParam`, `ScheduleBatchedJobs`, `PresentAvailableSimFrame`, `UnitManager.Reset` | [`../systems/fonctions/05_helpers_partages.md`](../systems/fonctions/05_helpers_partages.md) |
+| Les 31 systemes (ctor, Reset, Update/LateUpdate, handlers) | [`../systems/services/README.md`](../systems/services/README.md) |

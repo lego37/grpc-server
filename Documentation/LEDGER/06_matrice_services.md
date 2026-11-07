@@ -309,3 +309,27 @@ décalques/sprays/emotes, matériaux, VFX UI, assets et scènes.
 | Pièges et limites | [`.../14_pieges_et_limites.md`](../vfx/14_pieges_et_limites.md) | complet |
 | Vérifications | [`.../15_verifications.md`](../vfx/15_verifications.md) | complet |
 | Comportement par méthode | [`.../fonctions/README.md`](../vfx/fonctions/README.md) | complet |
+
+---
+
+## 15. Systemes de gameplay (9 fiches + 31 systemes + 5 fonctions)
+
+Index : [`systems/README.md`](../systems/README.md). Couvre le contrat
+`IGameplaySystem`, l'ordre exact d'`InitSystems`, les boucles, les 31 systemes
+enregistres, les 2 non enregistres, les settings et les helpers.
+
+| Sujet | Fiche | Etat |
+|---|---|---|
+| Sources et preuves | [`systems/00`](../systems/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../systems/01_cartographie_stack.md) | complet |
+| Contrat et ordre | [`.../02_contrat_et_ordre.md`](../systems/02_contrat_et_ordre.md) | complet |
+| Dependances | [`.../03_dependances_et_services.md`](../systems/03_dependances_et_services.md) | complet |
+| Points d'entree | [`.../04_points_entree_et_extensions.md`](../systems/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../systems/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../systems/06_recettes.md) | complet |
+| Pieges et limites | [`.../07_pieges_et_limites.md`](../systems/07_pieges_et_limites.md) | complet |
+| Verifications | [`.../08_verifications.md`](../systems/08_verifications.md) | complet |
+| 31 fiches systeme | [`.../services/README.md`](../systems/services/README.md) | complet |
+| Systems non enregistres | [`.../services/32_debugdrawsystem.md`](../systems/services/32_debugdrawsystem.md), [`.../33_profilingsystem.md`](../systems/services/33_profilingsystem.md) | complet |
+| Settings | [`.../settings/README.md`](../systems/settings/README.md) | complet |
+| Comportement par methode | [`.../fonctions/README.md`](../systems/fonctions/README.md) | complet |

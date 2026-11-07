@@ -1,0 +1,43 @@
+### ExpansionCreatedSystem(IGameDependenciesProvider)   (0x183C235A0, taille max 0x360)
+   0x183C235C7: lea rcx, [rip + 0x2f3b282]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C235D8: lea rcx, [rip + 0x2eaf539]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C235E9: lea rcx, [rip + 0x2ed0098]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C2362D: lea rcx, [rip + 0x2edc624]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2364F: lea rcx, [rip + 0x2e928b2]             0x186AB5F08  ;= TypeInfo:List<uint>
+   0x183C23667: mov rcx, qword ptr [rip + 0x2f3b1e2]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C2367F: lea rcx, [rip + 0x2f1e16a]             0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C23697: mov rcx, qword ptr [rip + 0x2f1e152]   0x186B417F0  ;= TypeInfo:SparseSet
+   0x183C236C9: call 0x183787bb0                       0x183787BB0  ;= SparseSet(Int32, Int32, UInt32)
+   0x183C23729: mov rcx, qword ptr [rip + 0x2e927d8]   0x186AB5F08  ;= TypeInfo:List<uint>
+   0x183C237A2: mov rdx, qword ptr [rip + 0x2edc4af]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C23811: mov rcx, qword ptr [rip + 0x2ecfe70]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C2384A: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C2384F: mov rdx, qword ptr [rip + 0x2edc402]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C23863: mov rcx, qword ptr [rip + 0x2eaf2ae]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C23898: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C238A5: mov rcx, qword ptr [rip + 0x2ecfddc]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C238EE: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void OnUnitsReleased(Object, UnitEventArgs)   (0x183C23900, taille max 0x130)
+   0x183C23917: lea rcx, [rip + 0x2eaf442]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void OnUnitsInitialized(Object, UnitEventArgs)   (0x183C23A30, taille max 0x320)
+   0x183C23A4B: lea rcx, [rip + 0x2f134d6]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C23A5C: lea rcx, [rip + 0x2eaf2fd]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C23B5E: mov r9, qword ptr [rip + 0x2f133c3]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C23BEE: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C23C14: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C23C2E: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C23CD0: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C23D50, taille max 0x30)
+### Void OnFrameUpdated(Object, FrameUpdatedEventArgs)   (0x183C23D80, taille max 0x6C0)
+   0x183C23DE5: lea rcx, [rip + 0x2f13184]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C23DF6: lea rcx, [rip + 0x2f1312b]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C23E07: lea rcx, [rip + 0x2eaedc2]             0x186AD2BD0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ResourceBuildingData>
+   0x183C23F3B: call 0x183784fb0                       0x183784FB0  ;= Boolean MoveNext()
+   0x183C23F5A: mov r9, qword ptr [rip + 0x2f1300f]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C23FC1: mov r9, qword ptr [rip + 0x2f12f60]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C24034: mov r9, qword ptr [rip + 0x2eaeb95]    0x186AD2BD0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ResourceBuildingData>
+   0x183C240D0: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C240E1: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C240FD: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C24114: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C24407: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()

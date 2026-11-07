@@ -1,0 +1,67 @@
+### SelectionCircleSystem(IGameDependenciesProvider)   (0x183C49CA0, taille max 0x320)
+   0x183C49CC7: lea rcx, [rip + 0x2f14b82]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C49CD8: lea rcx, [rip + 0x2e88e39]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C49CE9: lea rcx, [rip + 0x2ea9998]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C49CFA: lea rcx, [rip + 0x2eb5f57]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C49D4F: lea rcx, [rip + 0x2ee7162]             0x186B30EB8  ;= TypeInfo:SparseDataSet<SelectionComponent>
+   0x183C49D67: mov rcx, qword ptr [rip + 0x2f14ae2]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C49D87: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C49D8C: mov rcx, qword ptr [rip + 0x2ee7125]   0x186B30EB8  ;= TypeInfo:SparseDataSet<SelectionComponent>
+   0x183C49E69: mov rdx, qword ptr [rip + 0x2eb5de8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C49EC9: mov rdx, qword ptr [rip + 0x2eb5d88]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C49EDD: mov rcx, qword ptr [rip + 0x2e88c34]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C49F16: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C49F23: mov rcx, qword ptr [rip + 0x2ea975e]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C49F58: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C49F65: mov rcx, qword ptr [rip + 0x2ea971c]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C49FAE: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C49FC0, taille max 0x3B0)
+   0x183C49FDB: lea rcx, [rip + 0x2eecf8e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C49FEC: lea rcx, [rip + 0x2eecf35]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C49FFD: lea rcx, [rip + 0x2eecf14]             0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C4A0FF: mov r9, qword ptr [rip + 0x2eece6a]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C4A165: mov r9, qword ptr [rip + 0x2eecdbc]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C4A1D7: mov r9, qword ptr [rip + 0x2eecd3a]    0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C4A370, taille max 0x280)
+   0x183C4A389: lea rcx, [rip + 0x2e889d0]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C4A54C: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4A56D: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+### Void ResetSelectionCircleVisuals(SelectionComponent)   (0x183C4A5F0, taille max 0x70)
+   0x183C4A627: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4A64D: jmp 0x183bebd70                        0x183BEBD70  ;= Void SetFade(Single)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C4A660, taille max 0x50)
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C4A6B0, taille max 0x2C0)
+   0x183C4A6DA: lea rcx, [rip + 0x2e8867f]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C4A88C: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void UpdateSelectionAndPreviewCircleVisuals()   (0x183C4A970, taille max 0x300)
+   0x183C4A9EA: call 0x183c4ac70                       0x183C4AC70  ;= Void ComputeUnitStates()
+   0x183C4AA9C: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4AAE6: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4AAF4: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4AB4B: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4ABE1: call 0x183c4b180                       0x183C4B180  ;= Void UpdatePreviewSelectionCircleVisual(PreviewSelectionCircle, Boolean, Boolean, Boolean, RGameConsts+ConfirmationColor)
+### Void ComputeUnitStates()   (0x183C4AC70, taille max 0x270)
+### SelectionState ComputeUnitSelectionState(UInt32)   (0x183C4AEE0, taille max 0xE0)
+### TargetState ComputeTargetState(UInt32)   (0x183C4AFC0, taille max 0x60)
+### Void UpdateSelectionCircleVisual(SelectionCircle, Boolean, Boolean, Boolean, RGameConsts+ConfirmationColor)   (0x183C4B020, taille max 0x160)
+   0x183C4B075: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4B0C6: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4B0D9: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4B128: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+### Void UpdatePreviewSelectionCircleVisual(PreviewSelectionCircle, Boolean, Boolean, Boolean, RGameConsts+ConfirmationColor)   (0x183C4B180, taille max 0x760)
+   0x183C4B242: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4B255: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4B2E8: call 0x18509cdf0                       0x18509CDF0  ;= Vector3 get_eulerAngles()
+   0x183C4B32C: lea rcx, [rip + 0x2ec55d5]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B34B: mov rax, qword ptr [rip + 0x2ec55b6]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B363: lea rcx, [rip + 0x2ec559e]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B374: mov rax, qword ptr [rip + 0x2ec558d]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B4C0: call 0x18509e570                       0x18509E570  ;= Void Rotate(Vector3, Space)
+   0x183C4B55F: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+   0x183C4B572: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+   0x183C4B5BA: lea rcx, [rip + 0x2ec5347]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B5D9: mov rax, qword ptr [rip + 0x2ec5328]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B5F1: lea rcx, [rip + 0x2ec5310]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B602: mov rax, qword ptr [rip + 0x2ec52ff]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C4B750: call 0x18509e570                       0x18509E570  ;= Void Rotate(Vector3, Space)
+   0x183C4B760: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)

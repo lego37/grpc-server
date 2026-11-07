@@ -1,0 +1,79 @@
+### HealthSystem(IGameDependenciesProvider)   (0x183C25D30, taille max 0x9D0)
+   0x183C25D5B: lea rcx, [rip + 0x2f055f6]             0x186B2B358  ;= TypeInfo:Action<HealthPresenterInitializedSignal>
+   0x183C25D6C: lea rcx, [rip + 0x2ecd8f5]             0x186AF3668  ;= TypeInfo:Action<PerspectiveArmyColorsChangedSignal>
+   0x183C25D7D: lea rcx, [rip + 0x2f05604]             0x186B2B388  ;= TypeInfo:Action<HealthComponentInitializedSignal>
+   0x183C25DB0: lea rcx, [rip + 0x2f055e9]             0x186B2B3A0  ;= TypeInfo:ComponentBuffer<PresentedHealth>
+   0x183C25DC1: lea rcx, [rip + 0x2f05610]             0x186B2B3D8  ;= TypeInfo:ComponentBuffer<HealthbarComponentData>
+   0x183C25DD2: lea rcx, [rip + 0x2f38a77]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C25DE3: lea rcx, [rip + 0x2eacd2e]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C25DF4: lea rcx, [rip + 0x2ecd88d]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C25E5A: lea rcx, [rip + 0x2ed9df7]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C25E6B: lea rcx, [rip + 0x2ef8e66]             0x186B1ECD8  ;= TypeInfo:RenderData[]
+   0x183C25EE2: lea rcx, [rip + 0x2f053af]             0x186B2B298  ;= TypeInfo:SparseDataSet<HealthPresentationLabelCondition[]>
+   0x183C25EF3: lea rcx, [rip + 0x2f053be]             0x186B2B2B8  ;= TypeInfo:SparseDataSet<HealthComponent>
+   0x183C25F04: lea rcx, [rip + 0x2f0539d]             0x186B2B2A8  ;= TypeInfo:SparseDataSet<CachedLabel<PresentationLabelType>>
+   0x183C25F1C: mov rcx, qword ptr [rip + 0x2ef8db5]   0x186B1ECD8  ;= TypeInfo:RenderData[]
+   0x183C25F7B: mov rcx, qword ptr [rip + 0x2f05456]   0x186B2B3D8  ;= TypeInfo:ComponentBuffer<HealthbarComponentData>
+   0x183C25F9A: lea rcx, [rip + 0x2f388af]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C25FB2: mov rcx, qword ptr [rip + 0x2f38897]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C25FD2: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C2603B: mov rcx, qword ptr [rip + 0x2f0535e]   0x186B2B3A0  ;= TypeInfo:ComponentBuffer<PresentedHealth>
+   0x183C2605A: lea rcx, [rip + 0x2f387ef]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C26072: mov rcx, qword ptr [rip + 0x2f387d7]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C26092: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C260FA: mov rcx, qword ptr [rip + 0x2f3874f]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C2611A: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C2611F: mov rcx, qword ptr [rip + 0x2f05192]   0x186B2B2B8  ;= TypeInfo:SparseDataSet<HealthComponent>
+   0x183C2618A: mov rcx, qword ptr [rip + 0x2f386bf]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C261AA: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C261AF: mov rcx, qword ptr [rip + 0x2f050e2]   0x186B2B298  ;= TypeInfo:SparseDataSet<HealthPresentationLabelCondition[]>
+   0x183C2621A: mov rcx, qword ptr [rip + 0x2f3862f]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C2623A: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C2623F: mov rcx, qword ptr [rip + 0x2f05062]   0x186B2B2A8  ;= TypeInfo:SparseDataSet<CachedLabel<PresentationLabelType>>
+   0x183C262AB: mov rcx, qword ptr [rip + 0x2f3859e]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C262CB: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C262D0: mov rcx, qword ptr [rip + 0x2f04fd1]   0x186B2B2A8  ;= TypeInfo:SparseDataSet<CachedLabel<PresentationLabelType>>
+   0x183C2635A: call 0x183e9b920                       0x183E9B920  ;= ProgressBarCustomPass get_HealthbarBarPass()
+   0x183C26415: mov rdx, qword ptr [rip + 0x2ed983c]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C26424: mov rcx, qword ptr [rip + 0x2eac6ed]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C2645D: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C26462: mov rdx, qword ptr [rip + 0x2ed97ef]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C264C9: mov rcx, qword ptr [rip + 0x2ecd198]   0x186AF3668  ;= TypeInfo:Action<PerspectiveArmyColorsChangedSignal>
+   0x183C26509: mov rcx, qword ptr [rip + 0x2f04e48]   0x186B2B358  ;= TypeInfo:Action<HealthPresenterInitializedSignal>
+   0x183C265D1: mov rcx, qword ptr [rip + 0x2f04db0]   0x186B2B388  ;= TypeInfo:Action<HealthComponentInitializedSignal>
+   0x183C266A3: mov rcx, qword ptr [rip + 0x2eccfde]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C266F0: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void OnHealthPresenterInitialized(HealthPresenterInitializedSignal)   (0x183C26700, taille max 0x200)
+   0x183C2674C: lea rcx, [rip + 0x2eab8f5]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C267E8: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C26810: mov rcx, qword ptr [rip + 0x2eab831]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C26839: mov rcx, qword ptr [rip + 0x2eab808]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C26873: mov rcx, qword ptr [rip + 0x2eab7ce]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C2689C: mov rcx, qword ptr [rip + 0x2eab7a5]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+### Void OnHealthComponentInitialized(HealthComponentInitializedSignal)   (0x183C26900, taille max 0x160)
+   0x183C2697E: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C269C6: call 0x183c27f90                       0x183C27F90  ;= HealthSystem+HealthbarComponentData(HealthComponent)
+   0x183C269EB: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C26A60, taille max 0x440)
+   0x183C26A76: lea rcx, [rip + 0x2eac2e3]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C26EA0, taille max 0x100)
+### Void OnPerspectiveArmyColorsChanged(PerspectiveArmyColorsChangedSignal)   (0x183C26FA0, taille max 0x240)
+   0x183C27112: call 0x183c27f90                       0x183C27F90  ;= HealthSystem+HealthbarComponentData(HealthComponent)
+   0x183C27146: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C271E0, taille max 0x7D0)
+   0x183C2725E: lea rcx, [rip + 0x2f0425b]             0x186B2B4C0  ;= TypeInfo:IReadOnlyComponentBuffer<ValueTuple<int, int>>
+   0x183C2726F: lea rcx, [rip + 0x2f0fcfa]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C27280: lea rcx, [rip + 0x2f0fca1]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C27291: lea rcx, [rip + 0x2f04258]             0x186B2B4F0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ValueTuple<int, int>>
+   0x183C272B3: lea rcx, [rip + 0x2eaad8e]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C273D0: mov rdx, qword ptr [rip + 0x2f0fb99]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C273EC: mov rdx, qword ptr [rip + 0x2f0fb35]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C2740C: mov r9, qword ptr [rip + 0x2f040ad]    0x186B2B4C0  ;= TypeInfo:IReadOnlyComponentBuffer<ValueTuple<int, int>>
+   0x183C27699: mov rcx, qword ptr [rip + 0x2eaa9a8]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+   0x183C277EC: mov r9, qword ptr [rip + 0x2f03cfd]    0x186B2B4F0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ValueTuple<int, int>>
+   0x183C278C3: mov rdx, qword ptr [rip + 0x2f0f6a6]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+### Void Uncapped.Systems.IUpdateGameSystem.Update()   (0x183C279B0, taille max 0x5E0)
+   0x183C27A0E: lea rcx, [rip + 0x2f036c3]             0x186B2B0D8  ;= TypeInfo:IReadOnlySparseDataSet<UnitFadeRecord>
+   0x183C27C48: call 0x183ccb2f0                       0x183CCB2F0  ;= Void SetData(ProgressBarCustomPass+RenderData[], Int32)
+   0x183C27EFC: call 0x1835ba470                       0x1835BA470  ;= Void ThrowArgumentOutOfRangeException()
+   0x183C27F67: call 0x1835ba470                       0x1835BA470  ;= Void ThrowArgumentOutOfRangeException()

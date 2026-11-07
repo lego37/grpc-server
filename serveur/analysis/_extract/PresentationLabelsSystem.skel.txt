@@ -1,0 +1,65 @@
+### PresentationLabelsSystem(IGameDependenciesProvider)   (0x183C39DA0, taille max 0x940)
+   0x183C39DD1: lea rcx, [rip + 0x2ef0038]             0x186B29E10  ;= TypeInfo:Action<AddPresentationLabelSignal>
+   0x183C39DF3: lea rcx, [rip + 0x2ef003e]             0x186B29E38  ;= TypeInfo:ComponentBuffer<CachedLabelSet<PresentationLabelType>>
+   0x183C39E04: lea rcx, [rip + 0x2e98d0d]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C39E15: lea rcx, [rip + 0x2eb986c]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C39E26: lea rcx, [rip + 0x2ec5e2b]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C39E59: lea rcx, [rip + 0x2e7c0a8]             0x186AB5F08  ;= TypeInfo:List<uint>
+   0x183C39E6A: lea rcx, [rip + 0x2eeffe7]             0x186B29E58  ;= TypeInfo:List<AddPresentationLabelSignal>
+   0x183C39E7B: lea rcx, [rip + 0x2edccae]             0x186B16B30  ;= TypeInfo:NativeEntityIdSet
+   0x183C39EE8: mov rcx, qword ptr [rip + 0x2edcc41]   0x186B16B30  ;= TypeInfo:NativeEntityIdSet
+   0x183C39F14: call 0x183787550                       0x183787550  ;= NativeSparseSet(Int32, Int32, UInt32)
+   0x183C39F6A: mov rcx, qword ptr [rip + 0x2eefec7]   0x186B29E38  ;= TypeInfo:ComponentBuffer<CachedLabelSet<PresentationLabelType>>
+   0x183C39FD9: mov rcx, qword ptr [rip + 0x2eefe58]   0x186B29E38  ;= TypeInfo:ComponentBuffer<CachedLabelSet<PresentationLabelType>>
+   0x183C3A03B: mov rcx, qword ptr [rip + 0x2eefe16]   0x186B29E58  ;= TypeInfo:List<AddPresentationLabelSignal>
+   0x183C3A119: mov rcx, qword ptr [rip + 0x2e7bde8]   0x186AB5F08  ;= TypeInfo:List<uint>
+   0x183C3A1F9: mov rcx, qword ptr [rip + 0x2e7bd08]   0x186AB5F08  ;= TypeInfo:List<uint>
+   0x183C3A3F9: mov rdx, qword ptr [rip + 0x2ec5858]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C3A519: mov rcx, qword ptr [rip + 0x2e985f8]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C3A553: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C3A558: mov rdx, qword ptr [rip + 0x2ec56f9]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C3A56C: mov rcx, qword ptr [rip + 0x2eef89d]   0x186B29E10  ;= TypeInfo:Action<AddPresentationLabelSignal>
+   0x183C3A642: mov rcx, qword ptr [rip + 0x2eb903f]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C3A678: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C3A67D: mov rcx, qword ptr [rip + 0x2eb9004]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C3A6D1: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void OnAddPresentationLabel(AddPresentationLabelSignal)   (0x183C3A6E0, taille max 0xA0)
+### Void OnSimFrameUpdated(Object, FrameUpdatedEventArgs)   (0x183C3A780, taille max 0x11B0)
+   0x183C3A894: lea rcx, [rip + 0x2eef095]             0x186B29930  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<SimPresentationLabelType>>
+   0x183C3A8A5: lea rcx, [rip + 0x2e97d8c]             0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+   0x183C3A8B6: lea rcx, [rip + 0x2efc6b3]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3A8C7: lea rcx, [rip + 0x2efc65a]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3A8D8: lea rcx, [rip + 0x2e98481]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C3AA69: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C3AAD4: mov rdx, qword ptr [rip + 0x2efc495]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3AAF1: mov rdx, qword ptr [rip + 0x2efc430]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3AB09: mov r9, qword ptr [rip + 0x2eeee20]    0x186B29930  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<SimPresentationLabelType>>
+   0x183C3AC61: call 0x1837800d0                       0x1837800D0  ;= CachedLabelSet`1[PresentationLabelType] MapToPresentation(CachedLabelSet`1[SimPresentationLabelType])
+   0x183C3AE31: call 0x183782430                       0x183782430  ;= Int32 GetIndex(UInt32)
+   0x183C3AE67: call 0x183780160                       0x183780160  ;= CachedLabelSet`1[PresentationLabelType] AddToSet(CachedLabel`1[PresentationLabelType], CachedLabelSet`1[PresentationLabelType])
+   0x183C3B193: mov r9, qword ptr [rip + 0x2efbdd6]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3B204: mov r9, qword ptr [rip + 0x2efbd1d]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3B274: mov r9, qword ptr [rip + 0x2e973bd]    0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+   0x183C3B2DE: mov r9, qword ptr [rip + 0x2efbc8b]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3B342: mov r9, qword ptr [rip + 0x2efbbdf]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C3B3B4: mov r9, qword ptr [rip + 0x2e9727d]    0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+   0x183C3B6DE: mov r9, qword ptr [rip + 0x2e9767b]    0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C3B897: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+   0x183C3B8E9: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+   0x183C3B91A: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+### Void OnUnitsInitialized(Object, UnitEventArgs)   (0x183C3B930, taille max 0x2B0)
+   0x183C3B947: lea rcx, [rip + 0x2e97412]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C3BA18: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C3BA31: lea rcx, [rip + 0x2e8e650]             0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BA4D: mov rax, qword ptr [rip + 0x2e8e634]   0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BA65: mov rax, qword ptr [rip + 0x2e8e61c]   0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BAA5: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C3BAE6: lea rcx, [rip + 0x2e8e59b]             0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BB02: mov rax, qword ptr [rip + 0x2e8e57f]   0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BB1A: mov rax, qword ptr [rip + 0x2e8e567]   0x186ACA088  ;= TypeInfo:LabelSetCache<PresentationLabelType>
+   0x183C3BB4B: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void OnUnitsReleased(Object, UnitEventArgs)   (0x183C3BBE0, taille max 0x2B0)
+   0x183C3BBF7: lea rcx, [rip + 0x2e97162]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void ClearVolatile()   (0x183C3BE90, taille max 0x80)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C3BF10, taille max 0x80)
+   0x183C3BF81: jmp 0x183c3be90                        0x183C3BE90  ;= Void ClearVolatile()

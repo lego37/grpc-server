@@ -1,0 +1,279 @@
+=== DirectionalSectorSystem (0x183C1AB10)
+   0x183DE18FC: call 0x183c1ab10                       0x183C1AB10  ;= DirectionalSectorSystem(IGameDependenciesProvider)
+   0x183DE1901: cmp dword ptr [rip + 0x3064b40], 0     0x186E46448
+   0x183DE1908: mov qword ptr [r14 + 0x68], rbx
+   0x183DE190C: je 0x183de1959
+   0x183DE190E: lea r9, [r14 + 0x68]
+   0x183DE1912: shr r9, 0xc
+   0x183DE1916: and r9d, 0x1fffff
+   0x183DE191D: mov eax, r9d
+   0x183DE1920: shr rax, 6
+   0x183DE1924: and r9d, 0x3f
+   0x183DE1928: lea r8, [r12 + rax*8]
+   0x183DE192C: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1934: nop dword ptr [rax]
+   0x183DE1938: nop dword ptr [rax + rax]
+=== RepresentativeSystem (0x183C46190)
+   0x183DE1986: call 0x183c46190                       0x183C46190  ;= RepresentativeSystem(IGameDependenciesProvider)
+   0x183DE198B: cmp dword ptr [rip + 0x3064ab6], 0     0x186E46448
+   0x183DE1992: mov qword ptr [r14 + 0x70], rbx
+   0x183DE1996: je 0x183de19d9
+   0x183DE1998: lea r9, [r14 + 0x70]
+   0x183DE199C: shr r9, 0xc
+   0x183DE19A0: and r9d, 0x1fffff
+   0x183DE19A7: mov eax, r9d
+   0x183DE19AA: shr rax, 6
+   0x183DE19AE: and r9d, 0x3f
+   0x183DE19B2: lea r8, [r12 + rax*8]
+   0x183DE19B6: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE19BE: nop
+   0x183DE19C0: mov rax, qword ptr [r8 + 0x462e0]
+=== MapSystem (0x183C36540)
+   0x183DE1A06: call 0x183c36540                       0x183C36540  ;= MapSystem(IGameDependenciesProvider)
+   0x183DE1A0B: cmp dword ptr [rip + 0x3064a36], 0     0x186E46448
+   0x183DE1A12: mov qword ptr [r14 + 0x28], rbx
+   0x183DE1A16: je 0x183de1a59
+   0x183DE1A18: lea r9, [r14 + 0x28]
+   0x183DE1A1C: shr r9, 0xc
+   0x183DE1A20: and r9d, 0x1fffff
+   0x183DE1A27: mov eax, r9d
+   0x183DE1A2A: shr rax, 6
+   0x183DE1A2E: and r9d, 0x3f
+   0x183DE1A32: lea r8, [r12 + rax*8]
+   0x183DE1A36: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1A3E: nop
+   0x183DE1A40: mov rax, qword ptr [r8 + 0x462e0]
+=== FundSystem (0x183C252C0)
+   0x183DE1A89: call 0x183c252c0                       0x183C252C0  ;= FundSystem(IGameDependenciesProvider)
+   0x183DE1A8E: test rbx, rbx
+   0x183DE1A91: je 0x183de2806
+   0x183DE1A97: mov rdx, r15
+   0x183DE1A9A: mov rcx, rbx
+=== SpawnWorkerSystem (0x183C4B8E0)
+   0x183DE1ABD: call 0x183c4b8e0                       0x183C4B8E0  ;= SpawnWorkerSystem(IGameDependenciesProvider)
+   0x183DE1AC2: test rbx, rbx
+   0x183DE1AC5: je 0x183de2806
+   0x183DE1ACB: mov rdx, r15
+   0x183DE1ACE: mov rcx, rbx
+=== ExpansionCreatedSystem (0x183C235A0)
+   0x183DE1AF1: call 0x183c235a0                       0x183C235A0  ;= ExpansionCreatedSystem(IGameDependenciesProvider)
+   0x183DE1AF6: test rbx, rbx
+   0x183DE1AF9: je 0x183de2806
+   0x183DE1AFF: mov rdx, r15
+   0x183DE1B02: mov rcx, rbx
+=== ActivationSystem (0x183C11B40)
+   0x183DE1B25: call 0x183c11b40                       0x183C11B40  ;= ActivationSystem(IGameDependenciesProvider)
+   0x183DE1B2A: test rbx, rbx
+   0x183DE1B2D: je 0x183de2806
+   0x183DE1B33: mov rdx, r15
+   0x183DE1B36: mov rcx, rbx
+=== HealthSystem (0x183C25D30)
+   0x183DE1B59: call 0x183c25d30                       0x183C25D30  ;= HealthSystem(IGameDependenciesProvider)
+   0x183DE1B5E: test rbx, rbx
+   0x183DE1B61: je 0x183de2806
+   0x183DE1B67: mov rdx, r15
+   0x183DE1B6A: mov rcx, rbx
+=== UnitFadeSystem (0x183C51CC0)
+   0x183DE1B8D: call 0x183c51cc0                       0x183C51CC0  ;= UnitFadeSystem(IGameDependenciesProvider)
+   0x183DE1B92: test rbx, rbx
+   0x183DE1B95: je 0x183de2806
+   0x183DE1B9B: mov rdx, r15
+   0x183DE1B9E: mov rcx, rbx
+=== TechSystem (0x183C4EB40)
+   0x183DE1BC1: call 0x183c4eb40                       0x183C4EB40  ;= TechSystem(IGameDependenciesProvider)
+   0x183DE1BC6: cmp dword ptr [rip + 0x306487b], 0     0x186E46448
+   0x183DE1BCD: lea r9, [r14 + 0x30]
+   0x183DE1BD1: mov qword ptr [r9], rbx
+   0x183DE1BD4: je 0x183de1c19
+   0x183DE1BD6: shr r9, 0xc
+   0x183DE1BDA: and r9d, 0x1fffff
+   0x183DE1BE1: mov eax, r9d
+   0x183DE1BE4: shr rax, 6
+   0x183DE1BE8: and r9d, 0x3f
+   0x183DE1BEC: lea r8, [r12 + rax*8]
+   0x183DE1BF0: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1BF8: nop dword ptr [rax + rax]
+   0x183DE1C00: mov rax, qword ptr [r8 + 0x462e0]
+=== SelectionCircleSystem (0x183C49CA0)
+   0x183DE1C48: call 0x183c49ca0                       0x183C49CA0  ;= SelectionCircleSystem(IGameDependenciesProvider)
+   0x183DE1C4D: cmp dword ptr [rip + 0x30647f4], 0     0x186E46448
+   0x183DE1C54: lea r9, [r14 + 0x38]
+   0x183DE1C58: mov qword ptr [r9], rbx
+   0x183DE1C5B: je 0x183de1c99
+   0x183DE1C5D: shr r9, 0xc
+   0x183DE1C61: and r9d, 0x1fffff
+   0x183DE1C68: mov eax, r9d
+   0x183DE1C6B: shr rax, 6
+   0x183DE1C6F: and r9d, 0x3f
+   0x183DE1C73: lea r8, [r12 + rax*8]
+   0x183DE1C77: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1C7F: nop
+   0x183DE1C80: mov rax, qword ptr [r8 + 0x462e0]
+=== KillStreakSystem (0x183C2DB70)
+   0x183DE1CC8: call 0x183c2db70                       0x183C2DB70  ;= KillStreakSystem(IGameDependenciesProvider)
+   0x183DE1CCD: cmp dword ptr [rip + 0x3064774], 0     0x186E46448
+   0x183DE1CD4: lea r9, [r14 + 0x40]
+   0x183DE1CD8: mov qword ptr [r9], rbx
+   0x183DE1CDB: je 0x183de1d19
+   0x183DE1CDD: shr r9, 0xc
+   0x183DE1CE1: and r9d, 0x1fffff
+   0x183DE1CE8: mov eax, r9d
+   0x183DE1CEB: shr rax, 6
+   0x183DE1CEF: and r9d, 0x3f
+   0x183DE1CF3: lea r8, [r12 + rax*8]
+   0x183DE1CF7: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1CFF: nop
+   0x183DE1D00: mov rax, qword ptr [r8 + 0x462e0]
+=== UnitInterpolationSystem (0x183C53100)
+   0x183DE1D48: call 0x183c53100                       0x183C53100  ;= UnitInterpolationSystem(IGameDependenciesProvider)
+   0x183DE1D4D: cmp dword ptr [rip + 0x30646f4], 0     0x186E46448
+   0x183DE1D54: lea r9, [r14 + 0x60]
+   0x183DE1D58: mov qword ptr [r9], rbx
+   0x183DE1D5B: je 0x183de1d99
+   0x183DE1D5D: shr r9, 0xc
+   0x183DE1D61: and r9d, 0x1fffff
+   0x183DE1D68: mov eax, r9d
+   0x183DE1D6B: shr rax, 6
+   0x183DE1D6F: and r9d, 0x3f
+   0x183DE1D73: lea r8, [r12 + rax*8]
+   0x183DE1D77: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1D7F: nop
+   0x183DE1D80: mov rax, qword ptr [r8 + 0x462e0]
+=== TimeSystem (0x183C50E90)
+   0x183DE1DC8: call 0x183c50e90                       0x183C50E90  ;= TimeSystem(IGameDependenciesProvider)
+   0x183DE1DCD: test rbx, rbx
+   0x183DE1DD0: je 0x183de2806
+   0x183DE1DD6: mov rdx, r15
+   0x183DE1DD9: mov rcx, rbx
+=== TimelineSystem (0x183C50350)
+   0x183DE1DFC: call 0x183c50350                       0x183C50350  ;= TimelineSystem(IGameDependenciesProvider)
+   0x183DE1E01: test rbx, rbx
+   0x183DE1E04: je 0x183de2806
+   0x183DE1E0A: mov rdx, r15
+   0x183DE1E0D: mov rcx, rbx
+=== RangePreviewSystem (0x183C40940)
+   0x183DE1E30: call 0x183c40940                       0x183C40940  ;= RangePreviewSystem(IGameDependenciesProvider)
+   0x183DE1E35: cmp dword ptr [rip + 0x306460c], 0     0x186E46448
+   0x183DE1E3C: lea r9, [r14 + 0x58]
+   0x183DE1E40: mov qword ptr [r9], rbx
+   0x183DE1E43: je 0x183de1e89
+   0x183DE1E45: shr r9, 0xc
+   0x183DE1E49: and r9d, 0x1fffff
+   0x183DE1E50: mov eax, r9d
+   0x183DE1E53: shr rax, 6
+   0x183DE1E57: and r9d, 0x3f
+   0x183DE1E5B: lea r8, [r12 + rax*8]
+   0x183DE1E5F: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE1E67: nop word ptr [rax + rax]
+   0x183DE1E70: mov rax, qword ptr [r8 + 0x462e0]
+=== BalanceOfPowerSystem (0x183C12B30)
+   0x183DE1EB8: call 0x183c12b30                       0x183C12B30  ;= BalanceOfPowerSystem(IGameDependenciesProvider)
+   0x183DE1EBD: test rbx, rbx
+   0x183DE1EC0: je 0x183de2806
+   0x183DE1EC6: mov rdx, r15
+   0x183DE1EC9: mov rcx, rbx
+=== CapacitySystem (0x183C13910)
+   0x183DE2057: call 0x183c13910                       0x183C13910  ;= CapacitySystem(IGameDependenciesProvider)
+   0x183DE205C: test rbx, rbx
+   0x183DE205F: je 0x183de2806
+   0x183DE2065: mov rdx, r15
+   0x183DE2068: mov rcx, rbx
+=== TracerSystem (0x183C5E090)
+   0x183DE208B: call 0x183c5e090                       0x183C5E090  ;= TracerSystem(IGameDependenciesProvider)
+   0x183DE2090: test rbx, rbx
+   0x183DE2093: je 0x183de2806
+   0x183DE2099: mov rdx, r15
+   0x183DE209C: mov rcx, rbx
+=== LightSystem (0x183C35650)
+   0x183DE20BF: call 0x183c35650                       0x183C35650  ;= LightSystem(IGameDependenciesProvider)
+   0x183DE20C4: test rbx, rbx
+   0x183DE20C7: je 0x183de2806
+   0x183DE20CD: mov rdx, r15
+   0x183DE20D0: mov rcx, rbx
+=== InstancedVFXSystem (0x183C28130)
+   0x183DE20F3: call 0x183c28130                       0x183C28130  ;= InstancedVFXSystem(IGameDependenciesProvider)
+   0x183DE20F8: test rbx, rbx
+   0x183DE20FB: je 0x183de2806
+   0x183DE2101: mov rdx, r15
+   0x183DE2104: mov rcx, rbx
+=== LargeGroupAudioSystem (0x183C2EB60)
+   0x183DE2127: call 0x183c2eb60                       0x183C2EB60  ;= LargeGroupAudioSystem(IGameDependenciesProvider)
+   0x183DE212C: test rbx, rbx
+   0x183DE212F: je 0x183de2806
+   0x183DE2135: mov rdx, r15
+   0x183DE2138: mov rcx, rbx
+=== EmoteSystem (0x183C220E0)
+   0x183DE215B: call 0x183c220e0                       0x183C220E0  ;= EmoteSystem(IGameDependenciesProvider)
+   0x183DE2160: cmp dword ptr [rip + 0x30642e1], 0     0x186E46448
+   0x183DE2167: lea r9, [r14 + 0x50]
+   0x183DE216B: mov qword ptr [r9], rbx
+   0x183DE216E: lea r12, [rip + 0x3087f4b]             0x186E6A0C0
+   0x183DE2175: je 0x183de21b9
+   0x183DE2177: shr r9, 0xc
+   0x183DE217B: and r9d, 0x1fffff
+   0x183DE2182: mov eax, r9d
+   0x183DE2185: shr rax, 6
+   0x183DE2189: and r9d, 0x3f
+   0x183DE218D: lea r8, [r12 + rax*8]
+   0x183DE2191: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE2199: nop dword ptr [rax]
+=== SpraySystem (0x183C4D230)
+   0x183DE21E8: call 0x183c4d230                       0x183C4D230  ;= SpraySystem(IGameDependenciesProvider)
+   0x183DE21ED: cmp dword ptr [rip + 0x3064254], 0     0x186E46448
+   0x183DE21F4: lea r9, [r14 + 0x48]
+   0x183DE21F8: mov qword ptr [r9], rbx
+   0x183DE21FB: je 0x183de2239
+   0x183DE21FD: shr r9, 0xc
+   0x183DE2201: and r9d, 0x1fffff
+   0x183DE2208: mov eax, r9d
+   0x183DE220B: shr rax, 6
+   0x183DE220F: and r9d, 0x3f
+   0x183DE2213: lea r8, [r12 + rax*8]
+   0x183DE2217: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE221F: nop
+   0x183DE2220: mov rax, qword ptr [r8 + 0x462e0]
+=== ConditionStatsTrackingSystem (0x183C140D0)
+   0x183DE2268: call 0x183c140d0                       0x183C140D0  ;= ConditionStatsTrackingSystem(IGameDependenciesProvider)
+   0x183DE226D: test rbx, rbx
+   0x183DE2270: je 0x183de2806
+   0x183DE2276: mov rdx, r15
+   0x183DE2279: mov rcx, rbx
+=== LightLimiterSystem (0x183C32DE0)
+   0x183DE229C: call 0x183c32de0                       0x183C32DE0  ;= LightLimiterSystem(IGameDependenciesProvider)
+   0x183DE22A1: test rbx, rbx
+   0x183DE22A4: je 0x183de2806
+   0x183DE22AA: mov rdx, r15
+   0x183DE22AD: mov rcx, rbx
+=== DeathSpawnPrefabSystem (0x183C17480)
+   0x183DE22D0: call 0x183c17480                       0x183C17480  ;= DeathSpawnPrefabSystem(IGameDependenciesProvider)
+   0x183DE22D5: test rbx, rbx
+   0x183DE22D8: je 0x183de2806
+   0x183DE22DE: mov rdx, r15
+   0x183DE22E1: mov rcx, rbx
+=== DynamicResolutionSystem (0x183C21970)
+   0x183DE2304: call 0x183c21970                       0x183C21970  ;= DynamicResolutionSystem(IGameDependenciesProvider)
+   0x183DE2309: test rbx, rbx
+   0x183DE230C: je 0x183de2806
+   0x183DE2312: mov rdx, r15
+   0x183DE2315: mov rcx, rbx
+=== PresentationLabelsSystem (0x183C39DA0)
+   0x183DE2338: call 0x183c39da0                       0x183C39DA0  ;= PresentationLabelsSystem(IGameDependenciesProvider)
+   0x183DE233D: test rbx, rbx
+   0x183DE2340: je 0x183de2806
+   0x183DE2346: mov rdx, r15
+   0x183DE2349: mov rcx, rbx
+=== FrameRateLimiterSystem (0x183C248B0)
+   0x183DE236C: call 0x183c248b0                       0x183C248B0  ;= FrameRateLimiterSystem(IGameDependenciesProvider)
+   0x183DE2371: cmp dword ptr [rip + 0x30640d0], 0     0x186E46448
+   0x183DE2378: lea r9, [r14 + 0x78]
+   0x183DE237C: mov qword ptr [r9], rbx
+   0x183DE237F: je 0x183de23c9
+   0x183DE2381: shr r9, 0xc
+   0x183DE2385: and r9d, 0x1fffff
+   0x183DE238C: mov eax, r9d
+   0x183DE238F: shr rax, 6
+   0x183DE2393: and r9d, 0x3f
+   0x183DE2397: lea r8, [r12 + rax*8]
+   0x183DE239B: prefetchw byte ptr [r8 + 0x462e0]
+   0x183DE23A3: nop dword ptr [rax]
+   0x183DE23A7: nop word ptr [rax + rax]
