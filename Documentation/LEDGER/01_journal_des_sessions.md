@@ -1342,7 +1342,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   - `ConvertSemitoneToPlayspeedMultiplier(s)` = `2^(s/12)` ;
   - `ConvertPlayspeedMultipliterToSemitone(m)` = `12·log2(m)` ;
   - `BitOperations.TrailingZeroCount` = De Bruijn `0x077CB531`, `>> 27`.
-- **Couverture globale** : **3 720 / 3 764 (99 %)** ; les **44** restants sont
+- **Couverture globale** : **3 720 / 3 764 (99 %)** ; les **35** restants sont
   hors périmètre prouvé (26 `SpriteShadersUltimate*`, 6
   `System.Runtime.CompilerServices`, 3 `Doozy.Sandbox.Bindy`, 9 autres) →
   `09_roadmap_documentation.md` §13.

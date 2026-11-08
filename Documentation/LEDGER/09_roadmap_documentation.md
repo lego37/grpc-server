@@ -61,7 +61,7 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
 | Types mentionnés dans `Documentation/` | 3 720 (**99 %**) |
-| Types jamais mentionnés | **44**, tous hors périmètre (voir §13) |
+| Types jamais mentionnés | **35**, tous hors périmètre (voir §13) |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -1241,7 +1241,7 @@ déclaration exacte, champs + offset, valeurs d'énumération, signatures, usage
 **Livrables** : `Documentation/uncapped_reste/` — `README` + `00`–`04` +
 `services/` (8 fiches, 276 types) ; commit `0df3547`.
 
-**Couverture** : 3 720 / 3 764 (**99 %**) ; les 44 restants sont hors
+**Couverture** : 3 720 / 3 764 (**99 %**) ; les 35 restants sont hors
 périmètre prouvé (§13).
 
 ---
@@ -1341,6 +1341,21 @@ Un lot est **terminé** quand :
 | `DoozyRuntime`, `DOTween`, `Sirenix`, `Febucci`, `Vuplex`, `Flexalon`, `MagicaClothV2`, `ALINE`, `Bugsnag`, `CommandTerminal` | bibliothèques tierces — **sauf** leurs points d'intégration (LOT-21) |
 | démos/tests de `Assembly-CSharp` (`IE.RichFX` samples, `Doozy` sandbox, `SpriteShadersUltimate` + `.Demo`) | code de démonstration d'un pack de shaders tiers (`DiffableCs/Assembly-CSharp/SpriteShadersUltimate/**`) |
 | `System.Runtime.CompilerServices` (6 types) | polyfills BCL |
+
+**Décompte exact des 35 types absents** (mesuré par
+`_audit_doc_coverage.py --missing <namespace>`) :
+
+| Namespace | Types | Nature |
+|---|---:|---|
+| `SpriteShadersUltimate` | 13 | démo d'un pack de shaders tiers (Assembly-CSharp) |
+| `SpriteShadersUltimate.Demo` | 13 | idem |
+| `System.Runtime.CompilerServices` | 6 | polyfills BCL (`NullableAttribute`, …) |
+| `Doozy.Sandbox.Bindy` | 3 | sandbox Doozy |
+
+> Le total du tableau de couverture (3 720 / 3 764) compte les **noms** de types :
+> un nom présent dans deux namespaces peut être compté deux fois. Le nombre de
+> types **distincts** absents est **35**. Aucun type du jeu n'est hors de ces
+> 4 namespaces.
 
 **Réserve** : `MagicaCloth2`, `Flexalon`, `Sirenix`, `VolumetricWarFog` n'ont
 **aucune référence** dans les assemblies de jeu, mais l'export ne permet pas de
