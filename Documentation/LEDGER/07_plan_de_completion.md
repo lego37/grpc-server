@@ -382,6 +382,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | U10 | Couverture des 13 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _world_types.txt` → 13, 0 absent |
 | U11 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `world_input/` |
 
+---
+
+## 2t. Quêtes, alertes et social (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| V1 | Cartographie (20 types) | **COMPLETED** | [`../quests_social/01_quetes_et_filtres.md`](../quests_social/01_quetes_et_filtres.md) |
+| V2 | Flux (alertes, quêtes, joueur) | **COMPLETED** | [`../quests_social/04_dependances_et_flux.md`](../quests_social/04_dependances_et_flux.md) |
+| V3 | Dépendances | **COMPLETED** | [`../quests_social/04_dependances_et_flux.md`](../quests_social/04_dependances_et_flux.md) |
+| V4 | Alertes et pings | **COMPLETED** | [`../quests_social/02_alertes_et_pings.md`](../quests_social/02_alertes_et_pings.md) |
+| V5 | Données joueur/social | **COMPLETED** | [`../quests_social/03_donnees_joueur.md`](../quests_social/03_donnees_joueur.md) |
+| V6 | Recettes | **COMPLETED** | [`../quests_social/05_recettes.md`](../quests_social/05_recettes.md) |
+| V7 | Pièges et limites | **COMPLETED** | [`../quests_social/06_pieges_et_limites.md`](../quests_social/06_pieges_et_limites.md) |
+| V8 | Vérifications | **COMPLETED** | [`../quests_social/07_verifications.md`](../quests_social/07_verifications.md) |
+| V9 | 3 services + 2 fonctions | **COMPLETED** | [`../quests_social/services/README.md`](../quests_social/services/README.md), [`../quests_social/fonctions/README.md`](../quests_social/fonctions/README.md) |
+| V10 | Couverture des 20 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _quest_types.txt` -> 20, 0 absent |
+| V11 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `quests_social/` |
+
+
 
 
 ---

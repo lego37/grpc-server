@@ -363,4 +363,14 @@ Ces trois points sont listés dans
 | `MapMarkerDefExtension.FindMarker` | [`../world_input/fonctions/01_findmarker.md`](../world_input/fonctions/01_findmarker.md) |
 | `SignalInputAction.Subscribe`/`Unsubscribe` | [`../world_input/fonctions/02_input_signaux.md`](../world_input/fonctions/02_input_signaux.md) |
 
+---
+
+## 25. Quêtes, alertes et social
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `QuestUtil.GetResultCount` | [`../quests_social/fonctions/01_comptage_quetes.md`](../quests_social/fonctions/01_comptage_quetes.md) |
+| `AlertContext.Create`, `AlertEventCreator.Initialize` | [`../quests_social/fonctions/02_alertes_pooling.md`](../quests_social/fonctions/02_alertes_pooling.md) |
+
+
 

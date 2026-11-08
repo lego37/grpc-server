@@ -570,6 +570,26 @@ labels/caches et les filtres de quête.
 ---
 
 
+## 5quaterdecies. Quêtes, alertes et social (LOT-14) — résolu
+
+**Statut** : **résolu** pour les 20 types quêtes/alertes/social encore absents.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| comptage filtré de quêtes | **résolu** | `0x183DD6750` |
+| conversion de quête | **résolu** | `0x183DD9D80` |
+| pooling d'alerte | **résolu** | `0x183B24450` |
+| abonnements d'alertes | **résolu** | `0x183B220F0` |
+| alertes/pings | **résolu** | `0x183B25330` ; `AlertType`/`PingType` |
+| données joueur/social | **résolu** | `0x183DB6C80`, `0x183DB0A70`, `0x183EAE890` |
+| couverture des 20 types | **résolu** | `_audit_roadmap_types.py --types-file _quest_types.txt` -> 20, 0 absent |
+
+**Limites explicites** : manager/filtres de quête = LOT-11 ; protos = LOT-15 ;
+récompenses UI = LOT-12.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

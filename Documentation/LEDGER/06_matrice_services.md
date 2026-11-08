@@ -654,4 +654,26 @@ Index : [`world_input/README.md`](../world_input/README.md). Couvre **13 types**
 | 2 fonctions | [`.../fonctions/README.md`](../world_input/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _world_types.txt` → 13, 0 absent | complet |
 
+---
+
+## 28. Quêtes, alertes et social (3 fiches de service + 2 fonctions)
+
+Index : [`quests_social/README.md`](../quests_social/README.md). Couvre
+**20 types** `Uncapped`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`quests_social/00`](../quests_social/00_sources_et_preuves.md) | complet |
+| Quêtes et filtres | [`.../01_quetes_et_filtres.md`](../quests_social/01_quetes_et_filtres.md) | complet |
+| Alertes et pings | [`.../02_alertes_et_pings.md`](../quests_social/02_alertes_et_pings.md) | complet |
+| Données joueur | [`.../03_donnees_joueur.md`](../quests_social/03_donnees_joueur.md) | complet |
+| Dépendances et flux | [`.../04_dependances_et_flux.md`](../quests_social/04_dependances_et_flux.md) | complet |
+| Recettes | [`.../05_recettes.md`](../quests_social/05_recettes.md) | complet |
+| Pièges et limites | [`.../06_pieges_et_limites.md`](../quests_social/06_pieges_et_limites.md) | complet |
+| Vérifications | [`.../07_verifications.md`](../quests_social/07_verifications.md) | complet |
+| 3 fiches de service | [`.../services/README.md`](../quests_social/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../quests_social/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _quest_types.txt` -> 20, 0 absent | complet |
+
+
 

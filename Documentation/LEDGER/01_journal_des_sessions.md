@@ -1033,6 +1033,33 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 108 / 3 764 types (**83 %**) ; `Uncapped` 1 286/1 607 (80 %).
 
 
+---
+
+## 2026-11-08 — LOT-14 : quêtes, alertes et social (session 31)
+- **Livrable** : `Documentation/quests_social/` — `README` + 8 fiches
+  transverses (`00`–`07`) + `services/` (**3 fiches**) + `fonctions/`
+  (**2 fiches**) = 16 fichiers. Couverture : **20 types, 0 absent**.
+- **Mécanismes prouvés** (désassemblage) :
+  - `QuestUtil.GetResultCount` (`0x183DD6750`) filtre via `IQuestFilter` ;
+  - `QuestItem.ToProto` (`0x183DD9D80`) -> `QuestConfig` ;
+  - `AlertContext.Create` (`0x183B24450`) -> `GenericPool<AlertContext>` ;
+  - `AlertEventCreator.Initialize` (`0x183B220F0`) -> `GameCreatedEvent` /
+    `SimulationShutdownEvent` ;
+  - `AlertManagerEventConfig.Trigger` (`0x183B25330`) ;
+  - `FTUEArmyToProto.ToProto` (`0x183DB0A70`) / `UpdateDynamicConfig`
+    (`0x183DAFE50`) ; `UIPlayerFunds.UpdateFunds` (`0x183EAE890`).
+- **Correction LOT-12** : le matching par sous-chaîne avait manqué 10 types
+  `Uncapped.UI` (`DailyLoginRewardTrackRuntime`, `QuestProgressModel`,
+  `PlayerProfileVM`, `PageGrid`...) ; corrigé par matching **mot entier**
+  (LOT-12 = **202 types**).
+- **Nouveaux outils** : `_quest_types.py`, `_quest_extract.py`,
+  `_quest_services_check.py`.
+- **Vérifications** : audit **20, 0 absent** ; couverture services 0 manquant ;
+  `_check_ui_links.py` -> **broken 0** (4 377 liens) ; `_check_fences.py` ->
+  **odd_fences 0** (646 fichiers).
+- **Couverture globale** : 3 119 / 3 764 types (**83 %**) ; `Uncapped` 1 297/1 607 (81 %).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

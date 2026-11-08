@@ -98,6 +98,9 @@ deux copies.
 | `_uivm_u8.py` / `_uivm_services_check.py` | conversions + couverture services | `serveur/analysis/` (LOT-12) |
 | `_world_types.py` | fige la liste LOT-13 (13 types) | `serveur/analysis/` (LOT-13) |
 | `_world_services_check.py` | couverture services LOT-13 | `serveur/analysis/` (LOT-13) |
+| `_quest_types.py` | fige la liste LOT-14 (20 types) | `serveur/analysis/` (LOT-14) |
+| `_quest_extract.py` / `_quest_services_check.py` | API + couverture services | `serveur/analysis/` (LOT-14) |
+
 
 
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |

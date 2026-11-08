@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-13 (commit
-`d154f06`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-14 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 108 (**83 %**) |
-| Types jamais mentionnés | **656** |
+| Types mentionnés dans `Documentation/` | 3 119 (**83 %**) |
+| Types jamais mentionnés | **645** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 286 | **80 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions + carte/entrées) |
+| `Uncapped` | 1 406 | 1 607 | 1 297 | **81 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions + carte/entrées + quêtes/social) |
 | `Uncapped.UI` | 485 | 508 | 508 | **100 %** | **complet** (LOT-12) |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 99 | **100 %** | **complet** (LOT-01) |
@@ -172,7 +172,7 @@ peut les compléter par des renvois.
 |---|---|---:|---|---|
 | LOT-12 | ViewModels restants | 202 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
 | LOT-13 | Map, caméra, entrées | 13 | M | caméra, minimap, contrôles — **terminé** : [`../world_input/`](../world_input/README.md) |
-| LOT-14 | Quêtes, alertes, social | ~25 | M | daily/weekly, pings, party |
+| LOT-14 | Quêtes, alertes, social | 20 | M | daily/weekly, pings, party — **terminé** : [`../quests_social/`](../quests_social/README.md) |
 | LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
 | LOT-16 | Replay / spectateur | ~5 | S | observation, replay UI |
 
@@ -891,29 +891,44 @@ comportements de données ; verrouille définitivement la carte UI.
 `06_pieges_et_limites.md`, `07_verifications.md`, `services/` (3 fiches),
 `fonctions/` (2 fiches).
 
+---
+
 ### LOT-14 — Quêtes, alertes et social (P2)
 
-**Volume** : ~25 types. **Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../quests_social/`](../quests_social/README.md). Couverture : **20 types,
+> 0 absent**.
 
-**Ce qui manque** : `QuestUtil` ; alertes (`AlertEventCreator`, `AlertContext`,
-`AlertPrefab`, `AlertPriority`, `AlertType`, `AlertPrefabsConfig`, `PingType`,
-`PlayerPingSignal`, `AlertPingSignal`) ; social
-(`LocalPlayerInfoCache`, `PlayerMatchEntry`, `UIPlayerFunds`, `ArmyToProto`,
-`FTUEArmyToProto`).
+**Volume réel** : 20 types (`Uncapped`). **Charge : M.**
 
-> **Déjà couvert par LOT-11** : `QuestFilterManager`, `IQuestFilter`,
-> `Active/All/Completed/CurrentQuestsFilter` et `QuestFilterType` sont
-> documentés dans
-> [`../conditions/services/05_filtres_quete.md`](../conditions/services/05_filtres_quete.md) ;
-> ne pas les refaire, seulement les référencer.
+**Faits structurants** :
+
+- `QuestUtil.GetResultCount(List<QuestRuntimeState>, IQuestFilter)`
+  (`0x183DD6750`) filtre via `IQuestFilter` ; `QuestItem.ToProto`
+  (`0x183DD9D80`) → `QuestConfig` ;
+- `AlertContext.Create` (`0x183B24450`) recycle via
+  `GenericPool<AlertContext>` ; `AlertEventCreator.Initialize`
+  (`0x183B220F0`) s'abonne à `GameCreatedEvent`/`SimulationShutdownEvent` ;
+- `AlertType` (24 valeurs) / `AlertPriority` (`QueuePlay`/`ImmediatePlay`) ;
+- `PingType : IntegerElement<PingType, PingTable>` (`Cadences`,
+  `DisplayVariants`, `DetermineCastPosition`) ;
+- `LocalPlayerInfoCache`/`PlayerMatchEntry` (`Reset`) ;
+- `FTUEArmyToProto.ToProto` (`0x183DB0A70`) / `UpdateDynamicConfig`
+  (`0x183DAFE50`) ; `UIPlayerFunds.UpdateFunds` (`0x183EAE890`).
+
+> Rappel : `QuestFilterManager`, `IQuestFilter`,
+> `Active/All/Completed/CurrentQuestsFilter` et `QuestFilterType` sont dans
+> LOT-11 ([`../conditions/services/05_filtres_quete.md`](../conditions/services/05_filtres_quete.md)).
 
 **Débloque** : daily/weekly, pings, alertes in-game, données joueur.
 
 **Dépend de** : LOT-03, LOT-11.
 
 **Livrables** : `Documentation/quests_social/` — `README.md`,
-`01_quetes_et_filtres.md`, `02_alertes_et_pings.md`, `03_donnees_joueur.md`,
-`04_recettes.md`.
+`00_sources_et_preuves.md`, `01_quetes_et_filtres.md`, `02_alertes_et_pings.md`,
+`03_donnees_joueur.md`, `04_dependances_et_flux.md`, `05_recettes.md`,
+`06_pieges_et_limites.md`, `07_verifications.md`, `services/` (3 fiches),
+`fonctions/` (2 fiches).
 
 ---
 
@@ -1236,7 +1251,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `b76a0a6` (202 types) |
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
-| LOT-14 quêtes/alertes | à faire | — | — | — |
+| LOT-14 quêtes/alertes | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (20 types) |
 | LOT-15 protos | à faire | — | — | — |
 | LOT-16 replay | à faire | — | — | — |
 
