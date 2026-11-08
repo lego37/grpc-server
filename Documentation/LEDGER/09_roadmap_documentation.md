@@ -1234,7 +1234,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `d7d0dd0` (202 types) |
+| LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `b76a0a6` (202 types) |
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
 | LOT-14 quêtes/alertes | à faire | — | — | — |
 | LOT-15 protos | à faire | — | — | — |
