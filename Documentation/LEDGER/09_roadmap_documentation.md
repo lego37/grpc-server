@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-18 (commit
-`2bfb07e`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-19 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 344 (**89 %**) |
-| Types jamais mentionnés | **420** |
+| Types mentionnés dans `Documentation/` | 3 354 (**89 %**) |
+| Types jamais mentionnés | **410** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -182,7 +182,7 @@ peut les compléter par des renvois.
 |---|---|---:|---|---|
 | LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages — **terminé** : [`../assembly_csharp/`](../assembly_csharp/README.md) |
 | LOT-18 | `IE.RichFX` | 63 | M | effets d'image — **terminé** : [`../richfx/`](../richfx/README.md) |
-| LOT-19 | Fixed-point et maths | ~17 | S | déterminisme, conversions |
+| LOT-19 | Fixed-point et maths | 17 | S | déterminisme, conversions — **terminé** : [`../fixed_point/`](../fixed_point/README.md) |
 | LOT-20 | Utilitaires et extensions | ~47 | M | helpers transverses |
 | LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
 | LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
@@ -1084,17 +1084,35 @@ utilisés dans les cinématiques et l'UI.
 
 ### LOT-19 — Fixed-point et maths (P3)
 
-**Volume** : `FixMath` 9 + `FixPointCS` 3 + `FTS` 5 = 17 types.
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../fixed_point/`](../fixed_point/README.md). Couverture : **17 types,
+> 0 absent**.
+
+**Volume réel** : `FixMath` 9 + `FixPointCS` 3 + `FTS` 5 = 17 types.
 **Charge : S.**
 
-**Ce qui manque** : représentation fixed-point, conversions float ↔ fixe, usage
-dans la simulation déterministe, `RGame.FMath` (déjà signalé comme faux ami dans
-[`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) §4.1).
+**Faits structurants** :
+
+- **Q16.16** (`F32`/`Fixed32`, `Shift=16`, `One=65536`) et **Q32.32**
+  (`F64`/`Fixed64`, `Shift=32`, `One=4294967296`) ;
+- `F32.Raw` = `int`, `F64.Raw` = `long` ; vecteurs `RawX/...` ; `F64Quat` 4 `long` ;
+- `FixedUtil` = approximations polynomiales/LUT (`*Poly*Lut*`, `Qmul29/30`) ;
+- **temps de simulation** = `long` fixed64 via
+  `GameTimeConversion.FloatTimeToFixed64Time` (`0x183AFE3F0`) ;
+- les `F32`/`F64` ne sont référencés que dans `RGame.FMath` (bibliothèque
+  autonome) ; l'API de simulation utilise les `long` fixes bruts ;
+- `FTS` = `NativePluginLoader` (`LoadLibrary`/`GetProcAddress`),
+  `PluginAttr`, `PluginFunctionAttr`, `SystemLibrary`,
+  `NativePluginLoadException` ; `LoadByPluginClassType` (`0x3B79CA70`).
 
 **Débloque** : rejouer une simulation de façon déterministe.
 
 **Livrables** : `Documentation/fixed_point/` — `README.md`,
-`01_representation.md`, `02_conversions.md`, `03_usage_simulation.md`.
+`00_sources_et_preuves.md`, `01_representation.md`,
+`02_vecteurs_et_quaternions.md`, `03_fonctions_math.md`, `04_conversions.md`,
+`05_usage_simulation.md`, `06_ftes_native_plugins.md`,
+`07_dependances_et_flux.md`, `08_recettes.md`, `09_pieges_et_limites.md`,
+`10_verifications.md`, `services/` (2 fiches), `fonctions/` (2 fiches).
 
 ---
 
@@ -1335,7 +1353,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `7891640` (92 types → 100 %) |
 | LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `2bfb07e` (60 noms uniques) |
-| LOT-19 fixed-point | à faire | — | — | — |
+| LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (17 types) |
 | LOT-20 utilitaires | à faire | — | — | — |
 | LOT-21 intégrations | à faire | — | — | — |
 | LOT-22 packages non référencés | à faire | — | — | — |

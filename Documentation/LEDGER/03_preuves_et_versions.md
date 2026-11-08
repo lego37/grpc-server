@@ -108,6 +108,9 @@ deux copies.
 | `_richfx_types.py` | fige la liste LOT-18 (60 types uniques) | `serveur/analysis/` (LOT-18) |
 | `_richfx_extract.py` / `_richfx_table.py` | API (indentation) + table | `serveur/analysis/` (LOT-18) |
 | `_richfx_services_check.py` | couverture services LOT-18 | `serveur/analysis/` (LOT-18) |
+| `_fixed_types.py` | fige la liste LOT-19 (17 types) | `serveur/analysis/` (LOT-19) |
+| `_fixed_extract.py` / `_fixed_services_check.py` | API + couverture services | `serveur/analysis/` (LOT-19) |
+
 
 
 

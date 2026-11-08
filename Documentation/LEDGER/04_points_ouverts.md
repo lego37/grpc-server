@@ -662,6 +662,25 @@ récompenses UI = LOT-12.
 ---
 
 
+## 5nonies. Fixed-point et maths (LOT-19) — résolu
+
+**Statut** : **résolu** pour les 17 types (FixMath, FixPointCS, FTS).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| représentation Q16.16 / Q32.32 | **résolu** | `Fixed32.cs` / `Fixed64.cs` |
+| vecteurs/quaternion | **résolu** | `_fixed_api.u8.txt` |
+| conversions | **résolu** | `_fixed_api.u8.txt` |
+| temps de simulation fixed64 | **résolu** | `0x183AFE3F0` |
+| chargeur de plugins natifs | **résolu** | `0x3B79CA70` / `SystemLibrary.cs` |
+| couverture des 17 types | **résolu** | `_audit_roadmap_types.py FixMath FixPointCS FTS` -> 17, 0 absent |
+
+**Limites explicites** : corps des maths (stubs) et tables LUT (données)
+prouvés par la source ; usage sim actuel = `long` fixed64.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

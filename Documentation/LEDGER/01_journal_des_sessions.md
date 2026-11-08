@@ -1172,6 +1172,31 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 344 / 3 764 types (**89 %**).
 
 
+---
+
+## 2026-11-08 — LOT-19 : fixed-point et maths (session 36)
+- **Livrable** : `Documentation/fixed_point/` — `README` + 11 fiches
+  transverses (`00`–`10`) + `services/` (**2 fiches**) + `fonctions/`
+  (**2 fiches**) = 18 fichiers. Couverture : **17 types, 0 absent**.
+- **Faits prouvés** :
+  - **Q16.16** (`F32`/`Fixed32`, `Shift=16`, `One=65536`) et **Q32.32**
+    (`F64`/`Fixed64`, `Shift=32`, `One=4294967296`) ;
+  - `F32.Raw` int, `F64.Raw` long ; vecteurs `RawX/...` ; `F64Quat` 4 long ;
+  - `FixedUtil` : approximations polynomiales/LUT (`*Poly*Lut*`, `Qmul29/30`) ;
+  - **temps de simulation** = `long` fixed64 via
+    `GameTimeConversion.FloatTimeToFixed64Time` (`0x183AFE3F0`) ;
+  - les `F32`/`F64` ne sont référencés **que** dans `RGame.FMath` (scan) :
+    bibliothèque autonome, pas le chemin actuel de la simulation ;
+  - `FTS` : chargeur de DLL (`LoadLibrary`/`GetProcAddress`),
+    `LoadByPluginClassType` (`0x3B79CA70`).
+- **Nouveaux outils** : `_fixed_types.py`, `_fixed_extract.py`,
+  `_fixed_services_check.py`.
+- **Vérifications** : audit **17, 0 absent** ; `FixMath/FixPointCS/FTS`
+  **17, 0 absent** ; couverture services 0 manquant ; `_check_ui_links.py` ->
+  **broken 0** (4 693 liens) ; `_check_fences.py` -> **odd_fences 0** (715 fichiers).
+- **Couverture globale** : 3 354 / 3 764 types (**89 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

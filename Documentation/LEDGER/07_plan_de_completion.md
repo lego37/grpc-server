@@ -459,6 +459,23 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | Z9 | Couverture des 60 types | **COMPLETED** | `_audit_roadmap_types.py IE.RichFX` -> 63, 0 absent |
 | Z10 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `richfx/` |
 
+---
+
+## 2y. Fixed-point et maths (LOT-19)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AA1 | Représentation Q16.16 / Q32.32 | **COMPLETED** | [`../fixed_point/01_representation.md`](../fixed_point/01_representation.md) |
+| AA2 | Vecteurs et quaternions | **COMPLETED** | [`../fixed_point/02_vecteurs_et_quaternions.md`](../fixed_point/02_vecteurs_et_quaternions.md) |
+| AA3 | Fonctions math + approximations | **COMPLETED** | [`../fixed_point/03_fonctions_math.md`](../fixed_point/03_fonctions_math.md) |
+| AA4 | Conversions | **COMPLETED** | [`../fixed_point/04_conversions.md`](../fixed_point/04_conversions.md) |
+| AA5 | Usage simulation (fixed64) | **COMPLETED** | [`../fixed_point/05_usage_simulation.md`](../fixed_point/05_usage_simulation.md) |
+| AA6 | Plugins natifs FTS | **COMPLETED** | [`../fixed_point/06_ftes_native_plugins.md`](../fixed_point/06_ftes_native_plugins.md) |
+| AA7 | 2 services + 2 fonctions | **COMPLETED** | [`../fixed_point/services/README.md`](../fixed_point/services/README.md), [`../fixed_point/fonctions/README.md`](../fixed_point/fonctions/README.md) |
+| AA8 | Couverture des 17 types | **COMPLETED** | `_audit_roadmap_types.py FixMath FixPointCS FTS` -> 17, 0 absent |
+| AA9 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `fixed_point/` |
+
+
 
 
 

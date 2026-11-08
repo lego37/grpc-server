@@ -234,6 +234,8 @@ corréler les quatre au même horodatage.
 | `_richfx_types.py` | fige la liste LOT-18 (60 types uniques) |
 | `_richfx_extract.py` / `_richfx_table.py` | API (indentation) + table |
 | `_richfx_services_check.py` | couverture services LOT-18 |
+| `_fixed_types.py` | fige la liste LOT-19 (17 types) |
+| `_fixed_extract.py` / `_fixed_services_check.py` | API + couverture services |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

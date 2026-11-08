@@ -1,0 +1,1247 @@
+===== F32 (struct) RGame.FMath/FixMath/F32.cs =====
+  F int Raw; //Field offset: 0x0
+  M public F32(F64 v) { }
+  M public F32(int v) { }
+  M public F32(float v) { }
+  M public F32(double v) { }
+  M public static F32 Abs(F32 a) { }
+  M public static F32 Acos(F32 a) { }
+  M public static F32 AcosFast(F32 a) { }
+  M public static F32 AcosFastest(F32 a) { }
+  M public static F32 Asin(F32 a) { }
+  M public static F32 AsinFast(F32 a) { }
+  M public static F32 AsinFastest(F32 a) { }
+  M public static F32 Atan(F32 a) { }
+  M public static F32 Atan2(F32 y, F32 x) { }
+  M public static F32 Atan2Fast(F32 y, F32 x) { }
+  M public static F32 Atan2Fastest(F32 y, F32 x) { }
+  M public static F32 AtanFast(F32 a) { }
+  M public static F32 AtanFastest(F32 a) { }
+  M public static F32 Ceil(F32 a) { }
+  M public static int CeilToInt(F32 a) { }
+  M public static F32 Clamp(F32 a, F32 min, F32 max) { }
+  M public override int CompareTo(F32 other) { }
+  M public static F32 Cos(F32 a) { }
+  M public static F32 CosFast(F32 a) { }
+  M public static F32 CosFastest(F32 a) { }
+  M public static F32 DegToRad(F32 a) { }
+  M public static F32 Div(F32 a, F32 b) { }
+  M public static F32 Div2(F32 a) { }
+  M public static F32 DivFast(F32 a, F32 b) { }
+  M public static F32 DivFastest(F32 a, F32 b) { }
+  M public override bool Equals(F32 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F32 Exp(F32 a) { }
+  M public static F32 Exp2(F32 a) { }
+  M public static F32 Exp2Fast(F32 a) { }
+  M public static F32 Exp2Fastest(F32 a) { }
+  M public static F32 ExpFast(F32 a) { }
+  M public static F32 ExpFastest(F32 a) { }
+  M public static F32 Fract(F32 a) { }
+  M public static F32 FromDouble(double v) { }
+  M public static F32 FromF64(F64 v) { }
+  M public static F32 FromFloat(float v) { }
+  M public static F32 FromInt(int v) { }
+  M public static F32 FromRaw(int raw) { }
+  M public double get_Double() { }
+  M public static F32 get_E() { }
+  M public float get_Float() { }
+  M public static F32 get_Half() { }
+  M public static F32 get_MaxValue() { }
+  M public static F32 get_MinValue() { }
+  M public static F32 get_Neg1() { }
+  M public static F32 get_One() { }
+  M public static F32 get_Pi() { }
+  M public static F32 get_Pi2() { }
+  M public static F32 get_PiHalf() { }
+  M public static F32 get_Two() { }
+  M public static F32 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F32 Lerp(F32 a, F32 b, F32 t) { }
+  M public static F32 Log(F32 a) { }
+  M public static F32 Log2(F32 a) { }
+  M public static F32 Log2Fast(F32 a) { }
+  M public static F32 Log2Fastest(F32 a) { }
+  M public static F32 LogFast(F32 a) { }
+  M public static F32 LogFastest(F32 a) { }
+  M public static F32 Max(F32 a, F32 b) { }
+  M public static F32 Min(F32 a, F32 b) { }
+  M public static F32 Nabs(F32 a) { }
+  M public static F32 op_Addition(F32 v1, int v2) { }
+  M public static F32 op_Addition(F32 v1, F32 v2) { }
+  M public static F32 op_Addition(int v1, F32 v2) { }
+  M public static F32 op_Decrement(F32 v1) { }
+  M public static F32 op_Division(F32 v1, F32 v2) { }
+  M public static F32 op_Division(F32 v1, int v2) { }
+  M public static F32 op_Division(int v1, F32 v2) { }
+  M public static bool op_Equality(F32 v1, F32 v2) { }
+  M public static bool op_Equality(F32 v1, int v2) { }
+  M public static bool op_Equality(int v1, F32 v2) { }
+  M public static bool op_GreaterThan(int v1, F32 v2) { }
+  M public static bool op_GreaterThan(F32 v1, F32 v2) { }
+  M public static bool op_GreaterThan(F32 v1, int v2) { }
+  M public static bool op_GreaterThanOrEqual(int v1, F32 v2) { }
+  M public static bool op_GreaterThanOrEqual(F32 v1, int v2) { }
+  M public static bool op_GreaterThanOrEqual(F32 v1, F32 v2) { }
+  M public static F32 op_Increment(F32 v1) { }
+  M public static bool op_Inequality(F32 v1, int v2) { }
+  M public static bool op_Inequality(int v1, F32 v2) { }
+  M public static bool op_Inequality(F32 v1, F32 v2) { }
+  M public static bool op_LessThan(int v1, F32 v2) { }
+  M public static bool op_LessThan(F32 v1, int v2) { }
+  M public static bool op_LessThan(F32 v1, F32 v2) { }
+  M public static bool op_LessThanOrEqual(int v1, F32 v2) { }
+  M public static bool op_LessThanOrEqual(F32 v1, int v2) { }
+  M public static bool op_LessThanOrEqual(F32 v1, F32 v2) { }
+  M public static F32 op_Modulus(F32 v1, int v2) { }
+  M public static F32 op_Modulus(int v1, F32 v2) { }
+  M public static F32 op_Modulus(F32 v1, F32 v2) { }
+  M public static F32 op_Multiply(F32 v1, int v2) { }
+  M public static F32 op_Multiply(F32 v1, F32 v2) { }
+  M public static F32 op_Multiply(int v1, F32 v2) { }
+  M public static F32 op_Subtraction(int v1, F32 v2) { }
+  M public static F32 op_Subtraction(F32 v1, int v2) { }
+  M public static F32 op_Subtraction(F32 v1, F32 v2) { }
+  M public static F32 op_UnaryNegation(F32 v1) { }
+  M public static F32 Pow(F32 a, F32 b) { }
+  M public static F32 PowFast(F32 a, F32 b) { }
+  M public static F32 PowFastest(F32 a, F32 b) { }
+  M public static F32 RadToDeg(F32 a) { }
+  M public static F32 Ratio(int a, int b) { }
+  M public static F32 Ratio10(int a) { }
+  M public static F32 Ratio100(int a) { }
+  M public static F32 Ratio1000(int a) { }
+  M public static F32 Rcp(F32 a) { }
+  M public static F32 RcpFast(F32 a) { }
+  M public static F32 RcpFastest(F32 a) { }
+  M public static F32 Round(F32 a) { }
+  M public static int RoundToInt(F32 a) { }
+  M public static F32 RSqrt(F32 a) { }
+  M public static F32 RSqrtFast(F32 a) { }
+  M public static F32 RSqrtFastest(F32 a) { }
+  M public static int Sign(F32 a) { }
+  M public static F32 Sin(F32 a) { }
+  M public static F32 SinFast(F32 a) { }
+  M public static F32 SinFastest(F32 a) { }
+  M public static F32 Sqrt(F32 a) { }
+  M public static F32 SqrtFast(F32 a) { }
+  M public static F32 SqrtFastest(F32 a) { }
+  M public static F32 SqrtPrecise(F32 a) { }
+  M public static F32 Tan(F32 a) { }
+  M public static F32 TanFast(F32 a) { }
+  M public static F32 TanFastest(F32 a) { }
+  M public virtual string ToString() { }
+  M public static F32 Truncate(F32 a) { }
+  M public static int TruncateToInt(F32 a) { }
+
+===== F32Vec2 (struct) RGame.FMath/FixMath/F32Vec2.cs =====
+  F int RawX; //Field offset: 0x0
+  F int RawY; //Field offset: 0x4
+  M public F32Vec2(F32 x, F32 y) { }
+  M private F32Vec2(int x, int y) { }
+  M public static F32Vec2 Clamp(F32Vec2 a, F32 min, F32 max) { }
+  M public static F32Vec2 Clamp(F32Vec2 a, F32Vec2 min, F32Vec2 max) { }
+  M public static F32Vec2 Cos(F32Vec2 a) { }
+  M public static F32Vec2 CosFast(F32Vec2 a) { }
+  M public static F32Vec2 CosFastest(F32Vec2 a) { }
+  M public static F32 Distance(F32Vec2 a, F32Vec2 b) { }
+  M public static F32 DistanceFast(F32Vec2 a, F32Vec2 b) { }
+  M public static F32 DistanceFastest(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 Div(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 Div(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 DivFast(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 DivFast(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 DivFastest(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 DivFastest(F32Vec2 a, F32 b) { }
+  M public static F32 Dot(F32Vec2 a, F32Vec2 b) { }
+  M public override bool Equals(F32Vec2 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F32Vec2 Exp(F32Vec2 a) { }
+  M public static F32Vec2 Exp2(F32Vec2 a) { }
+  M public static F32Vec2 Exp2Fast(F32Vec2 a) { }
+  M public static F32Vec2 Exp2Fastest(F32Vec2 a) { }
+  M public static F32Vec2 ExpFast(F32Vec2 a) { }
+  M public static F32Vec2 ExpFastest(F32Vec2 a) { }
+  M public static F32Vec2 FromDouble(double x, double y) { }
+  M public static F32Vec2 FromFloat(float x, float y) { }
+  M public static F32Vec2 FromInt(int x, int y) { }
+  M public static F32Vec2 get_AxisX() { }
+  M public static F32Vec2 get_AxisY() { }
+  M public static F32Vec2 get_Down() { }
+  M public static F32Vec2 get_Left() { }
+  M public static F32Vec2 get_One() { }
+  M public static F32Vec2 get_Right() { }
+  M public static F32Vec2 get_Up() { }
+  M public F32 get_X() { }
+  M public F32 get_Y() { }
+  M public static F32Vec2 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F32 Length(F32Vec2 a) { }
+  M public static F32 LengthFast(F32Vec2 a) { }
+  M public static F32 LengthFastest(F32Vec2 a) { }
+  M public static F32 LengthSqr(F32Vec2 a) { }
+  M public static F32Vec2 Lerp(F32Vec2 a, F32Vec2 b, F32 t) { }
+  M public static F32Vec2 Log(F32Vec2 a) { }
+  M public static F32Vec2 Log2(F32Vec2 a) { }
+  M public static F32Vec2 Log2Fast(F32Vec2 a) { }
+  M public static F32Vec2 Log2Fastest(F32Vec2 a) { }
+  M public static F32Vec2 LogFast(F32Vec2 a) { }
+  M public static F32Vec2 LogFastest(F32Vec2 a) { }
+  M public static F32Vec2 Max(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 Min(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 Normalize(F32Vec2 a) { }
+  M public static F32Vec2 NormalizeFast(F32Vec2 a) { }
+  M public static F32Vec2 NormalizeFastest(F32Vec2 a) { }
+  M public static F32Vec2 op_Addition(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 op_Addition(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Addition(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Division(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Division(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 op_Division(F32 a, F32Vec2 b) { }
+  M public static bool op_Equality(F32Vec2 a, F32Vec2 b) { }
+  M public static bool op_Inequality(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Modulus(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Modulus(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 op_Modulus(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Multiply(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Multiply(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Multiply(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 op_Subtraction(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Subtraction(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 op_Subtraction(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 op_UnaryNegation(F32Vec2 a) { }
+  M public static F32Vec2 Pow(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 Pow(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 Pow(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 PowFast(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 PowFast(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 PowFast(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 PowFastest(F32 a, F32Vec2 b) { }
+  M public static F32Vec2 PowFastest(F32Vec2 a, F32Vec2 b) { }
+  M public static F32Vec2 PowFastest(F32Vec2 a, F32 b) { }
+  M public static F32Vec2 Rcp(F32Vec2 a) { }
+  M public static F32Vec2 RcpFast(F32Vec2 a) { }
+  M public static F32Vec2 RcpFastest(F32Vec2 a) { }
+  M public static F32Vec2 RSqrt(F32Vec2 a) { }
+  M public static F32Vec2 RSqrtFast(F32Vec2 a) { }
+  M public static F32Vec2 RSqrtFastest(F32Vec2 a) { }
+  M public void set_X(F32 value) { }
+  M public void set_Y(F32 value) { }
+  M public static F32Vec2 Sin(F32Vec2 a) { }
+  M public static F32Vec2 SinFast(F32Vec2 a) { }
+  M public static F32Vec2 SinFastest(F32Vec2 a) { }
+  M public static F32Vec2 Sqrt(F32Vec2 a) { }
+  M public static F32Vec2 SqrtFast(F32Vec2 a) { }
+  M public static F32Vec2 SqrtFastest(F32Vec2 a) { }
+  M public static F32Vec2 SqrtPrecise(F32Vec2 a) { }
+  M public virtual string ToString() { }
+
+===== F32Vec3 (struct) RGame.FMath/FixMath/F32Vec3.cs =====
+  F int RawX; //Field offset: 0x0
+  F int RawY; //Field offset: 0x4
+  F int RawZ; //Field offset: 0x8
+  M private F32Vec3(int x, int y, int z) { }
+  M public F32Vec3(F32 x, F32 y, F32 z) { }
+  M public static F32Vec3 Clamp(F32Vec3 a, F32 min, F32 max) { }
+  M public static F32Vec3 Clamp(F32Vec3 a, F32Vec3 min, F32Vec3 max) { }
+  M public static F32Vec3 Cos(F32Vec3 a) { }
+  M public static F32Vec3 CosFast(F32Vec3 a) { }
+  M public static F32Vec3 CosFastest(F32Vec3 a) { }
+  M public static F32Vec3 Cross(F32Vec3 a, F32Vec3 b) { }
+  M public static F32 Distance(F32Vec3 a, F32Vec3 b) { }
+  M public static F32 DistanceFast(F32Vec3 a, F32Vec3 b) { }
+  M public static F32 DistanceFastest(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 Div(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 Div(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 DivFast(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 DivFast(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 DivFastest(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 DivFastest(F32Vec3 a, F32Vec3 b) { }
+  M public static F32 Dot(F32Vec3 a, F32Vec3 b) { }
+  M public override bool Equals(F32Vec3 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F32Vec3 Exp(F32Vec3 a) { }
+  M public static F32Vec3 Exp2(F32Vec3 a) { }
+  M public static F32Vec3 Exp2Fast(F32Vec3 a) { }
+  M public static F32Vec3 Exp2Fastest(F32Vec3 a) { }
+  M public static F32Vec3 ExpFast(F32Vec3 a) { }
+  M public static F32Vec3 ExpFastest(F32Vec3 a) { }
+  M public static F32Vec3 FromDouble(double x, double y, double z) { }
+  M public static F32Vec3 FromFloat(float x, float y, float z) { }
+  M public static F32Vec3 FromInt(int x, int y, int z) { }
+  M public static F32Vec3 get_AxisX() { }
+  M public static F32Vec3 get_AxisY() { }
+  M public static F32Vec3 get_AxisZ() { }
+  M public static F32Vec3 get_Back() { }
+  M public static F32Vec3 get_Down() { }
+  M public static F32Vec3 get_Forward() { }
+  M public static F32Vec3 get_Left() { }
+  M public static F32Vec3 get_One() { }
+  M public static F32Vec3 get_Right() { }
+  M public static F32Vec3 get_Up() { }
+  M public F32 get_X() { }
+  M public F32 get_Y() { }
+  M public F32 get_Z() { }
+  M public static F32Vec3 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F32 Length(F32Vec3 a) { }
+  M public static F32 LengthFast(F32Vec3 a) { }
+  M public static F32 LengthFastest(F32Vec3 a) { }
+  M public static F32 LengthSqr(F32Vec3 a) { }
+  M public static F32Vec3 Lerp(F32Vec3 a, F32Vec3 b, F32 t) { }
+  M public static F32Vec3 Log(F32Vec3 a) { }
+  M public static F32Vec3 Log2(F32Vec3 a) { }
+  M public static F32Vec3 Log2Fast(F32Vec3 a) { }
+  M public static F32Vec3 Log2Fastest(F32Vec3 a) { }
+  M public static F32Vec3 LogFast(F32Vec3 a) { }
+  M public static F32Vec3 LogFastest(F32Vec3 a) { }
+  M public static F32Vec3 Max(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 Min(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 Normalize(F32Vec3 a) { }
+  M public static F32Vec3 NormalizeFast(F32Vec3 a) { }
+  M public static F32Vec3 NormalizeFastest(F32Vec3 a) { }
+  M public static F32Vec3 op_Addition(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 op_Addition(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Addition(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Division(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Division(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 op_Division(F32 a, F32Vec3 b) { }
+  M public static bool op_Equality(F32Vec3 a, F32Vec3 b) { }
+  M public static bool op_Inequality(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Modulus(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Modulus(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 op_Modulus(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Multiply(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Multiply(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Multiply(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 op_Subtraction(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Subtraction(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 op_Subtraction(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 op_UnaryNegation(F32Vec3 a) { }
+  M public static F32Vec3 Pow(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 Pow(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 Pow(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 PowFast(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 PowFast(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 PowFast(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 PowFastest(F32Vec3 a, F32 b) { }
+  M public static F32Vec3 PowFastest(F32 a, F32Vec3 b) { }
+  M public static F32Vec3 PowFastest(F32Vec3 a, F32Vec3 b) { }
+  M public static F32Vec3 Rcp(F32Vec3 a) { }
+  M public static F32Vec3 RcpFast(F32Vec3 a) { }
+  M public static F32Vec3 RcpFastest(F32Vec3 a) { }
+  M public static F32Vec3 RSqrt(F32Vec3 a) { }
+  M public static F32Vec3 RSqrtFast(F32Vec3 a) { }
+  M public static F32Vec3 RSqrtFastest(F32Vec3 a) { }
+  M public void set_X(F32 value) { }
+  M public void set_Y(F32 value) { }
+  M public void set_Z(F32 value) { }
+  M public static F32Vec3 Sin(F32Vec3 a) { }
+  M public static F32Vec3 SinFast(F32Vec3 a) { }
+  M public static F32Vec3 SinFastest(F32Vec3 a) { }
+  M public static F32Vec3 Sqrt(F32Vec3 a) { }
+  M public static F32Vec3 SqrtFast(F32Vec3 a) { }
+  M public static F32Vec3 SqrtFastest(F32Vec3 a) { }
+  M public static F32Vec3 SqrtPrecise(F32Vec3 a) { }
+  M public virtual string ToString() { }
+
+===== F32Vec4 (struct) RGame.FMath/FixMath/F32Vec4.cs =====
+  F int RawX; //Field offset: 0x0
+  F int RawY; //Field offset: 0x4
+  F int RawZ; //Field offset: 0x8
+  F int RawW; //Field offset: 0xC
+  M private F32Vec4(int x, int y, int z, int w) { }
+  M public F32Vec4(F32 x, F32 y, F32 z, F32 w) { }
+  M public static F32Vec4 Clamp(F32Vec4 a, F32 min, F32 max) { }
+  M public static F32Vec4 Clamp(F32Vec4 a, F32Vec4 min, F32Vec4 max) { }
+  M public static F32Vec4 Cos(F32Vec4 a) { }
+  M public static F32Vec4 CosFast(F32Vec4 a) { }
+  M public static F32Vec4 CosFastest(F32Vec4 a) { }
+  M public static F32 Distance(F32Vec4 a, F32Vec4 b) { }
+  M public static F32 DistanceFast(F32Vec4 a, F32Vec4 b) { }
+  M public static F32 DistanceFastest(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 Div(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 Div(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 DivFast(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 DivFast(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 DivFastest(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 DivFastest(F32Vec4 a, F32 b) { }
+  M public static F32 Dot(F32Vec4 a, F32Vec4 b) { }
+  M public override bool Equals(F32Vec4 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F32Vec4 Exp(F32Vec4 a) { }
+  M public static F32Vec4 Exp2(F32Vec4 a) { }
+  M public static F32Vec4 Exp2Fast(F32Vec4 a) { }
+  M public static F32Vec4 Exp2Fastest(F32Vec4 a) { }
+  M public static F32Vec4 ExpFast(F32Vec4 a) { }
+  M public static F32Vec4 ExpFastest(F32Vec4 a) { }
+  M public static F32Vec4 FromDouble(double x, double y, double z, double w) { }
+  M public static F32Vec4 FromFloat(float x, float y, float z, float w) { }
+  M public static F32Vec4 FromInt(int x, int y, int z, int w) { }
+  M public static F32Vec4 get_AxisW() { }
+  M public static F32Vec4 get_AxisX() { }
+  M public static F32Vec4 get_AxisY() { }
+  M public static F32Vec4 get_AxisZ() { }
+  M public static F32Vec4 get_One() { }
+  M public F32 get_W() { }
+  M public F32 get_X() { }
+  M public F32 get_Y() { }
+  M public F32 get_Z() { }
+  M public static F32Vec4 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F32 Length(F32Vec4 a) { }
+  M public static F32 LengthFast(F32Vec4 a) { }
+  M public static F32 LengthFastest(F32Vec4 a) { }
+  M public static F32 LengthSqr(F32Vec4 a) { }
+  M public static F32Vec4 Lerp(F32Vec4 a, F32Vec4 b, F32 t) { }
+  M public static F32Vec4 Log(F32Vec4 a) { }
+  M public static F32Vec4 Log2(F32Vec4 a) { }
+  M public static F32Vec4 Log2Fast(F32Vec4 a) { }
+  M public static F32Vec4 Log2Fastest(F32Vec4 a) { }
+  M public static F32Vec4 LogFast(F32Vec4 a) { }
+  M public static F32Vec4 LogFastest(F32Vec4 a) { }
+  M public static F32Vec4 Max(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 Min(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 Normalize(F32Vec4 a) { }
+  M public static F32Vec4 NormalizeFast(F32Vec4 a) { }
+  M public static F32Vec4 NormalizeFastest(F32Vec4 a) { }
+  M public static F32Vec4 op_Addition(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Addition(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Addition(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 op_Division(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 op_Division(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Division(F32 a, F32Vec4 b) { }
+  M public static bool op_Equality(F32Vec4 a, F32Vec4 b) { }
+  M public static bool op_Inequality(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Modulus(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Modulus(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 op_Modulus(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Multiply(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Multiply(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Multiply(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 op_Subtraction(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 op_Subtraction(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 op_Subtraction(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 op_UnaryNegation(F32Vec4 a) { }
+  M public static F32Vec4 Pow(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 Pow(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 Pow(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 PowFast(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 PowFast(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 PowFast(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 PowFastest(F32Vec4 a, F32 b) { }
+  M public static F32Vec4 PowFastest(F32 a, F32Vec4 b) { }
+  M public static F32Vec4 PowFastest(F32Vec4 a, F32Vec4 b) { }
+  M public static F32Vec4 Rcp(F32Vec4 a) { }
+  M public static F32Vec4 RcpFast(F32Vec4 a) { }
+  M public static F32Vec4 RcpFastest(F32Vec4 a) { }
+  M public static F32Vec4 RSqrt(F32Vec4 a) { }
+  M public static F32Vec4 RSqrtFast(F32Vec4 a) { }
+  M public static F32Vec4 RSqrtFastest(F32Vec4 a) { }
+  M public void set_W(F32 value) { }
+  M public void set_X(F32 value) { }
+  M public void set_Y(F32 value) { }
+  M public void set_Z(F32 value) { }
+  M public static F32Vec4 Sin(F32Vec4 a) { }
+  M public static F32Vec4 SinFast(F32Vec4 a) { }
+  M public static F32Vec4 SinFastest(F32Vec4 a) { }
+  M public static F32Vec4 Sqrt(F32Vec4 a) { }
+  M public static F32Vec4 SqrtFast(F32Vec4 a) { }
+  M public static F32Vec4 SqrtFastest(F32Vec4 a) { }
+  M public static F32Vec4 SqrtPrecise(F32Vec4 a) { }
+  M public virtual string ToString() { }
+
+===== F64 (struct) RGame.FMath/FixMath/F64.cs =====
+  F long Raw; //Field offset: 0x0
+  M public F64(int v) { }
+  M public F64(F32 v) { }
+  M public F64(float v) { }
+  M public F64(double v) { }
+  M public static F64 Abs(F64 a) { }
+  M public static F64 Acos(F64 a) { }
+  M public static F64 AcosFast(F64 a) { }
+  M public static F64 AcosFastest(F64 a) { }
+  M public static F64 Asin(F64 a) { }
+  M public static F64 AsinFast(F64 a) { }
+  M public static F64 AsinFastest(F64 a) { }
+  M public static F64 Atan(F64 a) { }
+  M public static F64 Atan2(F64 y, F64 x) { }
+  M public static F64 Atan2Fast(F64 y, F64 x) { }
+  M public static F64 Atan2Fastest(F64 y, F64 x) { }
+  M public static F64 AtanFast(F64 a) { }
+  M public static F64 AtanFastest(F64 a) { }
+  M public static F64 Ceil(F64 a) { }
+  M public static int CeilToInt(F64 a) { }
+  M public static F64 Clamp(F64 a, F64 min, F64 max) { }
+  M public override int CompareTo(F64 other) { }
+  M public static F64 Cos(F64 a) { }
+  M public static F64 CosFast(F64 a) { }
+  M public static F64 CosFastest(F64 a) { }
+  M public static F64 DegToRad(F64 a) { }
+  M public static F64 Div(F64 a, F64 b) { }
+  M public static F64 Div2(F64 a) { }
+  M public static F64 DivFast(F64 a, F64 b) { }
+  M public static F64 DivFastest(F64 a, F64 b) { }
+  M public override bool Equals(F64 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F64 Exp(F64 a) { }
+  M public static F64 Exp2(F64 a) { }
+  M public static F64 Exp2Fast(F64 a) { }
+  M public static F64 Exp2Fastest(F64 a) { }
+  M public static F64 ExpFast(F64 a) { }
+  M public static F64 ExpFastest(F64 a) { }
+  M public static F64 Fract(F64 a) { }
+  M public static F64 FromDouble(double v) { }
+  M public static F64 FromF32(F32 v) { }
+  M public static F64 FromFloat(float v) { }
+  M public static F64 FromInt(int v) { }
+  M public static F64 FromRaw(long raw) { }
+  M public double get_Double() { }
+  M public static F64 get_E() { }
+  M public F32 get_F32() { }
+  M public float get_Float() { }
+  M public static F64 get_Half() { }
+  M public static F64 get_MaxValue() { }
+  M public static F64 get_MinValue() { }
+  M public static F64 get_Neg1() { }
+  M public static F64 get_One() { }
+  M public static F64 get_Pi() { }
+  M public static F64 get_Pi2() { }
+  M public static F64 get_PiHalf() { }
+  M public static F64 get_Two() { }
+  M public static F64 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F64 Lerp(F64 a, F64 b, F64 t) { }
+  M public static F64 Log(F64 a) { }
+  M public static F64 Log2(F64 a) { }
+  M public static F64 Log2Fast(F64 a) { }
+  M public static F64 Log2Fastest(F64 a) { }
+  M public static F64 LogFast(F64 a) { }
+  M public static F64 LogFastest(F64 a) { }
+  M public static F64 Max(F64 a, F64 b) { }
+  M public static F64 Min(F64 a, F64 b) { }
+  M public static F64 Nabs(F64 a) { }
+  M public static F64 op_Addition(int v1, F64 v2) { }
+  M public static F64 op_Addition(F64 v1, F64 v2) { }
+  M public static F64 op_Addition(F64 v1, int v2) { }
+  M public static F64 op_Decrement(F64 v1) { }
+  M public static F64 op_Division(F64 v1, int v2) { }
+  M public static F64 op_Division(F64 v1, F64 v2) { }
+  M public static F64 op_Division(int v1, F64 v2) { }
+  M public static bool op_Equality(F64 v1, F64 v2) { }
+  M public static bool op_Equality(int v1, F64 v2) { }
+  M public static bool op_Equality(F64 v1, int v2) { }
+  M public static bool op_Equality(F64 a, F32 b) { }
+  M public static bool op_Equality(F32 a, F64 b) { }
+  M public static bool op_GreaterThan(F64 v1, int v2) { }
+  M public static bool op_GreaterThan(int v1, F64 v2) { }
+  M public static bool op_GreaterThan(F64 v1, F64 v2) { }
+  M public static bool op_GreaterThan(F64 a, F32 b) { }
+  M public static bool op_GreaterThan(F32 a, F64 b) { }
+  M public static bool op_GreaterThanOrEqual(F64 v1, F64 v2) { }
+  M public static bool op_GreaterThanOrEqual(F32 a, F64 b) { }
+  M public static bool op_GreaterThanOrEqual(int v1, F64 v2) { }
+  M public static bool op_GreaterThanOrEqual(F64 v1, int v2) { }
+  M public static bool op_GreaterThanOrEqual(F64 a, F32 b) { }
+  M public static F64 op_Increment(F64 v1) { }
+  M public static bool op_Inequality(F32 a, F64 b) { }
+  M public static bool op_Inequality(F64 a, F32 b) { }
+  M public static bool op_Inequality(F64 v1, int v2) { }
+  M public static bool op_Inequality(F64 v1, F64 v2) { }
+  M public static bool op_Inequality(int v1, F64 v2) { }
+  M public static bool op_LessThan(F64 v1, int v2) { }
+  M public static bool op_LessThan(F32 a, F64 b) { }
+  M public static bool op_LessThan(F64 a, F32 b) { }
+  M public static bool op_LessThan(int v1, F64 v2) { }
+  M public static bool op_LessThan(F64 v1, F64 v2) { }
+  M public static bool op_LessThanOrEqual(int v1, F64 v2) { }
+  M public static bool op_LessThanOrEqual(F64 v1, int v2) { }
+  M public static bool op_LessThanOrEqual(F64 a, F32 b) { }
+  M public static bool op_LessThanOrEqual(F32 a, F64 b) { }
+  M public static bool op_LessThanOrEqual(F64 v1, F64 v2) { }
+  M public static F64 op_Modulus(F64 v1, F64 v2) { }
+  M public static F64 op_Modulus(F64 v1, int v2) { }
+  M public static F64 op_Modulus(int v1, F64 v2) { }
+  M public static F64 op_Multiply(F64 v1, F64 v2) { }
+  M public static F64 op_Multiply(int v1, F64 v2) { }
+  M public static F64 op_Multiply(F64 v1, int v2) { }
+  M public static F64 op_Subtraction(F64 v1, F64 v2) { }
+  M public static F64 op_Subtraction(int v1, F64 v2) { }
+  M public static F64 op_Subtraction(F64 v1, int v2) { }
+  M public static F64 op_UnaryNegation(F64 v1) { }
+  M public static F64 Pow(F64 a, F64 b) { }
+  M public static F64 PowFast(F64 a, F64 b) { }
+  M public static F64 PowFastest(F64 a, F64 b) { }
+  M public static F64 RadToDeg(F64 a) { }
+  M public static F64 Ratio(int a, int b) { }
+  M public static F64 Ratio10(int a) { }
+  M public static F64 Ratio100(int a) { }
+  M public static F64 Ratio1000(int a) { }
+  M public static F64 Rcp(F64 a) { }
+  M public static F64 RcpFast(F64 a) { }
+  M public static F64 RcpFastest(F64 a) { }
+  M public static F64 Round(F64 a) { }
+  M public static int RoundToInt(F64 a) { }
+  M public static F64 RSqrt(F64 a) { }
+  M public static F64 RSqrtFast(F64 a) { }
+  M public static F64 RSqrtFastest(F64 a) { }
+  M public static int Sign(F64 a) { }
+  M public static F64 Sin(F64 a) { }
+  M public static F64 SinFast(F64 a) { }
+  M public static F64 SinFastest(F64 a) { }
+  M public static F64 Sqrt(F64 a) { }
+  M public static F64 SqrtFast(F64 a) { }
+  M public static F64 SqrtFastest(F64 a) { }
+  M public static F64 SqrtPrecise(F64 a) { }
+  M public static F64 Tan(F64 a) { }
+  M public static F64 TanFast(F64 a) { }
+  M public static F64 TanFastest(F64 a) { }
+  M public void test() { }
+  M public void test2(ref int a, out int b) { }
+  M public virtual string ToString() { }
+  M public static F64 Truncate(F64 a) { }
+  M public static int TruncateToInt(F64 a) { }
+
+===== F64Quat (struct) RGame.FMath/FixMath/F64Quat.cs =====
+  F long RawX; //Field offset: 0x0
+  F long RawY; //Field offset: 0x8
+  F long RawZ; //Field offset: 0x10
+  F long RawW; //Field offset: 0x18
+  M public F64Quat(F64 x, F64 y, F64 z, F64 w) { }
+  M public F64Quat(F64Vec3 v, F64 w) { }
+  M private F64Quat(long x, long y, long z, long w) { }
+  M public static F64Quat Concatenate(F64Quat value1, F64Quat value2) { }
+  M public static F64Quat Conjugate(F64Quat a) { }
+  M public virtual bool Equals(object obj) { }
+  M public override bool Equals(F64Quat other) { }
+  M public static F64Quat FromAxisAngle(F64Vec3 axis, F64 angle) { }
+  M public static F64Quat FromTwoVectors(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Quat FromYawPitchRoll(F64 yaw_y, F64 pitch_x, F64 roll_z) { }
+  M public static F64Quat get_Identity() { }
+  M public F64 get_W() { }
+  M public F64 get_X() { }
+  M public F64 get_Y() { }
+  M public F64 get_Z() { }
+  M public virtual int GetHashCode() { }
+  M public static F64Quat Inverse(F64Quat a) { }
+  M public static F64Quat InverseUnit(F64Quat a) { }
+  M public static F64 Length(F64Quat a) { }
+  M public static F64 LengthFast(F64Quat a) { }
+  M public static F64 LengthFastest(F64Quat a) { }
+  M public static F64 LengthSqr(F64Quat a) { }
+  M public static F64Quat Lerp(F64Quat q1, F64Quat q2, F64 t) { }
+  M public static F64Quat LookAtRotation(F64Vec3 from, F64Vec3 to, F64Vec3 up) { }
+  M public static F64Quat LookRotation(F64Vec3 dir, F64Vec3 up) { }
+  M public static F64Quat Multiply(F64Quat value1, F64Quat value2) { }
+  M public static F64Quat Negate(F64Quat a) { }
+  M public static F64Quat Normalize(F64Quat a) { }
+  M public static F64Quat NormalizeFast(F64Quat a) { }
+  M public static F64Quat NormalizeFastest(F64Quat a) { }
+  M public static bool op_Equality(F64Quat a, F64Quat b) { }
+  M public static bool op_Inequality(F64Quat a, F64Quat b) { }
+  M public static F64Quat op_Multiply(F64Quat a, F64Quat b) { }
+  M public static F64Vec3 RotateVector(F64Quat rot, F64Vec3 v) { }
+  M public void set_W(F64 value) { }
+  M public void set_X(F64 value) { }
+  M public void set_Y(F64 value) { }
+  M public void set_Z(F64 value) { }
+  M public static F64Quat Slerp(F64Quat q1, F64Quat q2, F64 t) { }
+  M public virtual string ToString() { }
+
+===== F64Vec2 (struct) RGame.FMath/FixMath/F64Vec2.cs =====
+  F long RawX; //Field offset: 0x0
+  F long RawY; //Field offset: 0x8
+  M public F64Vec2(F64 x, F64 y) { }
+  M private F64Vec2(long x, long y) { }
+  M public static F64Vec2 Clamp(F64Vec2 a, F64 min, F64 max) { }
+  M public static F64Vec2 Clamp(F64Vec2 a, F64Vec2 min, F64Vec2 max) { }
+  M public static F64Vec2 Cos(F64Vec2 a) { }
+  M public static F64Vec2 CosFast(F64Vec2 a) { }
+  M public static F64Vec2 CosFastest(F64Vec2 a) { }
+  M public static F64 Distance(F64Vec2 a, F64Vec2 b) { }
+  M public static F64 DistanceFast(F64Vec2 a, F64Vec2 b) { }
+  M public static F64 DistanceFastest(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 Div(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 Div(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 DivFast(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 DivFast(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 DivFastest(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 DivFastest(F64Vec2 a, F64 b) { }
+  M public static F64 Dot(F64Vec2 a, F64Vec2 b) { }
+  M public override bool Equals(F64Vec2 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F64Vec2 Exp(F64Vec2 a) { }
+  M public static F64Vec2 Exp2(F64Vec2 a) { }
+  M public static F64Vec2 Exp2Fast(F64Vec2 a) { }
+  M public static F64Vec2 Exp2Fastest(F64Vec2 a) { }
+  M public static F64Vec2 ExpFast(F64Vec2 a) { }
+  M public static F64Vec2 ExpFastest(F64Vec2 a) { }
+  M public static F64Vec2 FromDouble(double x, double y) { }
+  M public static F64Vec2 FromFloat(float x, float y) { }
+  M public static F64Vec2 FromInt(int x, int y) { }
+  M public static F64Vec2 get_AxisX() { }
+  M public static F64Vec2 get_AxisY() { }
+  M public static F64Vec2 get_Down() { }
+  M public static F64Vec2 get_Left() { }
+  M public static F64Vec2 get_One() { }
+  M public static F64Vec2 get_Right() { }
+  M public static F64Vec2 get_Up() { }
+  M public F64 get_X() { }
+  M public F64 get_Y() { }
+  M public static F64Vec2 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F64 Length(F64Vec2 a) { }
+  M public static F64 LengthFast(F64Vec2 a) { }
+  M public static F64 LengthFastest(F64Vec2 a) { }
+  M public static F64 LengthSqr(F64Vec2 a) { }
+  M public static F64Vec2 Lerp(F64Vec2 a, F64Vec2 b, F64 t) { }
+  M public static F64Vec2 Log(F64Vec2 a) { }
+  M public static F64Vec2 Log2(F64Vec2 a) { }
+  M public static F64Vec2 Log2Fast(F64Vec2 a) { }
+  M public static F64Vec2 Log2Fastest(F64Vec2 a) { }
+  M public static F64Vec2 LogFast(F64Vec2 a) { }
+  M public static F64Vec2 LogFastest(F64Vec2 a) { }
+  M public static F64Vec2 Max(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 Min(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 Normalize(F64Vec2 a) { }
+  M public static F64Vec2 NormalizeFast(F64Vec2 a) { }
+  M public static F64Vec2 NormalizeFastest(F64Vec2 a) { }
+  M public static F64Vec2 op_Addition(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 op_Addition(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Addition(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Division(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Division(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 op_Division(F64 a, F64Vec2 b) { }
+  M public static bool op_Equality(F64Vec2 a, F64Vec2 b) { }
+  M public static bool op_Inequality(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Modulus(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Modulus(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 op_Modulus(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Multiply(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Multiply(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Multiply(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 op_Subtraction(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Subtraction(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 op_Subtraction(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 op_UnaryNegation(F64Vec2 a) { }
+  M public static F64Vec2 Pow(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 Pow(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 Pow(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 PowFast(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 PowFast(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 PowFast(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 PowFastest(F64 a, F64Vec2 b) { }
+  M public static F64Vec2 PowFastest(F64Vec2 a, F64Vec2 b) { }
+  M public static F64Vec2 PowFastest(F64Vec2 a, F64 b) { }
+  M public static F64Vec2 Rcp(F64Vec2 a) { }
+  M public static F64Vec2 RcpFast(F64Vec2 a) { }
+  M public static F64Vec2 RcpFastest(F64Vec2 a) { }
+  M public static F64Vec2 RSqrt(F64Vec2 a) { }
+  M public static F64Vec2 RSqrtFast(F64Vec2 a) { }
+  M public static F64Vec2 RSqrtFastest(F64Vec2 a) { }
+  M public void set_X(F64 value) { }
+  M public void set_Y(F64 value) { }
+  M public static F64Vec2 Sin(F64Vec2 a) { }
+  M public static F64Vec2 SinFast(F64Vec2 a) { }
+  M public static F64Vec2 SinFastest(F64Vec2 a) { }
+  M public static F64Vec2 Sqrt(F64Vec2 a) { }
+  M public static F64Vec2 SqrtFast(F64Vec2 a) { }
+  M public static F64Vec2 SqrtFastest(F64Vec2 a) { }
+  M public static F64Vec2 SqrtPrecise(F64Vec2 a) { }
+  M public virtual string ToString() { }
+
+===== F64Vec3 (struct) RGame.FMath/FixMath/F64Vec3.cs =====
+  F long RawX; //Field offset: 0x0
+  F long RawY; //Field offset: 0x8
+  F long RawZ; //Field offset: 0x10
+  M private F64Vec3(long x, long y, long z) { }
+  M public F64Vec3(F32Vec3 src) { }
+  M public F64Vec3(F64 x, F64 y, F64 z) { }
+  M public static F64Vec3 Clamp(F64Vec3 a, F64 min, F64 max) { }
+  M public static F64Vec3 Clamp(F64Vec3 a, F64Vec3 min, F64Vec3 max) { }
+  M public static F64Vec3 Cos(F64Vec3 a) { }
+  M public static F64Vec3 CosFast(F64Vec3 a) { }
+  M public static F64Vec3 CosFastest(F64Vec3 a) { }
+  M public static F64Vec3 Cross(F64Vec3 a, F64Vec3 b) { }
+  M public static F64 Distance(F64Vec3 a, F64Vec3 b) { }
+  M public static F64 DistanceFast(F64Vec3 a, F64Vec3 b) { }
+  M public static F64 DistanceFastest(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 Div(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 Div(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 DivFast(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 DivFast(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 DivFastest(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 DivFastest(F64Vec3 a, F64 b) { }
+  M public static F64 Dot(F64Vec3 a, F64Vec3 b) { }
+  M public override bool Equals(F64Vec3 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F64Vec3 Exp(F64Vec3 a) { }
+  M public static F64Vec3 Exp2(F64Vec3 a) { }
+  M public static F64Vec3 Exp2Fast(F64Vec3 a) { }
+  M public static F64Vec3 Exp2Fastest(F64Vec3 a) { }
+  M public static F64Vec3 ExpFast(F64Vec3 a) { }
+  M public static F64Vec3 ExpFastest(F64Vec3 a) { }
+  M public static F64Vec3 FromDouble(double x, double y, double z) { }
+  M public static F64Vec3 FromFloat(float x, float y, float z) { }
+  M public static F64Vec3 FromInt(int x, int y, int z) { }
+  M public static F64Vec3 get_AxisX() { }
+  M public static F64Vec3 get_AxisY() { }
+  M public static F64Vec3 get_AxisZ() { }
+  M public static F64Vec3 get_Back() { }
+  M public static F64Vec3 get_Down() { }
+  M public static F64Vec3 get_Forward() { }
+  M public static F64Vec3 get_Left() { }
+  M public static F64Vec3 get_One() { }
+  M public static F64Vec3 get_Right() { }
+  M public static F64Vec3 get_Up() { }
+  M public F64 get_X() { }
+  M public F64 get_Y() { }
+  M public F64 get_Z() { }
+  M public static F64Vec3 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F64 Length(F64Vec3 a) { }
+  M public static F64 LengthFast(F64Vec3 a) { }
+  M public static F64 LengthFastest(F64Vec3 a) { }
+  M public static F64 LengthSqr(F64Vec3 a) { }
+  M public static F64Vec3 Lerp(F64Vec3 a, F64Vec3 b, F64 t) { }
+  M public static F64Vec3 Log(F64Vec3 a) { }
+  M public static F64Vec3 Log2(F64Vec3 a) { }
+  M public static F64Vec3 Log2Fast(F64Vec3 a) { }
+  M public static F64Vec3 Log2Fastest(F64Vec3 a) { }
+  M public static F64Vec3 LogFast(F64Vec3 a) { }
+  M public static F64Vec3 LogFastest(F64Vec3 a) { }
+  M public static F64Vec3 Max(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 Min(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 Normalize(F64Vec3 a) { }
+  M public static F64Vec3 NormalizeFast(F64Vec3 a) { }
+  M public static F64Vec3 NormalizeFastest(F64Vec3 a) { }
+  M public static F64Vec3 op_Addition(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 op_Addition(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Addition(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Division(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Division(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 op_Division(F64 a, F64Vec3 b) { }
+  M public static bool op_Equality(F64Vec3 a, F64Vec3 b) { }
+  M public static bool op_Inequality(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Modulus(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Modulus(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 op_Modulus(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Multiply(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Multiply(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Multiply(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 op_Subtraction(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Subtraction(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 op_Subtraction(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 op_UnaryNegation(F64Vec3 a) { }
+  M public static F64Vec3 Pow(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 Pow(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 Pow(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 PowFast(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 PowFast(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 PowFast(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 PowFastest(F64Vec3 a, F64 b) { }
+  M public static F64Vec3 PowFastest(F64 a, F64Vec3 b) { }
+  M public static F64Vec3 PowFastest(F64Vec3 a, F64Vec3 b) { }
+  M public static F64Vec3 Rcp(F64Vec3 a) { }
+  M public static F64Vec3 RcpFast(F64Vec3 a) { }
+  M public static F64Vec3 RcpFastest(F64Vec3 a) { }
+  M public static F64Vec3 RSqrt(F64Vec3 a) { }
+  M public static F64Vec3 RSqrtFast(F64Vec3 a) { }
+  M public static F64Vec3 RSqrtFastest(F64Vec3 a) { }
+  M public void set_X(F64 value) { }
+  M public void set_Y(F64 value) { }
+  M public void set_Z(F64 value) { }
+  M public static F64Vec3 Sin(F64Vec3 a) { }
+  M public static F64Vec3 SinFast(F64Vec3 a) { }
+  M public static F64Vec3 SinFastest(F64Vec3 a) { }
+  M public static F64Vec3 Sqrt(F64Vec3 a) { }
+  M public static F64Vec3 SqrtFast(F64Vec3 a) { }
+  M public static F64Vec3 SqrtFastest(F64Vec3 a) { }
+  M public static F64Vec3 SqrtPrecise(F64Vec3 a) { }
+  M public virtual string ToString() { }
+
+===== F64Vec4 (struct) RGame.FMath/FixMath/F64Vec4.cs =====
+  F long RawX; //Field offset: 0x0
+  F long RawY; //Field offset: 0x8
+  F long RawZ; //Field offset: 0x10
+  F long RawW; //Field offset: 0x18
+  M private F64Vec4(long x, long y, long z, long w) { }
+  M public F64Vec4(F64 x, F64 y, F64 z, F64 w) { }
+  M public static F64Vec4 Clamp(F64Vec4 a, F64 min, F64 max) { }
+  M public static F64Vec4 Clamp(F64Vec4 a, F64Vec4 min, F64Vec4 max) { }
+  M public static F64Vec4 Cos(F64Vec4 a) { }
+  M public static F64Vec4 CosFast(F64Vec4 a) { }
+  M public static F64Vec4 CosFastest(F64Vec4 a) { }
+  M public static F64 Distance(F64Vec4 a, F64Vec4 b) { }
+  M public static F64 DistanceFast(F64Vec4 a, F64Vec4 b) { }
+  M public static F64 DistanceFastest(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 Div(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 Div(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 DivFast(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 DivFast(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 DivFastest(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 DivFastest(F64Vec4 a, F64 b) { }
+  M public static F64 Dot(F64Vec4 a, F64Vec4 b) { }
+  M public override bool Equals(F64Vec4 other) { }
+  M public virtual bool Equals(object obj) { }
+  M public static F64Vec4 Exp(F64Vec4 a) { }
+  M public static F64Vec4 Exp2(F64Vec4 a) { }
+  M public static F64Vec4 Exp2Fast(F64Vec4 a) { }
+  M public static F64Vec4 Exp2Fastest(F64Vec4 a) { }
+  M public static F64Vec4 ExpFast(F64Vec4 a) { }
+  M public static F64Vec4 ExpFastest(F64Vec4 a) { }
+  M public static F64Vec4 FromDouble(double x, double y, double z, double w) { }
+  M public static F64Vec4 FromFloat(float x, float y, float z, float w) { }
+  M public static F64Vec4 FromInt(int x, int y, int z, int w) { }
+  M public static F64Vec4 get_AxisW() { }
+  M public static F64Vec4 get_AxisX() { }
+  M public static F64Vec4 get_AxisY() { }
+  M public static F64Vec4 get_AxisZ() { }
+  M public static F64Vec4 get_One() { }
+  M public F64 get_W() { }
+  M public F64 get_X() { }
+  M public F64 get_Y() { }
+  M public F64 get_Z() { }
+  M public static F64Vec4 get_Zero() { }
+  M public virtual int GetHashCode() { }
+  M public static F64 Length(F64Vec4 a) { }
+  M public static F64 LengthFast(F64Vec4 a) { }
+  M public static F64 LengthFastest(F64Vec4 a) { }
+  M public static F64 LengthSqr(F64Vec4 a) { }
+  M public static F64Vec4 Lerp(F64Vec4 a, F64Vec4 b, F64 t) { }
+  M public static F64Vec4 Log(F64Vec4 a) { }
+  M public static F64Vec4 Log2(F64Vec4 a) { }
+  M public static F64Vec4 Log2Fast(F64Vec4 a) { }
+  M public static F64Vec4 Log2Fastest(F64Vec4 a) { }
+  M public static F64Vec4 LogFast(F64Vec4 a) { }
+  M public static F64Vec4 LogFastest(F64Vec4 a) { }
+  M public static F64Vec4 Max(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 Min(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 Normalize(F64Vec4 a) { }
+  M public static F64Vec4 NormalizeFast(F64Vec4 a) { }
+  M public static F64Vec4 NormalizeFastest(F64Vec4 a) { }
+  M public static F64Vec4 op_Addition(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Addition(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Addition(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 op_Division(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 op_Division(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Division(F64 a, F64Vec4 b) { }
+  M public static bool op_Equality(F64Vec4 a, F64Vec4 b) { }
+  M public static bool op_Inequality(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Modulus(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Modulus(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 op_Modulus(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Multiply(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Multiply(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Multiply(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 op_Subtraction(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 op_Subtraction(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 op_Subtraction(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 op_UnaryNegation(F64Vec4 a) { }
+  M public static F64Vec4 Pow(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 Pow(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 Pow(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 PowFast(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 PowFast(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 PowFast(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 PowFastest(F64Vec4 a, F64 b) { }
+  M public static F64Vec4 PowFastest(F64 a, F64Vec4 b) { }
+  M public static F64Vec4 PowFastest(F64Vec4 a, F64Vec4 b) { }
+  M public static F64Vec4 Rcp(F64Vec4 a) { }
+  M public static F64Vec4 RcpFast(F64Vec4 a) { }
+  M public static F64Vec4 RcpFastest(F64Vec4 a) { }
+  M public static F64Vec4 RSqrt(F64Vec4 a) { }
+  M public static F64Vec4 RSqrtFast(F64Vec4 a) { }
+  M public static F64Vec4 RSqrtFastest(F64Vec4 a) { }
+  M public void set_W(F64 value) { }
+  M public void set_X(F64 value) { }
+  M public void set_Y(F64 value) { }
+  M public void set_Z(F64 value) { }
+  M public static F64Vec4 Sin(F64Vec4 a) { }
+  M public static F64Vec4 SinFast(F64Vec4 a) { }
+  M public static F64Vec4 SinFastest(F64Vec4 a) { }
+  M public static F64Vec4 Sqrt(F64Vec4 a) { }
+  M public static F64Vec4 SqrtFast(F64Vec4 a) { }
+  M public static F64Vec4 SqrtFastest(F64Vec4 a) { }
+  M public static F64Vec4 SqrtPrecise(F64Vec4 a) { }
+  M public virtual string ToString() { }
+
+===== Fixed32 (class) RGame.FMath/FixPointCS/Fixed32.cs =====
+  M public static int Abs(int x) { }
+  M public static int Acos(int x) { }
+  M public static int AcosFast(int x) { }
+  M public static int AcosFastest(int x) { }
+  M public static int Acot(int x) { }
+  M public static int AcotFast(int x) { }
+  M public static int AcotFastest(int x) { }
+  M public static int Add(int a, int b) { }
+  M public static int Asin(int x) { }
+  M public static int AsinFast(int x) { }
+  M public static int AsinFastest(int x) { }
+  M public static int Atan(int x) { }
+  M public static int Atan2(int y, int x) { }
+  M private static int Atan2Div(int y, int x) { }
+  M private static int Atan2DivFast(int y, int x) { }
+  M private static int Atan2DivFastest(int y, int x) { }
+  M public static int Atan2Fast(int y, int x) { }
+  M public static int Atan2Fastest(int y, int x) { }
+  M public static int AtanFast(int x) { }
+  M public static int AtanFastest(int x) { }
+  M public static int Ceil(int x) { }
+  M public static int CeilToInt(int v) { }
+  M public static int Clamp(int a, int min, int max) { }
+  M public static int Cos(int x) { }
+  M public static int CosFast(int x) { }
+  M public static int CosFastest(int x) { }
+  M public static int Cot(int x) { }
+  M public static int CotFast(int x) { }
+  M public static int CotFastest(int x) { }
+  M public static int Div(int a, int b) { }
+  M public static int DivFast(int a, int b) { }
+  M public static int DivFastest(int a, int b) { }
+  M public static int DivPrecise(int a, int b) { }
+  M public static int Exp(int x) { }
+  M public static int Exp2(int x) { }
+  M public static int Exp2Fast(int x) { }
+  M public static int Exp2Fastest(int x) { }
+  M public static int ExpFast(int x) { }
+  M public static int ExpFastest(int x) { }
+  M public static int Fract(int x) { }
+  M public static int FromDouble(double v) { }
+  M public static int FromFloat(float v) { }
+  M public static int FromInt(int v) { }
+  M public static int FromUInt(uint v) { }
+  M public static int Lerp(int a, int b, int t) { }
+  M public static int Log(int x) { }
+  M public static int Log2(int x) { }
+  M public static int Log2Fast(int x) { }
+  M public static int Log2Fastest(int x) { }
+  M public static int LogFast(int x) { }
+  M public static int LogFastest(int x) { }
+  M public static int Max(int a, int b) { }
+  M public static int Min(int a, int b) { }
+  M public static int Mod(int a, int b) { }
+  M public static int Mul(int a, int b) { }
+  M public static int Nabs(int x) { }
+  M private static int Nlz(uint x) { }
+  M public static int Pow(int x, int exponent) { }
+  M public static int PowFast(int x, int exponent) { }
+  M public static int PowFastest(int x, int exponent) { }
+  M public static int Rcp(int x) { }
+  M public static int RcpFast(int x) { }
+  M public static int RcpFastest(int x) { }
+  M public static int Round(int x) { }
+  M public static int RoundToInt(int v) { }
+  M public static int RSqrt(int x) { }
+  M public static int RSqrtFast(int x) { }
+  M public static int RSqrtFastest(int x) { }
+  M public static int Sign(int x) { }
+  M public static int Sin(int x) { }
+  M public static int SinFast(int x) { }
+  M public static int SinFastest(int x) { }
+  M public static int Sqrt(int x) { }
+  M public static int SqrtFast(int x) { }
+  M public static int SqrtFastest(int x) { }
+  M public static int SqrtPrecise(int a) { }
+  M public static int Sub(int a, int b) { }
+  M public static int Tan(int x) { }
+  M public static int TanFast(int x) { }
+  M public static int TanFastest(int x) { }
+  M public static double ToDouble(int v) { }
+  M public static float ToFloat(int v) { }
+  M public static string ToString(int v) { }
+  M public static int Truncate(int x) { }
+  M public static int TruncateToInt(int v) { }
+  M private static int UnitSin(int z) { }
+  M private static int UnitSinFast(int z) { }
+  M private static int UnitSinFastest(int z) { }
+
+===== Fixed64 (class) RGame.FMath/FixPointCS/Fixed64.cs =====
+  M public static long Abs(long x) { }
+  M public static long Acos(long x) { }
+  M public static long AcosFast(long x) { }
+  M public static long AcosFastest(long x) { }
+  M public static long Acot(long x) { }
+  M public static long AcotFast(long x) { }
+  M public static long AcotFastest(long x) { }
+  M public static long Add(long a, long b) { }
+  M public static long Asin(long x) { }
+  M public static long AsinFast(long x) { }
+  M public static long AsinFastest(long x) { }
+  M public static long Atan(long x) { }
+  M public static long Atan2(long y, long x) { }
+  M private static int Atan2Div(long y, long x) { }
+  M private static int Atan2DivFast(long y, long x) { }
+  M private static int Atan2DivFastest(long y, long x) { }
+  M public static long Atan2Fast(long y, long x) { }
+  M public static long Atan2Fastest(long y, long x) { }
+  M public static long AtanFast(long x) { }
+  M public static long AtanFastest(long x) { }
+  M public static long Ceil(long x) { }
+  M public static int CeilToInt(long v) { }
+  M public static long Clamp(long a, long min, long max) { }
+  M public static long Cos(long x) { }
+  M public static long CosFast(long x) { }
+  M public static long CosFastest(long x) { }
+  M public static long Cot(long x) { }
+  M public static long CotFast(long x) { }
+  M public static long CotFastest(long x) { }
+  M public static long Div(long a, long b) { }
+  M public static long DivFast(long a, long b) { }
+  M public static long DivFastest(long a, long b) { }
+  M public static long DivPrecise(long arg_a, long arg_b) { }
+  M public static long Exp(long x) { }
+  M public static long Exp2(long x) { }
+  M public static long Exp2Fast(long x) { }
+  M public static long Exp2Fastest(long x) { }
+  M public static long ExpFast(long x) { }
+  M public static long ExpFastest(long x) { }
+  M public static long Fract(long x) { }
+  M public static long FromDouble(double v) { }
+  M public static long FromFloat(float v) { }
+  M public static long FromInt(int v) { }
+  M public static long FromUInt(uint v) { }
+  M public static long Lerp(long a, long b, long t) { }
+  M public static long Log(long x) { }
+  M public static long Log2(long x) { }
+  M public static long Log2Fast(long x) { }
+  M public static long Log2Fastest(long x) { }
+  M public static long LogFast(long x) { }
+  M public static long LogFastest(long x) { }
+  M public static long Max(long a, long b) { }
+  M public static long Min(long a, long b) { }
+  M public static long Mod(long a, long b) { }
+  M public static long Mul(long a, long b) { }
+  M private static long MulIntLongLong(int a, long b) { }
+  M private static int MulIntLongLow(int a, long b) { }
+  M public static long Nabs(long x) { }
+  M private static int Nlz(ulong x) { }
+  M public static long Pow(long x, long exponent) { }
+  M public static long PowFast(long x, long exponent) { }
+  M public static long PowFastest(long x, long exponent) { }
+  M public static long Rcp(long x) { }
+  M public static long RcpFast(long x) { }
+  M public static long RcpFastest(long x) { }
+  M public static long Round(long x) { }
+  M public static int RoundToInt(long v) { }
+  M public static long RSqrt(long x) { }
+  M public static long RSqrtFast(long x) { }
+  M public static long RSqrtFastest(long x) { }
+  M public static int Sign(long x) { }
+  M public static long Sin(long x) { }
+  M public static long SinFast(long x) { }
+  M public static long SinFastest(long x) { }
+  M public static long Sqrt(long x) { }
+  M public static long SqrtFast(long x) { }
+  M public static long SqrtFastest(long x) { }
+  M public static long SqrtPrecise(long a) { }
+  M public static long Sub(long a, long b) { }
+  M public static long Tan(long x) { }
+  M public static long TanFast(long x) { }
+  M public static long TanFastest(long x) { }
+  M public static double ToDouble(long v) { }
+  M public static float ToFloat(long v) { }
+  M public static string ToString(long v) { }
+  M public static long Truncate(long x) { }
+  M public static int TruncateToInt(long v) { }
+  M private static int UnitSin(int z) { }
+  M private static int UnitSinFast(int z) { }
+  M private static int UnitSinFastest(int z) { }
+
+===== FixedUtil (class) RGame.FMath/FixPointCS/FixedUtil.cs =====
+  F Action<String, String, Int32> InvalidArgumentHandler32; //Field offset: 0x0
+  F Action<String, String, Int32, Int32> InvalidArgumentHandler32_32; //Field offset: 0x8
+  F Action<String, String, Int64> InvalidArgumentHandler64; //Field offset: 0x10
+  F Action<String, String, Int64, Int64> InvalidArgumentHandler64_64; //Field offset: 0x18
+  F Int32[] RcpPoly3Lut4Table; //Field offset: 0x20
+  F Int32[] RcpPoly4Lut8Table; //Field offset: 0x28
+  F Int32[] SqrtPoly3Lut8Table; //Field offset: 0x30
+  F Int32[] RSqrtPoly3Lut16Table; //Field offset: 0x38
+  F Int32[] LogPoly3Lut4Table; //Field offset: 0x40
+  F Int32[] LogPoly3Lut8Table; //Field offset: 0x48
+  F Int32[] LogPoly5Lut8Table; //Field offset: 0x50
+  F Int32[] Log2Poly4Lut4Table; //Field offset: 0x58
+  F Int32[] Log2Poly5Lut4Table; //Field offset: 0x60
+  F Int32[] Log2Poly3Lut8Table; //Field offset: 0x68
+  F Int32[] Log2Poly3Lut16Table; //Field offset: 0x70
+  F Int32[] Log2Poly4Lut16Table; //Field offset: 0x78
+  F Int32[] AtanPoly5Lut8Table; //Field offset: 0x80
+  F Int32[] AtanPoly3Lut8Table; //Field offset: 0x88
+  M private static FixedUtil() { }
+  M public static int AtanPoly3Lut8(int a) { }
+  M public static int AtanPoly4(int a) { }
+  M public static int AtanPoly5Lut8(int a) { }
+  M public static int Exp2Poly3(int a) { }
+  M public static int Exp2Poly4(int a) { }
+  M public static int Exp2Poly5(int a) { }
+  M public static void InvalidArgument(string funcName, string argName, int argValue) { }
+  M public static void InvalidArgument(string funcName, string argNames, int argValue1, int argValue2) { }
+  M public static void InvalidArgument(string funcName, string argName, long argValue) { }
+  M public static void InvalidArgument(string funcName, string argNames, long argValue1, long argValue2) { }
+  M public static int Log2Poly3Lut16(int a) { }
+  M public static int Log2Poly3Lut8(int a) { }
+  M public static int Log2Poly4Lut16(int a) { }
+  M public static int Log2Poly4Lut4(int a) { }
+  M public static int Log2Poly5(int a) { }
+  M public static int Log2Poly5Lut4(int a) { }
+  M public static long LogicalShiftRight(long v, int shift) { }
+  M public static int LogPoly3Lut4(int a) { }
+  M public static int LogPoly3Lut8(int a) { }
+  M public static int LogPoly5(int a) { }
+  M public static int LogPoly5Lut8(int a) { }
+  M public static int Qmul29(int a, int b) { }
+  M public static int Qmul30(int a, int b) { }
+  M public static int RcpPoly3Lut4(int a) { }
+  M public static int RcpPoly4(int a) { }
+  M public static int RcpPoly4Lut8(int a) { }
+  M public static int RcpPoly6(int a) { }
+  M public static int RSqrtPoly3(int a) { }
+  M public static int RSqrtPoly3Lut16(int a) { }
+  M public static int RSqrtPoly5(int a) { }
+  M public static void SetInvalidArgumentHandler(Action<String, String, Int32> handler32, Action<String, String, Int32, Int32> handler32_32, Action<String, String, Int64> handler64, Action<String, String, Int64, Int64> handler64_64) { }
+  M public static void SetThrowOnInvalidArgument() { }
+  M public static int ShiftLeft(int v, int shift) { }
+  M public static long ShiftRight(long v, int shift) { }
+  M public static int ShiftRight(int v, int shift) { }
+  M public static int SinPoly2(int a) { }
+  M public static int SinPoly3(int a) { }
+  M public static int SinPoly4(int a) { }
+  M public static int SqrtPoly3(int a) { }
+  M public static int SqrtPoly3Lut8(int a) { }
+  M public static int SqrtPoly4(int a) { }
+
+===== NativePluginLoadException (class) RGame/FTS/NativePluginLoadException.cs =====
+  M public NativePluginLoadException() { }
+  M public NativePluginLoadException(string message) { }
+  M public NativePluginLoadException(string message, Exception innerException) { }
+
+===== NativePluginLoader (class) RGame/FTS/NativePluginLoader.cs =====
+  F NativePluginLoader _singleton; //Field offset: 0x0
+  F Dictionary<String, IntPtr> _loadedPlugins; //Field offset: 0x20
+  F List<FieldInfo> _loadedFields; //Field offset: 0x28
+  M public NativePluginLoader() { }
+  M public void ApplicationQuit() { }
+  M protected void Awake() { }
+  M public void LoadAll() { }
+  M internal void LoadByPluginClassType(Type type) { }
+  M protected void OnDestroy() { }
+  M private override void UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize() { }
+  M private override void UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize() { }
+  M public void UnloadAll() { }
+
+===== PluginAttr (class) RGame/FTS/PluginAttr.cs =====
+  F string <PluginName>k__BackingField; //Field offset: 0x10
+  M public PluginAttr(string pluginName) { }
+  M public string get_PluginName() { }
+
+===== PluginFunctionAttr (class) RGame/FTS/PluginFunctionAttr.cs =====
+  F string <FunctionName>k__BackingField; //Field offset: 0x10
+  M public PluginFunctionAttr(string functionName) { }
+  M public string get_FunctionName() { }
+
+===== SystemLibrary (class) RGame/FTS/SystemLibrary.cs =====
+  M public static bool FreeLibrary(IntPtr hModule) { }
+  M public static uint GetLastError() { }
+  M public static IntPtr GetProcAddress(IntPtr hModule, string procedureName) { }
+  M public static IntPtr LoadLibrary(string lpFileName) { }
+

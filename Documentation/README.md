@@ -47,6 +47,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Replay et spectateur | 3 types : scaling de lecture, sélection du joueur spectaté, compteur de spectateurs | `replay/` | [`replay/README.md`](replay/README.md) |
 | Assembly-CSharp | 92 types : scripts globaux (colorblind, plein écran, scène), infrastructure générée | `assembly_csharp/` | [`assembly_csharp/README.md`](assembly_csharp/README.md) |
 | RichFX | 60 types : bloom, filtres couleur, blur/distorsion, glitch/cadrage, gradient | `richfx/` | [`richfx/README.md`](richfx/README.md) |
+| Fixed-point et maths | 17 types : Q16.16/Q32.32, vecteurs, quaternions, conversions, plugins natifs | `fixed_point/` | [`fixed_point/README.md`](fixed_point/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -192,7 +193,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Replay et spectateur | [`replay/README.md`](replay/README.md) | complet | 7 fiches transverses + 2 fiches de service (3 types) + 2 fonctions : scaling, spectateurs |
 | Assembly-CSharp | [`assembly_csharp/README.md`](assembly_csharp/README.md) | complet | 8 fiches transverses + 2 fiches de service (13 types uniques / 92 occurrences) + 2 fonctions : colorblind, plein écran |
 | RichFX | [`richfx/README.md`](richfx/README.md) | complet | 11 fiches transverses + 5 fiches de service (60 types) + 2 fonctions : shader/matériau, dégradés |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM, LOT-13 carte/entrées, LOT-14 quêtes/social, LOT-15 protos secondaires, LOT-16 replay, LOT-17 Assembly-CSharp et LOT-18 RichFX terminés) |
+| Fixed-point et maths | [`fixed_point/README.md`](fixed_point/README.md) | complet | 11 fiches transverses + 2 fiches de service (17 types) + 2 fonctions : conversions, polynômes |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM, LOT-13 carte/entrées, LOT-14 quêtes/social, LOT-15 protos secondaires, LOT-16 replay, LOT-17 Assembly-CSharp, LOT-18 RichFX et LOT-19 fixed-point terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

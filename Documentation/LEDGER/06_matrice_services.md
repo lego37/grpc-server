@@ -762,6 +762,31 @@ Index : [`richfx/README.md`](../richfx/README.md). Couvre **60 types**
 | 2 fonctions | [`.../fonctions/README.md`](../richfx/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py IE.RichFX` -> 63, 0 absent | complet |
 
+---
+
+## 33. Fixed-point et maths (2 fiches de service + 2 fonctions)
+
+Index : [`fixed_point/README.md`](../fixed_point/README.md). Couvre **17 types**
+(FixMath 9, FixPointCS 3, FTS 5).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`fixed_point/00`](../fixed_point/00_sources_et_preuves.md) | complet |
+| Représentation | [`.../01_representation.md`](../fixed_point/01_representation.md) | complet |
+| Vecteurs et quaternions | [`.../02_vecteurs_et_quaternions.md`](../fixed_point/02_vecteurs_et_quaternions.md) | complet |
+| Fonctions math | [`.../03_fonctions_math.md`](../fixed_point/03_fonctions_math.md) | complet |
+| Conversions | [`.../04_conversions.md`](../fixed_point/04_conversions.md) | complet |
+| Usage simulation | [`.../05_usage_simulation.md`](../fixed_point/05_usage_simulation.md) | complet |
+| Plugins natifs FTS | [`.../06_ftes_native_plugins.md`](../fixed_point/06_ftes_native_plugins.md) | complet |
+| Dépendances et flux | [`.../07_dependances_et_flux.md`](../fixed_point/07_dependances_et_flux.md) | complet |
+| Recettes | [`.../08_recettes.md`](../fixed_point/08_recettes.md) | complet |
+| Pièges et limites | [`.../09_pieges_et_limites.md`](../fixed_point/09_pieges_et_limites.md) | complet |
+| Vérifications | [`.../10_verifications.md`](../fixed_point/10_verifications.md) | complet |
+| 2 fiches de service | [`.../services/README.md`](../fixed_point/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../fixed_point/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py FixMath FixPointCS FTS` -> 17, 0 absent | complet |
+
+
 
 
 

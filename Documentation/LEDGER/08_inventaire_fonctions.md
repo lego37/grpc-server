@@ -407,6 +407,16 @@ Ces trois points sont listés dans
 | Chargement de shader/matériau | [`../richfx/fonctions/01_shader_et_materiau.md`](../richfx/fonctions/01_shader_et_materiau.md) |
 | Dégradés vers le matériau | [`../richfx/fonctions/02_gradient.md`](../richfx/fonctions/02_gradient.md) |
 
+---
+
+## 30. Fixed-point et maths
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| Conversions float/int/double ↔ fixe | [`../fixed_point/fonctions/01_conversions.md`](../fixed_point/fonctions/01_conversions.md) |
+| Approximations polynomiales (`FixedUtil`) | [`../fixed_point/fonctions/02_polynomes.md`](../fixed_point/fonctions/02_polynomes.md) |
+
+
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 
 

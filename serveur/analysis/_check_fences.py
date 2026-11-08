@@ -41,6 +41,7 @@ DEFAULT_ROOTS = [
     "replay",
     "assembly_csharp",
     "richfx",
+    "fixed_point",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",
