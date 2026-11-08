@@ -530,6 +530,26 @@ labels/caches et les filtres de quête.
 
 ---
 
+## 5duodecies. ViewModels et écrans restants (LOT-12) — résolu
+
+**Statut** : **résolu** pour les 192 types `Uncapped.UI` non encore documentés
+(ViewModels, models, réglages, binding, composants, accessors, signaux).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| opérateurs de binding | **résolu** | `0x183C7AAA0` / `0x183C7AA50` / `0x183C7AAF0` |
+| cycle des réglages | **résolu** | `0x1806AF170` / `0x183D19B10` |
+| conversion plein écran | **résolu** | `0x183D0F570` |
+| interpolation | **résolu** | `0x183D17830` / `0x183D177A0` |
+| fin de partie UI | **résolu** | `UIGameCompletedContent` |
+| couverture des 192 types | **résolu** | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent |
+
+**Limites explicites** : écrans principaux = `ui_menus/` ; drag & drop =
+`ui_menus/` ; signaux = LOT-03 ; audio = LOT-07.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

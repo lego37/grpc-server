@@ -341,3 +341,16 @@ Ces trois points sont listés dans
 | `FromToStateRequirement`, `ToStateRequirement`, `StateLabelRequirement` | [`../conditions/fonctions/03_exigences_etat.md`](../conditions/fonctions/03_exigences_etat.md) |
 | `PresentationLabelCache.SyncSimFedLabels` | [`../conditions/fonctions/04_labels_cache.md`](../conditions/fonctions/04_labels_cache.md) |
 | `AIManager.UpdateLabelBufferFromSim` | [`../conditions/fonctions/05_lien_ia.md`](../conditions/fonctions/05_lien_ia.md) |
+
+---
+
+## 23. ViewModels et écrans restants
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| Cycle `Initialize`/`Inject`/`RefreshViewModel`/`Release` | [`../ui_vm/fonctions/01_cycle_viewmodel.md`](../ui_vm/fonctions/01_cycle_viewmodel.md) |
+| `BindableIntSumOperator`, `BindableIntDifferenceOperator`, `TagTextWithColorOperator` | [`../ui_vm/fonctions/02_operateurs_binding.md`](../ui_vm/fonctions/02_operateurs_binding.md) |
+| `OptionSettingModel`, `FullScreenModeSettingModel`, interpolation, convertisseurs | [`../ui_vm/fonctions/03_reglages_et_convertisseurs.md`](../ui_vm/fonctions/03_reglages_et_convertisseurs.md) |
+| `UIGameCompletedContent` | [`../ui_vm/fonctions/04_fin_de_partie.md`](../ui_vm/fonctions/04_fin_de_partie.md) |
+| Accessors et signaux d'UI | [`../ui_vm/fonctions/05_accessors_et_signaux.md`](../ui_vm/fonctions/05_accessors_et_signaux.md) |
+

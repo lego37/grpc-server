@@ -1,0 +1,212 @@
+==============================================================================================================
+### Int32 PerformOperation(Int32, Int32)   (0x183C7AAA0, taille max 0x10)
+   0x183C7AAA0: lea eax, [rdx + r8]                    
+   0x183C7AAA4: ret                                    
+   0x183C7AAA5: int3                                   
+   0x183C7AAA6: int3                                   
+   0x183C7AAA7: int3                                   
+   0x183C7AAA8: int3                                   
+   0x183C7AAA9: int3                                   
+   0x183C7AAAA: int3                                   
+   0x183C7AAAB: int3                                   
+   0x183C7AAAC: int3                                   
+   0x183C7AAAD: int3                                   
+   0x183C7AAAE: int3                                   
+   0x183C7AAAF: int3                                   
+==============================================================================================================
+### Int32 PerformOperation(Int32, Int32)   (0x183C7AA50, taille max 0x10)
+   0x183C7AA50: sub edx, r8d                           
+   0x183C7AA53: mov eax, edx                           
+   0x183C7AA55: ret                                    
+   0x183C7AA56: int3                                   
+   0x183C7AA57: int3                                   
+   0x183C7AA58: int3                                   
+   0x183C7AA59: int3                                   
+   0x183C7AA5A: int3                                   
+   0x183C7AA5B: int3                                   
+   0x183C7AA5C: int3                                   
+   0x183C7AA5D: int3                                   
+   0x183C7AA5E: int3                                   
+   0x183C7AA5F: int3                                   
+==============================================================================================================
+### Boolean PerformOperation(Int32, Int32)   (0x183C7A9B0, taille max 0x60)
+   0x183C7A9B0: mov qword ptr [rsp + 8], rbx           
+   0x183C7A9B5: mov qword ptr [rsp + 0x10], rsi        
+   0x183C7A9BA: push rdi                               
+   0x183C7A9BB: sub rsp, 0x20                          
+   0x183C7A9BF: cmp byte ptr [rip + 0x31de824], 0      0x186E591EA
+   0x183C7A9C6: mov ebx, r8d                           
+   0x183C7A9C9: mov edi, edx                           
+   0x183C7A9CB: mov rsi, rcx                           
+   0x183C7A9CE: jne 0x183c7a9e8                        
+   0x183C7A9D0: lea rcx, [rip + 0x2e90481]             0x186B0AE58
+   0x183C7A9D7: call 0x18061cc00                       
+   0x183C7A9DC: lock or dword ptr [rsp], 0             
+   0x183C7A9E1: mov byte ptr [rip + 0x31de802], 1      0x186E591EA
+   0x183C7A9E8: mov r9, qword ptr [rip + 0x2e90469]    0x186B0AE58
+   0x183C7A9EF: mov r8d, edi                           
+   0x183C7A9F2: mov ecx, dword ptr [rsi + 0x60]        
+   0x183C7A9F5: mov edx, ebx                           
+   0x183C7A9F7: mov rbx, qword ptr [rsp + 0x30]        
+   0x183C7A9FC: mov rsi, qword ptr [rsp + 0x38]        
+   0x183C7AA01: add rsp, 0x20                          
+   0x183C7AA05: pop rdi                                
+   0x183C7AA06: jmp 0x180081eb0                        
+   0x183C7AA0B: int3                                   
+   0x183C7AA0C: int3                                   
+   0x183C7AA0D: int3                                   
+   0x183C7AA0E: int3                                   
+   0x183C7AA0F: int3                                   
+==============================================================================================================
+### String PerformOperation(String, IntKey`1[ColorType])   (0x183C7AAF0, taille max 0x1B0)
+   0x183C7AAF0: mov qword ptr [rsp + 0x10], rbx        
+   0x183C7AAF5: push rdi                               
+   0x183C7AAF6: sub rsp, 0x30                          
+   0x183C7AAFA: cmp byte ptr [rip + 0x31de6ed], 0      0x186E591EE
+   0x183C7AB01: mov ebx, r8d                           
+   0x183C7AB04: mov rdi, rdx                           
+   0x183C7AB07: jne 0x183c7ab32                        
+   0x183C7AB09: lea rcx, [rip + 0x2e78bd8]             0x186AF36E8
+   0x183C7AB10: call 0x18061cc00                       
+   0x183C7AB15: lock or dword ptr [rsp], 0             
+   0x183C7AB1A: lea rcx, [rip + 0x2ec6847]             0x186B41368  ;= TypeInfo:StaticTables
+   0x183C7AB21: call 0x18061cc00                       
+   0x183C7AB26: lock or dword ptr [rsp], 0             
+   0x183C7AB2B: mov byte ptr [rip + 0x31de6bc], 1      0x186E591EE
+   0x183C7AB32: mov rcx, qword ptr [rip + 0x2ec682f]   0x186B41368  ;= TypeInfo:StaticTables
+   0x183C7AB39: cmp dword ptr [rcx + 0xe0], 0          
+   0x183C7AB40: jne 0x183c7ab47                        
+   0x183C7AB42: call 0x1805ea590                       
+   0x183C7AB47: mov rdx, qword ptr [rip + 0x2e78b9a]   0x186AF36E8
+   0x183C7AB4E: mov ecx, ebx                           
+   0x183C7AB50: call 0x18121ccb0                       
+   0x183C7AB55: test rax, rax                          
+   0x183C7AB58: je 0x183c7ac8a                         
+   0x183C7AB5E: mov rcx, qword ptr [rip + 0x2ec6803]   0x186B41368  ;= TypeInfo:StaticTables
+   0x183C7AB65: cmp dword ptr [rcx + 0xe0], 0          
+   0x183C7AB6C: jne 0x183c7ab73                        
+   0x183C7AB6E: call 0x1805ea590                       
+   0x183C7AB73: mov rdx, qword ptr [rip + 0x2e78b6e]   0x186AF36E8
+   0x183C7AB7A: mov ecx, ebx                           
+   0x183C7AB7C: mov qword ptr [rsp + 0x40], rsi        
+   0x183C7AB81: call 0x18121ccb0                       
+   0x183C7AB86: test rax, rax                          
+   0x183C7AB89: je 0x183c7ac98                         
+   0x183C7AB8F: movups xmm0, xmmword ptr [rax + 0x20]  
+   0x183C7AB93: xor edx, edx                           
+   0x183C7AB95: lea rcx, [rsp + 0x20]                  
+   0x183C7AB9A: movaps xmmword ptr [rsp + 0x20], xmm0  
+   0x183C7AB9F: call 0x184f452a0                       0x184F452A0  ;= String ToHexString(Color)
+   0x183C7ABA4: cmp byte ptr [rip + 0x31de0c1], 0      0x186E58C6C
+   0x183C7ABAB: mov rsi, rax                           
+   0x183C7ABAE: jne 0x183c7abfb                        
+   0x183C7ABB0: lea rcx, [rip + 0x2ea6949]             0x186B21500  ;= TypeInfo:string[]
+   0x183C7ABB7: call 0x18061cc00                       
+   0x183C7ABBC: lock or dword ptr [rsp], 0             
+   0x183C7ABC1: lea rcx, [rip + 0x2e88988]             0x186B03550  ;= "<color=#"
+   0x183C7ABC8: call 0x18061cc00                       
+   0x183C7ABCD: lock or dword ptr [rsp], 0             
+   0x183C7ABD2: lea rcx, [rip + 0x2ec2d87]             0x186B3D960  ;= "</color>"
+   0x183C7ABD9: call 0x18061cc00                       
+   0x183C7ABDE: lock or dword ptr [rsp], 0             
+   0x183C7ABE3: lea rcx, [rip + 0x2ed52ae]             0x186B4FE98  ;= ">"
+   0x183C7ABEA: call 0x18061cc00                       
+   0x183C7ABEF: lock or dword ptr [rsp], 0             
+   0x183C7ABF4: mov byte ptr [rip + 0x31de071], 1      0x186E58C6C
+   0x183C7ABFB: mov rcx, qword ptr [rip + 0x2ea68fe]   0x186B21500  ;= TypeInfo:string[]
+   0x183C7AC02: mov edx, 5                             
+   0x183C7AC07: call 0x180600da0                       
+   0x183C7AC0C: mov rbx, rax                           
+   0x183C7AC0F: test rax, rax                          
+   0x183C7AC12: je 0x183c7ac98                         
+   0x183C7AC18: mov r8, qword ptr [rip + 0x2e88931]    0x186B03550  ;= "<color=#"
+   0x183C7AC1F: xor edx, edx                           
+   0x183C7AC21: mov rcx, rax                           
+   0x183C7AC24: call 0x180010110                       
+   0x183C7AC29: mov r8, rsi                            
+   0x183C7AC2C: mov edx, 1                             
+   0x183C7AC31: mov rcx, rbx                           
+   0x183C7AC34: call 0x180010110                       
+   0x183C7AC39: mov r8, qword ptr [rip + 0x2ed5258]    0x186B4FE98  ;= ">"
+   0x183C7AC40: mov edx, 2                             
+   0x183C7AC45: mov rcx, rbx                           
+   0x183C7AC48: call 0x180010110                       
+   0x183C7AC4D: mov r8, rdi                            
+   0x183C7AC50: mov edx, 3                             
+   0x183C7AC55: mov rcx, rbx                           
+   0x183C7AC58: call 0x180010110                       
+   0x183C7AC5D: mov r8, qword ptr [rip + 0x2ec2cfc]    0x186B3D960  ;= "</color>"
+   0x183C7AC64: mov edx, 4                             
+   0x183C7AC69: mov rcx, rbx                           
+   0x183C7AC6C: call 0x180010110                       
+   0x183C7AC71: xor edx, edx                           
+   0x183C7AC73: mov rcx, rbx                           
+   0x183C7AC76: mov rsi, qword ptr [rsp + 0x40]        
+   0x183C7AC7B: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C7AC80: add rsp, 0x30                          
+   0x183C7AC84: pop rdi                                
+   0x183C7AC85: jmp 0x1833886f0                        0x1833886F0  ;= String Concat(String[])
+   0x183C7AC8A: mov rbx, qword ptr [rsp + 0x48]        
+   0x183C7AC8F: mov rax, rdi                           
+   0x183C7AC92: add rsp, 0x30                          
+   0x183C7AC96: pop rdi                                
+   0x183C7AC97: ret                                    
+   0x183C7AC98: call 0x1805e46f0                       
+   0x183C7AC9D: int3                                   
+   0x183C7AC9E: int3                                   
+   0x183C7AC9F: int3                                   
+==============================================================================================================
+### Single ConvertToLogScale(Single, Single, Single)   (0x183D17830, taille max 0xB0)
+   0x183D17830: sub rsp, 0x78                          
+   0x183D17834: movaps xmmword ptr [rsp + 0x60], xmm6  
+   0x183D17839: movaps xmmword ptr [rsp + 0x50], xmm7  
+   0x183D1783E: movaps xmm7, xmm1                      
+   0x183D17841: movss xmm1, dword ptr [rip + 0x27ccad7] 0x1864E4320
+   0x183D17849: movaps xmmword ptr [rsp + 0x40], xmm8  
+   0x183D1784F: movaps xmmword ptr [rsp + 0x30], xmm9  
+   0x183D17855: movaps xmm9, xmm2                      
+   0x183D17859: movaps xmmword ptr [rsp + 0x20], xmm10 
+   0x183D1785F: movaps xmm10, xmm0                     
+   0x183D17863: movaps xmm0, xmm2                      
+   0x183D17866: divss xmm0, xmm7                       
+   0x183D1786A: call 0x18068fa30                       
+   0x183D1786F: movaps xmm6, xmm0                      
+   0x183D17872: movaps xmm1, xmm0                      
+   0x183D17875: movaps xmm0, xmm7                      
+   0x183D17878: call 0x183d21610                       
+   0x183D1787D: movaps xmm8, xmm0                      
+   0x183D17881: movaps xmm1, xmm6                      
+   0x183D17884: movaps xmm0, xmm9                      
+   0x183D17888: call 0x183d21610                       
+   0x183D1788D: movaps xmm7, xmm0                      
+   0x183D17890: movaps xmm1, xmm6                      
+   0x183D17893: movaps xmm0, xmm10                     
+   0x183D17897: call 0x183d21610                       
+   0x183D1789C: movaps xmm6, xmmword ptr [rsp + 0x60]  
+   0x183D178A1: subss xmm0, xmm8                       
+   0x183D178A6: movaps xmm9, xmmword ptr [rsp + 0x30]  
+   0x183D178AC: subss xmm7, xmm8                       
+   0x183D178B1: movaps xmm8, xmmword ptr [rsp + 0x40]  
+   0x183D178B7: movaps xmm10, xmmword ptr [rsp + 0x20] 
+   0x183D178BD: divss xmm0, xmm7                       
+   0x183D178C1: movaps xmm7, xmmword ptr [rsp + 0x50]  
+   0x183D178C6: addss xmm0, xmm0                       
+   0x183D178CA: subss xmm0, dword ptr [rip + 0x27ccbf6] 0x1864E44C8
+   0x183D178D2: add rsp, 0x78                          
+   0x183D178D6: ret                                    
+   0x183D178D7: int3                                   
+   0x183D178D8: int3                                   
+   0x183D178D9: int3                                   
+   0x183D178DA: int3                                   
+   0x183D178DB: int3                                   
+   0x183D178DC: int3                                   
+   0x183D178DD: int3                                   
+   0x183D178DE: int3                                   
+   0x183D178DF: int3                                   
+==============================================================================================================
+### FullScreenMode UncappedToUnityScreenMode(UncappedScreenMode)   (0x183D0F570, taille max 0x10)
+   0x183D0F570: mov eax, 1                             
+   0x183D0F575: mov edx, 3                             
+   0x183D0F57A: cmp ecx, eax                           
+   0x183D0F57C: cmove eax, edx                         
+   0x183D0F57F: ret                                    

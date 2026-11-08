@@ -989,6 +989,29 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   1 262/1 607 (79 %). Corrige aussi des lignes périmées (LOT-02/LOT-09/LOT-10
   désormais à 100 %).
 
+---
+
+## 2026-11-08 — LOT-12 : ViewModels et écrans restants (session 29)
+- **Livrable** : `Documentation/ui_vm/` — `README` + 13 fiches transverses
+  (`00`–`12`) + `services/` (**6 fiches**) + `fonctions/` (**5 fiches**) =
+  27 fichiers. Couverture : **192 types, 0 absent** (`Uncapped.UI` = **100 %**).
+- **Mécanismes prouvés** (désassemblage) :
+  - `BindableIntSumOperator.PerformOperation` (`0x183C7AAA0`) = `a + b` ;
+  - `BindableIntDifferenceOperator` (`0x183C7AA50`) = `a - b` ;
+  - `TagTextWithColorOperator` (`0x183C7AAF0`) = `"<color=#HEX>text</color>"` ;
+  - `FullScreenModeSettingModel.UncappedToUnityScreenMode` (`0x183D0F570`) ;
+  - `LogInterpolationUtil.ConvertToLogScale` (`0x183D17830`),
+    `LinearInterpolationUtil.NormalizeValue` (`0x183D177A0`) ;
+  - cycle `OptionSettingModel` : `LoadSetting` (`0x1806AF170`),
+    `RevertSetting` (`0x183D19B10`).
+- **Nouveaux outils** : `_uivm_types.py`, `_uivm_common.py`, `_uivm_extract.py`,
+  `_uivm_table.py`, `_uivm_u8.py`, `_uivm_services_check.py`.
+- **Vérifications** : audit **192, 0 absent** ; `_uivm_services_check.py` →
+  0 manquant ; `_check_ui_links.py` → **broken 0** (4 197 liens) ;
+  `_check_fences.py` → **odd_fences 0** (614 fichiers).
+- **Couverture globale** : 3 092 / 3 764 types (**82 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

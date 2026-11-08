@@ -1,0 +1,1544 @@
+===== ABExperimentsVM (class) RGame\Uncapped\UI\ABExperimentsVM.cs =====
+  F AccountService _accountService; //Field offset: 0x58
+  F bool _showPracticeVsAIButton; //Field offset: 0x60
+  M public ABExperimentsVM() { }
+  M public bool get_ShowPracticeVsAIButton() { }
+  M public virtual void Initialize() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== ActiveBindingHotkeyModel (class) RGame\Uncapped\UI\ActiveBindingHotkeyModel.cs =====
+  F bool IsPromptActive; //Field offset: 0x10
+  F IntKey<InputActionPanelMapping> BindPromptHotKeyIntKey; //Field offset: 0x14
+  F Action PromptVisibilityChanged; //Field offset: 0x18
+  M public ActiveBindingHotkeyModel(IntKey<InputActionPanelMapping> hotkeyIntKey, bool isPromptActive) { }
+  M public override void Observe(IModelObserver observer) { }
+  M public override void Unobserve(IModelObserver observer) { }
+
+===== ActiveBindingHotkeyVM (class) RGame\Uncapped\UI\ActiveBindingHotkeyVM.cs =====
+  F IntKey<InputActionPanelMapping> inputActionIntKey; //Field offset: 0x18
+  F int startIndex; //Field offset: 0x1C
+  F int endIndex; //Field offset: 0x20
+  F Action doBinding; //Field offset: 0x18
+  F SignalRouter _signalRouter; //Field offset: 0x58
+  F InputBindManager _inputBindManager; //Field offset: 0x60
+  F IntKey<InputActionPanelMapping> _bindPromptHotkeyIntKey; //Field offset: 0x68
+  F bool _isPromptActive; //Field offset: 0x6C
+  F bool _isInvalidKeybindPromptActive; //Field offset: 0x6D
+  F string _invalidInputKeyName; //Field offset: 0x70
+  M public <>c__DisplayClass23_0() { }
+  M internal void <RequestHotkeyBinding>b__0() { }
+  M public <DoBindingWhenReady>d__25(int <>1__state) { }
+  M public ActiveBindingHotkeyVM() { }
+  M public void DeactivateHotkeyBindPrompt() { }
+  M public IntKey<InputActionPanelMapping> get_BindPromptHotkeyIntKey() { }
+  M public string get_InvalidInputKeyName() { }
+  M public bool get_IsInvalidKeybindPromptActive() { }
+  M public bool get_IsPromptActive() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+
+===== AllUnitsDamageModifierTextDisplay (class) RGame\Uncapped\UI\AllUnitsDamageModifierTextDisplay.cs =====
+  F LocalizedString _targetRequirementText; //Field offset: 0x10
+  M public AllUnitsDamageModifierTextDisplay() { }
+
+===== AllianceDecks (class) RGame\Uncapped\UI\UIIntelligenceBar.cs =====
+  F UIPlayerDeck[] PlayerDecks; //Field offset: 0x10
+  M public AllianceDecks() { }
+
+===== InputDisplayBehaviour (enum) RGame\Uncapped\UI\UIIntelligenceBar.cs =====
+  F GameObject _decksContainer; //Field offset: 0x38
+  F AllianceDecks[] _allianceDecks; //Field offset: 0x40
+  F InputDisplayBehaviour _inputBehaviour; //Field offset: 0x48
+  F Simulation _simulation; //Field offset: 0x50
+  F GameServerIntegration _gameServerIntegration; //Field offset: 0x58
+  F PlayerInputHandler _playerInputHandler; //Field offset: 0x60
+  F SignalRouter _signalRouter; //Field offset: 0x68
+  F UnitCounterClientConfig _unitCountersConfig; //Field offset: 0x70
+  F ABetterChoiceExperiments _abExperiments; //Field offset: 0x78
+  F MatchDataManager _matchDataManager; //Field offset: 0x80
+  F bool _showDecks; //Field offset: 0x88
+  F bool _isSimDataDirty; //Field offset: 0x89
+  F CoroutineHandle _update; //Field offset: 0x8C
+  M public UIIntelligenceBar() { }
+  M public UIPlayerDeckUnit FindUnitInPlayerDeck(uint armyId, IntKey<UnitType> unit) { }
+  M public bool get_IsMouseHover() { }
+  M public bool get_IsShowingDecks() { }
+  M public uint get_MouseHoverArmy() { }
+  M public IntKey<UnitType> get_MouseHoverUnit() { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+  M public void ResetState() { }
+
+===== AllianceProfileVMs (struct) RGame\Uncapped\UI\AllianceProfileVMs.cs =====
+  F InGamePlayerProfileVM[] PlayerVMs; //Field offset: 0x0
+  F InGamePlayerProfileVM[] EnemyVMs; //Field offset: 0x8
+  M public void ClearProfileModels() { }
+
+===== AttackModifierDisplayResult (class) RGame\Uncapped\UI\UnitAttackModifierDisplayCache.cs =====
+  F ObjectPool<AttackModifierDisplayResult> Pool; //Field offset: 0x0
+  F ListIterator<IntKey`1<EntityLabel>> EmptyEntityLabelIterator; //Field offset: 0x8
+  F IntKey<AttackModifier> OriginalModifierKey; //Field offset: 0x20
+  F AttributeModifierType DamageModifierType; //Field offset: 0x24
+  F float DamageModifierValue; //Field offset: 0x28
+  F LabelFilter TargetLabelFilter; //Field offset: 0x30
+  F List<IntKey`1<EntityLabel>> _contextualRequirementExclusions; //Field offset: 0x38
+  M public <>c() { }
+  M internal AttackModifierDisplayResult <.cctor>b__24_0() { }
+  M public AttackModifierDisplayResult() { }
+  M public void AppendContextualRequirementExclusion(IntKey<EntityLabel> entityLabel) { }
+  M public ListIterator<IntKey`1<EntityLabel>> get_ContextualRequirementExclusions() { }
+  M public List<String> get_RequirementTexts() { }
+  M public List<String> get_TooltipTexts() { }
+  M public void InitializeFromAttackModifier(AttackModifierConfig attackModifierConfig) { }
+  M public void InitializeFromAttackModifierDisplay(AttackModifierDisplayResult attackModifierDisplayResult) { }
+  M public void InitializeImplicitModifier(IReadOnlySparseSet targetRequiredLabels) { }
+
+===== AttackModifierGroup (class) RGame\Uncapped\UI\UnitAttackModifierDisplayCache.cs =====
+  F ObjectPool<AttackModifierGroup> Pool; //Field offset: 0x0
+  F ListIterator<AttackModifierDisplayResult> EmptySubModifierIterator; //Field offset: 0x8
+  F List<AttackModifierDisplayResult> _subModifierDisplays; //Field offset: 0x20
+  F IStaticGameDataProvider _staticGameDataProvider; //Field offset: 0x10
+  F DamageModifierDisplayConfig _damageModifierDisplayConfig; //Field offset: 0x18
+  F UnitCounterClientConfig _unitCountersConfig; //Field offset: 0x20
+  F Dictionary<IntKey`1<UnitType>, List`1<UnitAttackModifierModel>> _unitDisplayModels; //Field offset: 0x28
+  M public <>c() { }
+  M internal AttackModifierGroup <.cctor>b__19_0() { }
+  M internal void <.cctor>b__19_1(AttackModifierGroup group) { }
+  M public AttackModifierGroup() { }
+  M public void AddSubModifier(AttackModifierDisplayResult subModifier) { }
+  M public bool get_HasSubModifiers() { }
+  M public AttackModifierConfig get_RootModifier() { }
+  M public AttackModifierDisplayResult get_RootModifierDisplay() { }
+  M public ListIterator<AttackModifierDisplayResult> get_SubModifierDisplays() { }
+  M public void InitializeWithRootModifier(AttackModifierConfig rootModifier) { }
+  M public UnitAttackModifierDisplayCache() { }
+  M public List<UnitAttackModifierModel> GetDisplayModels(IntKey<UnitType> unitType) { }
+  M public void Init(IMenuDependenciesProvider menuDependencies) { }
+
+===== BattlepassFinalRewardSelectedSignal (struct) RGame\Uncapped\UI\BattlepassFinalRewardSelectedSignal.cs =====
+
+===== BetterContentSizeFitter (class) RGame\Uncapped\UI\BetterContentSizeFitter.cs =====
+  F Vector2 _sizeMin; //Field offset: 0x38
+  F Vector2 _sizeMax; //Field offset: 0x40
+  F RectTransform _rectTransform; //Field offset: 0x48
+  M public BetterContentSizeFitter() { }
+  M public virtual void SetLayoutHorizontal() { }
+  M public virtual void SetLayoutVertical() { }
+
+===== BindResultType (enum) RGame\Uncapped\UI\BindResultType.cs =====
+
+===== BindableIntComaprisonOperator (class) RGame\Uncapped\UI\BindableIntComaprisonOperator.cs =====
+  F EqualityOperator _comparisonOperator; //Field offset: 0x60
+  M public BindableIntComaprisonOperator() { }
+  M protected virtual bool PerformOperation(int firstValue, int secondValue) { }
+
+===== BindableIntDifferenceOperator (class) RGame\Uncapped\UI\BindableIntDifferenceOperator.cs =====
+  M public BindableIntDifferenceOperator() { }
+  M protected virtual int PerformOperation(int firstValue, int secondValue) { }
+
+===== BindableIntSumOperator (class) RGame\Uncapped\UI\BindableIntSumOperator.cs =====
+  M public BindableIntSumOperator() { }
+  M protected virtual int PerformOperation(int firstValue, int secondValue) { }
+
+===== BuildReleaseExtensions (class) RGame\Uncapped\UI\BuildReleaseExtensions.cs =====
+  M public static bool IsReleasedBy(BuildRelease release, BuildRelease releasedBy) { }
+
+===== BundlePreviewModel (class) RGame\Uncapped\UI\BundlePreviewModel.cs =====
+  F List<ValueTuple`2<IntKey`1<Entitlement>, UInt32>> _bundledEntitlements; //Field offset: 0x10
+  F List<FeatureUnlockBit> _bundledFeatures; //Field offset: 0x18
+  M public BundlePreviewModel(IntKey<Entitlement> bundleEntitlement) { }
+  M public BundlePreviewModel(RewardItemEntitlement[] entitlementItems) { }
+  M public BundlePreviewModel(Reward reward) { }
+  M public List<ValueTuple`2<IntKey`1<Entitlement>, UInt32>> get_BundledEntitlements() { }
+  M public List<FeatureUnlockBit> get_BundledFeatures() { }
+
+===== CannotInviteReasonEnum (enum) RGame\Uncapped\UI\CustomGameInvitePlayerItemVM.cs =====
+  F bool _canInvite; //Field offset: 0x58
+  F CannotInviteReasonEnum _cannotInviteReason; //Field offset: 0x5C
+  F FriendVM _friendVM; //Field offset: 0x60
+  F SignalRouter _signalRouter; //Field offset: 0x68
+  F FrontServerIntegration _frontServer; //Field offset: 0x70
+  F IGameSettingController _gameSettingsController; //Field offset: 0x78
+  F CustomGameLobbyManager _customGameLobbyManager; //Field offset: 0x80
+  M public CustomGameInvitePlayerItemVM() { }
+  M public bool get_CanInvite() { }
+  M public CannotInviteReasonEnum get_CannotInviteReason() { }
+  M public virtual void Initialize() { }
+  M public void InviteToGame() { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+  M public void set_CanInvite(bool value) { }
+  M public void set_CannotInviteReason(CannotInviteReasonEnum value) { }
+
+===== CheckOverlappingRectTransforms (class) RGame\Uncapped\UI\CheckOverlappingRectTransforms.cs =====
+  F RectTransform _rectTransform; //Field offset: 0x10
+  F RectTransform _otherRectTransform; //Field offset: 0x18
+  M public CheckOverlappingRectTransforms() { }
+  M public bool Overlaps() { }
+
+===== CollectionUnitInfoModel (class) RGame\Uncapped\UI\CollectionUnitInfoModel.cs =====
+  M public CollectionUnitInfoModel(IntKey<UnitType> unit) { }
+  M public IntKey<UnitType> get_Unit() { }
+
+===== ColorKeyToColorConverter (class) RGame\Uncapped\UI\ColorKeyToColorConverter.cs =====
+  F Color InvalidColor; //Field offset: 0x0
+  M public ColorKeyToColorConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== ColorVM (class) RGame\Uncapped\UI\ColorVM.cs =====
+  F IntKey<ColorType> _colorKey; //Field offset: 0x50
+  M public ColorVM() { }
+  M public IntKey<ColorType> get_ColorKey() { }
+
+===== CurrencyPreviewModel (class) RGame\Uncapped\UI\CurrencyPreviewModel.cs =====
+  M public CurrencyPreviewModel(IntKey<Entitlement> intkey, uint amount) { }
+  M public CurrencyPreviewModel(IntKey<Entitlement> intkey) { }
+  M public uint get_CurrencyAmount() { }
+  M public IntKey<Entitlement> get_CurrencyIntKey() { }
+
+===== DailyLoginRewardItemRuntime (class) RGame\Uncapped\UI\DailyLoginRewardItemRuntime.cs =====
+  F uint _id; //Field offset: 0x10
+  F RewardState _state; //Field offset: 0x14
+  F Reward _reward; //Field offset: 0x18
+  F DateTime _lastActioned; //Field offset: 0x20
+  F Action RuntimeUpdated; //Field offset: 0x28
+  M public DailyLoginRewardItemRuntime() { }
+  M public void DebugClearProgression() { }
+  M public void FromProto(DailyLoginRewardItemConfig message, DailyLoginRewardItemState state) { }
+  M public uint get_Id() { }
+  M public bool get_ItemClaimed() { }
+  M public bool get_ItemLocked() { }
+  M public bool get_ItemPending() { }
+  M public RewardType get_ItemRewardType() { }
+  M public DateTime get_LastActioned() { }
+  M public Reward get_Reward() { }
+  M public RewardState get_State() { }
+  M public override void Observe(IModelObserver observer) { }
+  M public override void Unobserve(IModelObserver observer) { }
+  M public void UpdateState(DailyLoginRewardItemState state) { }
+
+===== DamageModifierSign (enum) RGame\Uncapped\UI\DamageModifierSign.cs =====
+
+===== DamageModifierTextDisplay (class) RGame\Uncapped\UI\DamageModifierTextDisplay.cs =====
+  F LocalizedString _targetRequirementText; //Field offset: 0x10
+  F LocalizedString _tooltipText; //Field offset: 0x18
+  M public DamageModifierTextDisplay() { }
+
+===== DeckTipModel (class) RGame\Uncapped\UI\DeckTipModel.cs =====
+  M public DeckTipModel(DeckTip tips) { }
+  M public DeckTip get_Tips() { }
+
+===== DialogueVolumeSettingModel (class) RGame\Uncapped\UI\DialogueVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public DialogueVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== DigitalCurrencyModel (class) RGame\Uncapped\UI\DigitalCurrencyModel.cs =====
+  F int _count; //Field offset: 0x10
+  F Action _modelChanged; //Field offset: 0x18
+  M public DigitalCurrencyModel() { }
+  M public int get_Count() { }
+  M public void set_Count(int value) { }
+
+===== DoubleToStringConverter (class) RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\DoubleToStringConverter.cs =====
+  M public DoubleToStringConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== EditDeckBackAccessor (class) RGame\Uncapped\UI\EditDeckBackAccessor.cs =====
+  M public EditDeckBackAccessor() { }
+
+===== EditDeckButtonAccessor (class) RGame\Uncapped\UI\EditDeckButtonAccessor.cs =====
+  M public EditDeckButtonAccessor() { }
+
+===== EditDeckPracticeAccessor (class) RGame\Uncapped\UI\EditDeckPracticeAccessor.cs =====
+  M public EditDeckPracticeAccessor() { }
+
+===== EditDeckScreenAccessor (class) RGame\Uncapped\UI\EditDeckScreenAccessor.cs =====
+  M public EditDeckScreenAccessor() { }
+
+===== EnableAudioInBackgroundModel (class) RGame\Uncapped\UI\EnableAudioInBackgroundModel.cs =====
+  M public EnableAudioInBackgroundModel() { }
+  M public virtual void ApplyChange(bool isChecked) { }
+  M public virtual void CreateModel() { }
+  M public virtual void ResetSetting() { }
+
+===== EnableFocusFireSettingModel (class) RGame\Uncapped\UI\EnableFocusFireSettingModel.cs =====
+  M public EnableFocusFireSettingModel() { }
+  M public virtual void ApplyChange(bool isChecked) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== EndOfGameGamePlayedRewardRuntime (class) RGame\Uncapped\UI\EndOfGameGamePlayedRewardRuntime.cs =====
+  F RewardState _rewardState; //Field offset: 0x10
+  F Reward _reward; //Field offset: 0x18
+  F GameHandle _gameHandle; //Field offset: 0x20
+  F DateTime _lastActioned; //Field offset: 0x28
+  M public EndOfGameGamePlayedRewardRuntime(GamePlayedRecord gamePlayed) { }
+  M public void FromProto(GamePlayedRecord gamePlayed) { }
+  M public GameHandle get_GameHandle() { }
+  M public DateTime get_LastActioned() { }
+  M public Reward get_Reward() { }
+  M public RewardState get_RewardState() { }
+
+===== EndOfGameProgressionRewardRuntime (class) RGame\Uncapped\UI\EndOfGameProgressionRewardRuntime.cs =====
+  F ProgressionKey _key; //Field offset: 0x10
+  F uint _id; //Field offset: 0x18
+  F RewardState _rewardState; //Field offset: 0x1C
+  F Reward _reward; //Field offset: 0x20
+  F DateTime _lastActioned; //Field offset: 0x28
+  M public EndOfGameProgressionRewardRuntime(EndOfGameProgressionReward message) { }
+  M public void FromProto(EndOfGameProgressionReward message) { }
+  M public uint get_Id() { }
+  M public ProgressionKey get_Key() { }
+  M public DateTime get_LastActioned() { }
+  M public Reward get_Reward() { }
+  M public RewardState get_RewardState() { }
+
+===== EnumArrayToAbstractEnumArrayConverter (class) RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\EnumArrayToAbstractEnumArrayConverter.cs =====
+  M public EnumArrayToAbstractEnumArrayConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== EnumValueToAbstractEnumConverter (class) RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\EnumValueToAbstractEnumConverter.cs =====
+  M public EnumValueToAbstractEnumConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== EnvironmentVolumeSettingModel (class) RGame\Uncapped\UI\EnvironmentVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public EnvironmentVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== FeatureLockedDialogModel (class) RGame\Uncapped\UI\FeatureLockedDialogModel.cs =====
+  M public FeatureLockedDialogModel() { }
+
+===== FocusFireConfirmModel (class) RGame\Uncapped\UI\FocusFireConfirmModel.cs =====
+  F Action OnDisableFocusFire; //Field offset: 0x10
+  F Action OnEnableFocusFire; //Field offset: 0x18
+  M public FocusFireConfirmModel() { }
+
+===== FriendCountVM (class) RGame\Uncapped\UI\FriendCountVM.cs =====
+  F UncappedSteamFriends _steamFriends; //Field offset: 0x58
+  F FrontServerIntegration _frontServerIntegration; //Field offset: 0x60
+  F int _friendCountOnline; //Field offset: 0x68
+  F int _friendCountPlaying; //Field offset: 0x6C
+  M public FriendCountVM() { }
+  M public int get_FriendCountOnline() { }
+  M public int get_FriendCountPlaying() { }
+  M public virtual void Initialize() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== FriendExtension (class) RGame\Uncapped\UI\FriendExtension.cs =====
+  F bool AliasedVersion; //Field offset: 0x10
+  F FriendModel AliasedFriendModel; //Field offset: 0x18
+  F bool IsAliased; //Field offset: 0x20
+  F PlayerPartyStatus PartyStatus; //Field offset: 0x24
+  F Region Region; //Field offset: 0x28
+  F PlayerHandleWithName PlayerHandle; //Field offset: 0x30
+  F ServiceHandle FrontHandle; //Field offset: 0x38
+  F string Environment; //Field offset: 0x40
+  F string SteamDisplayRichPresence; //Field offset: 0x48
+  F GameConnectionInfo GameConnectionInfo; //Field offset: 0x50
+  F IntKey<CosmeticItem> BannerId; //Field offset: 0x58
+  F IntKey<CosmeticItem> PortraitId; //Field offset: 0x5C
+  F GameMode GameMode; //Field offset: 0x60
+  F int ExternalRating; //Field offset: 0x64
+  F MatchmakingLeague League; //Field offset: 0x68
+  M public FriendExtension() { }
+
+===== FriendOnlineStatus (enum) RGame\Uncapped\UI\FriendOnlineStatus.cs =====
+
+===== FriendPagerModel (class) RGame\Uncapped\UI\FriendPagerModel.cs =====
+  M public FriendPagerModel(UIElementContainer<FriendVM> container, List<FriendModel> elements) { }
+
+===== FriendPagerVM (class) RGame\Uncapped\UI\FriendPagerVM.cs =====
+  M public FriendPagerVM() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== FullScreenModeSettingModel (class) RGame\Uncapped\UI\FullScreenModeSettingModel.cs =====
+  M public FullScreenModeSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public static FullScreenMode UncappedToUnityScreenMode(UncappedScreenMode uncappedMode) { }
+  M public static UncappedScreenMode UnityToUncappedScreenMode(FullScreenMode unityMode) { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== GameSceneAssetDisplayNamePair (struct) RGame\Uncapped\UI\UIMatchMakingSetting.cs =====
+  F GameSceneSO GameSceneAsset; //Field offset: 0x0
+  F string MapDisplayName; //Field offset: 0x8
+  F TextMeshProUGUI _queueCountText; //Field offset: 0x38
+  F TextMeshProUGUI _serverTimeTravelText; //Field offset: 0x40
+  F TextMeshProUGUI _abPracticeText; //Field offset: 0x48
+  F TextMeshProUGUI _abQuestGroupText; //Field offset: 0x50
+  F TextMeshProUGUI _ratingAndVarianceText; //Field offset: 0x58
+  F GameSceneAssetDisplayNamePair[] _gameSceneAssetDisplayNamePairs; //Field offset: 0x60
+  F ServiceManager _serviceManager; //Field offset: 0x68
+  M public UIMatchMakingSetting() { }
+  M public override void Create() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M protected void Update() { }
+
+===== UIMatchMakingSetting (class) RGame\Uncapped\UI\UIMatchMakingSetting.cs =====
+
+===== GraphicQualitySettingModel (class) RGame\Uncapped\UI\GraphicQualitySettingModel.cs =====
+  M public GraphicQualitySettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== GraphicsPresetSettingModel (class) RGame\Uncapped\UI\GraphicsPresetSettingModel.cs =====
+  F GraphicsPreset _currentPreset; //Field offset: 0x28
+  M public GraphicsPresetSettingModel() { }
+  M public virtual void ApplyChange(int parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public void RefreshPresetDisplayValue(RefreshPresetDisplaySignal signal) { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== HDRPCameraContainer (class) RGame\Uncapped\UI\HDRPCameraContainer.cs =====
+  F List<HDAdditionalCameraData> HDRPCameras; //Field offset: 0x0
+  M public static void AddCamera(HDAdditionalCameraData camera) { }
+  M public static void RemoveCamera(HDAdditionalCameraData camera) { }
+
+===== HDRPGameOptionsManagedCamera (class) RGame\Uncapped\UI\HDRPGameOptionsManagedCamera.cs =====
+  M public HDRPGameOptionsManagedCamera() { }
+  M protected void OnDisable() { }
+  M protected void OnEnable() { }
+
+===== HardCurrencyPurchaseModel (class) RGame\Uncapped\UI\HardCurrencyPurchaseModel.cs =====
+  M public HardCurrencyPurchaseModel(IntKey<Entitlement> item) { }
+
+===== HotkeyBindingItemVM (class) RGame\Uncapped\UI\HotkeyBindingItemVM.cs =====
+  F IntKey<InputActionPanelMapping> _inputKey; //Field offset: 0x58
+  F InputActionLocalizationVM _inputActionLocalizationVM; //Field offset: 0x60
+  F SignalRouter _signalRouter; //Field offset: 0x68
+  F IntKey<InputActionPanelMapping> _hotkeyInputActionIntKey; //Field offset: 0x70
+  F bool _hasProperBinding; //Field offset: 0x74
+  M public HotkeyBindingItemVM() { }
+  M public bool get_HasProperBinding() { }
+  M public IntKey<InputActionPanelMapping> get_HotkeyInputActionIntKey() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public void OnHotkeyBindRequested() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== HotkeyBindingResultModel (class) RGame\Uncapped\UI\HotkeyBindingResultModel.cs =====
+  F InputActionPanelMappingTable InputActionPanelMappingTable; //Field offset: 0x0
+  F IntKey<InputActionPanelMapping> TargetInputAction; //Field offset: 0x10
+  F List<IntKey`1<InputActionPanelMapping>> ConflictInputActions; //Field offset: 0x18
+  F BindResultType BindResult; //Field offset: 0x20
+  M public HotkeyBindingResultModel(IntKey<InputActionPanelMapping> targetInputAction, BindResultType bindResult) { }
+
+===== HotkeyBindingResultVM (class) RGame\Uncapped\UI\HotkeyBindingResultVM.cs =====
+  F int countdownValue; //Field offset: 0x18
+  F int _confirmPromptCountDown; //Field offset: 0x58
+  F SignalRouter _signalRouter; //Field offset: 0x60
+  F CoroutineHandle _countdownHandle; //Field offset: 0x68
+  F BindResultType _bindResultType; //Field offset: 0x6C
+  F string _targetHotkeyDisplayName; //Field offset: 0x70
+  F IntKey<InputActionPanelMapping> _targetHotkeyIntKey; //Field offset: 0x78
+  F IntKey<InputActionPanelMapping> _conflictHotkeyIntKey; //Field offset: 0x7C
+  F bool _showBindConfirmation; //Field offset: 0x80
+  F bool _showConflictBindConfirmation; //Field offset: 0x81
+  F bool _showNonConflictBindConfirmation; //Field offset: 0x82
+  F bool _hasUnboundHotkey; //Field offset: 0x83
+  M public <StartCountdown>d__40(int <>1__state) { }
+  M public HotkeyBindingResultVM() { }
+  M public BindResultType get_BindResultType() { }
+  M public IntKey<InputActionPanelMapping> get_ConflictHotkeyIntKey() { }
+  M public bool get_HasUnboundHotkey() { }
+  M public bool get_ShowBindConfirmation() { }
+  M public bool get_ShowConflictBindConfirmation() { }
+  M public bool get_ShowNonConflictBindConfirmation() { }
+  M public string get_TargetHotkeyDisplayName() { }
+  M public IntKey<InputActionPanelMapping> get_TargetHotkeyIntKey() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+
+===== IDamageModifierTextDisplay (interface) RGame\Uncapped\UI\IDamageModifierTextDisplay.cs =====
+  M public string get_TargetRequirementText() { }
+  M public string GetTooltipText(StaticGameData staticGameData, DamageModifierDisplayConfig displayConfig, IntKey<EntityLabel> entityLabel) { }
+
+===== IModelObserver (interface) RGame\Uncapped\UI\IModelObserver.cs =====
+  M public void OnModelChanged() { }
+  M public void OnModelChanged(Arg0 _) { }
+  M public void OnModelChanged(Arg0 _, Arg1 _1) { }
+  M public void OnModelChanged(Arg0 _, Arg1 _1, Arg2 _2) { }
+
+===== IPlayerProfile (interface) RGame\Uncapped\UI\IPlayerProfile.cs =====
+  M public ISeasonStats[] get_PreviousSeasonStats() { }
+  M public ISeasonStats get_Stats1v1() { }
+  M public ISeasonStats get_Stats2v2() { }
+  M public ISeasonStats get_Stats2v2Arranged() { }
+  M public int get_TotalSeasonLevels() { }
+  M public int get_TotalWins() { }
+
+===== IResetOptionItem (interface) RGame\Uncapped\UI\IResetOptionItem.cs =====
+  M public bool RequiresClientRestart() { }
+  M public void ResetSetting() { }
+
+===== IRevertOptionItem (interface) RGame\Uncapped\UI\IRevertOptionItem.cs =====
+  M public void RevertSetting() { }
+
+===== ISeasonStats (interface) RGame\Uncapped\UI\ISeasonStats.cs =====
+  M public GameMode get_GameMode() { }
+  M public MatchmakingLeague get_League() { }
+  M public int get_Rank() { }
+  M public int get_Rating() { }
+  M public int get_Season() { }
+
+===== InGamePlayerProfileVM (class) RGame\Uncapped\UI\InGamePlayerProfileVM.cs =====
+  F DeckVM _deckVM; //Field offset: 0x58
+  F CosmeticItemVM _portraitCosmeticVM; //Field offset: 0x60
+  F CosmeticItemVM _bannerCosmeticVM; //Field offset: 0x68
+  F string _playerName; //Field offset: 0x70
+  F string _playerRating; //Field offset: 0x78
+  F ClientGlobalConfigDefinition _clientGlobalConfigDefinition; //Field offset: 0x80
+  F Simulation _simulation; //Field offset: 0x88
+  F ProvingGroundsRuntime _provingGrounds; //Field offset: 0x90
+  M public InGamePlayerProfileVM() { }
+  M public DeckVM get_PlayerDeckVM() { }
+  M public string get_PlayerName() { }
+  M public string get_PlayerRating() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M protected virtual void RefreshViewModel() { }
+
+===== IngameMusicTrackModel (class) RGame\Uncapped\UI\IngameMusicTrackModel.cs =====
+  M public IngameMusicTrackModel(IngameMusicTrackElement musicTrackElement, bool isSelected) { }
+  M public IntKey<FactionType> get_Faction() { }
+  M public bool get_IsDefaultSelected() { }
+  M public bool get_IsSelected() { }
+  M public float get_Length() { }
+  M public AudioContainer get_MusicAudioContainer() { }
+  M public LocalizedString get_Name() { }
+  M public AudioContainer get_PreviewAudioContainer() { }
+
+===== InvalidKeyBindRequestSignal (struct) RGame\Uncapped\UI\InvalidKeyBindRequestSignal.cs =====
+  F string KeyControlPath; //Field offset: 0x0
+  M public InvalidKeyBindRequestSignal(string path) { }
+
+===== InvertMousePanSettingModel (class) RGame\Uncapped\UI\InvertMousePanSettingModel.cs =====
+  M public InvertMousePanSettingModel() { }
+  M public virtual void ApplyChange(bool isChecked) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== ItemPurchaseModel (class) RGame\Uncapped\UI\ItemPurchaseModel.cs =====
+  M public ItemPurchaseModel(IntKey<Entitlement> item, SteamDigitalCurrencyType currencyType, uint amount = 1) { }
+  M public uint get_Amount() { }
+  M public SteamDigitalCurrencyType get_CurrencyType() { }
+  M public IntKey<Entitlement> get_Item() { }
+
+===== KRComplianceInjectedMessage (class) RGame\Uncapped\UI\KRComplianceInjectedMessage.cs =====
+  F string Type; //Field offset: 0x10
+  F int Code; //Field offset: 0x18
+  M public KRComplianceInjectedMessage() { }
+
+===== LeaguePromotionModel (class) RGame\Uncapped\UI\LeaguePromotionModel.cs =====
+  F MatchmakingLeague League; //Field offset: 0x10
+  M public LeaguePromotionModel() { }
+
+===== LinearInterpolationUtil (class) RGame\Uncapped\UI\LinearInterpolationUtil.cs =====
+  M public static float DenormalizeValue(float normalizedValue, float min, float max, float defaultValue) { }
+  M public static float NormalizeValue(float realValue, float min, float max, float defaultValue) { }
+  M public static float Remap(float value, float originalMin, float originalMax, float targetMin, float targetMax) { }
+
+===== LoadingScreenModel (class) RGame\Uncapped\UI\LoadingScreenModel.cs =====
+  F ShowLoadingScreenSignal Signal; //Field offset: 0x10
+  M public LoadingScreenModel(ShowLoadingScreenSignal signal) { }
+
+===== LoadingTooltipVM (class) RGame\Uncapped\UI\LoadingTooltipVM.cs =====
+  F LoadingTooltips _loadingTooltips; //Field offset: 0x50
+  F ProvingGroundsRuntime _provingGrounds; //Field offset: 0x58
+  F string _localizedTooltip; //Field offset: 0x60
+  M public LoadingTooltipVM() { }
+  M public string get_LocalizedTooltip() { }
+  M public virtual void Initialize() { }
+  M public void set_LocalizedTooltip(string value) { }
+  M public void UpdateTooltip() { }
+
+===== LocalizedStringToSingleElementStringArrayConverter (class) RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\LocalizedStringToSingleElementStringArrayConverter.cs =====
+  M public LocalizedStringToSingleElementStringArrayConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== LogInterpolationUtil (class) RGame\Uncapped\UI\LogInterpolationUtil.cs =====
+  M public static float ConvertFromLogScale(float sliderValue, float minValue, float maxValue) { }
+  M public static float ConvertToLogScale(float realValue, float minValue, float maxValue) { }
+
+===== MasterVolumeSettingModel (class) RGame\Uncapped\UI\MasterVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public MasterVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== MatchPlayerProfileModel (class) RGame\Uncapped\UI\MatchPlayerProfileModel.cs =====
+  F string PlayerName; //Field offset: 0x10
+  F uint AllianceId; //Field offset: 0x18
+  F ulong SteamId; //Field offset: 0x20
+  F GameMode GameMode; //Field offset: 0x28
+  F int Rating; //Field offset: 0x2C
+  F MatchmakingLeague League; //Field offset: 0x30
+  F IntKey<CosmeticItem> Portrait; //Field offset: 0x34
+  F IntKey<CosmeticItem> Banner; //Field offset: 0x38
+  F Deck PlayerDeck; //Field offset: 0x40
+  F bool IsAlias; //Field offset: 0x48
+  F bool IsAi; //Field offset: 0x49
+  F bool IsReplay; //Field offset: 0x4A
+  M public MatchPlayerProfileModel() { }
+
+===== MatchVSAIButtonVM (class) RGame\Uncapped\UI\MatchVSAIButtonVM.cs =====
+  F GameMode _gameModeSelection; //Field offset: 0x50
+  F IGameSettingController _gameSettingController; //Field offset: 0x58
+  F ServiceManager _serviceManager; //Field offset: 0x60
+  M public MatchVSAIButtonVM() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public void OnMatch1VSAIDeckEditScreenButtonClicked() { }
+  M public void OnMatch1VSAIMainScreenButtonClicked() { }
+
+===== MatchZeroXpReason (enum) RGame\Uncapped\UI\MatchZeroXpReason.cs =====
+
+===== MatchmakingStateModel (class) RGame\Uncapped\UI\MatchmakingStateModel.cs =====
+  F FrontServerIntegration _matchmakingFrontEnd; //Field offset: 0x10
+  F SignalRouter _signalRouter; //Field offset: 0x18
+  F Action _modelChanged; //Field offset: 0x20
+  M public MatchmakingStateModel(FrontServerIntegration frontend, SignalRouter signalRouter) { }
+  M public bool get_CurrentlyInQueue() { }
+  M public DateTime get_CurrentServerTime() { }
+  M public bool get_HasSentPendingCustomGameInvite() { }
+  M public GameMode get_MatchmakingGameMode() { }
+  M public MatchmakingStatus get_MatchmakingStatus() { }
+  M public Party get_Party() { }
+  M public PartyInvite get_PartyInvite() { }
+  M public List<MatchmakingPartyMember> get_PartyMembers() { }
+  M public int get_PendingPartyInviteCount() { }
+  M public PlayerHandleWithName get_PlayerHandle() { }
+  M public DateTime get_TimeEnteredQueue() { }
+  M public override void Observe(IModelObserver observer) { }
+  M public override void Unobserve(IModelObserver observer) { }
+
+===== MenuFrameCapSettingModel (class) RGame\Uncapped\UI\MenuFrameCapSettingModel.cs =====
+  M public MenuFrameCapSettingModel() { }
+  M public virtual void ApplyChange(bool isChecked) { }
+  M public virtual void CreateModel() { }
+  M public virtual void ResetSetting() { }
+
+===== MenuPlayerModel (class) RGame\Uncapped\UI\MenuPlayerModel.cs =====
+  M public MenuPlayerModel(PlayerHandleWithName playerHandle, IntKey<CosmeticItem> bannerId, IntKey<CosmeticItem> portraitId, int rating, MatchmakingLeague league) { }
+  M public IntKey<CosmeticItem> get_BannerId() { }
+  M public MatchmakingLeague get_League() { }
+  M public PlayerHandleWithName get_PlayerHandle() { }
+  M public IntKey<CosmeticItem> get_PortraitId() { }
+  M public int get_Rating() { }
+
+===== MenuPlayerVM (class) RGame\Uncapped\UI\MenuPlayerVM.cs =====
+  F string _name; //Field offset: 0x58
+  F int _rating; //Field offset: 0x60
+  F MatchmakingLeague _league; //Field offset: 0x64
+  F bool _isLocalPlayer; //Field offset: 0x68
+  F bool _isSteamFriend; //Field offset: 0x69
+  F CosmeticItemVM[] _bannerVMs; //Field offset: 0x70
+  F CosmeticItemVM[] _portraitVMs; //Field offset: 0x78
+  F ClientGlobalConfigDefinition _clientConfig; //Field offset: 0x80
+  F FrontServerIntegration _frontServer; //Field offset: 0x88
+  F UncappedSteamFriends _steamFriends; //Field offset: 0x90
+  M public MenuPlayerVM() { }
+  M public bool get_IsLocalPlayer() { }
+  M public bool get_IsSteamFriend() { }
+  M public MatchmakingLeague get_League() { }
+  M public string get_Name() { }
+  M public int get_Rating() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== MeshQualitySettingModel (class) RGame\Uncapped\UI\MeshQualitySettingModel.cs =====
+  M public MeshQualitySettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== MockPlayerProfile (class) RGame\Uncapped\UI\MockPlayerProfile.cs =====
+  M public MockPlayerProfile() { }
+  M public override ISeasonStats[] get_PreviousSeasonStats() { }
+  M public override ISeasonStats get_Stats1v1() { }
+  M public override ISeasonStats get_Stats2v2() { }
+  M public override ISeasonStats get_Stats2v2Arranged() { }
+  M public override int get_TotalSeasonLevels() { }
+  M public override int get_TotalWins() { }
+  M public void set_PreviousSeasonStats(ISeasonStats[] value) { }
+  M public void set_Stats1v1(ISeasonStats value) { }
+  M public void set_Stats2v2(ISeasonStats value) { }
+  M public void set_Stats2v2Arranged(ISeasonStats value) { }
+  M public void set_TotalSeasonLevels(int value) { }
+  M public void set_TotalWins(int value) { }
+
+===== MockSeasonStats (class) RGame\Uncapped\UI\MockSeasonStats.cs =====
+  M public MockSeasonStats() { }
+  M public override GameMode get_GameMode() { }
+  M public override MatchmakingLeague get_League() { }
+  M public override int get_Rank() { }
+  M public override int get_Rating() { }
+  M public override int get_Season() { }
+  M public void set_GameMode(GameMode value) { }
+  M public void set_League(MatchmakingLeague value) { }
+  M public void set_Rank(int value) { }
+  M public void set_Rating(int value) { }
+  M public void set_Season(int value) { }
+
+===== MockShopData (class) RGame\Uncapped\UI\MockShopData.cs =====
+  M public MockShopData() { }
+  M public List<IntKey`1<Entitlement>> get_Bundles() { }
+  M public List<IntKey`1<Entitlement>> get_DailyDeals() { }
+  M public List<IntKey`1<Entitlement>> get_Featured() { }
+  M public void set_Bundles(List<IntKey`1<Entitlement>> value) { }
+  M public void set_DailyDeals(List<IntKey`1<Entitlement>> value) { }
+  M public void set_Featured(List<IntKey`1<Entitlement>> value) { }
+
+===== MouseSensitivitySettingModel (class) RGame\Uncapped\UI\MouseSensitivitySettingModel.cs =====
+  F float _mouseSensitivityMinValue; //Field offset: 0x30
+  F float _mouseSensitivityMaxValue; //Field offset: 0x34
+  M public MouseSensitivitySettingModel() { }
+  M public virtual void ApplyChange(float parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== MusicFactionFilter (enum) RGame\Uncapped\UI\MusicFactionFilter.cs =====
+
+===== MusicVolumeSettingModel (class) RGame\Uncapped\UI\MusicVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public MusicVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== NavigationStackEventListenerVM (class) RGame\Uncapped\UI\NavigationStackEventListenerVM.cs =====
+  F NavigationStack _navigationStack; //Field offset: 0x50
+  F bool _isStackEmpty; //Field offset: 0x58
+  M public NavigationStackEventListenerVM() { }
+  M public bool get_IsStackEmpty() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void Release() { }
+
+===== OptionPresetEnumDropdownVM (class) RGame\Uncapped\UI\OptionPresetEnumDropdownVM.cs =====
+  M public OptionPresetEnumDropdownVM() { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+
+===== OptionSettingEnumModel (class) RGame\Uncapped\UI\OptionSettingEnumModel.cs =====
+  M protected OptionSettingEnumModel() { }
+  M protected void ApplyChangeToSingleEnumVariable(Variable variable) { }
+  M public Enum get_OptionEnumDropdownSavedItem() { }
+  M public Enum[] get_WhiteListedEnumValues() { }
+  M public void set_OptionEnumDropdownSavedItem(Enum value) { }
+  M public void set_WhiteListedEnumValues(Enum[] value) { }
+
+===== OptionSettingModel (class) RGame\Uncapped\UI\OptionSettingModel.cs =====
+  F Action OptionSettingChanged; //Field offset: 0x10
+  M protected OptionSettingModel() { }
+  M public abstract void ApplyChange(object parameter) { }
+  M public abstract void CreateModel() { }
+  M public override void LoadSetting() { }
+  M public override void Observe(IModelObserver observer) { }
+  M public abstract void ResetSetting() { }
+  M public override void RevertSetting() { }
+  M public override void SubscribeRelatedEvents() { }
+  M public override void Unobserve(IModelObserver observer) { }
+  M public override void UnsubscribeRelatedEvents() { }
+
+===== OptionSettingRangeModel (class) RGame\Uncapped\UI\OptionSettingRangeModel.cs =====
+  F float _defaultSliderMinValue; //Field offset: 0x18
+  F float _defaultSliderMaxValue; //Field offset: 0x1C
+  M protected OptionSettingRangeModel() { }
+  M public float get_OptionSliderMaxValue() { }
+  M public float get_OptionSliderMinValue() { }
+  M public float get_OptionSliderSavedValue() { }
+  M public void set_OptionSliderMaxValue(float value) { }
+  M public void set_OptionSliderMinValue(float value) { }
+  M public void set_OptionSliderSavedValue(float value) { }
+
+===== OptionSettingStringListModel (class) RGame\Uncapped\UI\OptionSettingStringListModel.cs =====
+  F LocalizedString OptionItemLocalizedString; //Field offset: 0x28
+  M protected OptionSettingStringListModel() { }
+  M public List<String> get_OptionStringDropdownItem() { }
+  M public string get_OptionStringDropdownSavedItem() { }
+  M public void set_OptionStringDropdownItem(List<String> value) { }
+  M public void set_OptionStringDropdownSavedItem(string value) { }
+
+===== OptionSettingToggleModel (class) RGame\Uncapped\UI\OptionSettingToggleModel.cs =====
+
+===== ToggleOptionChangedCallback (class) RGame\Uncapped\UI\OptionSettingToggleModel.cs =====
+  F ToggleOptionChangedCallback ToggleOptionChanged; //Field offset: 0x20
+  M public ToggleOptionChangedCallback(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(bool isChecked, AsyncCallback callback, object object) { }
+  M public override void EndInvoke(IAsyncResult result) { }
+  M public override void Invoke(bool isChecked) { }
+  M protected OptionSettingToggleModel() { }
+  M public bool get_OptionToggleSavedValue() { }
+  M public void set_OptionToggleSavedValue(bool value) { }
+
+===== OptionSettingVM (class) RGame\Uncapped\UI\OptionSettingVM`1.cs =====
+  F IntKey<OptionSettingElement> _optionSettingElement; //Field offset: 0x0
+  F IUIObjectPool _pool; //Field offset: 0x0
+  F SignalRouter _signalRouter; //Field offset: 0x0
+  F IntKey<OptionSettingElement> _optionSettingIntKey; //Field offset: 0x0
+  M public OptionSettingVM`1() { }
+  M public IntKey<OptionSettingElement> get_OptionSettingIntKey() { }
+  M public virtual void Initialize() { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+  M public override bool RequiresClientRestart() { }
+  M public override void ResetSetting() { }
+  M public override void RevertSetting() { }
+  M protected void set_OptionSettingIntKey(IntKey<OptionSettingElement> value) { }
+  M public void ShowSettingChangedPrompt() { }
+
+===== PageButtonModel (class) RGame\Uncapped\UI\PageButtonModel.cs =====
+  M public PageButtonModel(int pageIndex, bool isSelected) { }
+  M public bool get_IsSelected() { }
+  M public int get_PageIndex() { }
+
+===== PingCastType (enum) RGame\Uncapped\UI\PingCastType.cs =====
+
+===== PingDisplayType (enum) RGame\Uncapped\UI\PingDisplayType.cs =====
+
+===== PlayerProfileModel (class) RGame\Uncapped\UI\PlayerProfileModel.cs =====
+  M public PlayerProfileModel(Deck mostPlayedDeck, IPlayerProfile playerProfile) { }
+  M public Deck get_MostPlayedDeck() { }
+  M public IPlayerProfile get_PlayerProfile() { }
+
+===== PointerInputHandler (class) RGame\Uncapped\UI\PointerInputHandler.cs =====
+  M public PointerInputHandler() { }
+  M public Action get_PointerDown() { }
+  M public void set_PointerDown(Action value) { }
+
+===== PostGameRewardItemModel (class) RGame\Uncapped\UI\PostGameRewardItemModel.cs =====
+  F IntKey<Entitlement> RewardIntKey; //Field offset: 0x10
+  F bool Collected; //Field offset: 0x14
+  F bool Locked; //Field offset: 0x15
+  F string ToolTip; //Field offset: 0x18
+  F string RewardText; //Field offset: 0x20
+  M public PostGameRewardItemModel() { }
+
+===== PostGameRewardItemVM (class) RGame\Uncapped\UI\PostGameRewardItemVM.cs =====
+  F RewardItemVM _rewardItem; //Field offset: 0x58
+  F bool _collected; //Field offset: 0x60
+  F bool _locked; //Field offset: 0x61
+  F string _toolTip; //Field offset: 0x68
+  M public PostGameRewardItemVM() { }
+  M public bool get_Collected() { }
+  M public bool get_Locked() { }
+  M public string get_RewardToolTip() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== PracticeVAIButtonAccessor (class) RGame\Uncapped\UI\PracticeVAIButtonAccessor.cs =====
+  M public PracticeVAIButtonAccessor() { }
+
+===== ProgressionPageButtonModel (class) RGame\Uncapped\UI\ProgressionPageButtonModel.cs =====
+  M public ProgressionPageButtonModel(int pageIndex, bool isSelected, ProgressionVM progressionMainScreenVM) { }
+  M public ProgressionVM get_ProgressionMainScreenVM() { }
+
+===== ProgressionRewardItemPagerModel (class) RGame\Uncapped\UI\ProgressionRewardItemPagerModel.cs =====
+  M public ProgressionRewardItemPagerModel(UIElementContainer<ProgressionRewardItemVM> container, List<ProgressionRewardItemRuntime> elements) { }
+
+===== ProvingGroundsButtonAccessor (class) RGame\Uncapped\UI\ProvingGroundsButtonAccessor.cs =====
+  M public ProvingGroundsButtonAccessor() { }
+
+===== ProvingGroundsButtonVM (class) RGame\Uncapped\UI\ProvingGroundsButtonVM.cs =====
+  F ProgressBarVM _progressBar; //Field offset: 0x58
+  F ServiceManager _serviceManager; //Field offset: 0x60
+  F IMenuFlowController _menuFlowController; //Field offset: 0x68
+  F ulong _currentLevel; //Field offset: 0x70
+  F ulong _maxLevel; //Field offset: 0x78
+  F bool _isComplete; //Field offset: 0x80
+  M public ProvingGroundsButtonVM() { }
+  M public ulong get_CurrentLevel() { }
+  M public bool get_IsComplete() { }
+  M public ulong get_MaxLevel() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public void OnProvingGroundsButtonClicked() { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+  M public void set_CurrentLevel(ulong value) { }
+  M public void set_MaxLevel(ulong value) { }
+
+===== ProvingGroundsMatchResultModel (class) RGame\Uncapped\UI\ProvingGroundsMatchResultModel.cs =====
+  F uint CurrentRewardLevel; //Field offset: 0x10
+  F ulong CurrentLevelWins; //Field offset: 0x18
+  F ulong WinsTillNextLevel; //Field offset: 0x20
+  M public ProvingGroundsMatchResultModel() { }
+
+===== ProvingGroundsRewardScreenState (enum) RGame\Uncapped\UI\ProvingGroundsRewardScreenState.cs =====
+
+===== ProvingGroundsRewardSubtitleState (enum) RGame\Uncapped\UI\ProvingGroundsMatchResultVM.cs =====
+  F ProgressBarVM _levelProgressBar; //Field offset: 0x58
+  F UIPlayerFunds _cost; //Field offset: 0x60
+  F UnitPreviewVM _unitPreviewVM; //Field offset: 0x68
+  F UIUnitDetailsToggleField[] _toggles; //Field offset: 0x70
+  F LocalizedString _processingErrorTitle; //Field offset: 0x78
+  F LocalizedString _processingErrorText; //Field offset: 0x80
+  F LocalizedString _processingErrorButton; //Field offset: 0x88
+  F UIEventConfigList _onAcquireItem; //Field offset: 0x90
+  F uint _currentLevel; //Field offset: 0x98
+  F uint _nextLevel; //Field offset: 0x9C
+  F ulong _currentWins; //Field offset: 0xA0
+  F ulong _requiredWins; //Field offset: 0xA8
+  F bool _showProgressSection; //Field offset: 0xB0
+  F EntitlementItemType _rewardItemEntitlementType; //Field offset: 0xB4
+  F uint _softCurrencyAmount; //Field offset: 0xB8
+  F bool _justAcquired; //Field offset: 0xBC
+  F bool _inTutorial; //Field offset: 0xBD
+  F ProvingGroundsRewardScreenState _rewardScreenState; //Field offset: 0xC0
+  F ProvingGroundsRewardSubtitleState _subtitleState; //Field offset: 0xC4
+  F ProvingGroundsRuntime _provingGrounds; //Field offset: 0xC8
+  F Cosmetics _cosmetics; //Field offset: 0xD0
+  F IMenuSceneManager _menuSceneManager; //Field offset: 0xD8
+  F ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0xE0
+  F IStaticGameDataProvider _staticGameDataProvider; //Field offset: 0xE8
+  F SignalRouter _signalRouter; //Field offset: 0xF0
+  F NavigationStack _navigationStack; //Field offset: 0xF8
+  F MatchDataManager _matchDataManager; //Field offset: 0x100
+  F IAudioManager _audioManager; //Field offset: 0x108
+  F TutorialConfig _tutorialConfig; //Field offset: 0x110
+  F ProgressionRewardItemRuntime _rewardItem; //Field offset: 0x118
+  F ulong _previousLevelWins; //Field offset: 0x120
+  F ulong _previousRequiredWins; //Field offset: 0x128
+  F AudioOwner _audioOwner; //Field offset: 0x130
+  M public ProvingGroundsMatchResultVM() { }
+  M public uint get_CurrentLevel() { }
+  M public ulong get_CurrentWins() { }
+  M public bool get_InTutorial() { }
+  M public bool get_JustAcquired() { }
+  M public uint get_NextLevel() { }
+  M public ulong get_RequiredWins() { }
+  M public EntitlementItemType get_RewardItemEntitlementType() { }
+  M public ProvingGroundsRewardScreenState get_RewardScreenState() { }
+  M public bool get_ShowProgressSection() { }
+  M public uint get_SoftCurrencyAmount() { }
+  M public ProvingGroundsRewardSubtitleState get_SubtitleState() { }
+  M public void OnContinue() { }
+  M public void OnProgressChange(float progress) { }
+  M protected virtual void RefreshViewModel() { }
+  M public void set_RewardItemEntitlementType(EntitlementItemType value) { }
+
+===== ProvingGroundsScreenAccessor (class) RGame\Uncapped\UI\ProvingGroundsScreenAccessor.cs =====
+  M public ProvingGroundsScreenAccessor() { }
+
+===== ProvingGroundsScreenBackAccessor (class) RGame\Uncapped\UI\ProvingGroundsScreenBackAccessor.cs =====
+  M public ProvingGroundsScreenBackAccessor() { }
+
+===== ProvingGroundsUnitChoiceModel (class) RGame\Uncapped\UI\ProvingGroundsUnitChoiceModel.cs =====
+  F IntKey<UnitType> Unit1; //Field offset: 0x10
+  F IntKey<UnitType> Unit2; //Field offset: 0x14
+  M public ProvingGroundsUnitChoiceModel() { }
+
+===== RatingChangeStatus (enum) RGame\Uncapped\UI\MatchResultVM.cs =====
+  F GameObject _winnerIconPlayer; //Field offset: 0x58
+  F GameObject _winnerIconOpponent; //Field offset: 0x60
+  F MatchPlayerProfileVM[] _players; //Field offset: 0x68
+  F GameMode _gameModeEnum; //Field offset: 0x70
+  F bool _isFakePracticeVSAI; //Field offset: 0x74
+  F bool _showRating; //Field offset: 0x75
+  F bool _showRatingChange; //Field offset: 0x76
+  F MatchmakingLeague _league; //Field offset: 0x78
+  F int _rating; //Field offset: 0x7C
+  F int _ratingChange; //Field offset: 0x80
+  F RatingChangeStatus _ratingChangeType; //Field offset: 0x84
+  F bool _showSCReward; //Field offset: 0x88
+  F bool _showSCRewardEarned; //Field offset: 0x89
+  F int _scRewardAmount; //Field offset: 0x8C
+  F int _scAmountChange; //Field offset: 0x90
+  F Simulation _simulation; //Field offset: 0x98
+  F ServiceManager _serviceManager; //Field offset: 0xA0
+  F SignalRouter _signalRouter; //Field offset: 0xA8
+  F NavigationStack _navigationStack; //Field offset: 0xB0
+  F UnitCounterClientConfig _unitCountersConfig; //Field offset: 0xB8
+  F ProvingGroundsRuntime _provingGrounds; //Field offset: 0xC0
+  M public MatchResultVM() { }
+  M public GameMode get_GameModeEnum() { }
+  M public bool get_IsFakePracticeVSAI() { }
+  M public MatchmakingLeague get_League() { }
+  M public int get_Rating() { }
+  M public int get_RatingChange() { }
+  M public RatingChangeStatus get_RatingChangeType() { }
+  M public int get_SCAmountChange() { }
+  M public int get_SCReward() { }
+  M public bool get_ShowRating() { }
+  M public bool get_ShowRatingChange() { }
+  M public bool get_ShowSCReward() { }
+  M public bool get_ShowSCRewardEarned() { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public void OnContinue() { }
+  M protected virtual void RefreshViewModel() { }
+  M public virtual void Release() { }
+  M public void set_IsFakePracticeVSAI(bool value) { }
+
+===== RecommendedDeckContainerAccessor (class) RGame\Uncapped\UI\RecommendedDeckContainerAccessor.cs =====
+  M public RecommendedDeckContainerAccessor() { }
+
+===== RefreshPresetDisplaySignal (struct) RGame\Uncapped\UI\RefreshPresetDisplaySignal.cs =====
+  F GraphicsPreset NewPreset; //Field offset: 0x0
+
+===== RefreshRateSettingModel (class) RGame\Uncapped\UI\RefreshRateSettingModel.cs =====
+  F List<String> _availableRefreshRateStrings; //Field offset: 0x30
+  F List<RefreshRate> _availableRefreshRates; //Field offset: 0x38
+  M public RefreshRateSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== RegionSettingModel (class) RGame\Uncapped\UI\RegionSettingModel.cs =====
+  F ServerFlags serverFlags; //Field offset: 0x20
+  F AccountService _accountService; //Field offset: 0x28
+  M public <GetSupportedRegions>d__8(int <>1__state) { }
+  M public RegionSettingModel() { }
+  M public virtual void ApplyChange(int parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== RewardDisplayListModel (class) RGame\Uncapped\UI\RewardDisplayListModel.cs =====
+  F List<IntKey`1<Entitlement>> Rewards; //Field offset: 0x10
+  M public RewardDisplayListModel() { }
+
+===== RewardGrantedDialogModel (class) RGame\Uncapped\UI\RewardGrantedDialogModel.cs =====
+  F List<EndOfGameProgressionReward> Rewards; //Field offset: 0x10
+  M public RewardGrantedDialogModel() { }
+
+===== SFXVolumeSettingModel (class) RGame\Uncapped\UI\SFXVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public SFXVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== ScreenPercentageEnum (enum) RGame\Uncapped\UI\ScreenPercentageEnum.cs =====
+
+===== ScreenPercentageSettingModel (class) RGame\Uncapped\UI\ScreenPercentageSettingModel.cs =====
+  F Int32[] AvailableScreenPercentages; //Field offset: 0x0
+  M public ScreenPercentageSettingModel() { }
+  M public virtual void ApplyChange(int dropdownIndex) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== ScreenResolutionSettingModel (class) RGame\Uncapped\UI\ScreenResolutionSettingModel.cs =====
+  F LockAspectRatioSettings _aspectRatioSettings; //Field offset: 0x30
+  F List<Resolution> _availableResolutions; //Field offset: 0x38
+  F Tuple<Int32, Int32> _previousScreenResolution; //Field offset: 0x40
+  M public <>c() { }
+  M internal int <CreateModel>b__12_0(Resolution res) { }
+  M internal int <CreateModel>b__12_1(Resolution res) { }
+  M public ScreenResolutionSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void RevertSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== SeasonBadgesModel (class) RGame\Uncapped\UI\SeasonBadgesModel.cs =====
+  M public SeasonBadgesModel(ISeasonStats[] seasonStats) { }
+  M public ISeasonStats[] get_SeasonStats() { }
+
+===== SeasonStatsRankAscendingComparer (class) RGame\Uncapped\UI\SeasonStatsRankAscendingComparer.cs =====
+  F SeasonStatsRankAscendingComparer Instance; //Field offset: 0x0
+  M public SeasonStatsRankAscendingComparer() { }
+  M public override int Compare(ISeasonStats a, ISeasonStats b) { }
+  M public static SeasonStatsRankAscendingComparer GetInstance() { }
+
+===== SelectNextCollectionUnitSignal (struct) RGame\Uncapped\UI\SelectNextCollectionUnitSignal.cs =====
+  M public SelectNextCollectionUnitSignal(IntKey<UnitType> currentUnit, bool isPrevious) { }
+  M public IntKey<UnitType> get_CurrentUnit() { }
+  M public bool get_IsPrevious() { }
+
+===== SelectUnitsScreenAccessor (class) RGame\Uncapped\UI\SelectUnitsScreenAccessor.cs =====
+  M public SelectUnitsScreenAccessor() { }
+
+===== SelectableBindReceiver (class) RGame\Uncapped\UI\SelectableBindReceiver.cs =====
+  F BaseEventData _baseEventData; //Field offset: 0x38
+  F bool _isSelected; //Field offset: 0x40
+  M public SelectableBindReceiver() { }
+  M public bool get_IsSelected() { }
+  M protected void OnEnable() { }
+  M public void set_IsSelected(bool value) { }
+
+===== ShaderQualitySettingModel (class) RGame\Uncapped\UI\ShaderQualitySettingModel.cs =====
+  M public ShaderQualitySettingModel() { }
+  M public virtual void ApplyChange(int parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== ShadowQualitySettingModel (class) RGame\Uncapped\UI\ShadowQualitySettingModel.cs =====
+  M public ShadowQualitySettingModel() { }
+  M public virtual void ApplyChange(int parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== ShopMainScreenPreviewElementVM (class) RGame\Uncapped\UI\ShopMainScreenPreviewElementVM.cs =====
+  F EntitlementVM ItemVM; //Field offset: 0x50
+  F Action<ShopPreviewElementClickedSignal> OnClick; //Field offset: 0x58
+  M public ShopMainScreenPreviewElementVM() { }
+  M public void SendItemPreviewClickedSignal() { }
+
+===== ShopPreviewElementClickedSignal (struct) RGame\Uncapped\UI\ShopPreviewElementClickedSignal.cs =====
+  F EntitlementModel Model; //Field offset: 0x0
+
+===== ShopPreviewItemClickedSignal (struct) RGame\Uncapped\UI\ShopPreviewItemClickedSignal.cs =====
+  F EntitlementModel Model; //Field offset: 0x0
+
+===== ShopRewardEntitlementModel (class) RGame\Uncapped\UI\ShopRewardEntitlementModel.cs =====
+  F IntKey<Entitlement> EntitlementKey; //Field offset: 0x10
+  F int ItemCount; //Field offset: 0x14
+  F bool IsSeasonItem; //Field offset: 0x18
+  M public ShopRewardEntitlementModel(IntKey<Entitlement> entitlementKey, int itemCount, bool isSeasonItem) { }
+
+===== SingleDamageModifierDisplay (class) RGame\Uncapped\UI\SingleDamageModifierDisplay.cs =====
+  F IDamageModifierTextDisplay[] TextDisplays; //Field offset: 0x10
+  F UnitTrait Traits; //Field offset: 0x18
+  M public <Uncapped-UI-IDamageModifierDisplay-GetDamageModifierDisplays>d__2(int <>1__state) { }
+  M public SingleDamageModifierDisplay() { }
+
+===== SingleUnitDamageModifierTextDisplay (class) RGame\Uncapped\UI\SingleUnitDamageModifierTextDisplay.cs =====
+  F IntKey<UnitType> _unit; //Field offset: 0x10
+  M public SingleUnitDamageModifierTextDisplay() { }
+
+===== SocialLinkRewardItemRuntime (class) RGame\Uncapped\UI\SocialLinkRewardItemRuntime.cs =====
+  F Action RuntimeItemUpdated; //Field offset: 0x20
+  M public SocialLinkRewardItemRuntime() { }
+  M public static SocialLinkRewardItemRuntime FromProto(SocialLinkRewardItemState state) { }
+  M public bool get_IsTwitchReward() { }
+  M public Reward get_Reward() { }
+  M public SocialLinkTypeFlag get_SocialLinkType() { }
+  M public RewardState get_State() { }
+  M public override void Observe(IModelObserver observer) { }
+  M public override void Unobserve(IModelObserver observer) { }
+
+===== SpeakerConfigurationSettingModel (class) RGame\Uncapped\UI\SpeakerConfigurationSettingModel.cs =====
+  F String[] _availableConfigSettings; //Field offset: 0x28
+  M public SpeakerConfigurationSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== SplitDamageModifierDisplay (class) RGame\Uncapped\UI\SplitDamageModifierDisplay.cs =====
+  F SingleDamageModifierDisplay[] Displays; //Field offset: 0x10
+  M public SplitDamageModifierDisplay() { }
+
+===== StringToSingleElementStringArrayConverter (class) RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\StringToSingleElementStringArrayConverter.cs =====
+  M public StringToSingleElementStringArrayConverter() { }
+  M public override bool CanConvert(Type source, Type target) { }
+  M public override object Convert(object value, Type target) { }
+  M public override bool get_registerToConverterRegistry() { }
+  M public override Type get_sourceType() { }
+  M public override Type get_targetType() { }
+
+===== TMPDropdownEnumBindReceiver (class) RGame\Uncapped\UI\TMPDropdownEnumBindReceiver.cs =====
+  F EnumKeyValuePair<LocalizedString> pair; //Field offset: 0x10
+  F UnityEvent<Int32> EnumValueChanged; //Field offset: 0x30
+  F Enum _selectedEnumValue; //Field offset: 0x38
+  F Enum[] _whitelistDropdownOptions; //Field offset: 0x40
+  F TMP_Dropdown _tmpDropdown; //Field offset: 0x48
+  F List<Int32> _dropdownEnumValues; //Field offset: 0x50
+  M public <>c__DisplayClass21_0() { }
+  M internal bool <PopulateDropdownOptions>b__0(Enum whitelistOption) { }
+  M public TMPDropdownEnumBindReceiver() { }
+  M public SerializableType get_EnumType() { }
+  M public Enum get_SelectedEnumValue() { }
+  M public EnumToLocalizedStringTransformer get_StringOptions() { }
+  M public Enum[] get_WhitelistDropdownOptions() { }
+  M public void set_SelectedEnumValue(Enum value) { }
+  M public void set_WhitelistDropdownOptions(Enum[] value) { }
+
+===== TMPDropdownStringListBindReceiver (class) RGame\Uncapped\UI\TMPDropdownStringListBindReceiver.cs =====
+  F UnityEvent<Int32> DropdownValueChanged; //Field offset: 0x20
+  F List<String> _dropdownOptions; //Field offset: 0x28
+  F string _currentOption; //Field offset: 0x30
+  F TMP_Dropdown _tmpDropdown; //Field offset: 0x38
+  M public TMPDropdownStringListBindReceiver() { }
+  M public string get_CurrentOption() { }
+  M public List<String> get_DropdownOptions() { }
+  M public void set_CurrentOption(string value) { }
+  M public void set_DropdownOptions(List<String> value) { }
+
+===== TagTextWithColorOperator (class) RGame\Uncapped\UI\TagTextWithColorOperator.cs =====
+  M public TagTextWithColorOperator() { }
+  M protected virtual string PerformOperation(string text, IntKey<ColorType> colorTag) { }
+
+===== TextureQualitySettingModel (class) RGame\Uncapped\UI\TextureQualitySettingModel.cs =====
+  M public TextureQualitySettingModel() { }
+  M public virtual void ApplyChange(int parameter) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+  M public virtual void SubscribeRelatedEvents() { }
+  M public virtual void UnsubscribeRelatedEvents() { }
+
+===== TimerBoolVM (class) RGame\Uncapped\UI\TimerBoolVM.cs =====
+  F bool _triedToStartBeforeInitialize; //Field offset: 0x50
+  F CoroutineHandle _timerHandle; //Field offset: 0x54
+  F float SecondsToShow; //Field offset: 0x58
+  F bool _isActiveValue; //Field offset: 0x5C
+  M public <<TriggerActivation>g__Complete|9_0>d(int <>1__state) { }
+  M public TimerBoolVM() { }
+  M public bool get_IsActiveValue() { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+  M public void TriggerActivation() { }
+  M public void TriggerCompletion() { }
+
+===== UIAudioComponent (class) RGame\Uncapped\UI\UIAudioComponent.cs =====
+  F IAudioManager _audioManager; //Field offset: 0x20
+  F UIAudioEventConfig _audio; //Field offset: 0x28
+  M public UIAudioComponent() { }
+  M public void Play() { }
+
+===== UIBoundButtonHotkeyText (class) RGame\Uncapped\UI\UIBoundButtonHotkeyText.cs =====
+  F TMP_Text _hotkeyText; //Field offset: 0x38
+  F SignalRouter _signalRouter; //Field offset: 0x40
+  F AbstractBindButtonToInputAction _bindButtonToInputAction; //Field offset: 0x48
+  M public UIBoundButtonHotkeyText() { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+
+===== UIButtonAudioComponent (class) RGame\Uncapped\UI\UIButtonAudioComponent.cs =====
+  F IAudioManager _audioManager; //Field offset: 0x20
+  F IntKey<UIButtonAudioType> _type; //Field offset: 0x28
+  F AudioChannelType _channel; //Field offset: 0x2C
+  F SoundEventType _event; //Field offset: 0x30
+  F Selectable _selectable; //Field offset: 0x38
+  M public UIButtonAudioComponent() { }
+
+===== UICanvasOverride (class) RGame\Uncapped\UI\UICanvasOverride.cs =====
+  F Canvas _canvas; //Field offset: 0x20
+  F GraphicRaycaster _graphicRaycaster; //Field offset: 0x28
+  F int _sortingOrder; //Field offset: 0x30
+  F AdditionalCanvasShaderChannels _additionalCanvasShaderChannels; //Field offset: 0x34
+  F LayerMask _blockingMask; //Field offset: 0x38
+  M public UICanvasOverride() { }
+  M protected void LateUpdate() { }
+  M public void UpdateCanvas(bool addCanvas) { }
+
+===== UIContainerAudioComponent (class) RGame\Uncapped\UI\UIContainerAudioComponent.cs =====
+  F IAudioManager _audioManager; //Field offset: 0x20
+  F IntKey<UIContainerAudioType> _type; //Field offset: 0x28
+  F AudioChannelType _channel; //Field offset: 0x2C
+  F SoundEventType _event; //Field offset: 0x30
+  F UIContainer _uiContainer; //Field offset: 0x38
+  M public UIContainerAudioComponent() { }
+
+===== UICropImage (class) RGame\Uncapped\UI\UICropImage.cs =====
+  F Image _image; //Field offset: 0x20
+  F AspectRatioFitter _aspectRatioFitter; //Field offset: 0x28
+  M public UICropImage() { }
+  M public Sprite get_CroppedSprite() { }
+  M public void set_CroppedSprite(Sprite value) { }
+
+===== UIDragAndDropAudioComponent (class) RGame\Uncapped\UI\UIDragAndDropAudioComponent.cs =====
+  F IAudioManager _audioManager; //Field offset: 0x20
+  F IntKey<UIDragAndDropAudioType> _type; //Field offset: 0x28
+  F AudioChannelType _channel; //Field offset: 0x2C
+  F SoundEventType _event; //Field offset: 0x30
+  F DragAndDropVM _dragAndDropVM; //Field offset: 0x38
+  M public UIDragAndDropAudioComponent() { }
+
+===== UIDragRotatePreview (class) RGame\Uncapped\UI\UIDragRotatePreview.cs =====
+  F Graphic _graphic; //Field offset: 0x20
+  F IMenuSceneManager _menuSceneManager; //Field offset: 0x28
+  F Vector2 _lastDragPosition; //Field offset: 0x30
+  F float _rotationsPerWidth; //Field offset: 0x38
+  M public UIDragRotatePreview() { }
+
+===== UIEventConfigAttribute (class) RGame\Uncapped\UI\UIEventConfigAttribute.cs =====
+  M public UIEventConfigAttribute() { }
+
+===== UIFriendVMContainer (class) RGame\Uncapped\UI\UIFriendVMContainer.cs =====
+  M public UIFriendVMContainer() { }
+
+===== UIGameCompletedContent (class) RGame\Uncapped\UI\UIGameCompletedContent.cs =====
+  F bool isWinner; //Field offset: 0x20
+  F float waitTime; //Field offset: 0x18
+  F float _endGamePopupDelayDuration; //Field offset: 0x38
+  F float _endGamePopupDisplayTime; //Field offset: 0x3C
+  F AssetReference _gameCompleteWinUIView; //Field offset: 0x40
+  F AssetReference _gameCompleteLossUIView; //Field offset: 0x48
+  F Button _endGameContinueButton; //Field offset: 0x50
+  F CoroutineHandle _fadeOutPopupCoroutine; //Field offset: 0x58
+  F CoroutineHandle _endGameCoroutine; //Field offset: 0x5C
+  F AsyncOperationHandle<GameObject> _uiViewObject; //Field offset: 0x60
+  F Simulation _simulation; //Field offset: 0x80
+  F ServiceManager _serviceManager; //Field offset: 0x88
+  F bool _endGameResponseReceived; //Field offset: 0x90
+  F SimulationShutdownReason _shutdownReason; //Field offset: 0x94
+  F SignalRouter _signalRouter; //Field offset: 0x98
+  F MatchDataManager _matchData; //Field offset: 0xA0
+  M public <Coroutine_DisplayPopup>d__18(int <>1__state) { }
+  M public <Coroutine_EndSimulation>d__21(int <>1__state) { }
+  M public UIGameCompletedContent() { }
+  M public IEnumerator<Single> Coroutine_DisplayPopup(bool isWinner) { }
+  M public IEnumerator<Single> Coroutine_EndSimulation(float waitTime) { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+
+===== UIGameFeatureUnlockModel (class) RGame\Uncapped\UI\UIGameFeatureUnlockModel.cs =====
+  M public UIGameFeatureUnlockModel(RewardItemFeatureUnlock[] featureUnlocks) { }
+  M public UIGameFeatureUnlockModel(FeatureUnlockBit featureUnlockBit) { }
+  M public FeatureUnlockBit get_Feature() { }
+
+===== UIInputFieldSelectBehaviour (class) RGame\Uncapped\UI\UIInputFieldSelectBehaviour.cs =====
+  F PlayerInputHandler _playerInputHandler; //Field offset: 0x38
+  M public UIInputFieldSelectBehaviour() { }
+
+===== UIIntelligenceBarAccessor (class) RGame\Uncapped\UI\UIIntelligenceBarAccessor.cs =====
+  M public UIIntelligenceBarAccessor() { }
+
+===== UIMenuScreenInputBlocker (class) RGame\Uncapped\UI\UIMenuScreenInputBlocker.cs =====
+  F bool _enableBlocking; //Field offset: 0x50
+  M public UIMenuScreenInputBlocker() { }
+  M public bool get_EnableBlocking() { }
+  M public void SetEnableBlocking(bool state) { }
+
+===== UIMouseScrollHandler (class) RGame\Uncapped\UI\UIMouseScrollHandler.cs =====
+  F UnityEvent ScrollUp; //Field offset: 0x20
+  F UnityEvent ScrollDown; //Field offset: 0x28
+  F CoroutineHandle _coroutineHandle; //Field offset: 0x30
+  M public <CheckScroll>d__5(int <>1__state) { }
+  M public UIMouseScrollHandler() { }
+
+===== UIObjectGetter (class) RGame\Uncapped\UI\UIObjectGetter`1.cs =====
+  M public T get_UIObjectRef() { }
+  M public static T Helper(SignalRouter signalRouter) { }
+
+===== UIOnEnableAudioComponent (class) RGame\Uncapped\UI\UIOnEnableAudioComponent.cs =====
+  F IAudioManager _audioManager; //Field offset: 0x20
+  F UIAudioEventConfig _audio; //Field offset: 0x28
+  F bool _playOnCreate; //Field offset: 0x30
+  M public UIOnEnableAudioComponent() { }
+  M protected void OnEnable() { }
+
+===== UIProgressionRewardItemVMContainer (class) RGame\Uncapped\UI\UIProgressionRewardItemVMContainer.cs =====
+  M public UIProgressionRewardItemVMContainer() { }
+
+===== UIQuitButton (class) RGame\Uncapped\UI\UIQuitButton.cs =====
+  M public UIQuitButton() { }
+  M public void Quit() { }
+
+===== UIReleaseTrigger (class) RGame\Uncapped\UI\UIReleaseTrigger.cs =====
+  F UnityEvent Release; //Field offset: 0x20
+  M public UIReleaseTrigger() { }
+
+===== UIRestartFTUEButton (class) RGame\Uncapped\UI\UIRestartFTUEButton.cs =====
+  F SignalRouter _signalRouter; //Field offset: 0x38
+  M public UIRestartFTUEButton() { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M public void RestartSerializedCallback() { }
+
+===== UIRewardType (enum) RGame\Uncapped\UI\UIRewardType.cs =====
+
+===== UIShowTooltip (class) RGame\Uncapped\UI\UIShowTooltip.cs =====
+  F UIView _view; //Field offset: 0x20
+  F bool _enableHover; //Field offset: 0x28
+  M public UIShowTooltip() { }
+  M public bool get_EnableHover() { }
+  M protected void OnDisable() { }
+  M public override void OnPointerEnter(PointerEventData eventData) { }
+  M public override void OnPointerExit(PointerEventData eventData) { }
+  M public void set_EnableHover(bool value) { }
+
+===== UISubscriptionVM (class) RGame\Uncapped\UI\UISubscriptionVM.cs =====
+  M public UISubscriptionVM() { }
+
+===== UIUnityCallbackEventConfig (class) RGame\Uncapped\UI\UIUnityCallbackEventConfig.cs =====
+  F UnityEvent _callback; //Field offset: 0x10
+  M public UIUnityCallbackEventConfig() { }
+
+===== UncappedConverterRegistry (class) RGame\Uncapped\UI\UncappedConverterRegistry.cs =====
+
+===== UncappedScreenMode (enum) RGame\Uncapped\UI\UncappedScreenMode.cs =====
+
+===== UnitAttackModifierModel (class) RGame\Uncapped\UI\UnitAttackModifierModel.cs =====
+  M public UnitAttackModifierModel(UnitDamageModifierModel damageModifier, UnitDamageModifierModel damageModifier2v2, bool isRoot, string targetRequirementText, string tooltipText, UnitTrait unitTraits) { }
+  M public UnitDamageModifierModel get_DamageModifier() { }
+  M public UnitDamageModifierModel get_DamageModifier2v2() { }
+  M public bool get_IsRoot() { }
+  M public string get_TargetRequirementText() { }
+  M public string get_TooltipText() { }
+  M public UnitTrait get_UnitTraits() { }
+
+===== UnitCounterItemModel (class) RGame\Uncapped\UI\UnitCounterItemModel.cs =====
+  M public UnitCounterItemModel(IntKey<UnitType> unitType, bool canClick) { }
+  M public bool get_CanClick() { }
+  M public IntKey<UnitType> get_UnitType() { }
+  M public void set_CanClick(bool value) { }
+  M public void set_UnitType(IntKey<UnitType> value) { }
+
+===== UnitDamageModifierModel (class) RGame\Uncapped\UI\UnitDamageModifierModel.cs =====
+  M public UnitDamageModifierModel(float baseDamage, float modifiedDamageValue) { }
+  M public float get_BaseDamage() { }
+  M public float get_ModifiedDamage() { }
+
+===== UnitDamageModifierVM (class) RGame\Uncapped\UI\UnitDamageModifierVM.cs =====
+  F DamageModifierDisplayConfig _damageModifierDisplayConfig; //Field offset: 0x58
+  F float _baseDamageValue; //Field offset: 0x60
+  F float _modifiedDamageValue; //Field offset: 0x64
+  F DamageModifierSign _modifierSign; //Field offset: 0x68
+  M public UnitDamageModifierVM() { }
+  M public float get_BaseDamage() { }
+  M public float get_ModifiedDamage() { }
+  M public DamageModifierSign get_ModifierSign() { }
+  M protected virtual void RefreshViewModel() { }
+
+===== UnitMovementVolumeSettingModel (class) RGame\Uncapped\UI\UnitMovementVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public UnitMovementVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== UnitOverviewTabAccessor (class) RGame\Uncapped\UI\UnitOverviewTabAccessor.cs =====
+  M public UnitOverviewTabAccessor() { }
+
+===== UnitVolumeSettingModel (class) RGame\Uncapped\UI\UnitVolumeSettingModel.cs =====
+  F float _volumeDecibelMinValue; //Field offset: 0x30
+  F float _volumeDecibelMaxValue; //Field offset: 0x34
+  F float _transferFunctionCurvature; //Field offset: 0x38
+  F string _exposedParameter; //Field offset: 0x40
+  F IAudioManager _audioManager; //Field offset: 0x48
+  M public UnitVolumeSettingModel() { }
+  M public virtual void ApplyChange(float value) { }
+  M public virtual void CreateModel() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M public virtual void ResetSetting() { }
+
+===== UnityEventCallbackAttribute (class) RGame\Uncapped\UI\UnityEventCallbackAttribute.cs =====
+  M public UnityEventCallbackAttribute() { }
+
+===== UpsamplingMethod (enum) RGame\Uncapped\UI\UpsamplingMethod.cs =====
+
+===== UpscaleMethodSettingModel (class) RGame\Uncapped\UI\UpscaleMethodSettingModel.cs =====
+  F Enum[] NvidiaPlatformMethods; //Field offset: 0x0
+  F Enum[] NonNvidiaPlatformMethods; //Field offset: 0x8
+  M public UpscaleMethodSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== VSyncSettingModel (class) RGame\Uncapped\UI\VSyncSettingModel.cs =====
+  M public VSyncSettingModel() { }
+  M public virtual void ApplyChange(int index) { }
+  M public virtual void CreateModel() { }
+  M public virtual void LoadSetting() { }
+  M public virtual void ResetSetting() { }
+
+===== WaitReason (enum) RGame\Uncapped\UI\UILoadingScreen.cs =====
+  F GameMode _gameMode; //Field offset: 0x58
+  F bool _isInProvingGrounds; //Field offset: 0x5C
+  F string _localizedTip; //Field offset: 0x60
+  F WaitReason _waitingReason; //Field offset: 0x68
+  F FrontServerIntegration _frontServer; //Field offset: 0x70
+  F ProvingGroundsRuntime _provingGrounds; //Field offset: 0x78
+  F LoadingTooltips _loadingTooltips; //Field offset: 0x80
+  F AccountService _accountService; //Field offset: 0x88
+  F bool _shouldPickNewTip; //Field offset: 0x90
+  F int _currentTipIndex; //Field offset: 0x94
+  M public UILoadingScreen() { }
+  M public void CycleTip(bool cycleForward) { }
+  M public GameMode get_CurrentGameMode() { }
+  M public bool get_IsInProvingGrounds() { }
+  M public string get_LocalizedTip() { }
+  M public WaitReason get_WaitingReason() { }
+  M public static GameMode InferGameModeFromCustomGameMode(GameMode customGameMode) { }
+  M public static GameMode InferGameModeFromGameData(GameData gameData, bool isSpectator) { }
+  M public static GameMode InferGameModeFromMatchmakingGameMode(GameMode matchmakingGameMode) { }
+  M public virtual void Initialize() { }
+  M public override void Inject(IMenuDependenciesProvider dependencies) { }
+  M protected virtual void RefreshViewModel() { }
+  M public void set_CurrentGameMode(GameMode value) { }
+  M public void set_IsInProvingGrounds(bool value) { }
+  M public void set_LocalizedTip(string value) { }
+  M public void set_WaitingReason(WaitReason value) { }
+

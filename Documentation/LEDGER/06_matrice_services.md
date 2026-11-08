@@ -606,3 +606,30 @@ Index : [`conditions/README.md`](../conditions/README.md). Couvre **135 types**
 | 6 fiches de service | [`.../services/README.md`](../conditions/services/README.md) | complet |
 | 5 fonctions | [`.../fonctions/README.md`](../conditions/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _cond_types.txt` → 135, 0 absent | complet |
+
+---
+
+## 26. ViewModels et écrans restants (6 fiches de service + 5 fonctions)
+
+Index : [`ui_vm/README.md`](../ui_vm/README.md). Couvre **192 types**
+`Uncapped.UI`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`ui_vm/00`](../ui_vm/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../ui_vm/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../ui_vm/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../ui_vm/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../ui_vm/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../ui_vm/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../ui_vm/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../ui_vm/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../ui_vm/08_verifications.md) | complet |
+| ViewModels | [`.../09_viewmodels.md`](../ui_vm/09_viewmodels.md) | complet |
+| Models et réglages | [`.../10_models_et_reglages.md`](../ui_vm/10_models_et_reglages.md) | complet |
+| Binding/convertisseurs | [`.../11_binding_et_convertisseurs.md`](../ui_vm/11_binding_et_convertisseurs.md) | complet |
+| Composants/Accessors | [`.../12_composants_ui_et_accessors.md`](../ui_vm/12_composants_ui_et_accessors.md) | complet |
+| 6 fiches de service | [`.../services/README.md`](../ui_vm/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../ui_vm/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent | complet |
+

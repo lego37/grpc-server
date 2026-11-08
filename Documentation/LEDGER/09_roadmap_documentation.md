@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-11 (commit
-`6b9f579`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-12 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 889 (**77 %**) |
-| Types jamais mentionnés | **875** |
+| Types mentionnés dans `Documentation/` | 3 092 (**82 %**) |
+| Types jamais mentionnés | **672** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,8 +73,8 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 262 | **79 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions) |
-| `Uncapped.UI` | 485 | 508 | 315 | 62 % | partiel |
+| `Uncapped` | 1 406 | 1 607 | 1 271 | **79 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions) |
+| `Uncapped.UI` | 485 | 508 | 508 | **100 %** | **complet** (LOT-12) |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 99 | **100 %** | **complet** (LOT-01) |
 | `Uncapped.Signals` | 84 | 86 | 86 | **100 %** | **complet** (LOT-03) |
@@ -87,7 +87,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 | `(global)` (`Assembly-CSharp`) | 54 | 92 | 15 | 16 % | absent |
 | `GameManagerPb` | 11 | 21 | 10 | 48 % | partiel |
 | `MatchmakingPb` | 4 | 9 | 3 | 33 % | partiel |
-| `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` | 39 | 42 | 20 | 48 % | partiel |
+| `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` | 39 | 42 | 21 | 50 % | partiel |
 | `Uncapped.Flatbuffers` | 89 | 89 | 89 | 100 % | **complet** |
 | `CommonPb` / `GamePb` / `FrontPb` | 504 | 527 | 491 | 93 % | quasi complet |
 
@@ -170,7 +170,7 @@ peut les compléter par des renvois.
 
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
-| LOT-12 | ViewModels restants | ~212 | XL | écrans secondaires, dialogues |
+| LOT-12 | ViewModels restants | 192 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
 | LOT-13 | Map, caméra, entrées | ~40 | M | caméra, minimap, contrôles |
 | LOT-14 | Quêtes, alertes, social | ~25 | M | daily/weekly, pings, party |
 | LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
@@ -817,34 +817,41 @@ LOT-12 (UI).
 
 ### LOT-12 — ViewModels et écrans restants (P2)
 
-**Volume** : 508 types dans `Uncapped.UI`, **212 non mentionnés** ; ~154 VM.
-**Charge : XL.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../ui_vm/`](../ui_vm/README.md). Couverture : **192 types, 0 absent**
+> (`Uncapped.UI` atteint **100 %**). Les types cités en exemple
+> (`BreakingNewsDialogVM`, `CBTReturningPlayerDialogVM`, `BundlePreviewVM`,
+> `BattlepassProgressVM`, `FogOfWarSettingModel`, `BindableBoolLogicOperator`,
+> `Uncapped.UI.DragAndDrop`) étaient **déjà** couverts par `ui_menus/` ; LOT-12
+> documente les 192 restants.
 
-**État actuel** : `../ui_menus/` couvre 15 fiches + 13 services sur les écrans
-principaux ; [`../RGame/12`](../RGame/12_echecs_limites_et_questions.md) §8
-reconnaît que les 154 VM ne sont pas énumérés.
+**Volume réel** : 192 types (`Uncapped.UI`). **Charge : XL.**
 
-**Ce qui manque** : inventaire exhaustif `VM → prefab → écran → modèle`, et le
-détail des VM de second plan (`ABExperimentsVM`, `BreakingNewsDialogVM`,
-`CBTReturningPlayerDialogVM`, `BundlePreviewVM`, `BattlepassProgressVM`,
-`ActiveBindingHotkeyVM`, `AllUnitsDamageModifierTextDisplay`, …), plus les
-opérateurs de binding (`BindableOperator`, `BindableIntSumOperator`,
-`BindableBoolLogicOperator`) et `Uncapped.UI.DragAndDrop` (4 types).
-S'y ajoutent, repérés par LOT-09 : le modèle de réglage du brouillard
-(`FogOfWarSettingModel`, `OptionSettingEnumModel`) et le pont de flou HDRP
-(`ApplyBlurRT`, à relier à `BlurCustomPass` déjà décrit dans
-[`../ui_menus/shaders/02_sg_ui_blur.md`](../ui_menus/shaders/02_sg_ui_blur.md)).
+**Faits structurants** :
+
+- les ViewModels (`*VM`) suivent `Initialize` → `Inject` → `RefreshViewModel`
+  → `Release` ; certains injectent menu **et** jeu (`InGamePlayerProfileVM`) ;
+- les models observables notifient via `IModelObserver` ;
+- les `*SettingModel` suivent `CreateModel` → `LoadSetting` → `ApplyChange`
+  → `ResetSetting` (± `RevertSetting`) ;
+- opérateurs de binding prouvés : `BindableIntSumOperator` `a+b` (`0x183C7AAA0`),
+  `BindableIntDifferenceOperator` `a-b` (`0x183C7AA50`),
+  `TagTextWithColorOperator` `<color=#HEX>text</color>` (`0x183C7AAF0`) ;
+- `UIGameCompletedContent` arrête la simulation (`Coroutine_EndSimulation`) ;
+- `FullScreenModeSettingModel.UncappedToUnityScreenMode` (`0x183D0F570`).
 
 **Débloque** : reproduire les écrans secondaires, les dialogues et les
 comportements de données ; verrouille définitivement la carte UI.
 
 **Dépend de** : LOT-11, LOT-03 (`Uncapped.UI.Signals`).
 
-**Livrables** : `Documentation/ui_vm/` — `README.md`, `01_inventaire_vm.md`,
-`02_binding_et_operateurs.md`, `03_ecrans_secondaires.md`, `04_dialogues.md`,
-`05_drag_and_drop.md`, `06_recettes.md`.
-
----
+**Livrables** : `Documentation/ui_vm/` — `README.md`,
+`00_sources_et_preuves.md`, `01_cartographie_stack.md`, `02_flux_execution.md`,
+`03_dependances.md`, `04_points_entree_et_extensions.md`, `05_contraintes.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
+`09_viewmodels.md`, `10_models_et_reglages.md`,
+`11_binding_et_convertisseurs.md`, `12_composants_ui_et_accessors.md`,
+`services/` (6 fiches), `fonctions/` (5 fiches).
 
 ### LOT-13 — Map, caméra et entrées (P2)
 
@@ -1213,7 +1220,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-12 view models | à faire | — | — | — |
+| LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (192 types) |
 | LOT-13 map/caméra/input | à faire | — | — | — |
 | LOT-14 quêtes/alertes | à faire | — | — | — |
 | LOT-15 protos | à faire | — | — | — |
