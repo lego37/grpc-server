@@ -1,0 +1,720 @@
+===== AICharacter (class) RGame/Uncapped/AICharacter.cs =====
+  F public AICharacterDefinition AICharacterDefinition; //Field offset: 0x18
+  M public AICharacter() { }
+  M public virtual string GetName() { }
+  M public AICharacter ToProto() { }
+
+===== AICharacterDefinition (class) RGame/Uncapped/AICharacterDefinition.cs =====
+  F public LocalizedString CharacterName; //Field offset: 0x18
+  F public Deck Deck; //Field offset: 0x20
+  F public Cosmetics Cosmetics; //Field offset: 0x28
+  M public AICharacterDefinition() { }
+  M public AICharacterDefinition ToProto() { }
+
+===== AICharacterTable (class) RGame/Uncapped/AICharacterTable.cs =====
+  M public AICharacterTable() { }
+
+===== AICheatModifier (class) RGame/Uncapped/AICheatModifier.cs =====
+  F public float ResourceMultiplier; //Field offset: 0x10
+  F public float UnitDamageMultiplier; //Field offset: 0x14
+  F public float UnitHealthMultiplier; //Field offset: 0x18
+  M public AICheatModifier() { }
+  M public AICheatModifier ToProto() { }
+
+===== AICheatModifierByDifficultyLevel (class) RGame/Uncapped/AICheatModifierByDifficultyLevel.cs =====
+  F public int DifficultyLevel; //Field offset: 0x10
+  F public AICheatModifier CheatModifier; //Field offset: 0x18
+  M public AICheatModifierByDifficultyLevel() { }
+  M public AICheatModifierByDifficultyLevel ToProto() { }
+
+===== AICheatModifierByRating (class) RGame/Uncapped/AICheatModifierByRating.cs =====
+  F public AIRating Rating; //Field offset: 0x10
+  F public AICheatModifier CheatModifier; //Field offset: 0x20
+  M public AICheatModifierByRating() { }
+  M public AICheatModifierByRating ToProto() { }
+
+===== AIConfigDefinition (class) RGame/Uncapped/AIConfigDefinition.cs =====
+  F private bool _losingAI; //Field offset: 0x18
+  F public AIRating ProfileRating; //Field offset: 0x20
+  F private AICheatModifierByRating[] _cheatModifiersByRating; //Field offset: 0x30
+  F private AICheatModifierByDifficultyLevel[] _cheatModifiersByDifficultyLevel; //Field offset: 0x38
+  F private AIDeck[] _decks; //Field offset: 0x40
+  M public AIConfigDefinition() { }
+  M public AICheatModifierByDifficultyLevel[] get_CheatModifierByDifficultyLevels() { }
+  M public AICheatModifierByRating[] get_CheatModifiersByRating() { }
+  M public AIDeck[] get_Decks() { }
+  M public bool get_LosingAI() { }
+  M public AIConfig ToProto() { }
+
+===== AICosmeticCollection (class) RGame/Uncapped/AICosmeticCollection.cs =====
+  F public RepeatedField<UInt32> repeat; //Field offset: 0x10
+  M public <>c__DisplayClass13_0() { }
+  M internal void <AddToList>b__0(IntKey<CosmeticItem> key) { }
+  F public IntKey<CosmeticItem>[] Banner; //Field offset: 0x18
+  F public IntKey<CosmeticItem>[] Portrait; //Field offset: 0x20
+  F public IntKey<CosmeticItem>[] CoreSkin; //Field offset: 0x28
+  F public IntKey<CosmeticItem>[] ArmyColor; //Field offset: 0x30
+  F public IntKey<CosmeticItem>[] ExpansionSkin; //Field offset: 0x38
+  F public IntKey<CosmeticItem>[] WorkerSkin; //Field offset: 0x40
+  F public IntKey<CosmeticItem>[] FatalitySkin; //Field offset: 0x48
+  F public IntKey<CosmeticItem>[] Spray; //Field offset: 0x50
+  F public IntKey<CosmeticItem>[] EmoteIntro; //Field offset: 0x58
+  F public IntKey<CosmeticItem>[] EmoteSurrenderOrLose; //Field offset: 0x60
+  F public IntKey<CosmeticItem>[] EmoteWin; //Field offset: 0x68
+  F public IntKey<CosmeticItem>[] EmoteWellPlayed; //Field offset: 0x70
+  M public AICosmeticCollection() { }
+  M public AICosmeticCollection ToProto() { }
+
+===== AIDeck (class) RGame/Uncapped/AIDeck.cs =====
+  F public DeckType Type; //Field offset: 0x10
+  F private Deck _deck; //Field offset: 0x18
+  F private IntKey<AICharacter> _characterPreset; //Field offset: 0x20
+  F private IntKey<AIDeckPreset> _deckPreset; //Field offset: 0x24
+  F private Deck _deckPreview; //Field offset: 0x28
+  M public AIDeck() { }
+  M public IntKey<AICharacter> get_CharacterPreset() { }
+  M public Deck get_Deck() { }
+  M public IntKey<AIDeckPreset> get_DeckPreset() { }
+  M public Deck get_DeckPreview() { }
+  M public Deck GetDeck() { }
+  M public AIDeck ToProto() { }
+
+===== AIDeckPreset (class) RGame/Uncapped/AIDeckPreset.cs =====
+  F public AIDeckPresetDefinition Definition; //Field offset: 0x18
+  M public AIDeckPreset() { }
+  M public string get_Name() { }
+  M public virtual string GetName() { }
+
+===== AIDeckPresetDefinition (class) RGame/Uncapped/AIDeckPresetDefinition.cs =====
+  F private Deck _deck; //Field offset: 0x10
+  M public AIDeckPresetDefinition() { }
+  M public Deck get_Deck() { }
+
+===== AIDeckPresetTable (class) RGame/Uncapped/AIDeckPresetTable.cs =====
+  M public AIDeckPresetTable() { }
+
+===== AIDifficultyCategory (enum) RGame/Uncapped/AIDifficultyCategory.cs =====
+
+===== AIFuzzyInfoBuffer (class) RGame/Uncapped/AIFuzzyInfoBuffer.cs =====
+  F private AIFuzzyTuning _armyFuzzyTuning; //Field offset: 0x28
+  F private AIFuzzyInfo _aiFuzzyInfoFlatBuffer; //Field offset: 0x30
+  F private List<AIDebugPosition> _pointsCache; //Field offset: 0x40
+  F private List<AIDebugCommand> _aiDebugCommands; //Field offset: 0x48
+  M public AIFuzzyInfoBuffer(int initialSize) { }
+  M public AIFuzzyInfoBuffer(NativeByteArrayAllocator allocator) { }
+  M public void AppendAIDebugCommand(List<AIDebugCommand> cmds) { }
+  M public void AppendAIMovePointDebug(List<AIDebugPosition> points) { }
+  M public void SetArmyFuzzyTuning(AIFuzzyTuning fuzzy) { }
+  M public void Update(AIArmyDebug destPerArmy) { }
+
+===== AIFuzzyTuning (class) RGame/Uncapped/AIFuzzyTuning.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIFuzzyTuning <>4__this; //Field offset: 0x28
+  F private IEnumerator<IRuleSet`2<UnitGroupInput, UnitMutuallyExclusiveOutput>> <>7__wrap1; //Field offset: 0x30
+  F private IEnumerator<IRuleSet`2<HQFuzzyInput, HQDecisionOutputs>> <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleSet`2<UnitGroupInput, UnitGroupAbilityOutput>> <>7__wrap3; //Field offset: 0x40
+  F private IRuleOrganizer[] <>7__wrap4; //Field offset: 0x48
+  F private int <>7__wrap5; //Field offset: 0x50
+  F private IEnumerator<IRuleId> <>7__wrap6; //Field offset: 0x58
+  M public <GetAllRules>d__9(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleSet<HQFuzzyInput, HQDecisionOutputs> <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIFuzzyTuning <>4__this; //Field offset: 0x28
+  F private IRuleOrganizer[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleId> <>7__wrap3; //Field offset: 0x40
+  M public <GetHQRules>d__11(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleSet<TacticalGroupInput, TacticalGroupOutput> <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIFuzzyTuning <>4__this; //Field offset: 0x28
+  F private IRuleOrganizer[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleId> <>7__wrap3; //Field offset: 0x40
+  M public <GetTacticalGroupRules>d__13(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleSet<UnitGroupInput, UnitGroupAbilityOutput> <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIFuzzyTuning <>4__this; //Field offset: 0x28
+  F private IRuleOrganizer[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleId> <>7__wrap3; //Field offset: 0x40
+  M public <GetUnitGroupAbilityRules>d__12(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleSet<UnitGroupInput, UnitMutuallyExclusiveOutput> <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIFuzzyTuning <>4__this; //Field offset: 0x28
+  F private IRuleOrganizer[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleId> <>7__wrap3; //Field offset: 0x40
+  M public <GetUnitRules>d__10(int <>1__state) { }
+  F public IRuleOrganizer[] Rules; //Field offset: 0x18
+  F public FuzzySetTuning FuzzySetTuning; //Field offset: 0x20
+  F public FuzzySetTuning FuzzySetTuningOverride; //Field offset: 0x28
+  F public CrispValues CrispValueTuning; //Field offset: 0x30
+  F public CrispValues CrispValueTuningOverride; //Field offset: 0x38
+  F public IntKey<UnitType>[] AllowedUnits; //Field offset: 0x40
+  F private Dictionary<UInt32, IRuleId> _cachedLookup; //Field offset: 0x48
+  M public AIFuzzyTuning() { }
+  M public IEnumerable<IRuleId> GetAllRules() { }
+  M public IEnumerable<IRuleSet`2<HQFuzzyInput, HQDecisionOutputs>> GetHQRules() { }
+  M public IEnumerable<IRuleSet`2<TacticalGroupInput, TacticalGroupOutput>> GetTacticalGroupRules() { }
+  M public IEnumerable<IRuleSet`2<UnitGroupInput, UnitGroupAbilityOutput>> GetUnitGroupAbilityRules() { }
+  M public IEnumerable<IRuleSet`2<UnitGroupInput, UnitMutuallyExclusiveOutput>> GetUnitRules() { }
+  M public IRuleId LookUpRuleById(uint id) { }
+  M public void UpdateToDll(uint armyId) { }
+
+===== AIManagementConfigDefinition (class) RGame/Uncapped/AIManagementConfigDefinition.cs =====
+  F private AIProfilesByGameMode[] _profilesByGameMode; //Field offset: 0x18
+  F private AIPlayerNameManagementConfigDefinition _nameConfig; //Field offset: 0x20
+  F private AICharacterTable _characterPresets; //Field offset: 0x28
+  F private AICosmeticCollection _randomizeCosmeticOptions; //Field offset: 0x30
+  F private ABTestingBotConfigDefinition _abTestingBotConfig; //Field offset: 0x38
+  M public AIManagementConfigDefinition() { }
+  M public ABTestingBotConfigDefinition get_ABTestingBotConfig() { }
+  M public AICharacterTable get_CharacterPresets() { }
+  M public AIPlayerNameManagementConfigDefinition get_NameConfig() { }
+  M public AIProfilesByGameMode[] get_ProfilesByGameMode() { }
+  M public AICosmeticCollection get_RandomizeCosmeticOptions() { }
+  M public AIManagementConfig ToProto() { }
+
+===== AIManager (class) RGame/Uncapped/AIManager.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<UnitType>, UInt32> <>9__31_0; //Field offset: 0x8
+  F public static Func<AIPlayerProcess, Boolean> <>9__65_0; //Field offset: 0x10
+  F public static Func<AIPlayerProcess, Boolean> <>9__66_0; //Field offset: 0x18
+  F public static Func<AIPlayerProcess, Boolean> <>9__68_0; //Field offset: 0x20
+  M public <>c() { }
+  M internal uint <BuildFlatBuffer>b__31_0(IntKey<UnitType> x) { }
+  M internal bool <DestroyAI>b__68_0(AIPlayerProcess x) { }
+  M internal bool <GetAnyAIPaused>b__66_0(AIPlayerProcess player) { }
+  M internal bool <GetPausedAICount>b__65_0(AIPlayerProcess player) { }
+  F public static readonly <>c__33<TInput, TOutput> <>9; //Field offset: 0x0
+  F public static Func<IRuleSet`2<TInput, TOutput>, Boolean> <>9__33_0; //Field offset: 0x0
+  F public static Func<CrispWeightValue, CrispWeightValue> <>9__33_1; //Field offset: 0x0
+  M public <>c__33`2() { }
+  M internal bool <BuildFuzzyRules>b__33_0(IRuleSet<TInput, TOutput> x) { }
+  M internal CrispWeightValue <BuildFuzzyRules>b__33_1(CrispWeightValue x) { }
+  F public CrispOutput<TOutput> crispoutput; //Field offset: 0x0
+  M public <>c__DisplayClass33_0`2() { }
+  M internal bool <BuildFuzzyRules>b__2(CrispWeightValue x) { }
+  F public uint armyId; //Field offset: 0x10
+  M public <>c__DisplayClass54_0() { }
+  M internal bool <RequestAIWithProfile>b__0(AIPlayerProcess x) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public Simulation playerSimulation; //Field offset: 0x18
+  F public Action onWorldIdCallback; //Field offset: 0x20
+  M public <WaitForWorldID>d__62(int <>1__state) { }
+  F public CommandBuilder Builder; //Field offset: 0x0
+  F public NativeArray<float2> Points; //Field offset: 0x18
+  F public NativeArray<Color> Colors; //Field offset: 0x28
+  M public override void Execute() { }
+  F private string _aiManagerDebugText; //Field offset: 0x18
+  F private GameObject _aiplayer; //Field offset: 0x20
+  F private IntKey<AIProfile> _defaultAI; //Field offset: 0x28
+  F private IntKey<AIProfile>[] _armyAISelection; //Field offset: 0x30
+  F private IntKey<AIProfile>[] _debugArmyAISelection; //Field offset: 0x38
+  F private bool _needAIDebugInfo; //Field offset: 0x40
+  F private Action AIIsSetupForTestEvent; //Field offset: 0x48
+  F private List<AIPlayerProcess> _aiPlayers; //Field offset: 0x50
+  F private List<AIPlayerProcess> _aiPlayersTemp; //Field offset: 0x58
+  F private bool _hasDllAI; //Field offset: 0x60
+  F private List<UInt32> _spyOnArmy; //Field offset: 0x68
+  F private bool _noRejoin; //Field offset: 0x70
+  F private SimFrameComponentBuffers _simFrameTempBuffers; //Field offset: 0x78
+  F private ServiceManager _serverManager; //Field offset: 0x80
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x88
+  F private GlobalConfigDefinition _globalConfig; //Field offset: 0x90
+  F private MapManager _mapManager; //Field offset: 0x98
+  F private IStaticGameDataProvider _staticGameDataProvider; //Field offset: 0xA0
+  F private IGameDependenciesProvider _gameDeps; //Field offset: 0xA8
+  F private Simulation _playerSimulation; //Field offset: 0xB0
+  F private AIFuzzyTuning[] _armyAIFuzzyTuningPerArmy; //Field offset: 0xB8
+  F private ulong _aiWorld; //Field offset: 0xC0
+  F private int _lastUpdatedFrame; //Field offset: 0xC8
+  M public AIManager() { }
+  M public AIProfile ActiveAIProfile(uint armyId) { }
+  M public IntKey<AIProfile> ActiveAIProfileId(uint armyId) { }
+  M public void add_AIIsSetupForTestEvent(Action value) { }
+  M public AIPlayerProcess AddLocalAI(PlayerGameHandle aiPlayerName, string address, string port, string gameName, Simulation playerSimulation, Deck selectedDeck, Cosmetics cosmetics, AIType aiType, uint armyId, uint connectSeqId = 0) { }
+  M public void AddSpyArmy(uint armyId) { }
+  M public AIPlayerProcess AIHostGame(RGameSingleton context, IntKey<AIProfile> aiProfileId, AIType aiType, GameModeConfig modeConfig, string frontServerAddress, int frontServerPort, string gameName) { }
+  M public string AIStatue(int index) { }
+  M public string AIStatus() { }
+  M public bool CanRemoveAI() { }
+  M public void DestroyAI(AIPlayerProcess remove) { }
+  M public void DestroyAllAI(bool canRejoin) { }
+  M public override void Dispose() { }
+  M public int get_AICount() { }
+  M public List<AIPlayerProcess> get_AIPlayers() { }
+  M public ulong get_AIWorld() { }
+  M public string get_GameName() { }
+  M public bool GetAnyAIPaused() { }
+  M public uint GetFirstEnemyArmy(uint armyId) { }
+  M public int GetPausedAICount() { }
+  M public void HandleApplicationQuit() { }
+  M public bool HasDebugAIProfile(uint armyId) { }
+  M public void Init(IGameDependenciesProvider deps, IMenuDependenciesProvider menuDeps, ClientGlobalConfigDefinition clientGlobal, GlobalConfigDefinition globalConfig, MapManager mapMan) { }
+  M public void InitForGame(Simulation playerSimulation, ServiceManager serverManager) { }
+  M public AIPlayer InstanceAIPlayer(string aiName) { }
+  M public void InvokeAIIsSetupForTestEvent() { }
+  M public bool IsGameReadyForAI() { }
+  M public bool IsSpyedOn(uint armyId) { }
+  M public void LeaveGame() { }
+  M public void ProcessLateUpdate() { }
+  M public void ProcessUpdate() { }
+  M public void remove_AIIsSetupForTestEvent(Action value) { }
+  M public void RemoveSpyArmy(uint armyId) { }
+  M public void RequestAIWithProfile(PlayerGameHandle aiPlayerHandle, uint armyId, uint connectSeqId = 0) { }
+  M public void RequestPostGameAI(PlayerGameHandle aiPlayerHandle, Deck selectedDeck, Cosmetics cosmetics, AIType aiType) { }
+  M public void SetAllAIPause(bool pause) { }
+  M public void SetDebugAIOverride(uint armyId, IntKey<AIProfile> changeAI) { }
+  M public void SetDefaultAIOverride(uint armyId, IntKey<AIProfile> changeAI) { }
+  M public void SetNeedAIDebugInfo(bool need) { }
+  M public void UpdateAIRuleData(uint armyId, AIFuzzyTuning tuning) { }
+
+===== AIPlayer (class) RGame/Uncapped/AIPlayer.cs =====
+  M public AIPlayer() { }
+
+===== AIPlayerNameManagementConfigDefinition (class) RGame/Uncapped/AIPlayerNameManagementConfigDefinition.cs =====
+  F private PlayerNameCategoryWeightsByRegion[] _nameCategoryWeightsByRegion; //Field offset: 0x18
+  F private String[] _englishNames; //Field offset: 0x20
+  F private String[] _chineseNames; //Field offset: 0x28
+  F private String[] _koreanNames; //Field offset: 0x30
+  F private String[] _germanNames; //Field offset: 0x38
+  F private String[] _japaneseNames; //Field offset: 0x40
+  F private String[] _russianNames; //Field offset: 0x48
+  F private String[] _spanishNames; //Field offset: 0x50
+  F private String[] _frenchNames; //Field offset: 0x58
+  F private String[] _thaiNames; //Field offset: 0x60
+  M public AIPlayerNameManagementConfigDefinition() { }
+  M public String[] get_ChineseNames() { }
+  M public String[] get_EnglishNames() { }
+  M public String[] get_FrenchNames() { }
+  M public String[] get_GermainNames() { }
+  M public String[] get_JapaneseNames() { }
+  M public String[] get_KoreanNames() { }
+  M public PlayerNameCategoryWeightsByRegion[] get_NameCategoryWeightsByRegion() { }
+  M public String[] get_RussianNames() { }
+  M public String[] get_SpanishNames() { }
+  M public String[] get_ThaiNames() { }
+  M public AIPlayerNameConfig ToProto() { }
+
+===== AIPlayerProcess (class) RGame/Uncapped/AIPlayerProcess.cs =====
+  F public AbilityGroup group; //Field offset: 0x10
+  M public <>c__DisplayClass62_0() { }
+  M internal bool <AICastActiveAbility>b__0(ActiveAbilityGroup x) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public float commandDelay; //Field offset: 0x18
+  F public IGameInstance gameInstance; //Field offset: 0x20
+  F public Func<UInt32, IEnumerable`1<UInt32>> getunits; //Field offset: 0x28
+  F public uint armyId; //Field offset: 0x30
+  F public Vector3 attackPos; //Field offset: 0x34
+  F public AbilityGroup abilityGroup; //Field offset: 0x40
+  M public <PendingTargetGroundAbility>d__60(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public AIPlayerProcess <>4__this; //Field offset: 0x18
+  F public PlayerGameHandle aiPlayerGameHandle; //Field offset: 0x20
+  F public string gameName; //Field offset: 0x28
+  F public GameModeConfig hostGameMode; //Field offset: 0x30
+  F public string address; //Field offset: 0x38
+  F public int port; //Field offset: 0x40
+  F public AIType aiType; //Field offset: 0x44
+  M public <ProcessEnteringGame>d__50(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public AIPlayerProcess <>4__this; //Field offset: 0x18
+  M public <ReadAIInputAction>d__56(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private uint <>2__current; //Field offset: 0x14
+  F private int <>l__initialThreadId; //Field offset: 0x18
+  F private IReadOnlySimFrameComponentBuffers simFrame; //Field offset: 0x20
+  F public IReadOnlySimFrameComponentBuffers <>3__simFrame; //Field offset: 0x28
+  F private uint armyId; //Field offset: 0x30
+  F public uint <>3__armyId; //Field offset: 0x34
+  F private StaticGameData staticGameData; //Field offset: 0x38
+  F public StaticGameData <>3__staticGameData; //Field offset: 0x40
+  F private Enumerator <>7__wrap1; //Field offset: 0x48
+  M public <SelectAllAliveCombatUnit>d__58(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public AIPlayerProcess <>4__this; //Field offset: 0x18
+  M public <TimeOut>d__49(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public AIPlayerProcess <>4__this; //Field offset: 0x18
+  M public <UpdateAI>d__54(int <>1__state) { }
+  F public const int InputActionMemoryBufferSize = 4096; //Field offset: 0x0
+  F private const int AICastAbilityIntervalSecond = 5; //Field offset: 0x0
+  F private IGameInstance _game; //Field offset: 0x10
+  F private AIStatus _joiningStatus; //Field offset: 0x18
+  F private SimPlayer _localPlayer; //Field offset: 0x20
+  F private AIManager _aiManager; //Field offset: 0x28
+  F private CoroutineHandle _aiJoiningHandle; //Field offset: 0x30
+  F private CoroutineHandle _joinTimeoutHandle; //Field offset: 0x34
+  F private CoroutineHandle _aiUpdateHandle; //Field offset: 0x38
+  F private ScriptGraphAsset _aiScript; //Field offset: 0x40
+  F private ClientGlobalConfigDefinition _clientConfig; //Field offset: 0x48
+  F private AIType _aiType; //Field offset: 0x50
+  F private AIPlayer _aiplayer; //Field offset: 0x58
+  F private bool _isPaused; //Field offset: 0x60
+  F private uint _buildOrderIndex; //Field offset: 0x64
+  F private string _resourcesString; //Field offset: 0x68
+  F private ArmyResources _currentResources; //Field offset: 0x70
+  F private EntityMemory _entityMemory; //Field offset: 0x80
+  F private IntPtr _inputActionReaderMemPtr; //Field offset: 0x88
+  F private Byte[] _inputActionReadBuffer; //Field offset: 0x90
+  F private SimFrameComponentBuffers _simFrameTempBuffers; //Field offset: 0x98
+  F private uint _requestedAsArmyId; //Field offset: 0xA0
+  M public AIPlayerProcess() { }
+  M public static void AICastActiveAbility(IGameInstance gameInstance, uint entityId, ActiveAbilityGroup[] activeAbilityGroups) { }
+  M public void AIUpdateSimData(bool spying) { }
+  M public string DebugStatus() { }
+  M public void Dispose() { }
+  M public uint FindFirstEnemyArmyId() { }
+  M public string get_AIConnectionName() { }
+  M public AIType get_AIType() { }
+  M public uint get_ArmyId() { }
+  M public IGameInstance get_Game() { }
+  M public bool get_IsPaused() { }
+  M public SimPlayer get_Player() { }
+  M public uint get_RequestedArmyId() { }
+  M public AIStatus get_Status() { }
+  M public bool get_UseCSharpFlatBuffer() { }
+  M public void HandleApplicationQuit() { }
+  M public void Host(string address, int port, GameModeConfig hostGameMode, string gameName, PlayerGameHandle aiConnectionName, AIType aiType) { }
+  M public void Init(AIManager aiManager, IGameInstance game, AIType aiType, ClientGlobalConfigDefinition clientGlobalConfig, uint armyId) { }
+  M public void Join(string address, int port, string gameName, PlayerGameHandle aiConnectionName, AIType aiType) { }
+  M public void ProcessLateUpdate() { }
+  M public void ProcessUpdate() { }
+  M public void RemoveFromGame() { }
+  M public static IEnumerable<UInt32> SelectAllAliveCombatUnit(StaticGameData staticGameData, IReadOnlySimFrameComponentBuffers simFrame, uint armyId) { }
+  M public void SetAIPause(bool pause) { }
+  M public static void TargetGroundAbility(IGameInstance gameInstance, IEnumerable<UInt32> units, Vector3 attackPos, AbilityGroup abilityGroup) { }
+  M public static void TimedTargetGroundAbility(IGameInstance gameInstance, uint armyId, Func<UInt32, IEnumerable`1<UInt32>> units, Vector3 attackPos, AbilityGroup abilityGroup, float commandDelay) { }
+
+===== AIProfile (class) RGame/Uncapped/AIProfile.cs =====
+  F public static readonly IntKey<AIProfile> IsAITypeKey; //Field offset: 0x0
+  F public bool Enable; //Field offset: 0x18
+  F public GameMode GameMode; //Field offset: 0x1C
+  F public string Name; //Field offset: 0x20
+  F public AIConfigDefinition AIConfigDefinition; //Field offset: 0x28
+  F public AIFuzzyTuning AIFuzzyTuning; //Field offset: 0x30
+  M public AIProfile() { }
+  M public virtual string GetName() { }
+  M public AIConfig ToProto() { }
+
+===== AIProfileByWeight (class) RGame/Uncapped/AIProfileByWeight.cs =====
+  F private AIProfilesByGameMode _aiProfilesByGameMode; //Field offset: 0x10
+  F public IntKey<AIProfile> AiProfile; //Field offset: 0x18
+  F private uint _weight; //Field offset: 0x1C
+  M public AIProfileByWeight(AIProfilesByGameMode config) { }
+  M public uint get_Weight() { }
+  M public AIProfileByWeight ToProto() { }
+
+===== AIProfileObject (class) RGame/Uncapped/AI/AIProfileObject.cs =====
+  F public IRuleOrganizer[] Rules; //Field offset: 0x18
+  M public AIProfileObject() { }
+
+===== AIProfileOrganizer (class) RGame/Uncapped/AI/AIProfileOrganizer.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AIProfileOrganizer <>4__this; //Field offset: 0x28
+  F private IRuleOrganizer[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  F private IEnumerator<IRuleId> <>7__wrap3; //Field offset: 0x40
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public AIProfileObject Profile; //Field offset: 0x10
+  M public AIProfileOrganizer() { }
+
+===== AIProfileTable (class) RGame/Uncapped/AIProfileTable.cs =====
+  M public AIProfileTable() { }
+
+===== AIProfilesByGameMode (class) RGame/Uncapped/AIProfilesByGameMode.cs =====
+  F private GameMode _gameMode; //Field offset: 0x10
+  F private AIProfileByWeight[] _opponentAIProfilesByWeight; //Field offset: 0x18
+  F private AIProfileByWeight[] _teammateAIProfilesByWeight; //Field offset: 0x20
+  F private AIProvingGroundsProfile[] _provingGroundsProfiles; //Field offset: 0x28
+  M public AIProfilesByGameMode() { }
+  M public GameMode get_GameMode() { }
+  M public AIProfileByWeight[] get_OpponentAIProfilesByWeight() { }
+  M public AIProvingGroundsProfile[] get_ProvingGroundsProfiles() { }
+  M public AIProfileByWeight[] get_TeammateAIProfilesByWeight() { }
+  M public AIConfigsByGameMode ToProto() { }
+
+===== AIProgram (class) RGame/Uncapped/AIProgram.cs =====
+  M public AIAddAIArmyIdDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId) { }
+  M public AICreateWorldDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(out Byte[] buffer, uint bytes, ref ulong handle, in IntPtr mapFrame, uint mapFrameSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(ref ulong handle, IAsyncResult result) { }
+  M public override int Invoke(out Byte[] buffer, uint bytes, ref ulong handle, in IntPtr mapFrame, uint mapFrameSize) { }
+  M public AIDestroyDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke() { }
+  M public AIDestroyWorldDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle) { }
+  M public AIInitDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(bool enableProfiling, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(bool enableProfiling) { }
+  M public AIRemoveAIArmyIdDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId) { }
+  M public AISetLogCallBackDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(LogCallBack cb, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(LogCallBack cb) { }
+  M public AISetLogFlagsDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(uint flags, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(uint flags) { }
+  M public AISpyOnSimFrameDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize) { }
+  M public AIStepDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, int gameTimeMS, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, int gameTimeMS) { }
+  M public AIUpdateLabelDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint labelType, in IntPtr buffer, uint bufferSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint labelType, in IntPtr buffer, uint bufferSize) { }
+  M public AIUpdateRuleDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize) { }
+  M public AIUpdateSimFrameDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize) { }
+  M public GetAIInputActionDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize, AsyncCallback callback, object object) { }
+  M public override int EndInvoke(IAsyncResult result) { }
+  M public override int Invoke(ulong worldHandle, uint armyId, in IntPtr buffer, uint bufferSize) { }
+  M public LogCallBack(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(SimLogType type, string data, AsyncCallback callback, object object) { }
+  M public override void EndInvoke(IAsyncResult result) { }
+  M public override void Invoke(SimLogType type, string data) { }
+  F private const string FozzyLogicDllIdx = "?aiprogramDllPathIdxStandAlone"; //Field offset: 0x0
+  F public static readonly String[] PluginOptions; //Field offset: 0x0
+  F public static int PluginIdx; //Field offset: 0x8
+  F public static AIInitDelegate AIInit; //Field offset: 0x10
+  F public static AIDestroyDelegate AIDestroy; //Field offset: 0x18
+  F public static AIStepDelegate AIStep; //Field offset: 0x20
+  F public static AIUpdateSimFrameDelegate AIUpdateSimFrame; //Field offset: 0x28
+  F public static AISpyOnSimFrameDelegate AISpyOnSimFrame; //Field offset: 0x30
+  F public static AIUpdateLabelDelegate AIUpdateLabel; //Field offset: 0x38
+  F public static GetAIInputActionDelegate GetAIInputAction; //Field offset: 0x40
+  F public static AIUpdateRuleDelegate AIUpdateRule; //Field offset: 0x48
+  F public static AISetLogCallBackDelegate AISetLogCallBack; //Field offset: 0x50
+  F public static AISetLogFlagsDelegate AISetLogFlags; //Field offset: 0x58
+  F public static AIAddAIArmyIdDelegate AIAddAIArmyId; //Field offset: 0x60
+  F public static AIRemoveAIArmyIdDelegate AIRemoveAIArmyId; //Field offset: 0x68
+  F public static AICreateWorldDelegate AICreateWorld; //Field offset: 0x70
+  F public static AIDestroyWorldDelegate AIDestroyWorld; //Field offset: 0x78
+  M public AIProgram() { }
+  M public int SetFuzzyLogicDll(int setDllTo) { }
+
+===== AIProvingGroundsProfile (class) RGame/Uncapped/AIProvingGroundsProfile.cs =====
+  F public uint Wins; //Field offset: 0x10
+  F public IntKey<AIProfile> AiProfile; //Field offset: 0x14
+  M public AIProvingGroundsProfile() { }
+
+===== AIRating (struct) RGame/Uncapped/AIRating.cs =====
+  F public double MMR; //Field offset: 0x0
+  F public double Variance; //Field offset: 0x8
+  M public AIRating ToProto() { }
+
+===== AIS_EnabledConfig (struct) RGame/Uncapped/AIS_EnabledConfig.cs =====
+  F public bool TimeLimit; //Field offset: 0x0
+  F public bool PayLimit; //Field offset: 0x1
+  F public bool TrackingReport; //Field offset: 0x2
+  F public bool SocialAuthZ; //Field offset: 0x3
+  M public void FromProto(AIS_EnabledConf proto) { }
+  M public void Reset() { }
+
+===== AIStatus (enum) RGame/Uncapped/AIStatus.cs =====
+
+===== AIType (enum) RGame/Uncapped/AIType.cs =====
+
+===== AIUnitDataFloat (class) RGame/Uncapped/AIUnitDataFloat.cs =====
+  F public AIUnitDataFloatType DataType; //Field offset: 0x10
+  F public float Value; //Field offset: 0x14
+  M public AIUnitDataFloat() { }
+
+===== AIUnitDataTag (class) RGame/Uncapped/AIUnitDataTag.cs =====
+  F public AIUnitDataTagType DataType; //Field offset: 0x10
+  M public AIUnitDataTag() { }
+
+===== HQRule (class) RGame/Uncapped/AI/HQRule.cs =====
+  F public string Comment; //Field offset: 0x18
+  F public RuleEntry<HQFuzzyInput>[] RuleInputs; //Field offset: 0x20
+  F public HQRuleEntries[] SharedRuleInputs; //Field offset: 0x28
+  F public bool Enable; //Field offset: 0x30
+  F public HQCrispOutput[] CrispOutputs; //Field offset: 0x38
+  M public HQRule() { }
+
+===== HQRuleEntries (class) RGame/Uncapped/AI/HQRuleEntries.cs =====
+  M public HQRuleEntries() { }
+
+===== HQRuleGroup (class) RGame/Uncapped/AI/HQRuleGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public HQRuleGroup <>4__this; //Field offset: 0x28
+  F private HQRule[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public HQRules Rules; //Field offset: 0x10
+  M public HQRuleGroup() { }
+
+===== HQRuleInlineGroup (class) RGame/Uncapped/AI/HQRuleInlineGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public HQRuleInlineGroup <>4__this; //Field offset: 0x28
+  F private HQRule[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public HQRule[] Rules; //Field offset: 0x10
+  M public HQRuleInlineGroup() { }
+
+===== HQRuleSingle (class) RGame/Uncapped/AI/HQRuleSingle.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public HQRuleSingle <>4__this; //Field offset: 0x28
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public HQRule Rule; //Field offset: 0x10
+  M public HQRuleSingle() { }
+
+===== HQRules (class) RGame/Uncapped/AI/HQRules.cs =====
+  F public HQRule[] Rules; //Field offset: 0x18
+  M public HQRules() { }
+
+===== IRuleId (interface) RGame/Uncapped/AI/IRuleId.cs =====
+  M public uint get_Id() { }
+
+===== IRuleOrganizer (interface) RGame/Uncapped/AI/IRuleOrganizer.cs =====
+  M public IEnumerable<IRuleId> GetRules() { }
+
+===== IRuleSet (interface) RGame/Uncapped/AI/IRuleSet`2.cs =====
+  M public CrispOutput<TCrispOutType>[] get_CrispOutputs() { }
+  M public string get_DebugName() { }
+  M public bool get_Enabled() { }
+  M public string get_FileName() { }
+  M public RuleEntry<TRuleInput>[] get_Rules() { }
+
+===== RuleEntry (class) RGame/Uncapped/RuleEntry`1.cs =====
+  F public T Input; //Field offset: 0x0
+  F public FuzzySetId SetId; //Field offset: 0x0
+  F public float A; //Field offset: 0x0
+  F public float B; //Field offset: 0x0
+  F public float C; //Field offset: 0x0
+  F public float D; //Field offset: 0x0
+  F public OperatorMode Operator; //Field offset: 0x0
+  M public RuleEntry`1() { }
+  M public uint get_InputAsIndex() { }
+
+===== RulesList (class) RGame/Uncapped/RulesList`1.cs =====
+  F public RuleEntry<T>[] RuleInputs; //Field offset: 0x0
+  M public RulesList`1() { }
+
+===== TacticalGroupCrispOutput (class) RGame/Uncapped/TacticalGroupCrispOutput.cs =====
+  M public TacticalGroupCrispOutput() { }
+  M public virtual uint get_ApplyToAsIndex() { }
+
+===== TacticalGroupRule (class) RGame/Uncapped/AI/TacticalGroupRule.cs =====
+  F public string Comment; //Field offset: 0x18
+  F public RuleEntry<TacticalGroupInput>[] RuleInputs; //Field offset: 0x20
+  F public TacticalGroupRuleEntries[] SharedRuleInputs; //Field offset: 0x28
+  F public bool Enable; //Field offset: 0x30
+  F public TacticalGroupCrispOutput[] CrispOutputs; //Field offset: 0x38
+  M public TacticalGroupRule() { }
+
+===== TacticalGroupRuleEntries (class) RGame/Uncapped/AI/TacticalGroupRuleEntries.cs =====
+  M public TacticalGroupRuleEntries() { }
+
+===== TacticalGroupRules (class) RGame/Uncapped/AI/TacticalGroupRules.cs =====
+  F public TacticalGroupRule[] Rules; //Field offset: 0x18
+  M public TacticalGroupRules() { }
+
+===== TacticalRuleGroup (class) RGame/Uncapped/AI/TacticalRuleGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public TacticalRuleGroup <>4__this; //Field offset: 0x28
+  F private TacticalGroupRule[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public TacticalGroupRules Rules; //Field offset: 0x10
+  M public TacticalRuleGroup() { }
+
+===== UnitAbilityRule (class) RGame/Uncapped/AI/UnitAbilityRule.cs =====
+  F public string Comment; //Field offset: 0x18
+  F public RuleEntry<UnitGroupInput>[] RuleInputs; //Field offset: 0x20
+  F public bool Enable; //Field offset: 0x28
+  F public UnitAbilityCrispOutput[] CrispOutputs; //Field offset: 0x30
+  M public UnitAbilityRule() { }
+
+===== UnitAbilityRuleGroup (class) RGame/Uncapped/AI/UnitAbilityRuleGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public UnitAbilityRuleGroup <>4__this; //Field offset: 0x28
+  F private UnitAbilityRule[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public UnitAbilityRules Rules; //Field offset: 0x10
+  M public UnitAbilityRuleGroup() { }
+
+===== UnitAbilityRules (class) RGame/Uncapped/AI/UnitAbilityRules.cs =====
+  F public UnitAbilityRule[] Rules; //Field offset: 0x18
+  M public UnitAbilityRules() { }
+
+===== UnitRule (class) RGame/Uncapped/AI/UnitRule.cs =====
+  F public string Comment; //Field offset: 0x18
+  F public RuleEntry<UnitGroupInput>[] RuleInputs; //Field offset: 0x20
+  F public bool Enable; //Field offset: 0x28
+  F public UnitCrispOutput[] CrispOutputs; //Field offset: 0x30
+  M public UnitRule() { }
+
+===== UnitRuleGroup (class) RGame/Uncapped/AI/UnitRuleGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public UnitRuleGroup <>4__this; //Field offset: 0x28
+  F private UnitRule[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public UnitRules Rules; //Field offset: 0x10
+  M public UnitRuleGroup() { }
+
+===== UnitRuleSingle (class) RGame/Uncapped/AI/UnitRuleSingle.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private IRuleId <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public UnitRuleSingle <>4__this; //Field offset: 0x28
+  M public <Uncapped-AI-IRuleOrganizer-GetRules>d__1(int <>1__state) { }
+  F public UnitRule Rule; //Field offset: 0x10
+  M public UnitRuleSingle() { }
+
+===== UnitRules (class) RGame/Uncapped/AI/UnitRules.cs =====
+  F public UnitRule[] Rules; //Field offset: 0x18
+  M public UnitRules() { }
+

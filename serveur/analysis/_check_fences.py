@@ -33,6 +33,7 @@ DEFAULT_ROOTS = [
     "audio",
     "entity_config",
     "fog_of_war",
+    "ai_managed",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

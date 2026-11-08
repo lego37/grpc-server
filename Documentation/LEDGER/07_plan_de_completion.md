@@ -311,6 +311,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2p. IA managée, règles et lien natif (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| R1 | Cartographie (57 types + enums) | **COMPLETED** | [`../ai_managed/01_cartographie_stack.md`](../ai_managed/01_cartographie_stack.md) |
+| R2 | Flux d'exécution (profil → règles → natif → input) | **COMPLETED** | [`../ai_managed/02_flux_execution.md`](../ai_managed/02_flux_execution.md) |
+| R3 | Dépendances | **COMPLETED** | [`../ai_managed/03_dependances.md`](../ai_managed/03_dependances.md) |
+| R4 | Points d'entrée et extensions | **COMPLETED** | [`../ai_managed/04_points_entree_et_extensions.md`](../ai_managed/04_points_entree_et_extensions.md) |
+| R5 | Contraintes (flatbuffers, P/Invoke, assets) | **COMPLETED** | [`../ai_managed/05_contraintes.md`](../ai_managed/05_contraintes.md) |
+| R6 | Recettes reproductibles | **COMPLETED** | [`../ai_managed/06_recettes.md`](../ai_managed/06_recettes.md) |
+| R7 | Pièges et limites | **COMPLETED** | [`../ai_managed/07_pieges_et_limites.md`](../ai_managed/07_pieges_et_limites.md) |
+| R8 | Vérifications exécutables | **COMPLETED** | [`../ai_managed/08_verifications.md`](../ai_managed/08_verifications.md) |
+| R9 | Données + règles + lien natif + runtime | **COMPLETED** | [`../ai_managed/09`](../ai_managed/09_modele_de_donnees.md) ... [`12`](../ai_managed/12_runtime_aiplayer.md) |
+| R10 | 6 fiches de service + 5 fonctions | **COMPLETED** | [`../ai_managed/services/README.md`](../ai_managed/services/README.md), [`../ai_managed/fonctions/README.md`](../ai_managed/fonctions/README.md) |
+| R11 | Couverture des 57 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _ai_types.txt` → 57, 0 absent |
+| R12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `ai_managed/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

@@ -554,3 +554,29 @@ Index : [`fog_of_war/README.md`](../fog_of_war/README.md). Couvre **33 types**
 | 6 fiches de service | [`.../services/README.md`](../fog_of_war/services/README.md) | complet |
 | 5 fonctions | [`.../fonctions/README.md`](../fog_of_war/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _fog_types.txt` → 33, 0 absent | complet |
+
+---
+
+## 24. IA managée, règles et lien natif (6 fiches de service + 5 fonctions)
+
+Index : [`ai_managed/README.md`](../ai_managed/README.md). Couvre **57 types**
+`Uncapped.AI` + runtime/authoring.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`ai_managed/00`](../ai_managed/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../ai_managed/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../ai_managed/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../ai_managed/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../ai_managed/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../ai_managed/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../ai_managed/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../ai_managed/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../ai_managed/08_verifications.md) | complet |
+| Modèle de données | [`.../09_modele_de_donnees.md`](../ai_managed/09_modele_de_donnees.md) | complet |
+| Règles et organisers | [`.../10_regles_et_organizers.md`](../ai_managed/10_regles_et_organizers.md) | complet |
+| Lien natif | [`.../11_lien_natif.md`](../ai_managed/11_lien_natif.md) | complet |
+| Runtime | [`.../12_runtime_aiplayer.md`](../ai_managed/12_runtime_aiplayer.md) | complet |
+| 6 fiches de service | [`.../services/README.md`](../ai_managed/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../ai_managed/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _ai_types.txt` → 57, 0 absent | complet |

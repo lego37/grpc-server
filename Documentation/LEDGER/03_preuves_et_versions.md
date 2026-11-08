@@ -87,6 +87,9 @@ deux copies.
 | `_fog_u8.py` | conversions UTF-8 des preuves | `serveur/analysis/` (LOT-09) |
 | `_fog_shaders.py` | interface des compute shaders (bundles, `UnityPy`) | `serveur/analysis/` (LOT-09) |
 | `_fog_shader_cbuffers.py` | constant buffers des compute shaders | `serveur/analysis/` (LOT-09) |
+| `_ai_types.py` | fige la liste LOT-10 (57 types) | `serveur/analysis/` (LOT-10) |
+| `_ai_extract.py` / `_ai_table.py` | API + table Markdown | `serveur/analysis/` (LOT-10) |
+| `_ai_u8.py` | conversions UTF-8 des preuves | `serveur/analysis/` (LOT-10) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |

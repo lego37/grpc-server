@@ -317,3 +317,15 @@ Ces trois points sont listés dans
 | `VisibilityRendererCompute`, `FogOfWarOverlayPass.Render`, `Blur.Apply` | [`../fog_of_war/fonctions/03_visibility_and_overlay.md`](../fog_of_war/fonctions/03_visibility_and_overlay.md) |
 | `MinimapManager.Initialize`, `ProcessUpdate`, `RegisterNewUnits` | [`../fog_of_war/fonctions/04_minimap.md`](../fog_of_war/fonctions/04_minimap.md) |
 | `VolumetricFogOfWar.OnEnable`, `RunSimulation`, `DoSimulation` | [`../fog_of_war/fonctions/05_volumetrique.md`](../fog_of_war/fonctions/05_volumetrique.md) |
+
+---
+
+## 21. IA managée, règles et lien natif
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `IRuleOrganizer.GetRules`, `HQRule.get_Rules`, `AIFuzzyTuning.GetAllRules` | [`../ai_managed/fonctions/01_regles_et_getrules.md`](../ai_managed/fonctions/01_regles_et_getrules.md) |
+| `AIManager.UpdateAIRuleData`, `BuildFlatBuffer`, `AIProgram.AIUpdateRule` | [`../ai_managed/fonctions/02_updateairuledata.md`](../ai_managed/fonctions/02_updateairuledata.md) |
+| `AIProfile.ToProto`, `AIConfigDefinition.ToProto`, `AIManagementConfigDefinition.ToProto` | [`../ai_managed/fonctions/03_profils_to_proto.md`](../ai_managed/fonctions/03_profils_to_proto.md) |
+| `AIPlayerProcess.Init`, `UpdateAI`, `AIUpdateSimData` | [`../ai_managed/fonctions/04_aiplayer_process.md`](../ai_managed/fonctions/04_aiplayer_process.md) |
+| `AIProgram` (delegates), `SetFuzzyLogicDll` | [`../ai_managed/fonctions/05_ai_program.md`](../ai_managed/fonctions/05_ai_program.md) |

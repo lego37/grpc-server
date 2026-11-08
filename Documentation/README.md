@@ -39,6 +39,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Audio | 79 types : conteneurs, collections, playback, canaux, mixage, announcer, musique, localisation | `audio/` | [`audio/README.md`](audio/README.md) |
 | EntityConfig | 89 types : données d'unité, valeurs, prédicats, tables, config globale, conversion protobuf, définitions | `entity_config/` | [`entity_config/README.md`](entity_config/README.md) |
 | Fog of War | 33 types : visibilité, overlay HDRP, blur, minimap, brouillard volumétrique | `fog_of_war/` | [`fog_of_war/README.md`](fog_of_war/README.md) |
+| IA managée | 57 types : profils, règles floues, organisers, flatbuffer, lien natif `AIProgram`, runtime | `ai_managed/` | [`ai_managed/README.md`](ai_managed/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -123,6 +124,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Ajouter un son / un canal / une musique | `AudioContainer`, `AudioEventConfig`, `AudioManager`, `MusicManager` | [`audio/04`](audio/04_points_entree_et_extensions.md), [`audio/11`](audio/11_mixage_et_canaux.md), [`audio/12`](audio/12_announcer_et_musique.md) |
 | Ajouter une valeur, un prédicat, une définition ou un convertisseur | `IEntityConfig*`, `IntKey`, `IntTable`, `BaseToProto` | [`entity_config/04`](entity_config/04_points_entree_et_extensions.md), [`entity_config/11`](entity_config/11_tables_et_integer_element.md), [`entity_config/12`](entity_config/12_conversion_config.md) |
 | Ajouter un mode de visibilité / une unité voyante | `FogOfWarManager`, `VisibilityRendererCompute`, `FogOfWarQuality` | [`fog_of_war/04`](fog_of_war/04_points_entree_et_extensions.md), [`fog_of_war/09`](fog_of_war/09_fogofwar_manager.md) |
+| Ajouter une règle IA / un profil / un organiser | `AIFuzzyTuning`, `IRuleOrganizer`, `AIProfile`, `AIManager` | [`ai_managed/04`](ai_managed/04_points_entree_et_extensions.md), [`ai_managed/10`](ai_managed/10_regles_et_organizers.md), [`ai_managed/11`](ai_managed/11_lien_natif.md) |
 | Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
 | Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
 | Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
@@ -172,7 +174,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Audio | [`audio/README.md`](audio/README.md) | complet | 14 fiches transverses + 10 fiches de service (79 types) + 6 fonctions : conteneurs, playback, canaux, mixage, announcer, musique |
 | EntityConfig | [`entity_config/README.md`](entity_config/README.md) | complet | 15 fiches transverses + 8 fiches de service (89 types) + 6 fonctions : valeurs, prédicats, tables, conversion, définitions |
 | Fog of War / minimap | [`fog_of_war/README.md`](fog_of_war/README.md) | complet | 15 fiches transverses + 6 fiches de service (33 types) + 5 fonctions : visibilité, overlay, minimap, volumétrique |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : IA, UI, protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données et LOT-09 visibilité terminés) |
+| IA managée | [`ai_managed/README.md`](ai_managed/README.md) | complet | 13 fiches transverses + 6 fiches de service (57 types) + 5 fonctions : profils, règles, flatbuffer, lien natif, runtime |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : UI, protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité et LOT-10 IA terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

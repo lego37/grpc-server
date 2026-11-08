@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-09 (commit
-`abc740c`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-10 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 785 (**74 %**) |
-| Types jamais mentionnés | **979** |
+| Types mentionnés dans `Documentation/` | 2 804 (**74 %**) |
+| Types jamais mentionnés | **960** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 161 | **72 %** | partiel (capacités + objectifs + animation + audio + données + visibilité) |
+| `Uncapped` | 1 406 | 1 607 | 1 178 | **73 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -163,7 +163,7 @@ peut les compléter par des renvois.
 | LOT-07 | Audio (containers, mixers, announcer) | 36 | L | pipeline audio — **terminé** : [`../audio/`](../audio/README.md) |
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay — **terminé** : [`../fog_of_war/`](../fog_of_war/README.md) |
-| LOT-10 | IA managée (profils, règles) | 22 | M | authoring IA, difficulté |
+| LOT-10 | IA managée (profils, règles) | 22 | M | profils, règles, lien natif — **terminé** : [`../ai_managed/`](../ai_managed/README.md) |
 | LOT-11 | Conditions, exigences, labels | 85 | L | tout le système de conditions |
 
 ### Phase 3 — P2, présentation et méta
@@ -712,29 +712,48 @@ sans cela, toute reconstruction affiche l'armée ennemie.
 
 ### LOT-10 — IA managée (P1)
 
-**Volume** : 22 types. **Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../ai_managed/`](../ai_managed/README.md). Couverture : **57 types,
+> 0 absent** (le périmètre réel dépasse l'estimation de 22 : règles + runtime +
+> bridge natif). Le lien `AIFuzzyTuning` → `BuildFlatBuffer` → `AIProgram` est
+> **prouvé** par désassemblage.
 
-**Code** : `DiffableCs/RGame/Uncapped/AI/`.
+**Volume réel** : 57 types (`Uncapped.AI` + runtime/authoring `Uncapped`).
+**Charge : M → L.**
 
-**État actuel** : 20 types sur 22 mentionnés — le **côté assets/authoring** est
-déjà bien couvert par
-[`../IA_Navigation_Collisions/03_profils_et_assets_ia.md`](../IA_Navigation_Collisions/03_profils_et_assets_ia.md)
-(`HQRule`, `TacticalGroupRule`, `UnitRule`, `UnitAbilityRule`, `IRuleId`,
-`IRuleOrganizer`, `IRuleSet`).
+**Code** : `DiffableCs/RGame/Uncapped/AI/`, `.../AIProfile*.cs`,
+`.../AIFuzzyTuning.cs`, `.../AIManager.cs`, `.../AIPlayer*.cs`,
+`.../AIProgram.cs`, `.../AIDeck*.cs`, `.../AICharacter*.cs`,
+`.../AICheatModifier*.cs`, `.../AIManagementConfigDefinition.cs`,
+`.../RuleEntry`1.cs`, `.../RulesList`1.cs`.
 
-**Ce qui manque** : les 2 types non mentionnés (`IRuleSet<,>`,
-`TacticalGroupRuleEntries`) et surtout le **lien** entre ces assets et le moteur
-natif : qui charge `AIProfileObject`, comment `HQRule` devient une règle native,
-`AIProfileOrganizer`, `TacticalGroupRuleEntries`, `UnitAbilityRuleGroup`.
+**Faits structurants** :
+
+- `AIFuzzyTuning.Rules` = `[SerializeReference] IRuleOrganizer[]` ;
+  `GetAllRules` énumère Unit → HQ → UnitAbility → Tactical (`0x1837B7B90`) ;
+- `HQRule.get_Rules` (`0x183DA6D00`) concatène `RuleInputs` +
+  `SharedRuleInputs` ;
+- `AIManager.UpdateAIRuleData` (`0x183B96720`) → `BuildFlatBuffer`
+  (`0x183B94650`) → `byte[]` épinglé → `AIProgram.AIUpdateRule` ;
+- `BuildFlatBuffer` sérialise `FuzzySet`, `CrispWeightValue`,
+  `AIUnitDataFloat/Tag` (`0x1839F5BA0`, `0x1839F5FE0`, `0x1839F6180`,
+  `0x1839F72A0`) ;
+- `AIProgram` = 15 delegates P/Invoke (`AIInit`, `AIStep`, `AIUpdateRule`,
+  `GetAIInputAction`, `AICreateWorld`, ...) ;
+- `AIProfile.ToProto` (`0x183E1C5B0`) → `AIConfigDefinition.ToProto`
+  (`0x183DFFB30`) ; `AIManagementConfigDefinition.ToProto` (`0x183E0C640`).
 
 **Débloque** : comprendre la difficulté adaptative, remplacer un profil, relier
 `GamePb.AIPlayerAssignment*` aux assets.
 
-**Dépend de** : LOT-04 (aptitudes), LOT-08 (stats).
+**Dépend de** : LOT-04 (aptitudes), LOT-08 (stats), LOT-11 (labels, à venir).
 
 **Livrables** : `Documentation/ai_managed/` — `README.md`,
-`01_cartographie.md`, `02_profils_et_chargement.md`, `03_regles_hq.md`,
-`04_regles_tactiques.md`, `05_lien_natif.md`, `06_recettes.md`.
+`00_sources_et_preuves.md`, `01_cartographie_stack.md`, `02_flux_execution.md`,
+`03_dependances.md`, `04_points_entree_et_extensions.md`, `05_contraintes.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
+`09_modele_de_donnees.md`, `10_regles_et_organizers.md`, `11_lien_natif.md`,
+`12_runtime_aiplayer.md`, `services/` (6 fiches), `fonctions/` (5 fiches).
 
 > **Ne pas dupliquer** le moteur fuzzy/natif : renvoyer à
 > [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md).
@@ -765,6 +784,8 @@ les conditions ne sont pas documentées.
   `CoreButtonPressCondition`, `TotalOfUnitTypeInPlay`,
   `TotalUnitTypeProduced`, `UnitCountInRegionEqualsCondition`,
   `ProvingGroundsProgressionCondition` ;
+- lien IA : `AIManager.UpdateLabelBufferFromSim` → `AIProgram.AIUpdateLabel`
+  (les labels de la simulation sont poussés au moteur natif) ;
 - labels : `PresentationLabel`, `CachedLabelSet`, `LabelSetAlgebra`,
   `LabelSimLookup`, `PresentationLabelCache`, `SimPresentationLabelType`,
   `EventCollectionLabelFilter` ;
@@ -992,6 +1013,7 @@ d'intégration dans le jeu** ne le sont pas.
 | WebView (Vuplex) | 2 fichiers | `KoreanComplianceDialogVM`, `KRComplianceInjectedMessage` |
 | TextAnimator (Febucci) | 1 fichier | `EmoteDisplayVM` |
 | Volumetric War Fog (Tencent LQT) | 8 fichiers | `VolumetricWarFogRuntime/LQT/*` (voir LOT-09) |
+| DLL IA floue (`AIProgram`) | 1 fichier + DLL | `AIProgram.cs`, `?aiprogramDllPathIdxStandAlone` (voir LOT-10) |
 
 **Ce qui manque** : comment le jeu **utilise** ces bibliothèques (contrat, pas
 l'implémentation) : `IUITween`/`UITween*` (durée, easing, cible), les
@@ -1172,7 +1194,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `17b7486` (79 types) |
 | LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `6f37cf8` (89 types) |
 | LOT-09 fog of war | terminé | 2026-11-08 | 2026-11-08 | `abc740c` (33 types) |
-| LOT-10 IA managée | à faire | — | — | — |
+| LOT-10 IA managée | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (57 types) |
 | LOT-11 conditions | à faire | — | — | — |
 
 ### Phase 3 — P2

@@ -931,6 +931,35 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   **odd_fences 0** (29 fichiers).
 - **Couverture globale** : 2 785 / 3 764 types (74 %) ; `Uncapped` 1 161/1 607 (72 %).
 
+---
+
+## 2026-11-08 — LOT-10 : IA managée, règles et lien natif (session 27)
+- **Livrable** : `Documentation/ai_managed/` — `README` + 13 fiches
+  transverses (`00`–`12`) + `services/` (**6 fiches**) + `fonctions/`
+  (**5 fiches**) = 27 fichiers. Couverture : **57 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage) :
+  - `AIFuzzyTuning.GetAllRules` (`0x1837B7340`) énumère Unit → HQ →
+    UnitAbility → Tactical (`MoveNext` `0x1837B7B90`) ;
+  - `HQRule.get_Rules` (`0x183DA6D00`) concatène `RuleInputs` +
+    `SharedRuleInputs` ;
+  - `AIManager.UpdateAIRuleData` (`0x183B96720`) : `FlatBufferBuilder`
+    (`0x180AF6870`) → `BuildFlatBuffer` (`0x183B94650`) → `ToSizedArray`
+    (`0x180AF4B60`) → `GCHandle` → `AIProgram.AIUpdateRule` ;
+  - `BuildFlatBuffer` sérialise `FuzzySet`, `CrispWeightValue`,
+    `AIUnitDataFloat/Tag` (`0x1839F5BA0`, `0x1839F5FE0`, `0x1839F6180`,
+    `0x1839F72A0`) ;
+  - `AIProfile.ToProto` (`0x183E1C5B0`) → `AIConfigDefinition.ToProto`
+    (`0x183DFFB30`) ; `AIManagementConfigDefinition.ToProto` (`0x183E0C640`) ;
+  - `AIProgram` : 15 delegates P/Invoke (`AIInit`, `AIStep`, `AIUpdateRule`,
+    `GetAIInputAction`, `AICreateWorld`, ...), `SetFuzzyLogicDll`
+    (`0x183DAEC90`).
+- **Nouveaux outils** : `_ai_types.py`, `_ai_extract.py`, `_ai_table.py`,
+  `_ai_u8.py`.
+- **Vérifications** : audit **57, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 892 liens) ; `_check_fences.py --root ai_managed` →
+  **odd_fences 0** (27 fichiers).
+- **Couverture globale** : 2 804 / 3 764 types (74 %) ; `Uncapped` 1 178/1 607 (73 %).
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

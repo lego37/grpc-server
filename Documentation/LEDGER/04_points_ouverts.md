@@ -487,6 +487,27 @@ seul le **corps HLSL** reste non récupérable (bytecode DXBC compilé).
 
 ---
 
+## 5decies. IA managée (LOT-10) — résolu
+
+**Statut** : **résolu** pour les règles, les organisers, les profils, le runtime
+et le **lien natif**.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| `IRuleOrganizer.GetRules` | **résolu** | `0x183DA65E0` |
+| `HQRule.get_Rules` (partagé) | **résolu** | `0x183DA6D00` |
+| `AIFuzzyTuning.GetAllRules` | **résolu** | `0x1837B7340` / `0x1837B7B90` |
+| `UpdateAIRuleData` → flatbuffer → `AIProgram` | **résolu** | `0x183B96720` |
+| `BuildFlatBuffer` | **résolu** | `0x183B94650` |
+| conversions `ToProto` | **résolu** | `0x183E1C5B0` / `0x183DFFB30` / `0x183E0C640` |
+| `AIManager` / `AIPlayerProcess` | **résolu** | `0x183B96D60` / `0x183B7A0D0` |
+| couverture des 57 types | **résolu** | `_audit_roadmap_types.py --types-file _ai_types.txt` → 57, 0 absent |
+
+**Limites explicites** : moteur flou natif = `IA_Navigation_Collisions/` ;
+protos/flatbuffers générés = `reseau_et_steam/rgame_generated/`.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

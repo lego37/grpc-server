@@ -213,6 +213,9 @@ corréler les quatre au même horodatage.
 | `_fog_u8.py` | conversions UTF-8 des preuves |
 | `_fog_shaders.py` | extrait l'interface des compute shaders des bundles |
 | `_fog_shader_cbuffers.py` | extrait les constant buffers des compute shaders |
+| `_ai_types.py` | fige la liste LOT-10 (57 types) |
+| `_ai_extract.py` / `_ai_table.py` | API + table Markdown |
+| `_ai_u8.py` | conversions UTF-8 des preuves |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
