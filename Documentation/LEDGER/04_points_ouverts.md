@@ -461,6 +461,32 @@ maths LBM du plugin tiers ; caméra/entrées = LOT-13 ; UI réglages = LOT-12.
 
 ---
 
+## 5nonies. Points repérés par LOT-09 et différés (enregistrés)
+
+LOT-09 (Fog of War / minimap / volumétrique) dépend de types qui **ne sont pas
+encore documentés**. Ils sont désormais inscrits dans la feuille de route, à
+leur lot ; aucun n'est perdu :
+
+| Type / domaine | Lot responsable | Inscrit dans |
+|---|---|---|
+| `CameraController`, `PlayerInputHandler`, `CameraFrustumRenderer`, `MinimapInputHandler` | LOT-13 (`world_input/`) | [LOT-13](09_roadmap_documentation.md) |
+| `FogOfWarSettingModel`, `ApplyBlurRT` | LOT-12 (`ui_vm/`) | [LOT-12](09_roadmap_documentation.md) |
+| `AlertPrefabsConfig` | LOT-14 (`quests_social/`) | [LOT-14](09_roadmap_documentation.md) |
+| package `com.tencent.lqt.volumetric-war-fog` (LBM, ray marching) | LOT-21 (`integrations/`) | [LOT-21](09_roadmap_documentation.md) |
+
+**Déjà documentés** (vérifié) : signaux LOT-03 (`MapLoadedSignal`,
+`LocalArmyChangedSignal`, `PerspectiveArmyColorsChangedSignal`,
+`InGameUICreatedSignal`) ; `UnitSelector` (LOT-04) ; `ArmyColorsManager`
+(`cosmetiques/07`) ; `MapManager` (`RGame/fonctions/04_carte.md`) ;
+`BlurCustomPass` (`ui_menus/shaders/02_sg_ui_blur.md`) ; `EntitySpriteTable`
+(listé dans `RGame/06` + mécanisme `IntTable` en LOT-08).
+
+**Interface des shaders** extraite dans
+[`../fog_of_war/annexes/shaders_et_kernels.md`](../fog_of_war/annexes/shaders_et_kernels.md) ;
+seul le **corps HLSL** reste non récupérable (bytecode DXBC compilé).
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

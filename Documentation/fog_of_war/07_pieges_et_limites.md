@@ -53,10 +53,11 @@
 | Limite | Détail | Renvoi |
 |---|---|---|
 | shaders GPU | interface extraite (kernels/bindings/cbuffers) ; corps HLSL non récupérable | [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) |
-| maths LBM | plugin tiers | [`12`](12_volumetrique.md) |
-| caméra/entrées | LOT-13 | — |
-| UI réglages | LOT-12 | — |
-| signaux | LOT-03 | [`../signals/`](../signals/README.md) |
+| maths LBM | plugin tiers (package `com.tencent.lqt.volumetric-war-fog`) → LOT-21 | [`12`](12_volumetrique.md) |
+| caméra/entrées (`CameraController`, `PlayerInputHandler`, `CameraFrustumRenderer`, `MinimapInputHandler`) | LOT-13 (`world_input/`) — enregistré dans [`../LEDGER/09_roadmap_documentation.md`](../LEDGER/09_roadmap_documentation.md) | — |
+| UI réglages (`FogOfWarSettingModel`), `ApplyBlurRT` | LOT-12 (`ui_vm/`) — enregistré dans la feuille de route | — |
+| signaux `AlertPingSignal`/`PlayerPingSignal`/`PingType` | LOT-14 — enregistré dans la feuille de route | — |
+| signaux (LOT-03) | **documentés** | [`../signals/`](../signals/README.md) |
 | corps `RGame.dll` | stubs | désassembler `GameAssembly.dll` |
 
 ## 6. Fausses pistes

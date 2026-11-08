@@ -802,6 +802,10 @@ détail des VM de second plan (`ABExperimentsVM`, `BreakingNewsDialogVM`,
 `ActiveBindingHotkeyVM`, `AllUnitsDamageModifierTextDisplay`, …), plus les
 opérateurs de binding (`BindableOperator`, `BindableIntSumOperator`,
 `BindableBoolLogicOperator`) et `Uncapped.UI.DragAndDrop` (4 types).
+S'y ajoutent, repérés par LOT-09 : le modèle de réglage du brouillard
+(`FogOfWarSettingModel`, `OptionSettingEnumModel`) et le pont de flou HDRP
+(`ApplyBlurRT`, à relier à `BlurCustomPass` déjà décrit dans
+[`../ui_menus/shaders/02_sg_ui_blur.md`](../ui_menus/shaders/02_sg_ui_blur.md)).
 
 **Débloque** : reproduire les écrans secondaires, les dialogues et les
 comportements de données ; verrouille définitivement la carte UI.
@@ -822,9 +826,11 @@ comportements de données ; verrouille définitivement la carte UI.
 **Ce qui manque** : `MapSystem`, `MapMarkerDef`, `MapTechBuilding*`,
 `TimeMarker`, `PresentationEventMarker`, `MapEventOwner` ;
 `Camera*` (`AutoPanState`, `DefaultPanState`, `MiddleMousePanState`,
-`CameraFrustumRenderer`, `CameraOnLocation`, `CameraShakeEventData`) ;
+`CameraFrustumRenderer`, `CameraController`, `CameraOnLocation`,
+`CameraShakeEventData`) ;
 `BindButtonToInputAction`, `SignalInputAction`, `FilteredInputActionListener`,
-`InputActionBindingPair`, `MinimapInputHandler`, `CursorElement`.
+`InputActionBindingPair`, `PlayerInputHandler`, `MinimapInputHandler`,
+`CursorElement`.
 
 **Débloque** : contrôles, caméra, marqueurs de carte, entrées remappables.
 
@@ -842,7 +848,8 @@ comportements de données ; verrouille définitivement la carte UI.
 **Ce qui manque** : `QuestFilterManager`, les filtres de quêtes (`IQuestFilter`,
 `Active/All/Completed/CurrentQuestsFilter`, `QuestFilterType`), `QuestUtil` ;
 alertes (`AlertEventCreator`, `AlertContext`, `AlertPrefab`, `AlertPriority`,
-`AlertType`, `PingType`, `PlayerPingSignal`, `AlertPingSignal`) ; social
+`AlertType`, `AlertPrefabsConfig`, `PingType`, `PlayerPingSignal`,
+`AlertPingSignal`) ; social
 (`LocalPlayerInfoCache`, `PlayerMatchEntry`, `UIPlayerFunds`, `ArmyToProto`,
 `FTUEArmyToProto`).
 
@@ -984,11 +991,15 @@ d'intégration dans le jeu** ne le sont pas.
 | `IE.RichFX` | 47 fichiers | voir LOT-18 |
 | WebView (Vuplex) | 2 fichiers | `KoreanComplianceDialogVM`, `KRComplianceInjectedMessage` |
 | TextAnimator (Febucci) | 1 fichier | `EmoteDisplayVM` |
+| Volumetric War Fog (Tencent LQT) | 8 fichiers | `VolumetricWarFogRuntime/LQT/*` (voir LOT-09) |
 
 **Ce qui manque** : comment le jeu **utilise** ces bibliothèques (contrat, pas
 l'implémentation) : `IUITween`/`UITween*` (durée, easing, cible), les
 `*Transformer` Bindy (42 types de conversion valeur → affichage), `WebView`
-(conformité coréenne), `TextAnimator` (emotes).
+(conformité coréenne), `TextAnimator` (emotes), le **Volumetric War Fog**
+(kernels, cbuffers, presets — l'interface est extraite dans
+[`../fog_of_war/annexes/shaders_et_kernels.md`](../fog_of_war/annexes/shaders_et_kernels.md) ;
+le **corps HLSL** reste non récupérable, bytecode DXBC compilé).
 
 **Débloque** : reproduire les tweens UI et les bindings sans réimplémenter Doozy.
 
