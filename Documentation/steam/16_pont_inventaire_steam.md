@@ -165,3 +165,68 @@ python -u _retail_cosmetic_ent.py Cosmetic_Army_002_Corona 39
 #   -> uint32 == 39 aux offsets ['0x74']
 python -u il2cpp_disasm.py 0x183E76280 0x183E74AF0
 ```
+
+## 8. Échec mesuré du pont « flat exports » (2026-11-08)
+
+**Ce qui a été implémenté puis retiré** : 17 overrides
+`SteamAPI_ISteamInventory_*` dans `relay/shim/src/proxy.c` (build OK,
+1 065 exports identiques, probe OK). Le fichier `steam_inventory.txt`
+(74 itemdefs + 74 items) est bien chargé par le proxy :
+
+```text
+[info] inventory loaded: 74 item(s), 74 itemdef(s) (...\steam_inventory.txt)
+[debug] inventory GetAllItems -> handle 2 (74 item(s))
+```
+
+**Mais le client reste bloqué** après le login
+(`[Front] FinalizeLoginResponse delayed due to not meeting criteria`, CPU qui
+grimpe) : `FinalizeLoginResponse` attend la première mise à jour
+d'inventaire, et celle-ci ne se termine jamais.
+
+### 8.1 Cause prouvée : Facepunch appelle la **vtable**, pas l'export plat
+
+| Appel | Implémentation réelle | Preuve |
+|---|---|---|
+| `SteamInventory.GetAllItems` | **export plat** `SteamAPI_ISteamInventory_GetAllItems` | notre override est appelé (log ci-dessus) |
+| `ISteamInventory.GetResultStatus` | méthode managée `0x180A18DC0` → `ISteamInventory._GetResultStatus(IntPtr, ...)` `0x180A18D30` → **vtable de l'objet Valve** | `InventoryResult.GetAsync` `0x180A98DF0` : `call get_Internal` (`0x180A5C740`) puis pointeur de méthode mis en cache, boucle `Task.Delay(10)` |
+
+L'objet `ISteamInventory*` renvoyé par `SteamAPI_SteamInventory_v003` est
+**celui de Valve** (le proxy le forwarde). Valve ne connaît pas nos handles
+`GetAllItems` → `_GetResultStatus` renvoie une erreur → boucle de 10 ms
+infinie.
+
+⇒ **Un override d'export plat ne suffit pas** pour `GetResultStatus`,
+`GetResultItems`, `GetResultTimestamp`, `CheckResultSteamID`, `DestroyResult`,
+`GetItemDefinitionProperty`, `GetItemDefinitionIDs`.
+
+### 8.2 Correctif à appliquer
+
+1. Surcharger **`SteamAPI_SteamInventory_vXXX`** (l'accesseur d'interface) pour
+   renvoyer **notre** objet :
+   ```c
+   typedef struct { void** vtable; /* donnees */ } proxy_inventory_t;
+   ```
+2. Construire la vtable par **copie de celle de Valve** (récupérée via
+   l'accesseur d'origine) puis **remplacer les entrées** aux index de
+   `ISteamInventory` (ordre SDK : `GetResultStatus` 0, `GetResultItems` 1,
+   `GetResultTimestamp` 2, `CheckResultSteamID` 3, `DestroyResult` 4,
+   `GetAllItems` 5, `GetItemsByID` 6, `SerializeResult` 7, `DeserializeResult` 8,
+   `GenerateItems` 9, `GrantPromoItems` 10, `AddPromoItem` 11,
+   `ConsumeItem` 12, `TransferItemQuantity` 13, `TriggerItemDrop` 14, puis
+   `StartUpdateProperties` 15, `RemoveProperty` 16, `SetProperty` 17,
+   `SubmitUpdateProperties` 18, `InspectItem` 19 ; vérifier la version exacte
+   de l'interface avec `steam_interfaces.txt`).
+3. Vérifier l'index par **appariement** : les entrées non remplacées doivent
+   rester celles de Valve (un mauvais index casse le client).
+
+**Alternative de test immédiate** (sans vtable) : `frida_hooks.js`
+`BA_UNLOCK=1` force `SteamInventory.IsOwned` → `1`.
+
+### 8.3 État après retrait
+
+Le proxy précédent (amis seulement, hash `BC255288…`) a été réinstallé ;
+le client atteint de nouveau `[Front] FinalizeLoginResponse Login successful!`.
+Les sources patchées sont conservées dans
+`relay/shim/src/proxy.c.bak_20261108_232844` (patché) à côté de
+`proxy.c` restauré ; le patch est reproductible avec
+`serveur/analysis/_shim_inventory_patch.py`.

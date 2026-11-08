@@ -1374,6 +1374,15 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Livrable** : `Documentation/steam/16_pont_inventaire_steam.md`
   (spécification complète) ; outils `_entitlements_cosmetics.py`,
   `_retail_cosmetic_ent.py`.
+- **Tentative d'implémentation (2026-11-08, même session)** :
+  - 17 overrides `SteamAPI_ISteamInventory_*` + `steam_inventory.txt` (74 items) ;
+  - build OK (1 065 exports, probe OK), proxy chargé : `inventory loaded: 74 item(s)` ;
+  - **échec mesuré** : le client boucle (CPU) et `FinalizeLoginResponse` reste
+    bloqué, car Facepunch appelle `_GetResultStatus` par la **vtable** Valve
+    (`0x180A18D30`) et non l'export plat ;
+  - proxy précédent réinstallé (hash `BC255288…`), login de nouveau OK ;
+  - correctif documenté : surcharger `SteamAPI_SteamInventory_vXXX` et copier
+    la vtable (indices SDK) — voir `steam/16` §8.
 - **Reste (PARTIAL)** : écrire les overrides C dans `relay/shim/src/proxy.c`
   et les valeurs exactes de `type`/`tags` ; contournement de test déjà
   disponible (`frida_hooks.js` `BA_UNLOCK=1`). Registre : `04` §5b.
