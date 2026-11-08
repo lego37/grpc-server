@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-20 (commit
-`(à venir)`).
+`b7ac1c6`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1134,7 +1134,7 @@ pour les collisions, jobs).
 
 **Livrables** : `Documentation/utils/` — `README.md` + `00`…`10` +
 `services/` (12 fiches) + `fonctions/` (5 fiches). **Terminé** :
-48/48 types (audit `0 absent`), commit `(à venir)`.
+48/48 types (audit `0 absent`), commit `b7ac1c6`.
 
 ---
 
@@ -1355,7 +1355,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `7891640` (92 types → 100 %) |
 | LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `2bfb07e` (60 noms uniques) |
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
-| LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (48 types) |
+| LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
 | LOT-21 intégrations | à faire | — | — | — |
 | LOT-22 packages non référencés | à faire | — | — | — |
 
