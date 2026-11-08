@@ -1350,7 +1350,16 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `_check_fences.py` → **odd_fences 0** ; CJK 0 ; marqueurs 0.
 
 ## Prochaine session - checklist
+
+**Etat** : les **23 lots** de la feuille de route sont terminés
+(`09_roadmap_documentation.md` §15). Couverture : 3 720 / 3 764 noms (99 %) ;
+les 35 types distincts restants sont hors périmètre prouvé (§13).
+
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
-2. Vérifier le build/hash avant toute adresse.
-3. Choisir une fiche « partiel » dans `06_matrice_services.md`.
-4. Mettre à jour le journal et le point ouvert en fin de session.
+2. Vérifier le build/hash avant toute adresse (build `37822`).
+3. Aucune fiche « partielle » ne reste : les seuls points ouverts sont des
+   **contraintes externes** (`04_points_ouverts` §2) : backend retail (ordre
+   front → backend) et ticket Valve réel.
+4. Pour reprendre un sujet : `06_matrice_services.md` donne la fiche, la
+   fiche donne les VA et les recettes.
+5. Mettre à jour le journal et le point ouvert en fin de session.
