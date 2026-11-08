@@ -1327,6 +1327,28 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   et `ui_menus/shaders/` (DXBC) sont désormais **tracés** en `04` §3
   points 12–13.
 
+
+
+## 2026-11-08 — LOT-23 : types `Uncapped` restants (session 40)
+- **Déclencheur** : `_audit_doc_coverage.py` a révélé **276 types** du
+  namespace catch-all `Uncapped` (7 assemblies) rattachés à aucun lot.
+- **Livrable** : `Documentation/uncapped_reste/` — `README` + `00`–`04` +
+  `services/` (**8 fiches**, 276 types) = 15 fichiers.
+- **Méthode** : `_lot23_inventory.py` (déclaration, champs+offset, membres,
+  usage) puis `_lot23_generate.py` (fiches). Chaque type : déclaration exacte,
+  champs, valeurs d'énumération, signatures, fichiers citants + `group`.
+- **Comportements prouvés** (désassemblage + constantes `.rdata`) :
+  - `AudioUtil.ConvertDecibelToGainMultiplier(dB)` = `dB <= -96 ? 0 : 10^(dB/20)` ;
+  - `ConvertSemitoneToPlayspeedMultiplier(s)` = `2^(s/12)` ;
+  - `ConvertPlayspeedMultipliterToSemitone(m)` = `12·log2(m)` ;
+  - `BitOperations.TrailingZeroCount` = De Bruijn `0x077CB531`, `>> 27`.
+- **Couverture globale** : **3 720 / 3 764 (99 %)** ; les **44** restants sont
+  hors périmètre prouvé (26 `SpriteShadersUltimate*`, 6
+  `System.Runtime.CompilerServices`, 3 `Doozy.Sandbox.Bindy`, 9 autres) →
+  `09_roadmap_documentation.md` §13.
+- **Vérifications** : `_check_ui_links.py` → **broken 0** ;
+  `_check_fences.py` → **odd_fences 0** ; CJK 0 ; marqueurs 0.
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

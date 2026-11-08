@@ -534,6 +534,18 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AD12 | Liens et fences | **COMPLETED** | `broken 0` ; `odd_fences 0` |
 
 
+## 2ac. Types `Uncapped` restants (LOT-23)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AE1 | Inventaire des 276 types (déclaration, champs+offset, membres) | **COMPLETED** | `serveur/analysis/_lot23_inventory.json` |
+| AE2 | 8 fiches de service générées, 276 types couverts | **COMPLETED** | [`../uncapped_reste/services/README.md`](../uncapped_reste/services/README.md) |
+| AE3 | Comportements prouvés (AudioUtil, BitOperations) | **COMPLETED** | [`../uncapped_reste/01_cartographie.md`](../uncapped_reste/01_cartographie.md) §3 |
+| AE4 | Types sans `il2cpp.json` expliqués (inlinés) | **COMPLETED** | [`../uncapped_reste/03_pieges_et_limites.md`](../uncapped_reste/03_pieges_et_limites.md) §3 |
+| AE5 | Couverture `Uncapped` à 100 % | **COMPLETED** | `_audit_doc_coverage.py` : plus aucun type `Uncapped` absent |
+| AE6 | 44 types restants classés hors périmètre avec preuve | **COMPLETED** | [`09_roadmap_documentation.md`](09_roadmap_documentation.md) §13 |
+
+
 
 
 

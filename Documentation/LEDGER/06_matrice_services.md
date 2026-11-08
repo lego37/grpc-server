@@ -434,6 +434,28 @@ Index : [`packages/README.md`](../packages/README.md). Couvre **82 assemblies**
 | 4 fonctions | [`.../fonctions/README.md`](../packages/fonctions/README.md) | complet |
 | Script | `_audit_prefab_scripts.py` -> 114 857/114 880 résolus | complet |
 
+## 37. Types `Uncapped` restants (8 fiches de service, 276 types)
+
+Index : [`uncapped_reste/README.md`](../uncapped_reste/README.md). Couvre les
+276 types du namespace catch-all `Uncapped` (7 assemblies) non rattachés aux
+lots précédents.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`uncapped_reste/00`](../uncapped_reste/00_sources_et_preuves.md) | complet |
+| Cartographie + comportements prouvés | [`.../01_cartographie.md`](../uncapped_reste/01_cartographie.md) | complet |
+| Recettes | [`.../02_recettes.md`](../uncapped_reste/02_recettes.md) | complet |
+| Pièges et limites | [`.../03_pieges_et_limites.md`](../uncapped_reste/03_pieges_et_limites.md) | complet |
+| Vérifications | [`.../04_verifications.md`](../uncapped_reste/04_verifications.md) | complet |
+| RGame.Util (25) | [`.../services/01_rgame_util.md`](../uncapped_reste/services/01_rgame_util.md) | complet |
+| Const + VariableRegister (11) | [`.../services/02`](../uncapped_reste/services/02_const_variableregister.md) | complet |
+| Collections + Interfaces (10) | [`.../services/03`](../uncapped_reste/services/03_collections_interfaces.md) | complet |
+| Assembly-CSharp (2) | [`.../services/04`](../uncapped_reste/services/04_assembly_csharp.md) | complet |
+| RGame A–F (69) | [`.../services/05`](../uncapped_reste/services/05_rgame_a_f.md) | complet |
+| RGame G–M (60) | [`.../services/06`](../uncapped_reste/services/06_rgame_g_m.md) | complet |
+| RGame N–S (64) | [`.../services/07`](../uncapped_reste/services/07_rgame_n_s.md) | complet |
+| RGame T–Z (35) | [`.../services/08`](../uncapped_reste/services/08_rgame_t_z.md) | complet |
+
 ---
 
 ## 19. Objectifs, FTUE et Proving Grounds (11 fiches de service + 7 fonctions)

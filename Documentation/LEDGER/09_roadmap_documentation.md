@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 444 (**91 %**) |
-| Types jamais mentionnés | **320** |
+| Types mentionnés dans `Documentation/` | 3 720 (**99 %**) |
+| Types jamais mentionnés | **44**, tous hors périmètre (voir §13) |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -186,6 +186,7 @@ peut les compléter par des renvois.
 | LOT-20 | Utilitaires et extensions | 48 | M | helpers transverses — **terminé** : [`../utils/`](../utils/README.md) |
 | LOT-21 | Intégrations tierces utilisées | 96 | M | DOTween, Bindy, WebView, TextAnimator, Odin — **terminé** : [`../integrations/`](../integrations/README.md) |
 | LOT-22 | Packages non référencés | 82 assemblies | S | preuve asset+code — **terminé** : [`../packages/`](../packages/README.md) |
+| LOT-23 | Types `Uncapped` restants | 276 | M | types non rattachés — **terminé** : [`../uncapped_reste/`](../uncapped_reste/README.md) |
 
 **Total des types non mentionnés couverts par les lots** : ~1 397 (les lots se
 recoupent : un type de `Uncapped.Systems` peut aussi être cité par LOT-02).
@@ -1215,6 +1216,36 @@ AssetRipper ne permet pas de trancher (GUID de script factice).
 
 ---
 
+### LOT-23 — Types `Uncapped` restants (P2) — **terminé**
+
+**Problème** : le contrôle de couverture `_audit_doc_coverage.py` a révélé
+**276 types** du namespace catch-all `Uncapped` qui n'étaient rattachés à aucun
+lot (le namespace est déclaré dans 7 assemblies : `RGame` 228,
+`RGame.Util` 25, `RGame.Collections` 8, `RGame.Const` 6,
+`RGame.VariableRegister` 5, `RGame.Interfaces` 2, `Assembly-CSharp` 2).
+
+**Méthode** : inventaire généré depuis les stubs (`_lot23_inventory.py`) puis
+fiches générées (`_lot23_generate.py`) donnant pour **chaque** type :
+déclaration exacte, champs + offset, valeurs d'énumération, signatures, usage
+(fichiers de jeu citants + `group` `il2cpp.json`).
+
+**Preuves de comportement** (désassemblage + constantes `.rdata`) :
+
+| Type | Méthode | Résultat |
+|---|---|---|
+| `AudioUtil` | `ConvertDecibelToGainMultiplier` | `dB <= -96 ? 0 : 10^(dB/20)` |
+| `AudioUtil` | `ConvertSemitoneToPlayspeedMultiplier` | `2^(s/12)` |
+| `AudioUtil` | `ConvertPlayspeedMultipliterToSemitone` | `12·log2(m)` |
+| `BitOperations` | `TrailingZeroCount` | De Bruijn `0x077CB531`, `>> 27` |
+
+**Livrables** : `Documentation/uncapped_reste/` — `README` + `00`–`04` +
+`services/` (8 fiches, 276 types) ; commit `(a venir)`.
+
+**Couverture** : 3 720 / 3 764 (**99 %**) ; les 44 restants sont hors
+périmètre prouvé (§13).
+
+---
+
 ## 10. Dépendances et ordre d'exécution
 
 ```text
@@ -1308,7 +1339,8 @@ Un lot est **terminé** quand :
 | `UnityEngine.*`, `Unity.*` (sauf intégration HDRP/Addressables/Input/VFX) | moteur |
 | `Facepunch.Steamworks`, `Google.Protobuf`, `Grpc.*`, `Newtonsoft.Json` | infrastructure |
 | `DoozyRuntime`, `DOTween`, `Sirenix`, `Febucci`, `Vuplex`, `Flexalon`, `MagicaClothV2`, `ALINE`, `Bugsnag`, `CommandTerminal` | bibliothèques tierces — **sauf** leurs points d'intégration (LOT-21) |
-| démos/tests de `Assembly-CSharp` (`IE.RichFX` samples, `Doozy` sandbox) | code de démonstration |
+| démos/tests de `Assembly-CSharp` (`IE.RichFX` samples, `Doozy` sandbox, `SpriteShadersUltimate` + `.Demo`) | code de démonstration d'un pack de shaders tiers (`DiffableCs/Assembly-CSharp/SpriteShadersUltimate/**`) |
+| `System.Runtime.CompilerServices` (6 types) | polyfills BCL |
 
 **Réserve** : `MagicaCloth2`, `Flexalon`, `Sirenix`, `VolumetricWarFog` n'ont
 **aucune référence** dans les assemblies de jeu, mais l'export ne permet pas de
@@ -1377,6 +1409,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
 | LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `6dcfd33` (96 types) |
 | LOT-22 packages non référencés | terminé | 2026-11-08 | 2026-11-08 | `0e58771` (82 assemblies) |
+| LOT-23 types `Uncapped` restants | terminé | 2026-11-08 | 2026-11-08 | `(a venir)` (276 types) |
 
 ---
 

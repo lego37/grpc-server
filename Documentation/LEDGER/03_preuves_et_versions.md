@@ -134,6 +134,8 @@ deux copies.
 | `_lot22_magica_dump.py` | dump de la configuration sérialisée MagicaCloth2 | `serveur/analysis/` (LOT-22) |
 | `_prefab_probe.py` | introspection d'un bundle (`BundleFile` / `SerializedFile`) | `serveur/analysis/` (LOT-22) |
 | `_replay_cli_strings.py` | litt\u00e9raux CLI de `global-metadata.dat` (arguments `-replay*`) | `serveur/analysis/` (LOT-22) |
+| `_lot23_inventory.py` | inventaire JSON des 276 types `Uncapped` restants | `serveur/analysis/` (LOT-23) |
+| `_lot23_generate.py` | génère les 8 fiches de service `Uncapped` | `serveur/analysis/` (LOT-23) |
 | `_il2cpp_keys.py` | schéma de clés d'`il2cpp.json` | `serveur/analysis/` (LOT-22) |
 
 

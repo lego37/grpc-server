@@ -452,6 +452,17 @@ Ces trois points sont listés dans
 | scan d'un bundle UnityPy (`BundleFile` / `SerializedFile` / `externals`) | [`../packages/fonctions/03_scan_bundles_unitypy.md`](../packages/fonctions/03_scan_bundles_unitypy.md) |
 | classement d'un package (assets × code) | [`../packages/fonctions/04_classement_package.md`](../packages/fonctions/04_classement_package.md) |
 
+---
+
+## 34. Types `Uncapped` restants : algorithmes prouvés
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `AudioUtil.ConvertDecibelToGainMultiplier` (`0x183AFD540`) | [`../uncapped_reste/01_cartographie.md`](../uncapped_reste/01_cartographie.md) §3.1 |
+| `AudioUtil.ConvertSemitoneToPlayspeedMultiplier` (`0x183AFD5D0`) | idem |
+| `AudioUtil.ConvertPlayspeedMultipliterToSemitone` (`0x183AFD640`) | idem |
+| `BitOperations.TrailingZeroCount` (`0x183AFE010`, De Bruijn) | [`../uncapped_reste/01_cartographie.md`](../uncapped_reste/01_cartographie.md) §3.2 |
+
 
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 
