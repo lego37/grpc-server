@@ -354,6 +354,10 @@
   M public virtual bool Evaluate(EventContext context) { }
   M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
 
+===== HealthPresentationLabelCondition (struct) RGame/Uncapped/HealthPresentationLabelCondition.cs =====
+  F public ComparisonNodeFloat[] Range; //Field offset: 0x0
+  F public IntKey<PresentationLabel>[] PresentationLabel; //Field offset: 0x8
+
 ===== HighlightLocation (class) RGame/Uncapped/HighlightLocation.cs =====
   F public MapMarkerDef MapTarget; //Field offset: 0x18
   F public float Radius; //Field offset: 0x20

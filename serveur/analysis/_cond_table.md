@@ -74,6 +74,7 @@
 | `IUnitStreakRequirement` | interface | Contrat | — |
 | `LogicOperator` | enum | Contrat | — |
 | `LogicOperatorUtil` | class | Contrat | — |
+| `HealthPresentationLabelCondition` | struct | Divers | Range:ComparisonNodeFloat[]@0x0 ; PresentationLabel:IntKey<PresentationLabel>[]@0x8 |
 | `AlertEventRequirementElement` | class | Exigences | EventName:string@0x18 |
 | `AlertEventRequirementTable` | class | Exigences | — |
 | `ArmyColorChangedRequirement` | class | Exigences | — |

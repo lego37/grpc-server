@@ -342,7 +342,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | S6 | Lien IA natif | **COMPLETED** | `0x183B972B0` |
 | S7 | Points d'entrée et recettes | **COMPLETED** | [`../conditions/04`](../conditions/04_points_entree_et_extensions.md), [`../conditions/06`](../conditions/06_recettes.md) |
 | S8 | 6 fiches de service + 5 fonctions | **COMPLETED** | [`../conditions/services/README.md`](../conditions/services/README.md), [`../conditions/fonctions/README.md`](../conditions/fonctions/README.md) |
-| S9 | Couverture des 131 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 131, 0 absent |
+| S9 | Couverture des 132 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 132, 0 absent |
 | S10 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `conditions/` |
 
 ---

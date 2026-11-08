@@ -1,6 +1,6 @@
 # services/06 — Récapitulatif de couverture
 
-**Rôle** : vérifier que les fiches de service couvrent les **131 types**.
+**Rôle** : vérifier que les fiches de service couvrent les **132 types**.
 
 | Famille | Types | Fiche |
 |---|---:|---|
@@ -9,7 +9,7 @@
 | Exigences | 25 | [`03_exigences.md`](03_exigences.md) |
 | Labels, filtres et caches | 26 | [`04_labels_et_caches.md`](04_labels_et_caches.md) |
 | Filtres de quête | 6 | [`05_filtres_quete.md`](05_filtres_quete.md) |
-| **Total** | **131** | |
+| **Total** | **132** | |
 
 ---
 
@@ -32,7 +32,7 @@
 python -u _audit_roadmap_types.py --types-file _cond_types.txt
 ```
 
-Attendu : `TOTAL 131 types, 0 absents de la documentation`.
+Attendu : `TOTAL 132 types, 0 absents de la documentation`.
 
 Un contrôle complémentaire vérifie que chaque type de `_cond_types.txt`
 apparaît dans au moins une fiche de `services/` :

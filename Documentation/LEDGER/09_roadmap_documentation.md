@@ -164,7 +164,7 @@ peut les compléter par des renvois.
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay — **terminé** : [`../fog_of_war/`](../fog_of_war/README.md) |
 | LOT-10 | IA managée (profils, règles) | 22 | M | profils, règles, lien natif — **terminé** : [`../ai_managed/`](../ai_managed/README.md) |
-| LOT-11 | Conditions, exigences, labels | 131 | L | tout le système de conditions — **terminé** : [`../conditions/`](../conditions/README.md) |
+| LOT-11 | Conditions, exigences, labels | 132 | L | tout le système de conditions — **terminé** : [`../conditions/`](../conditions/README.md) |
 
 ### Phase 3 — P2, présentation et méta
 
@@ -763,11 +763,11 @@ sans cela, toute reconstruction affiche l'armée ennemie.
 ### LOT-11 — Conditions, exigences et labels (P1)
 
 > **Statut : terminé (2026-11-08)** — livrables dans
-> [`../conditions/`](../conditions/README.md). Couverture : **131 types, 0
+> [`../conditions/`](../conditions/README.md). Couverture : **132 types, 0
 > absent** (le périmètre réel dépasse l'estimation de ~85 : le lot couvre aussi
 > les exigences, les caches et les filtres de quête).
 
-**Volume réel** : 131 types (`Uncapped` + `Uncapped.Collections`).
+**Volume réel** : 132 types (`Uncapped` + `Uncapped.Collections`).
 **Charge : L.**
 
 **Code** : `DiffableCs/RGame/Uncapped/*Condition*.cs`, `.../ICondition`1.cs`,
@@ -868,13 +868,17 @@ comportements de données ; verrouille définitivement la carte UI.
 
 **Volume** : ~25 types. **Charge : M.**
 
-**Ce qui manque** : `QuestFilterManager`, les filtres de quêtes (`IQuestFilter`,
-`Active/All/Completed/CurrentQuestsFilter`, `QuestFilterType`), `QuestUtil` ;
-alertes (`AlertEventCreator`, `AlertContext`, `AlertPrefab`, `AlertPriority`,
-`AlertType`, `AlertPrefabsConfig`, `PingType`, `PlayerPingSignal`,
-`AlertPingSignal`) ; social
+**Ce qui manque** : `QuestUtil` ; alertes (`AlertEventCreator`, `AlertContext`,
+`AlertPrefab`, `AlertPriority`, `AlertType`, `AlertPrefabsConfig`, `PingType`,
+`PlayerPingSignal`, `AlertPingSignal`) ; social
 (`LocalPlayerInfoCache`, `PlayerMatchEntry`, `UIPlayerFunds`, `ArmyToProto`,
 `FTUEArmyToProto`).
+
+> **Déjà couvert par LOT-11** : `QuestFilterManager`, `IQuestFilter`,
+> `Active/All/Completed/CurrentQuestsFilter` et `QuestFilterType` sont
+> documentés dans
+> [`../conditions/services/05_filtres_quete.md`](../conditions/services/05_filtres_quete.md) ;
+> ne pas les refaire, seulement les référencer.
 
 **Débloque** : daily/weekly, pings, alertes in-game, données joueur.
 
@@ -1197,7 +1201,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `6f37cf8` (89 types) |
 | LOT-09 fog of war | terminé | 2026-11-08 | 2026-11-08 | `abc740c` (33 types) |
 | LOT-10 IA managée | terminé | 2026-11-08 | 2026-11-08 | `9ac11fc` (57 types) |
-| LOT-11 conditions | terminé | 2026-11-08 | 2026-11-08 | `fb1d1ca` (131 types) |
+| LOT-11 conditions | terminé | 2026-11-08 | 2026-11-08 | `fb1d1ca` (132 types) |
 
 ### Phase 3 — P2
 

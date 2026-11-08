@@ -46,6 +46,19 @@
 | `StreakData` | class | `_streak`@`0x10`, `_lastTrigger`@`0x14`, `_coolDownTime`@`0x18` |
 | `MenuUIState` | class | `ScreenName`@`0x10`, `StateLabelIntKey`@`0x14`, `CanTrigger`@`0x18`, `LastTriggeredUTCTime`@`0x20`, `ScreenSignalStream`@`0x28` |
 
+## Condition de label de santé
+
+`HealthPresentationLabelCondition` (struct) :
+
+| Offset | Champ | Type |
+|---:|---|---|
+| `0x0` | `Range` | `ComparisonNodeFloat[]` |
+| `0x8` | `PresentationLabel` | `IntKey<PresentationLabel>[]` |
+
+Relie une **plage** de valeurs (`ComparisonNodeFloat[]`) à des labels de
+présentation : utilisée pour afficher un label selon le niveau de vie. Pas de
+méthode (structure de données pure).
+
 ---
 
 ## Comportement prouvé

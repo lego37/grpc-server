@@ -8,7 +8,7 @@
 ## 1. Inventorier et extraire
 
 ```powershell
-python -u _cond_types.py                # 131 types -> _cond_types.txt
+python -u _cond_types.py                # 132 types -> _cond_types.txt
 python -u _cond_extract.py > _cond_api.txt
 python -u _cond_table.py                # -> _cond_table.md
 python -u _cond_u8.py                   # conversions UTF-8
@@ -137,7 +137,7 @@ aiManager.UpdateLabelBufferFromSim(labelType); // 0x183B972B0
 ## 11. Vérifications
 
 ```powershell
-python -u _audit_roadmap_types.py --types-file _cond_types.txt   # 131, 0 absent
+python -u _audit_roadmap_types.py --types-file _cond_types.txt   # 132, 0 absent
 python -u _check_ui_links.py --root 'E:\Battle Aces (Beta)\work\Documentation'
 python -u _check_fences.py                                       # odd_fences 0
 ```

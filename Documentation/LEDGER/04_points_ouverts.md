@@ -522,7 +522,7 @@ labels/caches et les filtres de quête.
 | `MeetRequirement` / exigences d'état | **résolu** | `0x183E1CFB0` / `0x183BD9BA0` / `0x183BE4A60` / `0x183BE3F20` |
 | résolution d'exigence | **résolu** | `0x183BDA680` |
 | lien IA natif | **résolu** | `0x183B972B0` → `0x183E626D0` |
-| couverture des 131 types | **résolu** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 131, 0 absent |
+| couverture des 132 types | **résolu** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 132, 0 absent |
 
 **Limites explicites** : déclenchement effectif = `vfx/03` ; moteur flou natif =
 `IA_Navigation_Collisions/` ; corps génériques (`GenericLabelFilter<T>`,

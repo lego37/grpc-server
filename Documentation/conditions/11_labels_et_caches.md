@@ -141,6 +141,19 @@ refroidissement ; `StreakCount` la lit.
 `EventTriggerLabelSetIDContextData` : `CurrentLabelOverride`@`0x10`
 (`CachedLabel<PresentationLabelType>`).
 
+## 9bis. `HealthPresentationLabelCondition`
+
+`HealthPresentationLabelCondition` (struct) :
+
+| Offset | Champ | Type |
+|---:|---|---|
+| `0x0` | `Range` | `ComparisonNodeFloat[]` |
+| `0x8` | `PresentationLabel` | `IntKey<PresentationLabel>[]` |
+
+Associe une **plage** de valeurs (santé) à des labels de présentation : c'est
+la donnée qui pilote l'affichage conditionnel de label selon un état de vie
+(barre d'intelligence, tooltips). Structure pure, sans méthode.
+
 ## 10. Réimplémentation
 
 ```csharp

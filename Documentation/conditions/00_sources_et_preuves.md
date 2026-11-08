@@ -25,7 +25,7 @@ Build : [`../LEDGER/03_preuves_et_versions.md`](../LEDGER/03_preuves_et_versions
 | Outil | Usage | Emplacement |
 |---|---|---|
 | `il2cpp_disasm.py` | désassemblage managé annoté | `serveur/analysis/` |
-| `_cond_types.py` | fige les **131 types** dans `_cond_types.txt` | `serveur/analysis/` (nouveau) |
+| `_cond_types.py` | fige les **132 types** dans `_cond_types.txt` | `serveur/analysis/` (nouveau) |
 | `_cond_extract.py` | API (champs/offsets, méthodes) → `_cond_api.txt` | `serveur/analysis/` (nouveau) |
 | `_cond_table.py` | table Markdown de la cartographie | `serveur/analysis/` (nouveau) |
 | `_cond_u8.py` | convertit les preuves UTF-16 en `.u8.*` | `serveur/analysis/` (nouveau) |
@@ -39,7 +39,7 @@ Pas de namespace unique : `Uncapped` (conditions, exigences, labels) +
 sous-classes de `Condition` + 25 exigences + 26 labels/caches + 6 filtres de
 quête.
 
-Résultat : **131 types** (le lot en estimait ~85 « 57 conditions + 28
+Résultat : **132 types** (le lot en estimait ~85 « 57 conditions + 28
 labels » ; le périmètre réel inclut les exigences, les caches et les filtres,
 nécessaires pour reproduire le comportement).
 
@@ -65,7 +65,7 @@ nécessaires pour reproduire le comportement).
 
 | Fichier | Contenu | Commande |
 |---|---|---|
-| `_cond_types.txt` | 131 types | `python -u _cond_types.py` |
+| `_cond_types.txt` | 132 types | `python -u _cond_types.py` |
 | `_cond_api.txt` / `.u8.txt` | API | `python -u _cond_extract.py > _cond_api.txt` |
 | `_cond_table.md` / `.u8.md` | table | `python -u _cond_table.py` |
 | `_dis_cond_logic.txt` | `GroupCondition`, `NotCondition`, `FundCondition`, `SupplyCondition`, `GameTimeCondition`, `SelfLabelCondition`, `TargetLabelCondition` | `python -u il2cpp_disasm.py 0x183BC31F0 0x183BC4140 0x183BC2DE0 0x183BC63F0 0x183BC3150 0x183BC6E10 0x183BC6C50` |

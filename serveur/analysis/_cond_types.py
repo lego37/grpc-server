@@ -79,7 +79,7 @@ LABELS = [
     "EventCollectionLabel", "EventCollectionLabelTable", "EventCollectionLabelFilter",
     "MenuUIStateLabel", "MenuUIStateTable", "LabelFilter", "GenericLabelFilter`1",
     "UnitTypeLabelFilter", "CallbackEventLabel", "IntStreakTarget", "StreakData",
-    "MenuUIState",
+    "MenuUIState", "HealthPresentationLabelCondition",
 ]
 
 # Filtres de quete.
