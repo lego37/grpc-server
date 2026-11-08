@@ -52,7 +52,7 @@
 
 | Limite | Détail | Renvoi |
 |---|---|---|
-| shaders GPU | non désassemblés (noms de propriétés seulement) | [`10`](10_visibility_compute.md) |
+| shaders GPU | interface extraite (kernels/bindings/cbuffers) ; corps HLSL non récupérable | [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) |
 | maths LBM | plugin tiers | [`12`](12_volumetrique.md) |
 | caméra/entrées | LOT-13 | — |
 | UI réglages | LOT-12 | — |

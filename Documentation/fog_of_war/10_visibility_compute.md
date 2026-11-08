@@ -30,6 +30,11 @@ Constantes :
 Propriétés de shader (statiques) : `MaskTextureId`, `UnitCountId`,
 `UnitVisionRangeBufferId`, `TextureSizeId`.
 
+**Compute shader réel** (extrait des bundles) : `FogOfWarVisibility`, kernel
+`CSMain`, cbuffer `$Globals` (`_UnitCount` int@0, `_TextureSize` float2@4),
+`in:_UnitVisionRangeBuffer`, `out:_Mask` (2D). Voir
+[`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md).
+
 ---
 
 ## 2. Méthodes

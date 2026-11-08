@@ -102,6 +102,18 @@ Kernels : `_krnlInitDen`, `_krnlAdvectDen`, `_krnlMipGenDen`, `_krnlInitLBM`,
 
 Profiling : `GetProfileSampler(SimProfileId)` (samplers nommés).
 
+**Compute shaders réels** (extraits des bundles) :
+- `VolumetricWarFogSim` : kernels `InitDen`, `AdvectDen`, `InitLBM`,
+  `InitRminBuffer`, `SimLBMD3Q19`, `SimLBMD3Q27`, `UpdateForceAndConfine`,
+  `UpdateRminS`, `UpdateEnemyRminS`, `UpdateFog`, `FindSDFMinMax`,
+  `NormalizeSDF`, `MipGenDen` ;
+- `VolumetricFogOfWarRayMarching` : kernels `FogOfWarRayMarching`,
+  `RayMarchingHalfRes`, `RayMarchingCheckerBoard*` ;
+- `FogOfWarUpSample` : kernels `BilateralUpSampleColor`,
+  `RayMarchingCheckerBoard*UpSample`, `RayMarchingCheckerBoardBlur4/8`.
+
+Détail (bindings, cbuffers) : [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md).
+
 ---
 
 ## 3. `VolumetricWarFogRenderer`

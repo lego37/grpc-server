@@ -89,6 +89,19 @@ Attendu : `CustomPassVolume.AddPassOfType` (`0x184B28810`),
 
 ---
 
+## 7bis. Interface des compute shaders
+
+```powershell
+python -u _fog_shaders.py             # 5 compute shaders -> _fog_shaders.json/_fog_shaders.md
+python -u _fog_shader_cbuffers.py     # -> _fog_shader_cbuffers.md
+```
+
+Attendu : `FogOfWarVisibility` (`CSMain`), `MinimapCompute` (`CSMain`),
+`VolumetricWarFogSim` (13 kernels), `VolumetricFogOfWarRayMarching` (6 kernels),
+`FogOfWarUpSample` (5 kernels).
+
+---
+
 ## 8. Couverture du lot
 
 ```powershell

@@ -136,6 +136,19 @@ fowVol.Parameters = fowVol.ParametersPresetHigh;    // ApplyHighParameters 0x185
 //             -> VolumetricWarFogSimulation.DoSimulation(...)
 ```
 
+## 11bis. Extraire l'interface des compute shaders
+
+```powershell
+python -u _fog_shaders.py            # -> _fog_shaders.json + _fog_shaders.md
+python -u _fog_shader_cbuffers.py    # -> _fog_shader_cbuffers.md
+```
+
+Ces scripts lisent les bundles Addressables (`UnityPy`) et écrivent les
+kernels, bindings et constant buffers — voir
+[`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md).
+
+---
+
 ## 12. Vérifications
 
 ```powershell

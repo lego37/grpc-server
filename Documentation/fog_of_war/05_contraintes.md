@@ -32,6 +32,7 @@ Le Fog of War **n'est pas** le brouillard HDRP d'Unity (`Fog`,
 | compute minimap | `MinimapComputeLayer.MaxMinimapLayerUnitCount = 2000`, thread 8 |
 | clear minimap | `Clear()` puis `Draw()` |
 | volumétrique | 3D `RenderTexture` + `ComputeBuffer` (`rmin`, `enemyRmin`, `sdfMinMax`) |
+| compute shaders | interface extraite des bundles (kernels + bindings) — [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) |
 | plafonds volumétriques | `MaxFriendlyFoWUnitCount = 1204`, `MaxEnemyFoWUnitCount = 602` |
 
 ## 3. Contraintes de blur
@@ -68,8 +69,11 @@ Le Fog of War **n'est pas** le brouillard HDRP d'Unity (`Fog`,
 
 - Les **corps** de `RGame.dll` exportés sont vides : le comportement vient du
   désassemblage de `GameAssembly.dll`.
-- Les shaders (HLSL/compute) ne sont pas désassemblés ici : on documente leurs
-  **noms de propriété** et leur rôle, pas le code GPU.
+- Les shaders (HLSL/compute) : l'**interface** (kernels, bindings, cbuffers) est
+  extraite des bundles et documentée dans
+  [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) ; le **corps
+  HLSL** n'est pas récupérable (bytecode DXBC compilé, export AssetRipper
+  `Dummy`).
 - `VolumetricWarFogRuntime` est un **plugin tiers** (Tencent LQT) : on documente
   son API et son ordonnancement, pas ses maths LBM.
 - `CameraFrustumRenderer`, `CameraController`, `PlayerInputHandler` sont décrits

@@ -78,6 +78,7 @@ Toute affirmation de comportement vient du désassemblage de
 | [14_modele_de_donnees.md](14_modele_de_donnees.md) | structs, buffers, textures | **complet** |
 | [services/README.md](services/README.md) | index des 6 fiches de service | **complet** |
 | [fonctions/README.md](fonctions/README.md) | index des 5 fiches de fonctions | **complet** |
+| [annexes/shaders_et_kernels.md](annexes/shaders_et_kernels.md) | compute shaders extraits des bundles | **complet** |
 
 ---
 
@@ -157,6 +158,7 @@ unités (positions/alliances) -> TrackUnits -> _trackedUnits
 | Index + 15 fiches transverses | **complet** |
 | 6 fiches de service (33 types) | **complet** |
 | 5 fiches de fonctions | **complet** |
+| Annexe shaders/kernels | **complet** |
 | Audit de couverture (33 types, 0 absent) | **complet** |
 
 Toute fiche dont l'état n'est pas « complet » est un **bug de documentation** :

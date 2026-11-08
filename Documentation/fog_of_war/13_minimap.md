@@ -158,6 +158,11 @@ Constantes : `MaxMinimapLayerUnitCount = 2000`, `ThreadGroupDimention = 8`.
 Propriétés : `MinimapLayerResultTextureId`, `UnitCountId`,
 `UnitFootprintBufferId`.
 
+**Compute shader réel** (extrait des bundles) : `MinimapCompute`, kernel
+`CSMain`, cbuffer `$Globals` (`_UnitCount` int@0),
+`in:_UnitFootprintBuffer`, `out:_MinimapLayerResult`. Voir
+[`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md).
+
 | Méthode | VA |
 |---|---|
 | `SetupMap(MinimapInfo)` | `0x183B4BF20` |

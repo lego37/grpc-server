@@ -920,7 +920,12 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   - `VolumetricFogOfWar.OnEnable` (`0x1854A0430`) +
     `VolumetricWarFogSimulation.DoSimulation` (`0x18549BD40`, LBM D3Q19/D3Q27).
 - **Nouveaux outils** : `_fog_types.py`, `_fog_extract.py`, `_fog_table.py`,
-  `_fog_u8.py`.
+  `_fog_u8.py`, `_fog_shaders.py`, `_fog_shader_cbuffers.py`.
+- **Annexe shaders** : `annexes/shaders_et_kernels.md` — interface des **5
+  compute shaders** extraite des bundles (`FogOfWarVisibility`, `MinimapCompute`,
+  `VolumetricWarFogSim` 13 kernels, `VolumetricFogOfWarRayMarching` 6 kernels,
+  `FogOfWarUpSample` 5 kernels) + constant buffers. Corps HLSL non
+  récupérable (bytecode DXBC compilé).
 - **Vérifications** : audit **33, 0 absent** ; `_check_ui_links.py` →
   **broken 0** (3 717 liens) ; `_check_fences.py --root fog_of_war` →
   **odd_fences 0** (29 fichiers).

@@ -705,7 +705,8 @@ sans cela, toute reconstruction affiche l'armée ennemie.
 `06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
 `09_fogofwar_manager.md`, `10_visibility_compute.md`, `11_overlay_et_blur.md`,
 `12_volumetrique.md`, `13_minimap.md`, `14_modele_de_donnees.md`,
-`services/` (6 fiches), `fonctions/` (5 fiches).
+`services/` (6 fiches), `fonctions/` (5 fiches),
+`annexes/shaders_et_kernels.md` (interface des compute shaders extraite des bundles).
 
 ---
 

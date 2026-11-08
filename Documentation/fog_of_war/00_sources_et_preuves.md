@@ -14,7 +14,8 @@
 | `DiffableCs/RGame/Uncapped/FogOfWar/` | champs + offsets du Fog of War | `work/DiffableCs/` |
 | `DiffableCs/RGame/Uncapped/Minimap*.cs` | minimap | `work/DiffableCs/` |
 | `DiffableCs/VolumetricWarFogRuntime/` | plugin LQT (Tencent) | `work/DiffableCs/` |
-| Export Unity | scènes, matériaux, compute shaders | `unity/ripped_2026_2_0_0/ExportedProject/Assets` |
+| Export Unity | scènes, matériaux, shaders (factices `Dummy`) | `unity/ripped_2026_2_0_0/ExportedProject/Assets` |
+| Bundles Addressables | compute shaders **réels** (interface + DXBC) | `Battle Aces_Data/StreamingAssets/aa/StandaloneWindows64/*.bundle` |
 
 Build : [`../LEDGER/03_preuves_et_versions.md`](../LEDGER/03_preuves_et_versions.md).
 
@@ -31,6 +32,8 @@ Build : [`../LEDGER/03_preuves_et_versions.md`](../LEDGER/03_preuves_et_versions
 | `_fog_extract.py` | API (champs/offsets, méthodes) → `_fog_api.txt` | `serveur/analysis/` (nouveau) |
 | `_fog_table.py` | table Markdown de la cartographie | `serveur/analysis/` (nouveau) |
 | `_fog_u8.py` | convertit les preuves UTF-16 en `.u8.*` | `serveur/analysis/` (nouveau) |
+| `_fog_shaders.py` | extrait l'interface des compute shaders des bundles (`UnityPy`) | `serveur/analysis/` (nouveau) |
+| `_fog_shader_cbuffers.py` | extrait les constant buffers des compute shaders | `serveur/analysis/` (nouveau) |
 | `_audit_roadmap_types.py --types-file` | audit de couverture | `serveur/analysis/` |
 
 ### 2.1 Découpage du lot
@@ -70,6 +73,8 @@ Fog of War, la minimap **et** le plugin volumétrique qu'ils pilotent.
 | `_dis_fog_vis.txt` | `VisibilityRendererCompute`, `FogOfWarOverlayPass`, `Blur` | `python -u il2cpp_disasm.py 0x183DA37B0 0x183DA3D10 0x183DA3F50 0x183DA3CF0 0x18345A6C0 0x183DA2050 0x183DA1AF0 0x183D9E150` |
 | `_dis_fog_minimap.txt` | `MinimapManager`, `MinimapRenderer` | `python -u il2cpp_disasm.py 0x183B4CB80 0x183B4E9C0 0x183B4EFC0 0x183B4ECE0 0x183B51B00 0x183B52080 0x183B52580` |
 | `_dis_fog_vol.txt` | plugin `VolumetricFogOfWar` | `python -u il2cpp_disasm.py 0x1854A0430 0x1854A0200 0x18549FC00 0x18549FD90 0x18549BD40 0x18549B0E0 0x1854915B0` |
+| `_fog_shaders.json` / `_fog_shaders.md` | interface des compute shaders | `python -u _fog_shaders.py` |
+| `_fog_shader_cbuffers.md` | constant buffers | `python -u _fog_shader_cbuffers.py` |
 
 ---
 
