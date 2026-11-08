@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-17 (commit
-`(à venir)`).
+`7891640`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1321,7 +1321,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (92 types → 100 %) |
+| LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `7891640` (92 types → 100 %) |
 | LOT-18 richfx | à faire | — | — | — |
 | LOT-19 fixed-point | à faire | — | — | — |
 | LOT-20 utilitaires | à faire | — | — | — |
