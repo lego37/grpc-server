@@ -1200,7 +1200,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 ## 2026-11-08 — LOT-20 : utilitaires et extensions (session 37)
 - **Livrable** : `Documentation/utils/` — `README` + 11 fiches transverses
   (`00`–`10`) + `services/` (**12 fiches**) + `fonctions/` (**5 fiches**) =
-  29 fichiers. Couverture : **48 types, 0 absent**.
+  31 fichiers. Couverture : **48 types, 0 absent**.
 - **Périmètre** : `Uncapped.Extensions` 19, `Uncapped.Utils` 4,
   `Uncapped.Instrumentation` 6, `Uncapped.FuzzyLogicAI.Debug` 14,
   `Folder` 4, `FolderInternal` 1.
