@@ -257,6 +257,7 @@ corréler les quatre au même horodatage.
 | `_lot22_whois_type.py` | homonymes : quels assemblies définissent un nom de type |
 | `_lot22_magica_dump.py` | dump de la configuration sérialisée MagicaCloth2 |
 | `_prefab_probe.py` | introspection d'un bundle (`BundleFile` / `SerializedFile`) |
+| `_replay_cli_strings.py` | extrait les littéraux CLI de `global-metadata.dat` (preuve `-replaystartframe`/`-replayendframe`) |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

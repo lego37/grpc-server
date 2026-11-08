@@ -1310,9 +1310,22 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `_check_fences.py` → **odd_fences 0** (364 fichiers, racine `packages`
   ajoutée) ; CJK 0 ; marqueurs 0.
 - **Couverture globale** : 3 444 / 3 764 types (**91 %**).
+- **Bonus (inférences levées dans un lot antérieur)** :
+  - `RGame/11` §1.3 : l'enregistrement des commandes du terminal **n'est
+    plus inféré** — `CommandShell.RegisterCommands` (`0x180853DB0`),
+    `InferCommandName` (`0x180855D80`, retire `COMMAND`),
+    `InferFrontCommandName` (`0x180855E00`, retire `FRONT`), clé
+    `ToUpper()` ; les 32 handlers `(CommandArg[])` sont listés ;
+  - `RGame/11` §6.1 : les arguments CLI de replay sont **prouvés** par les
+    littéraux de `global-metadata.dat` : `-replaystartframe <n>` et
+    `-replayendframe <n>` ; aucun `-replayfiles`/`-replaysmoketest`
+    (0 occurrence) — ces variables viennent du ReaderWriter de config.
 - **Non-blocking** : 3 limites de **données** (algorithmes internes des
   bibliothèques, versions DLL non exposées, instanciation runtime non
-  observable sur disque) → `04_points_ouverts` §5d.
+  observable sur disque) → `04_points_ouverts` §5d ; les libellés
+  `inféré` résiduels de `IA_Navigation_Collisions/` (natif sans symboles)
+  et `ui_menus/shaders/` (DXBC) sont désormais **tracés** en `04` §3
+  points 12–13.
 
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.

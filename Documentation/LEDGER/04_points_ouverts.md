@@ -95,6 +95,18 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
    couleurs des matériaux SSU sont HDR (jusqu'à 27) et le retail compose l'UI
    avec bloom coupé et une exposition fixe. À calibrer sur la capture retail
    (voir [`../../unity/SHADERS_FR.md`](../../unity/SHADERS_FR.md)).
+12. **Libellés `inféré` résiduels dans `IA_Navigation_Collisions/`** : ils portent
+    sur la **sémantique** de champs/constantes d'une bibliothèque native
+    **sans symboles** (`Simulation.dll`) et non sur un contrat d'API affirmé.
+    Preuve d'épuisement : désassemblage natif, comparaison des tailles de
+    structures, runtime Frida, `MapFrame` flatbuffer ; les fiches
+    `04_pathfinding.md`, `05_collisions.md`, `02_moteur_fuzzy.md` et
+    `fonctions/*` marquent chaque point. Les labels concernés sont listés dans
+    [`../IA_Navigation_Collisions/09_etat_et_limites.md`](../IA_Navigation_Collisions/09_etat_et_limites.md).
+13. **Libellés `inféré` résiduels dans `ui_menus/shaders/`** : association
+    nom ↔ offset de paramètres HDRP et sens de `FadeOut` (`12_pieges_et_limites.md`).
+    Ce sont des **lectures de bytecode DXBC** ; les shaders concernés sont
+    listés dans la même fiche avec l'alternative de résolution.
 
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`
 > (`MenuSceneManager.IsCockpitLoaded`, `0x3B6F910`) ; valeur Doozy

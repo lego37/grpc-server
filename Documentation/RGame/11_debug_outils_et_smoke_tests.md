@@ -58,20 +58,59 @@ laissé dans le build, pas une UI de jeu.
 | `Init(Terminal, PlayerInputHandler, ScreenManager)` | injection |
 | `LateUpdate` | ouvre/ferme et coupe les entrées de jeu quand le terminal est ouvert |
 
-**Prouvé** : les champs et les méthodes. **Inféré** : le raccourci exact
-(`ToggleHotkey`) selon la configuration clavier.
+**Prouvé** : les champs et les méthodes. Le raccourci est celui de
+`Terminal._toggleActiveKeyCode` (champ `Key` sérialisé du prefab) ; il n'est pas
+fixé dans le code.
 
-### 1.3 Enregistrement des commandes
+### 1.3 Enregistrement des commandes — **prouvé**
 
-`CommandShell.RegisterCommands()` découvre les méthodes marquées
-`[RegisterCommand]` et les expose comme commandes. `CommandShell` contient
-aussi `InferCommandName` et `InferFrontCommandName`, ce qui suggère une
-convention de nommage pour les méthodes `Command*`.
+`CommandShell.RegisterCommands()` (`0x180853DB0`, appelée par `Terminal.Init`
+`0x180857260`) parcourt les types et leurs méthodes :
 
-**Limite** : dans le dump, les méthodes `Command*` de `RGame` ne portent pas
-l'attribut `[RegisterCommand]`. L'enregistrement réel (réflexion, liste
-manuelle ou convention) n'est pas lisible dans les stubs. Les commandes
-existent, leur nom exact et leur disponibilité en retail sont **inférés**.
+```text
+pour chaque methode M :
+    attr = GetCustomAttribute(M, typeof(RegisterCommandAttribute))   // 0x1835C8270
+    si attr == null :
+        # le type est marque "FRONTCOMMAND" (litteral 0x186B51828)
+        attr = new RegisterCommandAttribute(...)                    // 0x180856A40
+    nom = attr.Name
+    si nom est null/vide :
+        nom = InferFrontCommandName(M.Name)      # 0x180855E00
+        si nom == null : nom = InferCommandName(M.Name)   # 0x180855D80
+    si M.ReturnType == void et M a 1 parametre CommandArg[] :
+        d = Delegate.CreateDelegate(typeof(Action<CommandArg[]>), cible, M)
+        AddCommand(nom, d, MinArgCount, MaxArgCount, Help, Hint, ...)  # 0x180855410
+    sinon :
+        clef = nom.ToUpper() ; CommandFromParamInfo(...)   # commande non invocable
+```
+
+### 1.3.1 Convention de nommage (prouvée)
+
+| Méthode | Transformation | Nom de commande |
+|---|---|---|
+| `InferCommandName` (`0x180855D80`) | si `name.IndexOf("COMMAND", Ordinal) >= 0` → `name.Remove(index, 7)` | `CommandSetServerPort` → `SetServerPort` |
+| `InferFrontCommandName` (`0x180855E00`) | si `name.IndexOf("FRONT", Ordinal) >= 0` → `name.Remove(index, 5)`, **sinon `null`** | `CommandFrontX` → `CommandX` |
+| clé du dictionnaire | `nom.ToUpper()` (`0x18338CD20`) | insensible à la casse |
+
+La recherche est **ordinale** (`StringComparison.Ordinal` = `1` passé à
+`IndexOf`), et le retrait est **exactement** de 7 caractères (`"COMMAND"`) ou 5
+(`"FRONT"`).
+
+### 1.3.2 Commandes du jeu (prouvées par signature)
+
+Toute méthode `void M(CommandArg[] args)` est un handler :
+
+| Classe | Méthodes | Nom de commande (= méthode sans `COMMAND`) |
+|---|---|---|
+| `BattlerCommand` | `BattlerVsEnemyByRatio`, `SmokeTestBattler` | `BattlerVsEnemyByRatio`, `SmokeTestBattler` |
+| `ClientDeckSelector` | `CommandLoadDeck` | `LoadDeck` |
+| `FrontServerIntegration` | 26 méthodes `Command*` (`CommandDebugSetFeatureFlag`, `CommandSetPlayerName`, `CommandSetSteamAliased`, `CommandFakeTwitchDrop`, `CommandJudgePayRequest`, `CommandReportPayNotification`, …) + `FakeRandomErrors` | `DebugSetFeatureFlag`, `SetPlayerName`, … |
+| `GameServerIntegration` | `CommandSetGameActionDelayWarningEnabled` | `SetGameActionDelayWarningEnabled` |
+| `ServiceIntegration<T>` | `CommandSetServerAddress`, `CommandSetServerPort` | `SetServerAddress`, `SetServerPort` |
+
+> **Plus d'inférence** : le nom n'est plus deviné — il est calculé par
+> `InferCommandName` à partir du nom de méthode, et la liste des handlers est
+> exhaustive (signature `(CommandArg[])`).
 
 ### 1.4 `CommandArg`
 
@@ -342,10 +381,27 @@ pas des outils UI : ils servent à inspecter les règles de `fuzzylogicai.dll`.
 
 **Prouvé** : ces variables sont lues par les états de smoke test et par la
 coroutine `RunSmokeTestReplayUpdate` (voir [`09_replay.md`](09_replay.md) §6).
-**Inféré** : le nom exact de l'argument de ligne de commande qui alimente
-chaque variable ; `ReadVariables` n'est pas désassemblable. Les messages
-`-replaystartframe` / `-replayendframe` de `ShouldCapture` sont historiques et
-ne prouvent pas que les variables sont inertes.
+
+**Arguments CLI (prouvés)** : les littéraux exacts sont dans
+`Battle Aces_Data/il2cpp_data/Metadata/global-metadata.dat` (offsets
+717 700–718 000) :
+
+```text
+"Invalid command line argument: '-replaystartframe {0}'. Value must be a non-negative integer."
+"Invalid command line argument: '-replayendframe {0}'. Value must be a non-negative integer."
+"Invalid command line argument: '-replayendframe {0}'. Value should be less than {1}"
+"Invalid command line arguments: '-replaystartframe {0} > -replayendframe {1}'."
+```
+
+⇒ les deux seuls arguments sont `-replaystartframe <n>` et
+`-replayendframe <n>` (entiers >= 0, cohérents entre eux).
+
+**Négatif prouvé** : aucune forme `-replayfiles`, `-replaysmoketest`,
+`-aismoketest`, `-perftest`, `-playmodetest`, `-dpstest`, `-screenflags`,
+`-profilemarkers` n'existe dans `GameAssembly.dll` ni dans `global-metadata.dat`
+(0 occurrence). Ces variables sont alimentées par le système ReaderWriter de
+configuration (champs `SmokeTestReaderWriterType` / `ScreenReaderWriterType`
+de la classe `RGameInit`), pas par la ligne de commande.
 
 ### 6.2 `RGameInit.SmokeTestTimeout`
 
@@ -459,7 +515,7 @@ des display classes. **Inféré** : les conditions exactes de succès.
 
 | Outil | État | Raison |
 |---|---|---|
-| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; seul le nom d'argument CLI est **inféré** |
+| `ReplayFiles` / `ReplaySmokeTest` | **prouvé** | lus par la FSM ; **aucun** argument CLI `-replayfiles`/`-replaysmoketest` (0 littéral dans `GameAssembly.dll` **et** `global-metadata.dat`) : ils viennent du ReaderWriter de configuration |
 | `RunSmokeTestReplayUpdate` | **prouvé** | deux appelants : états replay fichier et smoke test |
 | `UIDebugController` | vide | aucun contenu compilé |
 | terminal | présent | accessible seulement si le hotkey est connu |
@@ -471,17 +527,19 @@ des display classes. **Inféré** : les conditions exactes de succès.
 
 ## 8. Limites
 
-- Les commandes `Command*` existent mais leur enregistrement n'est pas visible
-  dans les stubs.
-- Les hotkeys du terminal ne sont pas lisibles dans le dump.
+- L'enregistrement des commandes est **prouvé** (§1.3) : `CommandShell.RegisterCommands`
+  `0x180853DB0`, `InferCommandName` `0x180855D80`.
+- Les hotkeys du terminal sont des `Key` sérialisés (`m_toggleActiveKeyCode`,
+  `m_toggleModeKeyCode`) : ils se lisent dans le prefab, pas dans le code.
 - Le panneau `DebugInventoryServiceUIController` n'a de sens qu'avec un prefab
   qui l'instancie ; il n'est pas dans le flux normal.
 - `UIDebugController` est vide : ne pas lui prêter de fonctionnalité.
 - Les smoke tests sont des états de FSM, pas des scripts autonomes ; ils
   dépendent du lanceur (options, environnement, front).
-- Le nom exact des arguments de ligne de commande qui alimentent
-  `ReplayFiles`, `ReplaySmokeTest`, `ReplayStartFrame` et `ReplayEndFrame`
-  reste **inféré** : `ReadVariables` n'est pas désassemblable.
+- Arguments CLI de replay (**prouvés** dans `global-metadata.dat`, offsets
+  717 700 – 718 000) : `-replaystartframe <n>` et `-replayendframe <n>`
+  (entiers >= 0 ; `-replayendframe` < une borne ; `-replaystartframe >
+  -replayendframe` est refusé). Voir §6.1.
 - Aucun résultat de smoke test n'est archivé dans le dépôt.
 
 Voir [`12_echecs_limites_et_questions.md`](12_echecs_limites_et_questions.md).

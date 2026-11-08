@@ -133,6 +133,7 @@ deux copies.
 | `_lot22_whois_type.py` | homonymes : quels assemblies définissent un nom de type | `serveur/analysis/` (LOT-22) |
 | `_lot22_magica_dump.py` | dump de la configuration sérialisée MagicaCloth2 | `serveur/analysis/` (LOT-22) |
 | `_prefab_probe.py` | introspection d'un bundle (`BundleFile` / `SerializedFile`) | `serveur/analysis/` (LOT-22) |
+| `_replay_cli_strings.py` | litt\u00e9raux CLI de `global-metadata.dat` (arguments `-replay*`) | `serveur/analysis/` (LOT-22) |
 | `_il2cpp_keys.py` | schéma de clés d'`il2cpp.json` | `serveur/analysis/` (LOT-22) |
 
 
