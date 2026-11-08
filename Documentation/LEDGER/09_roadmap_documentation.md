@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-22 (commit
-`(a venir)`).
+`0e58771`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1211,7 +1211,7 @@ AssetRipper ne permet pas de trancher (GUID de script factice).
 **Livrables** : `Documentation/packages/` — `README.md` + `00`…`09` +
 `services/` (11 fiches) + `fonctions/` (4 fiches) ; script
 `serveur/analysis/_audit_prefab_scripts.py` ; section
-[`04_points_ouverts.md`](04_points_ouverts.md) §5d. Commit `(a venir)`.
+[`04_points_ouverts.md`](04_points_ouverts.md) §5d. Commit `0e58771`.
 
 ---
 
@@ -1376,7 +1376,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
 | LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `6dcfd33` (96 types) |
-| LOT-22 packages non référencés | terminé | 2026-11-08 | 2026-11-08 | `(a venir)` (82 assemblies) |
+| LOT-22 packages non référencés | terminé | 2026-11-08 | 2026-11-08 | `0e58771` (82 assemblies) |
 
 ---
 
