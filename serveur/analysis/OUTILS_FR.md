@@ -248,6 +248,15 @@ corréler les quatre au même horodatage.
 | `_integ_tf_sem.py` | rapport sémantique des transformeurs Bindy |
 | `_integ_conv_report.py` | résumé `CanConvert`/`Convert` des convertisseurs |
 | `_integ_coverage_check.py` | couverture des 38 types hors namespaces auditables |
+| `_audit_prefab_scripts.py` | scan des composants posés (data + 133 bundles) → `MonoScript` → classe/assembly |
+| `_lot22_report.py` | agrégat classe → assembly des composants posés |
+| `_lot22_locations.py` | emplacements (bundle, GameObject) des packages surveillés |
+| `_lot22_bundle_info.py` | contenu `AssetBundle.m_Container` des bundles concernés |
+| `_lot22_asm_refs.py` | preuve code : types d'un assembly tiers cités par les sources de jeu |
+| `_lot22_inventory.py` | inventaire final (version, #scripts, #classes posées, verdict) |
+| `_lot22_whois_type.py` | homonymes : quels assemblies définissent un nom de type |
+| `_lot22_magica_dump.py` | dump de la configuration sérialisée MagicaCloth2 |
+| `_prefab_probe.py` | introspection d'un bundle (`BundleFile` / `SerializedFile`) |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

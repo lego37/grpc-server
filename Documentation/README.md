@@ -50,6 +50,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Fixed-point et maths | 17 types : Q16.16/Q32.32, vecteurs, quaternions, conversions, plugins natifs | `fixed_point/` | [`fixed_point/README.md`](fixed_point/README.md) |
 | Utilitaires et extensions | 48 types : extensions (tableaux, géométrie, GameObject, maths, JSON, RefLinq), listener stacks, profilage, debug IA floue, éditeur `Folder` | `utils/` | [`utils/README.md`](utils/README.md) |
 | Intégrations tierces | 96 types : tweening DOTween, binding Bindy (42 transformeurs + 9 convertisseurs), WebView Vuplex, TextAnimator Febucci, attributs Odin | `integrations/` | [`integrations/README.md`](integrations/README.md) |
+| Packages tiers | 82 assemblies inventoriées, 35 utilisées, 13 inertes : MagicaCloth2, Flexalon, VolumetricWarFog, UI.Compass, Graphy, SimpleFileBrowser, CommandTerminal, ALINE, MEC, Tommy | `packages/` | [`packages/README.md`](packages/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -198,7 +199,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Fixed-point et maths | [`fixed_point/README.md`](fixed_point/README.md) | complet | 11 fiches transverses + 2 fiches de service (17 types) + 2 fonctions : conversions, polynômes |
 | Utilitaires et extensions | [`utils/README.md`](utils/README.md) | complet | 11 fiches transverses + 12 fiches de service (48 types) + 5 fonctions : algèbre/hash, géométrie, sérialisation, listeners, filtres flous |
 | Intégrations tierces | [`integrations/README.md`](integrations/README.md) | complet | 10 fiches transverses + 13 fiches de service (96 types) + 6 fonctions : DOTween, Bindy, WebView, TextAnimator, Odin |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : intégrations (LOT-01 systèmes … LOT-21 intégrations terminés) |
+| Packages tiers (usage réel) | [`packages/README.md`](packages/README.md) | complet | 10 fiches transverses + 11 fiches de package + 4 fonctions : preuve asset+code, verdicts des 82 assemblies, 13 packages inertes |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : LOT-01 systèmes … LOT-22 packages — **tous terminés** |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

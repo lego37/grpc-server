@@ -441,6 +441,17 @@ Ces trois points sont listés dans
 | WebView (`OnCanvasInitialized`, `OnMessageEmitted`, `OnCloseRequested`) | [`../integrations/fonctions/05_webview_messages.md`](../integrations/fonctions/05_webview_messages.md) |
 | Emote (`RefreshViewModel`, `set_Dialog`, `set_IsTypeWriter`, `PlayAnimation`) | [`../integrations/fonctions/06_textanimator_typewriter.md`](../integrations/fonctions/06_textanimator_typewriter.md) |
 
+---
+
+## 33. Packages tiers : algorithmes de preuve
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `resoudre(MonoBehaviour)` → `MonoScript` → classe (PPtr, inter-bundle) | [`../packages/fonctions/01_resolution_pptr.md`](../packages/fonctions/01_resolution_pptr.md) |
+| attribution `classe → assembly` (clé `assembly|classe`) | [`../packages/fonctions/02_attribution_assembly.md`](../packages/fonctions/02_attribution_assembly.md) |
+| scan d'un bundle UnityPy (`BundleFile` / `SerializedFile` / `externals`) | [`../packages/fonctions/03_scan_bundles_unitypy.md`](../packages/fonctions/03_scan_bundles_unitypy.md) |
+| classement d'un package (assets × code) | [`../packages/fonctions/04_classement_package.md`](../packages/fonctions/04_classement_package.md) |
+
 
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 

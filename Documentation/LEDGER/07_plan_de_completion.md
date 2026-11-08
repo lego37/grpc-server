@@ -516,6 +516,24 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AC13 | Points résiduels délimités (3) | **COMPLETED** | [`04_points_ouverts.md`](04_points_ouverts.md) §5undecies |
 
 
+## 2ab. Packages tiers : usage réel (LOT-22)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AD1 | Inventaire des 82 assemblies (version, #classes, nature) | **COMPLETED** | [`../packages/01_inventaire_packages.md`](../packages/01_inventaire_packages.md) |
+| AD2 | Méthode de preuve asset (PPtr → MonoScript) | **COMPLETED** | [`../packages/02_methode_de_preuve.md`](../packages/02_methode_de_preuve.md) |
+| AD3 | Résolution inter-bundle | **COMPLETED** | 853 références résolues après coup |
+| AD4 | Preuve code (types uniques cités) | **COMPLETED** | `_lot22_asm_refs.py` |
+| AD5 | `MagicaClothV2` utilisé | **COMPLETED** | 21 composants sur Kraken / RecallShocker |
+| AD6 | `Flexalon` utilisé | **COMPLETED** | 1 253 composants |
+| AD7 | `VolumetricWarFogRuntime` utilisé | **COMPLETED** | 12 composants + code |
+| AD8 | `ALINE`, `MEC`, `Tommy`, Steamworks utilisés (code) | **COMPLETED** | types cités |
+| AD9 | Packages inertes prouvés | **COMPLETED** | 0 composant **et** 0 type : [`../packages/05`](../packages/05_packages_non_utilises.md) |
+| AD10 | Documents : 10 transverses + 11 services + 4 fonctions | **COMPLETED** | [`../packages/README.md`](../packages/README.md) |
+| AD11 | 23 références non résolues expliquées | **COMPLETED** | 21 `{0,0}` + 2 *builtin* |
+| AD12 | Liens et fences | **COMPLETED** | `broken 0` ; `odd_fences 0` |
+
+
 
 
 

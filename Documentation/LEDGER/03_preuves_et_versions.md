@@ -124,6 +124,16 @@ deux copies.
 | `_integ_tf_sem.py` | rapport sémantique des transformeurs Bindy | `serveur/analysis/` (LOT-21) |
 | `_integ_conv_report.py` | résumé `CanConvert`/`Convert` | `serveur/analysis/` (LOT-21) |
 | `_integ_coverage_check.py` | couverture des 38 types hors namespaces auditables | `serveur/analysis/` (LOT-21) |
+| `_audit_prefab_scripts.py` | scan des composants posés (data + 133 bundles) → `MonoScript` → classe/assembly | `serveur/analysis/` (LOT-22) |
+| `_lot22_report.py` | agrégat classe → assembly | `serveur/analysis/` (LOT-22) |
+| `_lot22_locations.py` | emplacements (bundle, GameObject) des packages surveillés | `serveur/analysis/` (LOT-22) |
+| `_lot22_bundle_info.py` | contenu `AssetBundle.m_Container` des bundles concernés | `serveur/analysis/` (LOT-22) |
+| `_lot22_asm_refs.py` | preuve code : types d'un assembly tiers cités par les sources de jeu | `serveur/analysis/` (LOT-22) |
+| `_lot22_inventory.py` | inventaire final (version, #scripts, #classes posées, verdict) | `serveur/analysis/` (LOT-22) |
+| `_lot22_whois_type.py` | homonymes : quels assemblies définissent un nom de type | `serveur/analysis/` (LOT-22) |
+| `_lot22_magica_dump.py` | dump de la configuration sérialisée MagicaCloth2 | `serveur/analysis/` (LOT-22) |
+| `_prefab_probe.py` | introspection d'un bundle (`BundleFile` / `SerializedFile`) | `serveur/analysis/` (LOT-22) |
+| `_il2cpp_keys.py` | schéma de clés d'`il2cpp.json` | `serveur/analysis/` (LOT-22) |
 
 
 

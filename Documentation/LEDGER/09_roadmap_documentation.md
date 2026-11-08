@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-21 (commit
-`6dcfd33`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-22 (commit
+`(a venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 441 (**91 %**) |
-| Types jamais mentionnés | **323** |
+| Types mentionnés dans `Documentation/` | 3 444 (**91 %**) |
+| Types jamais mentionnés | **320** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -185,7 +185,7 @@ peut les compléter par des renvois.
 | LOT-19 | Fixed-point et maths | 17 | S | déterminisme, conversions — **terminé** : [`../fixed_point/`](../fixed_point/README.md) |
 | LOT-20 | Utilitaires et extensions | 48 | M | helpers transverses — **terminé** : [`../utils/`](../utils/README.md) |
 | LOT-21 | Intégrations tierces utilisées | 96 | M | DOTween, Bindy, WebView, TextAnimator, Odin — **terminé** : [`../integrations/`](../integrations/README.md) |
-| LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
+| LOT-22 | Packages non référencés | 82 assemblies | S | preuve asset+code — **terminé** : [`../packages/`](../packages/README.md) |
 
 **Total des types non mentionnés couverts par les lots** : ~1 397 (les lots se
 recoupent : un type de `Uncapped.Systems` peut aussi être cité par LOT-02).
@@ -1180,27 +1180,38 @@ le **corps HLSL** reste non récupérable, bytecode DXBC compilé).
 
 ---
 
-### LOT-22 — Vérification des packages non référencés (P3)
+### LOT-22 — Vérification des packages non référencés (P3) — **terminé**
 
-**Volume** : 0 référence dans les assemblies de jeu pour `MagicaCloth2`,
-`Flexalon`, `Sirenix`, `Febucci` (hors `TextAnimator` via `EmoteDisplayVM`),
-`VolumetricWarFog`, `ALINE` (1 référence, dans un sample `IE.RichFX`).
-**Charge : S.**
+**Volume** : 82 assemblies présents dans la table `MonoScript` du joueur, 133
+bundles Addressables (6,7 Go), 114 880 `MonoBehaviour`. **Charge : S.**
 
-**Problème** : une absence de référence dans le C# **ne prouve pas** l'absence
-d'usage : un composant peut être ajouté par un prefab. Dans l'export, les
-`MonoBehaviour` des prefabs pointent vers un GUID de script générique
-(`dd44eea2348736c5433002f2f1066f5a`), donc **l'export ne permet pas de trancher**.
+**Problème (résolu)** : une absence de référence C# **ne prouve pas**
+l'absence d'usage (un composant peut être posé sur un prefab), et un package
+peut être utilisé **uniquement par code** (aucun composant). L'export
+AssetRipper ne permet pas de trancher (GUID de script factice).
 
-**Ce qui manque** : résoudre les `MonoScript` réels depuis les bundles
-Addressables (GUID de script → classe) et vérifier la présence de composants
-`MagicaCloth*` / `Flexalon*` sur les prefabs d'unités.
+**Méthode** : deux preuves indépendantes croisées.
+1. **assets** : scan de la data principale + des 133 bundles ; résolution de
+   `m_Script` (PPtr, externe inter-bundle compris) vers le `MonoScript` réel.
+2. **code** : recherche des noms de types de l'assembly cible dans les sources
+   de jeu (les `using` sont perdus à la décompilation, pas les types).
 
-**Débloque** : soit exclure définitivement ces packages, soit ouvrir un lot
-(probable pour le cloth des unités).
+**Résultat** :
 
-**Livrables** : une section dans `Documentation/LEDGER/04_points_ouverts.md` +
-un script `serveur/analysis/_audit_prefab_scripts.py`.
+| Package | Verdict | Preuve |
+|---|---|---|
+| `MagicaClothV2` | **UTILISÉ** (assets) | 5 classes / **21** composants — unités **Kraken** et **RecallShocker** |
+| `Flexalon` | **UTILISÉ** (assets) | 3 classes / **1 253** composants |
+| `VolumetricWarFogRuntime` | **UTILISÉ** | 2 classes / 12 composants + référence C# |
+| `UI.Compass`, `Tayx.Graphy`, `SimpleFileBrowser`, `CommandTerminal`, `UnityUIExtensions` | **UTILISÉS** | composants posés |
+| `ALINE`, `MEC`, `Tommy`, `Facepunch.Steamworks` | **UTILISÉS (code)** | types cités (0 composant) |
+| `Sirenix` (Odin) | **éditeur** | 0 composant, 1 asset de config |
+| `UltEvents`, `HonkPerf.*`, `GoogleApiFree`, `CsvUtil`, `Hextant`, `UniversalRenameTool`, `AutoTranslateUI`, `SimpleInterfaceTranslateApi` | **NON UTILISÉS** | 0 composant **et** 0 type |
+
+**Livrables** : `Documentation/packages/` — `README.md` + `00`…`09` +
+`services/` (11 fiches) + `fonctions/` (4 fiches) ; script
+`serveur/analysis/_audit_prefab_scripts.py` ; section
+[`04_points_ouverts.md`](04_points_ouverts.md) §5d. Commit `(a venir)`.
 
 ---
 
@@ -1365,7 +1376,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
 | LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `6dcfd33` (96 types) |
-| LOT-22 packages non référencés | à faire | — | — | — |
+| LOT-22 packages non référencés | terminé | 2026-11-08 | 2026-11-08 | `(a venir)` (82 assemblies) |
 
 ---
 

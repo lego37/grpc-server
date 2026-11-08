@@ -229,22 +229,38 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 
 ---
 
-## 5d. Usage réel des packages sans référence
+## 5d. Usage réel des packages sans référence — **résolu en LOT-22**
 
-**Statut** : `PARTIAL` — vérification non réalisée, méthode connue.
+**Statut** : **résolu**. La méthode est le scan de **tous** les assets
+(`Battle Aces_Data` + 133 bundles Addressables) : chaque `MonoBehaviour` est
+résolu vers son `MonoScript` (référence externe inter-bundle comprise), ce
+qui donne l'usage réel — là où la lecture du C# ne suffit pas.
 
-| Sujet | Statut | Raison / méthode |
+| Sujet | Statut | Preuve |
 |---|---|---|
-| `MagicaCloth2` | **à vérifier** | 0 référence dans les assemblies de jeu ; l'export ne permet pas de lire les `MonoScript` des prefabs (GUID factice `dd44eea…`) → résoudre les scripts depuis les bundles |
-| `Flexalon` | **à vérifier** | idem |
-| `Sirenix` (Odin) | **à vérifier** | idem |
-| `VolumetricWarFogRuntime` | **à vérifier** | idem ; 4 mentions dans la doc, jamais décrit |
-| `ALINE` | **à vérifier** | 1 seule référence, dans un sample `IE.RichFX/ChromaLines.cs` |
-| `Febucci` (TextAnimator) | **résolu en LOT-21** | 1 référence réelle : `EmoteDisplayVM` (`TAnimCore`) → [`../integrations/services/11_textanimator_febucci.md`](../integrations/services/11_textanimator_febucci.md) |
+| `MagicaCloth2` | **UTILISÉ** (assets) | 5 classes / **21** composants sur `Kraken_Prefab.prefab` et `RecallShocker_Prefab.prefab` |
+| `Flexalon` | **UTILISÉ** (assets) | 3 classes / **1 253** composants (`FlexalonObject`, `FlexalonResult`, `Flexalon`) |
+| `Sirenix` (Odin) | **éditeur seulement** | 0 composant ; 1 asset `GlobalSerializationConfig` |
+| `VolumetricWarFogRuntime` | **UTILISÉ** (assets+code) | 2 classes / 12 composants sur les scènes de carte ; `VolumetricFogOfWar` cité par `Map.cs` / `FogOfWarManager.cs` |
+| `ALINE` | **UTILISÉ** (code) | `Drawing.CommandBuilder` dans `AIManager` et `DebugDrawingJob` ; 0 composant |
+| `Febucci` (TextAnimator) | **UTILISÉ** | 17 classes / 79 composants (LOT-21) |
+| `Tayx.Graphy`, `SimpleFileBrowser`, `CommandTerminal`, `UI.Compass`, `UnityUIExtensions` | **UTILISÉS** | voir [`../packages/04_packages_utilises.md`](../packages/04_packages_utilises.md) |
+| `UltEvents`, `HonkPerf.*`, `GoogleApiFree`, `CsvUtil`, `Hextant`, `UniversalRenameTool`, `AutoTranslateUI`, `SimpleInterfaceTranslateApi` | **NON UTILISÉS** | 0 composant **et** 0 type cité |
 
-**Pourquoi ce n'est pas un BLOCKER** : l'absence d'usage en C# est prouvée ;
-seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
-[`09_roadmap_documentation.md`](09_roadmap_documentation.md).
+**Mesure** : 114 880 `MonoBehaviour`, **114 857 résolus (99,98 %)**, 886 classes,
+35 assemblies posés sur 82. Les 23 non résolus sont expliqués (21 scripts
+manquants `{0,0}` + 2 ressources *builtin*).
+
+**Livrables** : [`../packages/README.md`](../packages/README.md) (10 fiches
+transverses + 11 fiches de package + 4 fonctions), script
+`serveur/analysis/_audit_prefab_scripts.py`.
+
+**Limites explicites** (données, pas contrats) :
+
+1. contenu interne des bibliothèques tierces (algorithmes) — hors périmètre ;
+2. versions des DLL : pas de ressource Win32, valeurs **indicatives** ;
+3. instanciation runtime d'un prefab : non observable sur disque (dépend du flux
+   de jeu, documenté par les autres lots).
 
 ---
 

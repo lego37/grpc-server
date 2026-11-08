@@ -413,6 +413,27 @@ ciblage, coûts/charges, statuts, commandes, UI.
 | Protos + flatbuffers | [`.../annexes/`](../abilities/annexes/protos.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _abilities_types.txt` → 118, 0 absent | complet |
 
+## 36. Packages tiers : usage réel (11 fiches de package + 4 fonctions)
+
+Index : [`packages/README.md`](../packages/README.md). Couvre **82 assemblies**
+(35 utilisés, 13 inertes) sur **114 880 `MonoBehaviour`** (114 857 résolus).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`packages/00`](../packages/00_sources_et_preuves.md) | complet |
+| Inventaire des 82 assemblies | [`.../01_inventaire_packages.md`](../packages/01_inventaire_packages.md) | complet |
+| Méthode de preuve (asset + code) | [`.../02_methode_de_preuve.md`](../packages/02_methode_de_preuve.md) | complet |
+| Résultats et verdicts | [`.../03_resultats_et_verdicts.md`](../packages/03_resultats_et_verdicts.md) | complet |
+| Packages utilisés | [`.../04_packages_utilises.md`](../packages/04_packages_utilises.md) | complet |
+| Packages non utilisés | [`.../05_packages_non_utilises.md`](../packages/05_packages_non_utilises.md) | complet |
+| Librairies code-seulement | [`.../06_librairies_code_seulement.md`](../packages/06_librairies_code_seulement.md) | complet |
+| Recettes | [`.../07_recettes.md`](../packages/07_recettes.md) | complet |
+| Pièges et limites | [`.../08_pieges_et_limites.md`](../packages/08_pieges_et_limites.md) | complet |
+| Vérifications | [`.../09_verifications.md`](../packages/09_verifications.md) | complet |
+| 11 fiches de package | [`.../services/README.md`](../packages/services/README.md) | complet |
+| 4 fonctions | [`.../fonctions/README.md`](../packages/fonctions/README.md) | complet |
+| Script | `_audit_prefab_scripts.py` -> 114 857/114 880 résolus | complet |
+
 ---
 
 ## 19. Objectifs, FTUE et Proving Grounds (11 fiches de service + 7 fonctions)

@@ -1267,6 +1267,53 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   cas multi-arguments `LocalizedStringFormatter`, drawers Odin) → `04_points_ouverts`.
 
 
+
+
+## 2026-11-08 — LOT-22 : packages tiers, usage réel (session 39)
+- **Livrable** : `Documentation/packages/` — `README` + 10 fiches
+  transverses (`00`–`09`) + `services/` (**11 fiches**) + `fonctions/`
+  (**4 fiches**) = 28 fichiers.
+- **Méthode nouvelle** : scan de **tous** les assets (`Battle Aces_Data` +
+  **133 bundles**, 6,7 Go) ; résolution `m_Script` (PPtr, externe
+  inter-bundle compris) → `MonoScript` → classe + assembly.
+- **Mesure** : 114 880 `MonoBehaviour`, **114 857 résolus (99,98 %)**, 886
+  classes, 887 couples `assembly|classe`, **35** assemblies posés sur 82.
+  Les **23** non résolus = 21 `m_Script={0,0}` + 2 ressources *builtin*.
+- **Faits prouvés** :
+  - `MagicaClothV2` **utilisé** : 5 classes / **21** composants sur
+    `Kraken_Prefab.prefab` et `RecallShocker_Prefab.prefab` (config
+    `serializeData` extraite : clothType=1, damping=0.05, radius=0.02, …) ;
+  - `Flexalon` **utilisé** : 3 classes / **1 253** composants
+    (`FlexalonObject`/`FlexalonResult`/`Flexalon`), **aucun** layout attaché ;
+  - `VolumetricWarFogRuntime` **utilisé** : 12 composants sur les scènes de
+    carte + `VolumetricFogOfWar` cité par `Map.cs`/`FogOfWarManager.cs` ;
+  - `ALINE` **utilisé (code)** : `Drawing.CommandBuilder` dans `AIManager` et
+    `DebugDrawingJob` (job Burst compilé) ;
+  - `MEC` (49 fichiers `CoroutineHandle`), `Tommy` (TOML),
+    `Facepunch.Steamworks` **utilisés (code)** ;
+  - `Tayx.Graphy`, `SimpleFileBrowser`, `CommandTerminal`, `UI.Compass`,
+    `UnityUIExtensions` **posés** sur des assets ;
+  - `Sirenix` **éditeur seulement** (0 composant, 1
+    `GlobalSerializationConfig`) ;
+  - `UltEvents`, `HonkPerf.*`, `GoogleApiFree`, `CsvUtil`, `Hextant`,
+    `UniversalRenameTool`, `AutoTranslateUI`, `SimpleInterfaceTranslateApi`
+    **non utilisés** (0 composant **et** 0 type).
+- **Piège résolu** : 40 collisions de `m_ClassName` entre assemblies ; la clé
+  d'attribution est `assembly|classe` (ex. `NonDrawingGraphic` : 123
+  `UnityUIExtensions` vs 2 `SimpleFileBrowser` ; `Bloom`/`Vignette` : HDRP vs
+  PostProcessing, qui est **inutilisé**).
+- **Nouveaux outils** : `_audit_prefab_scripts.py`, `_lot22_report.py`,
+  `_lot22_locations.py`, `_lot22_bundle_info.py`, `_lot22_asm_refs.py`,
+  `_lot22_inventory.py`, `_lot22_whois_type.py`, `_lot22_magica_dump.py`,
+  `_prefab_probe.py`, `_il2cpp_keys.py`.
+- **Vérifications** : `_check_ui_links.py` → **broken 0** (4 992 liens) ;
+  `_check_fences.py` → **odd_fences 0** (364 fichiers, racine `packages`
+  ajoutée) ; CJK 0 ; marqueurs 0.
+- **Couverture globale** : 3 444 / 3 764 types (**91 %**).
+- **Non-blocking** : 3 limites de **données** (algorithmes internes des
+  bibliothèques, versions DLL non exposées, instanciation runtime non
+  observable sur disque) → `04_points_ouverts` §5d.
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
