@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-21 (commit
-`(à venir)`).
+`6dcfd33`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1176,7 +1176,7 @@ le **corps HLSL** reste non récupérable, bytecode DXBC compilé).
 **Livrables** : `Documentation/integrations/` — `README.md` + `00`…`09` +
 `services/` (13 fiches) + `fonctions/` (6 fiches). **Terminé** :
 **96 types, 0 absent** (`_audit_roadmap_types.py` → 58, `_integ_coverage_check.py`
-→ 38), commit `(à venir)`.
+→ 38), commit `6dcfd33`.
 
 ---
 
@@ -1364,7 +1364,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `2bfb07e` (60 noms uniques) |
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
-| LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (96 types) |
+| LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `6dcfd33` (96 types) |
 | LOT-22 packages non référencés | à faire | — | — | — |
 
 ---

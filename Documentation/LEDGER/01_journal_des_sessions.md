@@ -1235,7 +1235,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 ## 2026-11-08 — LOT-21 : intégrations tierces (session 38)
 - **Livrable** : `Documentation/integrations/` — `README` + 10 fiches
   transverses (`00`–`09`) + `services/` (**13 fiches**) + `fonctions/`
-  (**6 fiches**) = 30 fichiers. Couverture : **96 types, 0 absent**.
+  (**6 fiches**) = 32 fichiers. Couverture : **96 types, 0 absent**.
 - **Périmètre** : DOTween/UI tween 24, Bindy base 8, Bindy transformeurs 42,
   convertisseurs Bindy 9, runtime Doozy 2, WebView 2, TextAnimator 1,
   Odin 8.
