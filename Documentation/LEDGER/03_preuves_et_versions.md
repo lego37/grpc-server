@@ -105,6 +105,10 @@ deux copies.
 | `_replay_services_check.py` | couverture services LOT-16 | `serveur/analysis/` (LOT-16) |
 | `_asm_types.py` | fige la liste LOT-17 (13 types uniques) | `serveur/analysis/` (LOT-17) |
 | `_asm_services_check.py` | couverture services LOT-17 | `serveur/analysis/` (LOT-17) |
+| `_richfx_types.py` | fige la liste LOT-18 (60 types uniques) | `serveur/analysis/` (LOT-18) |
+| `_richfx_extract.py` / `_richfx_table.py` | API (indentation) + table | `serveur/analysis/` (LOT-18) |
+| `_richfx_services_check.py` | couverture services LOT-18 | `serveur/analysis/` (LOT-18) |
+
 
 
 

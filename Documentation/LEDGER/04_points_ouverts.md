@@ -644,6 +644,24 @@ récompenses UI = LOT-12.
 ---
 
 
+## 5octies. IE.RichFX (LOT-18) — résolu
+
+**Statut** : **résolu** pour les 60 types d'effets d'image.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| chargement de shader | **résolu** | `0x1807EA150` / `0x1807F3450` |
+| motif de shader | **résolu** | `Hidden/InanEvin/RichFX/<Effet>` |
+| paramètres VolumeParameter | **résolu** | `_richfx_api.u8.txt` |
+| enums (palette, dither, edge, blend, ratio) | **résolu** | sources |
+| couverture des 60 types | **résolu** | `_audit_roadmap_types.py IE.RichFX` -> 63, 0 absent |
+
+**Limites explicites** : shaders RichFX (HLSL/ShaderGraph) non fournis dans
+`DiffableCs` ; pipeline HDRP = `HDRP/`.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

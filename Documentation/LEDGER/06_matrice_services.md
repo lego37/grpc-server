@@ -738,6 +738,31 @@ Index : [`assembly_csharp/README.md`](../assembly_csharp/README.md). Couvre
 | 2 fonctions | [`.../fonctions/README.md`](../assembly_csharp/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent | complet |
 
+---
+
+## 32. IE.RichFX (5 fiches de service + 2 fonctions)
+
+Index : [`richfx/README.md`](../richfx/README.md). Couvre **60 types**
+(63 occurrences).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`richfx/00`](../richfx/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie.md`](../richfx/01_cartographie.md) | complet |
+| Bloom et streaks | [`.../02_bloom_et_streaks.md`](../richfx/02_bloom_et_streaks.md) | complet |
+| Filtres couleur | [`.../03_filtres_couleur.md`](../richfx/03_filtres_couleur.md) | complet |
+| Blur et déformation | [`.../04_blur_et_deformation.md`](../richfx/04_blur_et_deformation.md) | complet |
+| Glitch et cadrage | [`.../05_glitch_et_cadrage.md`](../richfx/05_glitch_et_cadrage.md) | complet |
+| Gradient et utilitaires | [`.../06_gradient_et_utilitaires.md`](../richfx/06_gradient_et_utilitaires.md) | complet |
+| Dépendances et flux | [`.../07_dependances_et_flux.md`](../richfx/07_dependances_et_flux.md) | complet |
+| Recettes | [`.../08_recettes.md`](../richfx/08_recettes.md) | complet |
+| Pièges et limites | [`.../09_pieges_et_limites.md`](../richfx/09_pieges_et_limites.md) | complet |
+| Vérifications | [`.../10_verifications.md`](../richfx/10_verifications.md) | complet |
+| 5 fiches de service | [`.../services/README.md`](../richfx/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../richfx/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py IE.RichFX` -> 63, 0 absent | complet |
+
+
 
 
 

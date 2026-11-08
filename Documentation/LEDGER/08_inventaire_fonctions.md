@@ -397,6 +397,16 @@ Ces trois points sont listés dans
 | Fonction | Comportement documenté dans |
 |---|---|
 | `Colorblindness.Setup` / `Render` | [`../assembly_csharp/fonctions/01_colorblind_render.md`](../assembly_csharp/fonctions/01_colorblind_render.md) |
+
+---
+
+## 29. IE.RichFX
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| Chargement de shader/matériau | [`../richfx/fonctions/01_shader_et_materiau.md`](../richfx/fonctions/01_shader_et_materiau.md) |
+| Dégradés vers le matériau | [`../richfx/fonctions/02_gradient.md`](../richfx/fonctions/02_gradient.md) |
+
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 
 

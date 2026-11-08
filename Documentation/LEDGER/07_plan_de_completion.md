@@ -442,6 +442,24 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | Y6 | Couverture des 92 types | **COMPLETED** | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent |
 | Y7 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `assembly_csharp/` |
 
+---
+
+## 2x. IE.RichFX (LOT-18)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| Z1 | Cartographie (60 types) | **COMPLETED** | [`../richfx/01_cartographie.md`](../richfx/01_cartographie.md) |
+| Z2 | Bloom et streaks | **COMPLETED** | [`../richfx/02_bloom_et_streaks.md`](../richfx/02_bloom_et_streaks.md) |
+| Z3 | Filtres couleur | **COMPLETED** | [`../richfx/03_filtres_couleur.md`](../richfx/03_filtres_couleur.md) |
+| Z4 | Blur et déformation | **COMPLETED** | [`../richfx/04_blur_et_deformation.md`](../richfx/04_blur_et_deformation.md) |
+| Z5 | Glitch, cadrage et overlay | **COMPLETED** | [`../richfx/05_glitch_et_cadrage.md`](../richfx/05_glitch_et_cadrage.md) |
+| Z6 | Gradient et utilitaires | **COMPLETED** | [`../richfx/06_gradient_et_utilitaires.md`](../richfx/06_gradient_et_utilitaires.md) |
+| Z7 | Dépendances/flux/recettes/pièges/vérifs | **COMPLETED** | [`../richfx/07`](../richfx/07_dependances_et_flux.md) ... [`10`](../richfx/10_verifications.md) |
+| Z8 | 5 services + 2 fonctions | **COMPLETED** | [`../richfx/services/README.md`](../richfx/services/README.md), [`../richfx/fonctions/README.md`](../richfx/fonctions/README.md) |
+| Z9 | Couverture des 60 types | **COMPLETED** | `_audit_roadmap_types.py IE.RichFX` -> 63, 0 absent |
+| Z10 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `richfx/` |
+
+
 
 
 

@@ -1150,6 +1150,28 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 303 / 3 764 types (**88 %**).
 
 
+---
+
+## 2026-11-08 — LOT-18 : IE.RichFX (session 35)
+- **Livrable** : `Documentation/richfx/` — `README` + 11 fiches transverses
+  (`00`–`10`) + `services/` (**5 fiches**) + `fonctions/` (**2 fiches**) =
+  21 fichiers. Couverture : **63 occurrences, 0 absent** (60 noms uniques).
+- **Mécanismes prouvés** (désassemblage) :
+  - `BloomStreak.Setup` (`0x1807EA150`) :
+    `CoreUtils.CreateEngineMaterial("Hidden/InanEvin/RichFX/BloomStreak")` ;
+  - `GrayScale.Setup` (`0x1807F3450`) :
+    `Shader.Find("Hidden/InanEvin/RichFX/GrayScale")` + `new Material` ;
+  - motif de shader `Hidden/InanEvin/RichFX/<Effet>`.
+- **Familles** : bloom/streaks (3), couleur (17), blur/déformation (18),
+  glitch/cadrage/overlay (19), gradient/utilitaires (3).
+- **Outil notable** : `_richfx_extract.py` **sensible à l'indentation** (les
+  fichiers déclarent les types imbriqués avant les champs de l'effet).
+- **Vérifications** : audit **60, 0 absent** ; `IE.RichFX` **63, 0 absent** ;
+  couverture services 0 manquant ; `_check_ui_links.py` -> **broken 0**
+  (4 605 liens) ; `_check_fences.py` -> **odd_fences 0** (697 fichiers).
+- **Couverture globale** : 3 344 / 3 764 types (**89 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

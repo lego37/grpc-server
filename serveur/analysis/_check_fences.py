@@ -40,6 +40,7 @@ DEFAULT_ROOTS = [
     "quests_social",
     "replay",
     "assembly_csharp",
+    "richfx",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

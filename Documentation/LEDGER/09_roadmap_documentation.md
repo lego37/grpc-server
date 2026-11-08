@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-17 (commit
-`7891640`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-18 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 303 (**88 %**) |
-| Types jamais mentionnés | **461** |
+| Types mentionnés dans `Documentation/` | 3 344 (**89 %**) |
+| Types jamais mentionnés | **420** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -181,7 +181,7 @@ peut les compléter par des renvois.
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
 | LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages — **terminé** : [`../assembly_csharp/`](../assembly_csharp/README.md) |
-| LOT-18 | `IE.RichFX` | 63 | M | effets d'image |
+| LOT-18 | `IE.RichFX` | 63 | M | effets d'image — **terminé** : [`../richfx/`](../richfx/README.md) |
 | LOT-19 | Fixed-point et maths | ~17 | S | déterminisme, conversions |
 | LOT-20 | Utilitaires et extensions | ~47 | M | helpers transverses |
 | LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
@@ -1051,22 +1051,34 @@ Preuves brutes : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generat
 
 ### LOT-18 — `IE.RichFX` (P3)
 
-**Volume** : 63 types, 40 non mentionnés. **Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../richfx/`](../richfx/README.md). Couverture : **63 occurrences, 0 absent**
+> (**60 noms uniques** : `ShaderIDs` est imbriqué dans 4 fichiers).
 
-**État actuel** : 3 mentions dans [`../HDRP/06_hdrp_et_rendu.md`](../HDRP/06_hdrp_et_rendu.md),
-[`../HDRP/08_echecs_et_pieges.md`](../HDRP/08_echecs_et_pieges.md).
+**Volume réel** : 60 types (55 effets + 5 utilitaires). **Charge : M.**
 
-**Ce qui manque** : `BloomStreak`, `CGAFilter`, `ChromaLines`, `ColorEdges`,
-`ColorPalettes`, `DirectionalBlur`, `DisplaceView`, `ShaderIDs`, et les
-paramètres de chaque effet. Bibliothèque d'effets d'image **utilisée par le
-jeu** (47 références dans les assemblies de jeu).
+**Faits structurants** :
+
+- chaque effet est un `CustomPostProcessVolumeComponent` chargé par le shader
+  `Hidden/InanEvin/RichFX/<Effet>` (`Shader.Find` + `new Material`, ou
+  `CoreUtils.CreateEngineMaterial` pour `BloomStreak` — `0x1807EA150`) ;
+- paramètres `VolumeParameter` à partir de `+0x48` (`ClampedFloatParameter`,
+  `ColorParameter`, `TextureParameter`, `GradientParameter`, ...) ;
+- `BloomStreak` maintient un `Dictionary<int, StreakPyramid>` de mips
+  (`RTHandle`) ;
+- familles : bloom/streaks (3), couleur (17), blur/déformation (18),
+  glitch/cadrage/overlay (19), gradient/utilitaires (3) ;
+- `Glitch` est stateful (état temporel + graine pseudo-aléatoire).
 
 **Débloque** : reproduire les effets d'image (bloom, blur directionnel, chroma),
 utilisés dans les cinématiques et l'UI.
 
-**Livrables** : `Documentation/richfx/` — `README.md`, `01_cartographie.md`,
-`02_bloom_et_streaks.md`, `03_filtres_couleur.md`, `04_blur_et_deplacement.md`,
-`05_recettes.md`.
+**Livrables** : `Documentation/richfx/` — `README.md`,
+`00_sources_et_preuves.md`, `01_cartographie.md`, `02_bloom_et_streaks.md`,
+`03_filtres_couleur.md`, `04_blur_et_deformation.md`, `05_glitch_et_cadrage.md`,
+`06_gradient_et_utilitaires.md`, `07_dependances_et_flux.md`, `08_recettes.md`,
+`09_pieges_et_limites.md`, `10_verifications.md`, `services/` (5 fiches),
+`fonctions/` (2 fiches).
 
 ---
 
@@ -1322,7 +1334,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
 | LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `7891640` (92 types → 100 %) |
-| LOT-18 richfx | à faire | — | — | — |
+| LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (60 noms uniques) |
 | LOT-19 fixed-point | à faire | — | — | — |
 | LOT-20 utilitaires | à faire | — | — | — |
 | LOT-21 intégrations | à faire | — | — | — |
