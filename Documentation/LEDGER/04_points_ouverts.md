@@ -508,6 +508,28 @@ protos/flatbuffers générés = `reseau_et_steam/rgame_generated/`.
 
 ---
 
+## 5undecies. Conditions, exigences et labels (LOT-11) — résolu
+
+**Statut** : **résolu** pour le contrat, les 55 conditions, les exigences, les
+labels/caches et les filtres de quête.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| combineur AND/OR | **résolu** | `0x183BD1650` |
+| `GroupCondition`/`NotCondition` | **résolu** | `0x183BC31F0` / `0x183BC4140` |
+| conditions de label | **résolu** | `0x183BD0D30` → `0x183BD12B0` |
+| cache de labels | **résolu** | `0x18377FCD0` |
+| `MeetRequirement` / exigences d'état | **résolu** | `0x183E1CFB0` / `0x183BD9BA0` / `0x183BE4A60` / `0x183BE3F20` |
+| résolution d'exigence | **résolu** | `0x183BDA680` |
+| lien IA natif | **résolu** | `0x183B972B0` → `0x183E626D0` |
+| couverture des 131 types | **résolu** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 131, 0 absent |
+
+**Limites explicites** : déclenchement effectif = `vfx/03` ; moteur flou natif =
+`IA_Navigation_Collisions/` ; corps génériques (`GenericLabelFilter<T>`,
+`CachedLabelSet<T>`) non indexés = prouvés par sites d'appel.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

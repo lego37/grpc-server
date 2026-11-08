@@ -1,0 +1,905 @@
+===== AbilityUsageCountCondition (class) RGame/Uncapped/AbilityUsageCountCondition.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public IntKey<Ability> Ability; //Field offset: 0x1C
+  F public uint Count; //Field offset: 0x20
+  M public AbilityUsageCountCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ActivateAbilityCondition (class) RGame/Uncapped/ActivateAbilityCondition.cs =====
+  F public AbilityButton AbilityButton; //Field offset: 0x18
+  F public AbilityGroup Ability; //Field offset: 0x20
+  F public AssetReference Highlight; //Field offset: 0x28
+  F private StringVariable _hotKeyName; //Field offset: 0x30
+  F private StringVariable _abilityName; //Field offset: 0x38
+  F private CommandPanel _commandPanel; //Field offset: 0x40
+  M public ActivateAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ActiveQuestsFilter (class) RGame/Uncapped/ActiveQuestsFilter.cs =====
+  F private TailoredUXManager _tailoredUXManager; //Field offset: 0x10
+  M public ActiveQuestsFilter(TailoredUXManager tailoredUXManager) { }
+  M public override bool Filter(QuestRuntimeState quest) { }
+
+===== AlertEventRequirementElement (class) RGame/Uncapped/AlertEventRequirementElement.cs =====
+  F public string EventName; //Field offset: 0x18
+  M public AlertEventRequirementElement() { }
+  M public virtual string GetName() { }
+
+===== AlertEventRequirementTable (class) RGame/Uncapped/AlertEventRequirementTable.cs =====
+  M public AlertEventRequirementTable() { }
+
+===== AllQuestsFilter (class) RGame/Uncapped/AllQuestsFilter.cs =====
+  M public AllQuestsFilter() { }
+  M public override bool Filter(QuestRuntimeState quest) { }
+
+===== AllUnitsIdleCondition (class) RGame/Uncapped/AllUnitsIdleCondition.cs =====
+  F public int ArmyId; //Field offset: 0x18
+  F public IntKey<EntityLabel>[] Exclude; //Field offset: 0x20
+  F private LabelFilter _unitFilter; //Field offset: 0x28
+  M public AllUnitsIdleCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== AllUnitsKilledCondition (class) RGame/Uncapped/AllUnitsKilledCondition.cs =====
+  F public int ArmyId; //Field offset: 0x18
+  F public IntKey<EntityLabel>[] Exclude; //Field offset: 0x20
+  M public AllUnitsKilledCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== AnyTechUpCondition (class) RGame/Uncapped/AnyTechUpCondition.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public bool MustBeComplete; //Field offset: 0x1C
+  M public AnyTechUpCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ArmyAllianceCondition (class) RGame/Uncapped/ArmyAllianceCondition.cs =====
+  F public ArmyFilterType ArmyFilter; //Field offset: 0x18
+  M public ArmyAllianceCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ArmyColorChangedRequirement (class) RGame/Uncapped/ArmyColorChangedRequirement.cs =====
+  M public ArmyColorChangedRequirement() { }
+
+===== ArmyColorCondition (class) RGame/Uncapped/ArmyColorCondition.cs =====
+  F public IntKey<CosmeticItem> ArmyColor; //Field offset: 0x18
+  M public ArmyColorCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ArmySizeBelowThreshold (class) RGame/Uncapped/ArmySizeBelowThreshold.cs =====
+  F public int ArmyId; //Field offset: 0x18
+  F public int Size; //Field offset: 0x1C
+  F public IntKey<EntityLabel>[] Exclude; //Field offset: 0x20
+  M public ArmySizeBelowThreshold() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== AssetCreationRequirement (class) RGame/Uncapped/AssetCreationRequirement.cs =====
+  M public AssetCreationRequirement() { }
+
+===== BoomStreakStateRequirement (class) RGame/Uncapped/BoomStreakStateRequirement.cs =====
+  F public EntityStatePrereq Prereq; //Field offset: 0x10
+  F public IntKey<UnitType> TargetUnitType; //Field offset: 0x18
+  F public List<IStreakTarget> BoomStreakTargets; //Field offset: 0x20
+  M public BoomStreakStateRequirement() { }
+
+===== CallbackEventLabel (struct) RGame/Uncapped/CallbackEventLabel.cs =====
+  F public string EventName; //Field offset: 0x0
+  F public float Timing; //Field offset: 0x8
+  F public IntKey<PresentationLabel> PresentationLabel; //Field offset: 0xC
+  F public PersistentArgument ArgumentRef; //Field offset: 0x10
+  F public Serializable SerializedData; //Field offset: 0x18
+  F public int EventIndex; //Field offset: 0x20
+
+===== CameraMoveCondition (class) RGame/Uncapped/CameraMoveCondition.cs =====
+  F public MapMarkerDef MapMarker; //Field offset: 0x18
+  F public float DistanceThreshold; //Field offset: 0x20
+  F public AssetReference Highlight; //Field offset: 0x28
+  F private StringVariable _hotKeyName; //Field offset: 0x30
+  F private ControlGroupPanel _controlGroupPanel; //Field offset: 0x38
+  M public CameraMoveCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CameraOnLocation (class) RGame/Uncapped/CameraOnLocation.cs =====
+  F public MapMarkerDef Marker; //Field offset: 0x18
+  F public float PercentageWithinView; //Field offset: 0x20
+  M public CameraOnLocation() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityCondition (class) RGame/Uncapped/CastAbilityCondition.cs =====
+  F public AbilityGroup Ability; //Field offset: 0x18
+  F private CommandPanel _commandPanel; //Field offset: 0x20
+  M public CastAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityNearLatestUnitCondition (class) RGame/Uncapped/CastAbilityNearLatestUnitCondition.cs =====
+  F public IntKey<Ability> Ability; //Field offset: 0x18
+  F public uint ArmyId; //Field offset: 0x1C
+  F public List<IntKey`1<UnitType>> UnitTypes; //Field offset: 0x20
+  F public float Radius; //Field offset: 0x28
+  F public float HeightOffset; //Field offset: 0x2C
+  F public ConfirmationColor PreviewColor; //Field offset: 0x30
+  F public AssetReference AttackPreview; //Field offset: 0x38
+  F public bool UseObjectiveDescriptionAtUILocation; //Field offset: 0x40
+  F public AssetReference UIOnLocation; //Field offset: 0x48
+  F public LocalizedString TextOnLocation; //Field offset: 0x50
+  M public CastAbilityNearLatestUnitCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityOnMapCondition (class) RGame/Uncapped/CastAbilityOnMapCondition.cs =====
+  F public AbilityButton AbilityButton; //Field offset: 0x18
+  F public AbilityGroup Ability; //Field offset: 0x20
+  F public MapMarkerDef MapTarget; //Field offset: 0x28
+  F public CastAbilityOnMapTranformSearch Location; //Field offset: 0x30
+  F public float Radius; //Field offset: 0x38
+  F public bool ShowVisual; //Field offset: 0x3C
+  F public ConfirmationColor PreviewColor; //Field offset: 0x40
+  F public AssetReference HoverObject; //Field offset: 0x48
+  F public float HeightOffset; //Field offset: 0x50
+  F public AssetReference AttackPreview; //Field offset: 0x58
+  F public bool UseObjectiveDescriptionAtUILocation; //Field offset: 0x60
+  F public AssetReference UIOnLocation; //Field offset: 0x68
+  F private CommandPanel _commandPanel; //Field offset: 0x70
+  M public CastAbilityOnMapCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CommandPanelStateCondition (class) RGame/Uncapped/CommandPanelStateCondition.cs =====
+  F public bool InBuildMenu; //Field offset: 0x18
+  F private CommandPanel _commandPanel; //Field offset: 0x20
+  M public CommandPanelStateCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CompletedQuestsFilter (struct) RGame/Uncapped/CompletedQuestsFilter.cs =====
+  M public override bool Filter(QuestRuntimeState quest) { }
+
+===== Condition (class) RGame/Uncapped/Condition.cs =====
+  F public LogicOperator LogicOperator; //Field offset: 0x10
+  M protected Condition() { }
+  M public abstract bool Evaluate(EventContext context) { }
+  M public abstract bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CoreButtonPressCondition (class) RGame/Uncapped/CoreButtonPressCondition.cs =====
+  F public AbilityButton TargetCoreAbilityButton; //Field offset: 0x18
+  F public AssetReference Highlight; //Field offset: 0x20
+  F private StringVariable _hotKeyName; //Field offset: 0x28
+  F private CommandPanel _commandPanel; //Field offset: 0x30
+  M public CoreButtonPressCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CosmeticSlotLabel (class) RGame/Uncapped/CosmeticSlotLabel.cs =====
+  F public string Name; //Field offset: 0x18
+  M public CosmeticSlotLabel() { }
+  M public virtual string GetName() { }
+
+===== CosmeticSlotLabelFilter (class) RGame/Uncapped/CosmeticSlotLabelFilter.cs =====
+  M public CosmeticSlotLabelFilter() { }
+
+===== CosmeticSlotLabelTable (class) RGame/Uncapped/CosmeticSlotLabelTable.cs =====
+  M public CosmeticSlotLabelTable() { }
+
+===== CurrentQuestsFilter (struct) RGame/Uncapped/CurrentQuestsFilter.cs =====
+  M public override bool Filter(QuestRuntimeState quest) { }
+
+===== EntityLabel (class) RGame/Uncapped/EntityLabel.cs =====
+  F private string _name; //Field offset: 0x18
+  F public bool ShowDmgMods; //Field offset: 0x20
+  F private IDamageModifierDisplay _modifierDisplay; //Field offset: 0x28
+  M public EntityLabel() { }
+  M public string get_Name() { }
+  M public virtual string GetName() { }
+  M public bool TryGetModifierDisplay(out IDamageModifierDisplay modifierDisplay) { }
+
+===== EntityLabelTable (class) RGame/Uncapped/EntityLabelTable.cs =====
+  M public EntityLabelTable() { }
+
+===== EntityStatePrereq (class) RGame/Uncapped/EntityStatePrereq.cs =====
+  F public bool AnyState; //Field offset: 0x10
+  F public EntityState From; //Field offset: 0x14
+  F public EntityState State; //Field offset: 0x18
+  F public LabelFilter LabelFilter; //Field offset: 0x20
+  M public EntityStatePrereq() { }
+
+===== EventCollectionLabel (class) RGame/Uncapped/EventCollectionLabel.cs =====
+  F public string Name; //Field offset: 0x18
+  M public EventCollectionLabel() { }
+  M public virtual string GetName() { }
+
+===== EventCollectionLabelFilter (class) RGame/Uncapped/EventCollectionLabelFilter.cs =====
+  M public EventCollectionLabelFilter() { }
+
+===== EventCollectionLabelTable (class) RGame/Uncapped/EventCollectionLabelTable.cs =====
+  M public EventCollectionLabelTable() { }
+
+===== EventRequirementConditional (class) RGame/Uncapped/EventRequirementConditional.cs =====
+  F public IntKey<EventRequirementElement> EventRequirementFromTable; //Field offset: 0x10
+  F public EventRequirementElement CustomRequirement; //Field offset: 0x18
+  F public LogicOperator LogicOperator; //Field offset: 0x20
+  M public EventRequirementConditional() { }
+  M public EventRequirementElement ResolveEventRequirement() { }
+
+===== EventRequirementDataElement (class) RGame/Uncapped/EventRequirementDataElement.cs =====
+  F public string Name; //Field offset: 0x18
+  F public IEvent EventConfig; //Field offset: 0x20
+  M public EventRequirementDataElement() { }
+  M public virtual string GetName() { }
+
+===== EventRequirementDataTable (class) RGame/Uncapped/EventRequirementDataTable.cs =====
+  M public EventRequirementDataTable() { }
+
+===== EventRequirementElement (class) RGame/Uncapped/EventRequirementElement.cs =====
+  F public string Name; //Field offset: 0x18
+  F public IEventRequirement Requirement; //Field offset: 0x20
+  F public Condition[] Conditions; //Field offset: 0x28
+  M public EventRequirementElement() { }
+  M public void DefaultName() { }
+  M public virtual string GetName() { }
+
+===== EventRequirementTable (class) RGame/Uncapped/EventRequirementTable.cs =====
+  M public EventRequirementTable() { }
+  M public virtual bool get_HasCustomKey() { }
+
+===== EventTriggerLabelSetIDContextData (class) RGame/Uncapped/EventTriggerLabelSetIDContextData.cs =====
+  F public CachedLabel<PresentationLabelType> CurrentLabelOverride; //Field offset: 0x10
+  M public EventTriggerLabelSetIDContextData() { }
+
+===== EventTriggerRequirementCache (class) RGame/Uncapped/EventTriggerRequirementCache.cs =====
+  F public EventRunner eventRunner; //Field offset: 0x0
+  F public EventContext eventContext; //Field offset: 0x8
+  F public EventRunner eventRunner; //Field offset: 0x0
+  F public static readonly EventTriggerRequirementCache Empty; //Field offset: 0x0
+  F private const int MaxEntityStateEvents = 32; //Field offset: 0x0
+  F private const int MaxEntityStateTransitionEvents = 4; //Field offset: 0x0
+  F private static readonly List<UnitStateEvent> EmptyEventList; //Field offset: 0x8
+  F private static readonly EntityState MaxEntityState; //Field offset: 0x10
+  F private static readonly byte StateTransitionBitShift; //Field offset: 0x14
+  F private List<UnitStateEvent> _noRequirementEvents; //Field offset: 0x10
+  F private List<UnitStateEvent> _labelEvents; //Field offset: 0x18
+  F private List<UnitStateEvent> _hitEvents; //Field offset: 0x20
+  F private List<UnitStateEvent> _assetCreationEvents; //Field offset: 0x28
+  F private List<UnitStateEvent> _armyColorChangedEvents; //Field offset: 0x30
+  F private List<UnitStateEvent> _interactionEvents; //Field offset: 0x38
+  F private List<UnitStateEvent> _streakEvents; //Field offset: 0x40
+  F internal SparseDataSet<List`1<UnitStateEvent>> _eventsByEntityState; //Field offset: 0x48
+  F internal SparseDataSet<List`1<UnitStateEvent>> _eventsByEntityStateTransitions; //Field offset: 0x50
+  F private bool _immutable; //Field offset: 0x58
+  M public EventTriggerRequirementCache() { }
+  M internal static bool <TriggerAnimationsForState>g__TriggerAnimationEventData|24_0(List<UnitStateEvent> unitStateEvents, ref <>c__DisplayClass24_0 unnamed_param_1) { }
+  M internal static void <TriggerStateEvents>g__Trigger|22_0(List<UnitStateEvent> unitStateEvents, ref <>c__DisplayClass22_0 unnamed_param_1) { }
+  M public void MarkAsImmutable() { }
+  M public bool RegisterRequirementEvents(UnitStateEvent[] events, IEventOwner owner) { }
+  M public bool RegisterRequirementEvents(List<UnitStateEvent> events, IEventOwner owner) { }
+  M public virtual string ToString() { }
+  M public void TriggerAnimationsForState(EventRunner eventRunner, EntityState transitioningTo) { }
+  M public void TriggerArmyColorChangedEvents(EventRunner eventRunner) { }
+  M public void TriggerAssetCreationEvents(EventRunner eventRunner) { }
+  M public void TriggerHitEvents(EventRunner eventRunner, HitEventContextData hitEventData) { }
+  M public void TriggerInteractionEvents(EventRunner eventRunner, InteractionType interaction) { }
+  M public void TriggerKillStreakEvents(EventRunner eventRunner) { }
+  M public void TriggerLabelEvents(EventRunner eventRunner, EntityState entityState, EventContext context) { }
+  M public void TriggerStateEvents(EventRunner eventRunner, Nullable<EntityState> transitioningFrom, EntityState transitioningTo, EventContext eventContext) { }
+
+===== ExitStateCondition (class) RGame/Uncapped/ExitStateCondition.cs =====
+  F public EntityState ExitState; //Field offset: 0x18
+  M public ExitStateCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== FromAbilityCondition (class) RGame/Uncapped/FromAbilityCondition.cs =====
+  F public IntKey<Ability> Ability; //Field offset: 0x18
+  M public FromAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== FromToStateRequirement (class) RGame/Uncapped/FromToStateRequirement.cs =====
+  F public EntityState From; //Field offset: 0x10
+  F public EntityState To; //Field offset: 0x14
+  M public FromToStateRequirement() { }
+
+===== FundCondition (class) RGame/Uncapped/FundCondition.cs =====
+  F public RangeCheckInt PrimeFund; //Field offset: 0x18
+  F public RangeCheckInt SecondaryFund; //Field offset: 0x20
+  M public FundCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== GameModeCondition (class) RGame/Uncapped/GameModeCondition.cs =====
+  F public GameMode GameMode; //Field offset: 0x18
+  M public GameModeCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== GameTimeCondition (class) RGame/Uncapped/GameTimeCondition.cs =====
+  F public RangeCheckInt TimeRange; //Field offset: 0x18
+  M public GameTimeCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== GenericLabelFilter (class) RGame/Uncapped/GenericLabelFilter`1.cs =====
+  F public static readonly <>c<TElement> <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__7_0; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__11_0; //Field offset: 0x0
+  M public <>c() { }
+  M internal uint <get_ExcludedLabelSet>b__11_0(IntKey<TElement> label) { }
+  M internal uint <get_RequiredLabelSet>b__7_0(IntKey<TElement> label) { }
+  F public IntKey<TElement>[] RequiredLabels; //Field offset: 0x0
+  F public IntKey<TElement>[] ExcludedLabels; //Field offset: 0x0
+  F private IReadOnlySparseSet _requiredLabelSet; //Field offset: 0x0
+  F private IReadOnlySparseSet _excludedLabelSet; //Field offset: 0x0
+  M public GenericLabelFilter`1() { }
+  M public GenericLabelFilter`1(IntKey<TElement>[] requiredLabels, IntKey<TElement>[] excludedLabels) { }
+  M public void FromProto(LabelFilter labelFilter) { }
+  M public IReadOnlySparseSet get_ExcludedLabelSet() { }
+  M public bool get_HasNoLabels() { }
+  M public IReadOnlySparseSet get_RequiredLabelSet() { }
+  M public bool Passes(IntKey<TElement> singleLabel) { }
+  M public bool PassesFilter(IntKey<TElement>[] labels) { }
+  M public override bool PassesFilter(IReadOnlySparseSet setContent) { }
+  M public LabelFilter ToProto() { }
+
+===== GroupCondition (class) RGame/Uncapped/GroupCondition.cs =====
+  F public Condition[] Conditions; //Field offset: 0x18
+  M public GroupCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== HighlightLocation (class) RGame/Uncapped/HighlightLocation.cs =====
+  F public MapMarkerDef MapTarget; //Field offset: 0x18
+  F public float Radius; //Field offset: 0x20
+  F public ConfirmationColor PreviewColor; //Field offset: 0x24
+  F public AssetReference AttackPreview; //Field offset: 0x28
+  M public HighlightLocation() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== HitEventRequirement (class) RGame/Uncapped/HitEventRequirement.cs =====
+  F public IntKey<EventRequirementElement> AttackRequirement; //Field offset: 0x10
+  M public HitEventRequirement() { }
+
+===== IAudioStateCondition (interface) RGame/Uncapped/IAudioStateCondition.cs =====
+  M public bool Compare(PlaybackContext context) { }
+
+===== ICastableCondition (interface) RGame/Uncapped/ICastableCondition.cs =====
+  M public bool CanCast(Simulation simulation, SimPlayer simPlayer) { }
+
+===== ICondition (interface) RGame/Uncapped/ICondition`1.cs =====
+  M public LogicOperator get_LogicOperator() { }
+  M public IComparable<T> get_Target() { }
+
+===== IEvaluateContext (interface) RGame/Uncapped/IEvaluateContext.cs =====
+  M public bool Evaluate(EventContext context) { }
+
+===== IEvaluateContextConditional (interface) RGame/Uncapped/IEvaluateContextConditional.cs =====
+  M public LogicOperator get_LogicOperator() { }
+
+===== IEventRequirement (interface) RGame/Uncapped/IEventRequirement.cs =====
+  M public string get_Name() { }
+
+===== IEventRequirementMonitor (interface) RGame/Uncapped/IEventRequirementMonitor.cs =====
+  M public IEventRequirement get_Requirement() { }
+  M public bool IsRepresentativeRequirement(EventContext eventcontext) { }
+  M public bool MeetRequirement(EventContext eventcontext) { }
+
+===== IGenericLabelFilter (interface) RGame/Uncapped/IGenericLabelFilter.cs =====
+  M public bool PassesFilter(IReadOnlySparseSet setContent) { }
+
+===== ILabelRequirement (interface) RGame/Uncapped/ILabelRequirement.cs =====
+  M public LabelFilter get_LabelFilter() { }
+  M public PresentationLabelFilter get_PresentationLabelFilter() { }
+
+===== IMenuUIStateCondition (interface) RGame/Uncapped/IMenuUIStateCondition.cs =====
+  M public void EvaluateNextTriggerState(ref MenuUIState state) { }
+  M public void UpdateCurrentTriggerState(ref MenuUIState state) { }
+
+===== IQuestFilter (interface) RGame/Uncapped/IQuestFilter.cs =====
+  M public bool Filter(QuestRuntimeState quest) { }
+
+===== IStateRequirement (interface) RGame/Uncapped/IStateRequirement.cs =====
+  M public EntityState get_FromState() { }
+  M public bool get_HasStateTransition() { }
+  M public EntityState get_ToState() { }
+
+===== IStreakRequirement (interface) RGame/Uncapped/IStreakRequirement.cs =====
+  M public List<IStreakTarget> get_StreakTargets() { }
+
+===== IStreakTarget (interface) RGame/Uncapped/IStreakTarget.cs =====
+
+===== ITargetRequirement (interface) RGame/Uncapped/ITargetRequirement.cs =====
+  M public LabelFilter get_LabelFilter() { }
+
+===== IUnitStreakRequirement (interface) RGame/Uncapped/IUnitStreakRequirement.cs =====
+  M public UnitType get_TargetUnitType() { }
+
+===== InStateCondition (class) RGame/Uncapped/InStateCondition.cs =====
+  F public EntityState IsState; //Field offset: 0x18
+  M public InStateCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== IntStreakTarget (struct) RGame/Uncapped/IntStreakTarget.cs =====
+  F public int Target; //Field offset: 0x0
+  F public EqualityOperator EqualityOperator; //Field offset: 0x4
+  F public LogicOperator LogicOperator; //Field offset: 0x8
+
+===== InteractionEventRequirement (class) RGame/Uncapped/InteractionEventRequirement.cs =====
+  F public InteractionType Interaction; //Field offset: 0x10
+  M public InteractionEventRequirement() { }
+
+===== LabelFilter (class) RGame/Uncapped/LabelFilter.cs =====
+  M public LabelFilter() { }
+
+===== LabelFilterPrereq (class) RGame/Uncapped/LabelFilterPrereq.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<EntityLabel>, String> <>9__13_0; //Field offset: 0x8
+  F public static Func<IntKey`1<PresentationLabel>, String> <>9__13_1; //Field offset: 0x10
+  F public static Func<IntKey`1<EntityLabel>, String> <>9__13_2; //Field offset: 0x18
+  F public static Func<IntKey`1<PresentationLabel>, String> <>9__13_3; //Field offset: 0x20
+  M public <>c() { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_0(IntKey<EntityLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_1(IntKey<PresentationLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_2(IntKey<EntityLabel> label) { }
+  M internal string <Uncapped.IEventRequirement.get_Name>b__13_3(IntKey<PresentationLabel> label) { }
+  F public LabelFilter LabelFilter; //Field offset: 0x10
+  F public PresentationLabelFilter PresentationLabelFilter; //Field offset: 0x18
+  M public LabelFilterPrereq() { }
+  M public override bool Evaluate(EventContext context) { }
+
+===== LogicOperator (enum) RGame/Uncapped/LogicOperator.cs =====
+
+===== LogicOperatorUtil (class) RGame/Uncapped/LogicOperatorUtil.cs =====
+  M public static string ToString(LogicOperator logicOperator) { }
+
+===== MainMenuTutorialCompletedCondition (class) RGame/Uncapped/MainMenuTutorialCompletedCondition.cs =====
+  F public MainMenuTutorialFlags Tutorial; //Field offset: 0x18
+  F public bool State; //Field offset: 0x1C
+  M public MainMenuTutorialCompletedCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== MenuUIState (class) RGame/Uncapped/MenuUIState.cs =====
+  F public UI ScreenName; //Field offset: 0x10
+  F public IntKey<MenuUIStateLabel> StateLabelIntKey; //Field offset: 0x14
+  F public bool CanTrigger; //Field offset: 0x18
+  F public DateTime LastTriggeredUTCTime; //Field offset: 0x20
+  F private SignalStream <ScreenSignalStream>k__BackingField; //Field offset: 0x28
+  M public MenuUIState(UI screenName, IntKey<MenuUIStateLabel> stateLabelIntKey, bool canTrigger = true) { }
+  M public SignalStream get_ScreenSignalStream() { }
+
+===== MenuUIStateLabel (class) RGame/Uncapped/MenuUIStateLabel.cs =====
+  F public string Name; //Field offset: 0x18
+  M public MenuUIStateLabel() { }
+  M public virtual string GetName() { }
+
+===== MenuUIStateTable (class) RGame/Uncapped/MenuUIStateTable.cs =====
+  M public MenuUIStateTable() { }
+
+===== MonitorRequirementContextData (class) RGame/Uncapped/MonitorRequirementContextData.cs =====
+  F public IEventRequirementMonitor EventRequirement; //Field offset: 0x10
+  M public MonitorRequirementContextData() { }
+  M public static MonitorRequirementContextData Create(IEventRequirementMonitor requirementelement) { }
+
+===== MouseoverIntelligenceBarUnit (class) RGame/Uncapped/MouseoverIntelligenceBarUnit.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public IntKey<UnitType> UnitType; //Field offset: 0x1C
+  F public AssetReference Highlight; //Field offset: 0x20
+  F private UIIntelligenceBar _intelligenceBar; //Field offset: 0x28
+  M public MouseoverIntelligenceBarUnit() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== NotCondition (class) RGame/Uncapped/NotCondition.cs =====
+  F public Condition[] Condition; //Field offset: 0x18
+  M public NotCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ObjectiveCondition (class) RGame/Uncapped/ObjectiveCondition.cs =====
+  F public ObjectiveDefinition Objective; //Field offset: 0x18
+  M public ObjectiveCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== Prerequisite (class) RGame/Uncapped/Prerequisite.cs =====
+  F private LabelFilter _requiredFilter; //Field offset: 0x10
+  F private TechBuilding _techBuilding; //Field offset: 0x18
+  F private TechTier _techTier; //Field offset: 0x1C
+  M public Prerequisite() { }
+  M public void FromProto(Prerequisite prerequisite) { }
+  M public bool get_IsNone() { }
+  M public LabelFilter get_RequiredFilter() { }
+  M public TechBuilding get_TechBuilding() { }
+  M public TechTier get_TechTier() { }
+  M public Prerequisite ToProto() { }
+
+===== PresentationLabel (class) RGame/Uncapped/PresentationLabel.cs =====
+  F private string _name; //Field offset: 0x18
+  M public PresentationLabel() { }
+  M public virtual string GetName() { }
+
+===== PresentationLabelCache (class) RGame.Collections/Uncapped/PresentationLabelCache.cs =====
+  F public CachedLabel<PresentationLabelType> LabelToAdd; //Field offset: 0x0
+  F public CachedLabelSet<PresentationLabelType> SetAddedTo; //Field offset: 0x4
+  F public CachedLabelSet<PresentationLabelType> ResultingSet; //Field offset: 0x8
+  M public LabelSetAlgebraComaprer() { }
+  M public override int Compare(LabelSetAlgebra x, LabelSetAlgebra y) { }
+  F private int _lastSyncedSetCount; //Field offset: 0x10
+  F private List<Int32> _simToPresSetMap; //Field offset: 0x18
+  F private SparseSet _workingLabelSet; //Field offset: 0x20
+  F private LabelSetCache<SimPresentationLabelType> _simPresentationLabelsCache; //Field offset: 0x28
+  F private LabelSetCache<PresentationLabelType> _presentationLabelsCache; //Field offset: 0x30
+  F private LabelSetAlgebraComaprer _algebraComparer; //Field offset: 0x38
+  F private List<LabelSetAlgebra> _setAlgebra; //Field offset: 0x40
+  M public PresentationLabelCache(LabelSetCache<SimPresentationLabelType> simFedCache) { }
+  M public CachedLabelSet<PresentationLabelType> AddToSet(CachedLabel<PresentationLabelType> label, CachedLabelSet<SimPresentationLabelType> setID) { }
+  M public CachedLabelSet<PresentationLabelType> AddToSet(CachedLabel<PresentationLabelType> label, CachedLabelSet<PresentationLabelType> setID) { }
+  M public void Clear() { }
+  M public static CachedLabelSet<PresentationLabelType> get_EmptySet() { }
+  M public override IReadOnlySparseSet GetLabels(CachedLabelSet<PresentationLabelType> setID) { }
+  M public CachedLabelSet<PresentationLabelType> MapToPresentation(CachedLabelSet<SimPresentationLabelType> setID) { }
+  M public bool SetContains(CachedLabelSet<PresentationLabelType> setID, CachedLabel<PresentationLabelType> label) { }
+  M public bool SetContains(CachedLabelSet<SimPresentationLabelType> setID, CachedLabel<PresentationLabelType> label) { }
+  M public void SyncSimFedLabels() { }
+
+===== PresentationLabelCacheUpdateEventArgs (struct) RGame/Uncapped/PresentationLabelCacheUpdateEventArgs.cs =====
+  F private readonly uint <Type>k__BackingField; //Field offset: 0x0
+  F private readonly Byte[] <LabelBuffer>k__BackingField; //Field offset: 0x8
+  M public PresentationLabelCacheUpdateEventArgs(uint type, Byte[] labelRaw) { }
+  M public Byte[] get_LabelBuffer() { }
+  M public uint get_Type() { }
+
+===== PresentationLabelFilter (class) RGame/Uncapped/PresentationLabelFilter.cs =====
+  M public PresentationLabelFilter() { }
+
+===== PresentationLabelTable (class) RGame/Uncapped/PresentationLabelTable.cs =====
+  M public PresentationLabelTable() { }
+
+===== ProvingGroundsCompletionCondition (class) RGame/Uncapped/ProvingGroundsCompletionCondition.cs =====
+  F public bool Complete; //Field offset: 0x18
+  M public ProvingGroundsCompletionCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ProvingGroundsProgressionCondition (class) RGame/Uncapped/ProvingGroundsProgressionCondition.cs =====
+  F public ProgressComparison State; //Field offset: 0x18
+  F public ulong Wins; //Field offset: 0x20
+  M public ProvingGroundsProgressionCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== QuestFilterManager (class) RGame/Uncapped/QuestFilterManager.cs =====
+  F private AllQuestsFilter _allQuestsFilter; //Field offset: 0x10
+  F private CurrentQuestsFilter _currentQuestsFilter; //Field offset: 0x18
+  F private CompletedQuestsFilter _completedQuestsFilter; //Field offset: 0x19
+  F private ActiveQuestsFilter _activeQuestsFilter; //Field offset: 0x20
+  F private TailoredUXManager _tailoredUXManager; //Field offset: 0x28
+  M public QuestFilterManager(TailoredUXManager tailoredUXManager) { }
+  M public IQuestFilter GetQuestFilter(QuestFilterType type) { }
+
+===== QuestFilterType (enum) RGame/Uncapped/QuestFilterType.cs =====
+
+===== RequirementContextData (class) RGame/Uncapped/RequirementContextData.cs =====
+  F public IEventRequirementMonitor EventRequirement; //Field offset: 0x10
+  M public RequirementContextData() { }
+  M public static RequirementContextData Create(IEventRequirementMonitor requirementelement) { }
+
+===== RequirementList (class) RGame/Uncapped/RequirementList.cs =====
+  F public EventRequirementConditional[] Requirements; //Field offset: 0x10
+  M public RequirementList() { }
+
+===== ResourceBuildingDestroyed (class) RGame/Uncapped/ResourceBuildingDestroyed.cs =====
+  F public bool Destroyed; //Field offset: 0x18
+  M public ResourceBuildingDestroyed() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ResourceBuildingExhausted (class) RGame/Uncapped/ResourceBuildingExhausted.cs =====
+  F public bool Exhausted; //Field offset: 0x18
+  M public ResourceBuildingExhausted() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ResourceBuildingIsBuilt (class) RGame/Uncapped/ResourceBuildingIsBuilt.cs =====
+  F public bool IsBuilt; //Field offset: 0x18
+  M public ResourceBuildingIsBuilt() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ResourceBuildingOwned (class) RGame/Uncapped/ResourceBuildingOwned.cs =====
+  F public RangeCheckInt BuildingsOwned; //Field offset: 0x18
+  M public ResourceBuildingOwned() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== SelfLabelCondition (class) RGame/Uncapped/SelfLabelCondition.cs =====
+  F public LabelFilter LabelFilter; //Field offset: 0x18
+  F public PresentationLabelFilter PresentationLabelFilter; //Field offset: 0x20
+  M public SelfLabelCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== SetRallyPointCondition (class) RGame/Uncapped/SetRallyPointCondition.cs =====
+  F public MapMarkerDef MapTarget; //Field offset: 0x18
+  F public CastAbilityOnMapTranformSearch Location; //Field offset: 0x20
+  F public float Radius; //Field offset: 0x28
+  F public bool ShowVisual; //Field offset: 0x2C
+  F public ConfirmationColor PreviewColor; //Field offset: 0x30
+  F public AssetReference HoverObject; //Field offset: 0x38
+  F public float HeightOffset; //Field offset: 0x40
+  F public bool RangePreviewStayIfComplete; //Field offset: 0x44
+  F public AssetReference AttackPreview; //Field offset: 0x48
+  F public AssetReference UIOnLocation; //Field offset: 0x50
+  F public LocalizedString AlternativeOnlocationText; //Field offset: 0x58
+  M public SetRallyPointCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ShowIntelligenceBar (class) RGame/Uncapped/ShowIntelligenceBar.cs =====
+  F private UIIntelligenceBar _intelligenceBar; //Field offset: 0x18
+  M public ShowIntelligenceBar() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== SimPresentationLabelType (struct) RGame.Collections/Uncapped/SimPresentationLabelType.cs =====
+  F private const uint Value = 3; //Field offset: 0x0
+
+===== StateLabelRequirement (class) RGame/Uncapped/StateLabelRequirement.cs =====
+  F public EntityStatePrereq Prereq; //Field offset: 0x10
+  F public PresentationLabelFilter PresentationLabelFilter; //Field offset: 0x18
+  M public StateLabelRequirement() { }
+
+===== StreakData (class) RGame/Uncapped/StreakData.cs =====
+  F private int _streak; //Field offset: 0x10
+  F private float _lastTrigger; //Field offset: 0x14
+  F private float _coolDownTime; //Field offset: 0x18
+  M public StreakData() { }
+  M public void DoStreak(float cooldown) { }
+  M public int get_StreakCount() { }
+
+===== SupplyCondition (class) RGame/Uncapped/SupplyCondition.cs =====
+  F public RangeCheckFloat SupplyPercent; //Field offset: 0x18
+  M public SupplyCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== SupplyPercentageCondition (class) RGame/Uncapped/SupplyPercentageCondition.cs =====
+  F public float EqualOrGreaterPercent; //Field offset: 0x18
+  F private StringVariable _resourcePercent; //Field offset: 0x20
+  F private StringVariable _resourceEqualOrGreaterPercent; //Field offset: 0x28
+  M public SupplyPercentageCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TargetLabelCondition (class) RGame/Uncapped/TargetLabelCondition.cs =====
+  F public LabelFilter LabelFilter; //Field offset: 0x18
+  F public PresentationLabelFilter PresentationLabelFilter; //Field offset: 0x20
+  M public TargetLabelCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TargetUnitTypeCondition (class) RGame/Uncapped/TargetUnitTypeCondition.cs =====
+  F public IntKey<UnitType> TargetType; //Field offset: 0x18
+  M public TargetUnitTypeCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TechRequirement (struct) RGame/Uncapped/TechRequirement.cs =====
+  F public TechBuilding Building; //Field offset: 0x0
+  F public TechTier Tier; //Field offset: 0x4
+  F public AbilityGroup AbilityGroup; //Field offset: 0x8
+  F public AbilityButton AbilityButton; //Field offset: 0x10
+
+===== TechUpCondition (class) RGame/Uncapped/TechUpCondition.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public AbilityButton UpgradeAbilityButton; //Field offset: 0x1C
+  F public AbilityGroup UpgradeAbility; //Field offset: 0x20
+  F public bool MustBeComplete; //Field offset: 0x28
+  F public bool ShowHighlight; //Field offset: 0x29
+  F public AssetReference Highlight; //Field offset: 0x30
+  F private StringVariable _hotKeyName; //Field offset: 0x38
+  F private StringVariable _abilityName; //Field offset: 0x40
+  F private CommandPanel _commandPanel; //Field offset: 0x48
+  M public TechUpCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TechUpStartedCondition (class) RGame/Uncapped/TechUpStartedCondition.cs =====
+  F public AbilityButton UpgradeAbilityButton; //Field offset: 0x18
+  F public AbilityGroup UpgradeAbility; //Field offset: 0x20
+  F public bool ExecuteOnce; //Field offset: 0x28
+  F public AssetReference Highlight; //Field offset: 0x30
+  F private StringVariable _hotKeyName; //Field offset: 0x38
+  F private StringVariable _abilityName; //Field offset: 0x40
+  F private bool _executedOnce; //Field offset: 0x48
+  F private CommandPanel _commandPanel; //Field offset: 0x50
+  M public TechUpStartedCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TimedHighlightCondition (class) RGame/Uncapped/TimedHighlightCondition.cs =====
+  F public MapMarkerDef MapTarget; //Field offset: 0x18
+  F public float WaitTime; //Field offset: 0x20
+  F public bool ShowVisual; //Field offset: 0x24
+  F public AssetReference Highlighter; //Field offset: 0x28
+  F public ConfirmationColor PreviewColor; //Field offset: 0x30
+  M public TimedHighlightCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ToStateRequirement (class) RGame/Uncapped/ToStateRequirement.cs =====
+  F public EntityState State; //Field offset: 0x10
+  M public ToStateRequirement() { }
+
+===== TooltipRequirement (class) RGame/Uncapped/TooltipRequirement.cs =====
+  F private TMP_Text _techText; //Field offset: 0x20
+  F private TMP_Text _hotkeyText; //Field offset: 0x28
+  F private Image _techImage; //Field offset: 0x30
+  F private GameObject _requirementsContent; //Field offset: 0x38
+  M public TooltipRequirement() { }
+  M public bool UpdateRequirement(ClientGlobalConfigDefinition clientConfig, TechRequirement requirement) { }
+
+===== TotalOfUnitTypeInPlay (class) RGame/Uncapped/TotalOfUnitTypeInPlay.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public IntKey<UnitType> UnitType; //Field offset: 0x1C
+  F public LabelFilter Filter; //Field offset: 0x20
+  F public int RequiredCountNumber; //Field offset: 0x28
+  M public TotalOfUnitTypeInPlay() { }
+  M protected bool AnyUnitType() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TotalUnitTypeProduced (class) RGame/Uncapped/TotalUnitTypeProduced.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  F public LabelFilter Filter; //Field offset: 0x20
+  F public int RequiredCountNumber; //Field offset: 0x28
+  M public TotalUnitTypeProduced() { }
+  M protected bool AnyUnitType() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TransformLabel (class) RGame/Uncapped/TransformLabel.cs =====
+  F public string Name; //Field offset: 0x18
+  M public TransformLabel() { }
+  M public virtual string GetName() { }
+
+===== TransformLabelComponent (class) RGame/Uncapped/TransformLabelComponent.cs =====
+  F public IntKey<TransformLabel> Label; //Field offset: 0x20
+  M public TransformLabelComponent() { }
+
+===== TransformLabelTable (class) RGame/Uncapped/TransformLabelTable.cs =====
+  M public TransformLabelTable() { }
+
+===== TutorialCompleteCondition (class) RGame/Uncapped/TutorialCompleteCondition.cs =====
+  F public bool Tutorial1Completed; //Field offset: 0x18
+  F public bool Tutorial2Completed; //Field offset: 0x19
+  M public TutorialCompleteCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== TwoUnitTypesProduced (class) RGame/Uncapped/TwoUnitTypesProduced.cs =====
+  F public IntKey<UnitType> UnitType1; //Field offset: 0x18
+  F private LabelFilter _filter1; //Field offset: 0x20
+  F public int RequiredCountNumber1; //Field offset: 0x28
+  F public AssetReference Highlight1; //Field offset: 0x30
+  F public IntKey<UnitType> UnitType2; //Field offset: 0x38
+  F private LabelFilter _filter2; //Field offset: 0x40
+  F public int RequiredCountNumber2; //Field offset: 0x48
+  F public AssetReference Highlight2; //Field offset: 0x50
+  F private StringVariable _producedCount1; //Field offset: 0x58
+  F private StringVariable _requireCount1; //Field offset: 0x60
+  F private StringVariable[] _hotKeyNames1; //Field offset: 0x68
+  F private StringVariable _hotKeyName1; //Field offset: 0x70
+  F private StringVariable _unitName1; //Field offset: 0x78
+  F private StringVariable _producedCount2; //Field offset: 0x80
+  F private StringVariable _requireCount2; //Field offset: 0x88
+  F private StringVariable[] _hotKeyNames2; //Field offset: 0x90
+  F private StringVariable _hotKeyName2; //Field offset: 0x98
+  F private StringVariable _unitName2; //Field offset: 0xA0
+  F private CommandPanel _commandPanel; //Field offset: 0xA8
+  M public TwoUnitTypesProduced() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitCountInRegionEqualsCondition (class) RGame/Uncapped/UnitCountInRegionEqualsCondition.cs =====
+  F public MapMarkerDef PrimaryMapMarker; //Field offset: 0x18
+  F public MapMarkerDef SecondaryMapMarker; //Field offset: 0x20
+  F public float Radius; //Field offset: 0x28
+  F public uint ArmyId; //Field offset: 0x2C
+  F public int TargetCount; //Field offset: 0x30
+  F public bool IncludeBuildingsAndWorkers; //Field offset: 0x34
+  M public UnitCountInRegionEqualsCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitTypeInDeckCondition (class) RGame/Uncapped/UnitTypeInDeckCondition.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  F private CommandPanel _commandPanel; //Field offset: 0x20
+  M public UnitTypeInDeckCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitTypeKilled (class) RGame/Uncapped/UnitTypeKilled.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  F public LabelFilter Filter; //Field offset: 0x20
+  F public int RequiredCount; //Field offset: 0x28
+  F public bool HighlightMapLocation; //Field offset: 0x2C
+  F public MapMarkerDef MapLocation; //Field offset: 0x30
+  F public AssetReference Highlighter; //Field offset: 0x38
+  F public float Radius; //Field offset: 0x40
+  F public ConfirmationColor PreviewColor; //Field offset: 0x44
+  F private StringVariable _killedCount; //Field offset: 0x48
+  F private StringVariable _requireCount; //Field offset: 0x50
+  M public UnitTypeKilled() { }
+  M protected bool AnyUnitType() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitTypeLabelFilter (class) RGame/Uncapped/UnitTypeLabelFilter.cs =====
+  M public UnitTypeLabelFilter() { }
+
+===== UnitTypeOwnedConsiftion (class) RGame/Uncapped/UnitTypeOwnedConsiftion.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  M public UnitTypeOwnedConsiftion() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitTypeProduced (class) RGame/Uncapped/UnitTypeProduced.cs =====
+  F public UnitTypeProduced <>4__this; //Field offset: 0x10
+  F public UIFocusContextValues focus; //Field offset: 0x18
+  M public <>c__DisplayClass13_0() { }
+  M internal void <FetchContextValue>b__1(AbilityButtonAction button) { }
+  F public List<String> hotKeyNames; //Field offset: 0x10
+  M public <>c__DisplayClass13_1() { }
+  M internal void <FetchContextValue>b__0(AbilityButtonAction button) { }
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  F public LabelFilter Filter; //Field offset: 0x20
+  F public UnitTypeLabelFilter UnitTypeButtonFilter; //Field offset: 0x28
+  F public int RequiredCountNumber; //Field offset: 0x30
+  F public AssetReference Highlight; //Field offset: 0x38
+  F private StringVariable _producedCount; //Field offset: 0x40
+  F private StringVariable _requireCount; //Field offset: 0x48
+  F private StringVariable[] _hotKeyNames; //Field offset: 0x50
+  F private StringVariable _hotKeyName; //Field offset: 0x58
+  F private StringVariable _unitName; //Field offset: 0x60
+  F private CommandPanel _commandPanel; //Field offset: 0x68
+  M public UnitTypeProduced() { }
+  M protected bool AnyUnitType() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== UnitTypeSelected (class) RGame/Uncapped/UnitTypeSelected.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x18
+  F public AssetReference Highlight; //Field offset: 0x20
+  F public LabelFilter Filter; //Field offset: 0x28
+  F private StringVariable _hotKeyName; //Field offset: 0x30
+  F private ControlGroupPanel _controlGroupPanel; //Field offset: 0x38
+  M public UnitTypeSelected() { }
+  M protected bool AnyUnitType() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== WaitIntelligenceBarRelease (class) RGame/Uncapped/WaitIntelligenceBarRelease.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public IntKey<UnitType> UnitType; //Field offset: 0x1C
+  F public AssetReference Highlight; //Field offset: 0x20
+  F private UIIntelligenceBar _intelligenceBar; //Field offset: 0x28
+  M public WaitIntelligenceBarRelease() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== WaitTimeCondition (class) RGame/Uncapped/WaitTimeCondition.cs =====
+  F public float Seconds; //Field offset: 0x18
+  M public WaitTimeCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+

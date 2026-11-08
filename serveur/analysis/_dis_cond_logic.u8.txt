@@ -1,0 +1,510 @@
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC31F0, taille max 0x10)
+   0x183BC31F0: mov rcx, qword ptr [rcx + 0x18]        
+   0x183BC31F4: xor r8d, r8d                           
+   0x183BC31F7: jmp 0x183bd1650                        0x183BD1650  ;= Boolean EvaluateRequirement(IEvaluateContextConditional[], EventContext)
+   0x183BC31FC: int3                                   
+   0x183BC31FD: int3                                   
+   0x183BC31FE: int3                                   
+   0x183BC31FF: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC4140, taille max 0x20)
+   0x183BC4140: sub rsp, 0x28                          
+   0x183BC4144: mov rcx, qword ptr [rcx + 0x18]        
+   0x183BC4148: xor r8d, r8d                           
+   0x183BC414B: call 0x183bd1650                       0x183BD1650  ;= Boolean EvaluateRequirement(IEvaluateContextConditional[], EventContext)
+   0x183BC4150: test al, al                            
+   0x183BC4152: sete al                                
+   0x183BC4155: add rsp, 0x28                          
+   0x183BC4159: ret                                    
+   0x183BC415A: int3                                   
+   0x183BC415B: int3                                   
+   0x183BC415C: int3                                   
+   0x183BC415D: int3                                   
+   0x183BC415E: int3                                   
+   0x183BC415F: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC2DE0, taille max 0x240)
+   0x183BC2DE0: mov qword ptr [rsp + 0x18], rbx        
+   0x183BC2DE5: push rdi                               
+   0x183BC2DE6: sub rsp, 0x40                          
+   0x183BC2DEA: cmp byte ptr [rip + 0x3295fce], 0      0x186E58DBF
+   0x183BC2DF1: mov rbx, rdx                           
+   0x183BC2DF4: mov rdi, rcx                           
+   0x183BC2DF7: jne 0x183bc2e66                        
+   0x183BC2DF9: lea rcx, [rip + 0x2f2b380]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC2E00: call 0x18061cc00                       
+   0x183BC2E05: lock or dword ptr [rsp], 0             
+   0x183BC2E0A: lea rcx, [rip + 0x2f3ce47]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC2E11: call 0x18061cc00                       
+   0x183BC2E16: lock or dword ptr [rsp], 0             
+   0x183BC2E1B: lea rcx, [rip + 0x2f7414e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183BC2E22: call 0x18061cc00                       
+   0x183BC2E27: lock or dword ptr [rsp], 0             
+   0x183BC2E2C: lea rcx, [rip + 0x2f740f5]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183BC2E33: call 0x18061cc00                       
+   0x183BC2E38: lock or dword ptr [rsp], 0             
+   0x183BC2E3D: lea rcx, [rip + 0x2f05aac]             0x186AC88F0
+   0x183BC2E44: call 0x18061cc00                       
+   0x183BC2E49: lock or dword ptr [rsp], 0             
+   0x183BC2E4E: lea rcx, [rip + 0x2f0fc13]             0x186AD2A68
+   0x183BC2E55: call 0x18061cc00                       
+   0x183BC2E5A: lock or dword ptr [rsp], 0             
+   0x183BC2E5F: mov byte ptr [rip + 0x3295f59], 1      0x186E58DBF
+   0x183BC2E66: mov qword ptr [rsp + 0x50], rsi        
+   0x183BC2E6B: mov qword ptr [rsp + 0x58], r14        
+   0x183BC2E70: test rbx, rbx                          
+   0x183BC2E73: je 0x183bc3010                         
+   0x183BC2E79: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC2E7D: test r8, r8                            
+   0x183BC2E80: je 0x183bc3010                         
+   0x183BC2E86: mov rdx, qword ptr [rip + 0x2f3cdcb]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC2E8D: mov ecx, 0x17                          
+   0x183BC2E92: call 0x180014140                       
+   0x183BC2E97: test rax, rax                          
+   0x183BC2E9A: je 0x183bc3010                         
+   0x183BC2EA0: mov r8, qword ptr [rax + 0x148]        
+   0x183BC2EA7: test r8, r8                            
+   0x183BC2EAA: je 0x183bc3010                         
+   0x183BC2EB0: mov rdx, qword ptr [rip + 0x2f740b9]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183BC2EB7: xor ecx, ecx                           
+   0x183BC2EB9: call 0x180014140                       
+   0x183BC2EBE: test rax, rax                          
+   0x183BC2EC1: je 0x183bc3010                         
+   0x183BC2EC7: mov rdx, qword ptr [rip + 0x2f7405a]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183BC2ECE: mov ecx, 0x15                          
+   0x183BC2ED3: mov r8, rax                            
+   0x183BC2ED6: call 0x180014140                       
+   0x183BC2EDB: xor edx, edx                           
+   0x183BC2EDD: mov rcx, rbx                           
+   0x183BC2EE0: mov rsi, rax                           
+   0x183BC2EE3: call 0x183bd1880                       0x183BD1880  ;= IEventOwner get_EventOwner()
+   0x183BC2EE8: test rax, rax                          
+   0x183BC2EEB: je 0x183bc3010                         
+   0x183BC2EF1: mov rdx, qword ptr [rip + 0x2f2b288]   0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC2EF8: mov ecx, 0x12                          
+   0x183BC2EFD: mov r8, rax                            
+   0x183BC2F00: call 0x180014140                       
+   0x183BC2F05: mov r9, qword ptr [rip + 0x2f0fb5c]    0x186AD2A68
+   0x183BC2F0C: lea rcx, [rsp + 0x20]                  
+   0x183BC2F11: mov r8d, eax                           
+   0x183BC2F14: mov rdx, rsi                           
+   0x183BC2F17: call 0x181202600                       
+   0x183BC2F1C: mov rcx, qword ptr [rdi + 0x18]        
+   0x183BC2F20: test rcx, rcx                          
+   0x183BC2F23: je 0x183bc3010                         
+   0x183BC2F29: mov rdx, qword ptr [rcx]               
+   0x183BC2F2C: mov rax, qword ptr [rdx + 0x198]       
+   0x183BC2F33: mov rdx, qword ptr [rdx + 0x1a0]       
+   0x183BC2F3A: call rax                               
+   0x183BC2F3C: mov rbx, qword ptr [rsp + 0x30]        
+   0x183BC2F41: mov r14d, dword ptr [rsp + 0x28]       
+   0x183BC2F46: test al, al                            
+   0x183BC2F48: jne 0x183bc2f95                        
+   0x183BC2F4A: mov rsi, qword ptr [rdi + 0x18]        
+   0x183BC2F4E: cmp byte ptr [rsp + 0x20], al          
+   0x183BC2F52: je 0x183bc3016                         
+   0x183BC2F58: test rbx, rbx                          
+   0x183BC2F5B: je 0x183bc3010                         
+   0x183BC2F61: xor r8d, r8d                           
+   0x183BC2F64: mov edx, r14d                          
+   0x183BC2F67: mov rcx, rbx                           
+   0x183BC2F6A: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183BC2F6F: test rsi, rsi                          
+   0x183BC2F72: je 0x183bc3010                         
+   0x183BC2F78: mov r8, qword ptr [rsi]                
+   0x183BC2F7B: mov edx, eax                           
+   0x183BC2F7D: mov rcx, rsi                           
+   0x183BC2F80: mov r9, qword ptr [r8 + 0x188]         
+   0x183BC2F87: mov r8, qword ptr [r8 + 0x190]         
+   0x183BC2F8E: call r9                                
+   0x183BC2F91: test al, al                            
+   0x183BC2F93: je 0x183bc2ff5                         
+   0x183BC2F95: mov rcx, qword ptr [rdi + 0x20]        
+   0x183BC2F99: test rcx, rcx                          
+   0x183BC2F9C: je 0x183bc3010                         
+   0x183BC2F9E: mov rdx, qword ptr [rcx]               
+   0x183BC2FA1: mov rax, qword ptr [rdx + 0x198]       
+   0x183BC2FA8: mov rdx, qword ptr [rdx + 0x1a0]       
+   0x183BC2FAF: call rax                               
+   0x183BC2FB1: test al, al                            
+   0x183BC2FB3: jne 0x183bc300c                        
+   0x183BC2FB5: mov rdi, qword ptr [rdi + 0x20]        
+   0x183BC2FB9: cmp byte ptr [rsp + 0x20], al          
+   0x183BC2FBD: je 0x183bc3016                         
+   0x183BC2FBF: test rbx, rbx                          
+   0x183BC2FC2: je 0x183bc3010                         
+   0x183BC2FC4: lea edx, [r14 + 4]                     
+   0x183BC2FC8: xor r8d, r8d                           
+   0x183BC2FCB: mov rcx, rbx                           
+   0x183BC2FCE: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183BC2FD3: test rdi, rdi                          
+   0x183BC2FD6: je 0x183bc3010                         
+   0x183BC2FD8: mov r8, qword ptr [rdi]                
+   0x183BC2FDB: mov edx, eax                           
+   0x183BC2FDD: mov rcx, rdi                           
+   0x183BC2FE0: mov r9, qword ptr [r8 + 0x188]         
+   0x183BC2FE7: mov r8, qword ptr [r8 + 0x190]         
+   0x183BC2FEE: call r9                                
+   0x183BC2FF1: test al, al                            
+   0x183BC2FF3: jne 0x183bc300c                        
+   0x183BC2FF5: xor al, al                             
+   0x183BC2FF7: mov r14, qword ptr [rsp + 0x58]        
+   0x183BC2FFC: mov rsi, qword ptr [rsp + 0x50]        
+   0x183BC3001: mov rbx, qword ptr [rsp + 0x60]        
+   0x183BC3006: add rsp, 0x40                          
+   0x183BC300A: pop rdi                                
+   0x183BC300B: ret                                    
+   0x183BC300C: mov al, 1                              
+   0x183BC300E: jmp 0x183bc2ff7                        
+   0x183BC3010: call 0x1805e46f0                       
+   0x183BC3015: int3                                   
+   0x183BC3016: xor ecx, ecx                           
+   0x183BC3018: call 0x1835bad50                       0x1835BAD50  ;= Void ThrowInvalidOperationException_InvalidOperation_NoValue()
+   0x183BC301D: int3                                   
+   0x183BC301E: int3                                   
+   0x183BC301F: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC63F0, taille max 0x200)
+   0x183BC63F0: mov qword ptr [rsp + 0x18], rbx        
+   0x183BC63F5: push rsi                               
+   0x183BC63F6: sub rsp, 0x40                          
+   0x183BC63FA: cmp byte ptr [rip + 0x32929d8], 0      0x186E58DD9
+   0x183BC6401: mov rbx, rdx                           
+   0x183BC6404: mov rsi, rcx                           
+   0x183BC6407: jne 0x183bc6487                        
+   0x183BC6409: lea rcx, [rip + 0x2f27d70]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC6410: call 0x18061cc00                       
+   0x183BC6415: lock or dword ptr [rsp], 0             
+   0x183BC641A: lea rcx, [rip + 0x2f39837]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC6421: call 0x18061cc00                       
+   0x183BC6426: lock or dword ptr [rsp], 0             
+   0x183BC642B: lea rcx, [rip + 0x2f70b3e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183BC6432: call 0x18061cc00                       
+   0x183BC6437: lock or dword ptr [rsp], 0             
+   0x183BC643C: lea rcx, [rip + 0x2f70ae5]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183BC6443: call 0x18061cc00                       
+   0x183BC6448: lock or dword ptr [rsp], 0             
+   0x183BC644D: lea rcx, [rip + 0x2f0c60c]             0x186AD2A60
+   0x183BC6454: call 0x18061cc00                       
+   0x183BC6459: lock or dword ptr [rsp], 0             
+   0x183BC645E: lea rcx, [rip + 0x2f0248b]             0x186AC88F0
+   0x183BC6465: call 0x18061cc00                       
+   0x183BC646A: lock or dword ptr [rsp], 0             
+   0x183BC646F: lea rcx, [rip + 0x2f0c5f2]             0x186AD2A68
+   0x183BC6476: call 0x18061cc00                       
+   0x183BC647B: lock or dword ptr [rsp], 0             
+   0x183BC6480: mov byte ptr [rip + 0x3292952], 1      0x186E58DD9
+   0x183BC6487: mov qword ptr [rsp + 0x50], rbp        
+   0x183BC648C: mov qword ptr [rsp + 0x58], rdi        
+   0x183BC6491: test rbx, rbx                          
+   0x183BC6494: je 0x183bc65e5                         
+   0x183BC649A: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC649E: test r8, r8                            
+   0x183BC64A1: je 0x183bc65e5                         
+   0x183BC64A7: mov rdx, qword ptr [rip + 0x2f397aa]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC64AE: mov ecx, 0x17                          
+   0x183BC64B3: call 0x180014140                       
+   0x183BC64B8: test rax, rax                          
+   0x183BC64BB: je 0x183bc65e5                         
+   0x183BC64C1: mov r8, qword ptr [rax + 0x148]        
+   0x183BC64C8: test r8, r8                            
+   0x183BC64CB: je 0x183bc65e5                         
+   0x183BC64D1: mov rdx, qword ptr [rip + 0x2f70a98]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183BC64D8: xor ecx, ecx                           
+   0x183BC64DA: call 0x180014140                       
+   0x183BC64DF: test rax, rax                          
+   0x183BC64E2: je 0x183bc65e5                         
+   0x183BC64E8: mov rdx, qword ptr [rip + 0x2f70a39]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183BC64EF: mov ecx, 0x15                          
+   0x183BC64F4: mov r8, rax                            
+   0x183BC64F7: call 0x180014140                       
+   0x183BC64FC: xor edx, edx                           
+   0x183BC64FE: mov rcx, rbx                           
+   0x183BC6501: mov rdi, rax                           
+   0x183BC6504: call 0x183bd1880                       0x183BD1880  ;= IEventOwner get_EventOwner()
+   0x183BC6509: test rax, rax                          
+   0x183BC650C: je 0x183bc65e5                         
+   0x183BC6512: mov rdx, qword ptr [rip + 0x2f27c67]   0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC6519: mov ecx, 0x12                          
+   0x183BC651E: mov r8, rax                            
+   0x183BC6521: call 0x180014140                       
+   0x183BC6526: mov r9, qword ptr [rip + 0x2f0c53b]    0x186AD2A68
+   0x183BC652D: lea rcx, [rsp + 0x20]                  
+   0x183BC6532: mov r8d, eax                           
+   0x183BC6535: mov rdx, rdi                           
+   0x183BC6538: call 0x181202600                       
+   0x183BC653D: cmp byte ptr [rsp + 0x20], 0           
+   0x183BC6542: je 0x183bc65e1                         
+   0x183BC6548: mov rcx, qword ptr [rsi + 0x18]        
+   0x183BC654C: test rcx, rcx                          
+   0x183BC654F: je 0x183bc65e5                         
+   0x183BC6555: mov rdx, qword ptr [rcx]               
+   0x183BC6558: mov rax, qword ptr [rdx + 0x198]       
+   0x183BC655F: mov rdx, qword ptr [rdx + 0x1a0]       
+   0x183BC6566: call rax                               
+   0x183BC6568: test al, al                            
+   0x183BC656A: jne 0x183bc65ca                        
+   0x183BC656C: mov rdi, qword ptr [rsp + 0x30]        
+   0x183BC6571: test rdi, rdi                          
+   0x183BC6574: je 0x183bc65e5                         
+   0x183BC6576: mov ebx, dword ptr [rsp + 0x28]        
+   0x183BC657A: xor r8d, r8d                           
+   0x183BC657D: mov rcx, rdi                           
+   0x183BC6580: lea edx, [rbx + 8]                     
+   0x183BC6583: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183BC6588: mov ebp, eax                           
+   0x183BC658A: lea edx, [rbx + 0xc]                   
+   0x183BC658D: xor r8d, r8d                           
+   0x183BC6590: mov rcx, rdi                           
+   0x183BC6593: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183BC6598: mov rcx, qword ptr [rsi + 0x18]        
+   0x183BC659C: test rcx, rcx                          
+   0x183BC659F: je 0x183bc65e5                         
+   0x183BC65A1: mov r8, qword ptr [rcx]                
+   0x183BC65A4: movd xmm1, ebp                         
+   0x183BC65A8: movd xmm0, eax                         
+   0x183BC65AC: cvtdq2ps xmm1, xmm1                    
+   0x183BC65AF: mov rdx, qword ptr [r8 + 0x188]        
+   0x183BC65B6: mov r8, qword ptr [r8 + 0x190]         
+   0x183BC65BD: cvtdq2ps xmm0, xmm0                    
+   0x183BC65C0: divss xmm1, xmm0                       
+   0x183BC65C4: call rdx                               
+   0x183BC65C6: test al, al                            
+   0x183BC65C8: je 0x183bc65e1                         
+   0x183BC65CA: mov al, 1                              
+   0x183BC65CC: mov rdi, qword ptr [rsp + 0x58]        
+   0x183BC65D1: mov rbp, qword ptr [rsp + 0x50]        
+   0x183BC65D6: mov rbx, qword ptr [rsp + 0x60]        
+   0x183BC65DB: add rsp, 0x40                          
+   0x183BC65DF: pop rsi                                
+   0x183BC65E0: ret                                    
+   0x183BC65E1: xor al, al                             
+   0x183BC65E3: jmp 0x183bc65cc                        
+   0x183BC65E5: call 0x1805e46f0                       
+   0x183BC65EA: int3                                   
+   0x183BC65EB: int3                                   
+   0x183BC65EC: int3                                   
+   0x183BC65ED: int3                                   
+   0x183BC65EE: int3                                   
+   0x183BC65EF: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC3150, taille max 0xA0)
+   0x183BC3150: mov qword ptr [rsp + 8], rbx           
+   0x183BC3155: push rdi                               
+   0x183BC3156: sub rsp, 0x20                          
+   0x183BC315A: cmp byte ptr [rip + 0x3295c60], 0      0x186E58DC1
+   0x183BC3161: mov rbx, rdx                           
+   0x183BC3164: mov rdi, rcx                           
+   0x183BC3167: jne 0x183bc3181                        
+   0x183BC3169: lea rcx, [rip + 0x2f3cae8]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC3170: call 0x18061cc00                       
+   0x183BC3175: lock or dword ptr [rsp], 0             
+   0x183BC317A: mov byte ptr [rip + 0x3295c40], 1      0x186E58DC1
+   0x183BC3181: test rbx, rbx                          
+   0x183BC3184: je 0x183bc31dd                         
+   0x183BC3186: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC318A: test r8, r8                            
+   0x183BC318D: je 0x183bc31dd                         
+   0x183BC318F: mov rdx, qword ptr [rip + 0x2f3cac2]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC3196: mov ecx, 0x17                          
+   0x183BC319B: call 0x180014140                       
+   0x183BC31A0: test rax, rax                          
+   0x183BC31A3: je 0x183bc31dd                         
+   0x183BC31A5: xor edx, edx                           
+   0x183BC31A7: mov rcx, rax                           
+   0x183BC31AA: call 0x183e65040                       0x183E65040  ;= Single get_ElapsedUnscaledSimTimeSeconds()
+   0x183BC31AF: call 0x180732280                       
+   0x183BC31B4: mov rcx, qword ptr [rdi + 0x18]        
+   0x183BC31B8: test rcx, rcx                          
+   0x183BC31BB: je 0x183bc31dd                         
+   0x183BC31BD: mov r8, qword ptr [rcx]                
+   0x183BC31C0: mov edx, eax                           
+   0x183BC31C2: mov r9, qword ptr [r8 + 0x188]         
+   0x183BC31C9: mov r8, qword ptr [r8 + 0x190]         
+   0x183BC31D0: mov rbx, qword ptr [rsp + 0x30]        
+   0x183BC31D5: add rsp, 0x20                          
+   0x183BC31D9: pop rdi                                
+   0x183BC31DA: jmp r9                                 
+   0x183BC31DD: call 0x1805e46f0                       
+   0x183BC31E2: int3                                   
+   0x183BC31E3: int3                                   
+   0x183BC31E4: int3                                   
+   0x183BC31E5: int3                                   
+   0x183BC31E6: int3                                   
+   0x183BC31E7: int3                                   
+   0x183BC31E8: int3                                   
+   0x183BC31E9: int3                                   
+   0x183BC31EA: int3                                   
+   0x183BC31EB: int3                                   
+   0x183BC31EC: int3                                   
+   0x183BC31ED: int3                                   
+   0x183BC31EE: int3                                   
+   0x183BC31EF: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC6E10, taille max 0xF0)
+   0x183BC6E10: mov qword ptr [rsp + 0x18], rbx        
+   0x183BC6E15: push rdi                               
+   0x183BC6E16: sub rsp, 0x30                          
+   0x183BC6E1A: cmp byte ptr [rip + 0x3291fbe], 0      0x186E58DDF
+   0x183BC6E21: mov rbx, rdx                           
+   0x183BC6E24: mov rdi, rcx                           
+   0x183BC6E27: jne 0x183bc6e52                        
+   0x183BC6E29: lea rcx, [rip + 0x2f27350]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC6E30: call 0x18061cc00                       
+   0x183BC6E35: lock or dword ptr [rsp], 0             
+   0x183BC6E3A: lea rcx, [rip + 0x2f38e17]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC6E41: call 0x18061cc00                       
+   0x183BC6E46: lock or dword ptr [rsp], 0             
+   0x183BC6E4B: mov byte ptr [rip + 0x3291f8d], 1      0x186E58DDF
+   0x183BC6E52: mov qword ptr [rsp + 0x40], rbp        
+   0x183BC6E57: mov qword ptr [rsp + 0x48], rsi        
+   0x183BC6E5C: test rbx, rbx                          
+   0x183BC6E5F: je 0x183bc6ef3                         
+   0x183BC6E65: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC6E69: test r8, r8                            
+   0x183BC6E6C: je 0x183bc6ef3                         
+   0x183BC6E72: mov rdx, qword ptr [rip + 0x2f38ddf]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC6E79: mov ecx, 0x17                          
+   0x183BC6E7E: call 0x180014140                       
+   0x183BC6E83: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC6E87: mov rbp, rax                           
+   0x183BC6E8A: test r8, r8                            
+   0x183BC6E8D: je 0x183bc6ef3                         
+   0x183BC6E8F: call 0x1804dfa60                       
+   0x183BC6E94: xor edx, edx                           
+   0x183BC6E96: mov rcx, rbx                           
+   0x183BC6E99: mov rsi, rax                           
+   0x183BC6E9C: call 0x183bd1880                       0x183BD1880  ;= IEventOwner get_EventOwner()
+   0x183BC6EA1: test rax, rax                          
+   0x183BC6EA4: je 0x183bc6ef3                         
+   0x183BC6EA6: mov rdx, qword ptr [rip + 0x2f272d3]   0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183BC6EAD: mov ecx, 0xa                           
+   0x183BC6EB2: mov r8, rax                            
+   0x183BC6EB5: call 0x180014140                       
+   0x183BC6EBA: mov rcx, qword ptr [rdi + 0x20]        
+   0x183BC6EBE: mov r8d, eax                           
+   0x183BC6EC1: mov r9, qword ptr [rdi + 0x18]         
+   0x183BC6EC5: mov rdx, rsi                           
+   0x183BC6EC8: mov qword ptr [rsp + 0x28], 0          
+   0x183BC6ED1: mov qword ptr [rsp + 0x20], rcx        
+   0x183BC6ED6: mov rcx, rbp                           
+   0x183BC6ED9: call 0x183bd0d30                       0x183BD0D30  ;= Boolean CheckCurrentSimFrameLabelRequirement(Simulation, PresentationComponentBuffers, UInt32, LabelFilter, PresentationLabelFilter)
+   0x183BC6EDE: mov rsi, qword ptr [rsp + 0x48]        
+   0x183BC6EE3: mov rbp, qword ptr [rsp + 0x40]        
+   0x183BC6EE8: mov rbx, qword ptr [rsp + 0x50]        
+   0x183BC6EED: add rsp, 0x30                          
+   0x183BC6EF1: pop rdi                                
+   0x183BC6EF2: ret                                    
+   0x183BC6EF3: call 0x1805e46f0                       
+   0x183BC6EF8: int3                                   
+   0x183BC6EF9: int3                                   
+   0x183BC6EFA: int3                                   
+   0x183BC6EFB: int3                                   
+   0x183BC6EFC: int3                                   
+   0x183BC6EFD: int3                                   
+   0x183BC6EFE: int3                                   
+   0x183BC6EFF: int3                                   
+==============================================================================================================
+### Boolean Evaluate(EventContext)   (0x183BC6C50, taille max 0x1C0)
+   0x183BC6C50: mov qword ptr [rsp + 0x18], rbx        
+   0x183BC6C55: push rsi                               
+   0x183BC6C56: sub rsp, 0x30                          
+   0x183BC6C5A: cmp byte ptr [rip + 0x329217d], 0      0x186E58DDE
+   0x183BC6C61: mov rbx, rdx                           
+   0x183BC6C64: mov rsi, rcx                           
+   0x183BC6C67: jne 0x183bc6cd6                        
+   0x183BC6C69: lea rcx, [rip + 0x2f50630]             0x186B172A0  ;= TypeInfo:Application
+   0x183BC6C70: call 0x18061cc00                       
+   0x183BC6C75: lock or dword ptr [rsp], 0             
+   0x183BC6C7A: lea rcx, [rip + 0x2f4fe47]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183BC6C81: call 0x18061cc00                       
+   0x183BC6C86: lock or dword ptr [rsp], 0             
+   0x183BC6C8B: lea rcx, [rip + 0x2f43e6e]             0x186B0AB00
+   0x183BC6C92: call 0x18061cc00                       
+   0x183BC6C97: lock or dword ptr [rsp], 0             
+   0x183BC6C9C: lea rcx, [rip + 0x2f38fb5]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC6CA3: call 0x18061cc00                       
+   0x183BC6CA8: lock or dword ptr [rsp], 0             
+   0x183BC6CAD: lea rcx, [rip + 0x2f43e44]             0x186B0AAF8  ;= TypeInfo:IUnitTargetInputData
+   0x183BC6CB4: call 0x18061cc00                       
+   0x183BC6CB9: lock or dword ptr [rsp], 0             
+   0x183BC6CBE: lea rcx, [rip + 0x2f43e43]             0x186B0AB08  ;= "no target input provided, talk with programmer to get those data provided to use this condition"
+   0x183BC6CC5: call 0x18061cc00                       
+   0x183BC6CCA: lock or dword ptr [rsp], 0             
+   0x183BC6CCF: mov byte ptr [rip + 0x3292108], 1      0x186E58DDE
+   0x183BC6CD6: mov qword ptr [rsp + 0x40], rbp        
+   0x183BC6CDB: mov qword ptr [rsp + 0x48], rdi        
+   0x183BC6CE0: test rbx, rbx                          
+   0x183BC6CE3: je 0x183bc6df3                         
+   0x183BC6CE9: mov rdx, qword ptr [rip + 0x2f43e10]   0x186B0AB00
+   0x183BC6CF0: mov rcx, rbx                           
+   0x183BC6CF3: call 0x18142a980                       
+   0x183BC6CF8: mov rdi, rax                           
+   0x183BC6CFB: test rax, rax                          
+   0x183BC6CFE: jne 0x183bc6d84                        
+   0x183BC6D04: mov rcx, qword ptr [rip + 0x2f50595]   0x186B172A0  ;= TypeInfo:Application
+   0x183BC6D0B: cmp dword ptr [rcx + 0xe0], eax        
+   0x183BC6D11: jne 0x183bc6d18                        
+   0x183BC6D13: call 0x1805ea590                       
+   0x183BC6D18: mov rax, qword ptr [rip + 0x329b1a9]   0x186E61EC8
+   0x183BC6D1F: test rax, rax                          
+   0x183BC6D22: jne 0x183bc6d40                        
+   0x183BC6D24: lea rcx, [rip + 0x1b1526d]             0x1856DBF98
+   0x183BC6D2B: call 0x180617190                       
+   0x183BC6D30: test rax, rax                          
+   0x183BC6D33: je 0x183bc6df9                         
+   0x183BC6D39: mov qword ptr [rip + 0x329b188], rax   0x186E61EC8
+   0x183BC6D40: call rax                               
+   0x183BC6D42: test al, al                            
+   0x183BC6D44: jne 0x183bc6d5d                        
+   0x183BC6D46: mov al, 1                              
+   0x183BC6D48: mov rdi, qword ptr [rsp + 0x48]        
+   0x183BC6D4D: mov rbp, qword ptr [rsp + 0x40]        
+   0x183BC6D52: mov rbx, qword ptr [rsp + 0x50]        
+   0x183BC6D57: add rsp, 0x30                          
+   0x183BC6D5B: pop rsi                                
+   0x183BC6D5C: ret                                    
+   0x183BC6D5D: mov rcx, qword ptr [rip + 0x2f4fd64]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183BC6D64: cmp dword ptr [rcx + 0xe0], 0          
+   0x183BC6D6B: jne 0x183bc6d72                        
+   0x183BC6D6D: call 0x1805ea590                       
+   0x183BC6D72: mov rcx, qword ptr [rip + 0x2f43d8f]   0x186B0AB08  ;= "no target input provided, talk with programmer to get those data provided to use this condition"
+   0x183BC6D79: xor edx, edx                           
+   0x183BC6D7B: call 0x18502f710                       0x18502F710  ;= Void LogError(Object)
+   0x183BC6D80: xor al, al                             
+   0x183BC6D82: jmp 0x183bc6d48                        
+   0x183BC6D84: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC6D88: test r8, r8                            
+   0x183BC6D8B: je 0x183bc6df3                         
+   0x183BC6D8D: mov rdx, qword ptr [rip + 0x2f38ec4]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183BC6D94: mov ecx, 0x17                          
+   0x183BC6D99: call 0x180014140                       
+   0x183BC6D9E: mov r8, qword ptr [rbx + 0x20]         
+   0x183BC6DA2: mov rbp, rax                           
+   0x183BC6DA5: test r8, r8                            
+   0x183BC6DA8: je 0x183bc6df3                         
+   0x183BC6DAA: call 0x1804dfa60                       
+   0x183BC6DAF: mov rdx, qword ptr [rip + 0x2f43d42]   0x186B0AAF8  ;= TypeInfo:IUnitTargetInputData
+   0x183BC6DB6: mov r8, rdi                            
+   0x183BC6DB9: mov rbx, rax                           
+   0x183BC6DBC: call 0x18001cb40                       
+   0x183BC6DC1: test rax, rax                          
+   0x183BC6DC4: je 0x183bc6df3                         
+   0x183BC6DC6: mov rcx, qword ptr [rsi + 0x20]        
+   0x183BC6DCA: mov rdx, rbx                           
+   0x183BC6DCD: mov r9, qword ptr [rsi + 0x18]         
+   0x183BC6DD1: mov r8d, dword ptr [rax + 0x14c]       
+   0x183BC6DD8: mov qword ptr [rsp + 0x28], 0          
+   0x183BC6DE1: mov qword ptr [rsp + 0x20], rcx        
+   0x183BC6DE6: mov rcx, rbp                           
+   0x183BC6DE9: call 0x183bd0d30                       0x183BD0D30  ;= Boolean CheckCurrentSimFrameLabelRequirement(Simulation, PresentationComponentBuffers, UInt32, LabelFilter, PresentationLabelFilter)
+   0x183BC6DEE: jmp 0x183bc6d48                        
+   0x183BC6DF3: call 0x1805e46f0                       
+   0x183BC6DF8: int3                                   
+   0x183BC6DF9: lea rcx, [rip + 0x1b15198]             0x1856DBF98
+   0x183BC6E00: call 0x180616df0                       
+   0x183BC6E05: mov rcx, rax                           
+   0x183BC6E08: xor edx, edx                           
+   0x183BC6E0A: call 0x180614fd0                       
+   0x183BC6E0F: int3                                   

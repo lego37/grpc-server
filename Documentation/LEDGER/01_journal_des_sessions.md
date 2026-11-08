@@ -960,6 +960,35 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   **odd_fences 0** (27 fichiers).
 - **Couverture globale** : 2 804 / 3 764 types (74 %) ; `Uncapped` 1 178/1 607 (73 %).
 
+---
+
+## 2026-11-08 — LOT-11 : conditions, exigences et labels (session 28)
+- **Livrable** : `Documentation/conditions/` — `README` + 13 fiches
+  transverses (`00`–`12`) + `services/` (**6 fiches**) + `fonctions/`
+  (**5 fiches**) = 27 fichiers. Couverture : **131 types, 0 absent**.
+- **Mécanismes prouvés** (désassemblage) :
+  - combineur AND/OR `EvaluateRequirement` (`0x183BD1650`) utilisé par
+    `GroupCondition.Evaluate` (`0x183BC31F0`) et `NotCondition.Evaluate`
+    (`0x183BC4140`) ;
+  - pipeline labels `CheckCurrentSimFrameLabelRequirement` (`0x183BD0D30`) →
+    `PassesSimFrameLabels` (`0x183BD12B0`) ;
+  - `PresentationLabelCache.SyncSimFedLabels` (`0x18377FCD0`) ;
+  - `EventRequirementElement.MeetRequirement` (`0x183E1CFB0`) ;
+    `EventRequirementConditional.ResolveEventRequirement` (`0x183BDA680`) ;
+  - exigences d'état `FromToStateRequirement` (`0x183BD9BA0`),
+    `ToStateRequirement` (`0x183BE4A60`), `StateLabelRequirement`
+    (`0x183BE3F20`) ;
+  - lien IA `AIManager.UpdateLabelBufferFromSim` (`0x183B972B0`) →
+    `Simulation.TryUpdateSimLabelsBuffer` (`0x183E626D0`) → `AIProgram`.
+- **Nouveaux outils** : `_cond_types.py`, `_cond_extract.py`, `_cond_table.py`,
+  `_cond_u8.py`, `_cond_services_check.py`.
+- **Vérifications** : audit **131, 0 absent** ; `_cond_services_check.py` →
+  0 manquant ; `_check_ui_links.py` → **broken 0** (4 051 liens) ;
+  `_check_fences.py` → **odd_fences 0** (587 fichiers).
+- **Tableau de bord rafraîchi** : 2 889 / 3 764 types (77 %) ; `Uncapped`
+  1 262/1 607 (79 %). Corrige aussi des lignes périmées (LOT-02/LOT-09/LOT-10
+  désormais à 100 %).
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

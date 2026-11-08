@@ -330,6 +330,23 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2q. Conditions, exigences et labels (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| S1 | Contrat (`IEvaluateContext`, `Condition`) | **COMPLETED** | [`../conditions/09_contrat_conditions.md`](../conditions/09_contrat_conditions.md) |
+| S2 | Combineur AND/OR prouvé | **COMPLETED** | `0x183BD1650` |
+| S3 | 55 conditions documentées | **COMPLETED** | [`../conditions/10_conditions_par_domaine.md`](../conditions/10_conditions_par_domaine.md) |
+| S4 | Labels + caches | **COMPLETED** | [`../conditions/11_labels_et_caches.md`](../conditions/11_labels_et_caches.md) |
+| S5 | Exigences d'événement | **COMPLETED** | [`../conditions/12_exigences_evenement.md`](../conditions/12_exigences_evenement.md) |
+| S6 | Lien IA natif | **COMPLETED** | `0x183B972B0` |
+| S7 | Points d'entrée et recettes | **COMPLETED** | [`../conditions/04`](../conditions/04_points_entree_et_extensions.md), [`../conditions/06`](../conditions/06_recettes.md) |
+| S8 | 6 fiches de service + 5 fonctions | **COMPLETED** | [`../conditions/services/README.md`](../conditions/services/README.md), [`../conditions/fonctions/README.md`](../conditions/fonctions/README.md) |
+| S9 | Couverture des 131 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 131, 0 absent |
+| S10 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `conditions/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

@@ -580,3 +580,29 @@ Index : [`ai_managed/README.md`](../ai_managed/README.md). Couvre **57 types**
 | 6 fiches de service | [`.../services/README.md`](../ai_managed/services/README.md) | complet |
 | 5 fonctions | [`.../fonctions/README.md`](../ai_managed/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _ai_types.txt` → 57, 0 absent | complet |
+
+---
+
+## 25. Conditions, exigences et labels (6 fiches de service + 5 fonctions)
+
+Index : [`conditions/README.md`](../conditions/README.md). Couvre **131 types**
+`Uncapped` + `Uncapped.Collections`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`conditions/00`](../conditions/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../conditions/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../conditions/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../conditions/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../conditions/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../conditions/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../conditions/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../conditions/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../conditions/08_verifications.md) | complet |
+| Contrat | [`.../09_contrat_conditions.md`](../conditions/09_contrat_conditions.md) | complet |
+| Conditions | [`.../10_conditions_par_domaine.md`](../conditions/10_conditions_par_domaine.md) | complet |
+| Labels et caches | [`.../11_labels_et_caches.md`](../conditions/11_labels_et_caches.md) | complet |
+| Exigences | [`.../12_exigences_evenement.md`](../conditions/12_exigences_evenement.md) | complet |
+| 6 fiches de service | [`.../services/README.md`](../conditions/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../conditions/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _cond_types.txt` → 131, 0 absent | complet |

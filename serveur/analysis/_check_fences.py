@@ -34,6 +34,7 @@ DEFAULT_ROOTS = [
     "entity_config",
     "fog_of_war",
     "ai_managed",
+    "conditions",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

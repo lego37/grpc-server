@@ -41,6 +41,7 @@ Repository for the gRPC Server project
 - [EntityConfig - données d'unité, valeurs, prédicats, tables, conversion protobuf](Documentation/entity_config/README.md)
 - [Fog of War et minimap - visibilité, overlay HDRP, blur, brouillard volumétrique](Documentation/fog_of_war/README.md)
 - [IA managée - profils, règles floues, organisers, lien natif et runtime](Documentation/ai_managed/README.md)
+- [Conditions, exigences et labels - 55 conditions, filtres, caches et lien IA](Documentation/conditions/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)

@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-10 (commit
-`9ac11fc`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-11 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 804 (**74 %**) |
-| Types jamais mentionnés | **960** |
+| Types mentionnés dans `Documentation/` | 2 889 (**77 %**) |
+| Types jamais mentionnés | **875** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,23 +73,23 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 178 | **73 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA) |
-| `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
+| `Uncapped` | 1 406 | 1 607 | 1 262 | **79 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions) |
+| `Uncapped.UI` | 485 | 508 | 315 | 62 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
-| `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
+| `Uncapped.Systems` | 50 | 99 | 99 | **100 %** | **complet** (LOT-01) |
 | `Uncapped.Signals` | 84 | 86 | 86 | **100 %** | **complet** (LOT-03) |
-| `Uncapped.Collections` | 34 | 56 | 23 | 41 % | **absent** |
-| `Uncapped.Collections.ComponentBuffers` | 19 | 21 | 8 | 38 % | **absent** |
-| `IE.RichFX` | 46 | 63 | 23 | 37 % | absent |
-| `Uncapped.FogOfWar` | 8 | 9 | 4 | 44 % | partiel |
-| `Uncapped.AI` | 22 | 22 | 20 | 91 % | partiel |
-| `Uncapped.Extensions` | 16 | 19 | 3 | 16 % | absent |
+| `Uncapped.Collections` | 34 | 56 | 56 | **100 %** | **complet** (LOT-02) |
+| `Uncapped.Collections.ComponentBuffers` | 19 | 21 | 21 | **100 %** | **complet** (LOT-02) |
+| `IE.RichFX` | 46 | 63 | 24 | 38 % | absent |
+| `Uncapped.FogOfWar` | 8 | 9 | 9 | **100 %** | **complet** (LOT-09) |
+| `Uncapped.AI` | 22 | 22 | 22 | **100 %** | **complet** (LOT-10) |
+| `Uncapped.Extensions` | 16 | 19 | 4 | 21 % | absent |
 | `(global)` (`Assembly-CSharp`) | 54 | 92 | 15 | 16 % | absent |
 | `GameManagerPb` | 11 | 21 | 10 | 48 % | partiel |
 | `MatchmakingPb` | 4 | 9 | 3 | 33 % | partiel |
-| `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` | 39 | 42 | 19 | 45 % | partiel |
+| `Uncapped.UI.Doozy.Runtime.Bindy.Transformers` | 39 | 42 | 20 | 48 % | partiel |
 | `Uncapped.Flatbuffers` | 89 | 89 | 89 | 100 % | **complet** |
-| `CommonPb` / `GamePb` / `FrontPb` | 504 | 527 | 486 | 92 % | quasi complet |
+| `CommonPb` / `GamePb` / `FrontPb` | 504 | 527 | 491 | 93 % | quasi complet |
 
 > `Uncapped.Flatbuffers` est déjà couvert par
 > [`../reseau_et_steam/rgame_generated/06_sim_et_flatbuffers.md`](../reseau_et_steam/rgame_generated/06_sim_et_flatbuffers.md) :
@@ -164,7 +164,7 @@ peut les compléter par des renvois.
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay — **terminé** : [`../fog_of_war/`](../fog_of_war/README.md) |
 | LOT-10 | IA managée (profils, règles) | 22 | M | profils, règles, lien natif — **terminé** : [`../ai_managed/`](../ai_managed/README.md) |
-| LOT-11 | Conditions, exigences, labels | 85 | L | tout le système de conditions |
+| LOT-11 | Conditions, exigences, labels | 131 | L | tout le système de conditions — **terminé** : [`../conditions/`](../conditions/README.md) |
 
 ### Phase 3 — P2, présentation et méta
 
@@ -762,47 +762,49 @@ sans cela, toute reconstruction affiche l'armée ennemie.
 
 ### LOT-11 — Conditions, exigences et labels (P1)
 
-**Volume** : ~85 types de `Uncapped` (57 conditions + 28 labels/états).
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../conditions/`](../conditions/README.md). Couverture : **131 types, 0
+> absent** (le périmètre réel dépasse l'estimation de ~85 : le lot couvre aussi
+> les exigences, les caches et les filtres de quête).
+
+**Volume réel** : 131 types (`Uncapped` + `Uncapped.Collections`).
 **Charge : L.**
 
-**Code** : `DiffableCs/RGame/Uncapped/*Condition*.cs`, `.../ICondition.cs`,
-`.../*Requirement*.cs`, `.../*Label*.cs`, `.../EventRequirement*.cs`.
+**Code** : `DiffableCs/RGame/Uncapped/*Condition*.cs`, `.../ICondition`1.cs`,
+`.../*Requirement*.cs`, `.../*Label*.cs`, `.../EventRequirement*.cs`,
+`.../GenericLabelFilter`1.cs`, `RGame.Collections/Uncapped/PresentationLabelCache.cs`.
 
-**État actuel** : les labels sont décrits fonctionnellement dans
-[`../vfx/03`](../vfx/03_evenements_et_eventowner.md) (pipeline d'événements) ;
-les conditions ne sont pas documentées.
+**Faits structurants** :
 
-**Ce qui manque** :
-
-- contrat : `ICondition`, `IEvaluateContext`, `IEvaluateContextConditional`,
-  `IEventRequirement`, `IEventRequirementMonitor`, `IStateRequirement`,
-  `ILabelRequirement`, `IStreakRequirement`, `ITargetRequirement`,
-  `IGenericLabelFilter`, `ITypeFilter` ;
-- conditions concrètes : `AnyTechUpCondition`, `ArmyAllianceCondition`,
-  `FundCondition`, `GameModeCondition`, `GameTimeCondition`, `GroupCondition`,
-  `HealthPresentationLabelCondition`, `ExitStateCondition`,
-  `CoreButtonPressCondition`, `TotalOfUnitTypeInPlay`,
-  `TotalUnitTypeProduced`, `UnitCountInRegionEqualsCondition`,
-  `ProvingGroundsProgressionCondition` ;
-- lien IA : `AIManager.UpdateLabelBufferFromSim` → `AIProgram.AIUpdateLabel`
-  (les labels de la simulation sont poussés au moteur natif) ;
-- labels : `PresentationLabel`, `CachedLabelSet`, `LabelSetAlgebra`,
-  `LabelSimLookup`, `PresentationLabelCache`, `SimPresentationLabelType`,
-  `EventCollectionLabelFilter` ;
-- exigences d'événement : `EventRequirementConditional`,
-  `EventRequirementDataElement`, `EntityStatePrereq`, `FromToStateRequirement`.
+- `Condition` (abstrait) porte `LogicOperator` (`+0x10`) et
+  `Evaluate(EventContext)` ; `FetchContextValue` remplit l'UI ;
+- `GroupCondition.Evaluate` (`0x183BC31F0`) et `NotCondition.Evaluate`
+  (`0x183BC4140`) délèguent au combineur AND/OR
+  `EvaluateRequirement` (`0x183BD1650`) ;
+- les conditions de labels passent par `CheckCurrentSimFrameLabelRequirement`
+  (`0x183BD0D30`) → `PassesSimFrameLabels` (`0x183BD12B0`) ;
+- `PresentationLabelCache.SyncSimFedLabels` (`0x18377FCD0`) mappe les sets
+  `SimPresentationLabelType` → `PresentationLabelType` ;
+- `EventRequirementElement.MeetRequirement` (`0x183E1CFB0`) = `Requirement` ET
+  `EvaluateRequirement(Conditions)` ;
+- `EventRequirementConditional.ResolveEventRequirement` (`0x183BDA680`) :
+  table (`+0x10`) ou `CustomRequirement` (`+0x18`) ;
+- `AIManager.UpdateLabelBufferFromSim` (`0x183B972B0`) →
+  `Simulation.TryUpdateSimLabelsBuffer` (`0x183E626D0`) → `AIProgram`.
 
 **Débloque** : tout l'`EventCollection`/`UnitStateEvent` (déjà documenté côté
-VFX) devient **utilisable** : sans les conditions, on ne sait pas *quand* un
-événement se déclenche. Débloque LOT-05 (objectifs), LOT-10 (IA), LOT-12 (UI).
+VFX) devient **utilisable**. Débloque LOT-05 (objectifs), LOT-10 (IA),
+LOT-12 (UI).
 
 **Dépend de** : LOT-02, LOT-08.
 
 **Livrables** : `Documentation/conditions/` — `README.md`,
-`01_contrat.md`, `02_conditions_jeu.md`, `03_conditions_economie.md`,
-`04_conditions_etat_et_combat.md`, `05_labels_et_cache.md`,
-`06_exigences_evenement.md`, `07_tableau_condition_vers_usage.md`,
-`08_recettes.md`.
+`00_sources_et_preuves.md`, `01_cartographie_stack.md`, `02_flux_execution.md`,
+`03_dependances.md`, `04_points_entree_et_extensions.md`, `05_contraintes.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
+`09_contrat_conditions.md`, `10_conditions_par_domaine.md`,
+`11_labels_et_caches.md`, `12_exigences_evenement.md`, `services/` (6 fiches),
+`fonctions/` (5 fiches).
 
 ---
 
@@ -1195,7 +1197,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `6f37cf8` (89 types) |
 | LOT-09 fog of war | terminé | 2026-11-08 | 2026-11-08 | `abc740c` (33 types) |
 | LOT-10 IA managée | terminé | 2026-11-08 | 2026-11-08 | `9ac11fc` (57 types) |
-| LOT-11 conditions | à faire | — | — | — |
+| LOT-11 conditions | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (131 types) |
 
 ### Phase 3 — P2
 

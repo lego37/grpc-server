@@ -329,3 +329,15 @@ Ces trois points sont listés dans
 | `AIProfile.ToProto`, `AIConfigDefinition.ToProto`, `AIManagementConfigDefinition.ToProto` | [`../ai_managed/fonctions/03_profils_to_proto.md`](../ai_managed/fonctions/03_profils_to_proto.md) |
 | `AIPlayerProcess.Init`, `UpdateAI`, `AIUpdateSimData` | [`../ai_managed/fonctions/04_aiplayer_process.md`](../ai_managed/fonctions/04_aiplayer_process.md) |
 | `AIProgram` (delegates), `SetFuzzyLogicDll` | [`../ai_managed/fonctions/05_ai_program.md`](../ai_managed/fonctions/05_ai_program.md) |
+
+---
+
+## 22. Conditions, exigences et labels
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `EvaluateRequirement` (combineur AND/OR) | [`../conditions/fonctions/01_combineur.md`](../conditions/fonctions/01_combineur.md) |
+| `CheckCurrentSimFrameLabelRequirement`, `PassesSimFrameLabels` | [`../conditions/fonctions/02_conditions_label.md`](../conditions/fonctions/02_conditions_label.md) |
+| `FromToStateRequirement`, `ToStateRequirement`, `StateLabelRequirement` | [`../conditions/fonctions/03_exigences_etat.md`](../conditions/fonctions/03_exigences_etat.md) |
+| `PresentationLabelCache.SyncSimFedLabels` | [`../conditions/fonctions/04_labels_cache.md`](../conditions/fonctions/04_labels_cache.md) |
+| `AIManager.UpdateLabelBufferFromSim` | [`../conditions/fonctions/05_lien_ia.md`](../conditions/fonctions/05_lien_ia.md) |
