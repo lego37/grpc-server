@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-15 (commit
-`329be8f`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-16 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 217 (**85 %**) |
-| Types jamais mentionnés | **547** |
+| Types mentionnés dans `Documentation/` | 3 220 (**86 %**) |
+| Types jamais mentionnés | **544** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -174,7 +174,7 @@ peut les compléter par des renvois.
 | LOT-13 | Map, caméra, entrées | 13 | M | caméra, minimap, contrôles — **terminé** : [`../world_input/`](../world_input/README.md) |
 | LOT-14 | Quêtes, alertes, social | 20 | M | daily/weekly, pings, party — **terminé** : [`../quests_social/`](../quests_social/README.md) |
 | LOT-15 | Protos secondaires | 248 | M | champs/oneofs/services complets — **terminé** : [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
-| LOT-16 | Replay / spectateur | ~5 | S | observation, replay UI |
+| LOT-16 | Replay / spectateur | 3 | S | observation, replay UI — **terminé** : [`../replay/`](../replay/README.md) |
 
 ### Phase 4 — P3, annexes et intégrations
 
@@ -976,18 +976,39 @@ Preuves brutes : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generat
 
 ### LOT-16 — Replay et spectateur (P2)
 
-**Volume** : ~5 types + fiches existantes. **Charge : S.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../replay/`](../replay/README.md). Couverture : **3 types, 0 absent**.
+> Le reste du replay (`Replay`, `ReplayFrameAllocator`, `GamePb.Replay`,
+> `UIInGameReplayController`, format `.rep`) était **déjà** couvert par
+> [`../RGame/09_replay.md`](../RGame/09_replay.md) et
+> [`../HDRP/10_replays.md`](../HDRP/10_replays.md) ; LOT-16 les relie et
+> documente les types manquants.
 
-**Ce qui manque** : `SpectatedPlayerOption`, `SpectatorPlaybackScalar`,
-`ReplayUI` (overlay in-game), `UIObserverContent`, et le lien avec
-[`../HDRP/10_replays.md`](../HDRP/10_replays.md).
+**Volume réel** : 3 types (`SpectatorPlaybackScalar`, `SpectatedPlayerOption`,
+`UIObserverContent`). **Charge : S.**
+
+**Faits structurants** :
+
+- `SpectatorPlaybackScalar.GetScaledValue` (`0x183DE1290`) : linéaire 1:1 en
+  slo-mo si `UseTruePlaybackScalingInSloMo` (`+0x14`), sinon échelle
+  logarithmique bornée par `LogScalar` (`[Range(0.05,1)]`) ;
+- `SpectatorPlaybackSettings` assemble 5 scalars (Sfx, Music, Animation, Vfx,
+  Distortion) entre `MinPlaybackSpeed`/`MaxPlaybackSpeed` ;
+- `SpectatedPlayerOption` = record (`Name`, `ArmyId`, `IEquatable`), classe
+  imbriquée de `UIInGameReplayController` ;
+- `UIObserverContent.UpdateSpectatorCount` (`0x183B76E60`) écrit `"{0}"`
+  (`0x186B51450`) via `TMP_Text.SetText` (`0x184D95270`) ;
+- `LockedSpectatorCamera` suit l'armée spectatée (`UpdatePresentationCamera`
+  `0x183DDA830`, `PeekFrame` `0x183DDB200`).
 
 **Débloque** : mode spectateur, replay UI.
 
 **Dépend de** : LOT-13.
 
-**Livrables** : `Documentation/replay/` — `README.md`, `01_spectateur.md`,
-`02_replay_ui.md`.
+**Livrables** : `Documentation/replay/` — `README.md`,
+`00_sources_et_preuves.md`, `01_spectateur.md`, `02_replay_ui.md`,
+`03_dependances_et_flux.md`, `04_recettes.md`, `05_pieges_et_limites.md`,
+`06_verifications.md`, `services/` (2 fiches), `fonctions/` (2 fiches).
 
 ---
 
@@ -1273,7 +1294,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
 | LOT-14 quêtes/alertes | terminé | 2026-11-08 | 2026-11-08 | `d5bd488` (20 types) |
 | LOT-15 protos | terminé | 2026-11-08 | 2026-11-08 | `329be8f` (248 types, 9 annexes) |
-| LOT-16 replay | à faire | — | — | — |
+| LOT-16 replay | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (3 types) |
 
 ### Phase 4 — P3
 

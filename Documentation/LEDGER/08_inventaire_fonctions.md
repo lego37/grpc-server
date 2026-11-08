@@ -381,6 +381,16 @@ Ces trois points sont listés dans
 | `rgame_generated_inventory.py` (rendu des annexes) | [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
 | messages / oneofs / services / infra par namespace | [`../reseau_et_steam/rgame_generated/annexes/index_services.md`](../reseau_et_steam/rgame_generated/annexes/index_services.md) |
 
+---
+
+## 27. Replay et spectateur
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `SpectatorPlaybackScalar.GetScaledValue` | [`../replay/fonctions/01_scaled_value.md`](../replay/fonctions/01_scaled_value.md) |
+| `UIObserverContent.UpdateSpectatorCount` | [`../replay/fonctions/02_spectator_count.md`](../replay/fonctions/02_spectator_count.md) |
+
+
 
 
 

@@ -38,6 +38,7 @@ DEFAULT_ROOTS = [
     "ui_vm",
     "world_input",
     "quests_social",
+    "replay",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

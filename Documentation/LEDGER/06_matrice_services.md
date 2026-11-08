@@ -696,6 +696,27 @@ Couvre **248 types** sur 9 namespaces secondaires.
 
 Détail des types : `annexes/<Namespace>.md` section « Inventaire des types ».
 
+---
+
+## 30. Replay et spectateur (2 fiches de service + 2 fonctions)
+
+Index : [`replay/README.md`](../replay/README.md). Couvre **3 types**
+`Uncapped`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`replay/00`](../replay/00_sources_et_preuves.md) | complet |
+| Spectateur | [`.../01_spectateur.md`](../replay/01_spectateur.md) | complet |
+| Replay UI | [`.../02_replay_ui.md`](../replay/02_replay_ui.md) | complet |
+| Dépendances et flux | [`.../03_dependances_et_flux.md`](../replay/03_dependances_et_flux.md) | complet |
+| Recettes | [`.../04_recettes.md`](../replay/04_recettes.md) | complet |
+| Pièges et limites | [`.../05_pieges_et_limites.md`](../replay/05_pieges_et_limites.md) | complet |
+| Vérifications | [`.../06_verifications.md`](../replay/06_verifications.md) | complet |
+| 2 fiches de service | [`.../services/README.md`](../replay/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../replay/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _replay_types.txt` -> 3, 0 absent | complet |
+
+
 
 
 

@@ -609,6 +609,23 @@ récompenses UI = LOT-12.
 ---
 
 
+## 5sexies. Replay et spectateur (LOT-16) — résolu
+
+**Statut** : **résolu** pour les 3 types replay/spectateur encore absents.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| scaling de lecture | **résolu** | `0x183DE1290` |
+| sélection du joueur spectaté | **résolu** | `SpectatedPlayerOption` (record) |
+| compteur de spectateurs | **résolu** | `0x183B76E60` |
+| caméra spectateur | **résolu** | `0x183DDA830` / `0x183DDB200` |
+| couverture des 3 types | **résolu** | `_audit_roadmap_types.py --types-file _replay_types.txt` -> 3, 0 absent |
+
+**Limites explicites** : format `.rep` = `HDRP/10` ; `Replay` managé = `RGame/09`.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

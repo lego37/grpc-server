@@ -414,6 +414,21 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | W6 | 9 namespaces à 100 % | **COMPLETED** | `_audit_roadmap_types.py <9 ns>` -> 248, 0 absent |
 | W7 | Aucune affirmation inférée | **COMPLETED** | noms proto dérivés marqués `†` ; valeurs par numéro |
 
+---
+
+## 2v. Replay et spectateur (LOT-16)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| X1 | Scaling de lecture | **COMPLETED** | `0x183DE1290` |
+| X2 | Sélection du joueur spectaté | **COMPLETED** | `SpectatedPlayerOption` |
+| X3 | Compteur de spectateurs | **COMPLETED** | `0x183B76E60` |
+| X4 | Caméra spectateur | **COMPLETED** | `0x183DDA830` / `0x183DDB200` |
+| X5 | 2 services + 2 fonctions | **COMPLETED** | [`../replay/services/README.md`](../replay/services/README.md), [`../replay/fonctions/README.md`](../replay/fonctions/README.md) |
+| X6 | Couverture des 3 types | **COMPLETED** | `_replay_types.txt` -> 3, 0 absent |
+| X7 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `replay/` |
+
+
 
 
 

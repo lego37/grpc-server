@@ -227,6 +227,8 @@ corréler les quatre au même horodatage.
 | `_quest_types.py` | fige la liste LOT-14 (20 types) |
 | `_quest_extract.py` / `_quest_services_check.py` | API + couverture services |
 | `rgame_generated_inventory.py` (étendu) | annexes protos : messages + oneofs + services + infra + usage client |
+| `_replay_types.py` | fige la liste LOT-16 (3 types) |
+| `_replay_services_check.py` | couverture services LOT-16 |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

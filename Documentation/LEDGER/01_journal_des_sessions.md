@@ -1106,6 +1106,27 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 217 / 3 764 types (**85 %**).
 
 
+---
+
+## 2026-11-08 — LOT-16 : replay et spectateur (session 33)
+- **Livrable** : `Documentation/replay/` — `README` + 7 fiches transverses
+  (`00`–`06`) + `services/` (**2 fiches**) + `fonctions/` (**2 fiches**) =
+  14 fichiers. Couverture : **3 types, 0 absent**.
+- **Mécanismes prouvés** (désassemblage) :
+  - `SpectatorPlaybackScalar.GetScaledValue` (`0x183DE1290`) : linéaire 1:1 en
+    slo-mo si `UseTruePlaybackScalingInSloMo`, sinon log borné par `LogScalar` ;
+  - `UIObserverContent.UpdateSpectatorCount` (`0x183B76E60`) : `"{0}"` +
+    `TMP_Text.SetText` ;
+  - `SpectatedPlayerOption` = record imbriqué de `UIInGameReplayController` ;
+  - `LockedSpectatorCamera` (`0x183DDA830` / `0x183DDB200`).
+- **Renvois** : format `.rep` = `HDRP/10` ; `Replay` managé = `RGame/09`.
+- **Nouveaux outils** : `_replay_types.py`, `_replay_services_check.py`.
+- **Vérifications** : audit **3, 0 absent** ; couverture services 0 manquant ;
+  `_check_ui_links.py` -> **broken 0** (4 458 liens) ; `_check_fences.py` ->
+  **odd_fences 0** (660 fichiers).
+- **Couverture globale** : 3 220 / 3 764 types (**86 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

@@ -44,6 +44,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | ViewModels et écrans | 202 types : ViewModels de second plan, models, réglages, binding, composants, accessors | `ui_vm/` | [`ui_vm/README.md`](ui_vm/README.md) |
 | Carte, caméra et entrées | 13 types : marqueurs, owner d'événements carte, shake, entrées/signaux, colliders | `world_input/` | [`world_input/README.md`](world_input/README.md) |
 | Quêtes, alertes et social | 20 types : quêtes, alertes/pings, données joueur, armées, party | `quests_social/` | [`quests_social/README.md`](quests_social/README.md) |
+| Replay et spectateur | 3 types : scaling de lecture, sélection du joueur spectaté, compteur de spectateurs | `replay/` | [`replay/README.md`](replay/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -186,7 +187,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | ViewModels et écrans | [`ui_vm/README.md`](ui_vm/README.md) | complet | 13 fiches transverses + 6 fiches de service (202 types) + 5 fonctions : VMs, models/réglages, binding, composants, accessors |
 | Carte, caméra et entrées | [`world_input/README.md`](world_input/README.md) | complet | 8 fiches transverses + 3 fiches de service (13 types) + 2 fonctions : marqueurs, caméra, entrées |
 | Quêtes, alertes et social | [`quests_social/README.md`](quests_social/README.md) | complet | 8 fiches transverses + 3 fiches de service (20 types) + 2 fonctions : quêtes, alertes/pings, joueur/social |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM, LOT-13 carte/entrées, LOT-14 quêtes/social et LOT-15 protos secondaires terminés) |
+| Replay et spectateur | [`replay/README.md`](replay/README.md) | complet | 7 fiches transverses + 2 fiches de service (3 types) + 2 fonctions : scaling, spectateurs |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM, LOT-13 carte/entrées, LOT-14 quêtes/social, LOT-15 protos secondaires et LOT-16 replay terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
