@@ -42,6 +42,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | IA managée | 57 types : profils, règles floues, organisers, flatbuffer, lien natif `AIProgram`, runtime | `ai_managed/` | [`ai_managed/README.md`](ai_managed/README.md) |
 | Conditions et labels | 135 types : 55 conditions, exigences d'événement, labels, filtres, caches, lien IA | `conditions/` | [`conditions/README.md`](conditions/README.md) |
 | ViewModels et écrans | 192 types : ViewModels de second plan, models, réglages, binding, composants, accessors | `ui_vm/` | [`ui_vm/README.md`](ui_vm/README.md) |
+| Carte, caméra et entrées | 13 types : marqueurs, owner d'événements carte, shake, entrées/signaux, colliders | `world_input/` | [`world_input/README.md`](world_input/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
 **Identité du build de référence** (voir [`LEDGER/03_preuves_et_versions.md`](LEDGER/03_preuves_et_versions.md)) :
@@ -129,6 +130,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Ajouter une règle IA / un profil / un organiser | `AIFuzzyTuning`, `IRuleOrganizer`, `AIProfile`, `AIManager` | [`ai_managed/04`](ai_managed/04_points_entree_et_extensions.md), [`ai_managed/10`](ai_managed/10_regles_et_organizers.md), [`ai_managed/11`](ai_managed/11_lien_natif.md) |
 | Ajouter une condition / un filtre de label / une exigence | `Condition`, `LabelFilter`, `IEventRequirement`, `EvaluateRequirement` | [`conditions/04`](conditions/04_points_entree_et_extensions.md), [`conditions/09`](conditions/09_contrat_conditions.md), [`conditions/10`](conditions/10_conditions_par_domaine.md) |
 | Ajouter un ViewModel / un réglage / un convertisseur | `Initialize`/`Inject`/`RefreshViewModel`, `OptionSettingModel`, `ConverterRegistry` | [`ui_vm/04`](ui_vm/04_points_entree_et_extensions.md), [`ui_vm/09`](ui_vm/09_viewmodels.md), [`ui_vm/11`](ui_vm/11_binding_et_convertisseurs.md) |
+| Ajouter un marqueur / une entrée remappable | `MapMarkerDefExtension`, `SignalInputAction`, `BindButtonToInputAction`, `ColliderFilter` | [`world_input/01`](world_input/01_carte_et_marqueurs.md), [`world_input/03`](world_input/03_entrees_et_bindings.md) |
 | Ajouter une commande/debug | terminal, smoke tests | [`RGame/11_debug_outils_et_smoke_tests.md`](RGame/11_debug_outils_et_smoke_tests.md) |
 | Étendre/émuler Steam | `SteamInventory`, `steam_api64.dll`, `serveur/steam_emu/` | [`steam/12_points_entree_et_extensions.md`](steam/12_points_entree_et_extensions.md) |
 | Étendre le battle pass | `BattlePassRuntime`, `ProgressionRuntime`, `SeasonRuntime` | [`warpath/09_recettes.md`](warpath/09_recettes.md) |
@@ -181,7 +183,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | IA managée | [`ai_managed/README.md`](ai_managed/README.md) | complet | 13 fiches transverses + 6 fiches de service (57 types) + 5 fonctions : profils, règles, flatbuffer, lien natif, runtime |
 | Conditions et labels | [`conditions/README.md`](conditions/README.md) | complet | 13 fiches transverses + 6 fiches de service (135 types) + 5 fonctions : contrat, 55 conditions, labels, exigences, lien IA |
 | ViewModels et écrans | [`ui_vm/README.md`](ui_vm/README.md) | complet | 13 fiches transverses + 6 fiches de service (192 types) + 5 fonctions : VMs, models/réglages, binding, composants, accessors |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions et LOT-12 UI VM terminés) |
+| Carte, caméra et entrées | [`world_input/README.md`](world_input/README.md) | complet | 8 fiches transverses + 3 fiches de service (13 types) + 2 fonctions : marqueurs, caméra, entrées |
+| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM et LOT-13 carte/entrées terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |

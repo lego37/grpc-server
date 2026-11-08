@@ -364,6 +364,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | T11 | Couverture des 192 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent |
 | T12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `ui_vm/` |
 
+---
+
+## 2s. Carte, caméra et entrées (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| U1 | Cartographie (13 types) | **COMPLETED** | [`../world_input/01_carte_et_marqueurs.md`](../world_input/01_carte_et_marqueurs.md) |
+| U2 | Flux (carte → événements, entrée → signal) | **COMPLETED** | [`../world_input/04_dependances_et_flux.md`](../world_input/04_dependances_et_flux.md) |
+| U3 | Dépendances | **COMPLETED** | [`../world_input/04_dependances_et_flux.md`](../world_input/04_dependances_et_flux.md) |
+| U4 | Caméra | **COMPLETED** | [`../world_input/02_camera.md`](../world_input/02_camera.md) |
+| U5 | Entrées/bindings | **COMPLETED** | [`../world_input/03_entrees_et_bindings.md`](../world_input/03_entrees_et_bindings.md) |
+| U6 | Recettes | **COMPLETED** | [`../world_input/05_recettes.md`](../world_input/05_recettes.md) |
+| U7 | Pièges et limites | **COMPLETED** | [`../world_input/06_pieges_et_limites.md`](../world_input/06_pieges_et_limites.md) |
+| U8 | Vérifications | **COMPLETED** | [`../world_input/07_verifications.md`](../world_input/07_verifications.md) |
+| U9 | 3 services + 2 fonctions | **COMPLETED** | [`../world_input/services/README.md`](../world_input/services/README.md), [`../world_input/fonctions/README.md`](../world_input/fonctions/README.md) |
+| U10 | Couverture des 13 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _world_types.txt` → 13, 0 absent |
+| U11 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `world_input/` |
+
+
 
 ---
 

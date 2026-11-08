@@ -96,6 +96,9 @@ deux copies.
 | `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (192 types) + decoupage par type | `serveur/analysis/` (LOT-12) |
 | `_uivm_extract.py` / `_uivm_table.py` | API + table Markdown par type | `serveur/analysis/` (LOT-12) |
 | `_uivm_u8.py` / `_uivm_services_check.py` | conversions + couverture services | `serveur/analysis/` (LOT-12) |
+| `_world_types.py` | fige la liste LOT-13 (13 types) | `serveur/analysis/` (LOT-13) |
+| `_world_services_check.py` | couverture services LOT-13 | `serveur/analysis/` (LOT-13) |
+
 
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |

@@ -354,3 +354,13 @@ Ces trois points sont listés dans
 | `UIGameCompletedContent` | [`../ui_vm/fonctions/04_fin_de_partie.md`](../ui_vm/fonctions/04_fin_de_partie.md) |
 | Accessors et signaux d'UI | [`../ui_vm/fonctions/05_accessors_et_signaux.md`](../ui_vm/fonctions/05_accessors_et_signaux.md) |
 
+---
+
+## 24. Carte, caméra et entrées
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `MapMarkerDefExtension.FindMarker` | [`../world_input/fonctions/01_findmarker.md`](../world_input/fonctions/01_findmarker.md) |
+| `SignalInputAction.Subscribe`/`Unsubscribe` | [`../world_input/fonctions/02_input_signaux.md`](../world_input/fonctions/02_input_signaux.md) |
+
+

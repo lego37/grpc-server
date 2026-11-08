@@ -222,6 +222,8 @@ corréler les quatre au même horodatage.
 | `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (192 types) + découpage par type |
 | `_uivm_extract.py` / `_uivm_table.py` | API + table Markdown par type |
 | `_uivm_u8.py` / `_uivm_services_check.py` | conversions + couverture services |
+| `_world_types.py` | fige la liste LOT-13 (13 types) |
+| `_world_services_check.py` | couverture services LOT-13 |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

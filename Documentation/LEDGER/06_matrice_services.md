@@ -633,3 +633,25 @@ Index : [`ui_vm/README.md`](../ui_vm/README.md). Couvre **192 types**
 | 5 fonctions | [`.../fonctions/README.md`](../ui_vm/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent | complet |
 
+---
+
+## 27. Carte, caméra et entrées (3 fiches de service + 2 fonctions)
+
+Index : [`world_input/README.md`](../world_input/README.md). Couvre **13 types**
+`Uncapped`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`world_input/00`](../world_input/00_sources_et_preuves.md) | complet |
+| Carte et marqueurs | [`.../01_carte_et_marqueurs.md`](../world_input/01_carte_et_marqueurs.md) | complet |
+| Caméra | [`.../02_camera.md`](../world_input/02_camera.md) | complet |
+| Entrées et bindings | [`.../03_entrees_et_bindings.md`](../world_input/03_entrees_et_bindings.md) | complet |
+| Dépendances et flux | [`.../04_dependances_et_flux.md`](../world_input/04_dependances_et_flux.md) | complet |
+| Recettes | [`.../05_recettes.md`](../world_input/05_recettes.md) | complet |
+| Pièges et limites | [`.../06_pieges_et_limites.md`](../world_input/06_pieges_et_limites.md) | complet |
+| Vérifications | [`.../07_verifications.md`](../world_input/07_verifications.md) | complet |
+| 3 fiches de service | [`.../services/README.md`](../world_input/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../world_input/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _world_types.txt` → 13, 0 absent | complet |
+
+

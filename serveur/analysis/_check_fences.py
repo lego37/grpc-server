@@ -36,6 +36,7 @@ DEFAULT_ROOTS = [
     "ai_managed",
     "conditions",
     "ui_vm",
+    "world_input",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

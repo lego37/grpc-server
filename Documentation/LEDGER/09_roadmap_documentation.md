@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-12 (commit
-`d7d0dd0`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-13 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 092 (**82 %**) |
-| Types jamais mentionnés | **672** |
+| Types mentionnés dans `Documentation/` | 3 108 (**83 %**) |
+| Types jamais mentionnés | **656** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 271 | **79 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions) |
+| `Uncapped` | 1 406 | 1 607 | 1 286 | **80 %** | partiel (capacités + objectifs + animation + audio + données + visibilité + IA + conditions + carte/entrées) |
 | `Uncapped.UI` | 485 | 508 | 508 | **100 %** | **complet** (LOT-12) |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 99 | **100 %** | **complet** (LOT-01) |
@@ -171,7 +171,7 @@ peut les compléter par des renvois.
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
 | LOT-12 | ViewModels restants | 192 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
-| LOT-13 | Map, caméra, entrées | ~40 | M | caméra, minimap, contrôles |
+| LOT-13 | Map, caméra, entrées | 13 | M | caméra, minimap, contrôles — **terminé** : [`../world_input/`](../world_input/README.md) |
 | LOT-14 | Quêtes, alertes, social | ~25 | M | daily/weekly, pings, party |
 | LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
 | LOT-16 | Replay / spectateur | ~5 | S | observation, replay UI |
@@ -853,29 +853,43 @@ comportements de données ; verrouille définitivement la carte UI.
 `11_binding_et_convertisseurs.md`, `12_composants_ui_et_accessors.md`,
 `services/` (6 fiches), `fonctions/` (5 fiches).
 
+---
+
 ### LOT-13 — Map, caméra et entrées (P2)
 
-**Volume** : ~40 types (`Map/World` 16, `Camera` 10, `Input` 14).
-**Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../world_input/`](../world_input/README.md). Couverture : **13 types, 0
+> absent**. Les types principaux de la roadmap (`MapSystem`, `MapMarkerDef`,
+> `CameraController`, `CameraFrustumRenderer`, `CameraOnLocation`,
+> `PlayerInputHandler`, `MinimapInputHandler`, `CursorElement`,
+> `FilteredInputActionListener`, `TimeMarker`) étaient **déjà** couverts par
+> `systems/`/`ui_menus/` ; LOT-13 documente les 13 restants.
 
-**Ce qui manque** : `MapSystem`, `MapMarkerDef`, `MapTechBuilding*`,
-`TimeMarker`, `PresentationEventMarker`, `MapEventOwner` ;
-`Camera*` (`AutoPanState`, `DefaultPanState`, `MiddleMousePanState`,
-`CameraFrustumRenderer`, `CameraController`, `CameraOnLocation`,
-`CameraShakeEventData`) ;
-`BindButtonToInputAction`, `SignalInputAction`, `FilteredInputActionListener`,
-`InputActionBindingPair`, `PlayerInputHandler`, `MinimapInputHandler`,
-`CursorElement` ; filtres de collider `ColliderFilter`, `ColliderFilterComponent`
-(repérés par LOT-11).
+**Volume réel** : 13 types (`Uncapped`). **Charge : M.**
+
+**Faits structurants** :
+
+- `MapMarkerDefExtension.FindMarker` (`0x183B174D0`) résout un `Marker` via
+  `Predicate<Marker>` + `UnitHitTestUtility` ; message d'échec
+  `"map require MapMarkerList for MoveTo script node to function"` ;
+- `MapEventOwner` : `Init(uint armyId)` (`0x183DBAA80`),
+  `TriggerEvent(IUnitEventData)` (`0x183DBAF00`) ;
+- `CameraShakeEventData.Trigger` (`0x183BBC350`) ;
+- `SignalInputAction.Subscribe` (`0x183B7EF50`) /
+  `Unsubscribe` (`0x183B7F020`) ; `SignalInputSubscriber`
+  (`IPlayerInputSubscriber`) ;
+- `BindButtonToInputAction.PerformButtonDown/Up` (`0x183E9AC00` / `0x183E9AC30`) ;
+- `ColliderFilter.Flags` = `Click|Drag|MeleeVfx|RangedVfx` (`AllFlags = 15`).
 
 **Débloque** : contrôles, caméra, marqueurs de carte, entrées remappables.
 
 **Dépend de** : LOT-03.
 
-**Livrables** : `Documentation/world_input/` — `README.md`, `01_carte_et_marqueurs.md`,
-`02_camera.md`, `03_entrees_et_bindings.md`, `04_recettes.md`.
-
----
+**Livrables** : `Documentation/world_input/` — `README.md`,
+`00_sources_et_preuves.md`, `01_carte_et_marqueurs.md`, `02_camera.md`,
+`03_entrees_et_bindings.md`, `04_dependances_et_flux.md`, `05_recettes.md`,
+`06_pieges_et_limites.md`, `07_verifications.md`, `services/` (3 fiches),
+`fonctions/` (2 fiches).
 
 ### LOT-14 — Quêtes, alertes et social (P2)
 
@@ -1221,7 +1235,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
 | LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `d7d0dd0` (192 types) |
-| LOT-13 map/caméra/input | à faire | — | — | — |
+| LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (13 types) |
 | LOT-14 quêtes/alertes | à faire | — | — | — |
 | LOT-15 protos | à faire | — | — | — |
 | LOT-16 replay | à faire | — | — | — |

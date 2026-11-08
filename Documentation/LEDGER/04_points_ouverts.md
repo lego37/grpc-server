@@ -550,6 +550,26 @@ labels/caches et les filtres de quête.
 ---
 
 
+## 5terdecies. Carte, caméra et entrées (LOT-13) — résolu
+
+**Statut** : **résolu** pour les 13 types carte/caméra/entrées encore absents.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| résolution de marqueur | **résolu** | `0x183B174D0` |
+| owner d'événements carte | **résolu** | `0x183DBAA80` / `0x183DBAF00` |
+| shake caméra | **résolu** | `0x183BBC350` |
+| entrée → signal | **résolu** | `0x183B7EF50` / `0x183B7F020` |
+| bouton → input | **résolu** | `0x183E9AC00` / `0x183E9AC30` |
+| filtres de collider | **résolu** | `ColliderFilter.cs` |
+| couverture des 13 types | **résolu** | `_audit_roadmap_types.py --types-file _world_types.txt` → 13, 0 absent |
+
+**Limites explicites** : systèmes carte = `systems/` ; écrans/entrées principaux =
+`ui_menus/` ; pathfinding natif = `IA_Navigation_Collisions/`.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

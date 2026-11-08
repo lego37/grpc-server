@@ -1012,6 +1012,27 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 092 / 3 764 types (**82 %**).
 
 
+---
+
+## 2026-11-08 — LOT-13 : carte, caméra et entrées (session 30)
+- **Livrable** : `Documentation/world_input/` — `README` + 8 fiches
+  transverses (`00`–`07`) + `services/` (**3 fiches**) + `fonctions/`
+  (**2 fiches**) = 16 fichiers. Couverture : **13 types, 0 absent**.
+- **Mécanismes prouvés** (désassemblage) :
+  - `MapMarkerDefExtension.FindMarker` (`0x183B174D0`) : `Predicate<Marker>` +
+    `UnitHitTestUtility` ; message `"map require MapMarkerList..."` ;
+  - `MapEventOwner.Init`/`TriggerEvent` (`0x183DBAA80` / `0x183DBAF00`) ;
+  - `CameraShakeEventData.Trigger` (`0x183BBC350`) ;
+  - `SignalInputAction.Subscribe`/`Unsubscribe` (`0x183B7EF50` / `0x183B7F020`) ;
+  - `BindButtonToInputAction.PerformButtonDown/Up` (`0x183E9AC00` / `0x183E9AC30`) ;
+  - `ColliderFilter.Flags` (`Click|Drag|MeleeVfx|RangedVfx`, `AllFlags = 15`).
+- **Nouveaux outils** : `_world_types.py`, `_world_services_check.py`.
+- **Vérifications** : audit **13, 0 absent** ; couverture services 0 manquant ;
+  `_check_ui_links.py` → **broken 0** (4 290 liens) ; `_check_fences.py` →
+  **odd_fences 0** (630 fichiers).
+- **Couverture globale** : 3 108 / 3 764 types (**83 %**) ; `Uncapped` 1 286/1 607 (80 %).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
