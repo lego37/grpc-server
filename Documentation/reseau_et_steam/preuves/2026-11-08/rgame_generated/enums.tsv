@@ -1,0 +1,824 @@
+namespace	enum	proto_file	valeur	nombre
+BusinessIntelligencePb	BIClientDeckModifiedActionType	bi_client_telemetry_pb.proto	Equip	0
+BusinessIntelligencePb	BIClientDeckModifiedActionType	bi_client_telemetry_pb.proto	Swap	1
+BusinessIntelligencePb	BIClientDeckModifiedActionType	bi_client_telemetry_pb.proto	Remove	2
+BusinessIntelligencePb	BIClientDeckModifiedActionType	bi_client_telemetry_pb.proto	LoadRecommended	3
+BusinessIntelligencePb	BIClientDeckModifiedActionType	bi_client_telemetry_pb.proto	LoadSaved	4
+BusinessIntelligencePb	BIClientErrorType	bi_client_telemetry_pb.proto	CloudStorageUninitialized	0
+BusinessIntelligencePb	BIClientErrorType	bi_client_telemetry_pb.proto	CloudStorageMaxFiles	1
+BusinessIntelligencePb	BIClientErrorType	bi_client_telemetry_pb.proto	CloudStorageInsufficientStorage	2
+BusinessIntelligencePb	BIClientOptionType	bi_client_telemetry_pb.proto	FocusFire	0
+BusinessIntelligencePb	BIClientOptionType	bi_client_telemetry_pb.proto	InvertMousePan	1
+BusinessIntelligencePb	BIClientShopErrorType	bi_client_telemetry_pb.proto	CraftFailed	0
+BusinessIntelligencePb	BIMessageType	bi_client_telemetry_pb.proto	Server	0
+BusinessIntelligencePb	BIMessageType	bi_client_telemetry_pb.proto	Client	1
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	EnableFocusFire	0
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	DisableFocusFire	1
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial1Start	2
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial1Complete	3
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial2Start	4
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial2Complete	5
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial1ReplayStart	6
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial1ReplayComplete	7
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial2ReplayStart	8
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Tutorial2ReplayComplete	9
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	PgGameWon	10
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	PgGameLost	11
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	PgComplete	12
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	PostPgGameWon	13
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	PostPgGameLost	14
+BusinessIntelligencePb	FTUEEventType	bi_client_telemetry_pb.proto	Graduation	15
+BusinessIntelligencePb	WalletEventReason	bi_client_telemetry_pb.proto	GamesPlayedReward	0
+BusinessIntelligencePb	WalletEventReason	bi_client_telemetry_pb.proto	UnitUnlock	1
+BusinessIntelligencePb	WalletEventReason	bi_client_telemetry_pb.proto	CosmeticUnlock	2
+BusinessIntelligencePb	WalletEventReason	bi_client_telemetry_pb.proto	QuestReward	3
+BusinessIntelligencePb	WalletEventReason	bi_client_telemetry_pb.proto	ProgressionReward	4
+CommonPb	ABTestingGroup	common_pb.proto	_0	0
+CommonPb	ABTestingGroup	common_pb.proto	_1	1
+CommonPb	ABTestingGroup	common_pb.proto	_2	2
+CommonPb	AIReason	common_server_pb.proto	None	0
+CommonPb	AIReason	common_server_pb.proto	InPg	1
+CommonPb	AIReason	common_server_pb.proto	FirstPostPgGame	2
+CommonPb	AIReason	common_server_pb.proto	LosingStreak	3
+CommonPb	AIReason	common_server_pb.proto	FtueWinRateBoost	4
+CommonPb	AIReason	common_server_pb.proto	LadderWinRateBoost	5
+CommonPb	AIReason	common_server_pb.proto	LongQueueTime	6
+CommonPb	AIS_FactType	common_data_pb.proto	None	0
+CommonPb	AIS_FactType	common_data_pb.proto	Alert	1
+CommonPb	AIS_FactType	common_data_pb.proto	ForceLogout	2
+CommonPb	AIS_FactType	common_data_pb.proto	JudgeTimingOutOfTime	3
+CommonPb	AIS_FactType	common_data_pb.proto	JudgePayLimitReached	7
+CommonPb	AIS_FactType	common_data_pb.proto	JudgeTimingStart	11
+CommonPb	AIS_FactType	common_data_pb.proto	JudgeTimingHeartbeat	12
+CommonPb	AIS_FactType	common_data_pb.proto	JudgeTimingEnd	13
+CommonPb	AIS_ReportDataStatusType	common_data_pb.proto	Disabled	0
+CommonPb	AIS_ReportDataStatusType	common_data_pb.proto	DataCalculating	1
+CommonPb	AIS_ReportDataStatusType	common_data_pb.proto	DataCompleted	2
+CommonPb	AIS_TrackingReportPeriodType	common_data_pb.proto	Default	0
+CommonPb	AIS_TrackingReportPeriodType	common_data_pb.proto	LastMonth	1
+CommonPb	BuildRelease	common_pb.proto	Internal	0
+CommonPb	BuildRelease	common_pb.proto	Cbt3	3
+CommonPb	BuildRelease	common_pb.proto	Nextfest	4
+CommonPb	BuildRelease	common_pb.proto	Ob	5
+CommonPb	BuildRelease	common_pb.proto	PostOb	6
+CommonPb	CriterionOperator	common_reward_pb.proto	EqualToOrGreaterThan	0
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalRankedGamesWon	0
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalRankedGamesPlayed	1
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalXpEarned	2
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimPrimaryResourceGathered	3
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimSecondaryResourceGathered	4
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimFoundry	5
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimAdvancedFoundry	6
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimStarforge	7
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimAdvancedStarforge	8
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalUnitKills	9
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalExpansionKills	10
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalWorkerKills	11
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalUnitLosses	12
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalExpansionLosses	13
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalWorkerLosses	14
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalUnitsBuilt	15
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalExpansionsBuilt	16
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatSimTotalTechUps	17
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalPgGamesWonFtueOnly	18
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalPgGamesPlayedFtueOnly	19
+CommonPb	CriterionStatType	common_reward_pb.proto	CriterionStatTotalGamesPlayedFtueOnly	20
+CommonPb	Emotion	common_pb.proto	Default	0
+CommonPb	Emotion	common_pb.proto	Happy	1
+CommonPb	Emotion	common_pb.proto	Mad	2
+CommonPb	Emotion	common_pb.proto	Special	3
+CommonPb	Error	common_errors_pb.proto	Ok	0
+CommonPb	Error	common_errors_pb.proto	Timeout	1
+CommonPb	Error	common_errors_pb.proto	GeneralFailure	2
+CommonPb	Error	common_errors_pb.proto	Backoff	3
+CommonPb	Error	common_errors_pb.proto	UnderMaintenance	4
+CommonPb	Error	common_errors_pb.proto	ServiceDraining	5
+CommonPb	Error	common_errors_pb.proto	DataLocked	6
+CommonPb	Error	common_errors_pb.proto	ConnectionIdle	7
+CommonPb	Error	common_errors_pb.proto	DuplicateLogin	8
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	ProvingGroundsComplete	0
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	Tutorial01Complete	1
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	Tutorial02Complete	2
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	OnboardingExperienceComplete	3
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	VipAccount	4
+CommonPb	FeatureUnlockBit	common_reward_pb.proto	RbpAccount	5
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatTotalArmyActions	0
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatMaxArmySupply	1
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatPrimaryResourceSpent	2
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatSecondaryResourceSpent	3
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatFinalArmySupply	4
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatUnitsBuiltSubindex	5
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatUnitsKilledSubindex	6
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatUnitsLostSubindex	7
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatEffectiveArmyActions	8
+CommonPb	GameAnalyticsStatType	common_reward_pb.proto	GameAnalyticsStatAbilityUseSubindex	9
+CommonPb	GameMode	common_pb.proto	ModeNone	0
+CommonPb	GameMode	common_pb.proto	Mode1V1	1
+CommonPb	GameMode	common_pb.proto	Mode2V2	2
+CommonPb	GameMode	common_pb.proto	ModeFtue	3
+CommonPb	GameMode	common_pb.proto	Mode1Vai	4
+CommonPb	GameMode	common_pb.proto	Mode2Vai	5
+CommonPb	GameMode	common_pb.proto	ModeTempFtueTutorial2	100
+CommonPb	IntelligenceBarAction	common_data_pb.proto	Hide	0
+CommonPb	IntelligenceBarAction	common_data_pb.proto	Show	1
+CommonPb	LobbyRole	common_party_pb.proto	None	0
+CommonPb	LobbyRole	common_party_pb.proto	Player	1
+CommonPb	LobbyRole	common_party_pb.proto	Spectator	2
+CommonPb	LobbyStatus	common_party_pb.proto	None	0
+CommonPb	LobbyStatus	common_party_pb.proto	Open	1
+CommonPb	LobbyStatus	common_party_pb.proto	Full	2
+CommonPb	LobbyStatus	common_party_pb.proto	Closed	3
+CommonPb	LobbyStatus	common_party_pb.proto	GameReadyToStart	4
+CommonPb	LobbyStatus	common_party_pb.proto	GameStarting	5
+CommonPb	MatchmakingLeague	common_pb.proto	None	0
+CommonPb	MatchmakingLeague	common_pb.proto	Iron	1
+CommonPb	MatchmakingLeague	common_pb.proto	Bronze	2
+CommonPb	MatchmakingLeague	common_pb.proto	Silver	3
+CommonPb	MatchmakingLeague	common_pb.proto	Gold	4
+CommonPb	MatchmakingLeague	common_pb.proto	Platinum	5
+CommonPb	MatchmakingLeague	common_pb.proto	Emerald	6
+CommonPb	MatchmakingLeague	common_pb.proto	Diamond	7
+CommonPb	MatchmakingLeague	common_pb.proto	Legend	8
+CommonPb	PartyType	common_party_pb.proto	None	0
+CommonPb	PartyType	common_party_pb.proto	Group	1
+CommonPb	PartyType	common_party_pb.proto	Challenge1V1	2
+CommonPb	PartyType	common_party_pb.proto	CustomLobby	3
+CommonPb	PartyType	common_party_pb.proto	Debug2Vai	4
+CommonPb	PermissionType	common_party_pb.proto	ChangeMode	0
+CommonPb	PermissionType	common_party_pb.proto	UpdateMember	1
+CommonPb	PermissionType	common_party_pb.proto	PromoteHost	2
+CommonPb	PermissionType	common_party_pb.proto	KickMember	3
+CommonPb	PermissionType	common_party_pb.proto	Leave	4
+CommonPb	PermissionType	common_party_pb.proto	StartGame	5
+CommonPb	PermissionType	common_party_pb.proto	InvitePlayer	6
+CommonPb	PlayerNameCategory	common_pb.proto	English	0
+CommonPb	PlayerNameCategory	common_pb.proto	Chinese	1
+CommonPb	PlayerNameCategory	common_pb.proto	Korean	2
+CommonPb	PlayerNameCategory	common_pb.proto	German	3
+CommonPb	PlayerNameCategory	common_pb.proto	Japanese	4
+CommonPb	PlayerNameCategory	common_pb.proto	Russian	5
+CommonPb	PlayerNameCategory	common_pb.proto	Spanish	6
+CommonPb	PlayerNameCategory	common_pb.proto	French	7
+CommonPb	PlayerNameCategory	common_pb.proto	Thai	8
+CommonPb	PlayerPartyStatus	common_pb.proto	None	0
+CommonPb	PlayerPartyStatus	common_pb.proto	InParty	1
+CommonPb	PlayerPartyStatus	common_pb.proto	FeatureLocked	2
+CommonPb	PlayerPartyStatus	common_pb.proto	Invitable	3
+CommonPb	PracticeVsAIInitiation	common_pb.proto	None	0
+CommonPb	PracticeVsAIInitiation	common_pb.proto	InitiatedFromMainScreenUi	1
+CommonPb	PracticeVsAIInitiation	common_pb.proto	InitiatedFromDeckEditScreenUi	2
+CommonPb	ProgressionOperator	common_reward_pb.proto	And	0
+CommonPb	ProgressionOperator	common_reward_pb.proto	Or	1
+CommonPb	ProgressionSourceType	common_reward_pb.proto	Global	0
+CommonPb	ProgressionSourceType	common_reward_pb.proto	Season	1
+CommonPb	ProgressionSourceType	common_reward_pb.proto	Local	2
+CommonPb	QuestType	common_reward_pb.proto	Daily	0
+CommonPb	QuestType	common_reward_pb.proto	Weekly	1
+CommonPb	Region	common_pb.proto	Us	0
+CommonPb	Region	common_pb.proto	Eu	1
+CommonPb	Region	common_pb.proto	Asia	2
+CommonPb	RewardSourceType	common_server_pb.proto	None	0
+CommonPb	RewardSourceType	common_server_pb.proto	ProvingGrounds	1
+CommonPb	RewardSourceType	common_server_pb.proto	DailyLoginReward	2
+CommonPb	RewardSourceType	common_server_pb.proto	BattlePassFree	3
+CommonPb	RewardSourceType	common_server_pb.proto	BattlePassPaid	4
+CommonPb	RewardSourceType	common_server_pb.proto	DailyQuest	5
+CommonPb	RewardSourceType	common_server_pb.proto	WeeklyQuest	6
+CommonPb	RewardSourceType	common_server_pb.proto	TwitchDrop	7
+CommonPb	RewardSourceType	common_server_pb.proto	GamePlayed	8
+CommonPb	RewardState	common_reward_pb.proto	None	0
+CommonPb	RewardState	common_reward_pb.proto	Pending	1
+CommonPb	RewardState	common_reward_pb.proto	Granted	2
+CommonPb	RewardType	common_reward_pb.proto	Entitlement	0
+CommonPb	RewardType	common_reward_pb.proto	FeatureUnlock	1
+CommonPb	RewardType	common_reward_pb.proto	Stat	2
+CommonPb	ServiceDeployType	common_server_pb.proto	None	0
+CommonPb	ServiceDeployType	common_server_pb.proto	Local	1
+CommonPb	ServiceDeployType	common_server_pb.proto	Minikube	2
+CommonPb	ServiceDeployType	common_server_pb.proto	Spinnaker	3
+CommonPb	ServiceDeployType	common_server_pb.proto	ArgoCd	4
+CommonPb	SocialLinkTypeFlag	common_pb.proto	SocialLinkTypeNone	0
+CommonPb	SocialLinkTypeFlag	common_pb.proto	SocialLinkTypeTwitch	1
+CommonPb	SteamDigitalCurrencyType	common_reward_pb.proto	Invalid	0
+CommonPb	SteamDigitalCurrencyType	common_reward_pb.proto	UncappedHardCurrency	2
+CommonPb	SteamDigitalCurrencyType	common_reward_pb.proto	UncappedSoftCurrency	3
+CommonPb	SurveyNumber	common_pb.proto	SurveyNone	0
+CommonPb	SurveyNumber	common_pb.proto	Survey1A	1
+CommonPb	SurveyNumber	common_pb.proto	Survey1B	2
+CommonPb	SurveyNumber	common_pb.proto	Survey2	3
+CommonPb	SurveyNumber	common_pb.proto	Survey3	4
+CommonPb	TechBuilding	common_data_pb.proto	None	0
+CommonPb	TechBuilding	common_data_pb.proto	Foundry	1
+CommonPb	TechBuilding	common_data_pb.proto	Starforge	2
+CommonPb	TechTier	common_data_pb.proto	None	0
+CommonPb	TechTier	common_data_pb.proto	Basic	1
+CommonPb	TechTier	common_data_pb.proto	Advanced	2
+DataPb	LoginError	data_server_pb.proto	ErrorOk	0
+DataPb	LoginError	data_server_pb.proto	ErrorGeneral	1
+DataPb	LoginError	data_server_pb.proto	ErrorBackoff	2
+DataPb	LoginError	data_server_pb.proto	ErrorNotFound	3
+DataPb	LoginError	data_server_pb.proto	ErrorCreationFailure	4
+FrontPb	DebugModifyStatType	front_debug_pb.proto	Set	0
+FrontPb	DebugModifyStatType	front_debug_pb.proto	Add	1
+FrontPb	LobbyCloseType	front_party_pb.proto	None	0
+FrontPb	LobbyCloseType	front_party_pb.proto	Disbanded	1
+FrontPb	LobbyCloseType	front_party_pb.proto	Kicked	2
+FrontPb	LobbyCloseType	front_party_pb.proto	GameStart	3
+FrontPb	PartyInviteState	front_party_pb.proto	Accepted	0
+FrontPb	PartyInviteState	front_party_pb.proto	Declined	1
+FrontPb	PartyInviteState	front_party_pb.proto	Canceled	2
+GamePb	AIPlayerAssignmentState	game_types_pb.proto	Unassigned	0
+GamePb	AIPlayerAssignmentState	game_types_pb.proto	Assigned	1
+GamePb	AIPlayerAssignmentState	game_types_pb.proto	Connected	2
+GamePb	ArmyFilterType	game_types_pb.proto	Any	0
+GamePb	ArmyFilterType	game_types_pb.proto	SelfOnly	1
+GamePb	ArmyFilterType	game_types_pb.proto	AllyOnly	2
+GamePb	ArmyFilterType	game_types_pb.proto	SelfAndAlly	3
+GamePb	ArmyFilterType	game_types_pb.proto	Enemy	4
+GamePb	AttributeModifierType	game_types_pb.proto	AttrModAdditive	0
+GamePb	AttributeModifierType	game_types_pb.proto	AttrModMultiplicative	1
+GamePb	AttributeType	game_types_pb.proto	AttrSpeed	0
+GamePb	AttributeType	game_types_pb.proto	AttrDamage	1
+GamePb	AttributeType	game_types_pb.proto	AttrCycleLength	2
+GamePb	AttributeType	game_types_pb.proto	AttrRegen	3
+GamePb	AttributeType	game_types_pb.proto	AttrHealth	4
+GamePb	AttributeType	game_types_pb.proto	AttrSplashDamageMultiplier	5
+GamePb	AttributeType	game_types_pb.proto	AttrRegenPercent	6
+GamePb	AttributeType	game_types_pb.proto	AttrSplashDamageRadius	7
+GamePb	AttributeType	game_types_pb.proto	AttrCount	8
+GamePb	AttributeType	game_types_pb.proto	Attr2V2Damage	100
+GamePb	AttributeType	game_types_pb.proto	Attr2V2Health	101
+GamePb	AttributeType	game_types_pb.proto	Attr2V2CycleLength	102
+GamePb	AttributeType	game_types_pb.proto	Attr2V2SplashDamageRadius	103
+GamePb	AttributeType	game_types_pb.proto	Attr2V2Count	104
+GamePb	AttributeType	game_types_pb.proto	AttrFtueHealth	200
+GamePb	EntityCast	game_config_pb.proto	Instant	0
+GamePb	EntityCast	game_config_pb.proto	Placeable	1
+GamePb	EntityCast	game_config_pb.proto	Passive	2
+GamePb	EntityFlag	game_types_pb.proto	DoesNotAttack	0
+GamePb	EntityFlag	game_types_pb.proto	NotTargetable	1
+GamePb	EntityFlag	game_types_pb.proto	ClusterCandidate	2
+GamePb	EntityState	game_types_pb.proto	Idle	0
+GamePb	EntityState	game_types_pb.proto	Move	1
+GamePb	EntityState	game_types_pb.proto	Warmup	2
+GamePb	EntityState	game_types_pb.proto	Attack	3
+GamePb	EntityState	game_types_pb.proto	Cooldown	4
+GamePb	EntityState	game_types_pb.proto	Deprecated5	5
+GamePb	EntityState	game_types_pb.proto	Dead	6
+GamePb	EntityState	game_types_pb.proto	Birth	7
+GamePb	EntityState	game_types_pb.proto	HoldPosition	8
+GamePb	EntityState	game_types_pb.proto	Activation	9
+GamePb	EntityState	game_types_pb.proto	TargetAssigned	10
+GamePb	EntityState	game_types_pb.proto	Setup	11
+GamePb	EntityState	game_types_pb.proto	FowReplica	12
+GamePb	EntityState	game_types_pb.proto	TeleportStart	13
+GamePb	EntityState	game_types_pb.proto	TeleportEnd	14
+GamePb	EntityState	game_types_pb.proto	Unintialized	-1
+GamePb	FoWPersistenceType	game_types_pb.proto	None	0
+GamePb	FoWPersistenceType	game_types_pb.proto	Persistent	1
+GamePb	FoWPersistenceType	game_types_pb.proto	PersistentSpawnReveal	2
+GamePb	GameInstanceState	game_types_pb.proto	WaitingToStart	0
+GamePb	GameInstanceState	game_types_pb.proto	Simulating	1
+GamePb	GameInstanceState	game_types_pb.proto	Paused	2
+GamePb	GameInstanceState	game_types_pb.proto	Finished	3
+GamePb	LabelRegistryType	game_types_pb.proto	TestFixture	0
+GamePb	LabelRegistryType	game_types_pb.proto	Unit	1
+GamePb	LabelRegistryType	game_types_pb.proto	DebugRendering	2
+GamePb	LabelRegistryType	game_types_pb.proto	Presentation	3
+RewardPb	ProgressionAndRewardsEventType	reward_server_pb.proto	EndOfGame	0
+RewardPb	ProgressionAndRewardsEventType	reward_server_pb.proto	Reconcile	1
+RewardPb	ProgressionAndRewardsEventType	reward_server_pb.proto	ServiceEvent	2
+Sim	DeckSlotFlags		DeckSlotNone	0
+Sim	DeckSlotFlags		DeckSlotCore	1
+Sim	DeckSlotFlags		DeckSlotAdvancedCore	2
+Sim	DeckSlotFlags		DeckSlotFoundry	4
+Sim	DeckSlotFlags		DeckSlotAdvancedFoundry	8
+Sim	DeckSlotFlags		DeckSlotStarforge	16
+Sim	DeckSlotFlags		DeckSlotAdvancedStarforge	32
+Sim	DeckSlotFlags		DeckSlotWild	64
+Sim	DeckSlotFlags		DeckSlotWildAnyFoundry	128
+Sim	DeckSlotFlags		DeckSlotWildAnyStarforge	256
+Sim	SimLogFlag		SimLogFlagNone	0
+Sim	SimLogFlag		SimLogFlagToFile	1
+Sim	SimLogFlag		SimLogFlagToConsole	2
+Sim	SimLogType		SimLogInfo	0
+Sim	SimLogType		SimLogDebug	1
+Sim	SimLogType		SimLogWarning	2
+Sim	SimLogType		SimLogError	3
+Sim	SimLogType		SimLogFatalError	4
+Sim	SimMapCellFlag		SimMapCellFlagNone	0
+Sim	SimMapCellFlag		SimMapCellFlagPathable	1
+Sim	TechBuilding		TechBuildingNone	0
+Sim	TechBuilding		TechBuildingFoundry	1
+Sim	TechBuilding		TechBuildingStarforge	2
+Sim	TechBuilding		TechBuildingCount	3
+Sim	TechTier		TechTierNone	0
+Sim	TechTier		TechTierResearchedBasic	1
+Sim	TechTier		TechTierResearchedAdvanced	2
+Sim	TechTier		TechTierMaxResearchLevel	2
+Uncapped.Flatbuffers	AIUnitDataFloatType		AirPower	0
+Uncapped.Flatbuffers	AIUnitDataFloatType		AntiAirPower	1
+Uncapped.Flatbuffers	AIUnitDataFloatType		GroundPower	2
+Uncapped.Flatbuffers	AIUnitDataFloatType		SupplyOverrideForBuilding	3
+Uncapped.Flatbuffers	AIUnitDataTagType		AntiAirOnly	0
+Uncapped.Flatbuffers	Arithmetic		Addition	0
+Uncapped.Flatbuffers	Arithmetic		Subtraction	1
+Uncapped.Flatbuffers	Arithmetic		Multiplication	2
+Uncapped.Flatbuffers	Arithmetic		Division	3
+Uncapped.Flatbuffers	Arithmetic		Min	4
+Uncapped.Flatbuffers	Arithmetic		Max	5
+Uncapped.Flatbuffers	AttackCycleState		None	0
+Uncapped.Flatbuffers	AttackCycleState		Warmup	1
+Uncapped.Flatbuffers	AttackCycleState		Attack	2
+Uncapped.Flatbuffers	AttackCycleState		Cooldown	3
+Uncapped.Flatbuffers	CellShape		OpenCell	0
+Uncapped.Flatbuffers	CellShape		OpenMinMax	7
+Uncapped.Flatbuffers	CellShape		OpenMaxMax	11
+Uncapped.Flatbuffers	CellShape		OpenMaxMin	13
+Uncapped.Flatbuffers	CellShape		OpenMinMin	14
+Uncapped.Flatbuffers	CellShape		BlockedCell	15
+Uncapped.Flatbuffers	CrispWeight		Custom	0
+Uncapped.Flatbuffers	CrispWeight		ArmySize_Max	1
+Uncapped.Flatbuffers	CrispWeight		ArmySize_Large	2
+Uncapped.Flatbuffers	CrispWeight		ArmySize_Medium	3
+Uncapped.Flatbuffers	CrispWeight		ArmySize_Small	4
+Uncapped.Flatbuffers	CrispWeight		ArmySize_insignificant	5
+Uncapped.Flatbuffers	CrispWeight		Unused_Max_Build_Expansion	6
+Uncapped.Flatbuffers	CrispWeight		Unused_Max_Upgrade_Tech_Count	7
+Uncapped.Flatbuffers	CrispWeight		Commitment_Small	8
+Uncapped.Flatbuffers	CrispWeight		Commitment_Medium	9
+Uncapped.Flatbuffers	CrispWeight		Commitment_Large	10
+Uncapped.Flatbuffers	CrispWeight		Discourage_Small	11
+Uncapped.Flatbuffers	CrispWeight		Discourage_Medium	12
+Uncapped.Flatbuffers	CrispWeight		Discourage_Large	13
+Uncapped.Flatbuffers	CrispWeight		HQHealthPercentBelowRequiredRageQuit	14
+Uncapped.Flatbuffers	CrispWeight		NoEmoteAllowed	15
+Uncapped.Flatbuffers	CrispWeight		DepthFirstUpgrade	16
+Uncapped.Flatbuffers	CrispWeight		Upgrade_FoundryTech_Count	17
+Uncapped.Flatbuffers	CrispWeight		Upgrade_StarForgeTech_Count	18
+Uncapped.Flatbuffers	CrispWeight		BaseDefenseScore	19
+Uncapped.Flatbuffers	CrispWeight		Unused_AllowToIgnoreUnsafeThreat	20
+Uncapped.Flatbuffers	CrispWeight		BaseDamagedTargetScore	21
+Uncapped.Flatbuffers	CrispWeight		AntiAirPowerMeasureDistance	22
+Uncapped.Flatbuffers	CrispWeight		GroundPowerMeasureDistance	23
+Uncapped.Flatbuffers	CrispWeight		AntiAirDirectCombatPowerMultiplier	24
+Uncapped.Flatbuffers	CrispWeight		RecallToAttackPowerLossThreshold	25
+Uncapped.Flatbuffers	CrispWeight		ChanceNeverRageQuit	26
+Uncapped.Flatbuffers	CrispWeight		BuiltBaseDefenseScore	27
+Uncapped.Flatbuffers	CrispWeight		OverSupplyAmountForMatchingArmySize	28
+Uncapped.Flatbuffers	CrispWeight		TargetRank_AirBias	29
+Uncapped.Flatbuffers	CrispWeight		EngageCommitTime_Min	30
+Uncapped.Flatbuffers	CrispWeight		EngageCommitTime_Max	31
+Uncapped.Flatbuffers	CrispWeight		Unused_RushReservePercent	32
+Uncapped.Flatbuffers	CrispWeight		ReserveCriticalMassLimit	33
+Uncapped.Flatbuffers	CrispWeight		Unused_BuildExpandBeforeTechChance	34
+Uncapped.Flatbuffers	CrispWeight		Unused_NumNearestBaseToConsiderForAttack	35
+Uncapped.Flatbuffers	CrispWeight		WorkerHarassArmySizePercentMax	36
+Uncapped.Flatbuffers	CrispWeight		AvoidAttackEnemyHQ	37
+Uncapped.Flatbuffers	CrispWeight		WorkerHarassArmySizePercentMin	38
+Uncapped.Flatbuffers	CrispWeight		HarassWaitForWorkerSpawn	39
+Uncapped.Flatbuffers	CrispWeight		MustTechAfterXEpansion	40
+Uncapped.Flatbuffers	CrispWeight		Unussed_AntiAirReservePercent	41
+Uncapped.Flatbuffers	CrispWeight		MinTimeBetweenTechOrExpansion	42
+Uncapped.Flatbuffers	CrispWeight		MatchArmyWhenBehind	43
+Uncapped.Flatbuffers	CrispWeight		Unused_EnemyNoDefenseBonusByPower	44
+Uncapped.Flatbuffers	FuzzySetId		Custom	0
+Uncapped.Flatbuffers	FuzzySetId		Unused_AttackRange_Medium	1
+Uncapped.Flatbuffers	FuzzySetId		Unused_AttackRange_Melee	2
+Uncapped.Flatbuffers	FuzzySetId		EnemyDistance_Far	3
+Uncapped.Flatbuffers	FuzzySetId		EnemyDistance_Medium	4
+Uncapped.Flatbuffers	FuzzySetId		EnemyDistance_Close	5
+Uncapped.Flatbuffers	FuzzySetId		FundPrimary_Overflow	6
+Uncapped.Flatbuffers	FuzzySetId		FundPrimary_Lots	7
+Uncapped.Flatbuffers	FuzzySetId		FundPrimary_Medium	8
+Uncapped.Flatbuffers	FuzzySetId		FundPrimary_Low	9
+Uncapped.Flatbuffers	FuzzySetId		FundSecondary_Overflow	10
+Uncapped.Flatbuffers	FuzzySetId		FundSecondary_Lots	11
+Uncapped.Flatbuffers	FuzzySetId		FundSecondary_Medium	12
+Uncapped.Flatbuffers	FuzzySetId		FundSecondary_Low	13
+Uncapped.Flatbuffers	FuzzySetId		Supply_WellUsed	14
+Uncapped.Flatbuffers	FuzzySetId		Supply_MediumUsed	15
+Uncapped.Flatbuffers	FuzzySetId		Supply_LowUsed	16
+Uncapped.Flatbuffers	FuzzySetId		EnemyArmySize_Large	17
+Uncapped.Flatbuffers	FuzzySetId		EnemyArmySize_Medium	18
+Uncapped.Flatbuffers	FuzzySetId		EnemyArmySize_Small	19
+Uncapped.Flatbuffers	FuzzySetId		MyArmySize_Large	20
+Uncapped.Flatbuffers	FuzzySetId		MyArmySize_Medium	21
+Uncapped.Flatbuffers	FuzzySetId		MyArmySize_Small	22
+Uncapped.Flatbuffers	FuzzySetId		AirThreatDefenseless_Absolutely	23
+Uncapped.Flatbuffers	FuzzySetId		AirThreatDefenseless_High	24
+Uncapped.Flatbuffers	FuzzySetId		AirThreatDefenseless_Medium	25
+Uncapped.Flatbuffers	FuzzySetId		AirThreatDefenseless_Low	26
+Uncapped.Flatbuffers	FuzzySetId		AttackSpeed_Medium	27
+Uncapped.Flatbuffers	FuzzySetId		AttackSpeed_Slow	28
+Uncapped.Flatbuffers	FuzzySetId		TurnSpeed_Fast	29
+Uncapped.Flatbuffers	FuzzySetId		TurnSpeed_Medium	30
+Uncapped.Flatbuffers	FuzzySetId		TurnSpeed_Slow	31
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceLastCombat_Long	32
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceLastCombat_Medium	33
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceLastCombat_Recent	34
+Uncapped.Flatbuffers	FuzzySetId		EnemyDistance_OutOfReach	35
+Uncapped.Flatbuffers	FuzzySetId		SiegeUnitCount_Few	36
+Uncapped.Flatbuffers	FuzzySetId		SiegeUnitCount_Medium	37
+Uncapped.Flatbuffers	FuzzySetId		SiegeUnitCount_Large	38
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDeltaPercent_Disadvantage	39
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDeltaPercent_Even	40
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDeltaPercent_Advantage	41
+Uncapped.Flatbuffers	FuzzySetId		DefenceDistance_OutOfReach	42
+Uncapped.Flatbuffers	FuzzySetId		DefenceDistance_Far	43
+Uncapped.Flatbuffers	FuzzySetId		DefenceDistance_Medium	44
+Uncapped.Flatbuffers	FuzzySetId		DefenceDistance_Close	45
+Uncapped.Flatbuffers	FuzzySetId		Opponent_Expansions	46
+Uncapped.Flatbuffers	FuzzySetId		HealthPercent_Healthy	47
+Uncapped.Flatbuffers	FuzzySetId		HealthPercent_Medium	48
+Uncapped.Flatbuffers	FuzzySetId		HealthPercent_Danger	49
+Uncapped.Flatbuffers	FuzzySetId		Opponent_SupplyUsed	50
+Uncapped.Flatbuffers	FuzzySetId		TechUpCount_None	51
+Uncapped.Flatbuffers	FuzzySetId		TechUpCount_Beginner	52
+Uncapped.Flatbuffers	FuzzySetId		TechUpCount_Advanced	53
+Uncapped.Flatbuffers	FuzzySetId		TechUpCount_Max	54
+Uncapped.Flatbuffers	FuzzySetId		GameTime_EarlyGame	55
+Uncapped.Flatbuffers	FuzzySetId		GameTime_MidGame	56
+Uncapped.Flatbuffers	FuzzySetId		GameTime_LateGame	57
+Uncapped.Flatbuffers	FuzzySetId		BalanceOfPower_Winning	58
+Uncapped.Flatbuffers	FuzzySetId		BalanceOfPower_Even	59
+Uncapped.Flatbuffers	FuzzySetId		BalanceOfPower_Losing	60
+Uncapped.Flatbuffers	FuzzySetId		FundLostRatio_LosingALot	61
+Uncapped.Flatbuffers	FuzzySetId		FundLostRatio_Losing	62
+Uncapped.Flatbuffers	FuzzySetId		FundLostRatio_Even	63
+Uncapped.Flatbuffers	FuzzySetId		FundLostRatio_Winning	64
+Uncapped.Flatbuffers	FuzzySetId		FundLostRatio_WinningALot	65
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceEnemyExpand_Long	66
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceEnemyExpand_Medium	67
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceEnemyExpand_Recent	68
+Uncapped.Flatbuffers	FuzzySetId		SiegeUnitCount_Any	69
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceScout_Long	70
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceScout_Medium	71
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceScout_Recent	72
+Uncapped.Flatbuffers	FuzzySetId		Scout_Unit_Count_Few	73
+Uncapped.Flatbuffers	FuzzySetId		Scout_Unit_Count_Medium	74
+Uncapped.Flatbuffers	FuzzySetId		Scout_Unit_Count_Lots	75
+Uncapped.Flatbuffers	FuzzySetId		Scout_Unit_Count_None	76
+Uncapped.Flatbuffers	FuzzySetId		Army_Size_Max	77
+Uncapped.Flatbuffers	FuzzySetId		WaitToAttackAgain	78
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDistanceScaler	79
+Uncapped.Flatbuffers	FuzzySetId		LowSupplyNewbieStatus	80
+Uncapped.Flatbuffers	FuzzySetId		TimeToFullScout	81
+Uncapped.Flatbuffers	FuzzySetId		Zero	82
+Uncapped.Flatbuffers	FuzzySetId		PeaceTime	83
+Uncapped.Flatbuffers	FuzzySetId		IsBehind	84
+Uncapped.Flatbuffers	FuzzySetId		Tech_Upgrade_Remain_Long	85
+Uncapped.Flatbuffers	FuzzySetId		Tech_Upgrade_Remain_Medium	86
+Uncapped.Flatbuffers	FuzzySetId		Tech_Upgrade_Remain_AlmostDone	87
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceTechComplete_Recent	88
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceTechComplete_Medium	89
+Uncapped.Flatbuffers	FuzzySetId		TimeSinceTechComplete_Long	90
+Uncapped.Flatbuffers	FuzzySetId		Ratio100Percent	91
+Uncapped.Flatbuffers	FuzzySetId		Ratio0Percent	92
+Uncapped.Flatbuffers	FuzzySetId		AirUnitRatio_ALot	93
+Uncapped.Flatbuffers	FuzzySetId		AirUnitRatio_Medium	94
+Uncapped.Flatbuffers	FuzzySetId		AirUnitRatio_Few	95
+Uncapped.Flatbuffers	FuzzySetId		AirHarassGroupSize_Small	96
+Uncapped.Flatbuffers	FuzzySetId		AirHarassGroupSize_Medium	97
+Uncapped.Flatbuffers	FuzzySetId		AirHarassGroupSize_Large	98
+Uncapped.Flatbuffers	FuzzySetId		TimeAgoUsingTacticalGroup_Recent	99
+Uncapped.Flatbuffers	FuzzySetId		TimeAgoUsingTacticalGroup_Medium	100
+Uncapped.Flatbuffers	FuzzySetId		TimeAgoUsingTacticalGroup_Long	101
+Uncapped.Flatbuffers	FuzzySetId		ArrivedDistance	102
+Uncapped.Flatbuffers	FuzzySetId		FundPrimary_Depleted	103
+Uncapped.Flatbuffers	FuzzySetId		FundSecondary_Depleted	104
+Uncapped.Flatbuffers	FuzzySetId		SituationChangeAwarenessResponseTime_Quick	105
+Uncapped.Flatbuffers	FuzzySetId		SituationChangeAwarenessResponseTime_Medium	106
+Uncapped.Flatbuffers	FuzzySetId		SituationChangeAwarenessResponseTime_Long	107
+Uncapped.Flatbuffers	FuzzySetId		FriendlyPlayerCount_ShareLoad	108
+Uncapped.Flatbuffers	FuzzySetId		IsEqualAndBehind	109
+Uncapped.Flatbuffers	FuzzySetId		EnableRecallAfterDamageTaken	110
+Uncapped.Flatbuffers	FuzzySetId		Unused_Patience_Med	111
+Uncapped.Flatbuffers	FuzzySetId		Unused_Patience_High	112
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_AHead_Large	113
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_AHead_Medium	114
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_AHead_Small	115
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_Even	116
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_Behind_Small	117
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_Behind_Medium	118
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDelta_Behind_Large	119
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_FundPrimary_Scale	120
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_FundSecondary_Scale	121
+Uncapped.Flatbuffers	FuzzySetId		IsEqualAndAhead	122
+Uncapped.Flatbuffers	FuzzySetId		Unused_Concede_Scale	123
+Uncapped.Flatbuffers	FuzzySetId		AntiAirPowerIsBehindPercentage	124
+Uncapped.Flatbuffers	FuzzySetId		CancelGroundBaseAttackSupplyBehindPercentage	125
+Uncapped.Flatbuffers	FuzzySetId		CancelGroundBaseAttackAntiAirBehindPercentage	126
+Uncapped.Flatbuffers	FuzzySetId		CancelAirBaseAttackAirPowBehindPercentage	127
+Uncapped.Flatbuffers	FuzzySetId		WinMoreThresholdPrimeFund	128
+Uncapped.Flatbuffers	FuzzySetId		WinMoreThresholdSecondaryFund	129
+Uncapped.Flatbuffers	FuzzySetId		Deprecated_WinMoreByBuildMoreExpansion	130
+Uncapped.Flatbuffers	FuzzySetId		Deprecated_WinMoreMaxAllowedExpansion	131
+Uncapped.Flatbuffers	FuzzySetId		One	132
+Uncapped.Flatbuffers	FuzzySetId		Deprecated_WinMoreMaxAllowedTech	133
+Uncapped.Flatbuffers	FuzzySetId		GameTime_BeginningInit	134
+Uncapped.Flatbuffers	FuzzySetId		ArmySupplyAheadThreasholdPercentForAttacking	135
+Uncapped.Flatbuffers	FuzzySetId		MoveSpeed_Fast	136
+Uncapped.Flatbuffers	FuzzySetId		MoveSpeed_Medium	137
+Uncapped.Flatbuffers	FuzzySetId		MoveSpeed_Slow	138
+Uncapped.Flatbuffers	FuzzySetId		DefendPriorityScore_Low	139
+Uncapped.Flatbuffers	FuzzySetId		DefendPriorityScore_Medium	140
+Uncapped.Flatbuffers	FuzzySetId		DefendPriorityScore_High	141
+Uncapped.Flatbuffers	FuzzySetId		DefendPriorityScore_AllIn	142
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDeltaPercent_Lost	143
+Uncapped.Flatbuffers	FuzzySetId		ArmySizeDeltaPercent_Won	144
+Uncapped.Flatbuffers	FuzzySetId		FundWealthAHead_Low	145
+Uncapped.Flatbuffers	FuzzySetId		FundWealthAHead_Medium	146
+Uncapped.Flatbuffers	FuzzySetId		FundWealthAHead_High	147
+Uncapped.Flatbuffers	FuzzySetId		ArmyPower_Large	148
+Uncapped.Flatbuffers	FuzzySetId		ArmyPower_Medium	149
+Uncapped.Flatbuffers	FuzzySetId		ArmyPower_Small	150
+Uncapped.Flatbuffers	FuzzySetId		FundWealthBehind_Low	151
+Uncapped.Flatbuffers	FuzzySetId		FundWealthBehind_Medium	152
+Uncapped.Flatbuffers	FuzzySetId		FundWealthBehind_High	153
+Uncapped.Flatbuffers	FuzzySetId		FundWealthEven	154
+Uncapped.Flatbuffers	FuzzySetId		Spread_Very	155
+Uncapped.Flatbuffers	FuzzySetId		Spread_Medium	156
+Uncapped.Flatbuffers	FuzzySetId		Spread_Concentrated	157
+Uncapped.Flatbuffers	FuzzySetId		ExpansionIsBehind	158
+Uncapped.Flatbuffers	FuzzySetId		NotEnoughExpansion	159
+Uncapped.Flatbuffers	FuzzySetId		EarlyTechUp	160
+Uncapped.Flatbuffers	FuzzySetId		TechCount_Few	161
+Uncapped.Flatbuffers	FuzzySetId		TechCount_Med	162
+Uncapped.Flatbuffers	FuzzySetId		TechCount_Full	163
+Uncapped.Flatbuffers	FuzzySetId		EnoughFundToBuildBlue	164
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_ArmySize_Even	165
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_ArmySize_Behind	166
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_ArmySize_AHead	167
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_FundSecondary_Floating	168
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_HasTech	169
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_MaxSupply	170
+Uncapped.Flatbuffers	FuzzySetId		BuildUnit_DueToThreat	171
+Uncapped.Flatbuffers	FuzzySetId		KeepSafeDistance_Close	172
+Uncapped.Flatbuffers	FuzzySetId		KeepSafeDistance_Med	173
+Uncapped.Flatbuffers	FuzzySetId		KeepSafeDistance_Far	174
+Uncapped.Flatbuffers	FuzzySetId		KeepSafeDistance_OutOfReach	175
+Uncapped.Flatbuffers	HQDecisionOutputs		DoNothing	0
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildExpansion	1
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildAnyUnit	2
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildAirUnit	3
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildAntiAirUnitMatchSpyedPowerIncrement	4
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildAnyUpgrade	5
+Uncapped.Flatbuffers	HQDecisionOutputs		SendScout	6
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackNearestEnemyExpansion	7
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackSupplyAmount	8
+Uncapped.Flatbuffers	HQDecisionOutputs		SendDefenseToHighestThreatedBase	9
+Uncapped.Flatbuffers	HQDecisionOutputs		SendDefenseBySupply	10
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackSupplyArrivePerSecondPercent	11
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackLargestEnemyGroup	12
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackLargestSpyedEnemyGroupMatchingStrength	13
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackArmySizePercentMod	14
+Uncapped.Flatbuffers	HQDecisionOutputs		SendDefenseArmySizePercentMod	15
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildFoundryUpgrade	16
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildStarForgeUpgrade	17
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttack	18
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackRandomEnemyExpansionByMatchStrength	19
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildPrimeFundUnit	20
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildAnyUnitMatchingSpyedPercent	21
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildTier2Bias_BySupply	22
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackTier2Bias_Percent	23
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackGlobalMod	24
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackStyleRandomEnemyExpansionBySupply	25
+Uncapped.Flatbuffers	HQDecisionOutputs		TacticalAllocationAirHarassArmySizeMin	26
+Uncapped.Flatbuffers	HQDecisionOutputs		TacticalAllocationAnyHarassArmySize	27
+Uncapped.Flatbuffers	HQDecisionOutputs		NextAirHarassTimeMin	28
+Uncapped.Flatbuffers	HQDecisionOutputs		NextAirHarassTimeMax	29
+Uncapped.Flatbuffers	HQDecisionOutputs		TacticalAllocationAirHarassArmySizeMax	30
+Uncapped.Flatbuffers	HQDecisionOutputs		DelayBetweenAllianceAttackMin	31
+Uncapped.Flatbuffers	HQDecisionOutputs		DelayBetweenAllianceAttackMax	32
+Uncapped.Flatbuffers	HQDecisionOutputs		SendDefenseMatchPercent	33
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildExpansionIncremental	34
+Uncapped.Flatbuffers	HQDecisionOutputs		MaxRallyAHeadDistancePercent	35
+Uncapped.Flatbuffers	HQDecisionOutputs		Unused_DelayBetweenAllianceDefenseMin	36
+Uncapped.Flatbuffers	HQDecisionOutputs		Unused_DelayBetweenAllianceDefenseMax	37
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildUnitIncrementalAny	38
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildPrimeORSecondaryCostUnitGate	39
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildUnitPrimeFundMatchSecondaryFund	40
+Uncapped.Flatbuffers	HQDecisionOutputs		SendAttackStyleRandomEnemyExpansionBySupplyWithTacticalGroup	41
+Uncapped.Flatbuffers	HQDecisionOutputs		Deprecated_GainExpansionAdvantageOverEnemy	42
+Uncapped.Flatbuffers	HQDecisionOutputs		Deprecated_GainTechAdvantageOverEnemy	43
+Uncapped.Flatbuffers	HQDecisionOutputs		RallyPointOffsetX	44
+Uncapped.Flatbuffers	HQDecisionOutputs		RallyPointOffsetY	45
+Uncapped.Flatbuffers	HQDecisionOutputs		Unused_DepthFirstUpgrade	46
+Uncapped.Flatbuffers	HQDecisionOutputs		DefendStyleTacticalGroup	47
+Uncapped.Flatbuffers	HQDecisionOutputs		GetAheadByTechOrExpansion	48
+Uncapped.Flatbuffers	HQDecisionOutputs		GetAheadByTechOrExpansionPerPlayer	49
+Uncapped.Flatbuffers	HQDecisionOutputs		HarassEnemyBase	50
+Uncapped.Flatbuffers	HQDecisionOutputs		RushTactic	51
+Uncapped.Flatbuffers	HQDecisionOutputs		NoBaseAttackAllowed	52
+Uncapped.Flatbuffers	HQDecisionOutputs		AttackOnlyHQ	53
+Uncapped.Flatbuffers	HQDecisionOutputs		AttackInDescendingExpansionOrder	54
+Uncapped.Flatbuffers	HQDecisionOutputs		Unused_IgnoreUnsafeGroundThreatForBaseTradePercent	55
+Uncapped.Flatbuffers	HQDecisionOutputs		MaxUpgradeTechCount	56
+Uncapped.Flatbuffers	HQDecisionOutputs		EnemyIgnoreEnemyTargetRankByPowerAmount	57
+Uncapped.Flatbuffers	HQDecisionOutputs		AntiAirReservePercent	58
+Uncapped.Flatbuffers	HQDecisionOutputs		MaxExpansionCount	59
+Uncapped.Flatbuffers	HQDecisionOutputs		BuildExpandBeforeTechChance	60
+Uncapped.Flatbuffers	HQDecisionOutputs		RushReservePercent	61
+Uncapped.Flatbuffers	HQDecisionOutputs		UseAllowedUnitSetting	62
+Uncapped.Flatbuffers	HQFuzzyInput		FundPrimary	0
+Uncapped.Flatbuffers	HQFuzzyInput		FundSecondary	1
+Uncapped.Flatbuffers	HQFuzzyInput		TotalUsedSupply	2
+Uncapped.Flatbuffers	HQFuzzyInput		ExpansionBuilt	3
+Uncapped.Flatbuffers	HQFuzzyInput		ArmySizeDelta	4
+Uncapped.Flatbuffers	HQFuzzyInput		HQThreat	5
+Uncapped.Flatbuffers	HQFuzzyInput		AllBaseThreat	6
+Uncapped.Flatbuffers	HQFuzzyInput		OpponentMaxExpansionBuilt	7
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceAnyCombat	8
+Uncapped.Flatbuffers	HQFuzzyInput		TechCount	9
+Uncapped.Flatbuffers	HQFuzzyInput		GameTimeSinceStart	10
+Uncapped.Flatbuffers	HQFuzzyInput		Deprecated_FundLostRatio	11
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceEnemyExpand	12
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_TotalScoutingUnit	13
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_TimeSinceScoutFull	14
+Uncapped.Flatbuffers	HQFuzzyInput		HighestThreatGroupSupplyValue	15
+Uncapped.Flatbuffers	HQFuzzyInput		HighestThreatGroupDistanceToAllieBase	16
+Uncapped.Flatbuffers	HQFuzzyInput		DetectedEnemyTotalSupply	17
+Uncapped.Flatbuffers	HQFuzzyInput		HighestThreatBase	18
+Uncapped.Flatbuffers	HQFuzzyInput		HighestThreatBaseHealthPercent	19
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceMyExpansionDestroy	20
+Uncapped.Flatbuffers	HQFuzzyInput		NearestEnemyExpansionDefenseSupplyValue	21
+Uncapped.Flatbuffers	HQFuzzyInput		AirThreatDefenseless	22
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_TimeSinceIssueScoutCommand	23
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceAttackNearestEnemyExpansion	24
+Uncapped.Flatbuffers	HQFuzzyInput		SpyedEnemyTotalSupply	25
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_SpyedNearestEnemyExpansionDefenseAvgAwayDistance	26
+Uncapped.Flatbuffers	HQFuzzyInput		AllianceArmyFundCost	27
+Uncapped.Flatbuffers	HQFuzzyInput		SpyedEnemyTotalFund	28
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceAttackLargestEnemyGroup	29
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceAttackLargestSpyedEnemyGroup	30
+Uncapped.Flatbuffers	HQFuzzyInput		DetectedEnemyTotalAirUnitSupply	31
+Uncapped.Flatbuffers	HQFuzzyInput		TotalAntiAirArmySupply	32
+Uncapped.Flatbuffers	HQFuzzyInput		FoundryTechCount	33
+Uncapped.Flatbuffers	HQFuzzyInput		StarForgeTechCount	34
+Uncapped.Flatbuffers	HQFuzzyInput		MaxEnemyTechCount	35
+Uncapped.Flatbuffers	HQFuzzyInput		ExpansionBehindEnemy	36
+Uncapped.Flatbuffers	HQFuzzyInput		TechBehindEnemy	37
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceSendAttackIssued	38
+Uncapped.Flatbuffers	HQFuzzyInput		Tier2UpgradeRemaningTime	39
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceTier2Complete	40
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceAnyUpgradeComplete	41
+Uncapped.Flatbuffers	HQFuzzyInput		TotalAirArmySupply	42
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceLastAirHarass	43
+Uncapped.Flatbuffers	HQFuzzyInput		FriendlyPlayerCount	44
+Uncapped.Flatbuffers	HQFuzzyInput		DetectedEnemyTotalFundCost	45
+Uncapped.Flatbuffers	HQFuzzyInput		AllianceArmySize	46
+Uncapped.Flatbuffers	HQFuzzyInput		TechBehindAlly	47
+Uncapped.Flatbuffers	HQFuzzyInput		FoundryTechBehindAlly	48
+Uncapped.Flatbuffers	HQFuzzyInput		StarForgeTechBehindAlly	49
+Uncapped.Flatbuffers	HQFuzzyInput		ExpansionBehindAlly	50
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_Patience	51
+Uncapped.Flatbuffers	HQFuzzyInput		ArmySizeDeltaPercent	52
+Uncapped.Flatbuffers	HQFuzzyInput		TimeSinceCoreUnderAttack	53
+Uncapped.Flatbuffers	HQFuzzyInput		CoreHealthPercent	54
+Uncapped.Flatbuffers	HQFuzzyInput		ArmySupplyBehindSpyedEnemyArmy	55
+Uncapped.Flatbuffers	HQFuzzyInput		TotalAntiAirPower	56
+Uncapped.Flatbuffers	HQFuzzyInput		SpyedTotalAirPower	57
+Uncapped.Flatbuffers	HQFuzzyInput		AntiAirPowerBehindSpyedTotalAirPowerPercent	58
+Uncapped.Flatbuffers	HQFuzzyInput		FundInbalancePrimeBehindSecondary	59
+Uncapped.Flatbuffers	HQFuzzyInput		PrimaryWealthAgainstEnemy	60
+Uncapped.Flatbuffers	HQFuzzyInput		SecondaryWealthAgainstEnemy	61
+Uncapped.Flatbuffers	HQFuzzyInput		PendingExpansionOrTechupRequest	62
+Uncapped.Flatbuffers	HQFuzzyInput		TacticalGroupAttacking	63
+Uncapped.Flatbuffers	HQFuzzyInput		ArmySupplyBehindSpyedEnemyArmyPercent	64
+Uncapped.Flatbuffers	HQFuzzyInput		TacticalGroupDefending	65
+Uncapped.Flatbuffers	HQFuzzyInput		AdvantageBehindEnemy	66
+Uncapped.Flatbuffers	HQFuzzyInput		FinishedTechCount	67
+Uncapped.Flatbuffers	HQFuzzyInput		ThreatDistanceToPossibleRallyPoints	68
+Uncapped.Flatbuffers	HQFuzzyInput		IsSecondExpansionBuilt	69
+Uncapped.Flatbuffers	HQFuzzyInput		RageQuitEnabled	70
+Uncapped.Flatbuffers	HQFuzzyInput		GetAheadCount	71
+Uncapped.Flatbuffers	HQFuzzyInput		Unused_NeedDefendAgainstRush	72
+Uncapped.Flatbuffers	HQFuzzyInput		ReservedPrime	73
+Uncapped.Flatbuffers	HQFuzzyInput		ReservedSecondary	74
+Uncapped.Flatbuffers	HQFuzzyInput		TotalPowerBehindSpyedTotalPowerPercent	75
+Uncapped.Flatbuffers	OperatorMode		Default	0
+Uncapped.Flatbuffers	OperatorMode		And	1
+Uncapped.Flatbuffers	OperatorMode		Or	2
+Uncapped.Flatbuffers	OperatorMode		Or_Post	3
+Uncapped.Flatbuffers	OperatorMode		And_Post	4
+Uncapped.Flatbuffers	TacticalGroupInput		MoveToRemainingDist	0
+Uncapped.Flatbuffers	TacticalGroupInput		DistanceToEnemyHQ	1
+Uncapped.Flatbuffers	TacticalGroupInput		PurposeType	2
+Uncapped.Flatbuffers	TacticalGroupInput		TimeSinceLastCombat	3
+Uncapped.Flatbuffers	TacticalGroupInput		DistanceToNearestEnemyBase	4
+Uncapped.Flatbuffers	TacticalGroupInput		TimeSinceGroupFilled	5
+Uncapped.Flatbuffers	TacticalGroupInput		SupplySize	6
+Uncapped.Flatbuffers	TacticalGroupInput		TimeSinceLastMoveToHarassPosition	7
+Uncapped.Flatbuffers	TacticalGroupInput		SelfAntiAirPercent	8
+Uncapped.Flatbuffers	TacticalGroupInput		DistanceToSelfHQ	9
+Uncapped.Flatbuffers	TacticalGroupInput		DistanceToNearestEnemyBuiltBase	10
+Uncapped.Flatbuffers	TacticalGroupInput		AttackingBaseDistance	11
+Uncapped.Flatbuffers	TacticalGroupInput		AttackingBaseHealthPercent	12
+Uncapped.Flatbuffers	TacticalGroupInput		EntityId	13
+Uncapped.Flatbuffers	TacticalGroupInput		FriendlyPowerSize	14
+Uncapped.Flatbuffers	TacticalGroupInput		DefendEnemyPowerSize	15
+Uncapped.Flatbuffers	TacticalGroupInput		TargetEntityId	16
+Uncapped.Flatbuffers	TacticalGroupInput		EngagePowerBehindEnemyPower	17
+Uncapped.Flatbuffers	TacticalGroupInput		TargetAirUnitPercent	18
+Uncapped.Flatbuffers	TacticalGroupInput		TargetRankScore	19
+Uncapped.Flatbuffers	TacticalGroupInput		ThreateningScore	20
+Uncapped.Flatbuffers	TacticalGroupInput		FundWealthAhead	21
+Uncapped.Flatbuffers	TacticalGroupInput		Target_GroundPower	22
+Uncapped.Flatbuffers	TacticalGroupInput		ArmySupplyUsed	23
+Uncapped.Flatbuffers	TacticalGroupInput		AdvantageBehindEnemy	24
+Uncapped.Flatbuffers	TacticalGroupInput		Target_AntiAirPower	25
+Uncapped.Flatbuffers	TacticalGroupInput		AllInActive	26
+Uncapped.Flatbuffers	TacticalGroupInput		DamageTakenSinceRetreat	27
+Uncapped.Flatbuffers	TacticalGroupInput		TimeSinceRecallAttack	28
+Uncapped.Flatbuffers	TacticalGroupInput		RetreatPowerBehindEnemyPower	29
+Uncapped.Flatbuffers	TacticalGroupInput		LeaderEntity	30
+Uncapped.Flatbuffers	TacticalGroupInput		MyBaseHealth	31
+Uncapped.Flatbuffers	TacticalGroupInput		TargetX	32
+Uncapped.Flatbuffers	TacticalGroupInput		TargetY	33
+Uncapped.Flatbuffers	TacticalGroupInput		AirThreatDefenseless	34
+Uncapped.Flatbuffers	TacticalGroupInput		AirThreatDistance	35
+Uncapped.Flatbuffers	TacticalGroupInput		Concentration	36
+Uncapped.Flatbuffers	TacticalGroupInput		NearestThreatToAnyUnitDist	37
+Uncapped.Flatbuffers	TacticalGroupInput		RecallUnitPercent	38
+Uncapped.Flatbuffers	TacticalGroupInput		AssistTargetEntityId	39
+Uncapped.Flatbuffers	TacticalGroupInput		RecallEngagePowerBehindEnemyPower	40
+Uncapped.Flatbuffers	TacticalGroupInput		BestArrvialRatio	41
+Uncapped.Flatbuffers	TacticalGroupInput		KeepOffToggle	42
+Uncapped.Flatbuffers	TacticalGroupInput		TargetBaseCount	43
+Uncapped.Flatbuffers	TacticalGroupOutput		AttackClosestEnemyBase	0
+Uncapped.Flatbuffers	TacticalGroupOutput		MoveToNextAirHarassTarget	1
+Uncapped.Flatbuffers	TacticalGroupOutput		BaseTradeAttack	2
+Uncapped.Flatbuffers	TacticalGroupOutput		Unused_AirAttackThreshold	3
+Uncapped.Flatbuffers	TacticalGroupOutput		EngageTargetThreshold	4
+Uncapped.Flatbuffers	TacticalGroupOutput		FocusKillBase	5
+Uncapped.Flatbuffers	TacticalGroupOutput		Unused_AttackBaseThreshold	6
+Uncapped.Flatbuffers	TacticalGroupOutput		Unused_AntiAirDefendThreshold	7
+Uncapped.Flatbuffers	TacticalGroupOutput		AllInCommit	8
+Uncapped.Flatbuffers	TacticalGroupOutput		StutterStepFrequency	9
+Uncapped.Flatbuffers	TacticalGroupOutput		ActivateRetreatRecall	10
+Uncapped.Flatbuffers	TacticalGroupOutput		ShouldGather	11
+Uncapped.Flatbuffers	TacticalGroupOutput		AllowAssist	12
+Uncapped.Flatbuffers	TacticalGroupOutput		ActivateAttackRecall	13
+Uncapped.Flatbuffers	TechBuilding		TechBuildingNone	0
+Uncapped.Flatbuffers	TechBuilding		TechBuildingFoundry	1
+Uncapped.Flatbuffers	TechBuilding		TechBuildingStarforge	2
+Uncapped.Flatbuffers	TechTier		TechTierNone	0
+Uncapped.Flatbuffers	TechTier		TechTierResearchedBasic	1
+Uncapped.Flatbuffers	TechTier		TechTierResearchedAdvanced	2
+Uncapped.Flatbuffers	UnitGroupAbilityOutput		Siege	0
+Uncapped.Flatbuffers	UnitGroupAbilityOutput		UnSiege	1
+Uncapped.Flatbuffers	UnitGroupAbilityOutput		Teleport	2
+Uncapped.Flatbuffers	UnitGroupAbilityOutput		Recall	3
+Uncapped.Flatbuffers	UnitGroupAbilityOutput		Overclock	4
+Uncapped.Flatbuffers	UnitGroupInput		TotalPower	0
+Uncapped.Flatbuffers	UnitGroupInput		EffectiveGroundPower	1
+Uncapped.Flatbuffers	UnitGroupInput		EffectiveAntiAirPower	2
+Uncapped.Flatbuffers	UnitGroupInput		MainEnemyDistance	3
+Uncapped.Flatbuffers	UnitGroupInput		AvgPosX	4
+Uncapped.Flatbuffers	UnitGroupInput		AvgPosY	5
+Uncapped.Flatbuffers	UnitGroupInput		GroupId	6
+Uncapped.Flatbuffers	UnitGroupInput		Unused_NextFallBackThesdhold	7
+Uncapped.Flatbuffers	UnitGroupInput		Unused_CurrentFallBackThreshold	8
+Uncapped.Flatbuffers	UnitGroupInput		MainKeepAwayDistance	9
+Uncapped.Flatbuffers	UnitGroupInput		NearestNonMainEnemyDistance	10
+Uncapped.Flatbuffers	UnitGroupInput		NearestNonMainKeepAwayDistance	11
+Uncapped.Flatbuffers	UnitGroupInput		MyBaseHealth	12
+Uncapped.Flatbuffers	UnitGroupInput		MaxPossibleReinforcementPercent	13
+Uncapped.Flatbuffers	UnitGroupInput		Unused_ClosestEnemyNextBuildableBaseThreatDelta	14
+Uncapped.Flatbuffers	UnitGroupInput		Unused_ClosestEnemyNextBuildableBaseDist	15
+Uncapped.Flatbuffers	UnitGroupInput		Unused_NextBuildableBaseThreatDelta	16
+Uncapped.Flatbuffers	UnitGroupInput		Unused_NextBuildableBaseDist	17
+Uncapped.Flatbuffers	UnitGroupInput		Unused_ClosestEnemyBaseHealthPercent	18
+Uncapped.Flatbuffers	UnitGroupInput		TotalUsedSupply	19
+Uncapped.Flatbuffers	UnitGroupInput		Unused_RetreatTargetDist	20
+Uncapped.Flatbuffers	UnitGroupInput		Unused_BopPercentageOfPower	21
+Uncapped.Flatbuffers	UnitGroupInput		Unused_FundLostRatio	22
+Uncapped.Flatbuffers	UnitGroupInput		Unused_HighestThreatBaseHealthPercent	23
+Uncapped.Flatbuffers	UnitGroupInput		Unused_TimeCampingInEmptyEnemyExpansion	24
+Uncapped.Flatbuffers	UnitGroupInput		Unused_TimeSinceWitnessEnemyBaseDestruction	25
+Uncapped.Flatbuffers	UnitGroupInput		Unused_SiegeAbilityCount	26
+Uncapped.Flatbuffers	UnitGroupInput		Unused_SiegeDeployeedCount	27
+Uncapped.Flatbuffers	UnitGroupInput		Unused_EnemyUnitSizeRating	28
+Uncapped.Flatbuffers	UnitGroupInput		MainEngagePowerBehindEnemyPower	29
+Uncapped.Flatbuffers	UnitGroupInput		MainRetreatPowerBehindEnemyPower	30
+Uncapped.Flatbuffers	UnitGroupInput		NearestNonMainEngagePowerBehindEnemyPower	31
+Uncapped.Flatbuffers	UnitGroupInput		NearestNonMainRetreatPowerBehindEnemyPower	32
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		DoNothing	0
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		Unused_RecallAttack	1
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		RecallRetreat	2
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		GroupUpAtPosition	3
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		DefendClosestBase	4
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		DefendHighestThreatBase	5
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		AttackClosestEnemyBase	6
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		IdleOnSpot	7
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		RetreatToRally	8
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		MainEngageTargetThreshold	9
+Uncapped.Flatbuffers	UnitMutuallyExclusiveOutput		NearestNonMainEngageTargetThreshold	10
+Uncapped.Flatbuffers.Debug	ShapeType		Line	0
+Uncapped.Flatbuffers.Debug	ShapeType		Ray	1
+Uncapped.Flatbuffers.Debug	ShapeType		Sphere	2
+Uncapped.Flatbuffers.Debug	ShapeType		RectangleXZ	3
+Uncapped.Flatbuffers.Debug	ShapeType		RegularPolygon	4
+Uncapped.Flatbuffers.Debug	ShapeType		CircleXZ	5
+Uncapped.Flatbuffers.Debug	ShapeType		Text	6

@@ -41,6 +41,15 @@ Les 56 messages sans descripteur sont détaillés dans
 [`07_messages_sans_descripteur.md`](07_messages_sans_descripteur.md) et
 [`annexes/sans_descripteur.md`](annexes/sans_descripteur.md).
 
+**Contenu de chaque annexe de namespace** (régénérée par
+`serveur/analysis/rgame_generated_inventory.py`) : messages (champs + numéro +
+`oneof` + **usage client**), énumérations, **énumérations `oneof`**
+(`*OneofCase`), **services** (`*Service` + RPC duplex), **infrastructure gRPC**
+(`*ServiceBase`, `*ServiceClient`, `*PbReflection`, `__Helper_MessageCache`) et
+un **inventaire exhaustif des types**. L'**usage client** indique si un message
+est reçu (`*ClientConsumer`), envoyé (`*ServerConsumer`), échangé (les deux) ou
+interne.
+
 ---
 
 ## 2. Répartition par namespace

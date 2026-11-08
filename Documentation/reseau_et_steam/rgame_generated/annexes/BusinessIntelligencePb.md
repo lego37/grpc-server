@@ -1,9 +1,12 @@
 # Annexe — namespace `BusinessIntelligencePb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **32**
 - Énumérations : **7**
+- Énumérations oneof : **1**
+- Services : **0**
+- Types d'infrastructure (gRPC) : **7**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ABetterChoiceExperiment.cs`
 - **Descripteur** : `bi_server_front_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -23,6 +27,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ABetterChoiceExperiments.cs`
 - **Descripteur** : `bi_server_front_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -33,6 +38,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ABExposureTable.cs`
 - **Descripteur** : `bi_server_front_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -44,6 +50,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/AccountCreationTable.cs`
 - **Descripteur** : `bi_server_account_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -54,6 +61,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BattlepassEventTable.cs`
 - **Descripteur** : `bi_server_reward_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 10
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -73,6 +81,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIClientTelemetryNotification.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -91,6 +100,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIGameAnalyticsStat.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -103,6 +113,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIGameAnalyticsStats.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -113,6 +124,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIPlayerCheatModifiers.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -125,6 +137,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIPlayerGameStatistics.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 33
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -167,6 +180,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIPlayerInfo.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 19
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -195,6 +209,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/BIPlayerMMRInfo.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 10
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -214,6 +229,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientCosmeticsModifiedTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -226,6 +242,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientDeckModifiedTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -239,6 +256,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientErrorEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -249,6 +267,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientFTUEEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -263,6 +282,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientOptionModifiedEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -274,6 +294,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientShopErrorEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -287,6 +308,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientWalletBalanceTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -298,6 +320,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/ClientWalletEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -312,6 +335,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/DecksUpdatedTable.cs`
 - **Descripteur** : `bi_server_account_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -322,6 +346,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/DispatchBase.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -333,6 +358,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/EndOfGameEventTable.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -354,6 +380,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/EndOfSpectateEventTable.cs`
 - **Descripteur** : `bi_server_game_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -371,6 +398,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/EntitlementGrantedTable.cs`
 - **Descripteur** : `bi_server_reward_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -386,6 +414,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/MatchmakingEventTable.cs`
 - **Descripteur** : `bi_server_matchmaking_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -403,6 +432,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/PlayerMatchmakingInfo.cs`
 - **Descripteur** : `bi_server_matchmaking_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -424,6 +454,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/QuestClaimedTable.cs`
 - **Descripteur** : `bi_server_reward_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -440,6 +471,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/QuestProgressionTable.cs`
 - **Descripteur** : `bi_server_reward_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -457,6 +489,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/SampleClientTelemetryEventTable.cs`
 - **Descripteur** : `bi_client_telemetry_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -468,6 +501,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/SessionEndTable.cs`
 - **Descripteur** : `bi_server_front_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -478,6 +512,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `BusinessIntelligencePb/SessionStartTable.cs`
 - **Descripteur** : `bi_server_front_pb.proto` (package `business_intelligence_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -583,3 +618,89 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 | 2 | `CosmeticUnlock` | `WALLET_EVENT_REASON_COSMETIC_UNLOCK` |
 | 3 | `QuestReward` | `WALLET_EVENT_REASON_QUEST_REWARD` |
 | 4 | `ProgressionReward` | `WALLET_EVENT_REASON_PROGRESSION_REWARD` |
+
+## Énumérations `oneof`
+
+### `BiClientMessagesOneofCase`
+
+- **Fichier C#** : `BIClientTelemetryNotification.cs`
+- **Message** : `BIClientTelemetryNotification`
+- **Cas** : 9
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `SampleClientTelemetry` |
+| 2 | `ClientWalletTelemetry` |
+| 3 | `ClientFtueTelemetry` |
+| 4 | `ClientWalletBalanceTelemetry` |
+| 5 | `ClientErrorEventTelemetry` |
+| 6 | `ClientShopErrorTelemetry` |
+| 7 | `ClientOptionTelemetry` |
+| 9 | `ClientDeckModifiedTelemetry` |
+| 10 | `ClientCosmeticsModifiedTelemetry` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `BiClientTelemetryPbReflection` | reflection | `BiClientTelemetryPbReflection.cs` |
+| `BiServerAccountPbReflection` | reflection | `BiServerAccountPbReflection.cs` |
+| `BiServerCommonPbReflection` | reflection | `BiServerCommonPbReflection.cs` |
+| `BiServerFrontPbReflection` | reflection | `BiServerFrontPbReflection.cs` |
+| `BiServerGamePbReflection` | reflection | `BiServerGamePbReflection.cs` |
+| `BiServerMatchmakingPbReflection` | reflection | `BiServerMatchmakingPbReflection.cs` |
+| `BiServerRewardPbReflection` | reflection | `BiServerRewardPbReflection.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `BIClientDeckModifiedActionType` | enum | 5 |
+| `BIClientErrorType` | enum | 3 |
+| `BIClientOptionType` | enum | 2 |
+| `BIClientShopErrorType` | enum | 1 |
+| `BIMessageType` | enum | 2 |
+| `FTUEEventType` | enum | 16 |
+| `WalletEventReason` | enum | 5 |
+| `BiClientMessagesOneofCase` | enum oneof | 9 |
+| `ABetterChoiceExperiment` | message | 3 |
+| `ABetterChoiceExperiments` | message | 1 |
+| `ABExposureTable` | message | 2 |
+| `AccountCreationTable` | message | 1 |
+| `BattlepassEventTable` | message | 10 |
+| `BIClientTelemetryNotification` | message | 9 |
+| `BIGameAnalyticsStat` | message | 3 |
+| `BIGameAnalyticsStats` | message | 1 |
+| `BIPlayerCheatModifiers` | message | 3 |
+| `BIPlayerGameStatistics` | message | 33 |
+| `BIPlayerInfo` | message | 19 |
+| `BIPlayerMMRInfo` | message | 10 |
+| `ClientCosmeticsModifiedTable` | message | 3 |
+| `ClientDeckModifiedTable` | message | 4 |
+| `ClientErrorEventTable` | message | 1 |
+| `ClientFTUEEventTable` | message | 5 |
+| `ClientOptionModifiedEventTable` | message | 2 |
+| `ClientShopErrorEventTable` | message | 4 |
+| `ClientWalletBalanceTable` | message | 2 |
+| `ClientWalletEventTable` | message | 5 |
+| `DecksUpdatedTable` | message | 1 |
+| `DispatchBase` | message | 2 |
+| `EndOfGameEventTable` | message | 12 |
+| `EndOfSpectateEventTable` | message | 8 |
+| `EntitlementGrantedTable` | message | 6 |
+| `MatchmakingEventTable` | message | 8 |
+| `PlayerMatchmakingInfo` | message | 12 |
+| `QuestClaimedTable` | message | 7 |
+| `QuestProgressionTable` | message | 8 |
+| `SampleClientTelemetryEventTable` | message | 2 |
+| `SessionEndTable` | message | 1 |
+| `SessionStartTable` | message | 2 |
+| `BiClientTelemetryPbReflection` | reflection | 0 |
+| `BiServerAccountPbReflection` | reflection | 0 |
+| `BiServerCommonPbReflection` | reflection | 0 |
+| `BiServerFrontPbReflection` | reflection | 0 |
+| `BiServerGamePbReflection` | reflection | 0 |
+| `BiServerMatchmakingPbReflection` | reflection | 0 |
+| `BiServerRewardPbReflection` | reflection | 0 |

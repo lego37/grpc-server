@@ -1,6 +1,6 @@
 # Annexes — inventaire exhaustif de `RGame.Generated`
 
-Généré le 2026-10-31 par `serveur/analysis/rgame_generated_inventory.py`.
+Généré le 2026-11-08 par `serveur/analysis/rgame_generated_inventory.py`.
 **Ne pas éditer à la main** : relancer le script après toute mise à jour
 de l'inventaire.
 
@@ -44,3 +44,15 @@ un `†` : leur nom proto est dérivé du nom C#.
 - Les libellés d'enums C# perdent le préfixe proto
   (`BUILD_RELEASE_CBT3` → `Cbt3`) : comparer par **numéro**.
 - Les fichiers `*.proto.recovered.proto` vides sont ignorés.
+
+## Sections d'une annexe de namespace
+
+- **Messages** : champs (numéro, nom proto, type, label, `oneof`) et
+  **usage client** (reçu / envoyé / échange / interne).
+- **Énumérations** : valeurs et libellés proto.
+- **Énumérations `oneof`** : cas d'un `oneof` de message (`*OneofCase`).
+- **Services** : classes `*Service` et RPC (flux duplex).
+- **Infrastructure gRPC** : `*ServiceBase`, `*ServiceClient`,
+  `*PbReflection`, `__Helper_MessageCache`.
+- **Inventaire des types** : tous les types du namespace (messages,
+  enums, oneofs, services, infrastructure).

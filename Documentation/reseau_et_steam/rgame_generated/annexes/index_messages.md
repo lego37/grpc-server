@@ -1,6 +1,6 @@
 # Index des messages
 
-Généré le 2026-10-31. 596 messages, 2060 champs.
+Généré le 2026-11-08. 596 messages, 2060 champs.
 
 | Namespace | Message | Champs | Descripteur | Fichier C# |
 |---|---|---:|---|---|

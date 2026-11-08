@@ -372,5 +372,15 @@ Ces trois points sont listés dans
 | `QuestUtil.GetResultCount` | [`../quests_social/fonctions/01_comptage_quetes.md`](../quests_social/fonctions/01_comptage_quetes.md) |
 | `AlertContext.Create`, `AlertEventCreator.Initialize` | [`../quests_social/fonctions/02_alertes_pooling.md`](../quests_social/fonctions/02_alertes_pooling.md) |
 
+---
+
+## 26. Protos secondaires
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `rgame_generated_inventory.py` (rendu des annexes) | [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
+| messages / oneofs / services / infra par namespace | [`../reseau_et_steam/rgame_generated/annexes/index_services.md`](../reseau_et_steam/rgame_generated/annexes/index_services.md) |
+
+
 
 

@@ -400,6 +400,21 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | V10 | Couverture des 20 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _quest_types.txt` -> 20, 0 absent |
 | V11 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `quests_social/` |
 
+---
+
+## 2u. Protos secondaires (LOT-15)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| W1 | Table message/champ/numéro/oneof | **COMPLETED** | annexes `*Pb.md` régénérées |
+| W2 | Usage client | **COMPLETED** | section « Usage client » par message |
+| W3 | Énumérations oneof | **COMPLETED** | section « Énumérations `oneof` » |
+| W4 | Services + RPC | **COMPLETED** | section « Services » |
+| W5 | Infrastructure gRPC | **COMPLETED** | section « Infrastructure gRPC » |
+| W6 | 9 namespaces à 100 % | **COMPLETED** | `_audit_roadmap_types.py <9 ns>` -> 248, 0 absent |
+| W7 | Aucune affirmation inférée | **COMPLETED** | noms proto dérivés marqués `†` ; valeurs par numéro |
+
+
 
 
 

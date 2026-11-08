@@ -1,9 +1,12 @@
 # Annexe — namespace `AccountPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **38**
 - Énumérations : **0**
+- Énumérations oneof : **3**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **3**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/AccountClientConsumer.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 23
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -43,6 +47,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/AccountServerConsumer.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 27
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -79,6 +84,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/ClearLastGameConnectionInfoRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -90,6 +96,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/ClearLastGameConnectionInfoResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -100,6 +107,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/DebugCommandRequest.cs`
 - **Descripteur** : `account_debug_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -110,6 +118,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `AccountPb/DebugCommandResponse.cs`
 - **Descripteur** : `account_debug_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -118,6 +127,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/EndSessionNotification.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -128,6 +138,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetAccountFeatureFlagsRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -138,6 +149,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetAccountFeatureFlagsResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -149,6 +161,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetEndOfGameProgressionDependenciesRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -159,6 +172,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetEndOfGameProgressionDependenciesResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -172,6 +186,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetEndOfGameRateMatchDependenciesRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -183,6 +198,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetEndOfGameRateMatchDependenciesResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -196,6 +212,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetLastSessionRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -206,6 +223,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetLastSessionResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -216,6 +234,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetPlayerRatingRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -227,6 +246,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetPlayerRatingResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -240,6 +260,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetProgressionRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -250,6 +271,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/GetProgressionResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -261,6 +283,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/ProfileRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -271,6 +294,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/ProfileResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -281,6 +305,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveAccountFeatureFlagsRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -292,6 +317,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveAccountFeatureFlagsResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -300,6 +326,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveDeckRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -313,6 +340,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveDeckResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -323,6 +351,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveDecksRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -336,6 +365,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveDecksResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -346,6 +376,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveProgressionRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -358,6 +389,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveProgressionResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -366,6 +398,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveRatingRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -378,6 +411,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveRatingResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -386,6 +420,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SaveSelectedDeckRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -398,6 +433,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/StartSessionRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -414,6 +450,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/StartSessionResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -426,6 +463,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SteamIdBlockRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -437,6 +475,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/SteamIdBlockResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -448,6 +487,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/UpdateLastGameConnectionInfoRequest.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -459,6 +499,159 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `AccountPb/UpdateLastGameConnectionInfoResponse.cs`
 - **Descripteur** : `account_server_pb.proto` (package `account_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
+
+## Énumérations `oneof`
+
+### `AccountClientMessagesOneofCase`
+
+- **Fichier C#** : `AccountClientConsumer.cs`
+- **Message** : `AccountClientConsumer`
+- **Cas** : 21
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `StartSessionResponse` |
+| 11 | `ProfileResponse` |
+| 12 | `SaveDecksResponse` |
+| 14 | `SaveDeckResponse` |
+| 15 | `GetPlayerRatingResponse` |
+| 16 | `SaveRatingResponse` |
+| 17 | `GetProgressionResponse` |
+| 18 | `SaveProgressionResponse` |
+| 19 | `SteamIdBlockResponse` |
+| 20 | `GetLastSessionResponse` |
+| 21 | `GetAccountFeatureFlagsResponse` |
+| 22 | `SaveAccountFeatureFlagsResponse` |
+| 23 | `GetEndOfGameRateMatchDependenciesResponse` |
+| 24 | `UpdateLastGameConnInfoResponse` |
+| 25 | `SaveCosmeticLoadoutResponse` |
+| 26 | `ClearLastGameConnInfoResponse` |
+| 27 | `LockProgressionResponse` |
+| 28 | `GetEndOfGameProgressionDependenciesResponse` |
+| 29 | `GetSocialLinkRewardsResponse` |
+| 30 | `DebugCommandResponse` |
+| 31 | `SaveAccountSurveysCompletedResponse` |
+
+### `AccountServerMessagesOneofCase`
+
+- **Fichier C#** : `AccountServerConsumer.cs`
+- **Message** : `AccountServerConsumer`
+- **Cas** : 24
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `StartSessionRequest` |
+| 11 | `ProfileRequest` |
+| 12 | `SaveDecksRequest` |
+| 14 | `SaveDeckRequest` |
+| 15 | `SaveSelectedDeckRequest` |
+| 16 | `GetPlayerRatingRequest` |
+| 17 | `SaveRatingRequest` |
+| 18 | `GetProgressionRequest` |
+| 19 | `SaveProgressionRequest` |
+| 20 | `SteamIdBlockRequest` |
+| 21 | `GetLastSessionRequest` |
+| 22 | `EndSessionNotification` |
+| 23 | `GetAccountFeatureFlagsRequest` |
+| 24 | `SaveAccountFeatureFlagsRequest` |
+| 25 | `GetEndOfGameRateMatchDependenciesRequest` |
+| 26 | `UpdateLastGameConnInfoRequest` |
+| 27 | `SaveCosmeticLoadoutRequest` |
+| 28 | `ClearLastGameConnInfoRequest` |
+| 29 | `LockProgressionRequest` |
+| 30 | `UnlockProgressionNotification` |
+| 31 | `GetEndOfGameProgressionDependenciesRequest` |
+| 32 | `GetSocialLinkRewardsRequest` |
+| 33 | `DebugCommandRequest` |
+| 34 | `SaveAccountSurveysCompletedRequest` |
+
+### `DebugCommandOneofCase`
+
+- **Fichier C#** : `DebugCommandRequest.cs`
+- **Message** : `DebugCommandRequest`
+- **Cas** : 1
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `ResetFulfilledTwitchDrops` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `AccountService`
+
+- **Fichier C#** : `AccountService.cs`
+- **Descripteur** : `account_server_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `AccountConnection` | `AccountServerConsumer` | `AccountClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `AccountDebugServerPbReflection` | reflection | `AccountDebugServerPbReflection.cs` |
+| `AccountServerPbReflection` | reflection | `AccountServerPbReflection.cs` |
+| `AccountServiceBase` | service base | `AccountService.cs` |
+| `AccountServiceClient` | service client | `AccountService.cs` |
+| `__Helper_MessageCache` | cache de messages | `AccountService.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `AccountClientMessagesOneofCase` | enum oneof | 21 |
+| `AccountServerMessagesOneofCase` | enum oneof | 24 |
+| `DebugCommandOneofCase` | enum oneof | 1 |
+| `AccountClientConsumer` | message | 23 |
+| `AccountServerConsumer` | message | 27 |
+| `ClearLastGameConnectionInfoRequest` | message | 2 |
+| `ClearLastGameConnectionInfoResponse` | message | 1 |
+| `DebugCommandRequest` | message | 1 |
+| `DebugCommandResponse` | message | 0 |
+| `EndSessionNotification` | message | 1 |
+| `GetAccountFeatureFlagsRequest` | message | 1 |
+| `GetAccountFeatureFlagsResponse` | message | 2 |
+| `GetEndOfGameProgressionDependenciesRequest` | message | 1 |
+| `GetEndOfGameProgressionDependenciesResponse` | message | 4 |
+| `GetEndOfGameRateMatchDependenciesRequest` | message | 2 |
+| `GetEndOfGameRateMatchDependenciesResponse` | message | 4 |
+| `GetLastSessionRequest` | message | 1 |
+| `GetLastSessionResponse` | message | 1 |
+| `GetPlayerRatingRequest` | message | 2 |
+| `GetPlayerRatingResponse` | message | 4 |
+| `GetProgressionRequest` | message | 1 |
+| `GetProgressionResponse` | message | 2 |
+| `ProfileRequest` | message | 1 |
+| `ProfileResponse` | message | 1 |
+| `SaveAccountFeatureFlagsRequest` | message | 2 |
+| `SaveAccountFeatureFlagsResponse` | message | 0 |
+| `SaveDeckRequest` | message | 4 |
+| `SaveDeckResponse` | message | 1 |
+| `SaveDecksRequest` | message | 4 |
+| `SaveDecksResponse` | message | 1 |
+| `SaveProgressionRequest` | message | 3 |
+| `SaveProgressionResponse` | message | 0 |
+| `SaveRatingRequest` | message | 3 |
+| `SaveRatingResponse` | message | 0 |
+| `SaveSelectedDeckRequest` | message | 3 |
+| `StartSessionRequest` | message | 7 |
+| `StartSessionResponse` | message | 3 |
+| `SteamIdBlockRequest` | message | 2 |
+| `SteamIdBlockResponse` | message | 2 |
+| `UpdateLastGameConnectionInfoRequest` | message | 2 |
+| `UpdateLastGameConnectionInfoResponse` | message | 0 |
+| `AccountDebugServerPbReflection` | reflection | 0 |
+| `AccountServerPbReflection` | reflection | 0 |
+| `AccountService` | service | 1 |
+| `AccountServiceBase` | service base | 0 |
+| `AccountServiceClient` | service client | 0 |

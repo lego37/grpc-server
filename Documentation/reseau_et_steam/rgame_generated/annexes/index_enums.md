@@ -1,6 +1,6 @@
 # Index des énumérations
 
-Généré le 2026-10-31. 81 énumérations, 823 valeurs.
+Généré le 2026-11-08. 81 énumérations, 823 valeurs.
 
 | Namespace | Énumération | Valeurs | Descripteur | Fichier C# |
 |---|---|---:|---|---|

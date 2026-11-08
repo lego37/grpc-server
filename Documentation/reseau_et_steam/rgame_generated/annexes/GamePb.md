@@ -1,9 +1,12 @@
 # Annexe — namespace `GamePb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **127**
 - Énumérations : **10**
+- Énumérations oneof : **10**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **8**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/AbilityConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 32
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -52,6 +56,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/AIPlayerAssignmentNotification.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -64,6 +69,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/AIPlayerConnectInfo.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -75,6 +81,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/ApplyStatusEffectsAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -85,6 +92,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/ArmyConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -101,6 +109,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/ArmyModifiers.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -112,6 +121,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/AttachUnitArmyAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -123,6 +133,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `GamePb/AttackAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -131,6 +142,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/AttackAbilityUpgrade.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -142,6 +154,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/AttackConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 10
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -161,6 +174,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/AttackModifierConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -175,6 +189,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/BuildExpansionAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -183,6 +198,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CadenceRules.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -194,6 +210,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CameraCommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -204,6 +221,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CancelDelayedCommandAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -212,6 +230,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Charges.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -225,6 +244,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CommandData.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -237,6 +257,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ConnectRequest.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -254,6 +275,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ConnectResponse.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -262,6 +284,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ContinuesAreaDamageAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -276,6 +299,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateEntityAction.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -290,6 +314,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateGameNotification.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -301,6 +326,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateGameRequest.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -319,6 +345,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateGameResponse.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -330,6 +357,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateUnitAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -341,6 +369,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/CreateUnitFromDeckAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -351,6 +380,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugAddResourceCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -363,6 +393,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugChangeArmyCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -376,6 +407,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugChangeGameInstanceSpeed.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -387,6 +419,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -405,6 +438,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugKillAllCombatUnitCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -415,6 +449,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugKillUnitsCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -425,6 +460,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugModifyDamageCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -435,6 +471,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugModifyFogOfWarCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -445,6 +482,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugModifyPlayerControlCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -455,6 +493,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugTeleportCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -468,6 +507,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DebugUpdateGameConfigCommand.cs`
 - **Descripteur** : `game_debug_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -478,6 +518,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DeckConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -488,6 +529,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DespawnAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -498,6 +540,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DynamicArmyConfig.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -509,6 +552,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/DynamicGameConfig.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -519,6 +563,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EmoteCommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -529,6 +574,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EndGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -537,6 +583,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EnterTargetAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -547,6 +594,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EntityAttribute.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -558,6 +606,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EntityAttributeModifier.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -569,6 +618,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EntityConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 29
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -607,6 +657,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/EntityLabel.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -618,6 +669,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ExecuteCommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -630,6 +682,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ExecuteCommandEntityTypeData.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -642,6 +695,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ExpansionComponent.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -652,6 +706,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/FundSourceComponent.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -665,6 +720,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameClientConsumer.cs`
 - **Descripteur** : `game_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -686,6 +742,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 18
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -713,6 +770,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameData.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -724,6 +782,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameEnded.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -735,6 +794,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameFilters.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 29
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -773,6 +833,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GamelModeInformation.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -785,6 +846,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameServerConsumer.cs`
 - **Descripteur** : `game_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -803,6 +865,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GameStarted.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -814,6 +877,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GetGameVersion.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -822,6 +886,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GetGameVersionResponse.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -832,6 +897,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GlobalConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 50
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -891,6 +957,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GlobalOutOfCombat.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -901,6 +968,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GrantImmunityArmyAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -911,6 +979,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/GrantModifierArmyAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -922,6 +991,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Hardpoint.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -934,6 +1004,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/HoldPositionAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -942,6 +1013,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InputAction.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -956,6 +1028,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InputActionQueue.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -966,6 +1039,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InputActions.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -982,6 +1056,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InputActionsByPlayer.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -994,6 +1069,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InputActionsEncoded.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1004,6 +1080,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/InstantCommandData.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1012,6 +1089,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/JoinArmyAction.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1025,6 +1103,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/JoinedGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1042,6 +1121,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/JoinGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1057,6 +1137,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/JoinMatchmakingQueue.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1071,6 +1152,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/JoinMatchmakingQueueAsParty.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1083,6 +1165,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/LabelFilter.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1094,6 +1177,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/LeaveGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1102,6 +1186,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/LeftGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1114,6 +1199,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/LoadTargetAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1125,6 +1211,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/MapConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1139,6 +1226,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ModifierConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1153,6 +1241,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/MoveAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1161,6 +1250,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/OptionalInt64.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1171,6 +1261,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/OutOfCombatUpgrade.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1182,6 +1273,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PatrolAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1190,6 +1282,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PerformActionAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1206,6 +1299,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PerformActionConfig.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1218,6 +1312,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PerformSummon.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1228,6 +1323,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PerformTeleport.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1238,6 +1334,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PerformTeleportToNearest.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1251,6 +1348,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PingCommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1262,6 +1360,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PlaceUnitAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1272,6 +1371,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/PlayerInput.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1285,6 +1385,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Position.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1297,6 +1398,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Prerequisite.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1309,6 +1411,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ProjectileConfig.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 10
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1328,6 +1431,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/RallyPointAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1336,6 +1440,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ReadyToPlay.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1344,6 +1449,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Replay.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1355,6 +1461,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/ResourceCost.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1367,6 +1474,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/Rotation.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1380,6 +1488,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SelfDestructAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1388,6 +1497,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SelfDestructDeniedAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1396,6 +1506,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SetupAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1410,6 +1521,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SpawnWorkerAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1418,6 +1530,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SprayCommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1428,6 +1541,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/StartGame.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1436,6 +1550,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/StatusEffectConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1449,6 +1564,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/SuddenDeathRules.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1460,6 +1576,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/TargetAbilityConstraint.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1473,6 +1590,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/TargetGroundCommandData.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1483,6 +1601,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/TargetPriorityFilter.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1494,6 +1613,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/TargetPriorityFilterConfig.cs`
 - **Descripteur** : `game_config_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1505,6 +1625,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/TargetUnitCommandData.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1517,6 +1638,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UICommand.cs`
 - **Descripteur** : `game_messages_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1530,6 +1652,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UnitSetupData.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1542,6 +1665,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UnitUpgrade.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1553,6 +1677,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UnloadAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1564,6 +1689,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UpgradeAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1574,6 +1700,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/UpgradeTechBuilding.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1586,6 +1713,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/WeaponConfig.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1599,6 +1727,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/WorkerAbility.cs`
 - **Descripteur** : `game_abilities_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1607,6 +1736,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `GamePb/WorkerLocationsComponent.cs`
 - **Descripteur** : `game_structures_pb.proto` (package `game_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1762,3 +1892,358 @@ Message sans champ : marqueur de notification ou de réponse.
 | 1 | `Unit` | `UNIT` |
 | 2 | `DebugRendering` | `DEBUG_RENDERING` |
 | 3 | `Presentation` | `PRESENTATION` |
+
+## Énumérations `oneof`
+
+### `AbilityOneofCase`
+
+- **Fichier C#** : `AbilityConfig.cs`
+- **Message** : `AbilityConfig`
+- **Cas** : 24
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `MoveAbility` |
+| 11 | `AttackAbility` |
+| 12 | `ApplyStatusEffectsAbility` |
+| 13 | `HoldPositionAbility` |
+| 14 | `UpgradeAbility` |
+| 15 | `RallyPointAbility` |
+| 16 | `PatrolAbility` |
+| 17 | `SpawnWorkerAbility` |
+| 18 | `WorkerAbility` |
+| 19 | `BuildExpansionAbility` |
+| 20 | `SetupAbility` |
+| 21 | `LoadtargetAbility` |
+| 22 | `EntertargetAbility` |
+| 23 | `UnloadAbility` |
+| 24 | `SelfDestructAbility` |
+| 25 | `CreateUnitFromDeckAbility` |
+| 26 | `PerformActionAbility` |
+| 27 | `ContinuesAreaDamageAbility` |
+| 28 | `DespawnAbility` |
+| 29 | `CancelDelayedCommandAbility` |
+| 30 | `SelfDestructDeniedAbility` |
+| 31 | `AttachUnitArmyAbility` |
+| 32 | `GrantImmunityArmyAbility` |
+| 33 | `GrantModifierArmyAbility` |
+
+### `ActionOneofCase`
+
+- **Fichier C#** : `InputAction.cs`
+- **Message** : `InputAction`
+- **Cas** : 5
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `ExecuteCommand` |
+| 2 | `CreateEntity` |
+| 3 | `JoinArmy` |
+| 4 | `DebugCommand` |
+| 5 | `UiCommand` |
+
+### `CommandDataOneofCase`
+
+- **Fichier C#** : `CommandData.cs`
+- **Message** : `CommandData`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `InstantCommandData` |
+| 2 | `TargetUnitCommandData` |
+| 3 | `TargetGroundCommandData` |
+
+### `CommandOneofCase`
+
+- **Fichier C#** : `DebugCommand.cs`
+- **Message** : `DebugCommand`
+- **Cas** : 9
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `ModifyPlayerControl` |
+| 2 | `ModifyDamage` |
+| 3 | `ModifyFogOfWar` |
+| 4 | `KillAllCombatUnit` |
+| 5 | `AddResources` |
+| 6 | `Teleport` |
+| 7 | `KillUnits` |
+| 8 | `UpdateGameConfig` |
+| 9 | `ChangeArmy` |
+
+### `CommandOneofCase`
+
+- **Fichier C#** : `UICommand.cs`
+- **Message** : `UICommand`
+- **Cas** : 4
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `PingCommand` |
+| 2 | `EmoteCommand` |
+| 3 | `SprayCommand` |
+| 4 | `CameraCommand` |
+
+### `GameClientMessagesOneofCase`
+
+- **Fichier C#** : `GameClientConsumer.cs`
+- **Message** : `GameClientConsumer`
+- **Cas** : 10
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `InputActionsEncoded` |
+| 11 | `JoinedGame` |
+| 12 | `GameStarted` |
+| 13 | `GameEnded` |
+| 14 | `LeftGame` |
+| 15 | `CreateGameResponse` |
+| 16 | `ConnectResponse` |
+| 17 | `EndOfGameResponse` |
+| 18 | `AiAssignmentNotification` |
+| 19 | `DisconnectNotification` |
+
+### `GameServerMessagesOneofCase`
+
+- **Fichier C#** : `GameServerConsumer.cs`
+- **Message** : `GameServerConsumer`
+- **Cas** : 8
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `JoinGame` |
+| 11 | `EndGame` |
+| 12 | `LeaveGame` |
+| 13 | `PlayerInput` |
+| 14 | `DebugChangeGameInstanceSpeed` |
+| 15 | `ReadyToPlay` |
+| 16 | `ConnectRequest` |
+| 17 | `EndOfGameRequest` |
+
+### `PerformActionOneofCase`
+
+- **Fichier C#** : `PerformActionConfig.cs`
+- **Message** : `PerformActionConfig`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `PerformSummon` |
+| 2 | `PerformTeleport` |
+| 3 | `PerformTeleportToNearest` |
+
+### `UnitSetupDataOneofCase`
+
+- **Fichier C#** : `UnitSetupData.cs`
+- **Message** : `UnitSetupData`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `Expansion` |
+| 2 | `FundSource` |
+| 3 | `WorkerLocations` |
+
+### `UpgradeOneofCase`
+
+- **Fichier C#** : `UpgradeAbility.cs`
+- **Message** : `UpgradeAbility`
+- **Cas** : 1
+
+| Nombre | Cas |
+|---:|---|
+| 1 | `UpgradeTechBuilding` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `GameService`
+
+- **Fichier C#** : `GameService.cs`
+- **Descripteur** : `game_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `GameConnection` | `GameServerConsumer` | `GameClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `GameAbilitiesPbReflection` | reflection | `GameAbilitiesPbReflection.cs` |
+| `GameConfigPbReflection` | reflection | `GameConfigPbReflection.cs` |
+| `GameDebugPbReflection` | reflection | `GameDebugPbReflection.cs` |
+| `GameMessagesPbReflection` | reflection | `GameMessagesPbReflection.cs` |
+| `GamePbReflection` | reflection | `GamePbReflection.cs` |
+| `GameServiceBase` | service base | `GameService.cs` |
+| `GameServiceClient` | service client | `GameService.cs` |
+| `__Helper_MessageCache` | cache de messages | `GameService.cs` |
+| `GameStructuresPbReflection` | reflection | `GameStructuresPbReflection.cs` |
+| `GameTypesPbReflection` | reflection | `GameTypesPbReflection.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `AIPlayerAssignmentState` | enum | 3 |
+| `ArmyFilterType` | enum | 5 |
+| `AttributeModifierType` | enum | 2 |
+| `AttributeType` | enum | 15 |
+| `EntityCast` | enum | 3 |
+| `EntityFlag` | enum | 3 |
+| `EntityState` | enum | 16 |
+| `FoWPersistenceType` | enum | 3 |
+| `GameInstanceState` | enum | 4 |
+| `LabelRegistryType` | enum | 4 |
+| `AbilityOneofCase` | enum oneof | 24 |
+| `ActionOneofCase` | enum oneof | 5 |
+| `CommandDataOneofCase` | enum oneof | 3 |
+| `CommandOneofCase` | enum oneof | 9 |
+| `CommandOneofCase` | enum oneof | 4 |
+| `GameClientMessagesOneofCase` | enum oneof | 10 |
+| `GameServerMessagesOneofCase` | enum oneof | 8 |
+| `PerformActionOneofCase` | enum oneof | 3 |
+| `UnitSetupDataOneofCase` | enum oneof | 3 |
+| `UpgradeOneofCase` | enum oneof | 1 |
+| `AbilityConfig` | message | 32 |
+| `AIPlayerAssignmentNotification` | message | 3 |
+| `AIPlayerConnectInfo` | message | 2 |
+| `ApplyStatusEffectsAbility` | message | 1 |
+| `ArmyConfig` | message | 7 |
+| `ArmyModifiers` | message | 2 |
+| `AttachUnitArmyAbility` | message | 2 |
+| `AttackAbility` | message | 0 |
+| `AttackAbilityUpgrade` | message | 2 |
+| `AttackConfig` | message | 10 |
+| `AttackModifierConfig` | message | 5 |
+| `BuildExpansionAbility` | message | 0 |
+| `CadenceRules` | message | 2 |
+| `CameraCommand` | message | 1 |
+| `CancelDelayedCommandAbility` | message | 0 |
+| `Charges` | message | 4 |
+| `CommandData` | message | 3 |
+| `ConnectRequest` | message | 8 |
+| `ConnectResponse` | message | 0 |
+| `ContinuesAreaDamageAbility` | message | 5 |
+| `CreateEntityAction` | message | 5 |
+| `CreateGameNotification` | message | 2 |
+| `CreateGameRequest` | message | 9 |
+| `CreateGameResponse` | message | 2 |
+| `CreateUnitAbility` | message | 2 |
+| `CreateUnitFromDeckAbility` | message | 1 |
+| `DebugAddResourceCommand` | message | 3 |
+| `DebugChangeArmyCommand` | message | 4 |
+| `DebugChangeGameInstanceSpeed` | message | 2 |
+| `DebugCommand` | message | 9 |
+| `DebugKillAllCombatUnitCommand` | message | 1 |
+| `DebugKillUnitsCommand` | message | 1 |
+| `DebugModifyDamageCommand` | message | 1 |
+| `DebugModifyFogOfWarCommand` | message | 1 |
+| `DebugModifyPlayerControlCommand` | message | 1 |
+| `DebugTeleportCommand` | message | 4 |
+| `DebugUpdateGameConfigCommand` | message | 1 |
+| `DeckConfig` | message | 1 |
+| `DespawnAbility` | message | 1 |
+| `DynamicArmyConfig` | message | 2 |
+| `DynamicGameConfig` | message | 1 |
+| `EmoteCommand` | message | 1 |
+| `EndGame` | message | 0 |
+| `EnterTargetAbility` | message | 1 |
+| `EntityAttribute` | message | 2 |
+| `EntityAttributeModifier` | message | 2 |
+| `EntityConfig` | message | 29 |
+| `EntityLabel` | message | 2 |
+| `ExecuteCommand` | message | 3 |
+| `ExecuteCommandEntityTypeData` | message | 3 |
+| `ExpansionComponent` | message | 1 |
+| `FundSourceComponent` | message | 4 |
+| `GameClientConsumer` | message | 12 |
+| `GameConfig` | message | 18 |
+| `GameData` | message | 2 |
+| `GameEnded` | message | 2 |
+| `GameFilters` | message | 29 |
+| `GamelModeInformation` | message | 3 |
+| `GameServerConsumer` | message | 9 |
+| `GameStarted` | message | 2 |
+| `GetGameVersion` | message | 0 |
+| `GetGameVersionResponse` | message | 1 |
+| `GlobalConfig` | message | 50 |
+| `GlobalOutOfCombat` | message | 1 |
+| `GrantImmunityArmyAbility` | message | 1 |
+| `GrantModifierArmyAbility` | message | 2 |
+| `Hardpoint` | message | 3 |
+| `HoldPositionAbility` | message | 0 |
+| `InputAction` | message | 5 |
+| `InputActionQueue` | message | 1 |
+| `InputActions` | message | 7 |
+| `InputActionsByPlayer` | message | 3 |
+| `InputActionsEncoded` | message | 1 |
+| `InstantCommandData` | message | 0 |
+| `JoinArmyAction` | message | 4 |
+| `JoinedGame` | message | 8 |
+| `JoinGame` | message | 6 |
+| `JoinMatchmakingQueue` | message | 5 |
+| `JoinMatchmakingQueueAsParty` | message | 3 |
+| `LabelFilter` | message | 2 |
+| `LeaveGame` | message | 0 |
+| `LeftGame` | message | 3 |
+| `LoadTargetAbility` | message | 2 |
+| `MapConfig` | message | 5 |
+| `ModifierConfig` | message | 5 |
+| `MoveAbility` | message | 0 |
+| `OptionalInt64` | message | 1 |
+| `OutOfCombatUpgrade` | message | 2 |
+| `PatrolAbility` | message | 0 |
+| `PerformActionAbility` | message | 7 |
+| `PerformActionConfig` | message | 3 |
+| `PerformSummon` | message | 1 |
+| `PerformTeleport` | message | 1 |
+| `PerformTeleportToNearest` | message | 4 |
+| `PingCommand` | message | 2 |
+| `PlaceUnitAbility` | message | 1 |
+| `PlayerInput` | message | 4 |
+| `Position` | message | 3 |
+| `Prerequisite` | message | 3 |
+| `ProjectileConfig` | message | 10 |
+| `RallyPointAbility` | message | 0 |
+| `ReadyToPlay` | message | 0 |
+| `Replay` | message | 2 |
+| `ResourceCost` | message | 3 |
+| `Rotation` | message | 4 |
+| `SelfDestructAbility` | message | 0 |
+| `SelfDestructDeniedAbility` | message | 0 |
+| `SetupAbility` | message | 5 |
+| `SpawnWorkerAbility` | message | 0 |
+| `SprayCommand` | message | 1 |
+| `StartGame` | message | 0 |
+| `StatusEffectConfig` | message | 4 |
+| `SuddenDeathRules` | message | 2 |
+| `TargetAbilityConstraint` | message | 4 |
+| `TargetGroundCommandData` | message | 1 |
+| `TargetPriorityFilter` | message | 2 |
+| `TargetPriorityFilterConfig` | message | 2 |
+| `TargetUnitCommandData` | message | 3 |
+| `UICommand` | message | 4 |
+| `UnitSetupData` | message | 3 |
+| `UnitUpgrade` | message | 2 |
+| `UnloadAbility` | message | 2 |
+| `UpgradeAbility` | message | 1 |
+| `UpgradeTechBuilding` | message | 3 |
+| `WeaponConfig` | message | 4 |
+| `WorkerAbility` | message | 0 |
+| `WorkerLocationsComponent` | message | 1 |
+| `GameAbilitiesPbReflection` | reflection | 0 |
+| `GameConfigPbReflection` | reflection | 0 |
+| `GameDebugPbReflection` | reflection | 0 |
+| `GameMessagesPbReflection` | reflection | 0 |
+| `GamePbReflection` | reflection | 0 |
+| `GameStructuresPbReflection` | reflection | 0 |
+| `GameTypesPbReflection` | reflection | 0 |
+| `GameService` | service | 1 |
+| `GameServiceBase` | service base | 0 |
+| `GameServiceClient` | service client | 0 |

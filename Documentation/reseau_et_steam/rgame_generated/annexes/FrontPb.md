@@ -1,9 +1,12 @@
 # Annexe — namespace `FrontPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **93**
 - Énumérations : **3**
+- Énumérations oneof : **5**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **5**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `FrontPb/CancelInviteToPartyRequest.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -22,6 +26,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `FrontPb/CancelInviteToPartyResponse.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -32,6 +37,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `FrontPb/ChangeLobbyGameMode.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -42,6 +48,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `FrontPb/ClearLastGameConnectionInfoRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -52,6 +59,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `FrontPb/ClearLastGameConnectionInfoResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -60,6 +68,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ClientCheckVersionRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -70,6 +79,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ClientCheckVersionResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -80,6 +90,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/CreateLobbyRequest.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -97,6 +108,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/CreateLobbyResponse.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -107,6 +119,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/CustomGameCreatedNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -118,6 +131,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugAddJudgeTimingCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -128,6 +142,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugClearFeatureFlagsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -136,6 +151,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugClearMatchmakingRatingCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -146,6 +162,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugClearProgressionCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -154,6 +171,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugClearSurveyStatusCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -162,6 +180,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugCommandNotification.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 27
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -198,6 +217,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugCompleteAllQuestsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -206,6 +226,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugFakeSocialLinkRewardsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -217,6 +238,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABBattlePassXPMultiplierCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -227,6 +249,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABFTUEGradCondsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -239,6 +262,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABFTUEGradCondsGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -249,6 +273,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABLosingBotProbabilityInPGCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -259,6 +284,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABPGBotDifficultyGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -269,6 +295,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABPGProgressionGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -279,6 +306,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABPostGradLosingBotGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -289,6 +317,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABPostGradLosingBotProbCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -300,6 +329,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABPostPGLosingBotGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -310,6 +340,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABQuestGroupCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -320,6 +351,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceABShowIntelBarAtStartCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -330,6 +362,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceGrantQuestsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -340,6 +373,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceNextDailyLoginRewardGrantCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -348,6 +382,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugForceServerBasedDisconnectCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -358,6 +393,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugGameInstanceListNotification.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -368,6 +404,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugInfoUpdateNotification.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -381,6 +418,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugMatchmakingQueueNotification.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -391,6 +429,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugModifyStatSourceCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -404,6 +443,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugResetFulfilledTwitchDropsCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -412,6 +452,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugSetExternalRatingCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -423,6 +464,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugSetFeatureFlagCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -433,6 +475,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugSetMatchmakingRatingCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -445,6 +488,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DebugSetServerTimeTravelCommand.cs`
 - **Descripteur** : `front_debug_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -455,6 +499,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/DisbandPartyNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -465,6 +510,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/FreeUnitRotationChangedNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -475,6 +521,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/FrontClientConsumer.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 34
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -518,6 +565,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/FrontServerConsumer.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 33
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -560,6 +608,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/GetFilteredEnvironmentsRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -570,6 +619,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/GetFilteredEnvironmentsResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -581,6 +631,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/GetGameVersions.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -589,6 +640,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/GetGameVersionsResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -599,6 +651,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/InvitePlayerToPartyRequest.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 14
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -622,6 +675,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/InvitePlayerToPartyResponse.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -635,6 +689,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/KickLobbyMember.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -645,6 +700,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LeaveLobby.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -653,6 +709,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LobbyClosedNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -664,6 +721,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LobbyStateNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -676,6 +734,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LobbyStateUpdateAction.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -693,6 +752,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LoginRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -705,6 +765,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/LoginResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 20
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -734,6 +795,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/MatchmakingGameFoundNotification.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -744,6 +806,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/MatchmakingQueueInfo.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -760,6 +823,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PartyDisbandedNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -770,6 +834,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PartyInviteReplyRequest.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 11
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -790,6 +855,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PartyInviteReplyResponse.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -804,6 +870,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PartyInviteRequestNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -818,6 +885,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PartyInviteUpdateNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -834,6 +902,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PlayerShouldCheckForNewQuestsNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -845,6 +914,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ProfileRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -853,6 +923,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ProfileResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -863,6 +934,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/PromoteLobbyHost.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -873,6 +945,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ReadyToStartLobbyGame.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -885,6 +958,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveDeckRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -896,6 +970,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveDeckResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -906,6 +981,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveDecksRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -917,6 +993,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveDecksResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -927,6 +1004,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveProfileNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -937,6 +1015,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SaveSelectedDeckRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -947,6 +1026,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SentRichPresenceJoinRequestNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -957,6 +1037,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ServerFlags.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -972,6 +1053,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/ServiceEventNotification.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -987,6 +1069,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SteamLoginRequest.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -998,6 +1081,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/SteamLoginResponse.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1008,6 +1092,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/Survey1CriteriaMetNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1016,6 +1101,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/TryStartLobbyGame.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1028,6 +1114,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/Tutorial01Complete.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1036,6 +1123,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/Tutorial02Complete.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1044,6 +1132,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/TutorialPartCompleteNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1055,6 +1144,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateCosmetics.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1066,6 +1156,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateDeck.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1076,6 +1167,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateInGameStatusNotification.cs`
 - **Descripteur** : `front_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1086,6 +1178,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateLobbyMember.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1099,6 +1192,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateLobbyStateRequest.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1110,6 +1204,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateLobbyStateResponse.cs`
 - **Descripteur** : `front_party_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1120,6 +1215,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `FrontPb/UpdateMatchmakingAvailability.cs`
 - **Descripteur** : `front_matchmaking_pb.proto` (package `front_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1163,3 +1259,292 @@ Message sans champ : marqueur de notification ou de réponse.
 | 0 | `Accepted` | `PARTY_INVITE_STATE_ACCEPTED` |
 | 1 | `Declined` | `PARTY_INVITE_STATE_DECLINED` |
 | 2 | `Canceled` | `PARTY_INVITE_STATE_CANCELED` |
+
+## Énumérations `oneof`
+
+### `DebugCommandOneofCase`
+
+- **Fichier C#** : `DebugCommandNotification.cs`
+- **Message** : `DebugCommandNotification`
+- **Cas** : 27
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `ClearProgression` |
+| 11 | `ModifyStatSource` |
+| 12 | `ClearFeatureFlags` |
+| 13 | `SetFeatureFlag` |
+| 14 | `SetExternalRating` |
+| 15 | `SetServerTimeTravel` |
+| 16 | `ClearMatchmakingRating` |
+| 17 | `SetMatchmakingRating` |
+| 18 | `ForceGrantQuests` |
+| 19 | `ForceAbQuestGroup` |
+| 20 | `CompleteAllQuests` |
+| 21 | `ForceAbLosingBotPgProb` |
+| 22 | `ForceAbLosingBotPostGradGroup` |
+| 23 | `ForceAbLosingBotPostPgGroup` |
+| 24 | `ForceAbFtueGradCondsGroup` |
+| 25 | `ForceAbBattlepassXpMultiplier` |
+| 26 | `AddJudgeTiming` |
+| 27 | `ForceNextDailyLoginRewardGrant` |
+| 28 | `ForceServerBasedDisconnect` |
+| 29 | `ForceAbFtueGradConds` |
+| 30 | `ForceAbPostGradLosingBotProb` |
+| 31 | `ResetFulfilledTwitchDrops` |
+| 32 | `ForceAbPgProgressionGroup` |
+| 33 | `ForceAbPgBotDifficultyGroup` |
+| 34 | `FakeSocialLinkRewards` |
+| 35 | `ForceAbShowIntelBarAtStart` |
+| 36 | `ClearSurveyStatus` |
+
+### `FrontClientMessagesOneofCase`
+
+- **Fichier C#** : `FrontClientConsumer.cs`
+- **Message** : `FrontClientConsumer`
+- **Cas** : 32
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `VersionResponse` |
+| 11 | `FilteredEnvironmentsResponse` |
+| 12 | `LoginResponse` |
+| 13 | `DebugInfoUpdate` |
+| 14 | `MatchmakingQueueUpdate` |
+| 15 | `CreateGameResponse` |
+| 16 | `MatchmakingGameFoundNotification` |
+| 17 | `ProfileResponse` |
+| 18 | `SaveDecksResponse` |
+| 19 | `GetGameVersionsResponse` |
+| 20 | `SaveProfileNotification` |
+| 21 | `InvitePlayerToPartyResponse` |
+| 22 | `CancelInviteToPartyResponse` |
+| 23 | `PartyInviteUpdateNotification` |
+| 24 | `PartyInviteRequestNotification` |
+| 25 | `PartyInviteReplyResponse` |
+| 26 | `PartyDisbandedNotification` |
+| 27 | `SaveDeckResponse` |
+| 28 | `CustomGameCreatedNotification` |
+| 29 | `CreateLobbyResponse` |
+| 30 | `UpdateLobbyStateResponse` |
+| 31 | `LobbyStateNotification` |
+| 32 | `LobbyClosedNotification` |
+| 33 | `ServiceEventNotification` |
+| 34 | `ReconcileProgressionResponse` |
+| 35 | `FreeUnitRotationChangedNotification` |
+| 36 | `SaveCosmeticLoadoutRequest` |
+| 37 | `ClearLastGameConnInfoResponse` |
+| 38 | `ValidateJudgeLoginResponse` |
+| 39 | `JudgePayResponse` |
+| 40 | `JudgeTimingNotification` |
+| 41 | `DisconnectNotification` |
+
+### `FrontServerMessagesOneofCase`
+
+- **Fichier C#** : `FrontServerConsumer.cs`
+- **Message** : `FrontServerConsumer`
+- **Cas** : 32
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `CheckClientVersion` |
+| 11 | `GetFilteredEnvironments` |
+| 12 | `SteamLoginRequest` |
+| 13 | `UpdateDeck` |
+| 14 | `JoinMatchmakingQueue` |
+| 15 | `LeaveMatchmakingQueue` |
+| 17 | `CreateGameRequest` |
+| 18 | `ForceMatchmakingBatch` |
+| 19 | `UpdateInGameStatusNotification` |
+| 20 | `ProfileRequest` |
+| 21 | `SaveDecksRequest` |
+| 22 | `GetGameVersions` |
+| 23 | `InvitePlayerToPartyRequest` |
+| 24 | `CancelInviteToPartyRequest` |
+| 25 | `PartyInviteReplyRequest` |
+| 26 | `JoinMatchmakingQueueAsParty` |
+| 27 | `DisbandPartyNotification` |
+| 28 | `SaveDeckRequest` |
+| 29 | `SaveSelectedDeckRequest` |
+| 30 | `SentRichPresenceJoinRequestNotification` |
+| 31 | `BiClientTelemetryNotification` |
+| 32 | `DebugCommandNotification` |
+| 33 | `CreateLobbyRequest` |
+| 34 | `UpdateLobbyStateRequest` |
+| 35 | `TutorialPartCompleteNotification` |
+| 36 | `ReconcileProgressionRequest` |
+| 37 | `SaveCosmeticLoadoutRequest` |
+| 38 | `ClearLastGameConnInfoRequest` |
+| 39 | `ValidateJudgeLoginRequest` |
+| 40 | `JudgePayRequest` |
+| 41 | `ReportPayNotification` |
+| 42 | `Survey1CriteriaMetNotification` |
+
+### `TutorialPartOneofCase`
+
+- **Fichier C#** : `TutorialPartCompleteNotification.cs`
+- **Message** : `TutorialPartCompleteNotification`
+- **Cas** : 2
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `Tutorial01Complete` |
+| 11 | `Tutorial02Complete` |
+
+### `UpdateActionsOneofCase`
+
+- **Fichier C#** : `LobbyStateUpdateAction.cs`
+- **Message** : `LobbyStateUpdateAction`
+- **Cas** : 8
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `ChangeMode` |
+| 11 | `UpdateMember` |
+| 12 | `PromoteHost` |
+| 13 | `KickMember` |
+| 14 | `LeaveLobby` |
+| 15 | `StartGame` |
+| 16 | `ReadyToStart` |
+| 17 | `UpdateCosmetics` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `FrontService`
+
+- **Fichier C#** : `FrontService.cs`
+- **Descripteur** : `front_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `FrontConnection` | `FrontServerConsumer` | `FrontClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `FrontDebugPbReflection` | reflection | `FrontDebugPbReflection.cs` |
+| `FrontMatchmakingPbReflection` | reflection | `FrontMatchmakingPbReflection.cs` |
+| `FrontPartyPbReflection` | reflection | `FrontPartyPbReflection.cs` |
+| `FrontPbReflection` | reflection | `FrontPbReflection.cs` |
+| `FrontServiceBase` | service base | `FrontService.cs` |
+| `FrontServiceClient` | service client | `FrontService.cs` |
+| `__Helper_MessageCache` | cache de messages | `FrontService.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `DebugModifyStatType` | enum | 2 |
+| `LobbyCloseType` | enum | 4 |
+| `PartyInviteState` | enum | 3 |
+| `DebugCommandOneofCase` | enum oneof | 27 |
+| `FrontClientMessagesOneofCase` | enum oneof | 32 |
+| `FrontServerMessagesOneofCase` | enum oneof | 32 |
+| `TutorialPartOneofCase` | enum oneof | 2 |
+| `UpdateActionsOneofCase` | enum oneof | 8 |
+| `CancelInviteToPartyRequest` | message | 2 |
+| `CancelInviteToPartyResponse` | message | 1 |
+| `ChangeLobbyGameMode` | message | 1 |
+| `ClearLastGameConnectionInfoRequest` | message | 1 |
+| `ClearLastGameConnectionInfoResponse` | message | 0 |
+| `ClientCheckVersionRequest` | message | 1 |
+| `ClientCheckVersionResponse` | message | 1 |
+| `CreateLobbyRequest` | message | 8 |
+| `CreateLobbyResponse` | message | 1 |
+| `CustomGameCreatedNotification` | message | 2 |
+| `DebugAddJudgeTimingCommand` | message | 1 |
+| `DebugClearFeatureFlagsCommand` | message | 0 |
+| `DebugClearMatchmakingRatingCommand` | message | 1 |
+| `DebugClearProgressionCommand` | message | 0 |
+| `DebugClearSurveyStatusCommand` | message | 0 |
+| `DebugCommandNotification` | message | 27 |
+| `DebugCompleteAllQuestsCommand` | message | 0 |
+| `DebugFakeSocialLinkRewardsCommand` | message | 2 |
+| `DebugForceABBattlePassXPMultiplierCommand` | message | 1 |
+| `DebugForceABFTUEGradCondsCommand` | message | 3 |
+| `DebugForceABFTUEGradCondsGroupCommand` | message | 1 |
+| `DebugForceABLosingBotProbabilityInPGCommand` | message | 1 |
+| `DebugForceABPGBotDifficultyGroupCommand` | message | 1 |
+| `DebugForceABPGProgressionGroupCommand` | message | 1 |
+| `DebugForceABPostGradLosingBotGroupCommand` | message | 1 |
+| `DebugForceABPostGradLosingBotProbCommand` | message | 2 |
+| `DebugForceABPostPGLosingBotGroupCommand` | message | 1 |
+| `DebugForceABQuestGroupCommand` | message | 1 |
+| `DebugForceABShowIntelBarAtStartCommand` | message | 1 |
+| `DebugForceGrantQuestsCommand` | message | 1 |
+| `DebugForceNextDailyLoginRewardGrantCommand` | message | 0 |
+| `DebugForceServerBasedDisconnectCommand` | message | 1 |
+| `DebugGameInstanceListNotification` | message | 1 |
+| `DebugInfoUpdateNotification` | message | 4 |
+| `DebugMatchmakingQueueNotification` | message | 1 |
+| `DebugModifyStatSourceCommand` | message | 4 |
+| `DebugResetFulfilledTwitchDropsCommand` | message | 0 |
+| `DebugSetExternalRatingCommand` | message | 2 |
+| `DebugSetFeatureFlagCommand` | message | 1 |
+| `DebugSetMatchmakingRatingCommand` | message | 3 |
+| `DebugSetServerTimeTravelCommand` | message | 1 |
+| `DisbandPartyNotification` | message | 1 |
+| `FreeUnitRotationChangedNotification` | message | 1 |
+| `FrontClientConsumer` | message | 34 |
+| `FrontServerConsumer` | message | 33 |
+| `GetFilteredEnvironmentsRequest` | message | 1 |
+| `GetFilteredEnvironmentsResponse` | message | 2 |
+| `GetGameVersions` | message | 0 |
+| `GetGameVersionsResponse` | message | 1 |
+| `InvitePlayerToPartyRequest` | message | 14 |
+| `InvitePlayerToPartyResponse` | message | 4 |
+| `KickLobbyMember` | message | 1 |
+| `LeaveLobby` | message | 0 |
+| `LobbyClosedNotification` | message | 2 |
+| `LobbyStateNotification` | message | 3 |
+| `LobbyStateUpdateAction` | message | 8 |
+| `LoginRequest` | message | 3 |
+| `LoginResponse` | message | 20 |
+| `MatchmakingGameFoundNotification` | message | 1 |
+| `MatchmakingQueueInfo` | message | 7 |
+| `PartyDisbandedNotification` | message | 1 |
+| `PartyInviteReplyRequest` | message | 11 |
+| `PartyInviteReplyResponse` | message | 5 |
+| `PartyInviteRequestNotification` | message | 5 |
+| `PartyInviteUpdateNotification` | message | 7 |
+| `PlayerShouldCheckForNewQuestsNotification` | message | 2 |
+| `ProfileRequest` | message | 0 |
+| `ProfileResponse` | message | 1 |
+| `PromoteLobbyHost` | message | 1 |
+| `ReadyToStartLobbyGame` | message | 3 |
+| `SaveDeckRequest` | message | 2 |
+| `SaveDeckResponse` | message | 1 |
+| `SaveDecksRequest` | message | 2 |
+| `SaveDecksResponse` | message | 1 |
+| `SaveProfileNotification` | message | 1 |
+| `SaveSelectedDeckRequest` | message | 1 |
+| `SentRichPresenceJoinRequestNotification` | message | 1 |
+| `ServerFlags` | message | 6 |
+| `ServiceEventNotification` | message | 6 |
+| `SteamLoginRequest` | message | 2 |
+| `SteamLoginResponse` | message | 1 |
+| `Survey1CriteriaMetNotification` | message | 0 |
+| `TryStartLobbyGame` | message | 3 |
+| `Tutorial01Complete` | message | 0 |
+| `Tutorial02Complete` | message | 0 |
+| `TutorialPartCompleteNotification` | message | 2 |
+| `UpdateCosmetics` | message | 2 |
+| `UpdateDeck` | message | 1 |
+| `UpdateInGameStatusNotification` | message | 1 |
+| `UpdateLobbyMember` | message | 4 |
+| `UpdateLobbyStateRequest` | message | 2 |
+| `UpdateLobbyStateResponse` | message | 1 |
+| `UpdateMatchmakingAvailability` | message | 1 |
+| `FrontDebugPbReflection` | reflection | 0 |
+| `FrontMatchmakingPbReflection` | reflection | 0 |
+| `FrontPartyPbReflection` | reflection | 0 |
+| `FrontPbReflection` | reflection | 0 |
+| `FrontService` | service | 1 |
+| `FrontServiceBase` | service base | 0 |
+| `FrontServiceClient` | service client | 0 |

@@ -1,9 +1,12 @@
 # Annexe — namespace `CommonPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **211**
 - Énumérations : **35**
+- Énumérations oneof : **2**
+- Services : **0**
+- Types d'infrastructure (gRPC) : **11**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABetterChoiceExperiment.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -23,6 +27,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -34,6 +39,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingBotDifficultyAdjustment.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -48,6 +54,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingBotDifficultyConfigGroup.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -58,6 +65,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingGroupProvingGrounds.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -68,6 +76,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingGroupQuestIds.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -78,6 +87,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingInPGBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -88,6 +98,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingLosingBotProbabilityValues.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -98,6 +109,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingPGBotDifficultyAdjustmentByGameMode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -109,6 +121,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingPostPGBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -119,6 +132,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ABTestingProbabilityValue.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -131,6 +145,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AccountData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -145,6 +160,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AccountSocialLinkData.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -158,6 +174,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICharacter.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -169,6 +186,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICharacterDefinition.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -181,6 +199,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICheatModifier.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -193,6 +212,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICheatModifierByDifficultyLevel.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -204,6 +224,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICheatModifierByRating.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -215,6 +236,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -230,6 +252,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIConfigsByGameMode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -243,6 +266,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICosmetic.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -254,6 +278,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AICosmeticCollection.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -275,6 +300,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIDeck.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -286,6 +312,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -300,6 +327,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIPlayerInfo.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -315,6 +343,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIPlayerMatchmakingContext.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -326,6 +355,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIPlayerNameConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -337,6 +367,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIProfileByWeight.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -348,6 +379,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIRating.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -359,6 +391,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIS_EnabledConf.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -372,6 +405,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIS_GameTrackingReport.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -385,6 +419,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AIS_Instructions.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -397,6 +432,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/Alliance.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -408,6 +444,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AnalyticsPlayerEmote.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -419,6 +456,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AnalyticsPlayerIntelligenceBarAction.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -430,6 +468,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AnalyticsPlayerPing.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -441,6 +480,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AnalyticsPlayerSpray.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -452,6 +492,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AnalyticsUIActions.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -465,6 +506,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/AppRequestInfo.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -477,6 +519,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ArmyGameAnalyticsTracker.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -487,6 +530,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ArmyStatTracker.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -497,6 +541,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ArmyTimestamps.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -509,6 +554,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/BattlePassConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -521,6 +567,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/BattlePassRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -533,6 +580,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/BattlePassState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -544,6 +592,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/BICommonFields.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 10
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -563,6 +612,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ClientConfig.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -579,6 +629,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ClientStatTracker.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -591,6 +642,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/ConnectedHandshakeNotification.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -601,6 +653,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/Cosmetic.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -611,6 +664,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/CosmeticLoadout.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -632,6 +686,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/Country.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -642,6 +697,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/Criterion.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -654,6 +710,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/CriterionStat.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -664,6 +721,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/CurrentDeckRequest.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -674,6 +732,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/CurrentDeckResponse.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -687,6 +746,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -698,6 +758,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardItemConfig.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -709,6 +770,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardItemState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -723,6 +785,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardTrackConfig.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -734,6 +797,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardTrackKey.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -744,6 +808,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardTrackRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -755,6 +820,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyLoginRewardTrackState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -767,6 +833,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyQuestProgression.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -777,6 +844,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyQuestsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -788,6 +856,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DailyQuestsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -798,6 +867,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DebugResetFulfilledTwitchDropsCommand.cs`
 - **Descripteur** : `common_debug_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -809,6 +879,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/Deck.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -821,6 +892,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DeviceProfile.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -832,6 +904,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DevLoginData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -842,6 +915,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `CommonPb/DisconnectNotification.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -850,6 +924,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/DllProfile.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -860,6 +935,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EndOfGameGamePlayedReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -870,6 +946,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EndOfGameProgressionReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -881,6 +958,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EndOfGameQuestReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -893,6 +971,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EndOfGameRequest.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 18
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -920,6 +999,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EndOfGameResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -935,6 +1015,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/Entitlement.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -946,6 +1027,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/EnvironmentConfig.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -960,6 +1042,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ExpansionTimestamp.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -971,6 +1054,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ForceMatchmakingBatch.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -979,6 +1063,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/FreeUnitRotationConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -990,6 +1075,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/FreeUnitRotationManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1000,6 +1086,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameAnalyticsStat.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1011,6 +1098,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameAnalyticsStatSource.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1022,6 +1110,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameAnalyticsStatTracker.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1034,6 +1123,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameConfigParameters.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1046,6 +1136,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameConnectionInfo.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1061,6 +1152,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameHandle.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1071,6 +1163,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GamePlayedRecord.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1085,6 +1178,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GamePlayerInfo.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 25
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1119,6 +1213,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GameStatTracker.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1129,6 +1224,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GetSocialLinkRewardsRequest.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1140,6 +1236,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GetSocialLinkRewardsResponse.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1152,6 +1249,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/GrantedNewReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1166,6 +1264,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/HandledDrops.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1177,6 +1276,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/JudgeLoginData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1191,6 +1291,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/JudgePayRequest.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1202,6 +1303,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/JudgePayResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1212,6 +1314,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/JudgeTimingNotification.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1222,6 +1325,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/JudgeTimingResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1232,6 +1336,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LeaveMatchmakingQueue.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1242,6 +1347,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LobbyGameModeConfig.cs`
 - **Descripteur** : `common_party_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1254,6 +1360,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LobbyMember.cs`
 - **Descripteur** : `common_party_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1272,6 +1379,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LobbyPermissions.cs`
 - **Descripteur** : `common_party_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1283,6 +1391,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LobbyState.cs`
 - **Descripteur** : `common_party_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1298,6 +1407,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LockProgressionRequest.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1308,6 +1418,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/LockProgressionResponse.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1316,6 +1427,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingContext.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1327,6 +1439,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingPartyMember.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1344,6 +1457,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingQueueRewardConditions.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1356,6 +1470,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingQueueUpdate.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1373,6 +1488,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingQueueUpdateNotification.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1384,6 +1500,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingRating.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 13
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1406,6 +1523,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingRegionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1416,6 +1534,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MatchmakingRegionMapping.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1427,6 +1546,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/MessageContext.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1438,6 +1558,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/OnboardingGraduationConditions.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1450,6 +1571,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/OnboardingGraduationConditionsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1460,6 +1582,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerGameHandle.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1471,6 +1594,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerHandle.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1482,6 +1606,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerHandleWithName.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1495,6 +1620,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerMatchmakingContext.cs`
 - **Descripteur** : `common_matchmaking_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1506,6 +1632,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerName.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1517,6 +1644,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeight.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1528,6 +1656,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeightsByCountryCode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1539,6 +1668,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeightsByRegion.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1550,6 +1680,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerProgression.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1565,6 +1696,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerSeasonalProgression.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1578,6 +1710,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayerSessionHandle.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1588,6 +1721,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/PlayersQueuedTogether.cs`
 - **Descripteur** : `common_game_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1598,6 +1732,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProbeConnectionNotification.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -1606,6 +1741,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProfileData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 16
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1631,6 +1767,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProfileId.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1641,6 +1778,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProfileLocks.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1652,6 +1790,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionConfig.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1663,6 +1802,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionCriteria.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1674,6 +1814,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionItemConfig.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1686,6 +1827,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionItemState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1700,6 +1842,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionKey.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1711,6 +1854,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1729,6 +1873,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1741,6 +1886,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProgressionState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1753,6 +1899,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ProvingGroundsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1763,6 +1910,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestConfig.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1776,6 +1924,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestItemState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1789,6 +1938,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestKey.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1800,6 +1950,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestProgression.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1810,6 +1961,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1822,6 +1974,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1835,6 +1988,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/QuestStateAndStatSource.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1846,6 +2000,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RatingsData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1858,6 +2013,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RecentGameHistory.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1868,6 +2024,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ReconcileProgressionRequest.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1881,6 +2038,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ReconcileProgressionResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1893,6 +2051,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ReportPayNotification.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1905,6 +2064,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RestrictedPlayerNameConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1919,6 +2079,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RestrictedRegionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1930,6 +2091,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/Reward.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1943,6 +2105,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemEntitlement.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1953,6 +2116,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemEntitlementList.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1963,6 +2127,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemFeatureUnlock.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1973,6 +2138,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemFeatureUnlockList.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1983,6 +2149,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemStat.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -1993,6 +2160,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RewardItemStatList.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2003,6 +2171,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/RolePermissions.cs`
 - **Descripteur** : `common_party_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2014,6 +2183,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SaveAccountSurveysCompletedRequest.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2025,6 +2195,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SaveAccountSurveysCompletedResponse.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -2033,6 +2204,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SaveCosmeticLoadoutRequest.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2044,6 +2216,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SaveCosmeticLoadoutResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -2052,6 +2225,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SeasonConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2063,6 +2237,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SeasonManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2074,6 +2249,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SeasonRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2087,6 +2263,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ServerConfig.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2104,6 +2281,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ServiceDataConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2121,6 +2299,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ServiceEventInformation.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2134,6 +2313,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ServiceGeneralSettingsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2144,6 +2324,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ServiceHandle.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2154,6 +2335,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SessionTime.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2164,6 +2346,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2174,6 +2357,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkDrop.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2185,6 +2369,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkDropList.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2197,6 +2382,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkReward.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2207,6 +2393,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkRewardConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2217,6 +2404,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkRewardItemConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2228,6 +2416,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SocialLinkRewardItemState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 7
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2244,6 +2433,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SoftCurrencyGrantBundleSize.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2255,6 +2445,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/StatSource.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2266,6 +2457,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/StatSourceCollection.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2278,6 +2470,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SteamItem.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2293,6 +2486,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SteamLoginRequestData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2310,6 +2504,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SteamLoginResponseData.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2321,6 +2516,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveyCompletedState.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2334,6 +2530,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveyConfig.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2347,6 +2544,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveyCriteria.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2357,6 +2555,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveyEnvironmentConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2374,6 +2573,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveyManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2385,6 +2585,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/SurveysCompleted.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2397,6 +2598,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/TechTimestamp.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2409,6 +2611,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/UnlockProgressionNotification.cs`
 - **Descripteur** : `common_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2419,6 +2622,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/UnlockSocialAccountLinkNotification.cs`
 - **Descripteur** : `common_social_link_server_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2429,6 +2633,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/UnreleasedGameDataConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2439,6 +2644,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ValidateJudgeLoginRequest.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2451,6 +2657,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/ValidateJudgeLoginResponse.cs`
 - **Descripteur** : `common_data_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2464,6 +2671,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/VersionBuild.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2474,6 +2682,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/VersionConfig.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2486,6 +2695,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/VersionResponse.cs`
 - **Descripteur** : `common_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2499,6 +2709,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2511,6 +2722,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2521,6 +2733,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsProgression.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -2532,6 +2745,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsRuntimeState.cs`
 - **Descripteur** : `common_reward_pb.proto` (package `common_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -3034,3 +3248,313 @@ Message sans champ : marqueur de notification ou de réponse.
 | 0 | `None` | `TECH_TIER_NONE` |
 | 1 | `Basic` | `TECH_TIER_BASIC` |
 | 2 | `Advanced` | `TECH_TIER_ADVANCED` |
+
+## Énumérations `oneof`
+
+### `RewardItemOneofCase`
+
+- **Fichier C#** : `Reward.cs`
+- **Message** : `Reward`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 5 | `Entitlement` |
+| 6 | `FeatureUnlock` |
+| 7 | `Stats` |
+
+### `RewardOneofCase`
+
+- **Fichier C#** : `GrantedNewReward.cs`
+- **Message** : `GrantedNewReward`
+- **Cas** : 5
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `ProgressionReward` |
+| 11 | `GamePlayedReward` |
+| 12 | `QuestReward` |
+| 13 | `DailyLoginReward` |
+| 14 | `SocialLinkReward` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `CommonDataPbReflection` | reflection | `CommonDataPbReflection.cs` |
+| `CommonDebugServerPbReflection` | reflection | `CommonDebugServerPbReflection.cs` |
+| `CommonErrorsPbReflection` | reflection | `CommonErrorsPbReflection.cs` |
+| `CommonGamePbReflection` | reflection | `CommonGamePbReflection.cs` |
+| `CommonMatchmakingPbReflection` | reflection | `CommonMatchmakingPbReflection.cs` |
+| `CommonPartyPbReflection` | reflection | `CommonPartyPbReflection.cs` |
+| `CommonPbReflection` | reflection | `CommonPbReflection.cs` |
+| `CommonRewardPbReflection` | reflection | `CommonRewardPbReflection.cs` |
+| `CommonServerPbReflection` | reflection | `CommonServerPbReflection.cs` |
+| `CommonServiceDataPbReflection` | reflection | `CommonServiceDataPbReflection.cs` |
+| `CommonSocialLinkServerPbReflection` | reflection | `CommonSocialLinkServerPbReflection.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `ABTestingGroup` | enum | 3 |
+| `AIReason` | enum | 7 |
+| `AIS_FactType` | enum | 8 |
+| `AIS_ReportDataStatusType` | enum | 3 |
+| `AIS_TrackingReportPeriodType` | enum | 2 |
+| `BuildRelease` | enum | 5 |
+| `CriterionOperator` | enum | 1 |
+| `CriterionStatType` | enum | 21 |
+| `Emotion` | enum | 4 |
+| `Error` | enum | 9 |
+| `FeatureUnlockBit` | enum | 6 |
+| `GameAnalyticsStatType` | enum | 10 |
+| `GameMode` | enum | 7 |
+| `IntelligenceBarAction` | enum | 2 |
+| `LobbyRole` | enum | 3 |
+| `LobbyStatus` | enum | 6 |
+| `MatchmakingLeague` | enum | 9 |
+| `PartyType` | enum | 5 |
+| `PermissionType` | enum | 7 |
+| `PlayerNameCategory` | enum | 9 |
+| `PlayerPartyStatus` | enum | 4 |
+| `PracticeVsAIInitiation` | enum | 3 |
+| `ProgressionOperator` | enum | 2 |
+| `ProgressionSourceType` | enum | 3 |
+| `QuestType` | enum | 2 |
+| `Region` | enum | 3 |
+| `RewardSourceType` | enum | 9 |
+| `RewardState` | enum | 3 |
+| `RewardType` | enum | 3 |
+| `ServiceDeployType` | enum | 5 |
+| `SocialLinkTypeFlag` | enum | 2 |
+| `SteamDigitalCurrencyType` | enum | 3 |
+| `SurveyNumber` | enum | 5 |
+| `TechBuilding` | enum | 3 |
+| `TechTier` | enum | 3 |
+| `RewardItemOneofCase` | enum oneof | 3 |
+| `RewardOneofCase` | enum oneof | 5 |
+| `ABetterChoiceExperiment` | message | 3 |
+| `ABTestingBotConfig` | message | 2 |
+| `ABTestingBotDifficultyAdjustment` | message | 5 |
+| `ABTestingBotDifficultyConfigGroup` | message | 1 |
+| `ABTestingGroupProvingGrounds` | message | 1 |
+| `ABTestingGroupQuestIds` | message | 1 |
+| `ABTestingInPGBotConfig` | message | 1 |
+| `ABTestingLosingBotProbabilityValues` | message | 1 |
+| `ABTestingPGBotDifficultyAdjustmentByGameMode` | message | 2 |
+| `ABTestingPostPGBotConfig` | message | 1 |
+| `ABTestingProbabilityValue` | message | 3 |
+| `AccountData` | message | 5 |
+| `AccountSocialLinkData` | message | 4 |
+| `AICharacter` | message | 2 |
+| `AICharacterDefinition` | message | 3 |
+| `AICheatModifier` | message | 3 |
+| `AICheatModifierByDifficultyLevel` | message | 2 |
+| `AICheatModifierByRating` | message | 2 |
+| `AIConfig` | message | 6 |
+| `AIConfigsByGameMode` | message | 4 |
+| `AICosmetic` | message | 2 |
+| `AICosmeticCollection` | message | 12 |
+| `AIDeck` | message | 2 |
+| `AIManagementConfig` | message | 5 |
+| `AIPlayerInfo` | message | 6 |
+| `AIPlayerMatchmakingContext` | message | 2 |
+| `AIPlayerNameConfig` | message | 2 |
+| `AIProfileByWeight` | message | 2 |
+| `AIRating` | message | 2 |
+| `AIS_EnabledConf` | message | 4 |
+| `AIS_GameTrackingReport` | message | 4 |
+| `AIS_Instructions` | message | 3 |
+| `Alliance` | message | 2 |
+| `AnalyticsPlayerEmote` | message | 2 |
+| `AnalyticsPlayerIntelligenceBarAction` | message | 2 |
+| `AnalyticsPlayerPing` | message | 2 |
+| `AnalyticsPlayerSpray` | message | 2 |
+| `AnalyticsUIActions` | message | 4 |
+| `AppRequestInfo` | message | 3 |
+| `ArmyGameAnalyticsTracker` | message | 1 |
+| `ArmyStatTracker` | message | 1 |
+| `ArmyTimestamps` | message | 3 |
+| `BattlePassConfig` | message | 3 |
+| `BattlePassRuntimeState` | message | 3 |
+| `BattlePassState` | message | 2 |
+| `BICommonFields` | message | 10 |
+| `ClientConfig` | message | 7 |
+| `ClientStatTracker` | message | 3 |
+| `ConnectedHandshakeNotification` | message | 1 |
+| `Cosmetic` | message | 1 |
+| `CosmeticLoadout` | message | 12 |
+| `Country` | message | 1 |
+| `Criterion` | message | 3 |
+| `CriterionStat` | message | 1 |
+| `CurrentDeckRequest` | message | 1 |
+| `CurrentDeckResponse` | message | 4 |
+| `DailyLoginReward` | message | 2 |
+| `DailyLoginRewardItemConfig` | message | 2 |
+| `DailyLoginRewardItemState` | message | 5 |
+| `DailyLoginRewardTrackConfig` | message | 2 |
+| `DailyLoginRewardTrackKey` | message | 1 |
+| `DailyLoginRewardTrackRuntimeState` | message | 2 |
+| `DailyLoginRewardTrackState` | message | 3 |
+| `DailyQuestProgression` | message | 1 |
+| `DailyQuestsConfig` | message | 2 |
+| `DailyQuestsManagementConfig` | message | 1 |
+| `DebugResetFulfilledTwitchDropsCommand` | message | 2 |
+| `Deck` | message | 3 |
+| `DeviceProfile` | message | 2 |
+| `DevLoginData` | message | 1 |
+| `DisconnectNotification` | message | 0 |
+| `DllProfile` | message | 1 |
+| `EndOfGameGamePlayedReward` | message | 1 |
+| `EndOfGameProgressionReward` | message | 2 |
+| `EndOfGameQuestReward` | message | 3 |
+| `EndOfGameRequest` | message | 18 |
+| `EndOfGameResponse` | message | 6 |
+| `Entitlement` | message | 2 |
+| `EnvironmentConfig` | message | 5 |
+| `ExpansionTimestamp` | message | 2 |
+| `ForceMatchmakingBatch` | message | 0 |
+| `FreeUnitRotationConfig` | message | 2 |
+| `FreeUnitRotationManagementConfig` | message | 1 |
+| `GameAnalyticsStat` | message | 2 |
+| `GameAnalyticsStatSource` | message | 2 |
+| `GameAnalyticsStatTracker` | message | 3 |
+| `GameConfigParameters` | message | 3 |
+| `GameConnectionInfo` | message | 6 |
+| `GameHandle` | message | 1 |
+| `GamePlayedRecord` | message | 5 |
+| `GamePlayerInfo` | message | 25 |
+| `GameStatTracker` | message | 1 |
+| `GetSocialLinkRewardsRequest` | message | 2 |
+| `GetSocialLinkRewardsResponse` | message | 3 |
+| `GrantedNewReward` | message | 5 |
+| `HandledDrops` | message | 2 |
+| `JudgeLoginData` | message | 5 |
+| `JudgePayRequest` | message | 2 |
+| `JudgePayResponse` | message | 1 |
+| `JudgeTimingNotification` | message | 1 |
+| `JudgeTimingResponse` | message | 1 |
+| `LeaveMatchmakingQueue` | message | 1 |
+| `LobbyGameModeConfig` | message | 3 |
+| `LobbyMember` | message | 9 |
+| `LobbyPermissions` | message | 2 |
+| `LobbyState` | message | 6 |
+| `LockProgressionRequest` | message | 1 |
+| `LockProgressionResponse` | message | 0 |
+| `MatchmakingContext` | message | 2 |
+| `MatchmakingPartyMember` | message | 8 |
+| `MatchmakingQueueRewardConditions` | message | 3 |
+| `MatchmakingQueueUpdate` | message | 8 |
+| `MatchmakingQueueUpdateNotification` | message | 2 |
+| `MatchmakingRating` | message | 13 |
+| `MatchmakingRegionManagementConfig` | message | 1 |
+| `MatchmakingRegionMapping` | message | 2 |
+| `MessageContext` | message | 2 |
+| `OnboardingGraduationConditions` | message | 3 |
+| `OnboardingGraduationConditionsConfig` | message | 1 |
+| `PlayerGameHandle` | message | 2 |
+| `PlayerHandle` | message | 2 |
+| `PlayerHandleWithName` | message | 4 |
+| `PlayerMatchmakingContext` | message | 2 |
+| `PlayerName` | message | 2 |
+| `PlayerNameCategoryWeight` | message | 2 |
+| `PlayerNameCategoryWeightsByCountryCode` | message | 2 |
+| `PlayerNameCategoryWeightsByRegion` | message | 2 |
+| `PlayerProgression` | message | 6 |
+| `PlayerSeasonalProgression` | message | 4 |
+| `PlayerSessionHandle` | message | 1 |
+| `PlayersQueuedTogether` | message | 1 |
+| `ProbeConnectionNotification` | message | 0 |
+| `ProfileData` | message | 16 |
+| `ProfileId` | message | 1 |
+| `ProfileLocks` | message | 2 |
+| `ProgressionConfig` | message | 2 |
+| `ProgressionCriteria` | message | 2 |
+| `ProgressionItemConfig` | message | 3 |
+| `ProgressionItemState` | message | 5 |
+| `ProgressionKey` | message | 2 |
+| `ProgressionManagementConfig` | message | 9 |
+| `ProgressionRuntimeState` | message | 3 |
+| `ProgressionState` | message | 3 |
+| `ProvingGroundsManagementConfig` | message | 1 |
+| `QuestConfig` | message | 4 |
+| `QuestItemState` | message | 4 |
+| `QuestKey` | message | 2 |
+| `QuestProgression` | message | 1 |
+| `QuestRuntimeState` | message | 3 |
+| `QuestState` | message | 4 |
+| `QuestStateAndStatSource` | message | 2 |
+| `RatingsData` | message | 3 |
+| `RecentGameHistory` | message | 1 |
+| `ReconcileProgressionRequest` | message | 4 |
+| `ReconcileProgressionResponse` | message | 3 |
+| `ReportPayNotification` | message | 3 |
+| `RestrictedPlayerNameConfig` | message | 5 |
+| `RestrictedRegionManagementConfig` | message | 2 |
+| `Reward` | message | 4 |
+| `RewardItemEntitlement` | message | 1 |
+| `RewardItemEntitlementList` | message | 1 |
+| `RewardItemFeatureUnlock` | message | 1 |
+| `RewardItemFeatureUnlockList` | message | 1 |
+| `RewardItemStat` | message | 1 |
+| `RewardItemStatList` | message | 1 |
+| `RolePermissions` | message | 2 |
+| `SaveAccountSurveysCompletedRequest` | message | 2 |
+| `SaveAccountSurveysCompletedResponse` | message | 0 |
+| `SaveCosmeticLoadoutRequest` | message | 2 |
+| `SaveCosmeticLoadoutResponse` | message | 0 |
+| `SeasonConfig` | message | 2 |
+| `SeasonManagementConfig` | message | 2 |
+| `SeasonRuntimeState` | message | 4 |
+| `ServerConfig` | message | 8 |
+| `ServiceDataConfig` | message | 8 |
+| `ServiceEventInformation` | message | 4 |
+| `ServiceGeneralSettingsConfig` | message | 1 |
+| `ServiceHandle` | message | 1 |
+| `SessionTime` | message | 1 |
+| `SocialLinkConfig` | message | 1 |
+| `SocialLinkDrop` | message | 2 |
+| `SocialLinkDropList` | message | 3 |
+| `SocialLinkReward` | message | 1 |
+| `SocialLinkRewardConfig` | message | 1 |
+| `SocialLinkRewardItemConfig` | message | 2 |
+| `SocialLinkRewardItemState` | message | 7 |
+| `SoftCurrencyGrantBundleSize` | message | 2 |
+| `StatSource` | message | 2 |
+| `StatSourceCollection` | message | 3 |
+| `SteamItem` | message | 6 |
+| `SteamLoginRequestData` | message | 8 |
+| `SteamLoginResponseData` | message | 2 |
+| `SurveyCompletedState` | message | 4 |
+| `SurveyConfig` | message | 4 |
+| `SurveyCriteria` | message | 1 |
+| `SurveyEnvironmentConfig` | message | 8 |
+| `SurveyManagementConfig` | message | 2 |
+| `SurveysCompleted` | message | 3 |
+| `TechTimestamp` | message | 3 |
+| `UnlockProgressionNotification` | message | 1 |
+| `UnlockSocialAccountLinkNotification` | message | 1 |
+| `UnreleasedGameDataConfig` | message | 1 |
+| `ValidateJudgeLoginRequest` | message | 3 |
+| `ValidateJudgeLoginResponse` | message | 4 |
+| `VersionBuild` | message | 1 |
+| `VersionConfig` | message | 3 |
+| `VersionResponse` | message | 4 |
+| `WeeklyQuestsConfig` | message | 3 |
+| `WeeklyQuestsManagementConfig` | message | 1 |
+| `WeeklyQuestsProgression` | message | 2 |
+| `WeeklyQuestsRuntimeState` | message | 1 |
+| `CommonDataPbReflection` | reflection | 0 |
+| `CommonDebugServerPbReflection` | reflection | 0 |
+| `CommonErrorsPbReflection` | reflection | 0 |
+| `CommonGamePbReflection` | reflection | 0 |
+| `CommonMatchmakingPbReflection` | reflection | 0 |
+| `CommonPartyPbReflection` | reflection | 0 |
+| `CommonPbReflection` | reflection | 0 |
+| `CommonRewardPbReflection` | reflection | 0 |
+| `CommonServerPbReflection` | reflection | 0 |
+| `CommonServiceDataPbReflection` | reflection | 0 |
+| `CommonSocialLinkServerPbReflection` | reflection | 0 |

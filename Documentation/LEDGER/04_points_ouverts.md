@@ -590,6 +590,25 @@ récompenses UI = LOT-12.
 ---
 
 
+## 5quinquies. Protos secondaires (LOT-15) — résolu
+
+**Statut** : **résolu** pour les 9 namespaces secondaires (248 types).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| messages + champs + numéros + oneof | **résolu** | annexes `*Pb.md` régénérées |
+| usage client | **résolu** | déduit des consumers |
+| énumérations oneof (`*OneofCase`) | **résolu** | section « Énumérations `oneof` » |
+| services (`*Service` + RPC duplex) | **résolu** | section « Services » |
+| infrastructure gRPC | **résolu** | `*ServiceBase`/`*ServiceClient`/`*PbReflection`/`__Helper_MessageCache` |
+| couverture des 248 types | **résolu** | `_audit_roadmap_types.py <namespaces>` -> 248, 0 absent |
+
+**Limites explicites** : 2 descripteurs jamais récupérés (`common_service_data_pb`,
+`bi_server_common_pb`) -> annexe `sans_descripteur.md` (noms proto dérivés `†`).
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

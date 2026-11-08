@@ -1,6 +1,6 @@
 # Annexe — `Sim` et `Uncapped.Flatbuffers`
 
-Généré le 2026-10-31. **Ne pas éditer.**
+Généré le 2026-11-08. **Ne pas éditer.**
 
 Ces types ne sont pas du protobuf : ce sont des enums, structures et
 tables FlatBuffers du runtime de simulation. Ils ne transitent pas par

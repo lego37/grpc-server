@@ -1,9 +1,12 @@
 # Annexe — namespace `RewardPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **6**
 - Énumérations : **1**
+- Énumérations oneof : **2**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **2**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/EndOfGameResponse.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -24,6 +28,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/PlayerProgressionData.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -38,6 +43,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/RewardClientConsumer.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -52,6 +58,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/RewardServerConsumer.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -66,6 +73,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/ServiceEventRequest.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -83,6 +91,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `RewardPb/ServiceEventResponse.cs`
 - **Descripteur** : `reward_server_pb.proto` (package `reward_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -107,3 +116,72 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 | 0 | `EndOfGame` | `PROGRESSION_AND_REWARDS_EVENT_TYPE_END_OF_GAME` |
 | 1 | `Reconcile` | `PROGRESSION_AND_REWARDS_EVENT_TYPE_RECONCILE` |
 | 2 | `ServiceEvent` | `PROGRESSION_AND_REWARDS_EVENT_TYPE_SERVICE_EVENT` |
+
+## Énumérations `oneof`
+
+### `RewardClientMessagesOneofCase`
+
+- **Fichier C#** : `RewardClientConsumer.cs`
+- **Message** : `RewardClientConsumer`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `EndOfGameResponse` |
+| 11 | `ReconcileProgressionResponse` |
+| 12 | `ServiceEventResponse` |
+
+### `RewardServerMessagesOneofCase`
+
+- **Fichier C#** : `RewardServerConsumer.cs`
+- **Message** : `RewardServerConsumer`
+- **Cas** : 3
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `EndOfGameRequest` |
+| 11 | `ReconcileProgressionRequest` |
+| 12 | `ServiceEventRequest` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `RewardService`
+
+- **Fichier C#** : `RewardService.cs`
+- **Descripteur** : `reward_server_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `RewardConnection` | `RewardServerConsumer` | `RewardClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `RewardServerPbReflection` | reflection | `RewardServerPbReflection.cs` |
+| `RewardServiceBase` | service base | `RewardService.cs` |
+| `RewardServiceClient` | service client | `RewardService.cs` |
+| `__Helper_MessageCache` | cache de messages | `RewardService.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `ProgressionAndRewardsEventType` | enum | 3 |
+| `RewardClientMessagesOneofCase` | enum oneof | 3 |
+| `RewardServerMessagesOneofCase` | enum oneof | 3 |
+| `EndOfGameResponse` | message | 4 |
+| `PlayerProgressionData` | message | 5 |
+| `RewardClientConsumer` | message | 5 |
+| `RewardServerConsumer` | message | 5 |
+| `ServiceEventRequest` | message | 8 |
+| `ServiceEventResponse` | message | 6 |
+| `RewardServerPbReflection` | reflection | 0 |
+| `RewardService` | service | 1 |
+| `RewardServiceBase` | service base | 0 |
+| `RewardServiceClient` | service client | 0 |

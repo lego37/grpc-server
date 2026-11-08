@@ -1,6 +1,6 @@
 # Annexe — messages sans descripteur récupéré
 
-Généré le 2026-10-31. **Ne pas éditer.**
+Généré le 2026-11-08. **Ne pas éditer.**
 
 Ces **56** messages existent dans `RGame.Generated` mais
 n'ont pas de `.recovered.proto`. Leur contrat binaire (numéros de
@@ -15,6 +15,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `BusinessIntelligencePb/DispatchBase.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -26,6 +27,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -37,6 +39,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingBotDifficultyAdjustment.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -51,6 +54,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingBotDifficultyConfigGroup.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -61,6 +65,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingGroupProvingGrounds.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -71,6 +76,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingGroupQuestIds.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -81,6 +87,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingInPGBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -91,6 +98,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingLosingBotProbabilityValues.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -101,6 +109,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingPGBotDifficultyAdjustmentByGameMode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -112,6 +121,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingPostPGBotConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -122,6 +132,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ABTestingProbabilityValue.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -134,6 +145,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICharacter.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -145,6 +157,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICharacterDefinition.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -157,6 +170,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICheatModifier.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -169,6 +183,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICheatModifierByDifficultyLevel.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -180,6 +195,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICheatModifierByRating.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -191,6 +207,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 6
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -206,6 +223,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIConfigsByGameMode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 4
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -219,6 +237,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICosmetic.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -230,6 +249,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AICosmeticCollection.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 12
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -251,6 +271,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIDeck.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -262,6 +283,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -276,6 +298,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIPlayerNameConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -287,6 +310,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIProfileByWeight.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -298,6 +322,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/AIRating.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -309,6 +334,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/BattlePassConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -321,6 +347,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/DailyQuestsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -332,6 +359,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/DailyQuestsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -342,6 +370,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/FreeUnitRotationConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -353,6 +382,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/FreeUnitRotationManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -363,6 +393,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/MatchmakingQueueRewardConditions.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -375,6 +406,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/MatchmakingRegionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -385,6 +417,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/MatchmakingRegionMapping.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -396,6 +429,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/OnboardingGraduationConditions.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -408,6 +442,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/OnboardingGraduationConditionsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -418,6 +453,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/PlayerName.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -429,6 +465,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeight.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -440,6 +477,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeightsByCountryCode.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -451,6 +489,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/PlayerNameCategoryWeightsByRegion.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -462,6 +501,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ProgressionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 9
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -480,6 +520,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ProvingGroundsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -490,6 +531,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/RestrictedPlayerNameConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -504,6 +546,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/RestrictedRegionManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -515,6 +558,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SeasonConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -526,6 +570,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SeasonManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -537,6 +582,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ServiceDataConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -554,6 +600,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/ServiceGeneralSettingsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -564,6 +611,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SocialLinkConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -574,6 +622,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SocialLinkRewardConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -584,6 +633,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SocialLinkRewardItemConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -595,6 +645,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SoftCurrencyGrantBundleSize.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -606,6 +657,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SurveyEnvironmentConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -623,6 +675,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/SurveyManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -634,6 +687,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/UnreleasedGameDataConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -644,6 +698,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -656,6 +711,7 @@ Deux fichiers de descripteurs n'ont jamais été récupérés :
 
 - **Fichier C#** : `CommonPb/WeeklyQuestsManagementConfig.cs`
 - **Descripteur** : aucun descripteur récupéré — noms proto dérivés du C# et marqués `†`
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |

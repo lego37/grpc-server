@@ -229,7 +229,7 @@ def parse_cs(path: str) -> dict:
             msg.fields.append({"cs_name": cm.group(1), "number": int(cm.group(2))})
         # oneof case enum
         om = re.search(
-            r"internal enum (\w+)OneofCase\s*\{(.*?)\}", text, re.S)
+            r"internal enum (\w+OneofCase)\s*\{(.*?)\}", text, re.S)
         if om:
             cases = []
             for vm in re.finditer(r"^\s*(\w+)\s*=\s*(\d+),?\s*$", om.group(2), re.M):
@@ -281,6 +281,21 @@ def parse_cs(path: str) -> dict:
                 "input": rm.group(2).strip(), "output": rm.group(3).strip(),
             })
         out["services"].append(svc)
+
+    # classes d'infrastructure generees par grpc (base/client, reflection,
+    # cache de messages) : elles existent dans le build mais ne sont pas des
+    # messages protobuf.
+    sb = re.search(r"(?:internal\s+abstract|internal\s+sealed|public\s+abstract)\s+class\s+(\w+ServiceBase)\b", text)
+    sc = re.search(r"(?:internal|public)\s+class\s+(\w+ServiceClient)\b", text)
+    refl = re.search(r"public static class (\w+PbReflection)\b", text)
+    helper = "__Helper_MessageCache" if "class __Helper_MessageCache" in text else None
+    if sb or sc or refl or helper:
+        out["infra"] = {
+            "service_base": sb.group(1) if sb else None,
+            "service_client": sc.group(1) if sc else None,
+            "reflection": refl.group(1) if refl else None,
+            "helper": helper,
+        }
 
     return out
 
@@ -339,6 +354,8 @@ def build_inventory() -> tuple[dict, list[str]]:
         "messages": [],
         "enums": [],
         "services": [],
+        "oneof_enums": [],
+        "infra": [],
     }
     report = []
 
@@ -505,6 +522,22 @@ def build_inventory() -> tuple[dict, list[str]]:
                         f"C#={cs_rpcs} proto={pr_rpcs}"
                     )
 
+        # oneof cases (enum imbriquee dans un message)
+        for msg in parsed["messages"]:
+            for oneof in msg.oneofs:
+                inv["oneof_enums"].append({
+                    "namespace": ns, "message": msg.name,
+                    "name": oneof["name"], "cases": oneof["cases"],
+                    "file": os.path.basename(path),
+                })
+
+        # infrastructure grpc (base/client, reflection, cache de messages)
+        infra = parsed.get("infra")
+        if infra:
+            inv["infra"].append({
+                "namespace": ns, "file": os.path.basename(path), **infra,
+            })
+
     # proto messages sans classe C#
     cs_msg_names = {(m["namespace"], m["name"]) for m in inv["messages"]}
     for p in protos:
@@ -606,7 +639,7 @@ def _code(value) -> str:
     return "`" + str(value).replace("|", "\\|") + "`"
 
 
-def _message_block(m: dict) -> list[str]:
+def _message_block(m: dict, usage=None) -> list[str]:
     out = [f"### `{m['name']}`", ""]
     out.append(f"- **Fichier C#** : `{m['file']}`")
     if m["matched"]:
@@ -619,6 +652,17 @@ def _message_block(m: dict) -> list[str]:
             "- **Descripteur** : aucun descripteur récupéré — noms proto "
             "dérivés du C# et marqués `†`"
         )
+    if usage is not None:
+        roles = usage.get((m["namespace"], m["name"]), set())
+        if {"client", "server"} <= roles:
+            utxt = "échange (client ↔ serveur)"
+        elif "client" in roles:
+            utxt = "reçu par le client (`*ClientConsumer`)"
+        elif "server" in roles:
+            utxt = "envoyé par le client (`*ServerConsumer`)"
+        else:
+            utxt = "interne / hors enveloppe consumer"
+        out.append(f"- **Usage client** : {utxt}")
     out.append(f"- **Champs** : {len(m['fields'])}")
     out.append("")
     if not m["fields"]:
@@ -672,15 +716,79 @@ def _enum_block(e: dict) -> list[str]:
     return out
 
 
+def _oneof_block(o: dict) -> list[str]:
+    out = [f"### `{o['name']}`", "",
+           f"- **Fichier C#** : `{o['file']}`",
+           f"- **Message** : `{o['message']}`",
+           f"- **Cas** : {len(o['cases'])}", ""]
+    if not o["cases"]:
+        out += ["Oneof vide.", ""]
+        return out
+    out += ["| Nombre | Cas |", "|---:|---|"]
+    for c in o["cases"]:
+        out.append(f"| {c['number']} | `{c['name']}` |")
+    out.append("")
+    return out
+
+
+def _service_block(s: dict) -> list[str]:
+    out = [f"### `{s['name']}`", "",
+           f"- **Fichier C#** : `{s['file']}`",
+           f"- **Descripteur** : `{s['proto_file'] or 'aucun'}`", ""]
+    if not s["csharp_rpcs"]:
+        out += ["Aucun RPC extrait.", ""]
+        return out
+    out += ["| RPC | Entrée | Sortie |", "|---|---|---|"]
+    for r in s["csharp_rpcs"]:
+        out.append(f"| `{r['name']}` | `{r['input']}` | `{r['output']}` |")
+    out.append("")
+    return out
+
+
+def _infra_block(infra: list[dict]) -> list[str]:
+    out = ["| Type | Genre | Fichier C# |", "|---|---|---|"]
+    for i in infra:
+        for key, kind in (("service_base", "service base"),
+                          ("service_client", "service client"),
+                          ("reflection", "reflection"),
+                          ("helper", "cache de messages")):
+            if i.get(key):
+                out.append(f"| `{i[key]}` | {kind} | `{i['file']}` |")
+    out.append("")
+    return out
+
+
 def _write_text(path: str, lines: list[str]) -> None:
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines).rstrip() + "\n")
+
+
+def compute_usage() -> dict:
+    """(namespace, type) -> roles consumer ('client'/'server') qui le portent."""
+    usage = defaultdict(set)
+    for dirpath, _dn, files in os.walk(GEN):
+        for fn in files:
+            if not fn.endswith(".cs") or "Consumer" not in fn:
+                continue
+            text = read_text(os.path.join(dirpath, fn))
+            m = re.search(r"namespace\s+([\w.]+);", text)
+            ns = m.group(1) if m else ""
+            if "ClientConsumer" in fn:
+                role = "client"
+            elif "ServerConsumer" in fn:
+                role = "server"
+            else:
+                role = "other"
+            for tm in re.finditer(r"public\s+([A-Z]\w+)\s+\w+\s*\n\s*\{", text):
+                usage[(ns, tm.group(1))].add(role)
+    return usage
 
 
 def write_markdown(inv: dict, outdir: str, date: str) -> list[str]:
     """Ecrit les annexes Markdown exhaustives. Retourne les fichiers crees."""
     os.makedirs(outdir, exist_ok=True)
     created = []
+    usage = compute_usage()
 
     msgs_by_ns = defaultdict(list)
     enums_by_ns = defaultdict(list)
@@ -744,15 +852,41 @@ def write_markdown(inv: dict, outdir: str, date: str) -> list[str]:
         "  (`BUILD_RELEASE_CBT3` → `Cbt3`) : comparer par **numéro**.",
         "- Les fichiers `*.proto.recovered.proto` vides sont ignorés.",
         "",
+        "## Sections d'une annexe de namespace",
+        "",
+        "- **Messages** : champs (numéro, nom proto, type, label, `oneof`) et",
+        "  **usage client** (reçu / envoyé / échange / interne).",
+        "- **Énumérations** : valeurs et libellés proto.",
+        "- **Énumérations `oneof`** : cas d'un `oneof` de message (`*OneofCase`).",
+        "- **Services** : classes `*Service` et RPC (flux duplex).",
+        "- **Infrastructure gRPC** : `*ServiceBase`, `*ServiceClient`,",
+        "  `*PbReflection`, `__Helper_MessageCache`.",
+        "- **Inventaire des types** : tous les types du namespace (messages,",
+        "  enums, oneofs, services, infrastructure).",
+        "",
     ]
     _write_text(os.path.join(outdir, "README.md"), idx)
     created.append("README.md")
 
     # --- annexes par namespace ---------------------------------------------
+    svcs_by_ns = defaultdict(list)
+    for s in inv["services"]:
+        svcs_by_ns[s["namespace"]].append(s)
+    oneofs_by_ns = defaultdict(list)
+    for o in inv.get("oneof_enums", []):
+        oneofs_by_ns[o["namespace"]].append(o)
+    infra_by_ns = defaultdict(list)
+    for i in inv.get("infra", []):
+        infra_by_ns[i["namespace"]].append(i)
+
     for ns in ANNEX_NS_ORDER:
         msgs = sorted(msgs_by_ns.get(ns, []), key=lambda m: m["name"].lower())
         enums = sorted(enums_by_ns.get(ns, []), key=lambda e: e["name"].lower())
-        if not msgs and not enums:
+        svcs = sorted(svcs_by_ns.get(ns, []), key=lambda s: s["name"].lower())
+        oneofs = sorted(oneofs_by_ns.get(ns, []),
+                        key=lambda o: o["name"].lower())
+        infra = infra_by_ns.get(ns, [])
+        if not msgs and not enums and not svcs and not infra:
             continue
         lines = [
             f"# Annexe — namespace `{ns}`",
@@ -761,16 +895,57 @@ def write_markdown(inv: dict, outdir: str, date: str) -> list[str]:
             "",
             f"- Messages : **{len(msgs)}**",
             f"- Énumérations : **{len(enums)}**",
+            f"- Énumérations oneof : **{len(oneofs)}**",
+            f"- Services : **{len(svcs)}**",
+            f"- Types d'infrastructure (gRPC) : **{len(infra)}**",
             "",
         ]
         if msgs:
             lines += ["## Messages", ""]
             for m in msgs:
-                lines += _message_block(m)
+                lines += _message_block(m, usage)
         if enums:
             lines += ["## Énumérations", ""]
             for e in enums:
                 lines += _enum_block(e)
+        if oneofs:
+            lines += ["## Énumérations `oneof`", ""]
+            for o in oneofs:
+                lines += _oneof_block(o)
+        if svcs:
+            lines += ["## Services", "", "Chaque RPC est en flux duplex "
+                      "(`stream` en entrée et en sortie) : le client ouvre un "
+                      "seul flux par service.", ""]
+            for s in svcs:
+                lines += _service_block(s)
+        if infra:
+            lines += ["## Infrastructure gRPC", "",
+                      "Classes générées par `grpc_csharp_plugin` : elles ne "
+                      "transportent pas de données mais portent le contrat "
+                      "(descripteur, base de service, cache de messages).", ""]
+            lines += _infra_block(infra)
+
+        # inventaire exhaustif des types du namespace (garantit la couverture)
+        all_types = []
+        all_types += [(m["name"], "message", len(m["fields"])) for m in msgs]
+        all_types += [(e["name"], "enum", len(e["values"])) for e in enums]
+        all_types += [(o["name"], "enum oneof", len(o["cases"])) for o in oneofs]
+        for s in svcs:
+            all_types.append((s["name"], "service", len(s["csharp_rpcs"])))
+        for i in infra:
+            for key, kind in (("service_base", "service base"),
+                              ("service_client", "service client"),
+                              ("reflection", "reflection"),
+                              ("helper", "cache de messages")):
+                if i.get(key):
+                    all_types.append((i[key], kind, 0))
+        all_types = sorted(set(all_types), key=lambda t: (t[1], t[0].lower()))
+        lines += ["## Inventaire des types", "",
+                  "| Type | Genre | Éléments |", "|---|---|---:|"]
+        for name, kind, n in all_types:
+            lines.append(f"| `{name}` | {kind} | {n} |")
+        lines.append("")
+
         fname = f"{ns}.md"
         _write_text(os.path.join(outdir, fname), lines)
         created.append(fname)
@@ -796,7 +971,7 @@ def write_markdown(inv: dict, outdir: str, date: str) -> list[str]:
         "",
     ]
     for m in missing:
-        lines += _message_block(m)
+        lines += _message_block(m, usage)
     _write_text(os.path.join(outdir, "sans_descripteur.md"), lines)
     created.append("sans_descripteur.md")
 

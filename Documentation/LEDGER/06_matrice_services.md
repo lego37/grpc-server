@@ -675,5 +675,27 @@ Index : [`quests_social/README.md`](../quests_social/README.md). Couvre
 | 2 fonctions | [`.../fonctions/README.md`](../quests_social/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _quest_types.txt` -> 20, 0 absent | complet |
 
+---
+
+## 29. Protos secondaires (annexes complétées)
+
+Index : [`reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md).
+Couvre **248 types** sur 9 namespaces secondaires.
+
+| Namespace | Messages | Enums | Oneofs | Services | État |
+|---|---:|---:|---:|---:|---|
+| `GameManagerPb` | 8 | 0 | 4 | 2 | complet |
+| `MatchmakingPb` | 2 | 0 | 2 | 1 | complet |
+| `DiscoveryPb` | 4 | 0 | 2 | 1 | complet |
+| `PartyPb` | 7 | 0 | 2 | 1 | complet |
+| `RewardPb` | 5 | 0 | 2 | 1 | complet |
+| `ExternalPb` | 18 | 0 | 4 | 2 | complet |
+| `AccountPb` | ~30 | 0 | 2 | 2 | complet |
+| `DataPb` | ~45 | 0 | 2 | 1 | complet |
+| `BusinessIntelligencePb` | ~35 | 0 | 2 | 1 | complet |
+
+Détail des types : `annexes/<Namespace>.md` section « Inventaire des types ».
+
+
 
 

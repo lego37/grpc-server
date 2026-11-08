@@ -1,6 +1,6 @@
 # Index des services
 
-Généré le 2026-10-31. 11 services, tous en flux
+Généré le 2026-11-08. 11 services, tous en flux
 duplex (`AsyncDuplexStreamingCall<A,B>`).
 
 | Namespace | Service | RPC | Entrée | Sortie | Descripteur |

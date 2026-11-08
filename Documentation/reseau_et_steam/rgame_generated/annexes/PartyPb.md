@@ -1,9 +1,12 @@
 # Annexe — namespace `PartyPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **9**
 - Énumérations : **0**
+- Énumérations oneof : **2**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **2**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/InventoryCheckRequest.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : échange (client ↔ serveur)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -23,6 +27,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/InventoryCheckResponse.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : échange (client ↔ serveur)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -33,6 +38,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/InventoryRequirement.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -44,6 +50,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/PartyClientConsumer.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 23
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -76,6 +83,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/PartyServerConsumer.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 18
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -103,6 +111,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/PartyTryInviteRequest.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 8
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -120,6 +129,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/PartyTryInviteResponse.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 5
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -134,6 +144,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/TerminatePreviousSessionRequest.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : échange (client ↔ serveur)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -145,8 +156,111 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `PartyPb/TerminatePreviousSessionResponse.cs`
 - **Descripteur** : `party_server_pb.proto` (package `party_pb`) — apparié par tags
+- **Usage client** : échange (client ↔ serveur)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
 |---:|---|---|---|---|---|---|
 | 1 | `ExistingSessionKicked` | `existing_session_kicked` | `bool` | `bool` | singulier | — |
+
+## Énumérations `oneof`
+
+### `PartyClientMessagesOneofCase`
+
+- **Fichier C#** : `PartyClientConsumer.cs`
+- **Message** : `PartyClientConsumer`
+- **Cas** : 21
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `InvitePlayerToPartyResponse` |
+| 11 | `CancelInviteToPartyResponse` |
+| 12 | `PartyInviteUpdateNotification` |
+| 13 | `PartyInviteRequestNotification` |
+| 14 | `PartyInviteReplyResponse` |
+| 15 | `PartyDisbandedNotification` |
+| 16 | `PartyTryInviteRequest` |
+| 17 | `MatchmakingQueueUpdate` |
+| 18 | `ConnectedHandshakeNotification` |
+| 19 | `TerminatePreviousSessionRequest` |
+| 20 | `TerminatePreviousSessionReponse` |
+| 21 | `CustomGameCreatedNotification` |
+| 22 | `CreateLobbyResponse` |
+| 23 | `UpdateLobbyStateResponse` |
+| 24 | `LobbyStateNotification` |
+| 25 | `LobbyClosedNotification` |
+| 26 | `DebugCommandNotification` |
+| 27 | `ProbeConnectionNotification` |
+| 28 | `InventoryCheckRequest` |
+| 29 | `InventoryCheckResponse` |
+| 30 | `PlayerShouldCheckForNewQuestsNotification` |
+
+### `PartyServerMessagesOneofCase`
+
+- **Fichier C#** : `PartyServerConsumer.cs`
+- **Message** : `PartyServerConsumer`
+- **Cas** : 16
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `InvitePlayerToPartyRequest` |
+| 11 | `CancelInviteToPartyRequest` |
+| 12 | `PartyInviteReplyRequest` |
+| 13 | `JoinMatchmakingQueueAsParty` |
+| 14 | `DisbandPartyNotification` |
+| 15 | `PartyTryInviteResponse` |
+| 16 | `ConnectedHandshakeNotification` |
+| 17 | `TerminatePreviousSessionRequest` |
+| 18 | `TerminatePreviousSessionReponse` |
+| 19 | `CreateLobbyRequest` |
+| 20 | `UpdateLobbyStateRequest` |
+| 21 | `DebugCommandNotification` |
+| 22 | `ProbeConnectionNotification` |
+| 23 | `InventoryCheckRequest` |
+| 24 | `InventoryCheckResponse` |
+| 25 | `PlayerShouldCheckForNewQuestsNotification` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `PartyService`
+
+- **Fichier C#** : `PartyService.cs`
+- **Descripteur** : `party_server_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `PartyConnection` | `PartyServerConsumer` | `PartyClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `PartyServerPbReflection` | reflection | `PartyServerPbReflection.cs` |
+| `PartyServiceBase` | service base | `PartyService.cs` |
+| `PartyServiceClient` | service client | `PartyService.cs` |
+| `__Helper_MessageCache` | cache de messages | `PartyService.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `PartyClientMessagesOneofCase` | enum oneof | 21 |
+| `PartyServerMessagesOneofCase` | enum oneof | 16 |
+| `InventoryCheckRequest` | message | 3 |
+| `InventoryCheckResponse` | message | 1 |
+| `InventoryRequirement` | message | 2 |
+| `PartyClientConsumer` | message | 23 |
+| `PartyServerConsumer` | message | 18 |
+| `PartyTryInviteRequest` | message | 8 |
+| `PartyTryInviteResponse` | message | 5 |
+| `TerminatePreviousSessionRequest` | message | 2 |
+| `TerminatePreviousSessionResponse` | message | 1 |
+| `PartyServerPbReflection` | reflection | 0 |
+| `PartyService` | service | 1 |
+| `PartyServiceBase` | service base | 0 |
+| `PartyServiceClient` | service client | 0 |

@@ -1,9 +1,12 @@
 # Annexe — namespace `ExternalPb`
 
-Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
+Généré le 2026-11-08 depuis l'inventaire C#. **Ne pas éditer.**
 
 - Messages : **21**
 - Énumérations : **0**
+- Énumérations oneof : **3**
+- Services : **1**
+- Types d'infrastructure (gRPC) : **3**
 
 ## Messages
 
@@ -11,6 +14,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `ExternalPb/ABetterChoiceGetUserExperimentsRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -21,6 +25,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `ExternalPb/ABetterChoiceGetUserExperimentsResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -31,6 +36,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `ExternalPb/DebugCommandRequest.cs`
 - **Descripteur** : `external_debug_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -41,6 +47,7 @@ Généré le 2026-10-31 depuis l'inventaire C#. **Ne pas éditer.**
 
 - **Fichier C#** : `ExternalPb/DebugCommandResponse.cs`
 - **Descripteur** : `external_debug_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -49,6 +56,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/ExternalClientConsumer.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 15
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -73,6 +81,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/ExternalServerConsumer.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : interne / hors enveloppe consumer
 - **Champs** : 15
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -97,6 +106,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/JudgeTimingRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -109,6 +119,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/MarkSocialLinkDropsHandledRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -120,6 +131,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/MarkSocialLinkDropsHandledResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -128,6 +140,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/MURGetSurveyStatusRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -139,6 +152,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/MURGetSurveyStatusResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -150,6 +164,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamAddItemsRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 3
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -162,6 +177,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamAddItemsResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
@@ -170,6 +186,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamAuthenticationRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 2
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -181,6 +198,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamAuthenticationResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -191,6 +209,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamGetInventoryRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -201,6 +220,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamGetInventoryResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -211,6 +231,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamGetUserInfoRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -221,6 +242,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamGetUserInfoResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -231,6 +253,7 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamWipeAccountRequest.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : envoyé par le client (`*ServerConsumer`)
 - **Champs** : 1
 
 | # | Champ C# | Nom proto | Type proto | Type C# | Label | oneof |
@@ -241,6 +264,124 @@ Message sans champ : marqueur de notification ou de réponse.
 
 - **Fichier C#** : `ExternalPb/SteamWipeAccountResponse.cs`
 - **Descripteur** : `external_server_pb.proto` (package `external_pb`) — apparié par tags
+- **Usage client** : reçu par le client (`*ClientConsumer`)
 - **Champs** : 0
 
 Message sans champ : marqueur de notification ou de réponse.
+
+## Énumérations `oneof`
+
+### `DebugCommandOneofCase`
+
+- **Fichier C#** : `DebugCommandRequest.cs`
+- **Message** : `DebugCommandRequest`
+- **Cas** : 1
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `ResetFulfilledTwitchDrops` |
+
+### `ExternalClientMessagesOneofCase`
+
+- **Fichier C#** : `ExternalClientConsumer.cs`
+- **Message** : `ExternalClientConsumer`
+- **Cas** : 13
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `SteamAuthenticationResponse` |
+| 11 | `SteamAddItemsResponse` |
+| 12 | `SteamGetUserInfoResponse` |
+| 13 | `SteamGetInventoryResponse` |
+| 14 | `SteamWipeAccountResponse` |
+| 15 | `ABetterChoiceGetUserExperimentsResponse` |
+| 16 | `ValidateJudgeLoginResponse` |
+| 17 | `JudgeTimingResponse` |
+| 18 | `JudgePayResponse` |
+| 19 | `GetSocialLinkRewardsResponse` |
+| 20 | `MarkSocialLinkDropsHandledResponse` |
+| 21 | `DebugCommandResponse` |
+| 22 | `MurGetSurveyStatusResponse` |
+
+### `ExternalServerMessagesOneofCase`
+
+- **Fichier C#** : `ExternalServerConsumer.cs`
+- **Message** : `ExternalServerConsumer`
+- **Cas** : 14
+
+| Nombre | Cas |
+|---:|---|
+| 10 | `SteamAuthenticationRequest` |
+| 11 | `SteamAddItemsRequest` |
+| 12 | `SteamGetUserInfoRequest` |
+| 13 | `SteamGetInventoryRequest` |
+| 14 | `SteamWipeAccountRequest` |
+| 15 | `ABetterChoiceGetUserExperimentsRequest` |
+| 16 | `ValidateJudgeLoginRequest` |
+| 17 | `JudgeTimingRequest` |
+| 18 | `JudgePayRequest` |
+| 19 | `ReportPayNotification` |
+| 20 | `GetSocialLinkRewardsRequest` |
+| 21 | `MarkSocialLinkDropsHandledRequest` |
+| 22 | `DebugCommandRequest` |
+| 23 | `MurGetSurveyStatusRequest` |
+
+## Services
+
+Chaque RPC est en flux duplex (`stream` en entrée et en sortie) : le client ouvre un seul flux par service.
+
+### `ExternalService`
+
+- **Fichier C#** : `ExternalService.cs`
+- **Descripteur** : `external_server_pb.proto`
+
+| RPC | Entrée | Sortie |
+|---|---|---|
+| `ExternalConnection` | `ExternalServerConsumer` | `ExternalClientConsumer` |
+
+## Infrastructure gRPC
+
+Classes générées par `grpc_csharp_plugin` : elles ne transportent pas de données mais portent le contrat (descripteur, base de service, cache de messages).
+
+| Type | Genre | Fichier C# |
+|---|---|---|
+| `ExternalDebugServerPbReflection` | reflection | `ExternalDebugServerPbReflection.cs` |
+| `ExternalServerPbReflection` | reflection | `ExternalServerPbReflection.cs` |
+| `ExternalServiceBase` | service base | `ExternalService.cs` |
+| `ExternalServiceClient` | service client | `ExternalService.cs` |
+| `__Helper_MessageCache` | cache de messages | `ExternalService.cs` |
+
+## Inventaire des types
+
+| Type | Genre | Éléments |
+|---|---|---:|
+| `__Helper_MessageCache` | cache de messages | 0 |
+| `DebugCommandOneofCase` | enum oneof | 1 |
+| `ExternalClientMessagesOneofCase` | enum oneof | 13 |
+| `ExternalServerMessagesOneofCase` | enum oneof | 14 |
+| `ABetterChoiceGetUserExperimentsRequest` | message | 1 |
+| `ABetterChoiceGetUserExperimentsResponse` | message | 1 |
+| `DebugCommandRequest` | message | 1 |
+| `DebugCommandResponse` | message | 0 |
+| `ExternalClientConsumer` | message | 15 |
+| `ExternalServerConsumer` | message | 15 |
+| `JudgeTimingRequest` | message | 3 |
+| `MarkSocialLinkDropsHandledRequest` | message | 2 |
+| `MarkSocialLinkDropsHandledResponse` | message | 0 |
+| `MURGetSurveyStatusRequest` | message | 2 |
+| `MURGetSurveyStatusResponse` | message | 2 |
+| `SteamAddItemsRequest` | message | 3 |
+| `SteamAddItemsResponse` | message | 0 |
+| `SteamAuthenticationRequest` | message | 2 |
+| `SteamAuthenticationResponse` | message | 1 |
+| `SteamGetInventoryRequest` | message | 1 |
+| `SteamGetInventoryResponse` | message | 1 |
+| `SteamGetUserInfoRequest` | message | 1 |
+| `SteamGetUserInfoResponse` | message | 1 |
+| `SteamWipeAccountRequest` | message | 1 |
+| `SteamWipeAccountResponse` | message | 0 |
+| `ExternalDebugServerPbReflection` | reflection | 0 |
+| `ExternalServerPbReflection` | reflection | 0 |
+| `ExternalService` | service | 1 |
+| `ExternalServiceBase` | service base | 0 |
+| `ExternalServiceClient` | service client | 0 |

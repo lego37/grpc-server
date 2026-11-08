@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-14 (commit
-`d5bd488`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-15 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 119 (**83 %**) |
-| Types jamais mentionnés | **645** |
+| Types mentionnés dans `Documentation/` | 3 217 (**85 %**) |
+| Types jamais mentionnés | **547** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -173,7 +173,7 @@ peut les compléter par des renvois.
 | LOT-12 | ViewModels restants | 202 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
 | LOT-13 | Map, caméra, entrées | 13 | M | caméra, minimap, contrôles — **terminé** : [`../world_input/`](../world_input/README.md) |
 | LOT-14 | Quêtes, alertes, social | 20 | M | daily/weekly, pings, party — **terminé** : [`../quests_social/`](../quests_social/README.md) |
-| LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
+| LOT-15 | Protos secondaires | 248 | M | champs/oneofs/services complets — **terminé** : [`../reseau_et_steam/rgame_generated/annexes/README.md`](../reseau_et_steam/rgame_generated/annexes/README.md) |
 | LOT-16 | Replay / spectateur | ~5 | S | observation, replay UI |
 
 ### Phase 4 — P3, annexes et intégrations
@@ -934,23 +934,43 @@ comportements de données ; verrouille définitivement la carte UI.
 
 ### LOT-15 — Protos secondaires (P2)
 
-**Volume** : ~120 types concernés (`GameManagerPb` 21, `MatchmakingPb` 9,
-`DiscoveryPb` 11, `PartyPb` 16, `RewardPb` 14, `ExternalPb` 30, `AccountPb` 47).
-**Charge : M.**
+> **Statut : terminé (2026-11-08)** — annexes régénérées dans
+> [`../reseau_et_steam/rgame_generated/annexes/`](../reseau_et_steam/rgame_generated/annexes/README.md).
+> Couverture : **248 types, 0 absent** sur les 9 namespaces secondaires
+> (`GameManagerPb`, `MatchmakingPb`, `DiscoveryPb`, `PartyPb`, `RewardPb`,
+> `ExternalPb`, `AccountPb`, `DataPb`, `BusinessIntelligencePb`).
 
-**État actuel** : message-level dans
-[`../reseau_et_steam/rgame_generated/`](../reseau_et_steam/rgame_generated/README.md) ;
-tous les champs/oneofs ne sont pas listés.
+**Volume réel** : 248 types (9 namespaces), 596 messages, 81 énumérations,
+11 services. **Charge : M.**
 
-**Ce qui manque** : table complète `message → champs → numéro → oneof → usage
-client`, en priorité `GameManagerPb` (48 %) et `MatchmakingPb` (33 %).
+**Faits structurants** :
+
+- le générateur `serveur/analysis/rgame_generated_inventory.py` rend
+  désormais, par namespace : **messages** (champs + `oneof` + **usage client**),
+  **énumérations**, **énumérations `oneof`** (`*OneofCase`), **services**
+  (`*Service` + RPC duplex), **infrastructure gRPC** (`*ServiceBase`,
+  `*ServiceClient`, `*PbReflection`, `__Helper_MessageCache`) et un
+  **inventaire exhaustif des types** ;
+- chaque RPC est en flux **duplex** (`stream` en entrée et en sortie) ; les
+  messages sont des champs d'un `oneof` dans les enveloppes
+  `*ServerConsumer`/`*ClientConsumer` ;
+- l'**usage client** est déduit de la présence du type dans les consumers
+  (`*ClientConsumer` = reçu, `*ServerConsumer` = envoyé) ;
+- les libellés d'enums C# perdent le préfixe proto (`BUILD_RECOVERED` →
+  `Recovered`) : comparer par **numéro**.
 
 **Débloque** : décoder une capture réseau sans deviner, compléter l'émulateur
 front.
 
 **Dépend de** : rien.
 
-**Livrables** : 5 annexes dans `../reseau_et_steam/rgame_generated/annexes/`.
+**Livrables** : `Documentation/reseau_et_steam/rgame_generated/annexes/` —
+9 annexes de namespace complétées (`GameManagerPb`, `MatchmakingPb`,
+`DiscoveryPb`, `PartyPb`, `RewardPb`, `ExternalPb`, `AccountPb`, `DataPb`,
+`BusinessIntelligencePb`) + `README.md`, `index_messages.md`,
+`index_enums.md`, `index_services.md`, `sans_descripteur.md`,
+`Sim_et_Flatbuffers.md`, `FrontPb.md`, `GamePb.md`, `CommonPb.md`.
+Preuves brutes : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generated/`.
 
 ---
 
@@ -1252,7 +1272,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `b76a0a6` (202 types) |
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
 | LOT-14 quêtes/alertes | terminé | 2026-11-08 | 2026-11-08 | `d5bd488` (20 types) |
-| LOT-15 protos | à faire | — | — | — |
+| LOT-15 protos | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (248 types, 9 annexes) |
 | LOT-16 replay | à faire | — | — | — |
 
 ### Phase 4 — P3

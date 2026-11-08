@@ -100,6 +100,8 @@ deux copies.
 | `_world_services_check.py` | couverture services LOT-13 | `serveur/analysis/` (LOT-13) |
 | `_quest_types.py` | fige la liste LOT-14 (20 types) | `serveur/analysis/` (LOT-14) |
 | `_quest_extract.py` / `_quest_services_check.py` | API + couverture services | `serveur/analysis/` (LOT-14) |
+| `rgame_generated_inventory.py` (étendu) | annexes protos : messages + oneofs + services + infra + usage client | `serveur/analysis/` (LOT-15) |
+
 
 
 

@@ -1060,6 +1060,52 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 119 / 3 764 types (**83 %**) ; `Uncapped` 1 297/1 607 (81 %).
 
 
+---
+
+## 2026-11-08 — LOT-15 : protos secondaires (session 32)
+- **Livrable** : annexes `Documentation/reseau_et_steam/rgame_generated/annexes/`
+  régénérées par `rgame_generated_inventory.py` étendu. Couverture :
+  **248 types, 0 absent** sur les 9 namespaces secondaires (`GameManagerPb`,
+  `MatchmakingPb`, `DiscoveryPb`, `PartyPb`, `RewardPb`, `ExternalPb`,
+  `AccountPb`, `DataPb`, `BusinessIntelligencePb`) — tous à **100 %**.
+- **Générateur étendu** : rend désormais par namespace
+  - les **messages** (champs + numéro + `oneof` + **usage client**) ;
+  - les **énumérations** et les **énumérations `oneof`** (`*OneofCase`) ;
+  - les **services** (`*Service` + RPC duplex) ;
+  - l'**infrastructure gRPC** (`*ServiceBase`, `*ServiceClient`,
+    `*PbReflection`, `__Helper_MessageCache`) ;
+  - un **inventaire exhaustif des types**.
+- **Usage client** : déduit de la présence du type dans `*ClientConsumer`
+  (reçu) / `*ServerConsumer` (envoyé) / les deux (échange).
+- **Preuves brutes** : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generated/`.
+- **Vérifications** : audit **248, 0 absent** ; `_check_ui_links.py` ->
+  **broken 0** (4 404 liens) ; `_check_fences.py` -> **odd_fences 0** (646 fichiers).
+- **Couverture globale** : 3 217 / 3 764 types (**85 %**).
+
+
+---
+
+## 2026-11-08 — LOT-15 : protos secondaires (session 32)
+- **Livrable** : annexes `Documentation/reseau_et_steam/rgame_generated/annexes/`
+  régénérées par `rgame_generated_inventory.py` étendu. Couverture :
+  **248 types, 0 absent** sur les 9 namespaces secondaires (`GameManagerPb`,
+  `MatchmakingPb`, `DiscoveryPb`, `PartyPb`, `RewardPb`, `ExternalPb`,
+  `AccountPb`, `DataPb`, `BusinessIntelligencePb`) — tous à **100 %**.
+- **Générateur étendu** : rend désormais par namespace
+  - les **messages** (champs + numéro + `oneof` + **usage client**) ;
+  - les **énumérations** et les **énumérations `oneof`** (`*OneofCase`) ;
+  - les **services** (`*Service` + RPC duplex) ;
+  - l'**infrastructure gRPC** (`*ServiceBase`, `*ServiceClient`,
+    `*PbReflection`, `__Helper_MessageCache`) ;
+  - un **inventaire exhaustif des types**.
+- **Usage client** : déduit de la présence du type dans `*ClientConsumer`
+  (reçu) / `*ServerConsumer` (envoyé) / les deux (échange).
+- **Preuves brutes** : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generated/`.
+- **Vérifications** : audit **248, 0 absent** ; `_check_ui_links.py` ->
+  **broken 0** (4 404 liens) ; `_check_fences.py` -> **odd_fences 0** (646 fichiers).
+- **Couverture globale** : 3 217 / 3 764 types (**85 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.
