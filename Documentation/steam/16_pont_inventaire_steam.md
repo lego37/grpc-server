@@ -183,44 +183,59 @@ python -u il2cpp_disasm.py 0x183E76280 0x183E74AF0
 grimpe) : `FinalizeLoginResponse` attend la première mise à jour
 d'inventaire, et celle-ci ne se termine jamais.
 
-### 8.1 Cause prouvée : Facepunch appelle la **vtable**, pas l'export plat
+### 8.1 Mesure : les exports plats **sont** bien appelés
 
-| Appel | Implémentation réelle | Preuve |
-|---|---|---|
-| `SteamInventory.GetAllItems` | **export plat** `SteamAPI_ISteamInventory_GetAllItems` | notre override est appelé (log ci-dessus) |
-| `ISteamInventory.GetResultStatus` | méthode managée `0x180A18DC0` → `ISteamInventory._GetResultStatus(IntPtr, ...)` `0x180A18D30` → **vtable de l'objet Valve** | `InventoryResult.GetAsync` `0x180A98DF0` : `call get_Internal` (`0x180A5C740`) puis pointeur de méthode mis en cache, boucle `Task.Delay(10)` |
+Deuxième essai, instrumenté (`log_level = debug`, compteurs) :
 
-L'objet `ISteamInventory*` renvoyé par `SteamAPI_SteamInventory_v003` est
-**celui de Valve** (le proxy le forwarde). Valve ne connaît pas nos handles
-`GetAllItems` → `_GetResultStatus` renvoie une erreur → boucle de 10 ms
-infinie.
+```text
+[info] inventory loaded: 74 item(s), 74 itemdef(s)
+[info] inventory GetAllItems -> handle 2 (74 item(s))
+[info] inventory GetResultStatus(2) -> 1        (k_EResultOK)
+   ... puis plus aucun appel d'inventaire ...
+```
 
-⇒ **Un override d'export plat ne suffit pas** pour `GetResultStatus`,
-`GetResultItems`, `GetResultTimestamp`, `CheckResultSteamID`, `DestroyResult`,
-`GetItemDefinitionProperty`, `GetItemDefinitionIDs`.
+`ISteamInventory._GetResultStatus` (`0x180A18D30`) est un **thunk** qui `jmp`
+vers le pointeur résolu de l'export plat `SteamAPI_ISteamInventory_GetResultStatus`
+(pas un appel de vtable). Notre override **est** donc appelé et renvoie `OK`.
 
-### 8.2 Correctif à appliquer
+> Correction de l'hypothèse précédente : la vtable n'est **pas** en cause.
 
-1. Surcharger **`SteamAPI_SteamInventory_vXXX`** (l'accesseur d'interface) pour
-   renvoyer **notre** objet :
-   ```c
-   typedef struct { void** vtable; /* donnees */ } proxy_inventory_t;
-   ```
-2. Construire la vtable par **copie de celle de Valve** (récupérée via
-   l'accesseur d'origine) puis **remplacer les entrées** aux index de
-   `ISteamInventory` (ordre SDK : `GetResultStatus` 0, `GetResultItems` 1,
-   `GetResultTimestamp` 2, `CheckResultSteamID` 3, `DestroyResult` 4,
-   `GetAllItems` 5, `GetItemsByID` 6, `SerializeResult` 7, `DeserializeResult` 8,
-   `GenerateItems` 9, `GrantPromoItems` 10, `AddPromoItem` 11,
-   `ConsumeItem` 12, `TransferItemQuantity` 13, `TriggerItemDrop` 14, puis
-   `StartUpdateProperties` 15, `RemoveProperty` 16, `SetProperty` 17,
-   `SubmitUpdateProperties` 18, `InspectItem` 19 ; vérifier la version exacte
-   de l'interface avec `steam_interfaces.txt`).
-3. Vérifier l'index par **appariement** : les entrées non remplacées doivent
-   rester celles de Valve (un mauvais index casse le client).
+### 8.2 Cause réelle (mesurée) : la chaîne asynchrone s'arrête
 
-**Alternative de test immédiate** (sans vtable) : `frida_hooks.js`
-`BA_UNLOCK=1` force `SteamInventory.IsOwned` → `1`.
+`InventoryResult.GetAsync` (`0x180A98DF0`) sort de sa boucle quand
+`status == 1` (`k_EResultOK`) ou `0x1B` ; c'est le cas. Après cela, le client
+**n'appelle plus** `GetResultItems`, `GetResultTimestamp`, `CheckResultSteamID`
+ni `GetItemDefinitionProperty`. Donc le `Task<InventoryResult?>` n'est jamais
+consommé par `PostInventoryTaskAsync` :
+
+- `UpdateInventoryFromSteamInternal` a posé `OutstandingRequest != 0` ;
+- `FinalizeLoginResponse` attend la fin de cette requête ;
+- la continuation async ne s'exécute pas (thread principal occupé à
+  boucler) ;
+
+⇒ **interblocage** : login en attente ↔ mise à jour d'inventaire en attente.
+
+Sans l'override, Valve renvoie `false` à `GetAllItems` : aucune requête n'est
+posée, le critère n'existe pas et le login aboutit (c'était l'état
+d'origine).
+
+### 8.3 Correctif à instruire (pas à deviner)
+
+Avant de coder quoi que ce soit, instrumenter le client pour identifier le
+critère bloquant :
+
+1. hooks Frida sur `SteamInventory.OnSteamInventoryUpdated` (`0x183E80F10`),
+   `UpdateInventoryFromSteamInternal` (`0x183E86190`) et
+   `SteamInventory.GetOutStandingRequestInFlight` (`0x183E7F870`) ;
+2. hooks sur `FinalizeLoginResponse` pour lire la condition testée ;
+3. si la boucle vient du `Task.Delay(10)` non rejoué, la parade est de rendre
+   `GetAllItems` **synchrone** : renvoyer `false` (comme Valve) et alimenter
+   `InventoryCache` par un autre chemin n'existe pas ; il faudra alors un hook
+   Frida qui appelle directement `OnSteamInventoryUpdated` avec un
+   `InventoryResult` construit — c'est le même travail que `BA_UNLOCK=1`.
+
+**État** : le pont d'inventaire par exports plats est **mesuré comme
+inopérant** sur ce build ; il est retiré et le proxy d'origine est réinstallé.
 
 ### 8.3 État après retrait
 
