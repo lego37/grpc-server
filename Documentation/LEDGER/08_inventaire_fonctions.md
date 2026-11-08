@@ -416,6 +416,18 @@ Ces trois points sont listés dans
 | Conversions float/int/double ↔ fixe | [`../fixed_point/fonctions/01_conversions.md`](../fixed_point/fonctions/01_conversions.md) |
 | Approximations polynomiales (`FixedUtil`) | [`../fixed_point/fonctions/02_polynomes.md`](../fixed_point/fonctions/02_polynomes.md) |
 
+---
+
+## 31. Utilitaires et extensions
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `HashCombine`, `Normalize`, `Crc32`, `ArrayEquals`, `RemoveFromDuplicate`, `SwapAndRemoveBack` | [`../utils/fonctions/01_algebre_et_hash.md`](../utils/fonctions/01_algebre_et_hash.md) |
+| `ToBoundingSphere`, `ClassifySpherePlaneIntersection`, `TestPlanesSphere`, `PopulateFrom2DRect` | [`../utils/fonctions/02_geometrie.md`](../utils/fonctions/02_geometrie.md) |
+| `JsonArrayHelper.*`, `DeepClone`, `ExactlyOne*`, `HasExactlyOne`, `AllOrNothing`, `AnyOrNothing` | [`../utils/fonctions/03_serialisation.md`](../utils/fonctions/03_serialisation.md) |
+| `Push`, `Pop`, `Clear`, `RegisterListeners`, `UnregisterListeners`, `CheckEqual` | [`../utils/fonctions/04_listeners.md`](../utils/fonctions/04_listeners.md) |
+| `RuleNameCollection.Contains`, `FuzzyRuleFilter.Contains`, `FuzzyDebug.*`, `AIArmyDebug.Clear` | [`../utils/fonctions/05_fuzzy_debug.md`](../utils/fonctions/05_fuzzy_debug.md) |
+
 
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 

@@ -1197,6 +1197,41 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 354 / 3 764 types (**89 %**).
 
 
+## 2026-11-08 — LOT-20 : utilitaires et extensions (session 37)
+- **Livrable** : `Documentation/utils/` — `README` + 11 fiches transverses
+  (`00`–`10`) + `services/` (**12 fiches**) + `fonctions/` (**5 fiches**) =
+  29 fichiers. Couverture : **48 types, 0 absent**.
+- **Périmètre** : `Uncapped.Extensions` 19, `Uncapped.Utils` 4,
+  `Uncapped.Instrumentation` 6, `Uncapped.FuzzyLogicAI.Debug` 14,
+  `Folder` 4, `FolderInternal` 1.
+- **Faits prouvés** :
+  - `HashCombine` = `seed = (v + (seed>>2) + (seed<<6) + 0x9E3779B9) ^ seed` ;
+  - `MathfExtensions.Normalize` (alias `Remap`) = remise à l'échelle linéaire ;
+  - `CRC32.Crc32` = CRC-32 réfléchi, `~` entrée/sortie, table 256 (cctor) ;
+  - `ClassifySpherePlaneIntersection` : `d>=r`→2, `-r>=d`→3, `d<=0`→1, sinon 0 ;
+  - `ToBoundingSphere` : rayon = `max(extents)` ;
+  - `JsonArrayHelper` : `Wrapper<T>` + `JsonUtility.ToJson/FromJson` ;
+  - `DeepClone` : `BinaryFormatter` + `MemoryStream` ;
+  - `FuzzyRuleFilter.Contains` : cache → `_rules` (GetInstanceID==FilterId) →
+    `_outputFilters` → `_setIdFilters` → cache (adresses 0x1817B62FE…0x1817B649A) ;
+  - `RGameMainListenerStack` : inversion de pile, 4 abonnements, `CheckEqual`
+    1:1 sur les délégués ;
+  - `ProfilerTimings` : `Init` (dict 20), `ProcessUpdate` (vtable +0x228),
+    `AddMarker`→`TrackStat` ;
+  - `Folder` : `folder_changes.txt` = `"guid path\n"`, séparateur **espace**,
+    `LoadFolder<T>` valide `Resources/` + tri naturel ;
+  - assets fuzzy décodés : 25/21/30/7 noms, `_rules` = 81/89/6.
+- **Nouveaux outils** : `_utils_summarize.py`, `_utils_callers.py`,
+  `_utils_dump_fuzzy.py`, `_utils_dump_fuzzy_raw.py`, `_utils_dump_fuzzy_refs.py`,
+  `_utils_decode_fuzzy.py` ; preuves `_utils_dis1…16.u8.txt`.
+- **Vérifications** : audit **43 + 5, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (4 781 liens) ; `_check_fences.py` → **odd_fences 0** (304 fichiers,
+  racine `utils` ajoutée) ; CJK 0 ; marqueurs 0.
+- **Couverture globale** : 3 381 / 3 764 types (**90 %**).
+- **Non-blocking** : 3 points délimités (Cosmetic `FindFatalityAssets`,
+  `LoadFolder` tri, détail `UpdateMetric`/getters `FuzzyDebug`) → `04_points_ouverts`.
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

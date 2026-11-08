@@ -787,6 +787,30 @@ Index : [`fixed_point/README.md`](../fixed_point/README.md). Couvre **17 types**
 | Couverture | `_audit_roadmap_types.py FixMath FixPointCS FTS` -> 17, 0 absent | complet |
 
 
+## 34. Utilitaires et extensions (12 fiches de service + 5 fonctions)
+
+Index : [`utils/README.md`](../utils/README.md). Couvre **48 types**
+(`Uncapped.Extensions` 19, `Uncapped.Utils` 4, `Uncapped.Instrumentation` 6,
+`Uncapped.FuzzyLogicAI.Debug` 14, `Folder` 4, `FolderInternal` 1).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`utils/00`](../utils/00_sources_et_preuves.md) | complet |
+| Cartographie de la stack | [`.../01_cartographie_stack.md`](../utils/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../utils/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../utils/03_dependances.md) | complet |
+| Points d'entrée et extensions | [`.../04_points_entree_et_extensions.md`](../utils/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../utils/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../utils/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../utils/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../utils/08_verifications.md) | complet |
+| API exhaustive | [`.../09_extensions_api.md`](../utils/09_extensions_api.md) | complet |
+| Dossier éditeur `Folder` | [`.../10_dossier_folder_editor.md`](../utils/10_dossier_folder_editor.md) | complet |
+| 12 fiches de service | [`.../services/README.md`](../utils/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../utils/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py Uncapped.Extensions Uncapped.Utils Uncapped.Instrumentation Uncapped.FuzzyLogicAI.Debug Folder FolderInternal` -> 48, 0 absent | complet |
+
+
 
 
 

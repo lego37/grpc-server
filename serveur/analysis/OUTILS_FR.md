@@ -236,6 +236,12 @@ corréler les quatre au même horodatage.
 | `_richfx_services_check.py` | couverture services LOT-18 |
 | `_fixed_types.py` | fige la liste LOT-19 (17 types) |
 | `_fixed_extract.py` / `_fixed_services_check.py` | API + couverture services |
+| `_utils_index.txt` | index des 334 méthodes LOT-20 (RVA, nom, signature) |
+| `_utils_dis1…16.u8.txt` | désassemblages de preuve LOT-20 (annotés) |
+| `_utils_summarize.py` | résumé compact d'un désassemblage (annotations + appels + contrôle) |
+| `_utils_callers.py` | appelants `E8` (RVA appelant → VA appelée → nom) |
+| `_utils_dump_fuzzy.py` / `_utils_dump_fuzzy_raw.py` / `_utils_dump_fuzzy_refs.py` | dump typetree/brut/références des `ScriptableObject` fuzzy |
+| `_utils_decode_fuzzy.py` | décodage binaire des listes sérialisées fuzzy |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

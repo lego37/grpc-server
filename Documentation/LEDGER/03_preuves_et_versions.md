@@ -110,6 +110,13 @@ deux copies.
 | `_richfx_services_check.py` | couverture services LOT-18 | `serveur/analysis/` (LOT-18) |
 | `_fixed_types.py` | fige la liste LOT-19 (17 types) | `serveur/analysis/` (LOT-19) |
 | `_fixed_extract.py` / `_fixed_services_check.py` | API + couverture services | `serveur/analysis/` (LOT-19) |
+| `_utils_index.txt` | index des 334 méthodes LOT-20 (RVA, nom, signature) | `serveur/analysis/` (LOT-20) |
+| `_utils_dis1…16.u8.txt` | désassemblages de preuve LOT-20 (annotés) | `serveur/analysis/` (LOT-20) |
+| `_utils_summarize.py` | résumé compact (annotations + appels résolus + contrôle) d'un désassemblage | `serveur/analysis/` (LOT-20) |
+| `_utils_callers.py` | appelants `E8` (RVA appelant → VA appelée → nom) | `serveur/analysis/` (LOT-20) |
+| `_utils_dump_fuzzy.py` / `_utils_dump_fuzzy_raw.py` | dump typetree/attributs + brut hex des `ScriptableObject` fuzzy | `serveur/analysis/` (LOT-20) |
+| `_utils_dump_fuzzy_refs.py` | résolution des `PPtr` d'un `AIArmyDebug` | `serveur/analysis/` (LOT-20) |
+| `_utils_decode_fuzzy.py` | décodage binaire des listes sérialisées fuzzy | `serveur/analysis/` (LOT-20) |
 
 
 

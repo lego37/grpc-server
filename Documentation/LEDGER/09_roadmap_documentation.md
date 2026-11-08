@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-19 (commit
-`2497955`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-20 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 354 (**89 %**) |
-| Types jamais mentionnés | **410** |
+| Types mentionnés dans `Documentation/` | 3 381 (**90 %**) |
+| Types jamais mentionnés | **383** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -183,7 +183,7 @@ peut les compléter par des renvois.
 | LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages — **terminé** : [`../assembly_csharp/`](../assembly_csharp/README.md) |
 | LOT-18 | `IE.RichFX` | 63 | M | effets d'image — **terminé** : [`../richfx/`](../richfx/README.md) |
 | LOT-19 | Fixed-point et maths | 17 | S | déterminisme, conversions — **terminé** : [`../fixed_point/`](../fixed_point/README.md) |
-| LOT-20 | Utilitaires et extensions | ~47 | M | helpers transverses |
+| LOT-20 | Utilitaires et extensions | 48 | M | helpers transverses — **terminé** : [`../utils/`](../utils/README.md) |
 | LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
 | LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
 
@@ -1132,8 +1132,9 @@ utilisés dans les cinématiques et l'UI.
 **Débloque** : helpers utilisés partout (CRC32 pour les checksums, géométrie
 pour les collisions, jobs).
 
-**Livrables** : `Documentation/utils/` — `README.md`, `01_extensions.md`,
-`02_geometrie_et_math.md`, `03_crc_et_checksums.md`, `04_listeners.md`.
+**Livrables** : `Documentation/utils/` — `README.md` + `00`…`10` +
+`services/` (12 fiches) + `fonctions/` (5 fiches). **Terminé** :
+48/48 types (audit `0 absent`), commit `(à venir)`.
 
 ---
 
@@ -1354,7 +1355,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `7891640` (92 types → 100 %) |
 | LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `2bfb07e` (60 noms uniques) |
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
-| LOT-20 utilitaires | à faire | — | — | — |
+| LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (48 types) |
 | LOT-21 intégrations | à faire | — | — | — |
 | LOT-22 packages non référencés | à faire | — | — | — |
 

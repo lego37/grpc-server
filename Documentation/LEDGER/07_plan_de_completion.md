@@ -476,6 +476,27 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AA9 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `fixed_point/` |
 
 
+## 2z. Utilitaires et extensions (LOT-20)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AB1 | Extensions : tableaux, listes, énumérables | **COMPLETED** | [`../utils/services/01_array_et_listes.md`](../utils/services/01_array_et_listes.md), [`../utils/services/03_enumerables.md`](../utils/services/03_enumerables.md) |
+| AB2 | Géométrie et tests de vue | **COMPLETED** | [`../utils/services/02_bounds_et_geometrie.md`](../utils/services/02_bounds_et_geometrie.md) |
+| AB3 | GameObject / Transform | **COMPLETED** | [`../utils/services/04_gameobject.md`](../utils/services/04_gameobject.md) |
+| AB4 | Maths, hachage, CRC | **COMPLETED** | [`../utils/services/05_mathf_et_hash.md`](../utils/services/05_mathf_et_hash.md) |
+| AB5 | Sérialisation JSON et clone | **COMPLETED** | [`../utils/services/06_serialisation_json_deepclone.md`](../utils/services/06_serialisation_json_deepclone.md) |
+| AB6 | RefLinq et Timeline | **COMPLETED** | [`../utils/services/07_reflinq_et_timeline.md`](../utils/services/07_reflinq_et_timeline.md) |
+| AB7 | Listener stacks | **COMPLETED** | [`../utils/services/08_listeners.md`](../utils/services/08_listeners.md) |
+| AB8 | Profilage (`ProfilerTimings`) | **COMPLETED** | [`../utils/services/09_profilertimings.md`](../utils/services/09_profilertimings.md) |
+| AB9 | Débogage IA floue (14 types + assets) | **COMPLETED** | [`../utils/services/10_fuzzy_debug.md`](../utils/services/10_fuzzy_debug.md) |
+| AB10 | Cosmétiques, joueurs, jobs | **COMPLETED** | [`../utils/services/11_cosmetic_pb_jobs.md`](../utils/services/11_cosmetic_pb_jobs.md) |
+| AB11 | Éditeur `Folder` | **COMPLETED** | [`../utils/10_dossier_folder_editor.md`](../utils/10_dossier_folder_editor.md), [`../utils/services/12_folder_editor.md`](../utils/services/12_folder_editor.md) |
+| AB12 | 12 services + 5 fonctions + 11 transverses | **COMPLETED** | [`../utils/README.md`](../utils/README.md) |
+| AB13 | Couverture des 48 types | **COMPLETED** | `_audit_roadmap_types.py … Folder FolderInternal` -> 48, 0 absent |
+| AB14 | Liens et fences | **COMPLETED** | `_check_ui_links.py` broken 0 ; `_check_fences.py` odd_fences 0 |
+| AB15 | Points résiduels délimités (3) | **COMPLETED** | [`04_points_ouverts.md`](04_points_ouverts.md) §5decies |
+
+
 
 
 

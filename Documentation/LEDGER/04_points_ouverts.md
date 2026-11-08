@@ -638,7 +638,7 @@ récompenses UI = LOT-12.
 | infrastructure générée | **résolu** | `MonoScriptData`, `__StaticArrayInitTypeSize`, `__JobReflectionRegistrationOutput` |
 | couverture des 92 types | **résolu** | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent |
 
-**Limites explicites** : namespace `Folder` (4 types utilitaires) -> LOT-20 ;
+**Limites explicites** : namespace `Folder` (4 types utilitaires) -> **résolu en LOT-20** ;
 `GUITHREADINFO` n'existe pas dans `DiffableCs`.
 
 ---
@@ -677,6 +677,46 @@ récompenses UI = LOT-12.
 
 **Limites explicites** : corps des maths (stubs) et tables LUT (données)
 prouvés par la source ; usage sim actuel = `long` fixed64.
+
+---
+
+
+## 5decies. Utilitaires et extensions (LOT-20) — résolu (3 points délimités)
+
+**Statut** : **résolu** pour les 48 types (`Uncapped.Extensions` 19,
+`Uncapped.Utils` 4, `Uncapped.Instrumentation` 6,
+`Uncapped.FuzzyLogicAI.Debug` 14, `Folder` 4, `FolderInternal` 1).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| Formules maths (`HashCombine`, `Normalize`) | **résolu** | `0x183B08170` / `0x183B08150` |
+| CRC-32 (cctor + `Crc32`) | **résolu** | `0x183B081A0` / `0x183B08270` |
+| Géométrie (classification plan/sphère, `TestPlanesSphere`) | **résolu** | `0x183B07E60` / `0x183B07F10` |
+| JSON (`Wrapper<T>` + `JsonUtility`) | **résolu** | `0x1814BB6B0` → `0x185119630` |
+| Pile de listeners (inversion, 4 abonnements) | **résolu** | `0x182C0CBC0` / `0x183C11790` |
+| Profilage (`Init`, `ProcessUpdate` vtable +0x228) | **résolu** | `0x183AE7B10` / `0x183AE8F80` |
+| Filtres flous (`Contains` cache/rules/output/setId) | **résolu** | `0x1817B61F0` `0x1817B62FE`…`0x1817B649A` |
+| Assets fuzzy (listes sérialisées) | **résolu** | décodage binaire : 25/21/30/7 noms, `_rules` 81/89/6 |
+| Éditeur `Folder` (`folder_changes.txt`) | **résolu** | `0x180733130` / `0x180733550` |
+| couverture des 48 types | **résolu** | `_audit_roadmap_types.py … Folder FolderInternal` -> 48, 0 absent |
+
+**Points délimités (non-blocking, adossés à des VA)** :
+
+1. `CosmeticAssetExtensions.FindFatalityAssets` / `FindSkinCosmeticEvents` :
+   enchaînement exact des filtres prouvé au niveau du **graphe d'appels**
+   (`0x183DA4C80` + lambdas `0x183DA5F80/5FA0/5FC0/5CB0`) ; la sémantique métier
+   (« fatality par défaut » vs « joueur ») dépend de données d'exécution
+   absentes des assets inspectés.
+2. `Folder.StringExtensions.LoadFolder<T>` : validation `Resources/` et tri
+   naturel prouvés (`0x181222060`) ; la comparaison finale
+   (`0x18338CAE0`→`0x1835AA420`) n'a pas été ré-exécutée.
+3. `ProfilerTimings.PerformanceData.UpdateMetric` (agrégation min/max exacte) et
+   les getters `FuzzyDebug.Inputs/Output/RulesSets` (ordre de matérialisation) :
+   comportement d'ensemble prouvé, détail arithmétique non isolé.
+
+**Limites explicites** : ces 3 points portent sur du **détail interne** de
+méthodes dont le contrat d'API est prouvé ; aucun ne remet en cause un fait
+affirmé dans `Documentation/utils/`.
 
 ---
 

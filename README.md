@@ -49,6 +49,7 @@ Repository for the gRPC Server project
 - [Assembly-CSharp - scripts globaux (colorblind, plein écran) et infrastructure générée](Documentation/assembly_csharp/README.md)
 - [RichFX - effets d'image (bloom, filtres couleur, blur, glitch, gradient)](Documentation/richfx/README.md)
 - [Fixed-point et maths - Q16.16/Q32.32, vecteurs, conversions, plugins natifs](Documentation/fixed_point/README.md)
+- [Utilitaires et extensions - extensions, listeners, profilage, debug IA floue, éditeur Folder](Documentation/utils/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)
