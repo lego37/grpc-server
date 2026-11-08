@@ -1239,7 +1239,7 @@ déclaration exacte, champs + offset, valeurs d'énumération, signatures, usage
 | `BitOperations` | `TrailingZeroCount` | De Bruijn `0x077CB531`, `>> 27` |
 
 **Livrables** : `Documentation/uncapped_reste/` — `README` + `00`–`04` +
-`services/` (8 fiches, 276 types) ; commit `(a venir)`.
+`services/` (8 fiches, 276 types) ; commit `0df3547`.
 
 **Couverture** : 3 720 / 3 764 (**99 %**) ; les 44 restants sont hors
 périmètre prouvé (§13).
@@ -1409,7 +1409,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
 | LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `6dcfd33` (96 types) |
 | LOT-22 packages non référencés | terminé | 2026-11-08 | 2026-11-08 | `0e58771` (82 assemblies) |
-| LOT-23 types `Uncapped` restants | terminé | 2026-11-08 | 2026-11-08 | `(a venir)` (276 types) |
+| LOT-23 types `Uncapped` restants | terminé | 2026-11-08 | 2026-11-08 | `0df3547` (276 types) |
 
 ---
 
