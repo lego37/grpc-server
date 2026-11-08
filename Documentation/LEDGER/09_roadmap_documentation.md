@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-20 (commit
-`b7ac1c6`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-21 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 381 (**90 %**) |
-| Types jamais mentionnés | **383** |
+| Types mentionnés dans `Documentation/` | 3 441 (**91 %**) |
+| Types jamais mentionnés | **323** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -184,7 +184,7 @@ peut les compléter par des renvois.
 | LOT-18 | `IE.RichFX` | 63 | M | effets d'image — **terminé** : [`../richfx/`](../richfx/README.md) |
 | LOT-19 | Fixed-point et maths | 17 | S | déterminisme, conversions — **terminé** : [`../fixed_point/`](../fixed_point/README.md) |
 | LOT-20 | Utilitaires et extensions | 48 | M | helpers transverses — **terminé** : [`../utils/`](../utils/README.md) |
-| LOT-21 | Intégrations tierces utilisées | ~70 | M | DOTween, Animancer, Bindy, WebView |
+| LOT-21 | Intégrations tierces utilisées | 96 | M | DOTween, Bindy, WebView, TextAnimator, Odin — **terminé** : [`../integrations/`](../integrations/README.md) |
 | LOT-22 | Packages non référencés | — | S | preuve d'inutilisation |
 
 **Total des types non mentionnés couverts par les lots** : ~1 397 (les lots se
@@ -1156,6 +1156,13 @@ d'intégration dans le jeu** ne le sont pas.
 | Volumetric War Fog (Tencent LQT) | 8 fichiers | `VolumetricWarFogRuntime/LQT/*` (voir LOT-09) |
 | DLL IA floue (`AIProgram`) | 1 fichier + DLL | `AIProgram.cs`, `?aiprogramDllPathIdxStandAlone` (voir LOT-10) |
 
+**Mesure LOT-21** (`_integ_inventory.py`, assemblies de jeu strictes) : DOTween
+**8** fichiers, Animancer **5** (+1 rig `Assembly-CSharp`), Doozy/Bindy **58**
+fichiers, Vuplex **1** intégration (détectée par type `CanvasWebViewPrefab`),
+Febucci **1** intégration (`TAnimCore`), Sirenix **8** attributs. Les écarts
+avec la colonne précédente viennent du périmètre (fichiers vs types, assembly
+`Assembly-CSharp` inclus ou non).
+
 **Ce qui manque** : comment le jeu **utilise** ces bibliothèques (contrat, pas
 l'implémentation) : `IUITween`/`UITween*` (durée, easing, cible), les
 `*Transformer` Bindy (42 types de conversion valeur → affichage), `WebView`
@@ -1166,9 +1173,10 @@ le **corps HLSL** reste non récupérable, bytecode DXBC compilé).
 
 **Débloque** : reproduire les tweens UI et les bindings sans réimplémenter Doozy.
 
-**Livrables** : `Documentation/integrations/` — `README.md`,
-`01_uitween_dotween.md`, `02_bindy_transformers.md`, `03_webview.md`,
-`04_textanimator.md`.
+**Livrables** : `Documentation/integrations/` — `README.md` + `00`…`09` +
+`services/` (13 fiches) + `fonctions/` (6 fiches). **Terminé** :
+**96 types, 0 absent** (`_audit_roadmap_types.py` → 58, `_integ_coverage_check.py`
+→ 38), commit `(à venir)`.
 
 ---
 
@@ -1356,7 +1364,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-18 richfx | terminé | 2026-11-08 | 2026-11-08 | `2bfb07e` (60 noms uniques) |
 | LOT-19 fixed-point | terminé | 2026-11-08 | 2026-11-08 | `2497955` (17 types) |
 | LOT-20 utilitaires | terminé | 2026-11-08 | 2026-11-08 | `b7ac1c6` (48 types) |
-| LOT-21 intégrations | à faire | — | — | — |
+| LOT-21 intégrations | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (96 types) |
 | LOT-22 packages non référencés | à faire | — | — | — |
 
 ---

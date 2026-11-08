@@ -428,6 +428,19 @@ Ces trois points sont listés dans
 | `Push`, `Pop`, `Clear`, `RegisterListeners`, `UnregisterListeners`, `CheckEqual` | [`../utils/fonctions/04_listeners.md`](../utils/fonctions/04_listeners.md) |
 | `RuleNameCollection.Contains`, `FuzzyRuleFilter.Contains`, `FuzzyDebug.*`, `AIArmyDebug.Clear` | [`../utils/fonctions/05_fuzzy_debug.md`](../utils/fonctions/05_fuzzy_debug.md) |
 
+---
+
+## 32. Intégrations tierces
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `UITweenRunner.RequestTween/Clean/RequestStop/RequestBackward`, `SequenceList.Merge` | [`../integrations/fonctions/01_uitween_lifecycle.md`](../integrations/fonctions/01_uitween_lifecycle.md) |
+| `Binding.Create/Initialize/InjectContext/Release/IsValid`, `BindingCollection.Update`, `CanSendTo` | [`../integrations/fonctions/02_bindy_bind_lifecycle.md`](../integrations/fonctions/02_bindy_bind_lifecycle.md) |
+| 42 transformeurs (`Transform`, `CanFormat`) | [`../integrations/fonctions/03_bindy_transform.md`](../integrations/fonctions/03_bindy_transform.md) |
+| 9 convertisseurs (`CanConvert`, `Convert`, `SafeToString`) | [`../integrations/fonctions/04_bindy_convert.md`](../integrations/fonctions/04_bindy_convert.md) |
+| WebView (`OnCanvasInitialized`, `OnMessageEmitted`, `OnCloseRequested`) | [`../integrations/fonctions/05_webview_messages.md`](../integrations/fonctions/05_webview_messages.md) |
+| Emote (`RefreshViewModel`, `set_Dialog`, `set_IsTypeWriter`, `PlayAnimation`) | [`../integrations/fonctions/06_textanimator_typewriter.md`](../integrations/fonctions/06_textanimator_typewriter.md) |
+
 
 | `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
 

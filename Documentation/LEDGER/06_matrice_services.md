@@ -811,6 +811,29 @@ Index : [`utils/README.md`](../utils/README.md). Couvre **48 types**
 | Couverture | `_audit_roadmap_types.py Uncapped.Extensions Uncapped.Utils Uncapped.Instrumentation Uncapped.FuzzyLogicAI.Debug Folder FolderInternal` -> 48, 0 absent | complet |
 
 
+## 35. Intégrations tierces (13 fiches de service + 6 fonctions)
+
+Index : [`integrations/README.md`](../integrations/README.md). Couvre **96 types**
+(DOTween/UI tween 24, Bindy base 8, Bindy transformeurs 42, convertisseurs 9,
+runtime Doozy 2, WebView 2, TextAnimator 1, Odin 8).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`integrations/00`](../integrations/00_sources_et_preuves.md) | complet |
+| Cartographie de la stack | [`.../01_cartographie_stack.md`](../integrations/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../integrations/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../integrations/03_dependances.md) | complet |
+| Points d'entrée et extensions | [`.../04_points_entree_et_extensions.md`](../integrations/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../integrations/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../integrations/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../integrations/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../integrations/08_verifications.md) | complet |
+| Animancer / SoloAnimation | [`.../09_animancer_et_soloanimation.md`](../integrations/09_animancer_et_soloanimation.md) | complet |
+| 13 fiches de service | [`.../services/README.md`](../integrations/services/README.md) | complet |
+| 6 fonctions | [`.../fonctions/README.md`](../integrations/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py …` -> 58 ; `_integ_coverage_check.py` -> 38 ; **96, 0 absent** | complet |
+
+
 
 
 

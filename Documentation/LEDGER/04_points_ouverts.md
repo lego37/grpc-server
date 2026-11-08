@@ -240,7 +240,7 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | `Sirenix` (Odin) | **à vérifier** | idem |
 | `VolumetricWarFogRuntime` | **à vérifier** | idem ; 4 mentions dans la doc, jamais décrit |
 | `ALINE` | **à vérifier** | 1 seule référence, dans un sample `IE.RichFX/ChromaLines.cs` |
-| `Febucci` (TextAnimator) | **partiel** | 1 référence réelle : `EmoteDisplayVM` (voir lot LOT-21) |
+| `Febucci` (TextAnimator) | **résolu en LOT-21** | 1 référence réelle : `EmoteDisplayVM` (`TAnimCore`) → [`../integrations/services/11_textanimator_febucci.md`](../integrations/services/11_textanimator_febucci.md) |
 
 **Pourquoi ce n'est pas un BLOCKER** : l'absence d'usage en C# est prouvée ;
 seul l'usage **par prefab** reste ouvert. Lot de traitement : LOT-22 de
@@ -472,7 +472,7 @@ leur lot ; aucun n'est perdu :
 | `CameraController`, `PlayerInputHandler`, `CameraFrustumRenderer`, `MinimapInputHandler` | LOT-13 (`world_input/`) | [LOT-13](09_roadmap_documentation.md) |
 | `FogOfWarSettingModel`, `ApplyBlurRT` | LOT-12 (`ui_vm/`) | [LOT-12](09_roadmap_documentation.md) |
 | `AlertPrefabsConfig` | LOT-14 (`quests_social/`) | [LOT-14](09_roadmap_documentation.md) |
-| package `com.tencent.lqt.volumetric-war-fog` (LBM, ray marching) | LOT-21 (`integrations/`) | [LOT-21](09_roadmap_documentation.md) |
+| package `com.tencent.lqt.volumetric-war-fog` (LBM, ray marching) | LOT-09 (`fog_of_war/`) | [LOT-09](09_roadmap_documentation.md) |
 
 **Déjà documentés** (vérifié) : signaux LOT-03 (`MapLoadedSignal`,
 `LocalArmyChangedSignal`, `PerspectiveArmyColorsChangedSignal`,
@@ -717,6 +717,42 @@ prouvés par la source ; usage sim actuel = `long` fixed64.
 **Limites explicites** : ces 3 points portent sur du **détail interne** de
 méthodes dont le contrat d'API est prouvé ; aucun ne remet en cause un fait
 affirmé dans `Documentation/utils/`.
+
+---
+
+
+## 5undecies. Intégrations tierces (LOT-21) — résolu (3 points délimités)
+
+**Statut** : **résolu** pour les 96 types (DOTween/UI tween 24, Bindy base 8,
+Bindy transformeurs 42, convertisseurs Bindy 9, runtime Doozy 2, WebView 2,
+TextAnimator 1, Odin 8).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| cycle de vie des tweens (priorité, `Kill`, `PlayBackwards`) | **résolu** | `0x183B898B0`, `0x183B8A190`, `0x183B87B00` |
+| séquences (`DoInsert`, groupes concurrents) | **résolu** | `0x183B8AFD0` |
+| binding Bindy (`Create/Initialize/Release/IsValid`) | **résolu** | `0x183AF6780`…`0x183AF71D0` |
+| `CanSendTo` (types → transformeur → convertisseur) | **résolu** | `0x183AF54C0` |
+| 42 transformeurs (bases + overrides) | **résolu** | `_integ_tf_sem.u8.txt` |
+| 9 convertisseurs | **résolu** | `_integ_conv_report.u8.txt` |
+| WebView (messages JS) | **résolu** | `0x183D06080`, `0x183D05FE0` |
+| TextAnimator (`TAnimCore` + `SoloAnimation`) | **résolu** | `0x183CA2B00`, `0x183CA22A0` |
+| Odin (8 attributs éditeur) | **résolu** | stubs + `AttributeUsage` |
+| couverture des 96 types | **résolu** | `_audit_roadmap_types.py` → 58 ; `_integ_coverage_check.py` → 38 ; **0 absent** |
+
+**Points délimités (non-blocking, adossés à des VA)** :
+
+1. `IntKeyToEntityConfigPredicateTransformer.Transform` : résolution
+   `IntKey<UnitType>` → `EntityConfig` + `IEntityConfigPredicate` prouvés ;
+   le **contenu** du prédicat dépend de données runtime absentes des assets.
+2. `LocalizedStringFormatterTransformer.Transform` : `GetLocalizedString(object[])`
+   prouvé ; le cas « chaîne unique à plusieurs emplacements » n'a pas été
+   ré-exécuté.
+3. Drawers Odin : attributs prouvés ; les *processors* vivent dans une DLL
+   éditeur non exportée.
+
+**Limites explicites** : ces 3 points portent sur des **données** ou des DLL
+éditeur, jamais sur un contrat d'API affirmé dans `Documentation/integrations/`.
 
 ---
 

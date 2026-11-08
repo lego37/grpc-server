@@ -117,6 +117,13 @@ deux copies.
 | `_utils_dump_fuzzy.py` / `_utils_dump_fuzzy_raw.py` | dump typetree/attributs + brut hex des `ScriptableObject` fuzzy | `serveur/analysis/` (LOT-20) |
 | `_utils_dump_fuzzy_refs.py` | résolution des `PPtr` d'un `AIArmyDebug` | `serveur/analysis/` (LOT-20) |
 | `_utils_decode_fuzzy.py` | décodage binaire des listes sérialisées fuzzy | `serveur/analysis/` (LOT-20) |
+| `_integ_inventory.py` | scan des usages tiers dans les assemblies de jeu | `serveur/analysis/` (LOT-21) |
+| `_integ_methods.py` | index propre des méthodes par groupe exact | `serveur/analysis/` (LOT-21) |
+| `_integ_vadump.py` | listes de VA par catégorie (tween/bindy/tf/misc/conv) | `serveur/analysis/` (LOT-21) |
+| `_integ_dis_*.u8.txt` | désassemblages de preuve LOT-21 | `serveur/analysis/` (LOT-21) |
+| `_integ_tf_sem.py` | rapport sémantique des transformeurs Bindy | `serveur/analysis/` (LOT-21) |
+| `_integ_conv_report.py` | résumé `CanConvert`/`Convert` | `serveur/analysis/` (LOT-21) |
+| `_integ_coverage_check.py` | couverture des 38 types hors namespaces auditables | `serveur/analysis/` (LOT-21) |
 
 
 

@@ -497,6 +497,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AB15 | Points résiduels délimités (3) | **COMPLETED** | [`04_points_ouverts.md`](04_points_ouverts.md) §5decies |
 
 
+## 2aa. Intégrations tierces (LOT-21)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AC1 | Tweening DOTween (cœur, données, cibles) | **COMPLETED** | [`../integrations/services/01_uitween_core.md`](../integrations/services/01_uitween_core.md), [`02`](../integrations/services/02_uitween_data.md), [`03`](../integrations/services/03_uitween_targets.md) |
+| AC2 | Binding Bindy (base + lifecycle) | **COMPLETED** | [`../integrations/services/04_bindy_binding.md`](../integrations/services/04_bindy_binding.md) |
+| AC3 | 42 transformeurs Bindy | **COMPLETED** | [`05`](../integrations/services/05_bindy_transformers_boolean.md), [`06`](../integrations/services/06_bindy_transformers_enum.md), [`07`](../integrations/services/07_bindy_transformers_intkey_int.md), [`08`](../integrations/services/08_bindy_transformers_string_time.md) |
+| AC4 | 9 convertisseurs implicites | **COMPLETED** | [`../integrations/services/09_bindy_converters.md`](../integrations/services/09_bindy_converters.md) |
+| AC5 | WebView Vuplex (conformité KR) | **COMPLETED** | [`../integrations/services/10_webview_vuplex.md`](../integrations/services/10_webview_vuplex.md) |
+| AC6 | TextAnimator Febucci (emotes) | **COMPLETED** | [`../integrations/services/11_textanimator_febucci.md`](../integrations/services/11_textanimator_febucci.md) |
+| AC7 | Runtime Doozy | **COMPLETED** | [`../integrations/services/12_doozy_runtime.md`](../integrations/services/12_doozy_runtime.md) |
+| AC8 | Attributs Odin (éditeur) | **COMPLETED** | [`../integrations/services/13_odin_sirenix.md`](../integrations/services/13_odin_sirenix.md) |
+| AC9 | Animancer / SoloAnimation | **COMPLETED** | [`../integrations/09_animancer_et_soloanimation.md`](../integrations/09_animancer_et_soloanimation.md) |
+| AC10 | 13 services + 6 fonctions + 10 transverses | **COMPLETED** | [`../integrations/README.md`](../integrations/README.md) |
+| AC11 | Couverture des 96 types | **COMPLETED** | audit 58 + `_integ_coverage_check.py` 38 → **96, 0 absent** |
+| AC12 | Liens et fences | **COMPLETED** | `broken 0` ; `odd_fences 0` |
+| AC13 | Points résiduels délimités (3) | **COMPLETED** | [`04_points_ouverts.md`](04_points_ouverts.md) §5undecies |
+
+
 
 
 

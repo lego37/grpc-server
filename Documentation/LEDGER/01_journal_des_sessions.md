@@ -1232,6 +1232,41 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `LoadFolder` tri, détail `UpdateMetric`/getters `FuzzyDebug`) → `04_points_ouverts`.
 
 
+## 2026-11-08 — LOT-21 : intégrations tierces (session 38)
+- **Livrable** : `Documentation/integrations/` — `README` + 10 fiches
+  transverses (`00`–`09`) + `services/` (**13 fiches**) + `fonctions/`
+  (**6 fiches**) = 30 fichiers. Couverture : **96 types, 0 absent**.
+- **Périmètre** : DOTween/UI tween 24, Bindy base 8, Bindy transformeurs 42,
+  convertisseurs Bindy 9, runtime Doozy 2, WebView 2, TextAnimator 1,
+  Odin 8.
+- **Faits prouvés** :
+  - `UITweenRunner.RequestTween` : priorité (`<=` ⇒ refus), `Kill(false)`,
+    handle générationnel, `OnComplete` ;
+  - `IUITween.CanInterrupt = !HoldAtEnd` (0x183B87B00) ;
+  - `UITween*.DoTween` = `DOTween.To(...).SetTarget(this).SetEase(...).SetLoops(...)` ;
+  - `UITweenSequence` = `Sequence` + `DoInsert(...,0)` par groupe de tweens
+    concurrents ;
+  - `Binding.Create/Initialize/Release` + messages d'erreur exacts ;
+  - `CanSendTo` : ordre types → transformeur → convertisseur implicite ;
+  - 42 transformeurs : bases `Boolean/Enum/IntKey/Int` et 14 overrides
+    (`Substring`, `ExtractNumericalDigits`, `FloatCondition`, `EnumHasFlag`, …) ;
+  - 9 convertisseurs : `CanConvert` strict, `LocalizedString.GetLocalizedString`,
+    fallback `[LOC]Empty` ;
+  - WebView : `MessageEmitted` → `JsonUtility` → `"closeWebView"` →
+    `ValidateJudgeLogin` ;
+  - `EmoteDisplayVM` : `TAnimCore` @0x68 + `SoloAnimation` (`Time=0` puis `Play`) ;
+  - Odin : 8 attributs `[Conditional("UNITY_EDITOR")]`.
+- **Nouveaux outils** : `_integ_inventory.py`, `_integ_methods.py`,
+  `_integ_vadump.py`, `_integ_tf_sem.py`, `_integ_conv_report.py`,
+  `_integ_coverage_check.py` ; preuves `_integ_dis_*.u8.txt`.
+- **Vérifications** : audit **58 + 38, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (4 878 liens) ; `_check_fences.py` → **odd_fences 0** (336 fichiers,
+  racine `integrations` ajoutée) ; CJK 0 ; marqueurs 0.
+- **Couverture globale** : 3 441 / 3 764 types (**91 %**).
+- **Non-blocking** : 3 points délimités (prédicat `IntKeyToEntityConfigPredicate`,
+  cas multi-arguments `LocalizedStringFormatter`, drawers Odin) → `04_points_ouverts`.
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

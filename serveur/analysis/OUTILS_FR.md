@@ -242,6 +242,12 @@ corréler les quatre au même horodatage.
 | `_utils_callers.py` | appelants `E8` (RVA appelant → VA appelée → nom) |
 | `_utils_dump_fuzzy.py` / `_utils_dump_fuzzy_raw.py` / `_utils_dump_fuzzy_refs.py` | dump typetree/brut/références des `ScriptableObject` fuzzy |
 | `_utils_decode_fuzzy.py` | décodage binaire des listes sérialisées fuzzy |
+| `_integ_inventory.py` | scan des usages tiers dans les assemblies de jeu |
+| `_integ_methods.py` | index propre des méthodes par groupe exact (`il2cpp.json`) |
+| `_integ_vadump.py` | listes de VA par catégorie (tween/bindy/tf/misc/conv) |
+| `_integ_tf_sem.py` | rapport sémantique des transformeurs Bindy |
+| `_integ_conv_report.py` | résumé `CanConvert`/`Convert` des convertisseurs |
+| `_integ_coverage_check.py` | couverture des 38 types hors namespaces auditables |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans
