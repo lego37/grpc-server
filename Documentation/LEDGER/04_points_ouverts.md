@@ -626,6 +626,24 @@ récompenses UI = LOT-12.
 ---
 
 
+## 5septies. Assembly-CSharp global (LOT-17) — résolu
+
+**Statut** : **résolu** pour les 92 types de `(global)` (13 noms uniques).
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| post-process colorblind | **résolu** | `0x1807CE4A0` / `0x1807CE680` |
+| sélecteur plein écran | **résolu** | `0x1807CFA50` |
+| scripts de scène | **résolu** | `0x1807CEEC0` / `0x1807D03D0` |
+| infrastructure générée | **résolu** | `MonoScriptData`, `__StaticArrayInitTypeSize`, `__JobReflectionRegistrationOutput` |
+| couverture des 92 types | **résolu** | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent |
+
+**Limites explicites** : namespace `Folder` (4 types utilitaires) -> LOT-20 ;
+`GUITHREADINFO` n'existe pas dans `DiffableCs`.
+
+---
+
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.

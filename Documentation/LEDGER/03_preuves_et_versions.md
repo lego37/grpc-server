@@ -103,6 +103,9 @@ deux copies.
 | `rgame_generated_inventory.py` (étendu) | annexes protos : messages + oneofs + services + infra + usage client | `serveur/analysis/` (LOT-15) |
 | `_replay_types.py` | fige la liste LOT-16 (3 types) | `serveur/analysis/` (LOT-16) |
 | `_replay_services_check.py` | couverture services LOT-16 | `serveur/analysis/` (LOT-16) |
+| `_asm_types.py` | fige la liste LOT-17 (13 types uniques) | `serveur/analysis/` (LOT-17) |
+| `_asm_services_check.py` | couverture services LOT-17 | `serveur/analysis/` (LOT-17) |
+
 
 
 

@@ -716,6 +716,29 @@ Index : [`replay/README.md`](../replay/README.md). Couvre **3 types**
 | 2 fonctions | [`.../fonctions/README.md`](../replay/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _replay_types.txt` -> 3, 0 absent | complet |
 
+---
+
+## 31. Assembly-CSharp global (2 fiches de service + 2 fonctions)
+
+Index : [`assembly_csharp/README.md`](../assembly_csharp/README.md). Couvre
+**92 types** de `(global)` (13 noms uniques).
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`assembly_csharp/00`](../assembly_csharp/00_sources_et_preuves.md) | complet |
+| Scripts globaux | [`.../01_scripts_globaux.md`](../assembly_csharp/01_scripts_globaux.md) | complet |
+| Colorblindness | [`.../02_colorblindness.md`](../assembly_csharp/02_colorblindness.md) | complet |
+| Plein écran | [`.../03_fullscreen.md`](../assembly_csharp/03_fullscreen.md) | complet |
+| Infrastructure générée | [`.../04_infrastructure_generee.md`](../assembly_csharp/04_infrastructure_generee.md) | complet |
+| Dépendances et flux | [`.../05_dependances_et_flux.md`](../assembly_csharp/05_dependances_et_flux.md) | complet |
+| Recettes | [`.../06_recettes.md`](../assembly_csharp/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../assembly_csharp/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../assembly_csharp/08_verifications.md) | complet |
+| 2 fiches de service | [`.../services/README.md`](../assembly_csharp/services/README.md) | complet |
+| 2 fonctions | [`.../fonctions/README.md`](../assembly_csharp/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent | complet |
+
+
 
 
 

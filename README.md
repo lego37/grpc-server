@@ -46,6 +46,7 @@ Repository for the gRPC Server project
 - [Carte, caméra et entrées - marqueurs, shake, entrées/signaux, colliders](Documentation/world_input/README.md)
 - [Quêtes, alertes et social - quêtes, alertes/pings, données joueur](Documentation/quests_social/README.md)
 - [Replay et spectateur - scaling de lecture, sélection, compteur de spectateurs](Documentation/replay/README.md)
+- [Assembly-CSharp - scripts globaux (colorblind, plein écran) et infrastructure générée](Documentation/assembly_csharp/README.md)
 - [Steam - init, auth, inventaire, générateurs, craft, achat, Cloud, amis, watermark](Documentation/steam/README.md)
 - [Warpath (battle pass) - modèle, progression, récompenses, premium, achat de niveaux](Documentation/warpath/README.md)
 - [Émulateur Steam + Warpath (implémentation de référence, 31 tests)](serveur/steam_emu/README_FR.md)

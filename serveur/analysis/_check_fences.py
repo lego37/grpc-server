@@ -39,6 +39,7 @@ DEFAULT_ROOTS = [
     "world_input",
     "quests_social",
     "replay",
+    "assembly_csharp",
     "RGame",
     "reseau_et_steam",
     "IA_Navigation_Collisions",

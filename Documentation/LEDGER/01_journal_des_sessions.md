@@ -1127,6 +1127,29 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Couverture globale** : 3 220 / 3 764 types (**86 %**).
 
 
+---
+
+## 2026-11-08 — LOT-17 : Assembly-CSharp global (session 34)
+- **Livrable** : `Documentation/assembly_csharp/` — `README` + 8 fiches
+  transverses (`00`–`08`) + `services/` (**2 fiches**) + `fonctions/`
+  (**2 fiches**) = 16 fichiers. Couverture : **92 types, 0 absent**
+  (`(global)` = **100 %**), via **13 noms uniques**.
+- **Mécanismes prouvés** (désassemblage) :
+  - `Colorblindness.Setup` (`0x1807CE4A0`) : `Shader.Find("HDRPSamples/ColorblindFilter")`
+    + message d'erreur exact ;
+  - `Colorblindness.Render` (`0x1807CE680`) : `SetFloat("_Intensity")` +
+    `EnableKeyword("_TYPE_*")` + blit ;
+  - `FullscreenSamplesEffectSelection.InstantiateNewEffect` (`0x1807CFA50`) ;
+  - `CustomizeHighlightColor.SetColor` (`0x1807CEEC0`).
+- **Infrastructure générée** documentée une fois : `MonoScriptData`,
+  `__StaticArrayInitTypeSize` (15 + 51 occurrences), `__JobReflectionRegistrationOutput`.
+- **Nouveaux outils** : `_asm_types.py`, `_asm_services_check.py`.
+- **Vérifications** : audit **13, 0 absent** ; `(global)` **92, 0 absent** ;
+  couverture services 0 manquant ; `_check_ui_links.py` -> **broken 0**
+  (4 525 liens) ; `_check_fences.py` -> **odd_fences 0** (676 fichiers).
+- **Couverture globale** : 3 303 / 3 764 types (**88 %**).
+
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

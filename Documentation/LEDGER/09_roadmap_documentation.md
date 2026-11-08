@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-16 (commit
-`9b62e62`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-17 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -60,8 +60,8 @@ sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 3 220 (**86 %**) |
-| Types jamais mentionnés | **544** |
+| Types mentionnés dans `Documentation/` | 3 303 (**88 %**) |
+| Types jamais mentionnés | **461** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -180,7 +180,7 @@ peut les compléter par des renvois.
 
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
-| LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages |
+| LOT-17 | `Assembly-CSharp` global | 92 | M | colorblind, fullscreen, réglages — **terminé** : [`../assembly_csharp/`](../assembly_csharp/README.md) |
 | LOT-18 | `IE.RichFX` | 63 | M | effets d'image |
 | LOT-19 | Fixed-point et maths | ~17 | S | déterminisme, conversions |
 | LOT-20 | Utilitaires et extensions | ~47 | M | helpers transverses |
@@ -1014,19 +1014,38 @@ Preuves brutes : `Documentation/reseau_et_steam/preuves/2026-11-08/rgame_generat
 
 ## 9. Phase 4 — P3 (annexes et intégrations)
 
+---
+
 ### LOT-17 — `Assembly-CSharp` global (P3)
 
-**Volume** : 92 types, **77 non mentionnés**. **Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../assembly_csharp/`](../assembly_csharp/README.md). Couverture :
+> **92 types, 0 absent** (`(global)` = **100 %**), via **13 noms uniques**
+> (les 15 `MonoScriptData` et 51 `__StaticArrayInitTypeSize` sont dupliqués par
+> assembly).
 
-**Ce qui manque** : `Colorblindness`, `colorblindness_Types`,
-`CustomizeHighlightColor`, `FullscreenEffectsEnum`,
-`FullscreenSamplesEffectSelection`, `GUITHREADINFO`, `Folder`, et les helpers
-divers. Ce sont des scripts de présentation/options, pas du gameplay.
+**Volume réel** : 92 types (13 noms uniques). **Charge : M.**
+
+**Faits structurants** :
+
+- `Colorblindness` (post-process HDRP) : `Setup` (`0x1807CE4A0`) charge
+  `HDRPSamples/ColorblindFilter` et loggue une erreur si absent ; `Render`
+  (`0x1807CE680`) règle `_Intensity` et active un keyword `_TYPE_*` par type ;
+- `FullscreenSamplesEffectSelection` : sélecteur de démo plein écran
+  (`InstantiateNewEffect` `0x1807CFA50`) ;
+- `SamplesShowcase`, `InteractiveSquishSSU`, `LinkDirectionalToCustomNightSky`,
+  `CustomizeHighlightColor` : scripts de scène ;
+- types générés (compilateur Unity/DOTS) : `MonoScriptData`,
+  `__StaticArrayInitTypeSize`, `__JobReflectionRegistrationOutput__<hash>` —
+  documentés une fois, jamais édités.
 
 **Débloque** : options d'accessibilité (colorblind), effets plein écran.
 
 **Livrables** : `Documentation/assembly_csharp/` — `README.md`,
-`01_scripts_globaux.md`, `02_colorblindness.md`, `03_fullscreen.md`.
+`00_sources_et_preuves.md`, `01_scripts_globaux.md`, `02_colorblindness.md`,
+`03_fullscreen.md`, `04_infrastructure_generee.md`,
+`05_dependances_et_flux.md`, `06_recettes.md`, `07_pieges_et_limites.md`,
+`08_verifications.md`, `services/` (2 fiches), `fonctions/` (2 fiches).
 
 ---
 
@@ -1073,7 +1092,9 @@ dans la simulation déterministe, `RGame.FMath` (déjà signalé comme faux ami 
 `Uncapped.Utils` 4 + `Uncapped.Instrumentation` 6 +
 `Uncapped.FuzzyLogicAI.Debug` 14 = ~47. **Charge : M.**
 
-**Ce qui manque** : `ArrayExtensions`, `GeometryUtilityExtensions`,
+**Ce qui manque** : namespace `Folder` (`Assembly-CSharp-firstpass` :
+`ArrayExtensions`, `FolderAttribute`, `FolderInfo`, `StringExtensions`) ;
+`ArrayExtensions`, `GeometryUtilityExtensions`,
 `MathfExtensions`, `CRC32`, `RefLinqExtensions`, `TimelineExtensions`,
 `JobExtension`, `CommonPbExtensions`, `CosmeticAssetExtensions` ;
 `RGameMainListenerStack` / `AbstractListenerStack` ; instrumentation.
@@ -1300,7 +1321,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-17 assembly-csharp | à faire | — | — | — |
+| LOT-17 assembly-csharp | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (92 types → 100 %) |
 | LOT-18 richfx | à faire | — | — | — |
 | LOT-19 fixed-point | à faire | — | — | — |
 | LOT-20 utilitaires | à faire | — | — | — |

@@ -390,6 +390,16 @@ Ces trois points sont listés dans
 | `SpectatorPlaybackScalar.GetScaledValue` | [`../replay/fonctions/01_scaled_value.md`](../replay/fonctions/01_scaled_value.md) |
 | `UIObserverContent.UpdateSpectatorCount` | [`../replay/fonctions/02_spectator_count.md`](../replay/fonctions/02_spectator_count.md) |
 
+---
+
+## 28. Assembly-CSharp global
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `Colorblindness.Setup` / `Render` | [`../assembly_csharp/fonctions/01_colorblind_render.md`](../assembly_csharp/fonctions/01_colorblind_render.md) |
+| `FullscreenSamplesEffectSelection.InstantiateNewEffect` | [`../assembly_csharp/fonctions/02_fullscreen_effect.md`](../assembly_csharp/fonctions/02_fullscreen_effect.md) |
+
+
 
 
 

@@ -428,6 +428,21 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | X6 | Couverture des 3 types | **COMPLETED** | `_replay_types.txt` -> 3, 0 absent |
 | X7 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `replay/` |
 
+---
+
+## 2w. Assembly-CSharp global (LOT-17)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| Y1 | Post-process colorblind | **COMPLETED** | `0x1807CE4A0` / `0x1807CE680` |
+| Y2 | Sélecteur plein écran | **COMPLETED** | `0x1807CFA50` |
+| Y3 | Scripts de scène | **COMPLETED** | `0x1807CEEC0` / `0x1807D03D0` |
+| Y4 | Infrastructure générée | **COMPLETED** | `MonoScriptData` / `__StaticArrayInitTypeSize` / `__JobReflectionRegistrationOutput` |
+| Y5 | 2 services + 2 fonctions | **COMPLETED** | [`../assembly_csharp/services/README.md`](../assembly_csharp/services/README.md), [`../assembly_csharp/fonctions/README.md`](../assembly_csharp/fonctions/README.md) |
+| Y6 | Couverture des 92 types | **COMPLETED** | `_audit_roadmap_types.py "(global)"` -> 92, 0 absent |
+| Y7 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `assembly_csharp/` |
+
+
 
 
 
