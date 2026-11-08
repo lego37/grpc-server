@@ -136,6 +136,8 @@ deux copies.
 | `_replay_cli_strings.py` | litt\u00e9raux CLI de `global-metadata.dat` (arguments `-replay*`) | `serveur/analysis/` (LOT-22) |
 | `_lot23_inventory.py` | inventaire JSON des 276 types `Uncapped` restants | `serveur/analysis/` (LOT-23) |
 | `_lot23_generate.py` | génère les 8 fiches de service `Uncapped` | `serveur/analysis/` (LOT-23) |
+| `_entitlements_cosmetics.py` | extrait `CosmeticDefinition.EntitlementKey` (export 2026) | `serveur/analysis/` (LOT-22/steam) |
+| `_retail_cosmetic_ent.py` | revérifie une valeur dans les bundles retail | `serveur/analysis/` |
 | `_il2cpp_keys.py` | schéma de clés d'`il2cpp.json` | `serveur/analysis/` (LOT-22) |
 
 

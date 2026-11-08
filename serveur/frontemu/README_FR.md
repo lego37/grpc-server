@@ -1170,6 +1170,12 @@ Procedure de bascule vers le nouvel App ID (des qu'il sera fourni par Steam) :
    de `SteamLoginAsync: Failed...` ; cote serveur, `login STEAM ... ticket=N
    octets` doit avoir N > 0.
 
+> **Verifie le 2026-11-08** : avec `bypass_steam_auth = false` et Steam reel
+> (AppID 480 force par le proxy), le client obtient un **ticket Valve reel de
+> 234 octets** et le login reussit :
+> `login STEAM : name='ilego37' steam_id=76561198090297144 ticket=234 octets`
+> (voir `Documentation/steam/16_pont_inventaire_steam.md`).
+
 Limites SSE inchangees : pas d'inventaire/devise Steam, pas de matchmaking
 Steam ; l'App ID ne change que l'identite presentee a Steam.
 

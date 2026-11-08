@@ -55,7 +55,8 @@ les points **non résolus**, avec la raison exacte.
 | Usage réel debug / A-B | **RÉSOLU (mécanisme)** | champs (`feature_flags`, `server_flags`, `a_better_choice_experiments`), requêtes (`ABetterChoiceGetUserExperiments`, `GetAccountFeatureFlags`) et consommation client documentés ; seules les **valeurs** viennent du backend | `reseau_et_steam/services/06` §4.4, `rgame_generated/02_front.md` §6 |
 
 > Il reste une seule **contrainte externe** : le backend retail (l'ordre
-> front → backend n'est pas observable) et le ticket Valve réel. `_Hologram_Noise`,
+> front → backend n'est pas observable). Le ticket Valve réel est **résolu**
+> (chemin Steam réel) ; le pont d'inventaire natif reste à implémenter (voir ci-dessous). `_Hologram_Noise`,
 > la scène cockpit et le mécanisme A/B sont **résolus** ; les prefabs d'unités
 > sont résolus à 63/64. Les approches alternatives (extraction des bundles,
 > émulation du front, lecture des `.proto`) sont documentées dans les fiches de
@@ -207,7 +208,8 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | `BattlePassRuntime.Init` | **résolu** | VA `0x180845F80`, IL `this[0x78] = accountService` ; adresse partagée par *identical code folding* |
 | `UpgradeBattlePassLevel` | **résolu (négatif)** | IL + natif : validation d'index seulement, aucune transaction ; fonctionnalité inachevée du build 37822 |
 | DLL `steam_api64.dll` maison | **hors périmètre** | l'ABI Valve (vtables) n'est pas reproduite ; le transport est documenté dans `serveur/steam_emu/native/README_FR.md` |
-| ticket Valve réel | **BLOCKER externe** | l'émulateur émet un ticket factice ; le retail exige un vrai ticket |
+| ticket Valve réel | **RÉSOLU (chemin Steam réel)** | vérifié le 2026-11-08 : `bypass_steam_auth = false` + Steam réel (AppID 480 forcé par le proxy) → `login STEAM ... ticket=234 octets` (`front_emu.log`) ; l'émulateur `steam_emu` émet toujours un ticket factice (limite de l'émulateur, pas du chemin réel) |
+| **pont d'inventaire Steam natif** (`ISteamInventory`) | **PARTIAL — spécifié, non implémenté** | la spécification est complète et prouvée (clé = `itemdefid`, propriétés `type`/`rarity`/`tags`/`price_category`, 12 exports, 74 clés cosmétiques) : [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md). Reste : écrire les overrides C dans `relay/shim/src/proxy.c` + les valeurs exactes de `type`/`tags` (itemdefs retail absents). Contournement de test : `frida_hooks.js` `BA_UNLOCK=1` |
 
 ---
 

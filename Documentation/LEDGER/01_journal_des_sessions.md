@@ -1349,6 +1349,35 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Vérifications** : `_check_ui_links.py` → **broken 0** ;
   `_check_fences.py` → **odd_fences 0** ; CJK 0 ; marqueurs 0.
 
+
+
+## 2026-11-08 — vérification Steam réelle et spéc. du pont d'inventaire (session 41)
+- **Contexte** : vérifier si le backend peut être complété avec la doc
+  (LOT-01..23) et Steam réel (AppID 480) pour "tout tester".
+- **Vérifié (client retail lancé)** :
+  - `frontconfig-client.toml` : `bypass_steam_auth = false` (sauvegarde
+    `frontconfig-client.toml.bak_*`) ;
+  - `Player.log` : `Steam Initialized!` puis identité réelle
+    `76561198090297144` (`ilego37`) ;
+  - `front_emu.log` : `login STEAM ... ticket=234 octets` et
+    `[Front] FinalizeLoginResponse Login successful!`.
+  ⇒ le **ticket Valve réel** est obtenu et transmis ; blocage levé.
+- **Spécifié (prouvé par désassemblage)** :
+  - `EntitlementConfig.get_Key` (`0x183E76280`) : `IntKey<Entitlement>` ==
+    `SteamItemDef_t` (`_inventoryDef.Id`) ;
+  - `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) lit les propriétés
+    `type`, `rarity`, `tags`, `price_category` ;
+  - 12 exports `ISteamInventory_*` présents dans les imports de
+    `GameAssembly.dll` ;
+  - **74 clés de cosmétiques** extraites (`EntitlementKey`) ; 2 revérifiées
+    dans les bundles retail (`39` et `50`).
+- **Livrable** : `Documentation/steam/16_pont_inventaire_steam.md`
+  (spécification complète) ; outils `_entitlements_cosmetics.py`,
+  `_retail_cosmetic_ent.py`.
+- **Reste (PARTIAL)** : écrire les overrides C dans `relay/shim/src/proxy.c`
+  et les valeurs exactes de `type`/`tags` ; contournement de test déjà
+  disponible (`frida_hooks.js` `BA_UNLOCK=1`). Registre : `04` §5b.
+
 ## Prochaine session - checklist
 
 **Etat** : les **23 lots** de la feuille de route sont terminés
