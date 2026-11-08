@@ -8,7 +8,7 @@ comment savoir qu'un sujet est terminé.
 commencer un lot.
 
 **Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-14 (commit
-`(à venir)`).
+`d5bd488`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -1251,7 +1251,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 |---|---|---|---|---|
 | LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `b76a0a6` (202 types) |
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
-| LOT-14 quêtes/alertes | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (20 types) |
+| LOT-14 quêtes/alertes | terminé | 2026-11-08 | 2026-11-08 | `d5bd488` (20 types) |
 | LOT-15 protos | à faire | — | — | — |
 | LOT-16 replay | à faire | — | — | — |
 
