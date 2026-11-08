@@ -1,6 +1,6 @@
 # 01 — Cartographie de la stack
 
-**Rôle** : inventaire des **132 types** et de leurs dépendances.
+**Rôle** : inventaire des **135 types** et de leurs dépendances.
 
 ---
 
@@ -63,7 +63,7 @@ Moteur natif : AIProgram (via AIManager.UpdateLabelBufferFromSim)
 
 ---
 
-## 3. Les 132 types
+## 3. Les 135 types
 
 | Type | Genre | Famille | Champs (offset) |
 |---|---|---|---|
@@ -210,11 +210,12 @@ Moteur natif : AIProgram (via AIManager.UpdateLabelBufferFromSim)
 | Exigences | 25 | [services/03_exigences.md](services/03_exigences.md) |
 | Labels et caches | 27 | [services/04_labels_et_caches.md](services/04_labels_et_caches.md) |
 | Filtres de quête | 6 | [services/05_filtres_quete.md](services/05_filtres_quete.md) |
+| Filtres de secteur (labels) | 3 | [services/04_labels_et_caches.md](services/04_labels_et_caches.md) |
 | Énumérateurs et valeurs | — | inclus ci-dessus |
-| **Total** | **132** | |
+| **Total** | **135** | |
 
 > La fiche [`services/06_recapitulatif.md`](services/06_recapitulatif.md)
-> vérifie que la somme couvre les 132 types.
+> vérifie que la somme couvre les 135 types.
 
 ---
 

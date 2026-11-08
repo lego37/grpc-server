@@ -61,6 +61,28 @@ méthode (structure de données pure).
 
 ---
 
+## Filtres de secteur basés sur les labels (3)
+
+Ces types `Uncapped` consomment les contrats de label ; ils sont inclus dans
+LOT-11 car ils n'ont pas d'autre foyer dans la documentation.
+
+| Type | Base | Champs (offset) |
+|---|---|---|
+| `DirectionalSectorPriorityFilterType` | `IntegerElement<…, DirectionalSectorPriorityFilterTable>` | `Name`@`0x18`, `Label`@`0x20` (`LabelFilter`), `Presentation`@`0x28` (`PresentationLabelFilter`) |
+| `DirectionalSectorPriorityFilterTable` | `IntTable<…>` | — |
+| `SectorFilterAndAbilitiesOr` | `IDirectionalSectorRequirement` (`Uncapped.Systems`) | `SectorFilterType`@`0x10` (`IntKey<DirectionalSectorPriorityFilterType>`), `AbilityOrList`@`0x18` (`IntKey<Ability>[]`), `_situationHashCache`@`0x20` (`uint[]`) |
+
+`DirectionalSectorPriorityFilterType.GetName()` (`0x18070F380`) renvoie `Name`.
+`SectorFilterAndAbilitiesOr` calcule les hashs de situation directionnelle :
+`get_PossibleSituationHashs` (`0x183E02160`) et
+`GetSituationHashForEntityInstance(Simulation, PresentationComponentBuffers,
+Unit, uint, out uint)` (`0x183E01E90`), qui teste les labels de l'entité contre
+`DirectionalSectorPriorityFilterType`.
+
+`IDirectionalSectorRequirement` (contrat) est documenté dans
+[`../../systems/`](../../systems/README.md) (LOT-01) ; son implémentation
+`SectorFilterAndAbilitiesOr` vit ici car elle consomme les labels.
+
 ## Comportement prouvé
 
 - `PresentationLabelCache.SyncSimFedLabels` (`0x18377FCD0`) synchronise

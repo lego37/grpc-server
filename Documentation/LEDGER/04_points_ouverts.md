@@ -99,7 +99,7 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`
 > (`MenuSceneManager.IsCockpitLoaded`, `0x3B6F910`) ; valeur Doozy
 > `_eventType = 19` (`SoundEventType.MenuTransition`) ; script HDRP
-> `1629627132` (MonoBehaviour `RGame.dll` sans champ sérialisé, custom pass).
+> `1629627135` (MonoBehaviour `RGame.dll` sans champ sérialisé, custom pass).
 
 Voir [`../reseau_et_steam/10_etat_limites_et_questions.md`](../reseau_et_steam/10_etat_limites_et_questions.md)
 §5 et [`../ui_menus/11_etat_et_verifications.md`](../ui_menus/11_etat_et_verifications.md)
@@ -522,7 +522,7 @@ labels/caches et les filtres de quête.
 | `MeetRequirement` / exigences d'état | **résolu** | `0x183E1CFB0` / `0x183BD9BA0` / `0x183BE4A60` / `0x183BE3F20` |
 | résolution d'exigence | **résolu** | `0x183BDA680` |
 | lien IA natif | **résolu** | `0x183B972B0` → `0x183E626D0` |
-| couverture des 132 types | **résolu** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 132, 0 absent |
+| couverture des 135 types | **résolu** | `_audit_roadmap_types.py --types-file _cond_types.txt` → 135, 0 absent |
 
 **Limites explicites** : déclenchement effectif = `vfx/03` ; moteur flou natif =
 `IA_Navigation_Collisions/` ; corps génériques (`GenericLabelFilter<T>`,

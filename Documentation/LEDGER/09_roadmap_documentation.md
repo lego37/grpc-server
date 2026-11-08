@@ -164,7 +164,7 @@ peut les compléter par des renvois.
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
 | LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay — **terminé** : [`../fog_of_war/`](../fog_of_war/README.md) |
 | LOT-10 | IA managée (profils, règles) | 22 | M | profils, règles, lien natif — **terminé** : [`../ai_managed/`](../ai_managed/README.md) |
-| LOT-11 | Conditions, exigences, labels | 132 | L | tout le système de conditions — **terminé** : [`../conditions/`](../conditions/README.md) |
+| LOT-11 | Conditions, exigences, labels | 135 | L | tout le système de conditions — **terminé** : [`../conditions/`](../conditions/README.md) |
 
 ### Phase 3 — P2, présentation et méta
 
@@ -649,6 +649,11 @@ des graphes Visual Scripting (types d'unités utilisés, transitions).
 - répondre à Q19–Q20 (`IntegerElement`, `GlobalConfigDefinition → GameConfig`) ;
 - débloquer LOT-04 (aptitudes) et LOT-10 (IA).
 
+> **Repéré par LOT-11** : l'enum `TraitsFilter` (`All=0`, `DomainSpecific=1`,
+> `NonDomainSpecific=2`, `RGame/Uncapped/TraitsFilter.cs`) n'a pas été inclus
+> dans les 89 types ; il relève des traits d'entité. À intégrer lors d'une
+> passe de complétion de LOT-08.
+
 **Dépend de** : LOT-02, LOT-04 (abilities/attack/unit).
 
 **Livrables** : `Documentation/entity_config/` — `README.md`,
@@ -763,11 +768,11 @@ sans cela, toute reconstruction affiche l'armée ennemie.
 ### LOT-11 — Conditions, exigences et labels (P1)
 
 > **Statut : terminé (2026-11-08)** — livrables dans
-> [`../conditions/`](../conditions/README.md). Couverture : **132 types, 0
+> [`../conditions/`](../conditions/README.md). Couverture : **135 types, 0
 > absent** (le périmètre réel dépasse l'estimation de ~85 : le lot couvre aussi
 > les exigences, les caches et les filtres de quête).
 
-**Volume réel** : 132 types (`Uncapped` + `Uncapped.Collections`).
+**Volume réel** : 135 types (`Uncapped` + `Uncapped.Collections`).
 **Charge : L.**
 
 **Code** : `DiffableCs/RGame/Uncapped/*Condition*.cs`, `.../ICondition`1.cs`,
@@ -853,7 +858,8 @@ comportements de données ; verrouille définitivement la carte UI.
 `CameraShakeEventData`) ;
 `BindButtonToInputAction`, `SignalInputAction`, `FilteredInputActionListener`,
 `InputActionBindingPair`, `PlayerInputHandler`, `MinimapInputHandler`,
-`CursorElement`.
+`CursorElement` ; filtres de collider `ColliderFilter`, `ColliderFilterComponent`
+(repérés par LOT-11).
 
 **Débloque** : contrôles, caméra, marqueurs de carte, entrées remappables.
 
@@ -1201,7 +1207,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `6f37cf8` (89 types) |
 | LOT-09 fog of war | terminé | 2026-11-08 | 2026-11-08 | `abc740c` (33 types) |
 | LOT-10 IA managée | terminé | 2026-11-08 | 2026-11-08 | `9ac11fc` (57 types) |
-| LOT-11 conditions | terminé | 2026-11-08 | 2026-11-08 | `71fa197` (132 types) |
+| LOT-11 conditions | terminé | 2026-11-08 | 2026-11-08 | `71fa197` (135 types) |
 
 ### Phase 3 — P2
 

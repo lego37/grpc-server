@@ -585,7 +585,7 @@ Index : [`ai_managed/README.md`](../ai_managed/README.md). Couvre **57 types**
 
 ## 25. Conditions, exigences et labels (6 fiches de service + 5 fonctions)
 
-Index : [`conditions/README.md`](../conditions/README.md). Couvre **132 types**
+Index : [`conditions/README.md`](../conditions/README.md). Couvre **135 types**
 `Uncapped` + `Uncapped.Collections`.
 
 | Sujet | Fiche | État |
@@ -605,4 +605,4 @@ Index : [`conditions/README.md`](../conditions/README.md). Couvre **132 types**
 | Exigences | [`.../12_exigences_evenement.md`](../conditions/12_exigences_evenement.md) | complet |
 | 6 fiches de service | [`.../services/README.md`](../conditions/services/README.md) | complet |
 | 5 fonctions | [`.../fonctions/README.md`](../conditions/fonctions/README.md) | complet |
-| Couverture | `_audit_roadmap_types.py --types-file _cond_types.txt` → 132, 0 absent | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _cond_types.txt` → 135, 0 absent | complet |

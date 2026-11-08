@@ -88,6 +88,12 @@ QUESTS = [
     "CompletedQuestsFilter", "CurrentQuestsFilter",
 ]
 
+# Filtres de secteur basees sur les labels (consommateurs de LabelFilter).
+SECTOR_FILTERS = [
+    "DirectionalSectorPriorityFilterType", "DirectionalSectorPriorityFilterTable",
+    "SectorFilterAndAbilitiesOr",
+]
+
 # Collections (PresentationLabelCache, SimPresentationLabelType).
 COLLECTIONS = [
     "RGame.Collections/Uncapped/PresentationLabelCache.cs",
@@ -95,7 +101,7 @@ COLLECTIONS = [
 ]
 
 FILES = list(CONTRACT)
-for name in CONDITIONS + REQUIREMENTS + LABELS + QUESTS:
+for name in CONDITIONS + REQUIREMENTS + LABELS + QUESTS + SECTOR_FILTERS:
     FILES.append("RGame/Uncapped/%s.cs" % name)
 FILES += COLLECTIONS
 

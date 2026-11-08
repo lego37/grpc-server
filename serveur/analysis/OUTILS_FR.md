@@ -216,7 +216,7 @@ corréler les quatre au même horodatage.
 | `_ai_types.py` | fige la liste LOT-10 (57 types) |
 | `_ai_extract.py` / `_ai_table.py` | API + table Markdown |
 | `_ai_u8.py` | conversions UTF-8 des preuves |
-| `_cond_types.py` | fige la liste LOT-11 (132 types) |
+| `_cond_types.py` | fige la liste LOT-11 (135 types) |
 | `_cond_extract.py` / `_cond_table.py` | API + table Markdown |
 | `_cond_u8.py` / `_cond_services_check.py` | conversions + couverture services |
 

@@ -71,6 +71,8 @@ LABELS = {"EntityLabel", "EntityLabelTable", "PresentationLabel",
           "PresentationLabelCache", "SimPresentationLabelType"}
 QUESTS = {"QuestFilterManager", "QuestFilterType", "ActiveQuestsFilter",
           "AllQuestsFilter", "CompletedQuestsFilter", "CurrentQuestsFilter"}
+SECTOR = {"DirectionalSectorPriorityFilterType", "DirectionalSectorPriorityFilterTable",
+          "SectorFilterAndAbilitiesOr"}
 
 
 def family(name, kind):
@@ -92,6 +94,8 @@ def family(name, kind):
         return "Labels et caches"
     if name in QUESTS:
         return "Filtres de quete"
+    if name in SECTOR:
+        return "Filtres de secteur"
     return "Divers"
 
 

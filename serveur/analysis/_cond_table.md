@@ -106,6 +106,9 @@
 | `CurrentQuestsFilter` | struct | Filtres de quete | — |
 | `QuestFilterManager` | class | Filtres de quete | _allQuestsFilter:AllQuestsFilter@0x10 ; _currentQuestsFilter:CurrentQuestsFilter@0x18 ; _completedQuestsFilter:CompletedQuestsFilter@0x19 ; _activeQuestsFilter:ActiveQuestsFilter@0x20 ; _tailoredUXManager:TailoredUXManager@0x28 |
 | `QuestFilterType` | enum | Filtres de quete | — |
+| `DirectionalSectorPriorityFilterTable` | class | Filtres de secteur | — |
+| `DirectionalSectorPriorityFilterType` | class | Filtres de secteur | Name:string@0x18 ; Label:LabelFilter@0x20 ; Presentation:PresentationLabelFilter@0x28 |
+| `SectorFilterAndAbilitiesOr` | class | Filtres de secteur | SectorFilterType:IntKey<DirectionalSectorPriorityFilterType>@0x10 ; AbilityOrList:IntKey<Ability>[]@0x18 ; _situationHashCache:UInt32[]@0x20 |
 | `CallbackEventLabel` | struct | Labels et caches | EventName:string@0x0 ; Timing:float@0x8 ; PresentationLabel:IntKey<PresentationLabel>@0xC ; ArgumentRef:PersistentArgument@0x10 ; SerializedData:Serializable@0x18 ; EventIndex:int@0x20 |
 | `CosmeticSlotLabel` | class | Labels et caches | Name:string@0x18 |
 | `CosmeticSlotLabelFilter` | class | Labels et caches | — |

@@ -154,6 +154,28 @@ Associe une **plage** de valeurs (santé) à des labels de présentation : c'est
 la donnée qui pilote l'affichage conditionnel de label selon un état de vie
 (barre d'intelligence, tooltips). Structure pure, sans méthode.
 
+## 9ter. Filtres de secteur basés sur les labels
+
+Trois types `Uncapped` consomment les labels pour prioriser les secteurs
+directionnels :
+
+| Type | Champs (offset) |
+|---|---|
+| `DirectionalSectorPriorityFilterType` | `Name`@`0x18`, `Label`@`0x20` (`LabelFilter`), `Presentation`@`0x28` (`PresentationLabelFilter`) |
+| `DirectionalSectorPriorityFilterTable` | (`IntTable`) |
+| `SectorFilterAndAbilitiesOr` | `SectorFilterType`@`0x10`, `AbilityOrList`@`0x18`, `_situationHashCache`@`0x20` |
+
+```text
+SectorFilterAndAbilitiesOr (IDirectionalSectorRequirement)
+  -> DirectionalSectorPriorityFilterType (LabelFilter + PresentationLabelFilter)
+  -> GetSituationHashForEntityInstance  0x183E01E90
+  -> get_PossibleSituationHashs         0x183E02160
+```
+
+`DirectionalSectorPriorityFilterType.GetName()` (`0x18070F380`).
+
+---
+
 ## 10. Réimplémentation
 
 ```csharp

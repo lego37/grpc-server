@@ -192,6 +192,16 @@
 ===== CurrentQuestsFilter (struct) RGame/Uncapped/CurrentQuestsFilter.cs =====
   M public override bool Filter(QuestRuntimeState quest) { }
 
+===== DirectionalSectorPriorityFilterTable (class) RGame/Uncapped/DirectionalSectorPriorityFilterTable.cs =====
+  M public DirectionalSectorPriorityFilterTable() { }
+
+===== DirectionalSectorPriorityFilterType (class) RGame/Uncapped/DirectionalSectorPriorityFilterType.cs =====
+  F public string Name; //Field offset: 0x18
+  F public LabelFilter Label; //Field offset: 0x20
+  F public PresentationLabelFilter Presentation; //Field offset: 0x28
+  M public DirectionalSectorPriorityFilterType() { }
+  M public virtual string GetName() { }
+
 ===== EntityLabel (class) RGame/Uncapped/EntityLabel.cs =====
   F private string _name; //Field offset: 0x18
   F public bool ShowDmgMods; //Field offset: 0x20
@@ -624,6 +634,12 @@
   M public ResourceBuildingOwned() { }
   M public virtual bool Evaluate(EventContext context) { }
   M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== SectorFilterAndAbilitiesOr (class) RGame/Uncapped/SectorFilterAndAbilitiesOr.cs =====
+  F public IntKey<DirectionalSectorPriorityFilterType> SectorFilterType; //Field offset: 0x10
+  F public IntKey<Ability>[] AbilityOrList; //Field offset: 0x18
+  F private UInt32[] _situationHashCache; //Field offset: 0x20
+  M public SectorFilterAndAbilitiesOr() { }
 
 ===== SelfLabelCondition (class) RGame/Uncapped/SelfLabelCondition.cs =====
   F public LabelFilter LabelFilter; //Field offset: 0x18

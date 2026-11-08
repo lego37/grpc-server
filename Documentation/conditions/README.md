@@ -7,7 +7,7 @@
 (`EntityLabel`, `PresentationLabel`, filtres et caches) qui alimente à la fois
 le gameplay et le moteur IA natif.
 
-**Périmètre** : **132 types** : **130** du namespace `Uncapped` + **2** dans
+**Périmètre** : **135 types** : **133** du namespace `Uncapped` + **2** dans
 `Uncapped.Collections` (`PresentationLabelCache`, `SimPresentationLabelType`) :
 
 - **contrat** (19) : `IEvaluateContext`, `IEvaluateContextConditional`,
@@ -20,9 +20,12 @@ le gameplay et le moteur IA natif.
   UI/tutoriel ;
 - **exigences** (25) : `EventRequirementConditional`, `EventRequirementElement`,
   `RequirementList`, états, streaks, prérequis ;
-- **labels et caches** (26) : `EntityLabel`, `PresentationLabel`, filtres
-  génériques, `PresentationLabelCache`, `CachedLabelSet`, `LabelSetAlgebra` ;
-- **filtres de quête** (6).
+- **labels et caches** (27) : `EntityLabel`, `PresentationLabel`, filtres
+  génériques, `PresentationLabelCache`, `CachedLabelSet`, `LabelSetAlgebra`,
+  `HealthPresentationLabelCondition` ;
+- **filtres de quête** (6) ;
+- **filtres de secteur** (3) : `DirectionalSectorPriorityFilterType`,
+  `DirectionalSectorPriorityFilterTable`, `SectorFilterAndAbilitiesOr`.
 
 **Ce que cette documentation n'est pas** :
 
@@ -69,7 +72,7 @@ Toute affirmation de comportement vient du désassemblage de
 | Fiche | Rôle | État |
 |---|---|---|
 | [00_sources_et_preuves.md](00_sources_et_preuves.md) | sources, outils, conventions | **complet** |
-| [01_cartographie_stack.md](01_cartographie_stack.md) | 132 types, familles | **complet** |
+| [01_cartographie_stack.md](01_cartographie_stack.md) | 135 types, familles | **complet** |
 | [02_flux_execution.md](02_flux_execution.md) | du label à la décision | **complet** |
 | [03_dependances.md](03_dependances.md) | qui dépend de quoi | **complet** |
 | [04_points_entree_et_extensions.md](04_points_entree_et_extensions.md) | où intervenir | **complet** |
@@ -157,9 +160,9 @@ EventContext + EventOwner
 | Livrable | État |
 |---|---|
 | Index + 13 fiches transverses | **complet** |
-| 6 fiches de service (132 types) | **complet** |
+| 6 fiches de service (135 types) | **complet** |
 | 5 fiches de fonctions | **complet** |
-| Audit de couverture (132 types, 0 absent) | **complet** |
+| Audit de couverture (135 types, 0 absent) | **complet** |
 
 Toute fiche dont l'état n'est pas « complet » est un **bug de documentation** :
 voir [`../LEDGER/09_roadmap_documentation.md`](../LEDGER/09_roadmap_documentation.md)

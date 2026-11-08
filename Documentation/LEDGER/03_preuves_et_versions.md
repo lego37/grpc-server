@@ -90,7 +90,7 @@ deux copies.
 | `_ai_types.py` | fige la liste LOT-10 (57 types) | `serveur/analysis/` (LOT-10) |
 | `_ai_extract.py` / `_ai_table.py` | API + table Markdown | `serveur/analysis/` (LOT-10) |
 | `_ai_u8.py` | conversions UTF-8 des preuves | `serveur/analysis/` (LOT-10) |
-| `_cond_types.py` | fige la liste LOT-11 (132 types) | `serveur/analysis/` (LOT-11) |
+| `_cond_types.py` | fige la liste LOT-11 (135 types) | `serveur/analysis/` (LOT-11) |
 | `_cond_extract.py` / `_cond_table.py` | API + table Markdown | `serveur/analysis/` (LOT-11) |
 | `_cond_u8.py` / `_cond_services_check.py` | conversions + couverture services | `serveur/analysis/` (LOT-11) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |

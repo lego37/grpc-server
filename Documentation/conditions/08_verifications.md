@@ -18,11 +18,11 @@ Hash dans [`../LEDGER/03_preuves_et_versions.md`](../LEDGER/03_preuves_et_versio
 ## 2. Types et API
 
 ```powershell
-python -u _cond_types.py     # 132 types
+python -u _cond_types.py     # 135 types
 python -u _cond_extract.py > _cond_api.txt
 ```
 
-Attendu : `132 types` ; API contenant `Condition`, `GroupCondition`,
+Attendu : `135 types` ; API contenant `Condition`, `GroupCondition`,
 `NotCondition`, `FundCondition`, `EntityLabel`, `PresentationLabel`,
 `LabelFilter`, `EventRequirementConditional`, `PresentationLabelCache`.
 
@@ -80,7 +80,7 @@ Attendu : `FromToStateRequirement` (`0x183BD9BA0`), `ToStateRequirement`
 python -u _audit_roadmap_types.py --types-file _cond_types.txt
 ```
 
-Attendu : `TOTAL 132 types, 0 absents de la documentation`.
+Attendu : `TOTAL 135 types, 0 absents de la documentation`.
 
 ---
 
@@ -97,7 +97,7 @@ python -u _check_fences.py                                                      
 
 | Vérification | Attendu |
 |---|---|
-| types du lot | 132, 0 absent |
+| types du lot | 135, 0 absent |
 | combineur AND/OR | `EvaluateRequirement` `0x183BD1650` |
 | conditions de label | `PassesSimFrameLabels` `0x183BD12B0` |
 | sync des labels | `SyncSimFedLabels` `0x18377FCD0` |

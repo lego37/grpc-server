@@ -88,7 +88,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   replay (DEFLATE/protobuf, smoke test, `CreateGame(recordFrames=true)`),
   données (`StaticGameData`, MD5 `GameConfigHash`), plateforme (Steam/audio).
 - Résolutions : `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) ;
-  `SoundEventType.MenuTransition = 19` ; script HDRP `1629627132` (MonoBehaviour
+  `SoundEventType.MenuTransition = 19` ; script HDRP `1629627135` (MonoBehaviour
   `RGame.dll` sans champ) ; `UIFadeEffect.UpdateUIVisibility` (pas linéaire) ;
   ordre exact de `ServiceManager.Init` ; dispatch de `ProcessEndOfGameResponse`.
 - Vérifié : `default` et `Battle Aces (Beta) - free` partagent **les mêmes
@@ -965,7 +965,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 ## 2026-11-08 — LOT-11 : conditions, exigences et labels (session 28)
 - **Livrable** : `Documentation/conditions/` — `README` + 13 fiches
   transverses (`00`–`12`) + `services/` (**6 fiches**) + `fonctions/`
-  (**5 fiches**) = 27 fichiers. Couverture : **132 types, 0 absent**.
+  (**5 fiches**) = 27 fichiers. Couverture : **135 types, 0 absent**.
 - **Mécanismes prouvés** (désassemblage) :
   - combineur AND/OR `EvaluateRequirement` (`0x183BD1650`) utilisé par
     `GroupCondition.Evaluate` (`0x183BC31F0`) et `NotCondition.Evaluate`
@@ -982,7 +982,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
     `Simulation.TryUpdateSimLabelsBuffer` (`0x183E626D0`) → `AIProgram`.
 - **Nouveaux outils** : `_cond_types.py`, `_cond_extract.py`, `_cond_table.py`,
   `_cond_u8.py`, `_cond_services_check.py`.
-- **Vérifications** : audit **132, 0 absent** ; `_cond_services_check.py` →
+- **Vérifications** : audit **135, 0 absent** ; `_cond_services_check.py` →
   0 manquant ; `_check_ui_links.py` → **broken 0** (4 051 liens) ;
   `_check_fences.py` → **odd_fences 0** (587 fichiers).
 - **Tableau de bord rafraîchi** : 2 889 / 3 764 types (77 %) ; `Uncapped`
