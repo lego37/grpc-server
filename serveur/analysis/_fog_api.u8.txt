@@ -1,0 +1,926 @@
+===== ArmyMinimapColors (class) RGame/Uncapped/ArmyMinimapColors.cs =====
+  F public Color Color; //Field offset: 0x10
+  F public Color InactiveColor; //Field offset: 0x20
+  M public ArmyMinimapColors() { }
+
+===== Blur (class) RGame/Uncapped/FogOfWar/Blur.cs =====
+  F private RenderTexture _target; //Field offset: 0x10
+  F private RenderTexture _source; //Field offset: 0x18
+  F private Material _blurMaterial; //Field offset: 0x20
+  M public Blur(Material blurMaterial) { }
+  M public Texture Apply(RenderTexture fogtexture, int resolution, int amount, int iterations, BlurType type) { }
+
+===== BlurType (enum) RGame/Uncapped/FogOfWar/BlurType.cs =====
+
+===== DebugModifyFogOfWarCommand (class) RGame.Generated/GamePb/DebugModifyFogOfWarCommand.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  M public <>c() { }
+  M internal DebugModifyFogOfWarCommand <.cctor>b__27_0() { }
+  F private static readonly MessageParser<DebugModifyFogOfWarCommand> _parser; //Field offset: 0x0
+  F public const int EnableFogOfWarFieldNumber = 1; //Field offset: 0x0
+  F private UnknownFieldSet _unknownFields; //Field offset: 0x10
+  F private bool enableFogOfWar_; //Field offset: 0x18
+  M public DebugModifyFogOfWarCommand() { }
+  M public DebugModifyFogOfWarCommand(DebugModifyFogOfWarCommand other) { }
+  M public override int CalculateSize() { }
+  M public override DebugModifyFogOfWarCommand Clone() { }
+  M public virtual bool Equals(object other) { }
+  M public override bool Equals(DebugModifyFogOfWarCommand other) { }
+  M public static MessageDescriptor get_Descriptor() { }
+  M public bool get_EnableFogOfWar() { }
+  M public static MessageParser<DebugModifyFogOfWarCommand> get_Parser() { }
+  M public virtual int GetHashCode() { }
+  M public override void MergeFrom(DebugModifyFogOfWarCommand other) { }
+  M public override void MergeFrom(CodedInputStream input) { }
+  M public void set_EnableFogOfWar(bool value) { }
+  M public virtual string ToString() { }
+  M public override void WriteTo(CodedOutputStream output) { }
+
+===== DebugModifyFogOfWarCommand (class) RGame/Uncapped/DebugModifyFogOfWarCommand.cs =====
+  F private bool _enableFogOfWar; //Field offset: 0x10
+  M public DebugModifyFogOfWarCommand(bool enableFogOfWar) { }
+  M public override InputAction ToProto() { }
+
+===== EnemyUnitFogData (struct) VolumetricWarFogRuntime/LQT/EnemyUnitFogData.cs =====
+  F public Vector3 Position; //Field offset: 0x0
+  F public Vector3 Velocity; //Field offset: 0xC
+
+===== FoWUnitData (struct) RGame/Uncapped/FogOfWar/FogOfWarManager.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public FogOfWarManager <>4__this; //Field offset: 0x18
+  M public <ProcessUpdate>d__60(int <>1__state) { }
+  F public float VisionRange; //Field offset: 0x0
+  F private const byte ClearColor = 255; //Field offset: 0x0
+  F private static readonly int MinimapFogColorId; //Field offset: 0x0
+  F private PresentationComponentBuffers _presentationComponentBuffers; //Field offset: 0x20
+  F private Simulation _simulation; //Field offset: 0x28
+  F private UnitManager _unitManager; //Field offset: 0x30
+  F private StaticGameData _staticGameData; //Field offset: 0x38
+  F private MapManager _mapManager; //Field offset: 0x40
+  F private MapInfo _mapInfo; //Field offset: 0x48
+  F private ComputeShader _visibilityComputeShader; //Field offset: 0x68
+  F private VisibilityRendererCompute _renderer; //Field offset: 0x70
+  F private int _blurAmount; //Field offset: 0x78
+  F private int _blurIterations; //Field offset: 0x7C
+  F private BlurType _blurType; //Field offset: 0x80
+  F private Blur _blur; //Field offset: 0x88
+  F private CoroutineHandle _updateDrawingHandle; //Field offset: 0x90
+  F private FogOfWarOverlayPass _overlayFog; //Field offset: 0x98
+  F private VolumetricFogOfWar _volumetricFog; //Field offset: 0xA0
+  F private bool _useOverlayFog; //Field offset: 0xA8
+  F private bool _useVolumetricFog; //Field offset: 0xA9
+  F private RenderTexture <VisibilityTexture>k__BackingField; //Field offset: 0xB0
+  F private Texture <VisibilityTextureBlurred>k__BackingField; //Field offset: 0xB8
+  F public RenderTexture MinimapFogOfWarTexture; //Field offset: 0xC0
+  F private Material _minimapFogOfWarRenderer; //Field offset: 0xC8
+  F public Color32 MinimapFogColor; //Field offset: 0xD0
+  F public Material VisualPassMaterial; //Field offset: 0xD8
+  F private Material _blurMaterial; //Field offset: 0xE0
+  F private bool _persistEnemyCount; //Field offset: 0xE8
+  F private bool _clearEnemyCountNextFrame; //Field offset: 0xE9
+  F private ComponentBuffer<FoWUnitData> _trackedUnits; //Field offset: 0xF0
+  M public FogOfWarManager() { }
+  M public MapInfo get_MapInfo() { }
+  M public bool get_UseOverlayFog() { }
+  M public bool get_UseVolumetricFog() { }
+  M public RenderTexture get_VisibilityTexture() { }
+  M public Texture get_VisibilityTextureBlurred() { }
+  M public void Init(Simulation simulation, UnitManager unitManager, MapManager mapManager, SignalRouter signalRouter, PresentationComponentBuffers presentationComponentBuffers) { }
+  M protected void OnDestroy() { }
+  M internal void ResetTrackedUnits() { }
+  M public void set_UseOverlayFog(bool value) { }
+  M public void set_UseVolumetricFog(bool value) { }
+  M public void SetupGraphicsResources(MapInfo mapInfo) { }
+
+===== FogOfWarManager (class) RGame/Uncapped/FogOfWar/FogOfWarManager.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public FogOfWarManager <>4__this; //Field offset: 0x18
+  M public <ProcessUpdate>d__60(int <>1__state) { }
+  F public float VisionRange; //Field offset: 0x0
+  F private const byte ClearColor = 255; //Field offset: 0x0
+  F private static readonly int MinimapFogColorId; //Field offset: 0x0
+  F private PresentationComponentBuffers _presentationComponentBuffers; //Field offset: 0x20
+  F private Simulation _simulation; //Field offset: 0x28
+  F private UnitManager _unitManager; //Field offset: 0x30
+  F private StaticGameData _staticGameData; //Field offset: 0x38
+  F private MapManager _mapManager; //Field offset: 0x40
+  F private MapInfo _mapInfo; //Field offset: 0x48
+  F private ComputeShader _visibilityComputeShader; //Field offset: 0x68
+  F private VisibilityRendererCompute _renderer; //Field offset: 0x70
+  F private int _blurAmount; //Field offset: 0x78
+  F private int _blurIterations; //Field offset: 0x7C
+  F private BlurType _blurType; //Field offset: 0x80
+  F private Blur _blur; //Field offset: 0x88
+  F private CoroutineHandle _updateDrawingHandle; //Field offset: 0x90
+  F private FogOfWarOverlayPass _overlayFog; //Field offset: 0x98
+  F private VolumetricFogOfWar _volumetricFog; //Field offset: 0xA0
+  F private bool _useOverlayFog; //Field offset: 0xA8
+  F private bool _useVolumetricFog; //Field offset: 0xA9
+  F private RenderTexture <VisibilityTexture>k__BackingField; //Field offset: 0xB0
+  F private Texture <VisibilityTextureBlurred>k__BackingField; //Field offset: 0xB8
+  F public RenderTexture MinimapFogOfWarTexture; //Field offset: 0xC0
+  F private Material _minimapFogOfWarRenderer; //Field offset: 0xC8
+  F public Color32 MinimapFogColor; //Field offset: 0xD0
+  F public Material VisualPassMaterial; //Field offset: 0xD8
+  F private Material _blurMaterial; //Field offset: 0xE0
+  F private bool _persistEnemyCount; //Field offset: 0xE8
+  F private bool _clearEnemyCountNextFrame; //Field offset: 0xE9
+  F private ComponentBuffer<FoWUnitData> _trackedUnits; //Field offset: 0xF0
+  M public FogOfWarManager() { }
+  M public MapInfo get_MapInfo() { }
+  M public bool get_UseOverlayFog() { }
+  M public bool get_UseVolumetricFog() { }
+  M public RenderTexture get_VisibilityTexture() { }
+  M public Texture get_VisibilityTextureBlurred() { }
+  M public void Init(Simulation simulation, UnitManager unitManager, MapManager mapManager, SignalRouter signalRouter, PresentationComponentBuffers presentationComponentBuffers) { }
+  M protected void OnDestroy() { }
+  M internal void ResetTrackedUnits() { }
+  M public void set_UseOverlayFog(bool value) { }
+  M public void set_UseVolumetricFog(bool value) { }
+  M public void SetupGraphicsResources(MapInfo mapInfo) { }
+
+===== FogOfWarOverlayPass (class) RGame/Uncapped/FogOfWar/FogOfWarOverlayPass.cs =====
+  F private static readonly int MainTex; //Field offset: 0x0
+  F private static readonly int SkyboxTex; //Field offset: 0x4
+  F private static readonly int ClearFogTex; //Field offset: 0x8
+  F private static readonly int FogColorTex; //Field offset: 0xC
+  F private static readonly int FogColorTexScale; //Field offset: 0x10
+  F private static readonly int MainFogColor; //Field offset: 0x14
+  F private static readonly int MapOffset; //Field offset: 0x18
+  F private static readonly int MapSize; //Field offset: 0x1C
+  F private static readonly int FogTextureSize; //Field offset: 0x20
+  F private static readonly int VisibilityTex; //Field offset: 0x24
+  F private static readonly int FlowMap; //Field offset: 0x28
+  F private static readonly int FlowStrength; //Field offset: 0x2C
+  F private static readonly int MapEdgeThickness; //Field offset: 0x30
+  F private static readonly int WorldSpaceYThreshold; //Field offset: 0x34
+  F public ColorParameter FogColor; //Field offset: 0x48
+  F public TextureParameter FogColorTexture; //Field offset: 0x50
+  F public FloatParameter FogColorTextureScale; //Field offset: 0x58
+  F public FloatParameter FogColorTextureHeight; //Field offset: 0x60
+  F public TextureParameter FogFlowMap; //Field offset: 0x68
+  F public FloatParameter FogFlowStrength; //Field offset: 0x70
+  F public FloatParameter MapEdgeBlendingThickness; //Field offset: 0x78
+  F public FloatParameter HeightThreshold; //Field offset: 0x80
+  F private FogOfWarManager _fowManager; //Field offset: 0x88
+  F private OverlayFogPreview _preview; //Field offset: 0x90
+  F private Material _material; //Field offset: 0x98
+  M public FogOfWarOverlayPass() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== FogOfWarQuality (enum) RGame.VariableRegister/Uncapped/FogOfWarQuality.cs =====
+
+===== FriendlyUnitFogData (struct) VolumetricWarFogRuntime/LQT/FriendlyUnitFogData.cs =====
+  F public Vector3 Position; //Field offset: 0x0
+  F public float Radius; //Field offset: 0xC
+
+===== GpuFootprint (struct) RGame/Uncapped/MinimapComputeLayer.cs =====
+  F public Vector4 SquarePayload; //Field offset: 0x0
+  F public Vector4 Color; //Field offset: 0x10
+  F private const int MaxMinimapLayerUnitCount = 2000; //Field offset: 0x0
+  F private const float ThreadGroupDimention = 8; //Field offset: 0x0
+  F private static readonly int MinimapLayerResultTextureId; //Field offset: 0x0
+  F private static readonly int UnitCountId; //Field offset: 0x4
+  F private static readonly int UnitFootprintBufferId; //Field offset: 0x8
+  F private RenderTexture _minimapTexture; //Field offset: 0x10
+  F private ComputeShader _minimapShader; //Field offset: 0x18
+  F private Color _clearColor; //Field offset: 0x20
+  F private ComputeBuffer _unitFootprintBuffer; //Field offset: 0x30
+  F private int _unitCount; //Field offset: 0x38
+  F private GpuFootprint[] _unitMinimapGpuFootprints; //Field offset: 0x40
+  F private RawImage _outputImage; //Field offset: 0x48
+  F private MinimapInfo _minimapInfo; //Field offset: 0x50
+  M public MinimapComputeLayer(ComputeShader minimapShader, RawImage outputImage) { }
+  M public void Clear() { }
+  M public void Draw() { }
+  M public void OnDestroy() { }
+  M public void PushDrawItem(float iconSize, Vector2 minimapLocation, Color color) { }
+  M public void SetupMap(MinimapInfo map) { }
+
+===== MapInfo (struct) RGame/Uncapped/FogOfWar/MapInfo.cs =====
+  F public int Resolution; //Field offset: 0x0
+  F public float Size; //Field offset: 0x4
+  F public Vector2 Offset; //Field offset: 0x8
+  F public Volume PostProcessingVolume; //Field offset: 0x10
+  F public float ScalingFactor; //Field offset: 0x18
+
+===== MinimapComputeLayer (class) RGame/Uncapped/MinimapComputeLayer.cs =====
+  F public Vector4 SquarePayload; //Field offset: 0x0
+  F public Vector4 Color; //Field offset: 0x10
+  F private const int MaxMinimapLayerUnitCount = 2000; //Field offset: 0x0
+  F private const float ThreadGroupDimention = 8; //Field offset: 0x0
+  F private static readonly int MinimapLayerResultTextureId; //Field offset: 0x0
+  F private static readonly int UnitCountId; //Field offset: 0x4
+  F private static readonly int UnitFootprintBufferId; //Field offset: 0x8
+  F private RenderTexture _minimapTexture; //Field offset: 0x10
+  F private ComputeShader _minimapShader; //Field offset: 0x18
+  F private Color _clearColor; //Field offset: 0x20
+  F private ComputeBuffer _unitFootprintBuffer; //Field offset: 0x30
+  F private int _unitCount; //Field offset: 0x38
+  F private GpuFootprint[] _unitMinimapGpuFootprints; //Field offset: 0x40
+  F private RawImage _outputImage; //Field offset: 0x48
+  F private MinimapInfo _minimapInfo; //Field offset: 0x50
+  M public MinimapComputeLayer(ComputeShader minimapShader, RawImage outputImage) { }
+  M public void Clear() { }
+  M public void Draw() { }
+  M public void OnDestroy() { }
+  M public void PushDrawItem(float iconSize, Vector2 minimapLocation, Color color) { }
+  M public void SetupMap(MinimapInfo map) { }
+
+===== MinimapElementComponent (class) RGame/Uncapped/MinimapElementComponent.cs =====
+  F public RectTransform Transform; //Field offset: 0x20
+  F public Image Image; //Field offset: 0x28
+  F public int SpriteIndex; //Field offset: 0x30
+  F public uint ZPriority; //Field offset: 0x34
+  F public bool UseOnHitAnimation; //Field offset: 0x38
+  F public bool UseEnemyOnDeathColor; //Field offset: 0x39
+  M public MinimapElementComponent() { }
+
+===== MinimapElementPool (class) RGame/Uncapped/MinimapElementPool.cs =====
+  M public MinimapElementPool() { }
+  M protected virtual MinimapElementComponent CreatePooledItem() { }
+  M protected virtual void OnDestroyPoolObject(MinimapElementComponent obj) { }
+  M protected virtual void OnReleasedToPool(MinimapElementComponent obj) { }
+  M protected virtual void OnTakeFromPool(MinimapElementComponent obj) { }
+
+===== MinimapFootprint (class) RGame/Uncapped/MinimapFootprint.cs =====
+  F public Vector2 LocationOnMinimap; //Field offset: 0x10
+  F public float IconSize; //Field offset: 0x18
+  F public Color OriginalColor; //Field offset: 0x1C
+  F public Color SelectedColor; //Field offset: 0x2C
+  F public bool IsSelected; //Field offset: 0x3C
+  F public bool IsHit; //Field offset: 0x3D
+  F public bool IsBlinking; //Field offset: 0x3E
+  F public int CurrentBlink; //Field offset: 0x40
+  F public int MaxBlink; //Field offset: 0x44
+  F public float BlinkDuration; //Field offset: 0x48
+  F public float NextBlinkTime; //Field offset: 0x4C
+  F public MinimapElementComponent UIElement; //Field offset: 0x50
+  M public MinimapFootprint() { }
+
+===== MinimapInfo (struct) RGame/Uncapped/MinimapInfo.cs =====
+  F public Vector2Int RenderingResolution; //Field offset: 0x0
+  F public float GameToMinimapWidth; //Field offset: 0x8
+  F public float GameToMinimapHeight; //Field offset: 0xC
+
+===== MinimapInputHandler (class) RGame/Uncapped/MinimapInputHandler.cs =====
+  M public MinimapInputHandler() { }
+
+===== MinimapManager (class) RGame/Uncapped/MinimapManager.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public MinimapManager <>4__this; //Field offset: 0x18
+  M public <ProcessUpdate>d__25(int <>1__state) { }
+  F private MinimapRenderer _minimapRenderer; //Field offset: 0x20
+  F private CameraFrustumRenderer _cameraFrustumRenderer; //Field offset: 0x28
+  F private CameraController _cameraController; //Field offset: 0x30
+  F private UnitManager _unitManager; //Field offset: 0x38
+  F private Simulation _simulation; //Field offset: 0x40
+  F private UnitSelector _unitSelector; //Field offset: 0x48
+  F private MapManager _mapManager; //Field offset: 0x50
+  F private SignalRouter _signalRouter; //Field offset: 0x58
+  F private PlayerInputHandler _playerInputHandler; //Field offset: 0x60
+  F private CoroutineHandle _updateDrawingHandle; //Field offset: 0x68
+  F private Vector2[] _frustumCorners; //Field offset: 0x70
+  F private bool _playerInputEnabled; //Field offset: 0x78
+  F private int _onHitBlinks; //Field offset: 0x7C
+  F private float _onHitBlinkDuration; //Field offset: 0x80
+  M public MinimapManager() { }
+  M public float GameToMinimapWidth() { }
+  M public CameraFrustumRenderer get_CameraFrustumRenderer() { }
+  M public bool get_PlayerInputEnabled() { }
+  M public PoolObject<GameObject> GetAvailableMinimapObject(GameObject show, Vector3 worldpos) { }
+  M public void HandleEntityHit(HitByEventData entityHitByEvent) { }
+  M internal void HandleReset(ResetMode _) { }
+  M public void MinimapMoveCamera(Vector2 position) { }
+  M public void ProcessMinimapRightClick(Vector3 location) { }
+  M protected IEnumerator<Single> ProcessUpdate() { }
+  M public bool TryActivateUnitAbility(Vector3 location) { }
+
+===== MinimapRenderer (class) RGame/Uncapped/MinimapRenderer.cs =====
+  F public PoolObject<GameObject> ping; //Field offset: 0x10
+  M public <>c__DisplayClass81_0() { }
+  M internal void <DrawPing>b__0() { }
+  F private const int ComputeDrawnSpriteIndex = 0; //Field offset: 0x0
+  F private static readonly int FOWImageId; //Field offset: 0x0
+  F private EntitySpriteTable _entitySpriteTable; //Field offset: 0x20
+  F private EntitySprite[] _loadedEntityMinimapSprites; //Field offset: 0x28
+  F private int _missingEntitySpriteIndex; //Field offset: 0x30
+  F private Dictionary<UInt32, Int32> _unitArmyToEntitySpriteIndexMap; //Field offset: 0x38
+  F private SparseDataSet<MinimapFootprint> _inUseFootprints; //Field offset: 0x40
+  F private List<UInt32> _onHitFootprints; //Field offset: 0x48
+  F private AlertPrefabsConfig _alertPerfabsConfig; //Field offset: 0x50
+  F private MinimapManager _minimapManager; //Field offset: 0x58
+  F private Map _currentMap; //Field offset: 0x60
+  F private Simulation _simulation; //Field offset: 0x68
+  F private IGameObjectPool _gameObjectPool; //Field offset: 0x70
+  F private MinimapElementPool _miniMapPool; //Field offset: 0x78
+  F private FogOfWarManager _fogOfWarManager; //Field offset: 0x80
+  F private ArmyColorsManager _armyColorsManager; //Field offset: 0x88
+  F private RawImage _backgroundImage; //Field offset: 0x90
+  F private RawImage _mapImage; //Field offset: 0x98
+  F private RawImage _fogOfWarImage; //Field offset: 0xA0
+  F private RawImage _hoverOverlay; //Field offset: 0xA8
+  F private RectTransform _rectTransform; //Field offset: 0xB0
+  F private List<UInt32> _elementsToRemove; //Field offset: 0xB8
+  F private List<MinimapElementComponent> _updatedElements; //Field offset: 0xC0
+  F private SortedList<UInt32, List`1<MinimapElementComponent>> _zLayerDrawBuffer; //Field offset: 0xC8
+  F private ComputeShader _minimapShader; //Field offset: 0xD0
+  F private RawImage _selectedUnitPlane; //Field offset: 0xD8
+  F private MinimapComputeLayer _selectedUnitLayer; //Field offset: 0xE0
+  F private RawImage _unselectedUnitPlane; //Field offset: 0xE8
+  F private MinimapComputeLayer _unselectedUnitLayer; //Field offset: 0xF0
+  F private float <GameToMinimapWidth>k__BackingField; //Field offset: 0xF8
+  F private float <GameToMinimapHeight>k__BackingField; //Field offset: 0xFC
+  F private float <MinimapToGameWidth>k__BackingField; //Field offset: 0x100
+  F private float <MinimapToGameHeight>k__BackingField; //Field offset: 0x104
+  F private bool _noDragUntilNextLeftClick; //Field offset: 0x108
+  M public MinimapRenderer() { }
+  M public void DrawPing(AlertType alertType, Vector3 worldPosition) { }
+  M public AlertPrefabsConfig get_AlertPrefabsConfig() { }
+  M public EntitySpriteTable get_EntitySpriteTable() { }
+  M public float get_GameToMinimapHeight() { }
+  M public float get_GameToMinimapWidth() { }
+  M public float get_MinimapToGameHeight() { }
+  M public float get_MinimapToGameWidth() { }
+  M public PoolObject<GameObject> GetAvailableMinimapObject(GameObject prefab, Vector3 worldPosition) { }
+  M public AlertPrefab GetPrefabFromAlertType(AlertType alertType, AlertPrefabsConfig alertConfig) { }
+  M protected void OnDestroy() { }
+  M public void ProcessUnits() { }
+  M public void RegisterNewUnits(IReadOnlyUnitSet newUnits, UnitSelectionSet selectedUnits) { }
+  M public void ReleaseUnits(IReadOnlyUnitSet releasedUnits) { }
+  M public void ResetFootprints() { }
+  M public void ResetRenderer() { }
+  M public void SendElementsToBack(SortedList<UInt32, List`1<MinimapElementComponent>> zLayerDrawBuffer) { }
+  M public void SendElementsToFront(List<MinimapElementComponent> elements) { }
+  M public void SetupMap(Map map) { }
+  M public void TriggerOnHitAnimation(uint entityId, int blinks, float blinkDuration) { }
+  M public void UnitSelectionChanged(HashSet<UInt32> previousSelection, IReadOnlyUnitSelectionSet currentSelection) { }
+  M public void UpdateHoverState(bool isMouseOverMinimap) { }
+  M public void UpdateUnitFootprints() { }
+
+===== OverlayFogPreview (class) RGame/Uncapped/FogOfWar/OverlayFogPreview.cs =====
+  M public OverlayFogPreview() { }
+
+===== RefreshFogOfWarModeSignal (struct) RGame/Uncapped/FogOfWar/RefreshFogOfWarModeSignal.cs =====
+  F public FogOfWarQuality Quality; //Field offset: 0x0
+
+===== SGParam (class) VolumetricWarFogRuntime/LQT/VolumetricFogOfWarCustomPass.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Action<Material, SGParam> <>9__58_0; //Field offset: 0x8
+  F public static Action<Material, SGParam> <>9__58_1; //Field offset: 0x10
+  F public static Action<Material, SGParam> <>9__58_2; //Field offset: 0x18
+  F public static Action<Material, SGParam> <>9__58_3; //Field offset: 0x20
+  F public static Action<Material, SGParam> <>9__58_4; //Field offset: 0x28
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_5; //Field offset: 0x30
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_6; //Field offset: 0x38
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_7; //Field offset: 0x40
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_8; //Field offset: 0x48
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_9; //Field offset: 0x50
+  M public <>c() { }
+  M internal void <InitShaderGraphParam>b__58_0(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_1(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_2(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_3(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_4(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_5(CommandBuffer cmd, ComputeShader cs, int kernel, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_6(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_7(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_8(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_9(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  F public int NameId; //Field offset: 0x10
+  F public string Name; //Field offset: 0x18
+  F public SGParamType Type; //Field offset: 0x20
+  F public Texture T; //Field offset: 0x28
+  F public Vector4 V; //Field offset: 0x30
+  M public SGParam() { }
+  F public static readonly int ViewportSize; //Field offset: 0x0
+  F public static readonly int DepthBufferSize; //Field offset: 0x4
+  F public static readonly int PixelCount; //Field offset: 0x8
+  F public static readonly int CheckerBoardIdx; //Field offset: 0xC
+  F public static readonly int TransmitUAV; //Field offset: 0x10
+  F public static readonly int TransmitInput; //Field offset: 0x14
+  F public static readonly int InputTex; //Field offset: 0x18
+  F public static readonly int HalfScreenSize; //Field offset: 0x1C
+  F public static readonly int QuarterResBufSize; //Field offset: 0x20
+  F public static readonly int LowResolutionTexture; //Field offset: 0x24
+  F public static readonly int OutputUpscaledTexture; //Field offset: 0x28
+  F public static readonly int ShaderVariablesBilateralUpsample; //Field offset: 0x2C
+  F private static ProfilingSampler RayMarchingProfiler; //Field offset: 0x0
+  F private VolumetricWarFogRenderer _renderer; //Field offset: 0x90
+  F private VolumetricFogSimData _simData; //Field offset: 0x98
+  F private RTHandle _fogTransmitLo; //Field offset: 0xA0
+  F private RTHandle _rayMarchingLoTmp; //Field offset: 0xA8
+  F private RTHandle _fogTransmitHi; //Field offset: 0xB0
+  F private RTHandle _rayMarchingOutput; //Field offset: 0xB8
+  F private RTHandle _checkerBoardUpSampleOutput; //Field offset: 0xC0
+  F private RTHandle _halfResBlurInput; //Field offset: 0xC8
+  F private RTHandle _halfResBlurOutput; //Field offset: 0xD0
+  F private RTHandle _halfResUpSampleInput; //Field offset: 0xD8
+  F private RTHandle _fullSceenPassInput; //Field offset: 0xE0
+  F private int _checkerBoardIdx; //Field offset: 0xE8
+  F private bool _canUseCheckerBoard; //Field offset: 0xEC
+  F private int _checkerBoardCount; //Field offset: 0xF0
+  F private int _lastFrameCount; //Field offset: 0xF4
+  F private Vector2Int _halfResBufferSize; //Field offset: 0xF8
+  F private bool _stateChanged; //Field offset: 0x100
+  F private ComputeShader _rayMarchingShader; //Field offset: 0x108
+  F private ComputeShader _upSampleShader; //Field offset: 0x110
+  F private Material _fullScreenMat; //Field offset: 0x118
+  F private bool _isActive; //Field offset: 0x120
+  F private bool _useComputeShader; //Field offset: 0x121
+  F private bool _halfResRayMarching; //Field offset: 0x122
+  F private bool _checkerBoardRender; //Field offset: 0x123
+  F private bool _gaussianBlur; //Field offset: 0x124
+  F private bool _debugQuarterRes; //Field offset: 0x125
+  F private Vector3 _prevCameraPos; //Field offset: 0x128
+  F private MaterialPropertyBlock _fullSceenMPB; //Field offset: 0x138
+  F private List<SGParam> _sgParams; //Field offset: 0x140
+  F internal Action<Material, SGParam>[] _getActions; //Field offset: 0x148
+  F internal Action<CommandBuffer, ComputeShader, Int32, SGParam>[] _setActions; //Field offset: 0x150
+  F private int _krnlRayMarching; //Field offset: 0x158
+  F private int _krnlRayMarchingHalfRes; //Field offset: 0x15C
+  F private int _krnlRayMarchingCheckerBoardFull; //Field offset: 0x160
+  F private int _krnlRayMarchingCheckerBoardHalf; //Field offset: 0x164
+  F private int _krnlRayMarchingCheckerBoardFullUpSample; //Field offset: 0x168
+  F private int _krnlRayMarchingCheckerBoardHalfUpSample; //Field offset: 0x16C
+  F private int _krnlRayMarchingCheckerBoardHalfResUpSample; //Field offset: 0x170
+  F private int _krnlRayMarchingCheckerBoardFullResUpSample; //Field offset: 0x174
+  F private int _krnlRayMarchingCheckerBoardBlur4; //Field offset: 0x178
+  F private int _krnlRayMarchingCheckerBoardBlur8; //Field offset: 0x17C
+  F private int _krnlUpSample; //Field offset: 0x180
+  M public VolumetricFogOfWarCustomPass() { }
+  M public void BilateralUpSample(CommandBuffer cmd, int viewSizeX, int viewSizeY, Vector2Int cameraDepthSize, bool useCheckerBoardUpSample) { }
+  M protected bool CanRenderWithCheckerBoard(CustomPassContext ctx, int halfBufferSizeX, int halfBufferSizeY) { }
+  M protected virtual void Cleanup() { }
+  M protected virtual void Execute(CustomPassContext ctx) { }
+  M public bool get_IsActive() { }
+  M public void GetMaterialParameter(in VolumetricFogOfWarParameters parameters) { }
+  M public void Init(ComputeShader rayMarchingcs, ComputeShader upSamplecs, Material fullScreenMat, VolumetricWarFogRenderer renderer, VolumetricFogSimData simData) { }
+  M public void InitShaderGraphParam() { }
+  M public void set_IsActive(bool value) { }
+  M protected virtual void Setup(ScriptableRenderContext renderContext, CommandBuffer cmd) { }
+
+===== SGParamType (enum) VolumetricWarFogRuntime/LQT/VolumetricFogOfWarCustomPass.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Action<Material, SGParam> <>9__58_0; //Field offset: 0x8
+  F public static Action<Material, SGParam> <>9__58_1; //Field offset: 0x10
+  F public static Action<Material, SGParam> <>9__58_2; //Field offset: 0x18
+  F public static Action<Material, SGParam> <>9__58_3; //Field offset: 0x20
+  F public static Action<Material, SGParam> <>9__58_4; //Field offset: 0x28
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_5; //Field offset: 0x30
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_6; //Field offset: 0x38
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_7; //Field offset: 0x40
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_8; //Field offset: 0x48
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_9; //Field offset: 0x50
+  M public <>c() { }
+  M internal void <InitShaderGraphParam>b__58_0(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_1(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_2(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_3(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_4(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_5(CommandBuffer cmd, ComputeShader cs, int kernel, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_6(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_7(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_8(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_9(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  F public int NameId; //Field offset: 0x10
+  F public string Name; //Field offset: 0x18
+  F public SGParamType Type; //Field offset: 0x20
+  F public Texture T; //Field offset: 0x28
+  F public Vector4 V; //Field offset: 0x30
+  M public SGParam() { }
+  F public static readonly int ViewportSize; //Field offset: 0x0
+  F public static readonly int DepthBufferSize; //Field offset: 0x4
+  F public static readonly int PixelCount; //Field offset: 0x8
+  F public static readonly int CheckerBoardIdx; //Field offset: 0xC
+  F public static readonly int TransmitUAV; //Field offset: 0x10
+  F public static readonly int TransmitInput; //Field offset: 0x14
+  F public static readonly int InputTex; //Field offset: 0x18
+  F public static readonly int HalfScreenSize; //Field offset: 0x1C
+  F public static readonly int QuarterResBufSize; //Field offset: 0x20
+  F public static readonly int LowResolutionTexture; //Field offset: 0x24
+  F public static readonly int OutputUpscaledTexture; //Field offset: 0x28
+  F public static readonly int ShaderVariablesBilateralUpsample; //Field offset: 0x2C
+  F private static ProfilingSampler RayMarchingProfiler; //Field offset: 0x0
+  F private VolumetricWarFogRenderer _renderer; //Field offset: 0x90
+  F private VolumetricFogSimData _simData; //Field offset: 0x98
+  F private RTHandle _fogTransmitLo; //Field offset: 0xA0
+  F private RTHandle _rayMarchingLoTmp; //Field offset: 0xA8
+  F private RTHandle _fogTransmitHi; //Field offset: 0xB0
+  F private RTHandle _rayMarchingOutput; //Field offset: 0xB8
+  F private RTHandle _checkerBoardUpSampleOutput; //Field offset: 0xC0
+  F private RTHandle _halfResBlurInput; //Field offset: 0xC8
+  F private RTHandle _halfResBlurOutput; //Field offset: 0xD0
+  F private RTHandle _halfResUpSampleInput; //Field offset: 0xD8
+  F private RTHandle _fullSceenPassInput; //Field offset: 0xE0
+  F private int _checkerBoardIdx; //Field offset: 0xE8
+  F private bool _canUseCheckerBoard; //Field offset: 0xEC
+  F private int _checkerBoardCount; //Field offset: 0xF0
+  F private int _lastFrameCount; //Field offset: 0xF4
+  F private Vector2Int _halfResBufferSize; //Field offset: 0xF8
+  F private bool _stateChanged; //Field offset: 0x100
+  F private ComputeShader _rayMarchingShader; //Field offset: 0x108
+  F private ComputeShader _upSampleShader; //Field offset: 0x110
+  F private Material _fullScreenMat; //Field offset: 0x118
+  F private bool _isActive; //Field offset: 0x120
+  F private bool _useComputeShader; //Field offset: 0x121
+  F private bool _halfResRayMarching; //Field offset: 0x122
+  F private bool _checkerBoardRender; //Field offset: 0x123
+  F private bool _gaussianBlur; //Field offset: 0x124
+  F private bool _debugQuarterRes; //Field offset: 0x125
+  F private Vector3 _prevCameraPos; //Field offset: 0x128
+  F private MaterialPropertyBlock _fullSceenMPB; //Field offset: 0x138
+  F private List<SGParam> _sgParams; //Field offset: 0x140
+  F internal Action<Material, SGParam>[] _getActions; //Field offset: 0x148
+  F internal Action<CommandBuffer, ComputeShader, Int32, SGParam>[] _setActions; //Field offset: 0x150
+  F private int _krnlRayMarching; //Field offset: 0x158
+  F private int _krnlRayMarchingHalfRes; //Field offset: 0x15C
+  F private int _krnlRayMarchingCheckerBoardFull; //Field offset: 0x160
+  F private int _krnlRayMarchingCheckerBoardHalf; //Field offset: 0x164
+  F private int _krnlRayMarchingCheckerBoardFullUpSample; //Field offset: 0x168
+  F private int _krnlRayMarchingCheckerBoardHalfUpSample; //Field offset: 0x16C
+  F private int _krnlRayMarchingCheckerBoardHalfResUpSample; //Field offset: 0x170
+  F private int _krnlRayMarchingCheckerBoardFullResUpSample; //Field offset: 0x174
+  F private int _krnlRayMarchingCheckerBoardBlur4; //Field offset: 0x178
+  F private int _krnlRayMarchingCheckerBoardBlur8; //Field offset: 0x17C
+  F private int _krnlUpSample; //Field offset: 0x180
+  M public VolumetricFogOfWarCustomPass() { }
+  M public void BilateralUpSample(CommandBuffer cmd, int viewSizeX, int viewSizeY, Vector2Int cameraDepthSize, bool useCheckerBoardUpSample) { }
+  M protected bool CanRenderWithCheckerBoard(CustomPassContext ctx, int halfBufferSizeX, int halfBufferSizeY) { }
+  M protected virtual void Cleanup() { }
+  M protected virtual void Execute(CustomPassContext ctx) { }
+  M public bool get_IsActive() { }
+  M public void GetMaterialParameter(in VolumetricFogOfWarParameters parameters) { }
+  M public void Init(ComputeShader rayMarchingcs, ComputeShader upSamplecs, Material fullScreenMat, VolumetricWarFogRenderer renderer, VolumetricFogSimData simData) { }
+  M public void InitShaderGraphParam() { }
+  M public void set_IsActive(bool value) { }
+  M protected virtual void Setup(ScriptableRenderContext renderContext, CommandBuffer cmd) { }
+
+===== SimProfileId (enum) VolumetricWarFogRuntime/LQT/VolumetricWarFogSimulation.cs =====
+  F private static ProfilingSampler[] SimulationSampler; //Field offset: 0x0
+  F private VolumetricFogOfWar _fogOfWar; //Field offset: 0x10
+  F private ComputeShader _simShader; //Field offset: 0x18
+  F private int _krnlInitDen; //Field offset: 0x20
+  F private int _krnlAdvectDen; //Field offset: 0x24
+  F private int _krnlMipGenDen; //Field offset: 0x28
+  F private int _krnlInitLBM; //Field offset: 0x2C
+  F private int _krnlInitRminBuffer; //Field offset: 0x30
+  F private int _krnlSimLBMD3Q19; //Field offset: 0x34
+  F private int _krnlSimLBMD3Q27; //Field offset: 0x38
+  F private int _krnlUpdateForceAndConfine; //Field offset: 0x3C
+  F private int _krnlUpdateRminS; //Field offset: 0x40
+  F private int _krnlUpdateEnemyRminS; //Field offset: 0x44
+  F private int _krnlUpdateFog; //Field offset: 0x48
+  F private int _krnlFindSDFMinMax; //Field offset: 0x4C
+  F private int _krnlNormalizeSDF; //Field offset: 0x50
+  F private VolumetricFogSimData _simData; //Field offset: 0x58
+  F private bool _firstRun; //Field offset: 0x60
+  F private ComputeBuffer _friendlyUnitsBuffer; //Field offset: 0x68
+  F private ComputeBuffer _enemyUnitsBuffer; //Field offset: 0x70
+  F private int _iter; //Field offset: 0x78
+  M public VolumetricWarFogSimulation(VolumetricFogOfWar warFog) { }
+  M public void DeInit() { }
+  M public void DoSimulation(CommandBuffer cmd, float dt, int unitCount, FriendlyUnitFogData[] friendlyUnitData, int enemyUnitCount, EnemyUnitFogData[] enemyUnitData) { }
+  M public VolumetricFogSimData get_SimData() { }
+  M public static ProfilingSampler GetProfileSampler(SimProfileId simId) { }
+  M public bool Init(ComputeShader simShader, int maxFriendlyFoWCount, int maxEnemyFoWCount) { }
+
+===== VisibilityRendererCompute (class) RGame/Uncapped/FogOfWar/VisibilityRendererCompute.cs =====
+  F private static readonly int MaskTextureId; //Field offset: 0x0
+  F private const int MaxFoWUnitCount = 2000; //Field offset: 0x0
+  F private const float ThreadGroupDimention = 8; //Field offset: 0x0
+  F private static readonly int UnitCountId; //Field offset: 0x4
+  F private static readonly int UnitVisionRangeBufferId; //Field offset: 0x8
+  F private static readonly int TextureSizeId; //Field offset: 0xC
+  F private MapInfo _map; //Field offset: 0x10
+  F private RenderTexture _maskTexture; //Field offset: 0x30
+  F private ComputeShader _visibilityShader; //Field offset: 0x38
+  F private Vector3[] _unitVisionRanges; //Field offset: 0x40
+  F private int _unitCount; //Field offset: 0x48
+  F private ComputeBuffer _unitVisionRangeBuffer; //Field offset: 0x50
+  F private byte _clearValue; //Field offset: 0x58
+  F private Color _clearColor; //Field offset: 0x5C
+  F private Vector4 _textureSize; //Field offset: 0x6C
+  F private float _mapSizeNormalizer; //Field offset: 0x7C
+  F private float _resolutionNormalizer; //Field offset: 0x80
+  M public VisibilityRendererCompute(ComputeShader visibilityShader) { }
+  M public void ClearUnits() { }
+  M public RenderTexture Draw() { }
+  M public void FireGpuCompute() { }
+  M public void Init(MapInfo map) { }
+  M public void OnDestroy() { }
+  M public void QueueUnit(Vector3 worldPosition, float radius) { }
+
+===== VolumetricFogOfWar (class) VolumetricWarFogRuntime/LQT/VolumetricFogOfWar.cs =====
+  F public static readonly int ScatteringIntensity; //Field offset: 0x0
+  F public static readonly int RenderSizes; //Field offset: 0x4
+  F public static readonly int SimSizes; //Field offset: 0x8
+  F public static readonly int SimSizesInv; //Field offset: 0xC
+  F public static readonly int UVWToWorldMatrix; //Field offset: 0x10
+  F public static readonly int SkySH; //Field offset: 0x14
+  F public static readonly int VolumeTexture; //Field offset: 0x18
+  F public static readonly int AlignedSimSizes; //Field offset: 0x1C
+  F public static readonly int StepSizeMultiplier; //Field offset: 0x20
+  F public static readonly int WorldToVolume; //Field offset: 0x24
+  F public static readonly int StepCountLimit; //Field offset: 0x28
+  F public static readonly int VolumeToWorld; //Field offset: 0x2C
+  F public static readonly int PushStrength; //Field offset: 0x30
+  F public static readonly int TwistStrength; //Field offset: 0x34
+  F public static readonly int RepelStrength; //Field offset: 0x38
+  F public static readonly int SurroundingStrength; //Field offset: 0x3C
+  F public static readonly int SurroundingDirectionDegree; //Field offset: 0x40
+  F public static readonly int ConfineStrength; //Field offset: 0x44
+  F public static readonly int SmokeGradStrength; //Field offset: 0x48
+  F public static readonly int EnemyStrength; //Field offset: 0x4C
+  F public static readonly int ExtendScale; //Field offset: 0x50
+  F public static readonly int SmoothScale; //Field offset: 0x54
+  F public static readonly int Dt; //Field offset: 0x58
+  F public static readonly int DomainShrinkOuterX; //Field offset: 0x5C
+  F public static readonly int DomainShrinkOuterZ; //Field offset: 0x60
+  F public static readonly int DomainShrinkInnerXHi; //Field offset: 0x64
+  F public static readonly int DomainShrinkInnerXLo; //Field offset: 0x68
+  F public static readonly int SimDenOffset; //Field offset: 0x6C
+  F public static readonly int NumUnits; //Field offset: 0x70
+  F public static readonly int EnemyNumUnits; //Field offset: 0x74
+  F public static readonly int Radius; //Field offset: 0x78
+  F public static readonly int EnemyRadius; //Field offset: 0x7C
+  F public static readonly int SRVFriendlyUnitsDataBuffer; //Field offset: 0x80
+  F public static readonly int SRVEnemyUnitsDataBuffer; //Field offset: 0x84
+  F public static readonly int SRVInitDenTex; //Field offset: 0x88
+  F public static readonly int SRVSimDen; //Field offset: 0x8C
+  F public static readonly int UAVSimDen; //Field offset: 0x90
+  F public static readonly int UAVSimDen2; //Field offset: 0x94
+  F public static readonly int UAVRenderDen; //Field offset: 0x98
+  F public static readonly int UAVRenderDenDiv2; //Field offset: 0x9C
+  F public static readonly int UAVRenderDenDiv4; //Field offset: 0xA0
+  F public static readonly int MipGenTexSize; //Field offset: 0xA4
+  F public static readonly int SRVLBMFlag; //Field offset: 0xA8
+  F public static readonly int UAVLBMFlag; //Field offset: 0xAC
+  F public static readonly int SRVForce; //Field offset: 0xB0
+  F public static readonly int UAVForce; //Field offset: 0xB4
+  F public static readonly int SRVLBMRhoU; //Field offset: 0xB8
+  F public static readonly int UAVLBMRhoU; //Field offset: 0xBC
+  F public static readonly int UAVLBMRhoU2; //Field offset: 0xC0
+  F public static readonly int SRVLBMPixy; //Field offset: 0xC4
+  F public static readonly int UAVLBMPixy; //Field offset: 0xC8
+  F public static readonly int UAVLBMPixy2; //Field offset: 0xCC
+  F public static readonly int SRVRminBuffer; //Field offset: 0xD0
+  F public static readonly int UAVRminBuffer; //Field offset: 0xD4
+  F public static readonly int SRVEnemyRminBuffer; //Field offset: 0xD8
+  F public static readonly int UAVEnemyRminBuffer; //Field offset: 0xDC
+  F public static readonly int SRVSDFData; //Field offset: 0xE0
+  F public static readonly int SDFSizes; //Field offset: 0xE4
+  F public static readonly int SRVSDFMinMax; //Field offset: 0xE8
+  F public static readonly int UAVSDFMinMax; //Field offset: 0xEC
+  F public static readonly int UAVNormalizedSDFData; //Field offset: 0xF0
+  F public const int MaxEnemyFoWUnitCount = 602; //Field offset: 0x0
+  F public const int MaxFriendlyFoWUnitCount = 1204; //Field offset: 0x0
+  F public VolumetricFogOfWarParameters Parameters; //Field offset: 0x20
+  F public VolumetricFogOfWarParameters ParametersPresetHigh; //Field offset: 0x28
+  F public VolumetricFogOfWarParameters ParametersPresetLow; //Field offset: 0x30
+  F private VolumetricWarFogRenderer _renderer; //Field offset: 0x38
+  F private VolumetricWarFogSimulation _simulation; //Field offset: 0x40
+  F private CustomPassVolume _raymCustomVolume; //Field offset: 0x48
+  F private VolumetricFogOfWarCustomPass _raymCustomPass; //Field offset: 0x50
+  F private bool _enableDebugMaterial; //Field offset: 0x58
+  F public int FriendlyUnitCount; //Field offset: 0x5C
+  F public FriendlyUnitFogData[] FriendlyUnitData; //Field offset: 0x60
+  F public int EnemyUnitCount; //Field offset: 0x68
+  F public EnemyUnitFogData[] EnemyUnitData; //Field offset: 0x70
+  M public VolumetricFogOfWar() { }
+  M protected void LateUpdate() { }
+  M protected void OnDisable() { }
+  M protected void OnDrawGizmosSelected() { }
+  M protected void OnEnable() { }
+  M protected void OnValidate() { }
+
+===== VolumetricFogOfWarCustomPass (class) VolumetricWarFogRuntime/LQT/VolumetricFogOfWarCustomPass.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Action<Material, SGParam> <>9__58_0; //Field offset: 0x8
+  F public static Action<Material, SGParam> <>9__58_1; //Field offset: 0x10
+  F public static Action<Material, SGParam> <>9__58_2; //Field offset: 0x18
+  F public static Action<Material, SGParam> <>9__58_3; //Field offset: 0x20
+  F public static Action<Material, SGParam> <>9__58_4; //Field offset: 0x28
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_5; //Field offset: 0x30
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_6; //Field offset: 0x38
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_7; //Field offset: 0x40
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_8; //Field offset: 0x48
+  F public static Action<CommandBuffer, ComputeShader, Int32, SGParam> <>9__58_9; //Field offset: 0x50
+  M public <>c() { }
+  M internal void <InitShaderGraphParam>b__58_0(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_1(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_2(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_3(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_4(Material material, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_5(CommandBuffer cmd, ComputeShader cs, int kernel, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_6(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_7(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_8(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  M internal void <InitShaderGraphParam>b__58_9(CommandBuffer cmd, ComputeShader cs, int _, SGParam p) { }
+  F public int NameId; //Field offset: 0x10
+  F public string Name; //Field offset: 0x18
+  F public SGParamType Type; //Field offset: 0x20
+  F public Texture T; //Field offset: 0x28
+  F public Vector4 V; //Field offset: 0x30
+  M public SGParam() { }
+  F public static readonly int ViewportSize; //Field offset: 0x0
+  F public static readonly int DepthBufferSize; //Field offset: 0x4
+  F public static readonly int PixelCount; //Field offset: 0x8
+  F public static readonly int CheckerBoardIdx; //Field offset: 0xC
+  F public static readonly int TransmitUAV; //Field offset: 0x10
+  F public static readonly int TransmitInput; //Field offset: 0x14
+  F public static readonly int InputTex; //Field offset: 0x18
+  F public static readonly int HalfScreenSize; //Field offset: 0x1C
+  F public static readonly int QuarterResBufSize; //Field offset: 0x20
+  F public static readonly int LowResolutionTexture; //Field offset: 0x24
+  F public static readonly int OutputUpscaledTexture; //Field offset: 0x28
+  F public static readonly int ShaderVariablesBilateralUpsample; //Field offset: 0x2C
+  F private static ProfilingSampler RayMarchingProfiler; //Field offset: 0x0
+  F private VolumetricWarFogRenderer _renderer; //Field offset: 0x90
+  F private VolumetricFogSimData _simData; //Field offset: 0x98
+  F private RTHandle _fogTransmitLo; //Field offset: 0xA0
+  F private RTHandle _rayMarchingLoTmp; //Field offset: 0xA8
+  F private RTHandle _fogTransmitHi; //Field offset: 0xB0
+  F private RTHandle _rayMarchingOutput; //Field offset: 0xB8
+  F private RTHandle _checkerBoardUpSampleOutput; //Field offset: 0xC0
+  F private RTHandle _halfResBlurInput; //Field offset: 0xC8
+  F private RTHandle _halfResBlurOutput; //Field offset: 0xD0
+  F private RTHandle _halfResUpSampleInput; //Field offset: 0xD8
+  F private RTHandle _fullSceenPassInput; //Field offset: 0xE0
+  F private int _checkerBoardIdx; //Field offset: 0xE8
+  F private bool _canUseCheckerBoard; //Field offset: 0xEC
+  F private int _checkerBoardCount; //Field offset: 0xF0
+  F private int _lastFrameCount; //Field offset: 0xF4
+  F private Vector2Int _halfResBufferSize; //Field offset: 0xF8
+  F private bool _stateChanged; //Field offset: 0x100
+  F private ComputeShader _rayMarchingShader; //Field offset: 0x108
+  F private ComputeShader _upSampleShader; //Field offset: 0x110
+  F private Material _fullScreenMat; //Field offset: 0x118
+  F private bool _isActive; //Field offset: 0x120
+  F private bool _useComputeShader; //Field offset: 0x121
+  F private bool _halfResRayMarching; //Field offset: 0x122
+  F private bool _checkerBoardRender; //Field offset: 0x123
+  F private bool _gaussianBlur; //Field offset: 0x124
+  F private bool _debugQuarterRes; //Field offset: 0x125
+  F private Vector3 _prevCameraPos; //Field offset: 0x128
+  F private MaterialPropertyBlock _fullSceenMPB; //Field offset: 0x138
+  F private List<SGParam> _sgParams; //Field offset: 0x140
+  F internal Action<Material, SGParam>[] _getActions; //Field offset: 0x148
+  F internal Action<CommandBuffer, ComputeShader, Int32, SGParam>[] _setActions; //Field offset: 0x150
+  F private int _krnlRayMarching; //Field offset: 0x158
+  F private int _krnlRayMarchingHalfRes; //Field offset: 0x15C
+  F private int _krnlRayMarchingCheckerBoardFull; //Field offset: 0x160
+  F private int _krnlRayMarchingCheckerBoardHalf; //Field offset: 0x164
+  F private int _krnlRayMarchingCheckerBoardFullUpSample; //Field offset: 0x168
+  F private int _krnlRayMarchingCheckerBoardHalfUpSample; //Field offset: 0x16C
+  F private int _krnlRayMarchingCheckerBoardHalfResUpSample; //Field offset: 0x170
+  F private int _krnlRayMarchingCheckerBoardFullResUpSample; //Field offset: 0x174
+  F private int _krnlRayMarchingCheckerBoardBlur4; //Field offset: 0x178
+  F private int _krnlRayMarchingCheckerBoardBlur8; //Field offset: 0x17C
+  F private int _krnlUpSample; //Field offset: 0x180
+  M public VolumetricFogOfWarCustomPass() { }
+  M public void BilateralUpSample(CommandBuffer cmd, int viewSizeX, int viewSizeY, Vector2Int cameraDepthSize, bool useCheckerBoardUpSample) { }
+  M protected bool CanRenderWithCheckerBoard(CustomPassContext ctx, int halfBufferSizeX, int halfBufferSizeY) { }
+  M protected virtual void Cleanup() { }
+  M protected virtual void Execute(CustomPassContext ctx) { }
+  M public bool get_IsActive() { }
+  M public void GetMaterialParameter(in VolumetricFogOfWarParameters parameters) { }
+  M public void Init(ComputeShader rayMarchingcs, ComputeShader upSamplecs, Material fullScreenMat, VolumetricWarFogRenderer renderer, VolumetricFogSimData simData) { }
+  M public void InitShaderGraphParam() { }
+  M public void set_IsActive(bool value) { }
+  M protected virtual void Setup(ScriptableRenderContext renderContext, CommandBuffer cmd) { }
+
+===== VolumetricFogOfWarParameters (class) VolumetricWarFogRuntime/LQT/VolumetricFogOfWarParameters.cs =====
+  F public ComputeShader RayMarchingShader; //Field offset: 0x18
+  F public ComputeShader UpSampleShader; //Field offset: 0x20
+  F public Material RayMarchingFullScreenPassMat; //Field offset: 0x28
+  F public Vector3 RenderSizes; //Field offset: 0x30
+  F public Material Mat; //Field offset: 0x40
+  F public float ScatteringIntensity; //Field offset: 0x48
+  F public float StepSizeMultiplier; //Field offset: 0x4C
+  F public uint StepCountLimit; //Field offset: 0x50
+  F public bool UseComputeForVolumetricRendering; //Field offset: 0x54
+  F public bool UseGaussianBlur; //Field offset: 0x55
+  F public bool UseHalfResRayMarching; //Field offset: 0x56
+  F public bool UseCheckerBoardRender; //Field offset: 0x57
+  F public bool DebugQuarterRes; //Field offset: 0x58
+  F public Material DebugMaterial; //Field offset: 0x60
+  F public bool EnableDebugMaterial; //Field offset: 0x68
+  F public ComputeShader FogSimShader; //Field offset: 0x70
+  F public Vector3Int SimulationSizes; //Field offset: 0x78
+  F public Texture3D InitDenTex3D; //Field offset: 0x88
+  F public Texture3D SDFData3D; //Field offset: 0x90
+  F public int NumInterator; //Field offset: 0x98
+  F public float PushStrength; //Field offset: 0x9C
+  F public float TwistStrength; //Field offset: 0xA0
+  F public float RepelStrength; //Field offset: 0xA4
+  F public float ConfineStrength; //Field offset: 0xA8
+  F public float SurroundingStrength; //Field offset: 0xAC
+  F public float SurroundingDirectionDegree; //Field offset: 0xB0
+  F public float SmokeGradStrength; //Field offset: 0xB4
+  F public float SmoothScale; //Field offset: 0xB8
+  F public float CommonUnitRadius; //Field offset: 0xBC
+  F public float UnitExtendScale; //Field offset: 0xC0
+  F public float EnemyUnitRadius; //Field offset: 0xC4
+  F public float EnemyStrength; //Field offset: 0xC8
+  F public int DomainShrinkOuterX; //Field offset: 0xCC
+  F public int DomainShrinkOuterZ; //Field offset: 0xD0
+  F public int DomainShrinkInnerXHi; //Field offset: 0xD4
+  F public int DomainShrinkInnerXLo; //Field offset: 0xD8
+  F public bool UseD3Q19; //Field offset: 0xDC
+  F public bool EnableEnemyForce; //Field offset: 0xDD
+  F private Vector3Int _historySimSizes; //Field offset: 0xE0
+  F private Vector3 _historyRenderSizes; //Field offset: 0xEC
+  F private bool _simSizeChanged; //Field offset: 0xF8
+  M public VolumetricFogOfWarParameters() { }
+  M public Material get_RenderMat() { }
+  M public bool get_SimSizeChanged() { }
+  M public bool get_UseComputeShader() { }
+  M protected void OnValidate() { }
+  M public void set_SimSizeChanged(bool value) { }
+
+===== VolumetricFogSimData (class) VolumetricWarFogRuntime/LQT/VolumetricFogSimData.cs =====
+  F public const int MaxRenderDenMipCount = 7; //Field offset: 0x0
+  F private RenderTexture[] _denTex; //Field offset: 0x10
+  F private RenderTexture[] _forceTex; //Field offset: 0x18
+  F private RenderTexture[] _lBMRhoUTex; //Field offset: 0x20
+  F private RenderTexture[] _lBMPixyTex; //Field offset: 0x28
+  F private RenderTexture[] _lBMFlagTex; //Field offset: 0x30
+  F private RenderTexture _renderTex; //Field offset: 0x38
+  F private ComputeBuffer _rminBuffer; //Field offset: 0x40
+  F private ComputeBuffer _enemyRminBuffer; //Field offset: 0x48
+  F private ComputeBuffer _sdfMinMaxBuffer; //Field offset: 0x50
+  F private RenderTexture _normalizedSDFTex; //Field offset: 0x58
+  F private int _currenIndex; //Field offset: 0x60
+  F private Vector3Int <SimSizes>k__BackingField; //Field offset: 0x64
+  F private Vector3Int <AlignedSimSizes>k__BackingField; //Field offset: 0x70
+  M public VolumetricFogSimData() { }
+  M public void CleanUp() { }
+  M public void CreateTex(VolumetricFogOfWar fogOfWar) { }
+  M public void Flip() { }
+  M public Vector3Int get_AlignedSimSizes() { }
+  M public RenderTexture get_CurrDen() { }
+  M public RenderTexture get_CurrLBMPixy() { }
+  M public RenderTexture get_CurrLBMRhoU() { }
+  M public ComputeBuffer get_EnemyRminBuffer() { }
+  M public RenderTexture get_Force() { }
+  M public RenderTexture get_LBMFlag() { }
+  M public RenderTexture get_NormalizedSDFData() { }
+  M public RenderTexture get_PrevDen() { }
+  M public RenderTexture get_PrevLBMPixy() { }
+  M public RenderTexture get_PrevLBMRhoU() { }
+  M public RenderTexture get_RenderDen() { }
+  M public ComputeBuffer get_RminBuffer() { }
+  M public ComputeBuffer get_SDFMinMaxBuffer() { }
+  M public Vector3Int get_SimSizes() { }
+
+===== VolumetricWarFogRenderer (class) VolumetricWarFogRuntime/LQT/VolumetricWarFogRenderer.cs =====
+  F private static Mesh FlipNormalMesh; //Field offset: 0x0
+  F private VolumetricFogOfWar _fogOfWar; //Field offset: 0x10
+  F private Vector4[] _skySH; //Field offset: 0x18
+  F private MeshRenderer _volumetricFogRenderer; //Field offset: 0x20
+  F private Transform _root; //Field offset: 0x28
+  M public VolumetricWarFogRenderer(VolumetricFogOfWar warFog) { }
+  M public void DeInit() { }
+  M public bool Init() { }
+  M public void SetVisible(bool visible) { }
+  M public void UpdateComputeShaderParameters(VolumetricFogSimData simData, CommandBuffer cmd, ComputeShader cs, int kernel) { }
+  M public void UpdateMaterialParameters(VolumetricFogSimData simData) { }
+  M public void UpdateRenderer() { }
+
+===== VolumetricWarFogSimulation (class) VolumetricWarFogRuntime/LQT/VolumetricWarFogSimulation.cs =====
+  F private static ProfilingSampler[] SimulationSampler; //Field offset: 0x0
+  F private VolumetricFogOfWar _fogOfWar; //Field offset: 0x10
+  F private ComputeShader _simShader; //Field offset: 0x18
+  F private int _krnlInitDen; //Field offset: 0x20
+  F private int _krnlAdvectDen; //Field offset: 0x24
+  F private int _krnlMipGenDen; //Field offset: 0x28
+  F private int _krnlInitLBM; //Field offset: 0x2C
+  F private int _krnlInitRminBuffer; //Field offset: 0x30
+  F private int _krnlSimLBMD3Q19; //Field offset: 0x34
+  F private int _krnlSimLBMD3Q27; //Field offset: 0x38
+  F private int _krnlUpdateForceAndConfine; //Field offset: 0x3C
+  F private int _krnlUpdateRminS; //Field offset: 0x40
+  F private int _krnlUpdateEnemyRminS; //Field offset: 0x44
+  F private int _krnlUpdateFog; //Field offset: 0x48
+  F private int _krnlFindSDFMinMax; //Field offset: 0x4C
+  F private int _krnlNormalizeSDF; //Field offset: 0x50
+  F private VolumetricFogSimData _simData; //Field offset: 0x58
+  F private bool _firstRun; //Field offset: 0x60
+  F private ComputeBuffer _friendlyUnitsBuffer; //Field offset: 0x68
+  F private ComputeBuffer _enemyUnitsBuffer; //Field offset: 0x70
+  F private int _iter; //Field offset: 0x78
+  M public VolumetricWarFogSimulation(VolumetricFogOfWar warFog) { }
+  M public void DeInit() { }
+  M public void DoSimulation(CommandBuffer cmd, float dt, int unitCount, FriendlyUnitFogData[] friendlyUnitData, int enemyUnitCount, EnemyUnitFogData[] enemyUnitData) { }
+  M public VolumetricFogSimData get_SimData() { }
+  M public static ProfilingSampler GetProfileSampler(SimProfileId simId) { }
+  M public bool Init(ComputeShader simShader, int maxFriendlyFoWCount, int maxEnemyFoWCount) { }
+

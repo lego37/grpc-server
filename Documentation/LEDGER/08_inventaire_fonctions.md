@@ -305,3 +305,15 @@ Ces trois points sont listés dans
 | `GenericLabelFilter.Passes`/`PassesFilter`/`FromProto`/`ToProto`, `LabelFilterPrereq.Evaluate` | [`../entity_config/fonctions/04_label_filters.md`](../entity_config/fonctions/04_label_filters.md) |
 | `GlobalConfigToProto.ToProto`, `GlobalConfig.FromProto`, `GameTimeConversion` | [`../entity_config/fonctions/05_conversion_global.md`](../entity_config/fonctions/05_conversion_global.md) |
 | `ServiceDataConfigDefinition.ToProto`, `ProgressionManagementConfigDefinition.ToProto` | [`../entity_config/fonctions/06_service_data.md`](../entity_config/fonctions/06_service_data.md) |
+
+---
+
+## 20. Fog of War, minimap et volumétrique
+
+| Fonction | Comportement documenté dans |
+|---|---|
+| `FogOfWarManager.Init` | [`../fog_of_war/fonctions/01_fogofwar_init.md`](../fog_of_war/fonctions/01_fogofwar_init.md) |
+| `TrackUnits`, `RenderVisibilityMask`, `CompileVisibilityTextures` | [`../fog_of_war/fonctions/02_track_and_render.md`](../fog_of_war/fonctions/02_track_and_render.md) |
+| `VisibilityRendererCompute`, `FogOfWarOverlayPass.Render`, `Blur.Apply` | [`../fog_of_war/fonctions/03_visibility_and_overlay.md`](../fog_of_war/fonctions/03_visibility_and_overlay.md) |
+| `MinimapManager.Initialize`, `ProcessUpdate`, `RegisterNewUnits` | [`../fog_of_war/fonctions/04_minimap.md`](../fog_of_war/fonctions/04_minimap.md) |
+| `VolumetricFogOfWar.OnEnable`, `RunSimulation`, `DoSimulation` | [`../fog_of_war/fonctions/05_volumetrique.md`](../fog_of_war/fonctions/05_volumetrique.md) |

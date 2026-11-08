@@ -82,6 +82,9 @@ deux copies.
 | `_entityconfig_extract.py` / `_entityconfig_table.py` | API + table Markdown | `serveur/analysis/` (LOT-08) |
 | `_dis_fixed.py` | désassemblage à plage fixe (génériques) | `serveur/analysis/` (LOT-08) |
 | `_entityconfig_u8.py` | conversions UTF-8 des preuves | `serveur/analysis/` (LOT-08) |
+| `_fog_types.py` | fige la liste LOT-09 (33 types) | `serveur/analysis/` (LOT-09) |
+| `_fog_extract.py` / `_fog_table.py` | API + table Markdown | `serveur/analysis/` (LOT-09) |
+| `_fog_u8.py` | conversions UTF-8 des preuves | `serveur/analysis/` (LOT-09) |
 | `Il2CppInspector.Redux.CLI.exe` | (re)produire `il2cpp.json`, dummy DLLs, stubs C#, scaffolding C++ | `serveur/Il2CppInspectorRedux.CLI-win-x64/` |
 | UnityPy (`import UnityPy`) | lecture d'assets (bundles, `MonoBehaviour`, `m_Script`, GUID, `global-metadata.dat`) | Python installé (site-packages) |
 | `DiffableCs/` (`//Field offset`) | nommer un offset de champ managé (ex. `EntityConfig+0x20` = `LeaderPriority`) | `work/DiffableCs/` |

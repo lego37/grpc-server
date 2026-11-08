@@ -898,6 +898,34 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   **odd_fences 0** (32 fichiers).
 - **Couverture globale** : 2 765 / 3 764 types (73 %) ; `Uncapped` 1 147/1 607 (71 %).
 
+---
+
+## 2026-11-08 — LOT-09 : Fog of War, minimap et volumétrique (session 26)
+- **Livrable** : `Documentation/fog_of_war/` — `README` + 15 fiches
+  transverses (`00`–`14`) + `services/` (**6 fiches**) + `fonctions/`
+  (**5 fiches**) = 29 fichiers. Couverture : **33 types, 0 absent**.
+- **Mécanisme prouvé** (désassemblage) :
+  - `FogOfWarManager.Init` (`0x183D9E680`) crée `VisibilityRendererCompute` +
+    `Blur`, s'abonne aux événements/signaux ; compute shader requis
+    (`"Visibility compute shader missing on FogOfWarManager"`) ;
+  - `VisibilityRendererCompute.Init/FireGpuCompute` (`0x183DA37B0`/`0x183DA3D10`)
+    : `RenderTexture` + `ComputeBuffer`, `SetData`, `Dispatch` ;
+  - `Blur.Apply` (`0x183D9E150`) : `GAUSSIAN3/GAUSSIAN5/ANTIALIAS`,
+    `_BlurAmount`, `Graphics.Blit` ;
+  - `FogOfWarOverlayPass.Render` (`0x183DA2050`) : `HDUtils.DrawFullScreen` ;
+  - `ShouldUseOverlay` (`0x183D9FE60`) = `quality == 0` ; `ShouldUseVolumetric`
+    (`0x18371D710`) = `quality != 0` ;
+  - `MinimapManager.Initialize` (`0x183B4CB80`) + `RegisterNewUnits`
+    (`0x183B52080`) + `MinimapComputeLayer` ;
+  - `VolumetricFogOfWar.OnEnable` (`0x1854A0430`) +
+    `VolumetricWarFogSimulation.DoSimulation` (`0x18549BD40`, LBM D3Q19/D3Q27).
+- **Nouveaux outils** : `_fog_types.py`, `_fog_extract.py`, `_fog_table.py`,
+  `_fog_u8.py`.
+- **Vérifications** : audit **33, 0 absent** ; `_check_ui_links.py` →
+  **broken 0** (3 717 liens) ; `_check_fences.py --root fog_of_war` →
+  **odd_fences 0** (29 fichiers).
+- **Couverture globale** : 2 785 / 3 764 types (74 %) ; `Uncapped` 1 161/1 607 (72 %).
+
 ## Prochaine session - checklist
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse.

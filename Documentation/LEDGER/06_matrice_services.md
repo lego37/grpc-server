@@ -526,3 +526,31 @@ configuration globale, conversion, définitions.
 | 8 fiches de service | [`.../services/README.md`](../entity_config/services/README.md) | complet |
 | 6 fonctions | [`.../fonctions/README.md`](../entity_config/fonctions/README.md) | complet |
 | Couverture | `_audit_roadmap_types.py --types-file _entityconfig_types.txt` → 89, 0 absent | complet |
+
+---
+
+## 23. Fog of War, minimap et volumétrique (6 fiches de service + 5 fonctions)
+
+Index : [`fog_of_war/README.md`](../fog_of_war/README.md). Couvre **33 types**
+`Uncapped.FogOfWar` + `Uncapped` + `LQT`.
+
+| Sujet | Fiche | État |
+|---|---|---|
+| Sources et preuves | [`fog_of_war/00`](../fog_of_war/00_sources_et_preuves.md) | complet |
+| Cartographie | [`.../01_cartographie_stack.md`](../fog_of_war/01_cartographie_stack.md) | complet |
+| Flux d'exécution | [`.../02_flux_execution.md`](../fog_of_war/02_flux_execution.md) | complet |
+| Dépendances | [`.../03_dependances.md`](../fog_of_war/03_dependances.md) | complet |
+| Points d'entrée | [`.../04_points_entree_et_extensions.md`](../fog_of_war/04_points_entree_et_extensions.md) | complet |
+| Contraintes | [`.../05_contraintes.md`](../fog_of_war/05_contraintes.md) | complet |
+| Recettes | [`.../06_recettes.md`](../fog_of_war/06_recettes.md) | complet |
+| Pièges et limites | [`.../07_pieges_et_limites.md`](../fog_of_war/07_pieges_et_limites.md) | complet |
+| Vérifications | [`.../08_verifications.md`](../fog_of_war/08_verifications.md) | complet |
+| FogOfWarManager | [`.../09_fogofwar_manager.md`](../fog_of_war/09_fogofwar_manager.md) | complet |
+| Compute de visibilité | [`.../10_visibility_compute.md`](../fog_of_war/10_visibility_compute.md) | complet |
+| Overlay et blur | [`.../11_overlay_et_blur.md`](../fog_of_war/11_overlay_et_blur.md) | complet |
+| Volumétrique | [`.../12_volumetrique.md`](../fog_of_war/12_volumetrique.md) | complet |
+| Minimap | [`.../13_minimap.md`](../fog_of_war/13_minimap.md) | complet |
+| Modèle de données | [`.../14_modele_de_donnees.md`](../fog_of_war/14_modele_de_donnees.md) | complet |
+| 6 fiches de service | [`.../services/README.md`](../fog_of_war/services/README.md) | complet |
+| 5 fonctions | [`.../fonctions/README.md`](../fog_of_war/fonctions/README.md) | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _fog_types.txt` → 33, 0 absent | complet |

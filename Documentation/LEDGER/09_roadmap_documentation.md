@@ -7,8 +7,8 @@ comment savoir qu'un sujet est terminé.
 **Statut** : proposition — l'ordre d'exécution doit être validé avant de
 commencer un lot.
 
-**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-08 (commit
-`6f37cf8`).
+**Dernière mesure** : 2026-11-08, build retail `37822`, après LOT-09 (commit
+`(à venir)`).
 
 **Ce document ne documente rien** : il planifie. Chaque lot produit ses propres
 fiches, selon le contrat [`00_contrat_de_documentation.md`](00_contrat_de_documentation.md).
@@ -45,7 +45,7 @@ Trois niveaux sont distingués dans toute la feuille de route :
 La mesure automatique de `§2` compte les types **mentionnés** : c'est un
 **majorant** de la couverture. Un type cité dans un tableau de famille compte
 comme « mentionné » alors qu'il n'est pas documenté. Les deux chiffres à retenir
-sont donc : **73 % mentionnés**, et **beaucoup moins réellement documentés**.
+sont donc : **74 % mentionnés**, et **beaucoup moins réellement documentés**.
 
 ---
 
@@ -60,8 +60,8 @@ sont donc : **73 % mentionnés**, et **beaucoup moins réellement documentés**.
 | Assemblies **de jeu** (`RGame*`, `Assembly-CSharp*`) | 15 |
 | Types dans les assemblies de jeu | **3 764** |
 | Namespaces de jeu | **58** |
-| Types mentionnés dans `Documentation/` | 2 765 (**73 %**) |
-| Types jamais mentionnés | **999** |
+| Types mentionnés dans `Documentation/` | 2 785 (**74 %**) |
+| Types jamais mentionnés | **979** |
 
 ### 2.2 Couverture par namespace (extrait)
 
@@ -73,7 +73,7 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 
 | Namespace | Fichiers | Types | Mentionnés | % | Verdict |
 |---|---:|---:|---:|---:|---|
-| `Uncapped` | 1 406 | 1 607 | 1 147 | **71 %** | partiel (capacités + objectifs + animation + audio + données couverts) |
+| `Uncapped` | 1 406 | 1 607 | 1 161 | **72 %** | partiel (capacités + objectifs + animation + audio + données + visibilité) |
 | `Uncapped.UI` | 485 | 508 | 296 | 58 % | partiel |
 | `Uncapped.ObjectiveFramework` | 112 | 119 | 119 | **100 %** | **complet** (LOT-05) |
 | `Uncapped.Systems` | 50 | 99 | 96 | **97 %** | **complet** |
@@ -162,7 +162,7 @@ peut les compléter par des renvois.
 | LOT-06 | Animation, Animancer, events | 47 | L | animation d'unités, triggers synchronisés — **terminé** : [`../animation/`](../animation/README.md) |
 | LOT-07 | Audio (containers, mixers, announcer) | 36 | L | pipeline audio — **terminé** : [`../audio/`](../audio/README.md) |
 | LOT-08 | `EntityConfig`, prédicats, valeurs | 69 | L | données, valeurs, tables, conversion — **terminé** : [`../entity_config/`](../entity_config/README.md) |
-| LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay |
+| LOT-09 | Fog of War + minimap | 9 | M | visibilité, minimap, overlay — **terminé** : [`../fog_of_war/`](../fog_of_war/README.md) |
 | LOT-10 | IA managée (profils, règles) | 22 | M | authoring IA, difficulté |
 | LOT-11 | Conditions, exigences, labels | 85 | L | tout le système de conditions |
 
@@ -664,35 +664,48 @@ des graphes Visual Scripting (types d'unités utilisés, transitions).
 
 ### LOT-09 — Fog of War et minimap (P1)
 
-**Volume** : 9 types. **Charge : M.**
+> **Statut : terminé (2026-11-08)** — livrables dans
+> [`../fog_of_war/`](../fog_of_war/README.md). Couverture : **33 types,
+> 0 absent** (le périmètre réel dépasse l'estimation de 9 : Fog of War,
+> minimap **et** plugin volumétrique). `Init`, `TrackUnits`, compute de
+> visibilité, blur, overlay HDRP, minimap et simulation LBM sont **prouvés**
+> par désassemblage.
 
-**Code** : `DiffableCs/RGame/Uncapped/FogOfWar/`.
+**Volume réel** : 33 types (`Uncapped.FogOfWar`, `Uncapped`, `LQT`, `GamePb`).
+**Charge : M → L.**
 
-**État actuel** : survol dans
-[`../RGame/05`](../RGame/05_partie_simulation_et_gameplay.md) §5.2 et
-[`../ui_menus/shaders/05_sg_ui_minimap.md`](../ui_menus/shaders/05_sg_ui_minimap.md).
-`VisibilityRendererCompute` n'est cité qu'une fois.
+**Code** : `DiffableCs/RGame/Uncapped/FogOfWar/`, `.../Minimap*.cs`,
+`.../ArmyMinimapColors.cs`, `.../DebugModifyFogOfWarCommand.cs`,
+`RGame.VariableRegister/Uncapped/FogOfWarQuality.cs`,
+`VolumetricWarFogRuntime/LQT/`, `RGame.Generated/GamePb/DebugModifyFogOfWarCommand.cs`.
 
-**Ce qui manque** :
+**Faits structurants** :
 
-- `FogOfWarManager` : `FoWUnitData`, `MapInfo`, `RefreshFogOfWarModeSignal` ;
-- `VisibilityRendererCompute` : compute de visibilité, résolution, format ;
-- `FogOfWarOverlayPass` : pass HDRP, matériaux, blending ;
-- `Blur` / `BlurType` : flou du brouillard ;
-- `OverlayFogPreview` : aperçu éditeur/UI ;
-- intégration `VolumetricWarFogRuntime` (4 mentions, jamais décrit) ;
-- `MinimapComputeLayer`, `MinimapFootprint`, `MinimapInfo`,
-  `MinimapElementComponent`, `GpuFootprint` (côté `Uncapped`).
+- `FogOfWarManager.Init` (`0x183D9E680`) crée `VisibilityRendererCompute` +
+  `Blur`, s'abonne aux événements/signaux ; compute shader requis
+  (`"Visibility compute shader missing on FogOfWarManager"`) ;
+- `VisibilityRendererCompute` dessine le masque (`MaxFoWUnitCount = 2000`,
+  thread group 8), `Blur.Apply` (`GAUSSIAN3/5`, `ANTIALIAS`, `_BlurAmount`) ;
+- `FogOfWarOverlayPass.Render` (`0x183DA2050`) fait `HDUtils.DrawFullScreen` ;
+- `FogOfWarQuality` : `Overlay=0`, `VolumetricLow=1`, `VolumetricHigh=2` ;
+  `ShouldUseOverlay` = `quality == 0`, `ShouldUseVolumetric` = `quality != 0` ;
+- `MinimapManager.Initialize` (`0x183B4CB80`) + `RegisterNewUnits`
+  (`0x183B52080`) + `MinimapComputeLayer` ;
+- plugin `LQT` : `VolumetricFogOfWar.OnEnable` (`0x1854A0430`) +
+  `VolumetricWarFogSimulation.DoSimulation` (`0x18549BD40`, LBM D3Q19/D3Q27).
 
 **Débloque** : visibilité réelle des unités, minimap, brouillard volumétrique ;
 sans cela, toute reconstruction affiche l'armée ennemie.
 
-**Dépend de** : LOT-02 (buffers), LOT-13 (minimap).
+**Dépend de** : LOT-02 (buffers), LOT-03 (signaux), LOT-13 (caméra/entrées).
 
 **Livrables** : `Documentation/fog_of_war/` — `README.md`,
-`01_cartographie.md`, `02_fogofwar_manager.md`,
-`03_visibility_compute.md`, `04_overlay_et_blur.md`, `05_minimap.md`,
-`06_recettes.md`, `07_pieges_et_limites.md`.
+`00_sources_et_preuves.md`, `01_cartographie_stack.md`, `02_flux_execution.md`,
+`03_dependances.md`, `04_points_entree_et_extensions.md`, `05_contraintes.md`,
+`06_recettes.md`, `07_pieges_et_limites.md`, `08_verifications.md`,
+`09_fogofwar_manager.md`, `10_visibility_compute.md`, `11_overlay_et_blur.md`,
+`12_volumetrique.md`, `13_minimap.md`, `14_modele_de_donnees.md`,
+`services/` (6 fiches), `fonctions/` (5 fiches).
 
 ---
 
@@ -1146,7 +1159,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 | LOT-06 animation | terminé | 2026-11-07 | 2026-11-07 | `fdd52e4` (51 types) |
 | LOT-07 audio | terminé | 2026-11-08 | 2026-11-08 | `17b7486` (79 types) |
 | LOT-08 entity config | terminé | 2026-11-08 | 2026-11-08 | `6f37cf8` (89 types) |
-| LOT-09 fog of war | à faire | — | — | — |
+| LOT-09 fog of war | terminé | 2026-11-08 | 2026-11-08 | `(à venir)` (33 types) |
 | LOT-10 IA managée | à faire | — | — | — |
 | LOT-11 conditions | à faire | — | — | — |
 

@@ -292,6 +292,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2o. Fog of War, minimap et volumétrique (nouveau domaine)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| Q1 | Cartographie (33 types + enums) | **COMPLETED** | [`../fog_of_war/01_cartographie_stack.md`](../fog_of_war/01_cartographie_stack.md) |
+| Q2 | Flux d'exécution (init → tracking → masque → overlay/minimap) | **COMPLETED** | [`../fog_of_war/02_flux_execution.md`](../fog_of_war/02_flux_execution.md) |
+| Q3 | Dépendances | **COMPLETED** | [`../fog_of_war/03_dependances.md`](../fog_of_war/03_dependances.md) |
+| Q4 | Points d'entrée et extensions | **COMPLETED** | [`../fog_of_war/04_points_entree_et_extensions.md`](../fog_of_war/04_points_entree_et_extensions.md) |
+| Q5 | Contraintes (HDRP, compute, buffers) | **COMPLETED** | [`../fog_of_war/05_contraintes.md`](../fog_of_war/05_contraintes.md) |
+| Q6 | Recettes reproductibles | **COMPLETED** | [`../fog_of_war/06_recettes.md`](../fog_of_war/06_recettes.md) |
+| Q7 | Pièges et limites | **COMPLETED** | [`../fog_of_war/07_pieges_et_limites.md`](../fog_of_war/07_pieges_et_limites.md) |
+| Q8 | Vérifications exécutables | **COMPLETED** | [`../fog_of_war/08_verifications.md`](../fog_of_war/08_verifications.md) |
+| Q9 | Manager + compute + overlay + volumétrique + minimap | **COMPLETED** | [`../fog_of_war/09`](../fog_of_war/09_fogofwar_manager.md) ... [`14`](../fog_of_war/14_modele_de_donnees.md) |
+| Q10 | 6 fiches de service + 5 fonctions | **COMPLETED** | [`../fog_of_war/services/README.md`](../fog_of_war/services/README.md), [`../fog_of_war/fonctions/README.md`](../fog_of_war/fonctions/README.md) |
+| Q11 | Couverture des 33 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _fog_types.txt` → 33, 0 absent |
+| Q12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `fog_of_war/` |
+
+---
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

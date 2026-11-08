@@ -208,6 +208,9 @@ corréler les quatre au même horodatage.
 | `_entityconfig_extract.py` / `_entityconfig_table.py` | API + table Markdown |
 | `_dis_fixed.py` | désassemblage à plage fixe (génériques) |
 | `_entityconfig_u8.py` | conversions UTF-8 des preuves |
+| `_fog_types.py` | fige la liste LOT-09 (33 types) |
+| `_fog_extract.py` / `_fog_table.py` | API + table Markdown |
+| `_fog_u8.py` | conversions UTF-8 des preuves |
 
 `il2cpp.json` fait ~298 Mo et `names_index.tsv` ~48 Mo : ne pas les charger
 entièrement dans un éditeur. `il2cpp_disasm.py` lit la base d'image dans

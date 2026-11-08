@@ -550,7 +550,7 @@ Dossier : `DiffableCs/RGame/Uncapped/AI/`. Déjà partiellement couvert par [`..
 
 ### A.9 `Uncapped.FogOfWar` (9 types)
 
-**Namespace** : `Uncapped.FogOfWar` — 8 fichiers, **9 types**, 5 absents de la documentation.
+**Namespace** : `Uncapped.FogOfWar` — 8 fichiers, **9 types** — **lot LOT-09** : 33 types (Fog of War + minimap + volumétrique) documentés dans [`../../fog_of_war/`](../../fog_of_war/README.md).
 
 Dossier : `DiffableCs/RGame/Uncapped/FogOfWar/`.
 

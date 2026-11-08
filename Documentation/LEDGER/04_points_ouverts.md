@@ -441,6 +441,26 @@ runtime quêtes/social/régions = LOT-14.
 
 ---
 
+## 5octies. Fog of War, minimap et volumétrique (LOT-09) — résolu
+
+**Statut** : **résolu** pour le Fog of War, la minimap et le plugin volumétrique.
+
+| Sujet | Statut | Preuve |
+|---|---|---|
+| `FogOfWarManager.Init` | **résolu** | `0x183D9E680` |
+| compute de visibilité | **résolu** | `0x183DA37B0` / `0x183DA3D10` |
+| blur | **résolu** | `0x183D9E150` |
+| overlay HDRP | **résolu** | `0x183DA2050` |
+| qualité | **résolu** | `0x183D9FE60` / `0x18371D710` |
+| minimap | **résolu** | `0x183B4CB80` / `0x183B52080` |
+| volumétrique | **résolu** | `0x1854A0430` / `0x18549BD40` |
+| couverture des 33 types | **résolu** | `_audit_roadmap_types.py --types-file _fog_types.txt` → 33, 0 absent |
+
+**Limites explicites** : shaders GPU non désassemblés (noms de propriétés) ;
+maths LBM du plugin tiers ; caméra/entrées = LOT-13 ; UI réglages = LOT-12.
+
+---
+
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
