@@ -611,7 +611,7 @@ Index : [`conditions/README.md`](../conditions/README.md). Couvre **135 types**
 
 ## 26. ViewModels et écrans restants (6 fiches de service + 5 fonctions)
 
-Index : [`ui_vm/README.md`](../ui_vm/README.md). Couvre **192 types**
+Index : [`ui_vm/README.md`](../ui_vm/README.md). Couvre **202 types**
 `Uncapped.UI`.
 
 | Sujet | Fiche | État |
@@ -631,7 +631,7 @@ Index : [`ui_vm/README.md`](../ui_vm/README.md). Couvre **192 types**
 | Composants/Accessors | [`.../12_composants_ui_et_accessors.md`](../ui_vm/12_composants_ui_et_accessors.md) | complet |
 | 6 fiches de service | [`.../services/README.md`](../ui_vm/services/README.md) | complet |
 | 5 fonctions | [`.../fonctions/README.md`](../ui_vm/fonctions/README.md) | complet |
-| Couverture | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent | complet |
+| Couverture | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 202, 0 absent | complet |
 
 ---
 

@@ -32,6 +32,7 @@
 | `UIRestartFTUEButton` | `_signalRouter`@`0x38` | `RestartSerializedCallback` |
 | `UIShowTooltip` | `_view`@`0x20`, `_enableHover`@`0x28` | `OnPointerEnter/Exit` |
 | `UIUnityCallbackEventConfig` | `_callback`@`0x10` | — |
+| `UIGameScreenInput` | `_screen`@`0x20`, `_pointerEventData`@`0x30`, `_raycastResultsTemp`@`0x38`, `_cameraController`@`0x40` | `get_UnitSelectionBox`, `IsPointerOutsideCameraViewport`, `IsPointerOverUI`, `IsPointerOverUIObject` |
 
 ## Accessors d'écran (12)
 
@@ -77,6 +78,9 @@ Pont mince : `SignalRouter` → écran (émission de signal / navigation).
 | `ToggleOptionChangedCallback` | délégué `Invoke(bool)` |
 | `UncappedConverterRegistry` | registre des convertisseurs Bindy |
 | `UnityEventCallbackAttribute` | attribut de callback Unity |
+| `DailyLoginRewardTrackRuntime` | runtime de piste de récompenses de login (`FromProto`, `Observe`, `HasRewardItemByEntitlement`) |
+| `LoadingTooltip` | astuce de chargement (`Text`@`0x10`, `HotkeyReferences`@`0x18`, `ShowInProvingGround`@`0x20`, `GetLocalizedTooltipString`) |
+| `PlaySoundNode` | nœud de flow qui joue un son (`_audioKey`@`0xB0`, `_channelType`@`0xB4`, `_eventType`@`0xB8`, `_audioManager`@`0xC0`, `OnEnter`) |
 
 ## Preuves
 

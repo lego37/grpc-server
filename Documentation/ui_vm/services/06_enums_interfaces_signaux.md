@@ -26,6 +26,7 @@
 | `UncappedScreenMode` | `UncappedScreenMode.cs` | mode plein écran maison |
 | `UpsamplingMethod` | `UpsamplingMethod.cs` | méthode d'upscale |
 | `WaitReason` | `UILoadingScreen.cs` | raison d'attente |
+| `OptionsTab` | `OptionsTab.cs` | onglet de l'écran d'options |
 
 > `InputDisplayBehaviour`, `ProvingGroundsRewardSubtitleState`,
 > `RatingChangeStatus`, `WaitReason` et `CannotInviteReasonEnum` sont

@@ -47,6 +47,9 @@
 | `UnitAttackModifierModel` | `DamageModifier`@`0x10`, `DamageModifier2v2`@`0x18`, `IsRoot`@`0x20`, `TargetRequirementText`@`0x28`, `TooltipText`@`0x30`, `UnitTraits`@`0x38` |
 | `UnitCounterItemModel` | `UnitType`@`0x10`, `CanClick`@`0x14` |
 | `UnitDamageModifierModel` | `BaseDamage`@`0x10`, `ModifiedDamage`@`0x14` |
+| `QuestProgressModel` | `DailyQuests`@`0x10`, `WeeklyQuests`@`0x18`, `QuestFilter`@`0x20`, `MatchTotalXpReward`@`0x28`, `IsPlayerAFK`@`0x30`, `MatchXpBonus`@`0x38` |
+| `InGamePlayerProfileData` | `_matchPlayerProfileModels`@`0x10` (`MatchPlayerProfileModel[]`) |
+| `PagerModel<TModel,TVM>` | `_elements`, `_modelChanged` (générique) |
 
 `OptionSetting*Model` (Enum/Range/StringList/Toggle) sont les models des
 options ; la base commune `OptionSettingModel` est dans

@@ -93,7 +93,7 @@ deux copies.
 | `_cond_types.py` | fige la liste LOT-11 (135 types) | `serveur/analysis/` (LOT-11) |
 | `_cond_extract.py` / `_cond_table.py` | API + table Markdown | `serveur/analysis/` (LOT-11) |
 | `_cond_u8.py` / `_cond_services_check.py` | conversions + couverture services | `serveur/analysis/` (LOT-11) |
-| `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (192 types) + decoupage par type | `serveur/analysis/` (LOT-12) |
+| `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (202 types) + decoupage par type | `serveur/analysis/` (LOT-12) |
 | `_uivm_extract.py` / `_uivm_table.py` | API + table Markdown par type | `serveur/analysis/` (LOT-12) |
 | `_uivm_u8.py` / `_uivm_services_check.py` | conversions + couverture services | `serveur/analysis/` (LOT-12) |
 | `_world_types.py` | fige la liste LOT-13 (13 types) | `serveur/analysis/` (LOT-13) |

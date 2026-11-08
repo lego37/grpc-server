@@ -351,7 +351,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 | # | Exigence | Statut | Preuve |
 |---:|---|---|---|
-| T1 | Cartographie des 192 types | **COMPLETED** | [`../ui_vm/01_cartographie_stack.md`](../ui_vm/01_cartographie_stack.md) |
+| T1 | Cartographie des 202 types | **COMPLETED** | [`../ui_vm/01_cartographie_stack.md`](../ui_vm/01_cartographie_stack.md) |
 | T2 | Flux d'exécution (VM, models, réglages) | **COMPLETED** | [`../ui_vm/02_flux_execution.md`](../ui_vm/02_flux_execution.md) |
 | T3 | Dépendances | **COMPLETED** | [`../ui_vm/03_dependances.md`](../ui_vm/03_dependances.md) |
 | T4 | Points d'entrée et extensions | **COMPLETED** | [`../ui_vm/04_points_entree_et_extensions.md`](../ui_vm/04_points_entree_et_extensions.md) |
@@ -361,7 +361,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | T8 | Vérifications exécutables | **COMPLETED** | [`../ui_vm/08_verifications.md`](../ui_vm/08_verifications.md) |
 | T9 | VMs, models, réglages, binding, composants | **COMPLETED** | [`../ui_vm/09`](../ui_vm/09_viewmodels.md) ... [`12`](../ui_vm/12_composants_ui_et_accessors.md) |
 | T10 | 6 fiches de service + 5 fonctions | **COMPLETED** | [`../ui_vm/services/README.md`](../ui_vm/services/README.md), [`../ui_vm/fonctions/README.md`](../ui_vm/fonctions/README.md) |
-| T11 | Couverture des 192 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 192, 0 absent |
+| T11 | Couverture des 202 types | **COMPLETED** | `_audit_roadmap_types.py --types-file _uivm_types.txt` → 202, 0 absent |
 | T12 | Aucune affirmation inférée | **COMPLETED** | 0 « inféré » dans `ui_vm/` |
 
 ---

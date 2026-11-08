@@ -21,6 +21,7 @@ ColorKeyToColorConverter	class	RGame\Uncapped\UI\ColorKeyToColorConverter.cs
 ColorVM	class	RGame\Uncapped\UI\ColorVM.cs
 CurrencyPreviewModel	class	RGame\Uncapped\UI\CurrencyPreviewModel.cs
 DailyLoginRewardItemRuntime	class	RGame\Uncapped\UI\DailyLoginRewardItemRuntime.cs
+DailyLoginRewardTrackRuntime	class	RGame\Uncapped\UI\DailyLoginRewardTrackRuntime.cs
 DamageModifierSign	enum	RGame\Uncapped\UI\DamageModifierSign.cs
 DamageModifierTextDisplay	class	RGame\Uncapped\UI\DamageModifierTextDisplay.cs
 DeckTipModel	class	RGame\Uncapped\UI\DeckTipModel.cs
@@ -61,6 +62,7 @@ IPlayerProfile	interface	RGame\Uncapped\UI\IPlayerProfile.cs
 IResetOptionItem	interface	RGame\Uncapped\UI\IResetOptionItem.cs
 IRevertOptionItem	interface	RGame\Uncapped\UI\IRevertOptionItem.cs
 ISeasonStats	interface	RGame\Uncapped\UI\ISeasonStats.cs
+InGamePlayerProfileData	class	RGame\Uncapped\UI\InGamePlayerProfileData.cs
 InGamePlayerProfileVM	class	RGame\Uncapped\UI\InGamePlayerProfileVM.cs
 IngameMusicTrackModel	class	RGame\Uncapped\UI\IngameMusicTrackModel.cs
 InputDisplayBehaviour	enum	RGame\Uncapped\UI\UIIntelligenceBar.cs
@@ -71,6 +73,7 @@ KRComplianceInjectedMessage	class	RGame\Uncapped\UI\KRComplianceInjectedMessage.
 LeaguePromotionModel	class	RGame\Uncapped\UI\LeaguePromotionModel.cs
 LinearInterpolationUtil	class	RGame\Uncapped\UI\LinearInterpolationUtil.cs
 LoadingScreenModel	class	RGame\Uncapped\UI\LoadingScreenModel.cs
+LoadingTooltip	class	RGame\Uncapped\UI\LoadingTooltip.cs
 LoadingTooltipVM	class	RGame\Uncapped\UI\LoadingTooltipVM.cs
 LocalizedStringToSingleElementStringArrayConverter	class	RGame.UI.DoozyRuntime.Bindy\Uncapped\UI\LocalizedStringToSingleElementStringArrayConverter.cs
 LogInterpolationUtil	class	RGame\Uncapped\UI\LogInterpolationUtil.cs
@@ -97,10 +100,15 @@ OptionSettingRangeModel	class	RGame\Uncapped\UI\OptionSettingRangeModel.cs
 OptionSettingStringListModel	class	RGame\Uncapped\UI\OptionSettingStringListModel.cs
 OptionSettingToggleModel	class	RGame\Uncapped\UI\OptionSettingToggleModel.cs
 OptionSettingVM	class	RGame\Uncapped\UI\OptionSettingVM`1.cs
+OptionsTab	enum	RGame\Uncapped\UI\OptionsTab.cs
 PageButtonModel	class	RGame\Uncapped\UI\PageButtonModel.cs
+PageButtonVM	class	RGame\Uncapped\UI\PageButtonVM`1.cs
+PagerModel	class	RGame\Uncapped\UI\PagerModel`2.cs
 PingCastType	enum	RGame\Uncapped\UI\PingCastType.cs
 PingDisplayType	enum	RGame\Uncapped\UI\PingDisplayType.cs
+PlaySoundNode	class	RGame\Uncapped\UI\PlaySoundNode.cs
 PlayerProfileModel	class	RGame\Uncapped\UI\PlayerProfileModel.cs
+PlayerProfileVM	class	RGame\Uncapped\UI\PlayerProfileVM.cs
 PointerInputHandler	class	RGame\Uncapped\UI\PointerInputHandler.cs
 PostGameRewardItemModel	class	RGame\Uncapped\UI\PostGameRewardItemModel.cs
 PostGameRewardItemVM	class	RGame\Uncapped\UI\PostGameRewardItemVM.cs
@@ -115,6 +123,7 @@ ProvingGroundsRewardSubtitleState	enum	RGame\Uncapped\UI\ProvingGroundsMatchResu
 ProvingGroundsScreenAccessor	class	RGame\Uncapped\UI\ProvingGroundsScreenAccessor.cs
 ProvingGroundsScreenBackAccessor	class	RGame\Uncapped\UI\ProvingGroundsScreenBackAccessor.cs
 ProvingGroundsUnitChoiceModel	class	RGame\Uncapped\UI\ProvingGroundsUnitChoiceModel.cs
+QuestProgressModel	class	RGame\Uncapped\UI\QuestProgressModel.cs
 RatingChangeStatus	enum	RGame\Uncapped\UI\MatchResultVM.cs
 RecommendedDeckContainerAccessor	class	RGame\Uncapped\UI\RecommendedDeckContainerAccessor.cs
 RefreshPresetDisplaySignal	struct	RGame\Uncapped\UI\RefreshPresetDisplaySignal.cs
@@ -161,6 +170,7 @@ UIEventConfigAttribute	class	RGame\Uncapped\UI\UIEventConfigAttribute.cs
 UIFriendVMContainer	class	RGame\Uncapped\UI\UIFriendVMContainer.cs
 UIGameCompletedContent	class	RGame\Uncapped\UI\UIGameCompletedContent.cs
 UIGameFeatureUnlockModel	class	RGame\Uncapped\UI\UIGameFeatureUnlockModel.cs
+UIGameScreenInput	class	RGame\Uncapped\UI\UIGameScreenInput.cs
 UIInputFieldSelectBehaviour	class	RGame\Uncapped\UI\UIInputFieldSelectBehaviour.cs
 UIIntelligenceBarAccessor	class	RGame\Uncapped\UI\UIIntelligenceBarAccessor.cs
 UIMatchMakingSetting	class	RGame\Uncapped\UI\UIMatchMakingSetting.cs

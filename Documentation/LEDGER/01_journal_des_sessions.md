@@ -994,7 +994,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 ## 2026-11-08 — LOT-12 : ViewModels et écrans restants (session 29)
 - **Livrable** : `Documentation/ui_vm/` — `README` + 13 fiches transverses
   (`00`–`12`) + `services/` (**6 fiches**) + `fonctions/` (**5 fiches**) =
-  27 fichiers. Couverture : **192 types, 0 absent** (`Uncapped.UI` = **100 %**).
+  27 fichiers. Couverture : **202 types, 0 absent** (`Uncapped.UI` = **100 %**).
 - **Mécanismes prouvés** (désassemblage) :
   - `BindableIntSumOperator.PerformOperation` (`0x183C7AAA0`) = `a + b` ;
   - `BindableIntDifferenceOperator` (`0x183C7AA50`) = `a - b` ;
@@ -1006,7 +1006,7 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
     `RevertSetting` (`0x183D19B10`).
 - **Nouveaux outils** : `_uivm_types.py`, `_uivm_common.py`, `_uivm_extract.py`,
   `_uivm_table.py`, `_uivm_u8.py`, `_uivm_services_check.py`.
-- **Vérifications** : audit **192, 0 absent** ; `_uivm_services_check.py` →
+- **Vérifications** : audit **202, 0 absent** ; `_uivm_services_check.py` →
   0 manquant ; `_check_ui_links.py` → **broken 0** (4 197 liens) ;
   `_check_fences.py` → **odd_fences 0** (614 fichiers).
 - **Couverture globale** : 3 092 / 3 764 types (**82 %**).

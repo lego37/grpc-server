@@ -76,7 +76,7 @@ python autotest.py info
 
 | Commande | Effet |
 | --- | --- |
-| `shot out.png [echelle]` | capture l'écran (0,5 par défaut → 1920×1080) |
+| `shot out.png [echelle]` | capture l'écran (0,5 par défaut → 2020×1080) |
 | `info` | fenêtre, rectangle client, premier plan, DPI |
 | `click X Y` / `rclick X Y` | clic gauche / droit |
 | `dclick X Y` | double-clic (deux clics rapides) |
@@ -105,11 +105,11 @@ Détail : [`retail/08_echecs_et_pieges_FR.md`](../../Documentation/reseau_et_ste
 `shot` réduit l'image de moitié : **1 pixel de capture = 2 pixels écran**.
 `wclick` attend des fractions, ce qui évite la conversion. Procédure :
 
-1. `python autotest.py shot ecran.png` (1920×1080 pour un client 3840×2160) ;
+1. `python autotest.py shot ecran.png` (2020×1080 pour un client 3840×2160) ;
 2. lire la zone du bouton sur la capture, par exemple `x=60..180`, `y=930..990` ;
 3. `python autotest.py wcrop zoom.png 0.031 0.861 0.094 0.917 4` ;
 4. lire le centre dans l'image zoomée, le convertir en fractions
-   (`x/1920`, `y/1080`) et appeler `wclick` avec ces fractions.
+   (`x/2020`, `y/1080`) et appeler `wclick` avec ces fractions.
 
 **Correctif du 28/10.** `wcrop` convertit désormais les quatre fractions en
 `float` et refuse toute valeur hors de `0..1` (message
@@ -219,7 +219,7 @@ corréler les quatre au même horodatage.
 | `_cond_types.py` | fige la liste LOT-11 (135 types) |
 | `_cond_extract.py` / `_cond_table.py` | API + table Markdown |
 | `_cond_u8.py` / `_cond_services_check.py` | conversions + couverture services |
-| `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (192 types) + découpage par type |
+| `_uivm_types.py` / `_uivm_common.py` | fige la liste LOT-12 (202 types) + découpage par type |
 | `_uivm_extract.py` / `_uivm_table.py` | API + table Markdown par type |
 | `_uivm_u8.py` / `_uivm_services_check.py` | conversions + couverture services |
 | `_world_types.py` | fige la liste LOT-13 (13 types) |

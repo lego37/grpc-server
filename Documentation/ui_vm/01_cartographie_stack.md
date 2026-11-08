@@ -1,6 +1,6 @@
 # 01 — Cartographie de la stack
 
-**Rôle** : inventaire des **192 types** et de leurs dépendances.
+**Rôle** : inventaire des **202 types** et de leurs dépendances.
 
 ---
 
@@ -49,7 +49,7 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 
 ---
 
-## 4. Les 192 types
+## 4. Les 202 types
 
 | Type | Genre | Famille | Champs (offset) |
 |---|---|---|---|
@@ -76,6 +76,7 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 | `UIEventConfigAttribute` | class | Composants UI | — |
 | `UIFriendVMContainer` | class | Composants UI | — |
 | `UIGameCompletedContent` | class | Composants UI | isWinner:bool@0x20 ; waitTime:float@0x18 ; _endGamePopupDelayDuration:float@0x38 ; _endGamePopupDisplayTime:float@0x3C ; _gameCompleteWinUIView:AssetReference@0x40 ; _gameCompleteLossUIView:AssetReference@0x48 ; _endGameContinueButton:Button@0x50 ; _fadeOutPopupCoroutine:CoroutineHandle@0x58 ; _endGameCoroutine:CoroutineHandle@0x5C ; _uiViewObject:AsyncOperationHandle<GameObject>@0x60 ; _simulation:Simulation@0x80 ; _serviceManager:ServiceManager@0x88 ; _endGameResponseReceived:bool@0x90 ; _shutdownReason:SimulationShutdownReason@0x94 ; _signalRouter:SignalRouter@0x98 ; _matchData:MatchDataManager@0xA0 |
+| `UIGameScreenInput` | class | Composants UI | _screen:GameObject@0x20 ; _pointerEventData:PointerEventData@0x30 ; _raycastResultsTemp:List<RaycastResult>@0x38 ; _cameraController:CameraController@0x40 |
 | `UIInputFieldSelectBehaviour` | class | Composants UI | _playerInputHandler:PlayerInputHandler@0x38 |
 | `UIMatchMakingSetting` | class | Composants UI | — |
 | `UIMenuScreenInputBlocker` | class | Composants UI | _enableBlocking:bool@0x50 |
@@ -102,15 +103,19 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 | `BuildReleaseExtensions` | class | Divers | — |
 | `CheckOverlappingRectTransforms` | class | Divers | _rectTransform:RectTransform@0x10 ; _otherRectTransform:RectTransform@0x18 |
 | `DailyLoginRewardItemRuntime` | class | Divers | _id:uint@0x10 ; _state:RewardState@0x14 ; _reward:Reward@0x18 ; _lastActioned:DateTime@0x20 ; RuntimeUpdated:Action@0x28 |
+| `DailyLoginRewardTrackRuntime` | class | Divers | _key:DailyLoginRewardTrackKey@0x10 ; _rewardItems:List<DailyLoginRewardItemRuntime>@0x18 ; RewardTrackUpdated:Action@0x20 |
 | `DamageModifierTextDisplay` | class | Divers | _targetRequirementText:LocalizedString@0x10 ; _tooltipText:LocalizedString@0x18 |
 | `EndOfGameGamePlayedRewardRuntime` | class | Divers | _rewardState:RewardState@0x10 ; _reward:Reward@0x18 ; _gameHandle:GameHandle@0x20 ; _lastActioned:DateTime@0x28 |
 | `EndOfGameProgressionRewardRuntime` | class | Divers | _key:ProgressionKey@0x10 ; _id:uint@0x18 ; _rewardState:RewardState@0x1C ; _reward:Reward@0x20 ; _lastActioned:DateTime@0x28 |
 | `FriendExtension` | class | Divers | AliasedVersion:bool@0x10 ; AliasedFriendModel:FriendModel@0x18 ; IsAliased:bool@0x20 ; PartyStatus:PlayerPartyStatus@0x24 ; Region:Region@0x28 ; PlayerHandle:PlayerHandleWithName@0x30 ; FrontHandle:ServiceHandle@0x38 ; Environment:string@0x40 ; SteamDisplayRichPresence:string@0x48 ; GameConnectionInfo:GameConnectionInfo@0x50 ; BannerId:IntKey<CosmeticItem>@0x58 ; PortraitId:IntKey<CosmeticItem>@0x5C ; GameMode:GameMode@0x60 ; ExternalRating:int@0x64 ; League:MatchmakingLeague@0x68 |
 | `HDRPCameraContainer` | class | Divers | HDRPCameras:List<HDAdditionalCameraData>@0x0 |
 | `HDRPGameOptionsManagedCamera` | class | Divers | — |
+| `InGamePlayerProfileData` | class | Divers | _matchPlayerProfileModels:MatchPlayerProfileModel[]@0x10 |
 | `KRComplianceInjectedMessage` | class | Divers | Type:string@0x10 ; Code:int@0x18 |
 | `LinearInterpolationUtil` | class | Divers | — |
+| `LoadingTooltip` | class | Divers | Text:LocalizedString@0x10 ; HotkeyReferences:List<InputActionReference>@0x18 ; ShowInProvingGround:bool@0x20 |
 | `LogInterpolationUtil` | class | Divers | — |
+| `PlaySoundNode` | class | Divers | _audioKey:IntKey<PlaySoundNodeAudioType>@0xB0 ; _channelType:AudioChannelType@0xB4 ; _eventType:SoundEventType@0xB8 ; _audioManager:IAudioManager@0xC0 ; _fromPort:FlowPort@0xC8 ; _fromNode:FlowNode@0xD0 |
 | `PointerInputHandler` | class | Divers | — |
 | `SeasonStatsRankAscendingComparer` | class | Divers | Instance:SeasonStatsRankAscendingComparer@0x0 |
 | `SelectableBindReceiver` | class | Divers | _baseEventData:BaseEventData@0x38 ; _isSelected:bool@0x40 |
@@ -130,6 +135,7 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 | `InputDisplayBehaviour` | enum | Enums | _decksContainer:GameObject@0x38 ; _allianceDecks:AllianceDecks[]@0x40 ; _inputBehaviour:InputDisplayBehaviour@0x48 ; _simulation:Simulation@0x50 ; _gameServerIntegration:GameServerIntegration@0x58 ; _playerInputHandler:PlayerInputHandler@0x60 ; _signalRouter:SignalRouter@0x68 ; _unitCountersConfig:UnitCounterClientConfig@0x70 ; _abExperiments:ABetterChoiceExperiments@0x78 ; _matchDataManager:MatchDataManager@0x80 ; _showDecks:bool@0x88 ; _isSimDataDirty:bool@0x89 ; _update:CoroutineHandle@0x8C |
 | `MatchZeroXpReason` | enum | Enums | — |
 | `MusicFactionFilter` | enum | Enums | — |
+| `OptionsTab` | enum | Enums | — |
 | `PingCastType` | enum | Enums | — |
 | `PingDisplayType` | enum | Enums | — |
 | `ProvingGroundsRewardScreenState` | enum | Enums | — |
@@ -173,12 +179,14 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 | `OptionSettingStringListModel` | class | Models | OptionItemLocalizedString:LocalizedString@0x28 |
 | `OptionSettingToggleModel` | class | Models | — |
 | `PageButtonModel` | class | Models | — |
+| `PagerModel` | class | Models | _elements:List<ModelT>@0x0 ; _modelChanged:Action@0x0 |
 | `PlayerProfileModel` | class | Models | — |
 | `PostGameRewardItemModel` | class | Models | RewardIntKey:IntKey<Entitlement>@0x10 ; Collected:bool@0x14 ; Locked:bool@0x15 ; ToolTip:string@0x18 ; RewardText:string@0x20 |
 | `ProgressionPageButtonModel` | class | Models | — |
 | `ProgressionRewardItemPagerModel` | class | Models | — |
 | `ProvingGroundsMatchResultModel` | class | Models | CurrentRewardLevel:uint@0x10 ; CurrentLevelWins:ulong@0x18 ; WinsTillNextLevel:ulong@0x20 |
 | `ProvingGroundsUnitChoiceModel` | class | Models | Unit1:IntKey<UnitType>@0x10 ; Unit2:IntKey<UnitType>@0x14 |
+| `QuestProgressModel` | class | Models | DailyQuests:List<QuestRuntimeState>@0x10 ; WeeklyQuests:List<QuestRuntimeState>@0x18 ; QuestFilter:IQuestFilter@0x20 ; MatchTotalXpReward:ulong@0x28 ; IsPlayerAFK:bool@0x30 ; MatchXpBonus:ulong@0x38 |
 | `RewardDisplayListModel` | class | Models | Rewards:List<IntKey`1<Entitlement>>@0x10 |
 | `RewardGrantedDialogModel` | class | Models | Rewards:List<EndOfGameProgressionReward>@0x10 |
 | `SeasonBadgesModel` | class | Models | — |
@@ -239,6 +247,8 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 | `NavigationStackEventListenerVM` | class | ViewModels | _navigationStack:NavigationStack@0x50 ; _isStackEmpty:bool@0x58 |
 | `OptionPresetEnumDropdownVM` | class | ViewModels | — |
 | `OptionSettingVM` | class | ViewModels | _optionSettingElement:IntKey<OptionSettingElement>@0x0 ; _pool:IUIObjectPool@0x0 ; _signalRouter:SignalRouter@0x0 ; _optionSettingIntKey:IntKey<OptionSettingElement>@0x0 |
+| `PageButtonVM` | class | ViewModels | _isPageSelected:bool@0x0 ; _pageIndex:int@0x0 |
+| `PlayerProfileVM` | class | ViewModels | _deckVM:DeckVM@0x58 ; _1v1VM:SeasonStatsVM@0x60 ; _2v2VM:SeasonStatsVM@0x68 ; _2v2ArrangedVM:SeasonStatsVM@0x70 ; _highestCurrentStatsVM:SeasonStatsVM@0x78 ; _seasonBadgesVM:SeasonBadgesVM@0x80 ; _highestAllTimeStatsVM:SeasonStatsVM@0x88 ; _serviceManager:ServiceManager@0x90 ; _playerName:string@0x98 ; _isSubscribed:bool@0xA0 ; _totalWins:int@0xA4 ; _totalSeasonLevels:int@0xA8 ; _timesReachedHighestLeague:int@0xAC |
 | `PostGameRewardItemVM` | class | ViewModels | _rewardItem:RewardItemVM@0x58 ; _collected:bool@0x60 ; _locked:bool@0x61 ; _toolTip:string@0x68 |
 | `ProvingGroundsButtonVM` | class | ViewModels | _progressBar:ProgressBarVM@0x58 ; _serviceManager:ServiceManager@0x60 ; _menuFlowController:IMenuFlowController@0x68 ; _currentLevel:ulong@0x70 ; _maxLevel:ulong@0x78 ; _isComplete:bool@0x80 |
 | `ShopMainScreenPreviewElementVM` | class | ViewModels | ItemVM:EntitlementVM@0x50 ; OnClick:Action<ShopPreviewElementClickedSignal>@0x58 |
@@ -252,13 +262,13 @@ Services : MatchDataManager, AccountService, FrontServerIntegration,
 
 | Groupe | Types | Fiche |
 |---|---:|---|
-| ViewModels | 20 | [services/01_viewmodels.md](services/01_viewmodels.md) |
-| Models et mocks | 41 | [services/02_models.md](services/02_models.md) |
+| ViewModels | 22 | [services/01_viewmodels.md](services/01_viewmodels.md) |
+| Models et mocks | 43 | [services/02_models.md](services/02_models.md) |
 | Models de réglages | 26 | [services/03_reglages.md](services/03_reglages.md) |
 | Binding et convertisseurs | 10 | [services/04_binding_et_convertisseurs.md](services/04_binding_et_convertisseurs.md) |
-| Composants UI, Accessors et utilitaires | 64 | [services/05_composants_et_accessors.md](services/05_composants_et_accessors.md) |
-| Enums, interfaces, signaux | 31 | [services/06_enums_interfaces_signaux.md](services/06_enums_interfaces_signaux.md) |
-| **Total** | **192** | |
+| Composants UI, Accessors et utilitaires | 69 | [services/05_composants_et_accessors.md](services/05_composants_et_accessors.md) |
+| Enums, interfaces, signaux | 32 | [services/06_enums_interfaces_signaux.md](services/06_enums_interfaces_signaux.md) |
+| **Total** | **202** | |
 
 > Le détail exact de chaque type est dans la table §4 et dans chaque fiche.
 

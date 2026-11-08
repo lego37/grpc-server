@@ -41,7 +41,7 @@ Du plus bas (moteur) au plus haut (services/outils) :
 | Fog of War | 33 types : visibilité, overlay HDRP, blur, minimap, brouillard volumétrique | `fog_of_war/` | [`fog_of_war/README.md`](fog_of_war/README.md) |
 | IA managée | 57 types : profils, règles floues, organisers, flatbuffer, lien natif `AIProgram`, runtime | `ai_managed/` | [`ai_managed/README.md`](ai_managed/README.md) |
 | Conditions et labels | 135 types : 55 conditions, exigences d'événement, labels, filtres, caches, lien IA | `conditions/` | [`conditions/README.md`](conditions/README.md) |
-| ViewModels et écrans | 192 types : ViewModels de second plan, models, réglages, binding, composants, accessors | `ui_vm/` | [`ui_vm/README.md`](ui_vm/README.md) |
+| ViewModels et écrans | 202 types : ViewModels de second plan, models, réglages, binding, composants, accessors | `ui_vm/` | [`ui_vm/README.md`](ui_vm/README.md) |
 | Carte, caméra et entrées | 13 types : marqueurs, owner d'événements carte, shake, entrées/signaux, colliders | `world_input/` | [`world_input/README.md`](world_input/README.md) |
 | Outils | FrontEmu (front gRPC de test), REA/Ghidra, scripts Python, pilotes Frida | `serveur/` | [`IA_Navigation_Collisions/outils/README.md`](IA_Navigation_Collisions/outils/README.md), [`serveur/frontemu/README_FR.md`](../serveur/frontemu/README_FR.md) |
 
@@ -182,7 +182,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Fog of War / minimap | [`fog_of_war/README.md`](fog_of_war/README.md) | complet | 15 fiches transverses + 6 fiches de service (33 types) + 5 fonctions : visibilité, overlay, minimap, volumétrique |
 | IA managée | [`ai_managed/README.md`](ai_managed/README.md) | complet | 13 fiches transverses + 6 fiches de service (57 types) + 5 fonctions : profils, règles, flatbuffer, lien natif, runtime |
 | Conditions et labels | [`conditions/README.md`](conditions/README.md) | complet | 13 fiches transverses + 6 fiches de service (135 types) + 5 fonctions : contrat, 55 conditions, labels, exigences, lien IA |
-| ViewModels et écrans | [`ui_vm/README.md`](ui_vm/README.md) | complet | 13 fiches transverses + 6 fiches de service (192 types) + 5 fonctions : VMs, models/réglages, binding, composants, accessors |
+| ViewModels et écrans | [`ui_vm/README.md`](ui_vm/README.md) | complet | 13 fiches transverses + 6 fiches de service (202 types) + 5 fonctions : VMs, models/réglages, binding, composants, accessors |
 | Carte, caméra et entrées | [`world_input/README.md`](world_input/README.md) | complet | 8 fiches transverses + 3 fiches de service (13 types) + 2 fonctions : marqueurs, caméra, entrées |
 | **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 20 lots P0–P3 : protos, intégrations (LOT-01 systèmes, LOT-02 collections, LOT-03 signaux, LOT-04 capacités, LOT-05 objectifs, LOT-06 animation, LOT-07 audio, LOT-08 données, LOT-09 visibilité, LOT-10 IA, LOT-11 conditions, LOT-12 UI VM et LOT-13 carte/entrées terminés) |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |

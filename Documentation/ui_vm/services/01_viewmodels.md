@@ -26,6 +26,8 @@ Base commune (champs propres à partir de `+0x50`/`+0x58`).
 | `TimerBoolVM` | `_triedToStartBeforeInitialize`@`0x50`, `_timerHandle`@`0x54`, `SecondsToShow`@`0x58`, `_isActiveValue`@`0x5C` | `TriggerActivation`, `TriggerCompletion` |
 | `UISubscriptionVM` | — | — |
 | `UnitDamageModifierVM` | `_damageModifierDisplayConfig`@`0x58`, `_baseDamageValue`@`0x60`, `_modifiedDamageValue`@`0x64`, `_modifierSign`@`0x68` | `RefreshViewModel` |
+| `PlayerProfileVM` | `_deckVM`@`0x58`, `_1v1VM`@`0x60`, `_2v2VM`@`0x68`, `_2v2ArrangedVM`@`0x70`, `_highestCurrentStatsVM`@`0x78`, `_seasonBadgesVM`@`0x80`, `_highestAllTimeStatsVM`@`0x88`, `_serviceManager`@`0x90`, `_playerName`@`0x98`, `_isSubscribed`@`0xA0`, `_totalWins`@`0xA4`, `_totalSeasonLevels`@`0xA8`, `_timesReachedHighestLeague`@`0xAC` | `get_PlayerName`, `get_IsSubscribed`, `get_TimesReachedHighestLeague` |
+| `PageButtonVM<T>` | `_isPageSelected`, `_pageIndex` (générique) | `get/set_IsPageSelected`, `get/set_PageIndex`, `RefreshViewModel` |
 
 ---
 

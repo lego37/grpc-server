@@ -38,6 +38,11 @@ def corpus():
     return "\n".join(chunks)
 
 
+def in_doc(name, doc):
+    return re.search(r"(^|[^A-Za-z0-9_])" + re.escape(name) +
+                     r"([^A-Za-z0-9_]|$)", doc) is not None
+
+
 doc = corpus()
 rows = []
 for directory in os.listdir(DIFFABLE):
@@ -55,10 +60,9 @@ for directory in os.listdir(DIFFABLE):
                 continue
             rel = os.path.relpath(path, DIFFABLE)
             for tm in RX_TYPE.finditer(text):
-                if tm.group(2) in doc:
+                if in_doc(tm.group(2), doc):
                     continue
                 rows.append((tm.group(2), tm.group(1), rel))
-
 # dedup
 seen = set()
 out = []

@@ -170,7 +170,7 @@ peut les compléter par des renvois.
 
 | Lot | Sujet | Types | Charge | Débloque |
 |---|---|---:|---|---|
-| LOT-12 | ViewModels restants | 192 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
+| LOT-12 | ViewModels restants | 202 | XL | écrans secondaires, dialogues — **terminé** : [`../ui_vm/`](../ui_vm/README.md) |
 | LOT-13 | Map, caméra, entrées | 13 | M | caméra, minimap, contrôles — **terminé** : [`../world_input/`](../world_input/README.md) |
 | LOT-14 | Quêtes, alertes, social | ~25 | M | daily/weekly, pings, party |
 | LOT-15 | Protos secondaires | ~120 | M | champs manquants des services |
@@ -818,14 +818,14 @@ LOT-12 (UI).
 ### LOT-12 — ViewModels et écrans restants (P2)
 
 > **Statut : terminé (2026-11-08)** — livrables dans
-> [`../ui_vm/`](../ui_vm/README.md). Couverture : **192 types, 0 absent**
+> [`../ui_vm/`](../ui_vm/README.md). Couverture : **202 types, 0 absent**
 > (`Uncapped.UI` atteint **100 %**). Les types cités en exemple
 > (`BreakingNewsDialogVM`, `CBTReturningPlayerDialogVM`, `BundlePreviewVM`,
 > `BattlepassProgressVM`, `FogOfWarSettingModel`, `BindableBoolLogicOperator`,
 > `Uncapped.UI.DragAndDrop`) étaient **déjà** couverts par `ui_menus/` ; LOT-12
-> documente les 192 restants.
+> documente les 202 restants.
 
-**Volume réel** : 192 types (`Uncapped.UI`). **Charge : XL.**
+**Volume réel** : 202 types (`Uncapped.UI`). **Charge : XL.**
 
 **Faits structurants** :
 
@@ -1234,7 +1234,7 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 | Lot | Statut | Démarré | Terminé | Commit |
 |---|---|---|---|---|
-| LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `d7d0dd0` (192 types) |
+| LOT-12 view models | terminé | 2026-11-08 | 2026-11-08 | `d7d0dd0` (202 types) |
 | LOT-13 map/caméra/input | terminé | 2026-11-08 | 2026-11-08 | `d154f06` (13 types) |
 | LOT-14 quêtes/alertes | à faire | — | — | — |
 | LOT-15 protos | à faire | — | — | — |
