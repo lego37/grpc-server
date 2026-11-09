@@ -14,6 +14,7 @@ DOC = r"E:\Battle Aces (Beta)\work\Documentation"
 OUT = os.path.join(DOC, "stack", "05_audit_inference.md")
 PAT = re.compile(r"inf[ée]r[ée]", re.IGNORECASE)
 EXCLUDE = ("LEDGER", "_archive", "archive")
+SKIP_FILES = ("05_audit_inference.md",)
 METHOD = ("preuves vs inf", "niveau", "doit marquer", "marquer chaque",
           "regle", "r\u00e8gle", "method", "m\u00e9thode", "grille", "honn\u00eate",
           "transformer une inf", "interd", "contrat de documentation",
@@ -40,7 +41,7 @@ def main():
         if any(x in rel.split(os.sep) for x in EXCLUDE):
             continue
         for f in fn:
-            if not f.endswith(".md"):
+            if not f.endswith(".md") or f in SKIP_FILES:
                 continue
             p = os.path.join(dp, f)
             try:
@@ -83,7 +84,7 @@ def main():
         out.append("|---|---:|---|")
         for path, line, _c, text in sel:
             out.append("| `%s` | %d | %s |" % (path.replace("\\", "/"), line,
-                                              text.replace("|", "\\|")))
+                                              text.replace("|", "\\|").replace("[", "&#91;").replace("]", "&#93;")))
         out.append("")
 
     open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")

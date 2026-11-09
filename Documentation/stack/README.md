@@ -55,6 +55,7 @@ vérifiées pour le détail d'un composant.
 | [`01_boot_et_chargement.md`](01_boot_et_chargement.md) | ordre de démarrage, VAs | **complet** |
 | [`02_transport_et_services.md`](02_transport_et_services.md) | gRPC, canaux, configs | **complet** |
 | [`03_ce_qui_charge.md`](03_ce_qui_charge.md) | inventaire des DLL, scènes, tables, systèmes | **complet** |
+| [`05_audit_inference.md`](05_audit_inference.md) | audit des mentions « inféré » (tracker) | **vivant** |
 
 ## Reprise entre sessions
 
