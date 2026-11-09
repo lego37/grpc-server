@@ -54,6 +54,7 @@ Niveaux de preuve :
 | [12_recettes.md](12_recettes.md) | Recettes complètes | comment refaire tel comportement ? | Complet |
 | [13_pieges_et_limites.md](13_pieges_et_limites.md) | Erreurs, pièges, approches abandonnées, limites | qu'est-ce qui ne marche pas ? | Complet |
 | [14_verifications.md](14_verifications.md) | Checklist et commandes | comment vérifier une implémentation ? | Complet |
+| [15_contraintes.md](15_contraintes.md) | Unity/rendu, données, assets, limites | quelles contraintes respecter ? | Complet |
 | [fonctions/README.md](fonctions/README.md) | **Comportement méthode par méthode** (11 fiches) | à quoi sert chaque fonction, comment elle marche, comment la réécrire ? | Complet |
 
 ---

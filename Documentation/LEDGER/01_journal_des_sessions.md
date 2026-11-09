@@ -1565,6 +1565,24 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Outils** : `_audit_inference_doc.py` (classifieur ligne-courante),
   `_claims_context.py` (contexte des claims).
 
+## 2026-11-09 — LOT-28 : audit de complétude des domaines (session 51)
+
+- **Objectif** : vérifier les **34 dossiers de domaine** contre les 10 thèmes
+  du contrat (`LEDGER/00`), pas seulement les 23 lots.
+- **Outil** : `_audit_lot28.py` (matrice domaine × thème, `_lot28_audit.tsv`).
+- **Gaps réels trouvés et comblés** (10 fiches transverses) :
+  `assembly_csharp/09`, `fixed_point/11`, `quests_social/08`, `replay/07`,
+  `world_input/08`, `richfx/11`, `uncapped_reste/05`, `cosmetiques/14`,
+  `deck_unite/15`, `warpath/12` — sections 1.3/1.4/1.6/1.7 (cartographie,
+  flux, points d'entrée, contraintes).
+- **Structure** : `uncapped_reste/fonctions/README.md` explique pourquoi les
+  276 types passifs n'ont pas de fiche « méthode par type ».
+- **Résultat** : `_audit_lot28.py` → **34/34 domaines OK** ; 23 lots ont
+  `services/`, et `fonctions/` quand il y a un comportement métier.
+- **Preuves** : `stack/05_audit_inference.md` → **0 claim** ; liens 0 cassé ;
+  fences 0 impaire.
+- **Roadmap** : `09` §18 LOT-28 → **terminé** ; `07` §2ag ajouté.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

@@ -55,6 +55,7 @@ et les journaux.
 | [09_recettes.md](09_recettes.md) | recettes complètes (serveur + client) | Complet |
 | [10_pieges_et_limites.md](10_pieges_et_limites.md) | erreurs, pièges, limites | Complet |
 | [11_verifications.md](11_verifications.md) | commandes de vérification | Complet |
+| [12_points_entree_et_contraintes.md](12_points_entree_et_contraintes.md) | points d'entrée, contraintes | Complet |
 | [fonctions/README.md](fonctions/README.md) | comportement par méthode (5 fiches) | Complet |
 
 ---

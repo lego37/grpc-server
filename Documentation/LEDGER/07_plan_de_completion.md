@@ -609,6 +609,15 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AH7 | Service discovery | **COMPLETED** | [`../stack/services/03_discovery.md`](../stack/services/03_discovery.md) |
 | AH8 | Services 04–14 (account, data, external, game manager, matchmaking, party, reward, BI, données, simulation, présentation) | **COMPLETED** | [`../stack/services/README.md`](../stack/services/README.md) |
 
+## 2ag. Audit de complétude des domaines (LOT-28, 2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AI1 | Chaque domaine couvre les 10 thèmes du contrat (identité, rôle, cartographie, flux, dépendances, points d'entrée, contraintes, exemples, recettes, preuves) | **COMPLETED** | `serveur/analysis/_audit_lot28.py` : **34/34 domaines OK** |
+| AI2 | Les 23 lots ont `services/` (et `fonctions/` quand il y a un comportement métier) | **COMPLETED** | audit `services`/`fonctions` ; `uncapped_reste/fonctions/README.md` explique l'absence de méthode métier |
+| AI3 | Fiches transverses manquantes ajoutées (cartographie / points d'entrée / contraintes) | **COMPLETED** | 10 fiches : `assembly_csharp/09`, `fixed_point/11`, `quests_social/08`, `replay/07`, `world_input/08`, `richfx/11`, `uncapped_reste/05`, `cosmetiques/14`, `deck_unite/15`, `warpath/12` |
+| AI4 | Aucune affirmation inférée dans les domaines | **COMPLETED** | `stack/05_audit_inference.md` : **0 claim** ; `_check_ui_links.py` 0 cassé |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

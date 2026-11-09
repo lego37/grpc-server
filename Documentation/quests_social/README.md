@@ -68,6 +68,7 @@ Toute affirmation de comportement vient du désassemblage de
 | [05_recettes.md](05_recettes.md) | recettes reproductibles | **complet** |
 | [06_pieges_et_limites.md](06_pieges_et_limites.md) | pièges et limites | **complet** |
 | [07_verifications.md](07_verifications.md) | commandes et résultats | **complet** |
+| [08_cartographie_entrees_contraintes.md](08_cartographie_entrees_contraintes.md) | cartographie, points d'entrée, contraintes | **complet** |
 | [services/README.md](services/README.md) | index des 3 fiches de service | **complet** |
 | [fonctions/README.md](fonctions/README.md) | index des 2 fiches de fonctions | **complet** |
 

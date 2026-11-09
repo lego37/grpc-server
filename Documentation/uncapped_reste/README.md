@@ -35,6 +35,7 @@ désassemblés, listés dans [`01_cartographie.md`](01_cartographie.md) §3.
 | [02](02_recettes.md) | recettes reproductibles | complet |
 | [03](03_pieges_et_limites.md) | pièges et limites | complet |
 | [04](04_verifications.md) | vérifications | complet |
+| [05](05_flux_entrees_contraintes.md) | flux, points d'entrée, contraintes | complet |
 | [`services/01`](services/01_rgame_util.md) | `RGame.Util` — 25 types | complet |
 | [`services/02`](services/02_const_variableregister.md) | `RGame.Const` + `RGame.VariableRegister` — 11 types | complet |
 | [`services/03`](services/03_collections_interfaces.md) | `RGame.Collections` + `RGame.Interfaces` — 10 types | complet |

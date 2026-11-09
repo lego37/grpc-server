@@ -62,6 +62,7 @@ deux copies.
 | `_audit_inferred.py` | recense les marqueurs d'inférence/travail non prouvé de `Documentation/` → `_audit_inferred.tsv` | `serveur/analysis/` |
 | `_audit_inference_doc.py` | génère/classe le tracker `stack/05_audit_inference.md` (`claim`/`limite`/`methode`, jugement sur la **ligne courante**) | `serveur/analysis/` |
 | `_claims_context.py` | affiche le contexte (±N lignes) de chaque `claim` du tracker | `serveur/analysis/` |
+| `_audit_lot28.py` | matrice **domaine × thème du contrat** (LOT-28) → `_lot28_audit.tsv` | `serveur/analysis/` |
 | `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` | `serveur/analysis/` (LOT-03) |

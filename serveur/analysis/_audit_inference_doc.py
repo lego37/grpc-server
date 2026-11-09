@@ -48,6 +48,7 @@ METHOD = (
     "chemins inf", "encore inf", "plus des inf", "plus une inf\u00e9rence",
     "une inf\u00e9rence qui devient", "aucun fait marqu", "marquer chaque",
     "points marqu", "marqu\u00e9s \u00ab inf", "prouv\u00e9s ou inf",
+    "aucune mention inf", "pas d'inf", "pas d\u2019inf",
 )
 LIMIT = (
     "limite", "sans symbole", "stub", "bytecode", "non lisible", "natif",

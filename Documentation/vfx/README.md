@@ -1,5 +1,8 @@
 # VFX — documentation opérationnelle
 
+**Identité** : build retail `37822`, Unity `2022.3.40f1`, IL2CPP, HDRP `17.6` ;
+sources, outils et niveaux de preuve dans [`00_sources_et_preuves.md`](00_sources_et_preuves.md).
+
 **But** : documenter **toute la pile VFX** de Battle Aces (retail `37822`) :
 système d'événements (`UnitStateEvent`, `EventCollection`, `EventRunner`),
 `VisualEffectManager` / `VisualEffectPool`, `InstancedVFXSystem` + binders

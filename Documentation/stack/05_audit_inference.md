@@ -8,7 +8,7 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 |---|---:|---|
 | `claim` | 0 | affirmation non prouvée — **à traiter** |
 | `limite` | 3 | sémantique native/backend non livré : **limite prouvée par épuisement** (`LEDGER/04` §2, §3.12–13) |
-| `methode` | 129 | la phrase décrit la **méthode** (niveaux de preuve) |
+| `methode` | 133 | la phrase décrit la **méthode** (niveaux de preuve) |
 
 ## 1. Affirmations à traiter
 
@@ -40,7 +40,8 @@ _aucune_
 | `animation/README.md` | 160 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `animation/README.md` | 161 | dossier n'est « inférée »**. |
 | `assembly_csharp/00_sources_et_preuves.md` | 41 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
-| `assembly_csharp/README.md` | 112 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
+| `assembly_csharp/09_cartographie_entrees_contraintes.md` | 8 | managé) — aucune mention inférée. |
+| `assembly_csharp/README.md` | 113 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `audio/00_sources_et_preuves.md` | 61 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `audio/00_sources_et_preuves.md` | 62 | affirmation « inférée ». |
 | `audio/README.md` | 146 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
@@ -57,15 +58,15 @@ _aucune_
 | `deck_unite/04_persistance_et_comptes.md` | 121 | Décodé par IL (`asm_tool dump`), sans inférence : |
 | `deck_unite/13_pieges_et_limites.md` | 112 | \| 1 \| ~~le repli exact du deck quand `SelectedDeck` est vide est inféré~~ **résolu** (`GetSelectedDeck` décodé par IL : `PremadeDecks&#91;0&#93;` → `Decks&#91;0&#93;` → deck vide nommé `"SelectedDeck"`, puis `Save`)  |
 | `deck_unite/README.md` | 33 | \| **Inféré** \| déduit d'un ensemble cohérent, sans preuve directe \| |
-| `deck_unite/README.md` | 127 | **Ouvert / inféré** : **aucun point de documentation**. Les anciennes limites |
-| `deck_unite/README.md` | 137 | - **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`, `0x183CD0190`) : décodé par IL, sans inférence (`PremadeDecks&#91;0&#93;` → `Decks&#91;0&#93;` → deck vide nommé `"SelectedDeck"`, puis sauvegarde) ; |
+| `deck_unite/README.md` | 128 | **Ouvert / inféré** : **aucun point de documentation**. Les anciennes limites |
+| `deck_unite/README.md` | 138 | - **repli du deck vide** (`ClientDeckSelector.GetSelectedDeck`, `0x183CD0190`) : décodé par IL, sans inférence (`PremadeDecks&#91;0&#93;` → `Decks&#91;0&#93;` → deck vide nommé `"SelectedDeck"`, puis sauvegarde) ; |
 | `deck_unite/fonctions/03_serialisation_et_hex.md` | 5 | Le format hex est désormais **entièrement décodé** (plus d'inférence). |
 | `entity_config/00_sources_et_preuves.md` | 66 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `entity_config/00_sources_et_preuves.md` | 67 | affirmation « inférée ». |
 | `entity_config/README.md` | 174 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `entity_config/README.md` | 175 | dossier n'est « inférée »**. |
 | `fixed_point/00_sources_et_preuves.md` | 42 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
-| `fixed_point/README.md` | 107 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
+| `fixed_point/README.md` | 108 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `fog_of_war/00_sources_et_preuves.md` | 60 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `fog_of_war/00_sources_et_preuves.md` | 61 | affirmation « inférée ». |
 | `fog_of_war/README.md` | 175 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
@@ -99,10 +100,10 @@ _aucune_
 | `objectives/README.md` | 156 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `objectives/README.md` | 157 | dossier n'est « inférée »** : l'enchaînement des états et le rôle des unités |
 | `quests_social/00_sources_et_preuves.md` | 49 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
-| `quests_social/README.md` | 119 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
-| `quests_social/README.md` | 120 | Aucune affirmation « inférée ». |
+| `quests_social/README.md` | 120 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
+| `quests_social/README.md` | 121 | Aucune affirmation « inférée ». |
 | `replay/00_sources_et_preuves.md` | 43 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
-| `replay/README.md` | 110 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
+| `replay/README.md` | 111 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `reseau_et_steam/10_etat_limites_et_questions.md` | 4 | ce qui reste inféré, lister les contradictions résolues et les mesures à |
 | `reseau_et_steam/README.md` | 119 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| valeur exacte de l'en-tête `unified-build-version` non capturée \| |
 | `reseau_et_steam/rgame_generated/README.md` | 109 | \| **inféré** \| déduit du nom, de la topologie ou du sens du flux, sans observation directe \| |
@@ -122,7 +123,8 @@ _aucune_
 | `richfx/00_sources_et_preuves.md` | 48 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `richfx/01_cartographie.md` | 99 | \| `ScreenGlitch` \| class \| Glitch, cadrage et overlay \| intensity:ClampedFloatParameter@0x48 ; speed:FloatParameter@0x50 ; xDisplacement:ClampedFloatParameter@0x58 ; randomInferencePower:FloatParamete |
 | `richfx/05_glitch_et_cadrage.md` | 12 | \| `ScreenGlitch` \| `intensity`@`0x48`, `speed`@`0x50`, `xDisplacement`@`0x58`, `randomInferencePower`@`0x60`, `linePower`@`0x68`, `colorLerp`@`0x70` \| |
-| `richfx/README.md` | 122 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
+| `richfx/11_entrees_et_contraintes.md` | 8 | aucune mention inférée. |
+| `richfx/README.md` | 123 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `richfx/services/04_glitch_et_cadrage.md` | 9 | \| `ScreenGlitch` \| effet \| `intensity`@`0x48`, `speed`@`0x50`, `xDisplacement`@`0x58`, `randomInferencePower`@`0x60`, `linePower`@`0x68`, `colorLerp`@`0x70`, `m_Material`@`0x78` \| |
 | `signals/00_sources_et_preuves.md` | 74 | \| **inféré** \| déduction concordante, sans observation directe \| |
 | `signals/00_sources_et_preuves.md` | 77 | **État** : aucune affirmation de ce dossier n'est « inférée ». Le seul point qui |
@@ -150,9 +152,11 @@ _aucune_
 | `ui_vm/00_sources_et_preuves.md` | 53 | affirmation « inférée ». |
 | `ui_vm/README.md` | 151 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `ui_vm/README.md` | 152 | dossier n'est « inférée »**. |
+| `uncapped_reste/05_flux_entrees_contraintes.md` | 8 | pour les comportements listés en `01` §3. Aucune mention inférée. |
+| `uncapped_reste/05_flux_entrees_contraintes.md` | 77 | 6. **Pas d'inférence** : ne jamais conclure un comportement depuis un nom ; le |
 | `utils/08_verifications.md` | 56 | Le mot « inféré » n'apparaît que dans &#91;`00`&#93;(00_sources_et_preuves.md) §5 et |
 | `utils/08_verifications.md` | 57 | ci-dessous, pour affirmer qu'aucune affirmation inférée ne subsiste. |
 | `world_input/00_sources_et_preuves.md` | 40 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
-| `world_input/README.md` | 113 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
-| `world_input/README.md` | 114 | Aucune affirmation « inférée ». |
+| `world_input/README.md` | 114 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
+| `world_input/README.md` | 115 | Aucune affirmation « inférée ». |
 

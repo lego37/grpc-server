@@ -1439,7 +1439,7 @@ Ce sont des fonctionnalités d'émulation/reconstruction à compléter.
 | LOT-25 | Achat et consommation **réels** dans le pont Steam (mutation de `g_inventory_items`, 4701+4702) | à faire | achat/craft testables (`steam_stack/services/07`) |
 | LOT-26 | Rareté retail et `EntitlementDefinition` (mécanisme inconnu, `_rarity`=0) | à faire | bordure de rareté fidèle (`steam_stack/services/11`) |
 | LOT-27 | Multijoueur réel (2 comptes Steam) : party, matchmaking, custom game, join | à faire | validation finale du backend |
-| LOT-28 | Audit de complétude des 23 lots de domaine (remplacer les ébauches par des fiches conformes au contrat) | à faire | garantie « aucune fiche partielle » |
+| LOT-28 | Audit de complétude des 23 lots de domaine (remplacer les ébauches par des fiches conformes au contrat) | **terminé (2026-11-09)** | `_audit_lot28.py` : **34/34 domaines OK** sur les 10 thèmes du contrat ; 10 fiches transverses ajoutées (cartographie/points d'entrée/contraintes) |
 
 ## 16. Annexes
 ## 16. Annexes
