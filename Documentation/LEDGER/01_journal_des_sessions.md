@@ -1383,7 +1383,20 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   - proxy précédent réinstallé (hash `BC255288…`), login de nouveau OK ;
   - correctif documenté : surcharger `SteamAPI_SteamInventory_vXXX` et copier
     la vtable (indices SDK) — voir `steam/16` §8.
-- **Reste (PARTIAL)** : écrire les overrides C dans `relay/shim/src/proxy.c`
+- **Deuxième tentative (2026-11-09) — RÉUSSIE** :
+  - instrumentation Frida (`ba_inventory.js`, `ba_inventory2.js`,
+    `ba_inventory3.js`, `ba_owned.js`) ;
+  - cause prouvée : le client utilise le **dispatch manuel** des callbacks
+    (`SteamAPI_ManualDispatch_*`), et `GetResultItems(NULL)` doit renvoyer
+    `true` (sinon `ItemCount = 0`) ;
+  - correctif : 17 exports plats + 2 overrides `SteamAPI_ManualDispatch_*`
+    (`SteamInventoryFullUpdate_t`) + `GetResultItems(NULL) -> true` ;
+  - **mesure** : `ItemCount = 74`, `OnSteamInventoryUpdated` déclenché,
+    `firstUpdate` 0→1, `Login successful!`, `IsOwned` **22/91** vrai ;
+  - livrables : `_shim_inventory_patch.py`, `_steam_inventory_gen.py`,
+    `ba_inventory3.js`, `ba_owned.js` ; recette dans `steam/16` §8.3.
+- **Reste (limites)** : unités/monnaies non extraites ; valeurs `type`/`tags`
+  approximatives.
   et les valeurs exactes de `type`/`tags` ; contournement de test déjà
   disponible (`frida_hooks.js` `BA_UNLOCK=1`). Registre : `04` §5b.
 

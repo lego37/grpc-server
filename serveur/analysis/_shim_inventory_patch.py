@@ -64,6 +64,11 @@ static LONG g_inventory_handles[INVENTORY_MAX_HANDLE];
 static int g_inventory_handle_next;
 static LONG g_inventory_serial = 1;
 static int g_inventory_loaded;
+static int g_inventory_status_logs;
+static int g_inventory_prop_logs;
+static LONG g_pending_full_update;   /* handle a annoncer par callback */
+static int g_full_update_last;       /* notre callback est le dernier servi */
+static int32_t g_full_update_payload;
 
 static int inv_parse_i32(const char** cursor, int32_t* out)
 {
@@ -340,7 +345,10 @@ bool SteamAPI_ISteamInventory_GetAllItems(void* self, int32_t* result_handle)
     if (result_handle == NULL)
         return false;
     *result_handle = inventory_new_handle();
-    log_message(LOG_DEBUG, "inventory GetAllItems -> handle %d (%d item(s))",
+    InterlockedExchange(&g_pending_full_update, *result_handle);
+    log_message(LOG_INFO,
+                "inventory GetAllItems -> handle %d (%d item(s)) ; "
+                "full-update callback arme",
                 *result_handle, g_inventory_item_count);
     return true;
 }
@@ -364,6 +372,11 @@ int SteamAPI_ISteamInventory_GetResultStatus(void* self, int32_t handle)
     AcquireSRWLockShared(&g_inventory_lock);
     valid = inventory_handle_valid(handle);
     ReleaseSRWLockShared(&g_inventory_lock);
+    if (g_inventory_status_logs < 12) {
+        g_inventory_status_logs++;
+        log_message(LOG_INFO, "inventory GetResultStatus(%d) -> %d", handle,
+                    valid ? INV_ERESULT_OK : INV_ERESULT_FAIL);
+    }
     return valid ? INV_ERESULT_OK : INV_ERESULT_FAIL;
 }
 
@@ -401,6 +414,8 @@ bool SteamAPI_ISteamInventory_GetResultItems(void* self, int32_t handle,
     inventory_ensure();
     if (out_count == NULL)
         return false;
+    log_message(LOG_DEBUG, "inventory GetResultItems(%d) size=%u out=%p",
+                handle, out_count != NULL ? *out_count : 0, out_items);
 
     AcquireSRWLockShared(&g_inventory_lock);
     if (!inventory_handle_valid(handle)) {
@@ -444,7 +459,8 @@ bool SteamAPI_ISteamInventory_SerializeResult(void* self, int32_t handle,
     return false;
 }
 
-/* pchPropertyName == NULL : liste "cle\0valeur\0" terminee par \0. */
+/* pchPropertyName == NULL : liste des NOMS, chaque nom termine par \0,
+ * le tout termine par un \0 supplementaire (format SDK Steamworks). */
 bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
                                                         int32_t definition,
                                                         const char* name,
@@ -459,6 +475,11 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
     inventory_ensure();
     if (size == NULL)
         return false;
+    if (g_inventory_prop_logs < 30) {
+        g_inventory_prop_logs++;
+        log_message(LOG_INFO, "inventory GetItemDefinitionProperty(def=%d, name=%s)",
+                    definition, name != NULL ? name : "(all)");
+    }
 
     AcquireSRWLockShared(&g_inventory_lock);
     def = inv_find_def(definition);
@@ -471,8 +492,7 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
     if (name == NULL) {
         needed = 1;
         for (slot = 0; slot < def->prop_count; slot++)
-            needed += (uint32_t)strlen(def->props[slot].key) + 1 +
-                      (uint32_t)strlen(def->props[slot].value) + 1;
+            needed += (uint32_t)strlen(def->props[slot].key) + 1;
     } else {
         const char* value = inv_find_prop(def, name);
         needed = (uint32_t)(value != NULL ? strlen(value) : 0) + 1;
@@ -488,12 +508,8 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
         uint32_t written = 0;
         for (slot = 0; slot < def->prop_count; slot++) {
             size_t klen = strlen(def->props[slot].key);
-            size_t vlen = strlen(def->props[slot].value);
             memcpy(buffer + written, def->props[slot].key, klen);
             written += (uint32_t)klen;
-            buffer[written++] = '\0';
-            memcpy(buffer + written, def->props[slot].value, vlen);
-            written += (uint32_t)vlen;
             buffer[written++] = '\0';
         }
         buffer[written] = '\0';
@@ -620,6 +636,68 @@ bool SteamAPI_ISteamInventory_TriggerItemDrop(void* self, int32_t* handle,
 
 """
 
+CALLBACK_IMPL = """
+/*
+ * Callbacks : le client utilise le dispatch MANUEL
+ * (SteamAPI_ManualDispatch_* ; aucun SteamAPI_RunCallbacks importe). Sans
+ * callback SteamInventoryFullUpdate_t, l'evenement Facepunch
+ * SteamInventory.OnInventoryUpdated ne part jamais et
+ * Uncapped.SteamInventory.OnSteamInventoryUpdated n'est pas appele : le login
+ * reste bloque sur HasReceivedFirstInventoryUpdate.
+ *
+ * k_iCallback de SteamInventoryFullUpdate_t = 4702 ; charge utile =
+ * SteamInventoryResult_t (int32).
+ */
+
+typedef bool (*fn_manual_next_t)(int32_t pipe, void* msg);
+typedef void (*fn_manual_free_t)(int32_t pipe);
+
+bool SteamAPI_ManualDispatch_GetNextCallback(int32_t pipe, void* message)
+{
+    LONG pending;
+
+    if (message == NULL)
+        return false;
+    pending = InterlockedExchange(&g_pending_full_update, 0);
+    if (pending != 0) {
+        unsigned char* bytes = (unsigned char*)message;
+        memset(bytes, 0, 24);
+        *(int32_t*)(bytes + 0) = pipe;              /* m_hSteamUser */
+        *(int32_t*)(bytes + 4) = 4702;              /* m_iCallback   */
+        g_full_update_payload = (int32_t)pending;
+        *(void**)(bytes + 8) = &g_full_update_payload;
+        *(int32_t*)(bytes + 16) = 4;                /* m_cubCallback */
+        g_full_update_last = 1;
+        log_message(LOG_INFO,
+                    "inventory SteamInventoryFullUpdate_t callback (handle %d)",
+                    (int)pending);
+        return true;
+    }
+    {
+        fn_manual_next_t original =
+            ORIGINAL(fn_manual_next_t, SteamAPI_ManualDispatch_GetNextCallback);
+        if (original == NULL)
+            return false;
+        return original(pipe, message);
+    }
+}
+
+void SteamAPI_ManualDispatch_FreeLastCallback(int32_t pipe)
+{
+    if (g_full_update_last) {
+        g_full_update_last = 0;
+        return;
+    }
+    {
+        fn_manual_free_t original =
+            ORIGINAL(fn_manual_free_t, SteamAPI_ManualDispatch_FreeLastCallback);
+        if (original != NULL)
+            original(pipe);
+    }
+}
+
+"""
+
 NEW_OVERRIDE_NAMES = [
     "SteamAPI_ISteamInventory_GetAllItems",
     "SteamAPI_ISteamInventory_GetItemsByID",
@@ -638,6 +716,8 @@ NEW_OVERRIDE_NAMES = [
     "SteamAPI_ISteamInventory_AddPromoItem",
     "SteamAPI_ISteamInventory_GrantPromoItems",
     "SteamAPI_ISteamInventory_TriggerItemDrop",
+    "SteamAPI_ManualDispatch_GetNextCallback",
+    "SteamAPI_ManualDispatch_FreeLastCallback",
 ]
 
 
@@ -683,7 +763,7 @@ def patch():
     if "ISteamInventory overrides" not in t:
         anchor = ("/* ------------------------------------------------------------------------- */\n"
                   "/* DLL lifecycle                                                             */")
-        t = t.replace(anchor, OVERRIDES_IMPL + anchor, 1)
+        t = t.replace(anchor, OVERRIDES_IMPL + CALLBACK_IMPL + anchor, 1)
 
     # 5) chargement initial
     if "inventory_load();" not in t.split("DLLPROCESSATTACH")[-1][:4000]:
