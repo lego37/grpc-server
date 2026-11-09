@@ -54,3 +54,17 @@
   (journal/Frida), sinon il est retiré.
 - Une valeur « reconstruction » est écrite comme telle.
 - Un chiffre (compte, taille) doit être **reproductible** par une commande citée.
+
+## 6. Classes d'adresses
+
+| Forme | Signification |
+|---|---|
+| `0x183E...`, `0x180A...` (dans `names_index.tsv`) | **entrée de méthode** managée |
+| `0x1800...` / `0x1801...` | code **natif** (`Simulation.dll`, `GameAssembly.dll`) |
+| adresse d'un `call`/`lea` interne | **site** d'appel, pas une entrée |
+| `0x186...`, `0x185...` | `TypeInfo` / chaîne `.rdata` |
+| getter non indexé | fonction présente mais absente de `names_index` |
+
+`serveur/analysis/_check_doc_vas.py --root Documentation` liste les VAs
+managées absentes de `names_index.tsv` ; les adresses natives et les sites y
+apparaissent aussi, c'est attendu.
