@@ -489,6 +489,10 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
         *size = 0;
         return false;
     }
+    if (name != NULL && _stricmp(name, "tags") == 0)
+        log_message(LOG_INFO, "inventory tags(def=%d) = [%s]", definition,
+                    inv_find_prop(def, "tags") != NULL
+                        ? inv_find_prop(def, "tags") : "(null)");
 
     if (name == NULL) {
         needed = 1;

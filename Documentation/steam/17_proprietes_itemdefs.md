@@ -18,8 +18,8 @@ dérouleurs `UnpackBundle` (`0x183E79B40`) / `UnpackGenerator` (`0x183E7A2B0`).
 |---|---|---|---|
 | `name` | `InventoryDef.Name` (Facepunch) | — | nom affiché (`EntitlementConfig.Name`) |
 | `type` | `EntitlementConfig(InventoryDef)` | `0x183E75232` | `EntitlementType` (Item/Bundle/Generator) |
-| `tags` | `EntitlementConfig(InventoryDef)` | `0x183E74E59` | **rareté** (voir §3) |
-| `rarity` | `EntitlementConfig(InventoryDef)` | `0x183E74E71` | **lu puis ignoré** (log `" ignored."`) |
+| `tags` | `EntitlementConfig(InventoryDef)` | `0x183E74E59` | lu par le ctor ; **n'affecte pas** `_rarity` (voir §3) |
+| `rarity` | `EntitlementConfig(InventoryDef)` | `0x183E74E71` | **jamais demandé** par le client (mesure) |
 | `price_category` | `EntitlementConfig(InventoryDef)` | `0x183E754C2` | `SteamPrice` (1er token) |
 | `bundle` | `RuntimeBundle(InventoryDef)` | `0x183E78E9D` | contenu d'un bundle |
 | `generator_content` | `RuntimeGeneratorStats(InventoryDef)` | `0x183E7A392` | contenu d'un générateur |
@@ -39,33 +39,26 @@ dérouleurs `UnpackBundle` (`0x183E79B40`) / `UnpackGenerator` (`0x183E7A2B0`).
 > La chaîne peut aussi être un **numérique** (`Enum.Parse` accepte `"1"`),
 > mais utiliser le nom est plus lisible.
 
-## 3. `tags` — porte la rareté (PAS `rarity`)
+## 3. `tags` et `rarity` - ce que le client fait vraiment
 
-`EntitlementConfig(InventoryDef)` lit d'abord `tags`, puis **énumère
-`RarityType`** et, pour chaque valeur, fait
-`tags.IndexOfOrdinal(<nom de l'enum>, 0, len, ignoreCase: true)`
-(call `0x183E74F1E` / `0x183E75143`) ; la première trouvée devient `_rarity`
-(`+0x38`). La propriété `rarity` est lue **avant** et n'est utilisée que pour
-un message `"<valeur> ignored."`.
+Mesures runtime (Frida, `ba_getprop.js` + `ba_entcfg_fields.js`) :
 
-`RarityType` (== `Uncapped/RarityType.cs`) :
+- le client demande **`tags`** pour chaque def (journal proxy :
+  `GetItemDefinitionProperty(def=N, name=tags)`), puis `type`,
+  `price_category`, `exchange` ;
+- il **ne demande jamais** `rarity` (la propriete existe mais n'est pas lue) ;
+- le ctor lit bien `tags`, mais `EntitlementConfig._rarity` (`+0x38`, lu par
+  `get_Rarity` = `mov eax,[rcx+0x38]`, VA `0x18094B440`) reste **`0` (None)**
+  pour **les 126 configs**, meme avec `tags=Common` seul ou
+  `tags=Common;army_color`. Verifie sur `defId` 47, 39, 112, 120.
 
-| Valeur | Nom à écrire dans `tags` |
-|---:|---|
-| 0 | `None` |
-| 1 | `Common` |
-| 2 | `Rare` |
-| 3 | `Epic` |
-| 4 | `Legendary` |
+Consequence : `EntitlementConfig.Rarity` = `None` dans ce build, donc pas de
+bordure de rarete. `CosmeticDefinition.IsRarityInferredFromEntitlement`
+(`0x183E0EB50`) = `EntitlementKey.IsValid()` : des qu'un entitlement existe,
+`ExplicitRarity` (`+0x28`, = 1 partout dans l'export) est **court-circuite**.
 
-`tags` est une chaîne **libre** : le test est un `IndexOf` de sous-chaîne, donc
-`tags=Common;army_color` ou `tags=Epic;banner` fonctionnent. Les autres tokens
-sont informatifs (ils ne sont pas relus par ce ctor).
-
-> Côté cosmétique, `CosmeticDefinition.IsRarityInferredFromEntitlement`
-> (`0x183E0EB50`) = `EntitlementKey.IsValid()` : dès qu'un entitlement existe,
-> **la rareté vient de l'itemdef** (`tags`) et non de `ExplicitRarity`
-> (`+0x28`). Les 107 cosmétiques de l'export ont tous `ExplicitRarity = 1`.
+`RarityType` reste utile pour ecrire d'autres defs, mais **ce build ne
+l'applique pas**.
 
 ## 4. `price_category` — `SteamPrice`
 
@@ -112,6 +105,29 @@ pour chaque part de s.split(';') :
 Format exact : `generator_content=<defid>x<qty>;<defid>x<qty>;…`
 (même grammaire que `bundle`, avec récursion bundles/générateurs).
 
+## 6bis. `exchange` — recettes / coûts SC-HC
+
+`InventoryDef.GetRecipes()` (`0x180A94A70`) lit la propriété **`exchange`**,
+la découpe par **`;`** (`mov eax, 0x3b`), puis `InventoryRecipe.FromString`
+(`0x180A97A00`) découpe chaque recette par **`,`** (`mov eax, 0x2c`) et
+`Ingredient.FromString` (`0x180A98280`) découpe par **`x`** (`mov edx, 0x78` :
+`TryParseInt32` du defid, puis `Parse` de la quantité).
+
+Format exact : `exchange=<defid>x<qty>[,<defid>x<qty>]*[;…]`
+
+`EntitlementConfig` convertit ces recettes en `List<EntitlementExchangeCost>`
+(`+0x28`) ; un ingrédient dont le defid est une **monnaie**
+(`SteamDigitalCurrencyTypeExtensions.ToEntitlement`, `0x183E7AC60` :
+`2` = HC, `3` = SC) devient le **prix SC/HC** affiché par les dialogues
+d'achat (`ShopPurchaseItemVM.DisplayPrice`, `DigitalCurrencyVM.Count`).
+
+```text
+# 500 SC
+exchange=3x500
+# 100 HC ou 500 SC
+exchange=2x100;3x500
+```
+
 ## 7. Enums utiles (rappel)
 
 ```csharp
@@ -148,7 +164,7 @@ sans BOM ; une redirection PowerShell `>` produirait de l'UTF-16 → **0 item**)
 
 | Piège | Réalité |
 |---|---|
-| croire que `rarity` est lu | il est **ignoré** ; la rareté est dans `tags` |
+| croire que `rarity` est lu | il est **ignoré** ; `_rarity` reste 0 (mesure) |
 | mettre `price_category=none` | OK (`Enum.Parse` ignore la casse) → `SteamPrice.None` |
 | séparer `bundle` par des espaces | le séparateur est `;`, puis `x` |
 | croire que `type` doit être un numérique | les noms `Item`/`Bundle`/`Generator` marchent (casse libre) |

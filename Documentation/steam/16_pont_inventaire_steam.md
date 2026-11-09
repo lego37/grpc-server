@@ -68,8 +68,8 @@ Désassemblage de `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) : littéraux
 | Propriété | Usage |
 |---|---|
 | `type` | `EntitlementType` (`Item`/`Bundle`/`Generator`, casse libre) |
-| `tags` | **porte la rareté** (`Common`/`Rare`/`Epic`/`Legendary`) + tokens libres |
-| `rarity` | **ignoré** (log `" ignored."`) |
+| `tags` | lu par le ctor ; **n'affecte pas** `_rarity` (mesure, cf. `17` §3) |
+| `rarity` | **jamais demandé** par le client (mesure) |
 | `price_category` | 1er token (`;`) = `SteamPrice` (`None`, `VLV0`…) |
 | `bundle` | `type=Bundle` : `"<defid>x<qty>;…"` |
 | `generator_content` | `type=Generator` : `"<defid>x<qty>;…"` |
