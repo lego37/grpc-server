@@ -318,6 +318,94 @@ static void inventory_destroy_handle(int32_t handle)
             g_inventory_handles[index] = 0;
     }
 }
+
+/* ------------------------------------------------------------------------- */
+/* LOT-25 : mutation de l'inventaire (achat / craft / generate)              */
+/* ------------------------------------------------------------------------- */
+
+/* Ajoute `quantity` de `definition` (fusionne avec l'item existant).
+ * Retourne l'instance id, 0 si plein. Le verrou exclusif doit etre tenu. */
+static uint64_t inventory_add_item_locked(int32_t definition,
+                                          uint16_t quantity)
+{
+    int index;
+    inventory_item_t* item;
+
+    if (quantity == 0)
+        quantity = 1;
+    for (index = 0; index < g_inventory_item_count; index++) {
+        if (g_inventory_items[index].definition == definition) {
+            uint32_t total = (uint32_t)g_inventory_items[index].quantity +
+                             (uint32_t)quantity;
+            if (total > 0xFFFF)
+                total = 0xFFFF;
+            g_inventory_items[index].quantity = (uint16_t)total;
+            return g_inventory_items[index].instance;
+        }
+    }
+    if (g_inventory_item_count >= INVENTORY_MAX_ITEMS)
+        return 0;
+    item = &g_inventory_items[g_inventory_item_count];
+    memset(item, 0, sizeof(*item));
+    item->instance = 0xBA00000000000000ull |
+                     ((uint64_t)(uint32_t)definition << 16) |
+                     (uint64_t)(uint16_t)(g_inventory_item_count + 1);
+    item->definition = definition;
+    item->quantity = quantity;
+    g_inventory_item_count++;
+    return item->instance;
+}
+
+/* Retire `quantity` d'une instance ; retourne 1 si trouvee. */
+static int inventory_consume_instance_locked(uint64_t instance,
+                                             uint32_t quantity)
+{
+    int index;
+
+    for (index = 0; index < g_inventory_item_count; index++) {
+        if (g_inventory_items[index].instance != instance)
+            continue;
+        if (quantity == 0 || quantity >= g_inventory_items[index].quantity) {
+            g_inventory_item_count--;
+            g_inventory_items[index] = g_inventory_items[g_inventory_item_count];
+        } else {
+            g_inventory_items[index].quantity =
+                (uint16_t)(g_inventory_items[index].quantity - quantity);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+/* Accorde une liste (def, qty) : achat, generate, promo, drop. */
+static void inventory_grant(const int32_t* definitions,
+                            const uint32_t* quantities, uint32_t count)
+{
+    uint32_t i;
+
+    inventory_ensure();
+    AcquireSRWLockExclusive(&g_inventory_lock);
+    for (i = 0; i < count; i++) {
+        int32_t definition = definitions != NULL ? definitions[i] : 0;
+        uint32_t quantity = quantities != NULL ? quantities[i] : 1;
+        if (definition <= 0 || quantity == 0)
+            continue;
+        if (quantity > 0xFFFF)
+            quantity = 0xFFFF;
+        inv_ensure_def(definition);   /* pour EntitlementCache (4702) */
+        inventory_add_item_locked(definition, (uint16_t)quantity);
+    }
+    ReleaseSRWLockExclusive(&g_inventory_lock);
+}
+
+/* Nouveau handle + armement du callback 4701/4702. */
+static int32_t inventory_arm_refresh(void)
+{
+    int32_t handle = inventory_new_handle();
+
+    InterlockedExchange(&g_pending_full_update, (LONG)handle);
+    return handle;
+}
 """
 
 OVERRIDES_IMPL = """
@@ -424,7 +512,16 @@ bool SteamAPI_ISteamInventory_GetResultItems(void* self, int32_t handle,
         return false;
     }
     required = (uint32_t)g_inventory_item_count;
-    if (out_items == NULL || *out_count < required) {
+    if (out_items == NULL) {
+        /* Facepunch (InventoryResult.get_ItemCount, 0x180A98600) lit la taille
+         * uniquement si l'appel renvoie true : renvoyer false donnerait 0. */
+        *out_count = required;
+        ReleaseSRWLockShared(&g_inventory_lock);
+        log_message(LOG_INFO, "inventory GetResultItems(%d) count-query -> %u",
+                    handle, required);
+        return true;
+    }
+    if (*out_count < required) {
         *out_count = required;
         ReleaseSRWLockShared(&g_inventory_lock);
         return false;
@@ -515,15 +612,15 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionProperty(void* self,
             size_t klen = strlen(def->props[slot].key);
             memcpy(buffer + written, def->props[slot].key, klen);
             written += (uint32_t)klen;
-            buffer[written++] = '\0';
+            buffer[written++] = '\\0';
         }
-        buffer[written] = '\0';
+        buffer[written] = '\\0';
     } else {
         const char* value = inv_find_prop(def, name);
         size_t vlen = value != NULL ? strlen(value) : 0;
         if (vlen != 0)
             memcpy(buffer, value, vlen);
-        buffer[vlen] = '\0';
+        buffer[vlen] = '\\0';
     }
     *size = needed;
     ReleaseSRWLockShared(&g_inventory_lock);
@@ -581,12 +678,13 @@ bool SteamAPI_ISteamInventory_StartPurchase(void* self,
                                             int32_t* handle)
 {
     (void)self;
-    (void)definitions;
-    (void)quantities;
-    (void)count;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    inventory_grant(definitions, quantities, count);
+    *handle = inventory_arm_refresh();
+    log_message(LOG_INFO,
+                "inventory StartPurchase grant %u def(s) -> handle %d "
+                "(%d item(s))", count, (int)*handle, g_inventory_item_count);
     return true;
 }
 
@@ -596,24 +694,34 @@ bool SteamAPI_ISteamInventory_GenerateItems(void* self, int32_t* handle,
                                             uint32_t count)
 {
     (void)self;
-    (void)definitions;
-    (void)quantities;
-    (void)count;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    inventory_grant(definitions, quantities, count);
+    *handle = inventory_arm_refresh();
+    log_message(LOG_INFO,
+                "inventory GenerateItems grant %u def(s) -> handle %d "
+                "(%d item(s))", count, (int)*handle, g_inventory_item_count);
     return true;
 }
 
 bool SteamAPI_ISteamInventory_ConsumeItem(void* self, int32_t* handle,
                                           uint64_t instance_id, uint32_t qty)
 {
+    int found;
+
     (void)self;
-    (void)instance_id;
-    (void)qty;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    inventory_ensure();
+    AcquireSRWLockExclusive(&g_inventory_lock);
+    found = inventory_consume_instance_locked(instance_id, qty);
+    ReleaseSRWLockExclusive(&g_inventory_lock);
+    *handle = inventory_arm_refresh();
+    log_message(LOG_INFO,
+                "inventory ConsumeItem(instance=%llu qty=%u) -> %s ; handle %d "
+                "(%d item(s))", (unsigned long long)instance_id, qty,
+                found ? "ok" : "not found", (int)*handle,
+                g_inventory_item_count);
     return true;
 }
 
@@ -621,10 +729,12 @@ bool SteamAPI_ISteamInventory_AddPromoItem(void* self, int32_t* handle,
                                            int32_t definition)
 {
     (void)self;
-    (void)definition;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    inventory_grant(&definition, NULL, 1);
+    *handle = inventory_arm_refresh();
+    log_message(LOG_INFO, "inventory AddPromoItem(%d) -> handle %d (%d item(s))",
+                definition, (int)*handle, g_inventory_item_count);
     return true;
 }
 
@@ -633,7 +743,7 @@ bool SteamAPI_ISteamInventory_GrantPromoItems(void* self, int32_t* handle)
     (void)self;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    *handle = inventory_arm_refresh();
     return true;
 }
 
@@ -641,10 +751,13 @@ bool SteamAPI_ISteamInventory_TriggerItemDrop(void* self, int32_t* handle,
                                               int32_t definition)
 {
     (void)self;
-    (void)definition;
     if (handle == NULL)
         return false;
-    *handle = inventory_new_handle();
+    inventory_grant(&definition, NULL, 1);
+    *handle = inventory_arm_refresh();
+    log_message(LOG_INFO, "inventory TriggerItemDrop(%d) -> handle %d "
+                "(%d item(s))", definition, (int)*handle,
+                g_inventory_item_count);
     return true;
 }
 

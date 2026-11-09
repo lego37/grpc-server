@@ -43,6 +43,7 @@ vérifiées pour le détail d'un composant.
 | 12 | Données statiques (tables/assets) | [`services/12_donnees_statiques.md`](services/12_donnees_statiques.md) | **complet** |
 | 13 | Simulation (natif) | [`services/13_simulation.md`](services/13_simulation.md) | **complet** |
 | 14 | Présentation (scènes, HDRP) | [`services/14_presentation.md`](services/14_presentation.md) | **complet** |
+| 15 | Émulation backend (8 servicers) | [`services/15_backend_emulation.md`](services/15_backend_emulation.md) | **complet** |
 
 > Le statut est mis à jour **dans le même commit** que la fiche. Un service
 > « à faire » n'a pas de fiche : il ne doit pas être cité comme documenté.

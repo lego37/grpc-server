@@ -618,6 +618,18 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AI3 | Fiches transverses manquantes ajoutées (cartographie / points d'entrée / contraintes) | **COMPLETED** | 10 fiches : `assembly_csharp/09`, `fixed_point/11`, `quests_social/08`, `replay/07`, `world_input/08`, `richfx/11`, `uncapped_reste/05`, `cosmetiques/14`, `deck_unite/15`, `warpath/12` |
 | AI4 | Aucune affirmation inférée dans les domaines | **COMPLETED** | `stack/05_audit_inference.md` : **0 claim** ; `_check_ui_links.py` 0 cassé |
 
+## 2ah. LOT-24/25/26 — backend, achat, rareté (2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AJ1 | Émuler `data`, `external`, `game manager`, `matchmaking`, `party`, `reward` (+ account/internal) | **COMPLETED** | `serveur/frontemu/backend_services.py` ; `smoke_backend_services.py` → **9/9** |
+| AJ2 | Exposer les servicers et partager l'état | **COMPLETED** | `add_to_server` dans `front_emu.build_server` (`bound 10159`) ; `BackendState` |
+| AJ3 | Achat réel : `StartPurchase` mute `g_inventory_items` + 4701/4702 | **COMPLETED** | `smoke_steam_inventory.py` (122→123→122) ; `ba_purchase_test.js` (`present:true`, `updates:1`) |
+| AJ4 | Consommation réelle : `ConsumeItem` retire la quantité | **COMPLETED** | `smoke_steam_inventory.py` |
+| AJ5 | Rareté : mécanisme retail prouvé (`tags` → `RarityType`) | **COMPLETED** | `EntitlementConfig(InventoryDef)` `0x183E74AF0` ; `ba_entcfg_fields.js` → 126/126 `_rarity=1` |
+| AJ6 | Rareté visible sans Frida | **COMPLETED** | `tags=rarity_<Nom>` dans `steam_inventory.txt` |
+| AJ7 | Aucune régression du client | **COMPLETED** | login + menu OK ; liens 0 cassé |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

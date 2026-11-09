@@ -51,6 +51,7 @@ import front_pb_pb2_grpc as front_grpc
 import discovery_server_pb_pb2_grpc as disc_grpc
 import game_pb_pb2_grpc as game_grpc
 import replay_dec
+import backend_services
 
 POOL = descriptor_pool.Default()
 CFG = None
@@ -4025,6 +4026,22 @@ def build_server(bind, port, workers=8, cert=None, key=None):
     front_grpc.add_FrontServiceServicer_to_server(FrontServicer(), server)
     disc_grpc.add_DiscoveryServiceServicer_to_server(DiscoveryServicer(), server)
     game_grpc.add_GameServiceServicer_to_server(GameServicer(), server)
+    # LOT-24 : services backend (data/external/game manager/matchmaking/party/
+    # reward/account) exposes sur le meme endpoint. Le client ne les ouvre pas
+    # directement ; ils sont la pour l'emulation et les tests de conformite.
+    backend_state = backend_services.BackendState()
+    if CFG is not None:
+        backend_state.address = getattr(CFG, "game_address", "127.0.0.1")
+        backend_state.port = getattr(CFG, "game_port", 7777)
+        try:
+            backend_state.profile.CopyFrom(profile_data(CFG))
+        except Exception as exc:      # noqa: BLE001
+            log("backend: profil non initialise (%s)" % exc)
+        try:
+            fill_player_progression(backend_state.progression)
+        except Exception as exc:      # noqa: BLE001
+            log("backend: progression non initialisee (%s)" % exc)
+    backend_services.add_to_server(server, backend_state)
     try:
         if cert and key:
             with open(cert, "rb") as f:

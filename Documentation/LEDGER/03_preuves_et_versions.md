@@ -63,6 +63,10 @@ deux copies.
 | `_audit_inference_doc.py` | génère/classe le tracker `stack/05_audit_inference.md` (`claim`/`limite`/`methode`, jugement sur la **ligne courante**) | `serveur/analysis/` |
 | `_claims_context.py` | affiche le contexte (±N lignes) de chaque `claim` du tracker | `serveur/analysis/` |
 | `_audit_lot28.py` | matrice **domaine × thème du contrat** (LOT-28) → `_lot28_audit.tsv` | `serveur/analysis/` |
+| `backend_services.py` | servicers gRPC des 8 services backend (LOT-24) + `BackendState` | `serveur/frontemu/` |
+| `smoke_backend_services.py` | conformité des services backend (9/9) | `serveur/frontemu/` |
+| `smoke_steam_inventory.py` | test ctypes du proxy : achat/consommation + `tags` (LOT-25/26) | `serveur/analysis/` |
+| `ba_purchase_test.js` | achat réel en jeu + lecture `InventoryCache` (LOT-25) | `serveur/analysis/` |
 | `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` | `serveur/analysis/` (LOT-03) |

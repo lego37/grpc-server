@@ -68,8 +68,8 @@ Désassemblage de `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) : littéraux
 | Propriété | Usage |
 |---|---|
 | `type` | `EntitlementType` (`Item`/`Bundle`/`Generator`, casse libre) |
-| `tags` | lu par le ctor ; **n'affecte pas** `_rarity` (mesure, cf. `17` §3) |
-| `rarity` | **jamais demandé** par le client (mesure) |
+| `tags` | lu par le ctor ; **pilote `_rarity`** si la chaîne contient `rarity` + un nom de `RarityType` (`17` §3) |
+| `rarity` | lu puis **ignoré** (le ctor logue « ignored ») |
 | `price_category` | 1er token (`;`) = `SteamPrice` (`None`, `VLV0`…) |
 | `bundle` | `type=Bundle` : `"<defid>x<qty>;…"` |
 | `generator_content` | `type=Generator` : `"<defid>x<qty>;…"` |
@@ -357,6 +357,15 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 - les valeurs exactes de `type`/`tags`/`price_category` des itemdefs **retail**
   ne sont pas connues (itemdefs Valve non livrés) ; le client accepte les
   valeurs fournies ;
+- la **rareté** est désormais pilotée par `tags=rarity_<Nom>` (mécanisme
+  prouvé, `17` §3 ; 126/126 configs à `Common` sans Frida) ; la valeur par item
+  reste l'`ExplicitRarity` de l'asset (limite externe) ;
+- **achat / consommation (LOT-25)** : `StartPurchase`, `GenerateItems`,
+  `ConsumeItem`, `AddPromoItem`, `TriggerItemDrop` **mutent**
+  `g_inventory_items` et réarment 4701+4702 ; vérifié hors-ligne
+  (`smoke_steam_inventory.py`) et en jeu (`ba_purchase_test.js` : achat de la
+  def 12 → `InventoryCache` la contient, `OnSteamInventoryUpdated` appelé).
+  L'inventaire muté n'est pas persisté sur disque (rechargé au démarrage) ;
 - le contournement Frida (`BA_UNLOCK=1`) reste disponible et ne dépend pas du
   proxy.
 

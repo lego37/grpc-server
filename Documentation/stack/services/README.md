@@ -21,6 +21,7 @@ exemples techniques → recette → limites.
 | 12 | [`12_donnees_statiques.md`](12_donnees_statiques.md) — GameData/GameConfig/tables | **complet** |
 | 13 | [`13_simulation.md`](13_simulation.md) — moteur natif | **complet** |
 | 14 | [`14_presentation.md`](14_presentation.md) — scènes/HDRP/UI | **complet** |
+| 15 | [`15_backend_emulation.md`](15_backend_emulation.md) — émulation des 8 services backend (LOT-24) | **complet** |
 
 > Un service « à faire » n'a **pas** de fiche : ne pas le citer comme documenté.
 

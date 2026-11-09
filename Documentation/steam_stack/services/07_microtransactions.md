@@ -43,8 +43,11 @@ bouton "acheter"
 
 ## Contraintes
 
-- Le proxy actuel renvoie un handle **sans** ajouter l'item : l'achat ne donne
-  rien (limite).
+- Le proxy **accorde** l'achat : `StartPurchase` ajoute l'item à
+  `g_inventory_items` (ou fusionne la quantité), réarme le callback 4701+4702,
+  et le client rafraîchit son cache (`OnSteamInventoryUpdated`).
+- `ConsumeItem` retire la quantité de l'instance ; `GenerateItems` /
+  `AddPromoItem` / `TriggerItemDrop` accordent.
 - `PurchaseItemStatus.UNIQUE_ITEM_ALREADY_PURCHASED` : un item déjà possédé ne
   peut pas être racheté.
 - Le throttle de refresh (`7.5 s`) s'applique après l'achat.
@@ -67,12 +70,25 @@ bool SteamAPI_ISteamInventory_StartPurchase(void* self,
 
 ## Recette
 
-1. Ajouter `inventory_add_item` (append sous verrou exclusif).
-2. Recompiler, installer, relancer.
-3. Acheter un item de la boutique mock et vérifier `IsOwned` (Frida
-   `ba_unlock.js`).
+```powershell
+# 1. proxy deja reconstruit/installe (relay\shim\build.ps1 + install.ps1)
+# 2. inventaire a jour
+python -u serveur\analysis\_steam_inventory_gen.py --out _steam_inventory.txt
+Copy-Item _steam_inventory.txt `
+  'E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_inventory.txt' -Force
+# 3. test hors-ligne (achat + consommation)
+python -u serveur\analysis\smoke_steam_inventory.py
+#    attendu : "OK : LOT-25 ... + LOT-26 ..."
+# 4. test en jeu : achat de la def 12 puis lecture du cache
+cd 'E:\Battle Aces (Beta)\work'
+node serveur\analysis\frida_run.mjs serveur\analysis\ba_purchase_test.js `
+     serveur\frontemu\frida_purchase.log
+#    attendu : EVT {"ev":"BUY","def":12,"present":true,"updates":1,...}
+```
 
 ## Limites
 
-Pas de `ConsumeItem` réel, pas de persistance (l'inventaire est rechargé depuis
-le fichier au démarrage). Le wallet vient du backend, pas de Steam.
+- Pas de **persistance** : l'inventaire muté vit en mémoire ; un redémarrage
+  recharge `steam_inventory.txt`. (Le lot LOT-25 porte sur la mutation et les
+  callbacks 4701+4702, pas sur un store durable.)
+- Le wallet vient du backend, pas de Steam.

@@ -134,7 +134,7 @@ _aucune_
 | `signals/fonctions/02_handler_collection_et_ordre.md` | 3 | **Rôle** : prouver l'**ordre** (point autrefois « inféré »), la réentrance, et |
 | `stack/00_sources_et_preuves.md` | 53 | - Aucun fait marqué « inféré » ne reste : il devient prouvé (VA/asset) ou mesuré |
 | `stack/README.md` | 24 | - Tout fait « inféré » doit être converti en **prouvé** ou en **mesure** avant |
-| `stack/README.md` | 59 | \| &#91;`05_audit_inference.md`&#93;(05_audit_inference.md) \| audit des mentions « inféré » (tracker) \| **vivant** \| |
+| `stack/README.md` | 60 | \| &#91;`05_audit_inference.md`&#93;(05_audit_inference.md) \| audit des mentions « inféré » (tracker) \| **vivant** \| |
 | `systems/00_sources_et_preuves.md` | 8 | affirmation de ce dossier n'est marquée « inférée » : les points qui l'étaient |
 | `systems/00_sources_et_preuves.md` | 142 | 4. Marquer chaque affirmation (`prouvé` / `inféré`). |
 | `systems/README.md` | 173 | - **inféré** : déduit de plusieurs faits concordants, sans observation directe. |

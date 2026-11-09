@@ -14,8 +14,15 @@ Sources :
 Format (lu par `relay/shim/src/proxy.c`) :
 
     # battle-aces-steam-inventory 1
-    def <itemdefid> type=item rarity=<0..3> tags=<liste> price_category=none
+    def <itemdefid> type=item tags=rarity_<Nom>;<liste> price_category=none
     item <itemdefid> <quantite>
+
+Rareté (LOT-26, **mécanisme prouvé** par `EntitlementConfig(InventoryDef)`,
+`0x183E74AF0`) : le constructeur lit la propriété `tags` ; il ne décode la
+rareté que si `tags` contient la sous-chaîne `rarity` (IndexOfOrdinal
+ignoreCase), puis il cherche le nom d'une valeur de `RarityType`
+(`None/Common/Rare/Epic/Legendary`) dans `tags`. La propriété `rarity`
+elle-même est lue puis ignorée. D'où le préfixe `rarity_<Nom>`.
 
 Usage :
     python -u _steam_inventory_gen.py                 # sur stdout
@@ -56,7 +63,18 @@ TAG = {
 # `EntitlementConfig(InventoryDef)` (0x183E74AF0) derive la rarete en cherchant
 # le NOM d'un `RarityType` DANS la propriete `tags` (IndexOfOrdinal ignoreCase) ;
 # la propriete `rarity` est lue puis loguee " ignored." et n'est PAS utilisee.
+# Preuve (desassemblage) : 0x183E74E60 GetProperty("tags") ; 0x183E74F1E
+# IndexOfOrdinal(tags, "rarity") ; 0x183E75143 IndexOfOrdinal(tags, enumName) ;
+# 0x183E75153 `mov [r13+0x38], r14d` (ecrit `_rarity`).
 RARITY_NAME = {0: "None", 1: "Common", 2: "Rare", 3: "Epic", 4: "Legendary"}
+
+# Valeurs retail des itemdefs Valve : **non livrees** (limite externe). La table
+# ci-dessous permet de distinguer des items sans changer le mecanisme. Vide =
+# valeur de `CosmeticDefinition.ExplicitRarity` (asset, aujourd'hui 1 = Common
+# pour les 107 definitions).
+RARITY_OVERRIDE = {
+    # 137: 4, 139: 4, 146: 3, 152: 3,
+}
 
 # Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
 CURRENCY = {2: 100000, 3: 100000}
@@ -117,10 +135,10 @@ def render():
         ent = int(ent)
         seen.add(ent)
         tag = TAG.get(int(label), "cosmetic")
-        rar = rarity_of(dev) if dev else 1
+        rar = RARITY_OVERRIDE.get(ent, rarity_of(dev) if dev else 1)
         if rar < 0 or rar > 4:
             rar = 1
-        lines.append("def %d type=item tags=%s;%s price_category=None "
+        lines.append("def %d type=item tags=rarity_%s;%s price_category=None "
                      "name=%s" % (ent, RARITY_NAME[rar], tag, dev))
         lines.append("item %d 1" % ent)
 
@@ -135,7 +153,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=Common;unit "
+        lines.append("def %d type=item tags=rarity_Common;unit "
                      "price_category=None name=%s" % (ent, name))
         lines.append("item %d 1" % ent)
 
@@ -144,7 +162,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=Common;currency "
+        lines.append("def %d type=item tags=rarity_Common;currency "
                      "price_category=None name=Currency_%d" % (ent, ent))
         lines.append("item %d %d" % (ent, qty))
 
@@ -153,7 +171,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=Common;mock_shop "
+        lines.append("def %d type=item tags=rarity_Common;mock_shop "
                      "price_category=None name=%s" % (ent, name))
 
     out = ["# battle-aces-steam-inventory 1"]

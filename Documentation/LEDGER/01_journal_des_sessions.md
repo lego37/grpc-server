@@ -1583,6 +1583,31 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   fences 0 impaire.
 - **Roadmap** : `09` §18 LOT-28 → **terminé** ; `07` §2ag ajouté.
 
+## 2026-11-09 — LOT-24/25/26 : backend, achat, rareté (session 52)
+
+- **LOT-26 (rareté)** — le mécanisme était **prouvé mais mal appliqué** :
+  `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) ne décode `_rarity` que si
+  `tags` contient la sous-chaîne `rarity`, puis cherche un nom de `RarityType`.
+  Le catalogue émettait `tags=Common;...` (sans `rarity`) → `_rarity=0`.
+  Correctif : `_steam_inventory_gen.py` émet `tags=rarity_<Nom>;...`.
+  Mesure : `ba_entcfg_fields.js` → **126/126 `_rarity=1` sans Frida**.
+- **LOT-25 (achat/consommation)** — `relay/shim/src/proxy.c` :
+  `inventory_grant` (fusion/ajout), `inventory_consume_instance_locked`,
+  `inventory_arm_refresh` ; `StartPurchase`, `GenerateItems`, `ConsumeItem`,
+  `AddPromoItem`, `TriggerItemDrop` mutent l'inventaire et réarment 4701+4702.
+  Vérifs : `smoke_steam_inventory.py` (122→123→122) et `ba_purchase_test.js`
+  (`present:true`, `updates:1` après achat de la def 12).
+- **LOT-24 (backend)** — `serveur/frontemu/backend_services.py` : 8 servicers
+  gRPC (account/data/external/game manager/internal/matchmaking/party/reward)
+  sur `BackendState` ; `front_emu.build_server` les ajoute. Conformité :
+  `smoke_backend_services.py` → **9/9**.
+- **Pièges** : `\0` mal échappé dans le script de patch (NUL dans le C) ;
+  `progression_data` de `EndOfGameResponse` est **répété** (`.add()`) ;
+  les réponses vides doivent être `SetInParent()`.
+- **Docs** : `steam/17` §3, `steam/16` §3/8.6, `steam_stack/services/07` &
+  `11` corrigés ; `stack/services/15_backend_emulation.md` créé ; roadmap
+  `09` §18 (LOT-24/25/26 terminés) ; `07` §2ah.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

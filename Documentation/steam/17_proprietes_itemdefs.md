@@ -18,8 +18,8 @@ dérouleurs `UnpackBundle` (`0x183E79B40`) / `UnpackGenerator` (`0x183E7A2B0`).
 |---|---|---|---|
 | `name` | `InventoryDef.Name` (Facepunch) | — | nom affiché (`EntitlementConfig.Name`) |
 | `type` | `EntitlementConfig(InventoryDef)` | `0x183E75232` | `EntitlementType` (Item/Bundle/Generator) |
-| `tags` | `EntitlementConfig(InventoryDef)` | `0x183E74E59` | lu par le ctor ; **n'affecte pas** `_rarity` (voir §3) |
-| `rarity` | `EntitlementConfig(InventoryDef)` | `0x183E74E71` | **jamais demandé** par le client (mesure) |
+| `tags` | `EntitlementConfig(InventoryDef)` | `0x183E74E59` | lu par le ctor ; **pilote `_rarity`** si la chaîne contient `rarity` + un nom de `RarityType` (voir §3) |
+| `rarity` | `EntitlementConfig(InventoryDef)` | `0x183E74E71` | lue puis **ignorée** (le ctor logue « ignored ») |
 | `price_category` | `EntitlementConfig(InventoryDef)` | `0x183E754C2` | `SteamPrice` (1er token) |
 | `bundle` | `RuntimeBundle(InventoryDef)` | `0x183E78E9D` | contenu d'un bundle |
 | `generator_content` | `RuntimeGeneratorStats(InventoryDef)` | `0x183E7A392` | contenu d'un générateur |
@@ -39,28 +39,41 @@ dérouleurs `UnpackBundle` (`0x183E79B40`) / `UnpackGenerator` (`0x183E7A2B0`).
 > La chaîne peut aussi être un **numérique** (`Enum.Parse` accepte `"1"`),
 > mais utiliser le nom est plus lisible.
 
-## 3. `tags` et `rarity` - ce que le client fait vraiment
+## 3. `tags` et `rarity` — ce que le client fait vraiment
 
-Mesures runtime (Frida, `ba_getprop.js` + `ba_entcfg_fields.js`) :
+**Mécanisme prouvé** (`EntitlementConfig(InventoryDef)`, `0x183E74AF0`) :
 
-- le client demande **`tags`** pour chaque def (journal proxy :
-  `GetItemDefinitionProperty(def=N, name=tags)`), puis `type`,
-  `price_category`, `exchange` ;
-- il **ne demande jamais** `rarity` (la propriete existe mais n'est pas lue) ;
-- le ctor lit bien `tags`, mais `EntitlementConfig._rarity` (`+0x38`, lu par
-  `get_Rarity` = `mov eax,[rcx+0x38]`, VA `0x18094B440`) reste **`0` (None)**
-  pour **les 126 configs**, meme avec `tags=Common` seul ou
-  `tags=Common;army_color`. Verifie sur `defId` 47, 39, 112, 120.
+1. `tags = GetProperty("tags")` (`0x183E74E60`) ; si `tags` est nul, le ctor
+   saute toute la rareté.
+2. Il cherche la sous-chaîne `"rarity"` dans `tags`
+   (`IndexOfOrdinal`, `0x183E74F1E`, ignoreCase).
+   - **absente** → il saute le décodage (`0x183E75215`) ; `_rarity` reste 0 ;
+   - **présente** → il itère `RarityType` et cherche le nom de chaque valeur
+     (`None`, `Common`, `Rare`, `Epic`, `Legendary`) dans `tags`
+     (`IndexOfOrdinal`, `0x183E75143`, ignoreCase), puis écrit
+     `[r13+0x38] = valeur` (`0x183E75153`).
+3. La propriété `rarity` elle-même est lue puis **ignorée** (chaîne
+   `"rarity"` + `" ignored."`).
 
-Consequence : `EntitlementConfig.Rarity` = `None` dans ce build, donc pas de
-bordure de rarete. `CosmeticDefinition.IsRarityInferredFromEntitlement`
-(`0x183E0EB50`) = `EntitlementKey.IsValid()` : des qu'un entitlement existe,
-`ExplicitRarity` (`+0x28`, = 1 partout dans l'export) est **court-circuite**.
+⇒ Le format attendu est `tags=rarity_<Nom>;...` (n'importe quelle chaîne
+contenant à la fois `rarity` et le nom d'un `RarityType`).
 
-`RarityType` reste utile pour ecrire d'autres defs, mais **ce build ne
-l'applique pas**.
+**Mesures** :
+- ancien catalogue `tags=Common;army_color` (sans le mot `rarity`) → `_rarity`
+  = 0 pour 126 configs (c'était le défaut mesuré) ;
+- catalogue corrigé `tags=rarity_Common;army_color` → `_rarity` = **1
+  (Common)** pour **126/126** configs, **sans Frida**
+  (`ba_entcfg_fields.js`, 2026-11-09).
 
-**Correctif** : `serveur/analysis/ba_rarity_fix.js` écrit `_rarity` (`+0x38`) et se réattache à `OnSteamDefinitionsUpdated` (les configs sont recréées à chaque 4702). Mesure : `FIX total=126 fixed=126`. Détail : [`../steam_stack/services/11_rarete.md`](../steam_stack/services/11_rarete.md).
+`CosmeticDefinition.IsRarityInferredFromEntitlement` (`0x183E0EB50`) =
+`EntitlementKey.IsValid()` : dès qu'un entitlement existe, `ExplicitRarity`
+(`+0x28`, = 1 partout dans l'export) est court-circuité ; c'est donc bien le
+`tags` de l'itemdef qui pilote la bordure.
+
+**Valeur par item** : les itemdefs Valve retail ne sont pas livrés ; la valeur
+par défaut vient de `ExplicitRarity` (1 = Common). `_steam_inventory_gen.py`
+expose `RARITY_OVERRIDE` pour distinguer des items sans changer le mécanisme
+(limite externe documentée).
 
 ## 4. `price_category` — `SteamPrice`
 
@@ -149,7 +162,7 @@ public enum RarityType          { None = 0, Common = 1, Rare = 2, Epic = 3,
 
 ```text
 def <itemdefid> type=<Item|Bundle|Generator> \
-    tags=<RarityType>[;<tag libre>...] \
+    tags=rarity_<RarityType>[;<tag libre>...] \
     price_category=<SteamPrice> \
     name=<nom>
 # puis, selon le type :
@@ -166,7 +179,8 @@ sans BOM ; une redirection PowerShell `>` produirait de l'UTF-16 → **0 item**)
 
 | Piège | Réalité |
 |---|---|
-| croire que `rarity` est lu | il est **ignoré** ; `_rarity` reste 0 (mesure) |
+| croire que `rarity` est lu | il est **ignoré** ; c'est `tags` qui porte la rareté |
+| mettre `tags=Common` sans le mot `rarity` | la rareté n'est **pas** décodée (`_rarity=0`) ; utiliser `tags=rarity_Common` |
 | mettre `price_category=none` | OK (`Enum.Parse` ignore la casse) → `SteamPrice.None` |
 | séparer `bundle` par des espaces | le séparateur est `;`, puis `x` |
 | croire que `type` doit être un numérique | les noms `Item`/`Bundle`/`Generator` marchent (casse libre) |
