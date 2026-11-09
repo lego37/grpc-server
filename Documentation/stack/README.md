@@ -54,6 +54,7 @@ vérifiées pour le détail d'un composant.
 | [`00_sources_et_preuves.md`](00_sources_et_preuves.md) | sources, build, outils | **complet** |
 | [`01_boot_et_chargement.md`](01_boot_et_chargement.md) | ordre de démarrage, VAs | **complet** |
 | [`02_transport_et_services.md`](02_transport_et_services.md) | gRPC, canaux, configs | **complet** |
+| [`03_ce_qui_charge.md`](03_ce_qui_charge.md) | inventaire des DLL, scènes, tables, systèmes | **complet** |
 
 ## Reprise entre sessions
 

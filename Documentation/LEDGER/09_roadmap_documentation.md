@@ -1428,6 +1428,20 @@ Statuts : `à faire` / `en cours` / `terminé` / `bloqué`.
 
 ---
 
+## 18. Lots ouverts (2026-11-09) — manques d'implémentation
+
+Ces lots ne sont **pas** des manques de documentation : les fiches existent.
+Ce sont des fonctionnalités d'émulation/reconstruction à compléter.
+
+| Lot | Sujet | État | Débloque |
+|---|---|---|---|
+| LOT-24 | Émulation des services backend `data`, `external`, `game manager`, `matchmaking`, `party`, `reward` | à faire | boutique/multijoueur réels (`stack/services/05..10`) |
+| LOT-25 | Achat et consommation **réels** dans le pont Steam (mutation de `g_inventory_items`, 4701+4702) | à faire | achat/craft testables (`steam_stack/services/07`) |
+| LOT-26 | Rareté retail et `EntitlementDefinition` (mécanisme inconnu, `_rarity`=0) | à faire | bordure de rareté fidèle (`steam_stack/services/11`) |
+| LOT-27 | Multijoueur réel (2 comptes Steam) : party, matchmaking, custom game, join | à faire | validation finale du backend |
+| LOT-28 | Audit de complétude des 23 lots de domaine (remplacer les ébauches par des fiches conformes au contrat) | à faire | garantie « aucune fiche partielle » |
+
+## 16. Annexes
 ## 16. Annexes
 
 | Annexe | Contenu |

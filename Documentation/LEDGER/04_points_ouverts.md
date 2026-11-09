@@ -788,6 +788,17 @@ TextAnimator 1, Odin 8).
 ---
 
 
+## 5quaterdecies. Manques d'implémentation identifiés (2026-11-09)
+
+| Sujet | Statut | Preuve / fiche |
+|---|---|---|
+| services backend `data`/`external`/`game manager`/`matchmaking`/`party`/`reward` non émulés | **PARTIAL (implémentation)** | contrats seuls : `stack/services/05..10` ; le client n'ouvre que front/game/discovery |
+| achat/craft non accordés par le proxy | **PARTIAL (implémentation)** | `StartPurchase` renvoie un handle sans mutation (`steam_stack/services/07`) |
+| rareté retail inconnue | **PARTIAL (donnée externe)** | `_rarity`=0 mesuré ; correctif Frida documenté (`steam_stack/services/11`) |
+| multijoueur à 2 comptes Steam non testé | **PARTIAL (mesure)** | `stack/services/08`/`09`/`10` |
+| fiches de domaine à auditer | **PARTIAL (qualité)** | LOT-28 (`09_roadmap_documentation.md` §18) |
+
+## 6. Règle d'ajout
 ## 6. Règle d'ajout
 
 1. Vérifier que le point n'est pas déjà résolu.
