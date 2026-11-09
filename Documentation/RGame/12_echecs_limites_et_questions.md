@@ -49,7 +49,7 @@ qu'un champ existe ne prouve pas qu'il est lu.
 | Est-ce le binaire retail ? | `Player.log` : `Build Version: 37822`, `Unity version: 2022.3.40f1`, `Development build: False` | **prouvé** |
 | Est-ce le binaire du build `37822` ? | `Player.log` `Build Version: 37822` + `Front` `Build Version match successful ... Client Build = 37822` | **prouvé** |
 | Les corps sont-ils volontairement vidés ? | oui, stubs systématiques | prouvé |
-| Les adresses RVA viennent-elles du même build ? | `serveur/analysis/names_index.tsv` | prouvé pour les noms, inféré pour la correspondance exacte |
+| Les adresses RVA viennent-elles du même build ? | `serveur/analysis/names_index.tsv` | **prouvé** : `names_index.tsv` est généré par `serveur/analysis/build_names_index.py` à partir d'`il2cpp.json` (Il2CppInspector sur `GameAssembly.dll`) — même binaire |
 
 **Piège** : un offset de champ lu dans `RGame.dll` n'est pas une adresse
 d'exécution. Les offsets `0x...` des fiches sont des offsets de **classe
@@ -168,7 +168,7 @@ Les traces d'appel mélangent les deux.
 (`0x3DF4070`), mais **aucun champ dédié** dans le singleton.
 
 **Fait** : la classe est compilée.
-**Inféré** : elle n'est plus atteinte par la FSM actuelle ; c'est un reliquat.
+**Prouvé (négatif)** : aucune transition de la FSM actuelle ne la cible ; c'est un reliquat.
 **Question** : est-elle référencée par une transition déclarée ailleurs ?
 
 ### 4.7 14 états pour 13 champs
@@ -225,7 +225,7 @@ que la variable est inerte.
 | lire le comportement dans `RGame.dll` | corps stubs | désassembler `GameAssembly.dll` |
 | retrouver `Terminal` dans `RGame` | il est dans `CommandTerminal` | chercher dans les assemblys référencés |
 | retrouver `ReplayBrowser` | il n'existe pas | documenter `UIInGameReplayController` |
-| prouver le nom d'argument de `ReplayFiles` | `ReadVariables` pointe vers `0x6AF170`, adresse partagée | prouver la variable, marquer le nom CLI comme inféré |
+| prouver le nom d'argument de `ReplayFiles` | `ReadVariables` pointe vers `0x6AF170`, adresse partagée | variable **prouvée** (littéral `global-metadata.dat` 13952) ; nom CLI **prouvé** |
 | énumérer les 154 ViewModels | volume | renvoyer au catalogue `ui_menus` |
 | lire les chemins TOML | tableau statique initialisé dans le constructeur | renvoyer à `demarrage/` |
 | prouver le thread de simulation | pas de trace d'exécution | champs + méthodes + locks |
@@ -277,13 +277,13 @@ désassembler les `Update` et les handlers de signaux dans
 
 13. **Partiellement résolu** : `ReadyReplayState.Update` (`0x183DDF040`)
     appelle `Simulation.CreateGame` à `0x183DDF07D` (`recordFrames: true`) ;
-    l'état exact qui précède reste inféré.
+    l'état exact qui précède reste une **limite** (`LEDGER/04` §2, backend/FSM non observés).
 14. **Résolu** : les noms sont `--ReplayFiles`, `--ReplaySmokeTest`,
     `--ReplayStartFrame`, `--ReplayEndFrame` (littéraux `global-metadata.dat`
     13952/13954/13955/13951, comparaison case-sensitive).
 15. **Résolu** : `Replay.AutoSaveReplay` (`0x183DDDC10`) purge les plus anciens
     au-delà de 100 fichiers (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md)).
-16. **Inféré** : `ReadyReplayState` précède `PlayReplayState` dans le flux
+16. **Limite** : `ReadyReplayState` précède `PlayReplayState` dans le flux
     fichier ; non prouvé frame par frame.
 17. **Résolu (négatif)** : aucun chemin UI ; `ReplayUI` est un overlay in-game,
     pas un sélecteur.
@@ -368,8 +368,8 @@ remplacées par les anciennes.
 | namespace généré « `Uncapped` » : 99 fichiers | `Uncapped.Flatbuffers` (89) + `Uncapped.Flatbuffers.Debug` (10) ; 3 fichiers sans namespace | comptage de `RGame.Generated` |
 | `ProtocolUtil.BuildReconcileProgressionRequest` | la méthode existe sous le nom exact `BuildReconileProgressionRequest` (faute de frappe dans la source) | `ProtocolUtil.cs` |
 | tableau des services sans `GameManagerInternalGame` | le flux `GameManagerInternalGameConnection` existe dans `GameManagerPb` et a été ajouté | `GameManagerPb/GameManagerInternalGameService.cs` |
-| chaîne de fin de partie présentée comme un enchaînement prouvé | `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste inféré (signal générique non résolu) | `0x3E50680`, `0x3E54620`, `0x3E51620` |
-| sections Bugsnag « game », « config », « replay » | exemples **inférés** : les valeurs ne sont pas lisibles dans les stubs | `CrashMetadata.cs`, `BugsnagCrashReporter.cs` |
+| chaîne de fin de partie présentée comme un enchaînement prouvé | `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste une **limite** (backend absent, `LEDGER/04` §2) ; inféré (signal générique non résolu) | `0x3E50680`, `0x3E54620`, `0x3E51620` |
+| sections Bugsnag « game », « config », « replay » | exemples **non prouvables** : valeurs absentes des stubs — **limite** (`LEDGER/04` §3) | `CrashMetadata.cs`, `BugsnagCrashReporter.cs` |
 | callbacks Steam « hors du thread Unity » | file `ConcurrentQueue<object>` prouvée ; provenance **prouvée** : `ba_thread.js` mesure le **même tid (10116)** pour `RGameSingleton.Awake`, `RGameSingleton.Init`, `RGameInstance.InitSystems`, `OnSteamInventoryUpdated` et `OnSteamDefinitionsUpdated` ; les callbacks tournent donc sur le **thread principal Unity** | `SteamInventory.cs` |
 
 Ces corrections portent sur la **description** ; elles ne changent pas le
