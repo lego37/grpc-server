@@ -49,7 +49,7 @@ AssetMemoryManager
 | `6` | `Persistent` | managers, scènes persistantes |
 | `7` | `FTUE` | tutoriel |
 
-**Preuve** : l'énumération est dans `RGame.Const/Uncapped/RGameConsts.cs`. L'affectation concrète des chargements est **inférée** : les constantes sont inlinées dans le binaire, aucun appel `AssetMemoryManager.LoadAsset(..., AssetMemoryBucket.PreGameMenu, ...)` ne subsiste dans le dump.
+**Preuve** : l'énumération est dans `RGame.Const/Uncapped/RGameConsts.cs`. L'affectation concrète des chargements est une **limite de méthode** : la constante de bucket est inlinée au site d'appel `AssetMemoryManager.LoadAsset(..., UInt32 bucket)`, aucun appel nommé du type `AssetMemoryBucket.PreGameMenu` ne subsiste dans le dump.
 
 > Conséquence pratique : dans une reconstruction, utiliser les mêmes **noms** et la même **granularité**, pas forcément les mêmes numéros.
 

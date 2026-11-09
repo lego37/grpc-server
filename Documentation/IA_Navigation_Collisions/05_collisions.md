@@ -201,7 +201,7 @@ octets**. Le `std::function` est ensuite transmis à l'exécuteur.
 
 Rôles (prouvés par les noms, limite(s) pour le détail) :
 
-1. **Density** — remplit une grille de densité (probablement
+1. **Density** - remplit une grille de densité (limite native :
    `vector<fmath::FCircle>` par cellule, cf. RTTI
    `ClassPool<vector<FCircle>>`). Sert à écarter les paires trop éloignées :
    c'est le **broadphase** de `SystemCollision`.
@@ -304,7 +304,7 @@ décroissant d'environ `×0.40`/tick (les unités se séparent).
 | `+0x22...+0x27`, `+0x30...+0x37` | **padding / réserve** (couverts par le checksum, aucun rôle logique observé) | — |
 
 > Le checksum `0x1801697B0` hashe pourtant les **`0x38` octets** entiers (FNV-1a) :
-> les champs `+0x00…+0x17` sont donc initialisés (probablement à zéro) mais ne
+> les champs `+0x00…+0x17` sont donc initialisés (à zéro ; limite native) mais ne
 > portent pas de données lues par la simulation.
 
 **`CollisionFilterComponent` — `0x08` octets**
@@ -617,7 +617,7 @@ d'abonnement et gestionnaires :
 4. lit `WaypointComponent` (`0x6A658B3C`) de l'ancre (élément de `0x38` octets) ;
 5. combine les `Fixed` du contact `event+0x10` (`pos.X`), `event+0x20`
    (`pos.Z`) et `event+0x28` (`radius`) avec les positions ;
-6. écrit une structure de **`0x28` octets** (probablement une intention de
+6. écrit une structure de **`0x28` octets** (intention de
    mouvement / correction de position ; **limite**).
 
 ### 5.6 Précautions

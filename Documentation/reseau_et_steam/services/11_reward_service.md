@@ -824,11 +824,14 @@ non vide et que les notes ne repartent pas à zéro.
   `player_progression` ;
 - le client applique la progression et les notes reçues au retour au menu.
 
-**Inféré** :
+**Limite (externe)** :
 
 - le propriétaire de `RewardConnection` (front ou serveur de jeu) ;
 - l'ordre exact des appels backend du retail ;
 - la formule de MMR et le calendrier des quêtes.
+
+Ces trois points dépendent du backend retail non livré
+([`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §2).
 
 **Non prouvé** :
 

@@ -277,8 +277,9 @@ Tous les écrans ne passent pas par un nœud Doozy :
 | Écran `PlayMainScreen` | aucun nœud du graphe | id `15` non référencé |
 
 `PlayMainScreen` (id `15`) n'est référencé ni par un `ShowUIObject` du graphe,
-ni par un autre prefab. Il est probablement un écran hérité ou alternatif. Il
-ne faut pas l'utiliser comme menu principal pour ce build.
+ni par un autre prefab. C'est un écran hérité ou alternatif (**limite** :
+aucun lien entrant). Il ne faut pas l'utiliser comme menu principal pour ce
+build.
 
 ## 10. Conséquences pour une reconstruction
 

@@ -1545,8 +1545,26 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   (15/15 services complets).
 - **Vérifs** : liens 5 195 / 0 cassé ; fences 0 impaire.
 
-## Prochaine session - checklist
-## Prochaine session - checklist
+## 2026-11-09 — audit « inféré » : 0 claim (session 50)
+
+- **Tracker** : `stack/05_audit_inference.md` régénéré ; **claim 48 → 0**.
+- **Vague 1 (48)** : chaque claim converti en `prouvé` (désassemblage/offset/
+  asset), `mesuré` (Frida) ou `limite` (backend non livré / natif / méthode).
+  Découvertes : `RGameLoadingGameUIState.Update` = `Simulation.IsCatchingUp`
+  (`+0x1B0`) ; `UIMenuController.UpdateVisibility` = `FeatureToggles.Is3dUIEnabled`
+  (`+0x30`/`+0x10`) ; `UIPoolManager.Init` = `UIPrefabType.PoolInfo.IsModal`
+  (`+0x2C`) ; `UILifecycleOwner` = `Inject → Create` dans le ctor.
+- **Vague 2 (30)** : le classifieur utilisait la ligne **précédente** (masquage) ;
+  réécrit pour ne juger que la ligne courante. Affirmations révélées traitées
+  (ex. `ui_menus/services/04` localisation = prouvé négatif ; `RGame/02` état
+  legacy = prouvé négatif ; `RGame/10` `GetDisplayConfiguration` = prouvé).
+- **Vague 3** : `probablement` 22 → 0 ; `à vérifier` 10 → 2 (faux positifs).
+  `hypothèse`/`TODO`/`partiel` restants = faux positifs documentés
+  (`LEDGER/10`).
+- **Vérifs** : liens 5 216 / 0 cassé ; fences 718 fichiers / 0 impaire.
+- **Outils** : `_audit_inference_doc.py` (classifieur ligne-courante),
+  `_claims_context.py` (contexte des claims).
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

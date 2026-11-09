@@ -305,7 +305,8 @@ steam_authentication_response {
 
 **Observé** : le ticket réel de 234 octets, le login debug sans ticket.
 
-**Inféré** : le routage front → External au login et pour l'inventaire.
+**Limite (externe)** : le routage front → External au login et pour l'inventaire
+n'est pas observable (backend non livré ; `../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucun flux External réel n'a été capturé. La validation Steam
 réelle dépend de l'environnement (vrai Steam, shim, SmartSteamEmu) et n'est

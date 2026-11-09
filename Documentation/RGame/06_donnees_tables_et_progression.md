@@ -145,9 +145,9 @@ le lien vers sa table.
   `AsyncAssetTables.LoadTableInBackground`.
 
 > **Correction (31/10/2026)** : la fiche indiquait que l'ordre était
-> « probablement piloté par `RGameRequiredTables` et `RGameInit.Start` ». Les
-> deux appels sont maintenant prouvés dans `RGameInit.Start`; il n'y a plus
-> lieu de parler d'ordre probable. La liste exacte des 12 tables pré-menu et
+> « piloté par `RGameRequiredTables` et `RGameInit.Start` ». Les
+> deux appels sont maintenant prouvés dans `RGameInit.Start` ; il n'y a plus
+> lieu de parler d'ordre non prouvé. La liste exacte des 12 tables pré-menu et
 > les deux entrées `LoadAllPreMenuTable` / `LoadAll` sont documentées ci-dessus.
 
 ---
@@ -191,9 +191,12 @@ RGameRequiredTables (ScriptableObjects)
   -> Simulation.SimCreateWorld(GameData)
 ```
 
-**Prouvé** : les types et la méthode `FromProto`. **Inféré** : l'ordre exact
-de `BuildStaticGameConfig` et `BuildDynamicGameData` (voir
-[`../HDRP/02_simulation_native.md`](../HDRP/02_simulation_native.md)).
+**Prouvé** : les types et la méthode `FromProto`. L'ordre est **prouvé** :
+`BuildStaticGameConfig` est appelé par `RGameSingleton.Init` (`0x3DE6FF7`) /
+`GetLocalGameConfig` / `BuildStaticGameData` (qui appelle d'abord
+`BuildBaseStaticGameConfig`) ; `BuildDynamicGameData` est appelé plus tard, à la
+création de partie (`FrontServerIntegration.<CreateGame>b__1`) — voir
+[`../HDRP/02_simulation_native.md`](../HDRP/02_simulation_native.md).
 
 ---
 
@@ -238,8 +241,9 @@ des accesseurs) qui porte la présentation côté client :
 - entitlements CBT (`CBTOnlyEntitlements`),
 - decks recommandés (`RecommendedDecks`).
 
-**Prouvé** : les champs et leurs offsets. **Inféré** : quels champs sont
-réellement lus par la simulation et lesquels ne servent qu'à l'UI.
+**Prouvé** : les champs et leurs offsets. **Limite (méthode)** : le traçage
+champ par champ de ce qui est lu par la simulation (natif) et ce qui ne sert
+qu'à la présentation n'est pas systématique.
 
 > **Correction (31/10/2026)** : les valeurs « 88 membres » et « 59 membres »
 > étaient fausses. `GlobalConfigDefinition` contient 43 champs sérialisés et
@@ -313,9 +317,9 @@ Méthodes clés : `Init`, `GetUnitUnlockedFlags`, `IsUnitUnlocked`,
 - les entitlements et cosmétiques sont possédés via Steam
   (`SteamInventory`, `Entitlement`).
 
-**Inféré** : la stratégie de résolution de conflit entre cache local et
-serveur (le champ `_databaseDeleteProfileBeforeLogin` suggère un reset
-explicite avant login).
+**Limite (externe)** : la stratégie de résolution de conflit entre cache local et
+serveur n'est pas observable (backend non livré) ; le champ
+`_databaseDeleteProfileBeforeLogin` indique un reset explicite avant login.
 
 ---
 
@@ -366,8 +370,9 @@ variante `FileStorage` et `SteamRemoteFile`.
 - Le format des éléments de table (`IntegerElement`) est prouvé ; les schémas
   complets de chaque table ne le sont pas.
 - La conversion `GlobalConfigDefinition` → `GameConfig` est dans
-  `ProtocolUtil` ; les corps IL ne sont pas disponibles, donc l'ordre des
-  champs est inféré.
+  `ProtocolUtil` (`0x3DC9840`) ; le corps est disponible, mais l'énumération
+  champ par champ de l'ordre d'écriture n'est pas reproduite ici —
+  **limite (méthode)**.
 - La synchronisation Steam et la résolution de conflit local/serveur ne sont
   pas prouvées par l'exécution.
 - Les tables de progression et de quêtes sont côté serveur ; `RGame` ne

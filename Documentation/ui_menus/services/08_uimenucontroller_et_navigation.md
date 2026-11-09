@@ -67,7 +67,10 @@ si IMenuSceneManager (+0x30) autorise :
     _mainMenu = _showMainMenu.Show(_pool)      // 0x183D50D29
 ```
 
-Le booléen `[+0x30][+0x10]` est **inféré** comme « UI 3D / cockpit actif ». `OnCockpitLoaded` et `On3dUIEnabledChanged` rappellent `UpdateVisibility(true)`.
+Le booléen `[+0x30][+0x10]` est **prouvé** : `FeatureToggles.Is3dUIEnabled`
+(`UIMenuController._featureToggles` `+0x40` → `FeatureToggles.Is3dUIEnabled`
+`ObservableValue<bool>` `+0x30` → valeur `+0x10`). `OnCockpitLoaded` et
+`On3dUIEnabledChanged` rappellent `UpdateVisibility(true)`.
 
 ### 1.4 Autres méthodes
 

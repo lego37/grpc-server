@@ -164,7 +164,8 @@ Init(clientCfg, gameServer):
 2. **`steam_api64.dll`** : la DLL Valve réelle est requise (le shim n'est qu'un
    montage de test).
 3. **Callbacks Steam hors thread Unity** : file `ConcurrentQueue<object>` ;
-   provenance du thread inférée.
+   provenance du thread **mesurée** (`ba_thread.js` : tid 10116 = thread
+   principal Unity).
 
 ---
 

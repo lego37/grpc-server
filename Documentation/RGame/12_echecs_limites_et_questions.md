@@ -361,7 +361,7 @@ remplacées par les anciennes.
 | `ClientGlobalConfigDefinition` : 59 membres | **55 champs**, dont 2 exposés par accesseurs | `ClientGlobalConfigDefinition.cs` |
 | `*Accessor` : 16 fichiers | **18 fichiers** | `Uncapped/UI` |
 | `UIPostGameController` : FSM à 7 états | **6 états concrets** + base abstraite `BasePostGameFSMState` | `UIPostGameController.cs` |
-| ordre des tables « probablement piloté par `RGameInit.Start` » | ordre **prouvé** dans `RGameInit.Start` : `LoadAllPreMenuTable` puis `LoadAll`, suivis de `Task.WhenAll` | `0x3DFE460`, `0x3E19CD0`, `0x3E1A340` |
+| ordre des tables « piloté par `RGameInit.Start` » (avant vérification) | ordre **prouvé** dans `RGameInit.Start` : `LoadAllPreMenuTable` puis `LoadAll`, suivis de `Task.WhenAll` | `0x3DFE460`, `0x3E19CD0`, `0x3E1A340` |
 | `FuzzyLogicAI.Debug` : dossier de 14 fichiers | chemin exact : `RGame/Uncapped/FuzzyLogicAI/Debug` (14 fichiers, namespace `Uncapped.FuzzyLogicAI.Debug`) | arborescence source |
 | `IGameDependenciesProvider` expose `UIMenuController`, `UIGameController`, `UIPostGameController`, `NavigationStack`, `UIPoolManager`, `PlayerGameInstance`, `CommandPanel`, `StaticGameData`, `GameSettingsController`, `DeckSelector`, `LocalDeckStorage`, `SteamManager`, `TelemetryDataProvider`, `Terminal`, `MockDataProvider`, `ProfilerTimings` | ces propriétés **n'existent pas** dans l'interface ; elles sont exposées ailleurs | `IGameDependenciesProvider.cs` |
 | `RGame` utilise directement « le front, le game, l'account et le data » | seuls `FrontServiceClient` et `GameServiceClient` sont référencés dans `RGame` ; `AccountServiceClient` et `DataServiceClient` ne le sont pas | recherche des `*ServiceClient` hors `RGame.Generated` |

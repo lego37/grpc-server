@@ -2,8 +2,10 @@
 
 Dernière mise à jour : 30/10/2026.
 
-Statut : **complet** pour la chaîne principale. Les conditions exactes de la
-branche `UpdateVisibility` restent partiellement inférées.
+Statut : **complet** pour la chaîne principale. Les conditions de la branche
+`UpdateVisibility` sont **prouvées** (`UIMenuController.UpdateVisibility`
+`0x183D509C0` : `IsCockpitLoaded` puis `FeatureToggles.Is3dUIEnabled` — voir
+[`services/08_uimenucontroller_et_navigation.md`](services/08_uimenucontroller_et_navigation.md) §1.3).
 
 ## 1. Résumé en une phrase
 

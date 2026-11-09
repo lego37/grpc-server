@@ -137,9 +137,10 @@ Multiple prefabs specified for UIObject type <{0}>. Duplicate prefab type <{1}>
 ```
 
 La première signale `PrewarmAmount > MaxSize` ; la seconde un type partagé par
-plusieurs entrées (ce qui rend `Take<T>()` ambigu). Le branchement exact entre
-les deux constructeurs est **inféré** de `IsModal`, mais les deux `newobj` et
-les deux seules sous-classes sont prouvés.
+plusieurs entrées (ce qui rend `Take<T>()` ambigu). Le branchement entre
+les deux constructeurs est **prouvé** : `UIPrefabType.PoolInfo.IsModal`
+(offset `0x2C`) sélectionne `UIObjectModalPool`, sinon
+`UIObjectCollectionPool` (`UIPoolManager.Init`, `0x183D5C410`).
 
 ### 2.2 `UIObjectPool` (base)
 

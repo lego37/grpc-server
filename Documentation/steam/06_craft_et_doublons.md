@@ -133,7 +133,9 @@ private static RarityExchangeItemDefId GetRarityExchangeForItem(InventoryDef ite
 }
 ```
 
-La rareté vient de `EntitlementConfig` (`ExplicitRarity` ou inférée).
+La rareté vient de `EntitlementConfig` (`ExplicitRarity`) ; le mécanisme retail
+de rareté n'est pas fourni par ce build (LOT-26, voir
+[`../steam_stack/services/11_rarete.md`](../steam_stack/services/11_rarete.md)).
 
 ---
 

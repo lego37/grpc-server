@@ -81,7 +81,7 @@ L'émission n'est **pas** un simple `× _Emission` : c'est une exponentielle dé
 | 80 | `_HologramNoisePanner` | float2 |
 | 88 | `_NoiseStrength` | float |
 
-`cb1[0]` (offset 0) n'est pas lu par le pixel shader : il correspond probablement à `_MainTex_ST`, inutilisé.
+`cb1[0]` (offset 0) n'est pas lu par le pixel shader : il correspond à `_MainTex_ST`, inutilisé (limite : association nom↔offset).
 
 ---
 

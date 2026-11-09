@@ -71,7 +71,7 @@ dump IL2CPP.
 
 | Sujet | État | Pourquoi | Impact |
 |---|---|---|---|
-| `PlayMainScreen` | probablement hérité | id `15`, aucun lien entrant | nul pour le menu actuel |
+| `PlayMainScreen` | hérité (**limite**) | id `15`, aucun lien entrant | nul pour le menu actuel |
 | contenu des 29 tables de localisation | exporté et audité | 1 503 clés, 16 locales, 83 orphelines classées | textes et libellés |
 | sprites et matériaux non addressables | partiellement résolus | pas tous dans l'export | visuel |
 | condition exacte de la UI 3D | **résolue** | `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) teste le handle de scène cockpit (`+0x40` → `[+0x10] != null`) ; le booléen `[+0x30][+0x10]` d'`UIMenuController` est ce handle | — |
@@ -80,8 +80,8 @@ dump IL2CPP.
 | usage de `89` par les popups d'achat et serveur | **prouvé** (01/11) | désassemblage : `GetTitle(PurchaseError)`/`GetTitle(ServerError)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — |
 | `ImageLocalization` | 0 clé | collection vide | aucun texte |
 | mapping `CanvasType → racine` | **prouvé** (01/11) | `switch` natif de `RGameSingleton.GetCanvasRoot` : `Popup→[+0xE8]`, `Menu→[+0xC8]`, `Dialog→[+0xD0]`, `Notification→[+0xF0]`, `World*→IMenuSceneManager[+0xF8]`, `>6→NotImplementedException` | — |
-| choix du type de pool | création **prouvée** dans `UIPoolManager.Init` ; condition `IsModal` inférée | `Init` construit `UIObjectCollectionPool` et `UIObjectModalPool` ; seules deux sous-classes | comportement modal/collection |
-| affectation concrète des buckets | inférée | constantes inlinées dans le binaire | granularité de libération |
+| choix du type de pool | **prouvé** : `UIPrefabType.PoolInfo.IsModal` (offset `0x2C`) → `UIObjectModalPool`, sinon `UIObjectCollectionPool` (`UIPoolManager.Init` `0x183D5C410`) | `Init` construit `UIObjectCollectionPool` et `UIObjectModalPool` ; seules deux sous-classes | comportement modal/collection |
+| affectation concrète des buckets | **limite de méthode** | l'enum `RGameConsts.AssetMemoryBucket` est prouvé ; la constante passée à `LoadAsset` est inlinée par appel (aucun symbole nominatif) | granularité de libération |
 
 Ces points ne bloquent pas la reconstruction structurelle. Ils bloquent une
 fidélité pixel ou un comportement exhaustif.

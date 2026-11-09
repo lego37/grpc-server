@@ -119,10 +119,10 @@ S0  moteur
 - le mapping `CanvasType → IUIRoot` : `switch` natif de `RGameSingleton.GetCanvasRoot` (`Popup=0xE8`, `Menu=0xC8`, `Dialog=0xD0`, `Notification=0xF0`, `World*=IMenuSceneManager`) ;
 - les RenderTextures des bundles : `CosmeticPreviewRenderTexture` 1440², `UnitPreviewRT` 1024², `MinimapFogOfWar` 256² ×2 (UnityPy).
 
-**Reste inféré** :
+**Points précisés depuis** :
 
-- le choix exact du type de pool (`IsModal` → `UIObjectModalPool`, sinon `UIObjectCollectionPool`) : les deux constructeurs et les deux seules sous-classes sont prouvés dans `Init`, la condition exacte reste inférée ;
-- l'affectation des buckets aux chargements concrets : l'enum est prouvé, les usages sont inlinés dans le binaire.
+- le choix du type de pool est **prouvé** : `UIPrefabType.PoolInfo.IsModal` (offset `0x2C`) sélectionne `UIObjectModalPool`, sinon `UIObjectCollectionPool` (`UIPoolManager.Init`, `0x183D5C410`) ;
+- l'affectation des buckets aux chargements concrets reste une **limite de méthode** : l'enum `RGameConsts.AssetMemoryBucket` est prouvé, mais chaque appel passe la constante inlinée (aucun symbole nominatif par appel).
 
 ---
 

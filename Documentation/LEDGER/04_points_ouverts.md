@@ -108,6 +108,21 @@ pas des descriptions manquantes. Aucun ne bloque l'écriture de code.
     nom ↔ offset de paramètres HDRP et sens de `FadeOut` (`12_pieges_et_limites.md`).
     Ce sont des **lectures de bytecode DXBC** ; les shaders concernés sont
     listés dans la même fiche avec l'alternative de résolution.
+14. **Limites de méthode converties (2026-11-09, audit « inféré » → 0)** : les
+    affirmations d'exécution qui ne sont pas énumérées instruction par
+    instruction sont désormais marquées **limite** (jamais « inféré ») :
+    - ordre d'écriture champ par champ de `ProtocolUtil.BuildStaticGameConfig`
+      (`RGame/06` §7) — le corps est prouvé (`0x3DC9840`), l'énumération non
+      reproduite ;
+    - ordre d'itération de `VariableRegister.ReaderWriters` (`RGame/07`) —
+      `LoadInternal` `0x3B0DB80` prouvé, l'ordre d'ajout de la liste non énuméré ;
+    - constante de bucket passée à `AssetMemoryManager.LoadAsset` (`ui_menus`,
+      inlinée par appel) ;
+    - filtres `GameFilters` appliqués dans `Simulation.dll` (natif) ;
+    - cadence/regroupement de la télémétrie (`RGame/10`) non mesurés.
+
+    Le tracker [`../stack/05_audit_inference.md`](../stack/05_audit_inference.md)
+    rend **0** `claim` ; les mentions restantes sont des légendes de méthode.
 
 > **Résolus depuis** : sémantique du booléen `[+0x30][+0x10]`
 > (`MenuSceneManager.IsCockpitLoaded`, `0x3B6F910`) ; valeur Doozy

@@ -133,7 +133,7 @@ ValidateDeckVM.IsDeckValid ─────────────┐
 GameActivityVM.IsInQueueOrActiveGameOrParty ─┘
 ```
 
-`ValidateSelectedDeckVM` (`Create()`) valide le deck sélectionné pour un mode donné (probablement 1v1/2v2).
+`ValidateSelectedDeckVM` (`Create()`) valide le deck sélectionné pour un mode donné (**limite** : le mode n'est pas porté par le VM ; 1v1/2v2 selon l'appelant).
 
 Voir aussi [`../ui_menus/14_ecrans_deck_shop_battlepass.md`](../ui_menus/14_ecrans_deck_shop_battlepass.md) §3.5.
 

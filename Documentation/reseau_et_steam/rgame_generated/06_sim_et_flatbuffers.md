@@ -378,6 +378,7 @@ checksums et les statistiques agrégées (`GameStatTracker`,
   [`../../IA_Navigation_Collisions/04_pathfinding.md`](../../IA_Navigation_Collisions/04_pathfinding.md)
   §2 (header, cellules, `CellShape`).
 - Les checksums ne sont pas comparés par FrontEmu ; leur sémantique exacte
-  (par système, par frame) est inférée.
+  (par système, par frame) est une **limite (native)** — non prouvée par
+  l'exécution.
 - Les valeurs des 17 énumérations FlatBuffers sont dans l'annexe, mais leurs
   combinaisons et leurs plages valides ne sont pas prouvées.

@@ -231,9 +231,10 @@ front                              account
 
 Ces deux requêtes servent à remplir `GamePlayerInfo.rating`,
 `GamePlayerInfo.progression`, `feature_flags` et `recent_game_history` avant
-d'envoyer `EndOfGameRequest` à Reward. C'est une **inférence forte** : les noms
+d'envoyer `EndOfGameRequest` à Reward. C'est une **limite (externe)** : les noms
 et les champs retournés correspondent exactement aux champs d'entrée de
-`EndOfGameRequest`.
+`EndOfGameRequest`, mais le routage réel n'est pas observable sans le backend
+([`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §2).
 
 `GetEndOfGameRateMatchDependenciesResponse` : `player_handle` (1), `rating`
 (2), `feature_flags` (3), `ai_difficulty_level` (4).
@@ -377,8 +378,9 @@ start_session_response {
 `ProfileResponse` ; il ne contacte pas Account. Le client applique la
 progression et les notes reçues.
 
-**Inféré** : le routage front → Account, et l'usage des dépendances de fin de
-partie pour remplir `EndOfGameRequest`.
+**Limite (externe)** : le routage front → Account et l'usage des dépendances de
+fin de partie pour remplir `EndOfGameRequest` ne sont pas observables (backend
+non livré ; [`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §2).
 
 **Limite** : la frontière Account/Data n'est pas prouvée. Les deux services
 exposent des messages presque identiques ; un serveur peut implémenter

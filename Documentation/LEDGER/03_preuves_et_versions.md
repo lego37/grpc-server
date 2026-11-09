@@ -58,6 +58,10 @@ deux copies.
 | `find_group.py` | adresses des méthodes (dont **génériques**) via `il2cpp.json` (`addressMap`) | `serveur/analysis/` |
 | `_check_fences.py` | parité des fences Markdown de `Documentation/` (bloc de code non fermé) | `serveur/analysis/` |
 | `_check_ui_links.py` | liens relatifs Markdown cassés d'un dossier de `Documentation/` | `serveur/analysis/` |
+| `_check_doc_vas.py` | vérifie que chaque VA citée existe dans `names_index.tsv` (`--root`) | `serveur/analysis/` |
+| `_audit_inferred.py` | recense les marqueurs d'inférence/travail non prouvé de `Documentation/` → `_audit_inferred.tsv` | `serveur/analysis/` |
+| `_audit_inference_doc.py` | génère/classe le tracker `stack/05_audit_inference.md` (`claim`/`limite`/`methode`, jugement sur la **ligne courante**) | `serveur/analysis/` |
+| `_claims_context.py` | affiche le contexte (±N lignes) de chaque `claim` du tracker | `serveur/analysis/` |
 | `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` | `serveur/analysis/` (LOT-03) |

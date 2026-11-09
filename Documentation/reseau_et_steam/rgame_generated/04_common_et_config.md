@@ -578,10 +578,12 @@ La liste exhaustive des 35 énumérations est dans
   les noms C# sont explicites, mais `resource_multiplier` reste un `int64`
   sans échelle documentée.
 - `ServiceDataConfig` n'a jamais été observé sur le fil ; son rôle exact
-  (export éditeur, base interne, autre service) est **inféré**.
+  (export éditeur, base interne, autre service) est une **limite externe**
+  (jamais observé sur le fil ; backend non livré).
 - Les deux `.proto` manquants ne sont pas récupérés : les noms snake_case des
   55 configs sont dérivés.
 - `AICheatModifierByDifficultyLevel` est orphelin ; son usage historique
   n'est pas prouvé.
 - Les valeurs de `feature_flags` ne sont pas énumérées dans le C# généré :
-  les bits sont inférés des tests du client.
+  les bits sont une **limite (méthode)** — déduits des tests du client, sans
+  table d'énumération.

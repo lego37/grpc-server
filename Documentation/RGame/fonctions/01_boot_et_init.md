@@ -1,7 +1,7 @@
 # Boot et initialisation — `RGameInit` et `RGameSingleton.Init`
 
-**Niveau** : **prouvé** (désassemblage annoté de `GameAssembly.dll`, RVA) +
-**inféré** (rôle de quelques `Init` sans `;=`).
+**Niveau** : **prouvé** (désassemblage annoté de `GameAssembly.dll`, RVA) ;
+**limite** : le rôle de quelques `Init` sans `;=` n'est pas annoté.
 **Sources** : `il2cpp_disasm.py`, `names_index.tsv`, `DiffableCs`.
 
 ---

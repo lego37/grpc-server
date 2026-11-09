@@ -342,7 +342,9 @@ invite_player_to_party_response {
 **Observé** : FrontEmu gère localement les invitations, les lobbies et la
 validation d'inventaire ; il ne contacte pas PartyService.
 
-**Inféré** : le routage front → Party et Party → front pour les validations.
+**Limite (externe)** : le routage front → Party et Party → front pour les
+validations n'est pas observable (backend non livré ;
+`../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucune capture d'un vrai PartyService. Les règles de groupe
 (nombre maximal, rôles, permissions) ne sont pas toutes dans le contrat ; les

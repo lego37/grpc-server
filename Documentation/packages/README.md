@@ -29,11 +29,11 @@ résolues (0,02 %).
 
 | Croyance initiale (`LEDGER/04` §5d) | Résultat prouvé |
 |---|---|
-| `MagicaCloth2` : à vérifier | **UTILISÉ** — 5 classes / 21 composants sur les unités **Kraken** et **RecallShocker** |
-| `Flexalon` : à vérifier | **UTILISÉ** — 3 classes / 1 253 composants (mise en page UI) |
-| `VolumetricWarFogRuntime` : à vérifier | **UTILISÉ** — 2 classes / 12 composants sur les scènes de carte (`RGame1v1`, `RGamePlane`, …) |
+| `MagicaCloth2` : statut initial inconnu | **UTILISÉ** — 5 classes / 21 composants sur les unités **Kraken** et **RecallShocker** |
+| `Flexalon` : statut initial inconnu | **UTILISÉ** — 3 classes / 1 253 composants (mise en page UI) |
+| `VolumetricWarFogRuntime` : statut initial inconnu | **UTILISÉ** — 2 classes / 12 composants sur les scènes de carte (`RGame1v1`, `RGamePlane`, …) |
 | `ALINE` : 1 référence (sample) | **UTILISÉ par le code de jeu** (`Drawing.CommandBuilder` dans `AIManager`, `DebugDrawingJob`) ; 0 composant |
-| `Sirenix` (Odin) : à vérifier | **éditeur seulement** — 0 composant ; 1 asset de config `GlobalSerializationConfig` ; attributs `[Conditional]` |
+| `Sirenix` (Odin) : statut initial inconnu | **éditeur seulement** — 0 composant ; 1 asset de config `GlobalSerializationConfig` ; attributs `[Conditional]` |
 | `Febucci` : partiel | **UTILISÉ** — 17 classes / 79 composants (déjà LOT-21) |
 | — (non listés) | **UTILISÉS** : `Tayx.Graphy`, `SimpleFileBrowser`, `CommandTerminal`, `UI.Compass`, `UnityUIExtensions` |
 | — (non listés) | **NON UTILISÉS** : `UltEvents`, `HonkPerf.*`, `GoogleApiFree`, `CsvUtil`, `Hextant`, `UniversalRenameTool`, `AutoTranslateUI`, `SimpleInterfaceTranslateApi` |

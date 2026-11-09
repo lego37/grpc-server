@@ -183,8 +183,9 @@ Seuil cumulé nécessaire pour atteindre `level`.
 
 ## 8. Exemple numérique
 
-Hypothèse : 5 paliers, seuils `[0, 100, 250, 450, 700]` (XP cumulée), joueur à
-`progress = 300`.
+**Exemple illustratif** (seuils arbitraires ; les seuils réels viennent de
+`BattlePassRewardItem.RequiredProgress`, voir §7) : 5 paliers, seuils
+`[0, 100, 250, 450, 700]` (XP cumulée), joueur à `progress = 300`.
 
 ```text
 level = 0

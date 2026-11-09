@@ -1,7 +1,4 @@
-README.md	110	inferred	| front | 9 services backend | gRPC (topologie inférée, non capturée) |
-README.md	206	a_documenter	| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 23 lots P0–P3 : LOT-01 systèmes … LOT
 README.md	210	reconstruction	| Reconstruction Unity 6 | [`../unity/README_FR.md`](../unity/README_FR.md) | — | migration, UI, replay |
-README.md	229	a_documenter	| [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : ce qui reste à documenter, priorités P0–P3, dépendances, définiti
 README.md	236	inferred	1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré /
 README.md	237	reconstruction	reconstruction.
 abilities\00_sources_et_preuves.md	69	inferred	| **inféré** | déduction sans observation directe |
@@ -56,13 +53,11 @@ cosmetiques\00_sources_et_preuves.md	104	inferred	dans S1–S5 ; sinon la marque
 cosmetiques\03_modele_de_donnees.md	297	reconstruction	## 7. Modèle propre (reconstruction)
 cosmetiques\README.md	41	reconstruction	| **Reconstruction** | proposition de code propre, non retail |
 cosmetiques\fonctions\README.md	11	reconstruction	observables), **Reconstruction** (code propre).
-deck_unite\00_sources_et_preuves.md	95	probablement	| `PlayMainScreen` est l'écran play | id `15`, aucun lien entrant, probablement hérité | `_ui_showuiobject_refs.py` |
 deck_unite\00_sources_et_preuves.md	110	inferred	**Règle** : avant de réutiliser une affirmation d'un ancien document ou d'un brouillon de code, la retrouver dans S1–S5. Si elle n'y est pas, la marquer **Infér
 deck_unite\01_cartographie_stack.md	218	reconstruction	- `CockpitScene` : asset présent, scène absente du catalogue Addressables (`b0e7222a…`), jamais chargée ; repli `UIMenuCanvas` (reconstruction [`09`](09_scene_h
 deck_unite\02_flux_execution.md	198	reconstruction	Ce que ça implique pour une reconstruction : **le slot dépend de trois sources** — `Deck` (contenu), `GlobalConfig.DeckConfiguration`/`UnitDefinition._deckSlotF
 deck_unite\03_modele_de_donnees.md	138	reconstruction	`GlobalConfig.DeckConfiguration.Deck[i]` donne le flag accepté par le slot `i`. **C'est la source de vérité du layout du deck** : ne pas le coder en dur dans un
 deck_unite\04_persistance_et_comptes.md	305	reconstruction	> En reconstruction, on peut aussi utiliser un fichier JSON dédié ; mais pour **relire un profil retail**, il faut accepter la forme `[account] decks = "<json>"
-deck_unite\05_selection_et_validation.md	136	probablement	`ValidateSelectedDeckVM` (`Create()`) valide le deck sélectionné pour un mode donné (probablement 1v1/2v2).
 deck_unite\09_scene_hangar_et_preview_rt.md	386	reconstruction	**Contrat du cockpit** (pour une reconstruction) :
 deck_unite\09_scene_hangar_et_preview_rt.md	415	reconstruction	**Recette de reconstruction** :
 deck_unite\09_scene_hangar_et_preview_rt.md	588	reconstruction	| compter sur le cockpit | scène absente du catalogue Addressables ; repli `UIMenuCanvas` (reconstruction §5.9) |
@@ -96,11 +91,7 @@ fog_of_war\README.md	175	inferred	- **inféré** : déduit sans observation ; à
 fog_of_war\README.md	176	inferred	dossier n'est « inférée »**.
 fog_of_war\README.md	177	reconstruction	- **reconstruction** : proposition, pas le retail.
 HDRP\01_pile_et_boot.md	112	reconstruction	**Conséquence pour la reconstruction** : si `Simulation.dll` manque, le client
-HDRP\01_pile_et_boot.md	181	inferred	**Inféré** : `[singleton+0x30] → [+0x1B0]` est la porte « présentation de la
-HDRP\01_pile_et_boot.md	213	reconstruction	**Conséquence** : pour la reconstruction, charger les DLL depuis
-HDRP\02_simulation_native.md	100	inferred	**Inféré** : c'est la couche de logique floue utilisée par `aiprogram` quand
-HDRP\02_simulation_native.md	201	inferred	**Inféré à partir des délégués et de `CreateGame`** :
-HDRP\03_scenes_et_cartes.md	130	inferred	**Inféré** : ces marqueurs sont consommés par l'IA, les objectifs, la caméra et
+HDRP\01_pile_et_boot.md	216	reconstruction	**Conséquence** : pour la reconstruction, charger les DLL depuis
 HDRP\05_menus_et_ui.md	4	reconstruction	[`../ui_menus`](../ui_menus/README.md)) à la reconstruction Unity 6, décrire le
 HDRP\05_menus_et_ui.md	21	reconstruction	| Reconstruction Unity 6 | `Assets/App/Runtime/MenuController.cs` | caméra + canvas + EventSystem par code, prefabs retail instanciés depuis `ScreenCatalog` | c
 HDRP\05_menus_et_ui.md	42	reconstruction	Points structurants à retenir pour la reconstruction :
@@ -113,8 +104,6 @@ HDRP\08_echecs_et_pieges.md	73	reconstruction	**Piège** : une reconstruction qu
 HDRP\08_echecs_et_pieges.md	171	reconstruction	**Conséquence** : une reconstruction qui ne branche que le flow graph
 HDRP\08_echecs_et_pieges.md	252	reconstruction	### 4.12 La reconstruction Unity 6 n'est pas une preuve
 HDRP\09_etat_et_limites.md	3	inferred	**Rôle** : journal vivant de ce qui est prouvé, inféré, reconstruit ou ouvert.
-HDRP\09_etat_et_limites.md	5	a_verifier	et **ce qu'il reste à vérifier**.
-HDRP\09_etat_et_limites.md	148	inferred	## 3. Ce qui est inféré
 HDRP\09_etat_et_limites.md	165	reconstruction	## 4. Ce qui est reconstruction
 HDRP\09_etat_et_limites.md	172	reconstruction	| `ReplayPlayer` / export JSON | [10](10_replays.md), [`../../unity/REPLAY_FR.md`](../../unity/REPLAY_FR.md) | reconstruction visuelle, pas la simulation retail
 HDRP\09_etat_et_limites.md	344	hypothese	2. Une hypothèse qui ne tient plus passe en « échec » dans
@@ -131,85 +120,41 @@ HDRP\README.md	23	inferred	| **Inféré** | déduit de plusieurs faits, sans sym
 HDRP\README.md	24	reconstruction	| **Reconstruction** | code du projet Unity 6, utile pour tester mais non retail |
 HDRP\README.md	36	reconstruction	| [05_menus_et_ui.md](05_menus_et_ui.md) | Menus retail + reconstruction Unity 6, HUD in-game, recettes d'écran | Complet |
 HDRP\README.md	95	reconstruction	2. **Reconstruction Unity 6** : `MenuController` construit caméra, canvas,
-IA_Navigation_Collisions\02_moteur_fuzzy.md	24	inferred	l'arbitrage final restent **inférés** (corps IL stubs, natif strippé). Chaque
-IA_Navigation_Collisions\02_moteur_fuzzy.md	148	a_verifier	branches dégénérées (comportement exact à vérifier si l'on author des sets
-IA_Navigation_Collisions\02_moteur_fuzzy.md	284	inferred	inférée.
-IA_Navigation_Collisions\02_moteur_fuzzy.md	296	inferred	**Sémantique inférée** : les entrées sont pliées de gauche à droite, et
-IA_Navigation_Collisions\02_moteur_fuzzy.md	416	inferred	Interprétation (inférée) : l'activation est multipliée par le poids, puis
-IA_Navigation_Collisions\03_profils_et_assets_ia.md	163	inferred	(inféré).
-IA_Navigation_Collisions\03_profils_et_assets_ia.md	366	inferred	3. Le matchmaking choisit un deck au hasard parmi `_decks` (inféré : aucune
-IA_Navigation_Collisions\03_profils_et_assets_ia.md	402	partiel	| `FuzzySetTuningOverride` partiel | les sets absents retombent sur la base | surcharger en connaissance de cause |
-IA_Navigation_Collisions\04_pathfinding.md	30	inferred	**inférés** la sémantique exacte des seuils d'arête et la **dérivation client**
-IA_Navigation_Collisions\04_pathfinding.md	152	inferred	et la zone jouable » reste **inférée** et sans effet sur la physique.
-IA_Navigation_Collisions\04_pathfinding.md	346	inferred	Un `bool` par **arête** de cellule (et non par cellule). Sémantique inférée :
-IA_Navigation_Collisions\04_pathfinding.md	356	hypothese	> `2*CellCountX*CellCountZ + CellCountX + CellCountZ` dans l'hypothèse
-IA_Navigation_Collisions\04_pathfinding.md	381	inferred	| `+0x268`, `+0x368` | objets de travail (rôle inféré) |
-IA_Navigation_Collisions\04_pathfinding.md	413	inferred	stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **inféré** :
-IA_Navigation_Collisions\04_pathfinding.md	470	probablement	successeur `+0x18`. Les arêtes d'une plage (même source) sont **probablement**
-IA_Navigation_Collisions\04_pathfinding.md	477	hypothese	clearance. L'ancienne hypothèse « clearance » est **abandonnée**.
-IA_Navigation_Collisions\04_pathfinding.md	493	inferred	worker → file `+0x250` → solveur est **inféré**).
-IA_Navigation_Collisions\05_collisions.md	30	inferred	(impulsion, projection, pénétration) sont **inférées** : les structures natives
-IA_Navigation_Collisions\05_collisions.md	82	inferred	| Collecteur | Usage inféré |
-IA_Navigation_Collisions\05_collisions.md	199	inferred	Rôles (prouvés par les noms, inférés pour le détail) :
-IA_Navigation_Collisions\05_collisions.md	201	probablement	1. **Density** — remplit une grille de densité (probablement
-IA_Navigation_Collisions\05_collisions.md	304	probablement	> les champs `+0x00…+0x17` sont donc initialisés (probablement à zéro) mais ne
-IA_Navigation_Collisions\05_collisions.md	396	inferred	Ce qui est **inféré** : `CollisionComponent` décrit un cercle
-IA_Navigation_Collisions\05_collisions.md	551	inferred	exemple simulation et présentation — le rôle exact de `+0x48` est **inféré**).
-IA_Navigation_Collisions\05_collisions.md	617	probablement	6. écrit une structure de **`0x28` octets** (probablement une intention de
-IA_Navigation_Collisions\05_collisions.md	618	inferred	mouvement / correction de position ; **inféré**).
-IA_Navigation_Collisions\05_collisions.md	715	reconstruction	### 8.1 Pipeline interne (reconstruction)
-IA_Navigation_Collisions\05_collisions.md	877	inferred	| Collision 2D par cercles | **inféré** (aucun symbole de capsule/polygone ; `FCircle` présent) |
-IA_Navigation_Collisions\05_collisions.md	878	inferred	| Résolution par steering, pas par impulsion | **inféré** (aucun symbole de solveur ; ordre des systèmes) |
-IA_Navigation_Collisions\05_collisions.md	893	inferred	| Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
-IA_Navigation_Collisions\05_collisions.md	897	inferred	| Exécution parallèle | **inféré** (exécuteur + compteur) |
-IA_Navigation_Collisions\07_outils_et_methodes.md	451	inferred	8. Marquer chaque affirmation **prouvé / inféré / reconstruction** dans la
-IA_Navigation_Collisions\07_outils_et_methodes.md	451	reconstruction	8. Marquer chaque affirmation **prouvé / inféré / reconstruction** dans la
-IA_Navigation_Collisions\08_echecs_et_pieges.md	261	probablement	des comparaisons et probablement des **pentes pré-calculées** (multiplications).
-IA_Navigation_Collisions\08_echecs_et_pieges.md	297	inferred	| **Symptôme** | une note concluait que `0x1801710A0` / `0x180171260` / `0x180172594` n'étaient référencées que par des tables de données, donc que le routage d
-IA_Navigation_Collisions\08_echecs_et_pieges.md	317	inferred	| **Correctif** | parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste inféré |
-IA_Navigation_Collisions\08_echecs_et_pieges.md	338	inferred	| Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **inférée** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
-IA_Navigation_Collisions\08_echecs_et_pieges.md	348	inferred	> **Règle** : toute fiche doit marquer ces points comme « inféré » ou
-IA_Navigation_Collisions\09_etat_et_limites.md	3	inferred	**Rôle** : photographie honnête de ce qui est **établi**, **inféré**,
-IA_Navigation_Collisions\09_etat_et_limites.md	23	inferred	| Sémantique `OperatorMode` / `Arithmetic` | **valeurs prouvées**, pliage **inféré** | ordre exact, précédence |
-IA_Navigation_Collisions\09_etat_et_limites.md	95	inferred	## 3. Ce qui est inféré
-IA_Navigation_Collisions\09_etat_et_limites.md	117	reconstruction	## 4. Ce qui est reconstruction
-IA_Navigation_Collisions\09_etat_et_limites.md	121	reconstruction	| Pipeline interne de collision (densité → contacts → spéciaux) | reconstruction basée sur les noms et les corps |
-IA_Navigation_Collisions\09_etat_et_limites.md	122	reconstruction	| Résolution des contacts (qui pousse qui, de combien) | reconstruction |
-IA_Navigation_Collisions\09_etat_et_limites.md	231	todo	**limites de méthode**, pas des TODO : voir
-IA_Navigation_Collisions\README.md	45	inferred	| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | sémantique exacte de `OperatorMode.Or_Post` |
-IA_Navigation_Collisions\README.md	46	reconstruction	| **reconstruction** | code du projet Unity 6, pas le retail | non utilisé ici sauf mention explicite |
-IA_Navigation_Collisions\README.md	105	inferred	| [02_moteur_fuzzy.md](02_moteur_fuzzy.md) | inputs, sets, opérateurs, règles, crisp outputs, défuzzification, tables d'enums | prouvé + inféré |
-IA_Navigation_Collisions\README.md	107	inferred	| [04_pathfinding.md](04_pathfinding.md) | `MapData`, `MapFrame`, `CellShape`, `PathfindService`, `SystemPathfind`/`Pathing`/`PathValidation` | prouvé + inféré 
-IA_Navigation_Collisions\README.md	108	inferred	| [05_collisions.md](05_collisions.md) | composants, événements, `SystemCollision`, broadphase, sous-monde physique, rayon/footprint | prouvé + inféré |
-IA_Navigation_Collisions\README.md	112	inferred	| [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, inféré, résolu ; limites de méthode | vivant |
-IA_Navigation_Collisions\README.md	184	reconstruction	décompilée), pas ceux d'une reconstruction.
-IA_Navigation_Collisions\fonctions\01_collision_filter.md	5	inferred	**Niveau** : prouvé (calls, pools, écriture de flag) + inféré (sémantique exacte
-IA_Navigation_Collisions\fonctions\01_collision_filter.md	71	inferred	# conditions (détail inféré) : présence de 0x5823025F / 0x1D659654 /
-IA_Navigation_Collisions\fonctions\02_position_update.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, formules, primitives) + **inféré**
-IA_Navigation_Collisions\fonctions\02_position_update.md	39	inferred	| `0x58715FF1` | composant d'état de mouvement | `0x10` | écrit ; **label inféré** |
-IA_Navigation_Collisions\fonctions\03_entity_velocity.md	5	inferred	**Niveau** : **prouvé** (orchestration, noyau, formules) + **inféré** (labels
-IA_Navigation_Collisions\fonctions\03_entity_velocity.md	35	inferred	| `0x3548B443` | service/évitement | **inféré** : fournit l'impulsion de correction |
-IA_Navigation_Collisions\fonctions\04_spatial_clustering.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, taskflow) + **inféré**
-IA_Navigation_Collisions\fonctions\04_spatial_clustering.md	85	inferred	## 4. Algorithme d'affectation (inféré, cohérent avec les pools)
-IA_Navigation_Collisions\fonctions\06_local_steering.md	5	inferred	**Niveau** : **prouvé** (orchestration, deux noyaux, primitives) + **inféré**
-IA_Navigation_Collisions\fonctions\06_local_steering.md	43	inferred	| `0x350FC0AA` | ancre / cible de formation | **inféré** |
-IA_Navigation_Collisions\fonctions\06_local_steering.md	45	inferred	| `0x3548B443` | service d'évitement | **inféré** |
-IA_Navigation_Collisions\fonctions\07_circumvent.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels
-IA_Navigation_Collisions\fonctions\08_attack_surround.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, deux dispatcheurs) + **inféré**
-IA_Navigation_Collisions\fonctions\08_attack_surround.md	86	inferred	## 4. Algorithme de répartition (inféré, cohérent avec les noyaux)
-IA_Navigation_Collisions\fonctions\09_circling.md	5	inferred	**Niveau** : **prouvé** (orchestration, reset, trois passes) + **inféré**
-IA_Navigation_Collisions\fonctions\09_circling.md	33	partiel	Layout partiel de `0x41D88184` (stride `0x70`) :
-IA_Navigation_Collisions\fonctions\10_area_modifier.md	70	inferred	## 4. Sémantique de l'application (inférée)
-IA_Navigation_Collisions\fonctions\11_path_validation.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels des
-IA_Navigation_Collisions\fonctions\12_height.md	5	inferred	**Niveau** : **prouvé** (orchestration, pools, deux passes) + **inféré**
-IA_Navigation_Collisions\fonctions\13_ai_native.md	9	inferred	**Niveau** : **prouvé** (signatures, boucle, ordre, appels) + **inféré**
-IA_Navigation_Collisions\fonctions\README.md	18	inferred	**Adresse** : 0x...  **Signature** : ...  **Niveau** : prouvé/inféré
-IA_Navigation_Collisions\fonctions\README.md	56	inferred	> composants non nommés sont explicitement marqués **inféré**.
-IA_Navigation_Collisions\fonctions\README.md	96	inferred	| `0x58715FF1` | état de mouvement (label inféré) | `0x10` |
-IA_Navigation_Collisions\fonctions\README.md	99	inferred	| `0x350FC0AA` | ancre / rayon de cible (inféré) | — |
+IA_Navigation_Collisions\02_moteur_fuzzy.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\03_profils_et_assets_ia.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\03_profils_et_assets_ia.md	405	partiel	| `FuzzySetTuningOverride` partiel | les sets absents retombent sur la base | surcharger en connaissance de cause |
+IA_Navigation_Collisions\04_pathfinding.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\04_pathfinding.md	359	hypothese	> `2*CellCountX*CellCountZ + CellCountX + CellCountZ` dans l'hypothèse
+IA_Navigation_Collisions\04_pathfinding.md	480	hypothese	clearance. L'ancienne hypothèse « clearance » est **abandonnée**.
+IA_Navigation_Collisions\05_collisions.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\05_collisions.md	718	reconstruction	### 8.1 Pipeline interne (reconstruction)
+IA_Navigation_Collisions\07_outils_et_methodes.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\07_outils_et_methodes.md	454	reconstruction	8. Marquer chaque affirmation **prouvé / limite / reconstruction** dans la
+IA_Navigation_Collisions\08_echecs_et_pieges.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\09_etat_et_limites.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\09_etat_et_limites.md	120	reconstruction	## 4. Ce qui est reconstruction
+IA_Navigation_Collisions\09_etat_et_limites.md	124	reconstruction	| Pipeline interne de collision (densité → contacts → spéciaux) | reconstruction basée sur les noms et les corps |
+IA_Navigation_Collisions\09_etat_et_limites.md	125	reconstruction	| Résolution des contacts (qui pousse qui, de combien) | reconstruction |
+IA_Navigation_Collisions\09_etat_et_limites.md	234	todo	**limites de méthode**, pas des TODO : voir
+IA_Navigation_Collisions\README.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\README.md	49	reconstruction	| **reconstruction** | code du projet Unity 6, pas le retail | non utilisé ici sauf mention explicite |
+IA_Navigation_Collisions\README.md	187	reconstruction	décompilée), pas ceux d'une reconstruction.
+IA_Navigation_Collisions\fonctions\01_collision_filter.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\02_position_update.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\03_entity_velocity.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\04_spatial_clustering.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\06_local_steering.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\07_circumvent.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\08_attack_surround.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\09_circling.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\09_circling.md	36	partiel	Layout partiel de `0x41D88184` (stride `0x70`) :
+IA_Navigation_Collisions\fonctions\10_area_modifier.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\11_path_validation.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\12_height.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\13_ai_native.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
+IA_Navigation_Collisions\fonctions\README.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **s
 IA_Navigation_Collisions\outils\README.md	263	a_verifier	pointée s'il y en a une. Sert à vérifier qu'un slot `vtable-8` pointe bien vers
 integrations\00_sources_et_preuves.md	90	hypothese	- Aucune affirmation de comportement n'est laissée au niveau « hypothèse » ;
-integrations\05_contraintes.md	72	non_documente	- **`DoozyRuntime`** : cœur de la bibliothèque non documenté ici (hors
 objectives\00_sources_et_preuves.md	63	inferred	- **prouvé / observé / inféré / reconstruction** : voir README §5.
 objectives\00_sources_et_preuves.md	63	reconstruction	- **prouvé / observé / inféré / reconstruction** : voir README §5.
 objectives\00_sources_et_preuves.md	64	inferred	Aucune affirmation « inférée » dans ce dossier.
@@ -219,10 +164,6 @@ objectives\README.md	159	reconstruction	- **reconstruction** : proposition, pas 
 packages\00_sources_et_preuves.md	52	hypothese	| **négatif prouvé** | 0 occurrence après un scan exhaustif de **toutes** les sources (aucune hypothèse résiduelle) |
 packages\00_sources_et_preuves.md	54	hypothese	Aucune conclusion de cette fiche ne repose sur une hypothèse non vérifiée :
 packages\03_resultats_et_verdicts.md	45	hypothese	peut-être inutilisé ». Trois packages **contredisaient** cette hypothèse :
-packages\README.md	32	a_verifier	| `MagicaCloth2` : à vérifier | **UTILISÉ** — 5 classes / 21 composants sur les unités **Kraken** et **RecallShocker** |
-packages\README.md	33	a_verifier	| `Flexalon` : à vérifier | **UTILISÉ** — 3 classes / 1 253 composants (mise en page UI) |
-packages\README.md	34	a_verifier	| `VolumetricWarFogRuntime` : à vérifier | **UTILISÉ** — 2 classes / 12 composants sur les scènes de carte (`RGame1v1`, `RGamePlane`, …) |
-packages\README.md	36	a_verifier	| `Sirenix` (Odin) : à vérifier | **éditeur seulement** — 0 composant ; 1 asset de config `GlobalSerializationConfig` ; attributs `[Conditional]` |
 packages\README.md	37	partiel	| `Febucci` : partiel | **UTILISÉ** — 17 classes / 79 composants (déjà LOT-21) |
 packages\services\01_magicacloth2.md	137	reconstruction	// Forcer une reconstruction après modification :
 quests_social\00_sources_et_preuves.md	49	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
@@ -252,19 +193,7 @@ reseau_et_steam\10_etat_limites_et_questions.md	191	hypothese	**Ancienne hypoth�
 reseau_et_steam\10_etat_limites_et_questions.md	205	todo	> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
 reseau_et_steam\README.md	119	inferred	| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | valeur exacte de l'en-tête `unified-build-version` non capturée |
 reseau_et_steam\README.md	120	reconstruction	| **reconstruction** | code du projet Unity 6 ou du relais, pas le retail | relais Resurrection |
-reseau_et_steam\rgame_generated\01_modele_des_echanges.md	64	inferred	**Qui ouvre quoi** (observé pour le client, inféré pour le serveur à serveur) :
-reseau_et_steam\rgame_generated\01_modele_des_echanges.md	238	inferred	leur topologie est inférée des enveloppes et du code appelant.
 reseau_et_steam\rgame_generated\03_game.md	258	partiel	Un `GameData` partiel (global absent, carte absente, entités manquantes) produit
-reseau_et_steam\rgame_generated\04_common_et_config.md	581	inferred	(export éditeur, base interne, autre service) est **inféré**.
-reseau_et_steam\rgame_generated\04_common_et_config.md	587	inferred	les bits sont inférés des tests du client.
-reseau_et_steam\rgame_generated\05_services_serveur_et_bi.md	51	inferred	est inférée des enveloppes et de `FrontServerIntegration` ; elle n'a pas été
-reseau_et_steam\rgame_generated\05_services_serveur_et_bi.md	751	inferred	**inférée** des enveloppes et du code client ; elle n'a pas été capturée.
-reseau_et_steam\rgame_generated\05_services_serveur_et_bi.md	756	inferred	- `DispatchBase` n'a aucun référent C# ; son rôle de base BI est inféré.
-reseau_et_steam\rgame_generated\06_sim_et_flatbuffers.md	381	inferred	(par système, par frame) est inférée.
-reseau_et_steam\rgame_generated\07_messages_sans_descripteur.md	172	probablement	Il n'est référencé par aucun champ C#. C'est probablement la base commune des
-reseau_et_steam\rgame_generated\07_messages_sans_descripteur.md	249	probablement	part dans le code `RGame` décompilé. Le message sert probablement à filtrer
-reseau_et_steam\rgame_generated\07_messages_sans_descripteur.md	311	inferred	- `DispatchBase` n'a aucun référent : son rôle de base BI est inféré.
-reseau_et_steam\rgame_generated\07_messages_sans_descripteur.md	315	inferred	décompilé ; son usage réel est inféré.
 reseau_et_steam\rgame_generated\08_recettes_et_verification.md	235	partiel	récupéré peut être partiel.
 reseau_et_steam\rgame_generated\08_recettes_et_verification.md	259	reconstruction	numéro différent est une erreur de reconstruction.
 reseau_et_steam\rgame_generated\08_recettes_et_verification.md	308	todo	Select-String -Pattern 'TODO|TBD|placeholder|compléter'
@@ -274,64 +203,19 @@ reseau_et_steam\rgame_generated\08_recettes_et_verification.md	404	reconstructio
 reseau_et_steam\rgame_generated\README.md	109	inferred	| **inféré** | déduit du nom, de la topologie ou du sens du flux, sans observation directe |
 reseau_et_steam\rgame_generated\README.md	110	reconstruction	| **reconstruction** | code du projet Unity 6, du relais ou d'un serveur de test, pas le retail |
 reseau_et_steam\rgame_generated\README.md	128	todo	**Limites de méthode** (pas des TODO ; détail dans
-reseau_et_steam\services\01_front_service.md	444	inferred	**Inféré** : le routage exact vers Account/Data/Party/Matchmaking/Reward.
-reseau_et_steam\services\02_game_service.md	367	inferred	**Inféré** : l'appel à `RewardService` depuis le serveur de jeu.
-reseau_et_steam\services\03_account_service.md	380	inferred	**Inféré** : le routage front → Account, et l'usage des dépendances de fin de
-reseau_et_steam\services\04_data_service.md	288	inferred	**Inféré** : le rôle de magasin et le routage front → Data.
-reseau_et_steam\services\05_discovery_service.md	178	inferred	**Inféré** : l'usage par un launcher ou un outil de découverte.
-reseau_et_steam\services\06_external_service.md	308	inferred	**Inféré** : le routage front → External au login et pour l'inventaire.
-reseau_et_steam\services\07_game_manager_service.md	213	inferred	**Inféré** : le routage front/matchmaking → GameManager.
-reseau_et_steam\services\08_game_manager_internal_game_service.md	220	inferred	**Inféré** : la séquence de démarrage et l'usage de `GameServiceConfig` pour
-reseau_et_steam\services\09_matchmaking_service.md	293	inferred	**Inféré** : le routage front → Matchmaking et Matchmaking → GameManager.
-reseau_et_steam\services\10_party_service.md	345	inferred	**Inféré** : le routage front → Party et Party → front pour les validations.
-reseau_et_steam\services\11_reward_service.md	827	inferred	**Inféré** :
 reseau_et_steam\services\README.md	39	inferred	9. **Preuves et limites** : ce qui est prouvé, observé, inféré ou reconstruit.
 reseau_et_steam\services\README.md	47	inferred	| **inféré** | déduit des noms, des directions et de la topologie, sans capture |
 reseau_et_steam\services\README.md	48	reconstruction	| **reconstruction** | code du projet, pas le build retail |
-reseau_et_steam\services\README.md	391	inferred	## 9. Limites (inférées)
-RGame\02_cycle_de_vie_et_etats.md	64	inferred	| Méthode | Rôle inféré |
-RGame\02_cycle_de_vie_et_etats.md	317	inferred	`Simulation_SimulationShutdownUIFlow`. **Inféré** : il n'est plus atteint par
-RGame\03_services_et_composition.md	158	inferred	**Prouvé** : champs, signatures, files et mutex. **Inféré** : ordre exact des
-RGame\03_services_et_composition.md	312	inferred	**Prouvé** : interfaces et propriétés. **Inféré** : moment exact de l'appel
-RGame\04_reseau_front_et_game.md	318	inferred	**Prouvé** : les types et la méthode. **Inféré** : la politique de sanction
-RGame\04_reseau_front_et_game.md	332	inferred	**Inféré** : la suite de la chaîne de réception.
-RGame\04_reseau_front_et_game.md	428	inferred	**Prouvé** : les callbacks et les types. **Inféré** : la stratégie de retry
-RGame\05_partie_simulation_et_gameplay.md	91	inferred	`SimThread`, les verrous et l'outbox. **Inféré** : la cadence exacte de la
-RGame\05_partie_simulation_et_gameplay.md	210	inferred	**Prouvé** : les champs et les types. **Inféré** : l'ordre d'application des
-RGame\05_partie_simulation_et_gameplay.md	409	inferred	- L'ordre exact des systèmes dans `InitSystems` est inféré.
-RGame\06_donnees_tables_et_progression.md	148	probablement	> « probablement piloté par `RGameRequiredTables` et `RGameInit.Start` ». Les
-RGame\06_donnees_tables_et_progression.md	194	inferred	**Prouvé** : les types et la méthode `FromProto`. **Inféré** : l'ordre exact
-RGame\06_donnees_tables_et_progression.md	241	inferred	**Prouvé** : les champs et leurs offsets. **Inféré** : quels champs sont
-RGame\06_donnees_tables_et_progression.md	316	inferred	**Inféré** : la stratégie de résolution de conflit entre cache local et
-RGame\06_donnees_tables_et_progression.md	370	inferred	champs est inféré.
-RGame\07_options_variables_et_config.md	211	inferred	**Prouvé** : classes, méthodes, clés. **Inféré** : ordre de priorité exact
-RGame\07_options_variables_et_config.md	327	inferred	« désabonner → charger → réabonner ». **Inféré** : la règle exacte « la
 RGame\08_ui_et_viewmodels.md	12	reconstruction	**Renvois** : les écrans, prefabs, canvas et recettes de reconstruction sont
-RGame\08_ui_et_viewmodels.md	388	inferred	- L'ordre exact des handlers dans `UILifecycleOwner` est inféré à partir des
-RGame\10_plateforme_audio_et_telemetrie.md	172	inferred	**Prouvé** : classes, champs, constantes, méthodes, adresses. **Inféré** : la
-RGame\10_plateforme_audio_et_telemetrie.md	411	inferred	**Prouvé** : les méthodes et les types protobuf. **Inféré** : la cadence
-RGame\10_plateforme_audio_et_telemetrie.md	449	inferred	> « replay » sont **inférés** ; seul `Replay.GenerateCrashMetadata()` et
-RGame\10_plateforme_audio_et_telemetrie.md	506	inferred	**Prouvé** : le handler, les configurations et les méthodes. **Inféré** : la
-RGame\11_debug_outils_et_smoke_tests.md	510	inferred	des display classes. **Inféré** : les conditions exactes de succès.
-RGame\12_echecs_limites_et_questions.md	52	inferred	| Les adresses RVA viennent-elles du même build ? | `serveur/analysis/names_index.tsv` | prouvé pour les noms, inféré pour la correspondance exacte |
 RGame\12_echecs_limites_et_questions.md	61	inferred	## 3. Chemins inférés
 RGame\12_echecs_limites_et_questions.md	88	inferred	### 3.2 Chemins encore inférés
 RGame\12_echecs_limites_et_questions.md	114	inferred	Si une fiche affirme un enchaînement, elle doit le marquer **inféré**.
-RGame\12_echecs_limites_et_questions.md	171	inferred	**Inféré** : elle n'est plus atteinte par la FSM actuelle ; c'est un reliquat.
-RGame\12_echecs_limites_et_questions.md	228	inferred	| prouver le nom d'argument de `ReplayFiles` | `ReadVariables` pointe vers `0x6AF170`, adresse partagée | prouver la variable, marquer le nom CLI comme inféré |
 RGame\12_echecs_limites_et_questions.md	245	todo	> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
-RGame\12_echecs_limites_et_questions.md	280	inferred	l'état exact qui précède reste inféré.
-RGame\12_echecs_limites_et_questions.md	286	inferred	16. **Inféré** : `ReadyReplayState` précède `PlayReplayState` dans le flux
-RGame\12_echecs_limites_et_questions.md	364	probablement	| ordre des tables « probablement piloté par `RGameInit.Start` » | ordre **prouvé** dans `RGameInit.Start` : `LoadAllPreMenuTable` puis `LoadAll`, suivis de `Ta
 RGame\12_echecs_limites_et_questions.md	371	inferred	| chaîne de fin de partie présentée comme un enchaînement prouvé | `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `Matc
-RGame\12_echecs_limites_et_questions.md	372	inferred	| sections Bugsnag « game », « config », « replay » | exemples **inférés** : les valeurs ne sont pas lisibles dans les stubs | `CrashMetadata.cs`, `BugsnagCrash
 RGame\README.md	16	reconstruction	- ce n'est pas la reconstruction Unity 6 : elle est dans
 RGame\README.md	20	inferred	chercher, ce qui est prouvé, et ce qui reste inféré. Elle ne recopie pas les
 RGame\README.md	42	inferred	| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | ordre exact de deux transitions FSM |
 RGame\README.md	43	reconstruction	| **reconstruction** | code du projet Unity 6, pas le retail | `ripped_2026_2_0_0_level2_u6` |
-RGame\README.md	110	inferred	| [07_options_variables_et_config.md](07_options_variables_et_config.md) | `VariableRegister`, TOML, ligne de commande, options | variables prouvées, CLI inféré
-RGame\fonctions\01_boot_et_init.md	4	inferred	**inféré** (rôle de quelques `Init` sans `;=`).
-RGame\fonctions\09_plateforme.md	167	inferred	provenance du thread inférée.
 RGame\fonctions\README.md	24	inferred	**Niveau** : prouvé / observé / inféré
 richfx\00_sources_et_preuves.md	48	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 richfx\00_sources_et_preuves.md	48	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
@@ -344,27 +228,23 @@ signals\06_recettes.md	4	reconstruction	tracer un signal, ou greffer un signal d
 signals\06_recettes.md	159	reconstruction	## 5. Ajouter un signal dans une reconstruction
 signals\07_pieges_et_limites.md	23	reconstruction	## 2. Pièges de compilation/reconstruction
 signals\07_pieges_et_limites.md	29	reconstruction	| backing fields privés | les signaux à propriétés get-only ont des champs `<X>k__BackingField` ; en reconstruction, utiliser des propriétés ou des champs `read
-signals\07_pieges_et_limites.md	64	inferred	| `RGame/03` §8 : « ordre de distribution **inféré** » | **prouvé** : ordre d'abonnement (`HandlerCollection.Handle` `0x1817E67A0`) |
 signals\README.md	145	inferred	- **inféré** : déduit de plusieurs faits concordants, sans observation directe ;
 signals\README.md	146	inferred	à ce jour **aucune affirmation de ce dossier n'est « inférée »** : l'ordre de
 signals\README.md	147	inferred	distribution, autrefois « inféré » dans
 signals\README.md	150	reconstruction	- **reconstruction** : proposition, pas le retail.
 signals\fonctions\02_handler_collection_et_ordre.md	3	inferred	**Rôle** : prouver l'**ordre** (point autrefois « inféré »), la réentrance, et
-signals\fonctions\03_cycle_abonnement.md	70	a_verifier	(à vérifier au cas par cas).
 signals\fonctions\05_ajouter_un_signal.md	3	reconstruction	**Rôle** : procédure exacte pour créer un nouveau signal dans une reconstruction
-signals\services\08_ui_navigation_tooltips_et_chargement.md	96	probablement	- **Note** : le producteur est probablement un bouton/timer du
 signals\services\08_ui_navigation_tooltips_et_chargement.md	168	reconstruction	Navigation (reconstruction) :
 signals\services\09_postgame_progression_et_boutique.md	177	reconstruction	Machine post-game (reconstruction fidèle au retail) :
-signals\services\10_ftue_tutoriels_et_debug.md	43	probablement	LOT-01 ; ce signal est probablement réservé au debug.
-signals\services\10_ftue_tutoriels_et_debug.md	70	reconstruction	FSM tutoriel (reconstruction fidèle) :
+signals\services\10_ftue_tutoriels_et_debug.md	71	reconstruction	FSM tutoriel (reconstruction fidèle) :
 signals\services\12_signaux_morts_et_generiques.md	32	reconstruction	**Conséquence pour une reconstruction** : ne pas les implémenter « parce qu'ils
 stack\00_sources_et_preuves.md	53	inferred	- Aucun fait marqué « inféré » ne reste : il devient prouvé (VA/asset) ou mesuré
 stack\00_sources_et_preuves.md	55	reconstruction	- Une valeur « reconstruction » est écrite comme telle.
 stack\README.md	5	reconstruction	du code** (émulateur, patch, reconstruction) sans relire le binaire.
 stack\README.md	23	reconstruction	(journal/Frida) ; **reconstruction** = code que nous écrivons.
 stack\README.md	24	inferred	- Tout fait « inféré » doit être converti en **prouvé** ou en **mesure** avant
+stack\README.md	59	inferred	| [`05_audit_inference.md`](05_audit_inference.md) | audit des mentions « inféré » (tracker) | **vivant** |
 stack\services\13_simulation.md	76	reconstruction	certaines sémantiques de champs restent marquées « reconstruction » dans
-steam\06_craft_et_doublons.md	136	inferred	La rareté vient de `EntitlementConfig` (`ExplicitRarity` ou inférée).
 steam\08_remote_storage.md	142	reconstruction	> (signature + effets observables) ; le détail JSON est une reconstruction
 steam\16_pont_inventaire_steam.md	209	hypothese	plat (pas un appel de vtable) ; l'hypothèse « la vtable est en cause » est
 steam\16_pont_inventaire_steam.md	396	reconstruction	**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
@@ -386,13 +266,10 @@ ui_menus\01_pile_retail.md	5	inferred	Statut : **complet** pour la structure. Le
 ui_menus\01_pile_retail.md	72	reconstruction	## 3. Retail et reconstruction : ne pas mélanger
 ui_menus\01_pile_retail.md	81	reconstruction	| `unity/MainProjectBuild2/` et projet Unity 6 | reconstruction / tests | prototypage seulement |
 ui_menus\01_pile_retail.md	84	reconstruction	La reconstruction Unity 6 (`MenuController`, `ScreenCatalog`, prefabs
-ui_menus\02_boot.md	6	inferred	branche `UpdateVisibility` restent partiellement inférées.
-ui_menus\02_boot.md	298	reconstruction	[08_recette_menu.md](08_recette_menu.md) pour la reconstruction pas à pas.
-ui_menus\03_flow_graph.md	280	probablement	ni par un autre prefab. Il est probablement un écran hérité ou alternatif. Il
-ui_menus\03_flow_graph.md	283	reconstruction	## 10. Conséquences pour une reconstruction
-ui_menus\03_flow_graph.md	292	reconstruction	nœud d'écran dans une reconstruction, mais il faut conserver les `ButtonId`.
+ui_menus\02_boot.md	300	reconstruction	[08_recette_menu.md](08_recette_menu.md) pour la reconstruction pas à pas.
+ui_menus\03_flow_graph.md	284	reconstruction	## 10. Conséquences pour une reconstruction
+ui_menus\03_flow_graph.md	293	reconstruction	nœud d'écran dans une reconstruction, mais il faut conserver les `ButtonId`.
 ui_menus\04_canvas_et_prefabs.md	426	inferred	prouvés ou inférés.
-ui_menus\05_runtime.md	83	inferred	Le booléen `[+0x30][+0x10]` est **inféré** comme l'état « UI 3D / cockpit
 ui_menus\06_viewmodels_bindy.md	342	reconstruction	dans une reconstruction.
 ui_menus\06_viewmodels_bindy.md	356	reconstruction	Bindy passe par réflexion, un reconstruction en C# doit exposer des setters
 ui_menus\07_donnees_et_localisation.md	6	partiel	localisation ; **partiel pour le contenu textuel**, limité pour l'instant aux
@@ -408,43 +285,30 @@ ui_menus\09_echecs_et_pieges.md	198	reconstruction	C'est un comportement **norma
 ui_menus\09_echecs_et_pieges.md	242	reconstruction	## 14. La reconstruction Unity 6 n'est pas une preuve
 ui_menus\09_echecs_et_pieges.md	245	reconstruction	**reconstruction** :
 ui_menus\11_etat_et_verifications.md	68	todo	> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
-ui_menus\11_etat_et_verifications.md	74	probablement	| `PlayMainScreen` | probablement hérité | id `15`, aucun lien entrant | nul pour le menu actuel |
-ui_menus\11_etat_et_verifications.md	83	inferred	| choix du type de pool | création **prouvée** dans `UIPoolManager.Init` ; condition `IsModal` inférée | `Init` construit `UIObjectCollectionPool` et `UIObjectM
-ui_menus\11_etat_et_verifications.md	84	inferred	| affectation concrète des buckets | inférée | constantes inlinées dans le binaire | granularité de libération |
 ui_menus\11_etat_et_verifications.md	86	reconstruction	Ces points ne bloquent pas la reconstruction structurelle. Ils bloquent une
 ui_menus\11_etat_et_verifications.md	319	todo	> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../LEDGER/04_points_ouverts.md).
 ui_menus\12_glossaire.md	210	reconstruction	| **retail** | le vrai build du jeu, par opposition à la reconstruction Unity 6. |
 ui_menus\12_glossaire.md	211	reconstruction	| **reconstruction** | projet Unity 6 du dépôt (`MenuController`, `ScreenCatalog`). Banc d'essai, pas preuve. |
 ui_menus\13_atlas_et_sprites.md	6	partiel	découpe, `settingsRaw`, maillages). **Partiel** pour les sprites hors atlas et
 ui_menus\14_ecrans_deck_shop_battlepass.md	339	reconstruction	prévisualisation), comme pour `MinimapFogOfWar`. Pour une reconstruction :
-ui_menus\15_dialogues_secondaires.md	118	probablement	flux Steam. Le bonus n'est pas lié dans ce prefab : il est probablement lu par
-ui_menus\15_dialogues_secondaires.md	140	probablement	`FirstValue` de `ShopPurchaseItemVM` (probablement `CanPurchaseItem`) pour
-ui_menus\15_dialogues_secondaires.md	192	inferred	Chaîne inférée, cohérente avec les champs et les méthodes :
-ui_menus\15_dialogues_secondaires.md	323	probablement	externe ; c'est probablement un bouton d'équipement qui recharge la même
-ui_menus\15_dialogues_secondaires.md	705	reconstruction	**Conséquence pour une reconstruction** : si on remplace les `Take<T>()` par
-ui_menus\15_dialogues_secondaires.md	800	inferred	| `-518163228` | `Doozy.UIManager.UIContainer` (inféré) | les 22 | conteneur Doozy, pas un VM de jeu |
+ui_menus\15_dialogues_secondaires.md	706	reconstruction	**Conséquence pour une reconstruction** : si on remplace les `Take<T>()` par
 ui_menus\README.md	7	reconstruction	**Hors périmètre** : le client Unity 6 `E:\BattleAcesPlayer\BattleAces.exe` est un autre build ; le projet Unity 6 du dépôt est une reconstruction, pas une preu
 ui_menus\README.md	82	inferred	| **Inféré** | Déduit de plusieurs faits, sans symbole explicite | Le cockpit n'est pas chargé dans ce build ; `CanvasType.World*` retombe sur `UIMenuCanvas` |
 ui_menus\README.md	83	reconstruction	| **Reconstruction** | Code du projet Unity 6, utile pour tester mais non retail | `MenuController`, `ScreenCatalog`, prefabs instanciés à la main |
-ui_menus\README.md	118	probablement	- le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
 ui_menus\services\01_bootstrap_et_ordre_de_chargement.md	52	reconstruction	`RGameInit` ne connaît pas `RGameManagers` : il charge un `GameSceneSO` (`PersistentManagersSO`), puis lit `SceneAddress`. **Ne pas coder `RGameManagers` en dur
 ui_menus\services\01_bootstrap_et_ordre_de_chargement.md	91	reconstruction	**Point important** : `LoadAllPreMenuTable` est **attendu** avant la scène managers ; `LoadAll` peut chevaucher l'affichage du menu. Une reconstruction qui atte
 ui_menus\services\01_bootstrap_et_ordre_de_chargement.md	169	reconstruction	## 4. Recette de reconstruction
 ui_menus\services\01_bootstrap_et_ordre_de_chargement.md	226	reconstruction	`RGameInit` utilise `_loadingFinish` et `TriggerUIFinish`. Dans une reconstruction, exposer un `Task Completion` plutôt qu'un booléen : un booléen ne dit pas si
 ui_menus\services\02_tables_de_donnees.md	104	reconstruction	Chaque `LoadAll*` retourne une **liste de `Task`** ; c'est l'appelant (`RGameInit.Start`) qui fait `Task.WhenAll`. Une reconstruction doit conserver ce contrat 
 ui_menus\services\02_tables_de_donnees.md	231	reconstruction	## 5. Recette de reconstruction
-ui_menus\services\03_addressables_et_memoire.md	52	inferred	**Preuve** : l'énumération est dans `RGame.Const/Uncapped/RGameConsts.cs`. L'affectation concrète des chargements est **inférée** : les constantes sont inlinées
 ui_menus\services\03_addressables_et_memoire.md	54	reconstruction	> Conséquence pratique : dans une reconstruction, utiliser les mêmes **noms** et la même **granularité**, pas forcément les mêmes numéros.
 ui_menus\services\03_addressables_et_memoire.md	157	reconstruction	## 4. Recette de reconstruction
-ui_menus\services\04_localisation_service.md	152	inferred	**Inféré** : `LocalizeStringBindTMP` ne s'abonne pas à `LocalizationSettings.SelectedLocaleChanged`. Si on change de locale à chaud, les textes déjà affichés pe
-ui_menus\services\04_localisation_service.md	152	reconstruction	**Inféré** : `LocalizeStringBindTMP` ne s'abonne pas à `LocalizationSettings.SelectedLocaleChanged`. Si on change de locale à chaud, les textes déjà affichés pe
+ui_menus\services\04_localisation_service.md	152	reconstruction	**Prouvé (négatif)** : la classe `LocalizeStringBindTMP` n'expose ni `OnEnable`/`OnDisable` ni abonnement à `LocalizationSettings.SelectedLocaleChanged` (seul `
 ui_menus\services\04_localisation_service.md	176	reconstruction	## 4. Recette de reconstruction
 ui_menus\services\05_uiprefabtable_et_catalogue.md	151	reconstruction	## 5. Recette de reconstruction
-ui_menus\services\06_uipoolmanager_et_pools.md	141	inferred	les deux constructeurs est **inféré** de `IsModal`, mais les deux `newobj` et
-ui_menus\services\06_uipoolmanager_et_pools.md	244	reconstruction	## 4. Recette de reconstruction
+ui_menus\services\06_uipoolmanager_et_pools.md	245	reconstruction	## 4. Recette de reconstruction
 ui_menus\services\07_uilifecycleowner_et_viewmodels.md	192	reconstruction	## 5. Recette de reconstruction
-ui_menus\services\08_uimenucontroller_et_navigation.md	70	inferred	Le booléen `[+0x30][+0x10]` est **inféré** comme « UI 3D / cockpit actif ». `OnCockpitLoaded` et `On3dUIEnabledChanged` rappellent `UpdateVisibility(true)`.
-ui_menus\services\08_uimenucontroller_et_navigation.md	235	reconstruction	## 5. Recette de reconstruction
+ui_menus\services\08_uimenucontroller_et_navigation.md	238	reconstruction	## 5. Recette de reconstruction
 ui_menus\services\09_flow_graph_service.md	167	reconstruction	## 5. Recette de reconstruction
 ui_menus\services\10_uipopupcontroller_et_dialogues.md	161	reconstruction	## 5. Recette de reconstruction
 ui_menus\services\11_uiloginflowcontroller.md	182	reconstruction	## 6. Recette de reconstruction
@@ -454,45 +318,30 @@ ui_menus\services\12_canvas_et_rendu.md	185	reconstruction	## 6. Recette de reco
 ui_menus\services\13_notifications_et_postgame.md	210	reconstruction	## 4. Recette de reconstruction
 ui_menus\services\README.md	28	inferred	| **Inféré** | déduit d'un ensemble cohérent, sans symbole direct |
 ui_menus\services\README.md	29	reconstruction	| **Reconstruction** | proposition pour le projet Unity 6, non retail |
-ui_menus\services\README.md	122	inferred	**Reste inféré** :
-ui_menus\services\README.md	124	inferred	- le choix exact du type de pool (`IsModal` → `UIObjectModalPool`, sinon `UIObjectCollectionPool`) : les deux constructeurs et les deux seules sous-classes sont
 ui_menus\shaders\01_pipeline_et_compositing.md	51	reconstruction	> **Conséquence pour une reconstruction** : si vous n'implémentez pas `BlurCustomPass`, aucun shader UI ne produira de flou. Il faut soit un blit gaussien sépar
 ui_menus\shaders\01_pipeline_et_compositing.md	166	reconstruction	## 5. Ce qui manque dans une reconstruction Unity 6
-ui_menus\shaders\02_sg_ui_blur.md	41	reconstruction	// 1. Reconstruction de l'UV écran
-ui_menus\shaders\02_sg_ui_blur.md	79	inferred	`m_CommonParameters` est **vide** pour cette passe : les noms ne sont pas attachés aux offsets. La table de noms de la passe contient néanmoins `_RTScale`, `_Of
-ui_menus\shaders\03_sg_ui_hologram.md	84	probablement	`cb1[0]` (offset 0) n'est pas lu par le pixel shader : il correspond probablement à `_MainTex_ST`, inutilisé.
+ui_menus\shaders\02_sg_ui_blur.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le s
+ui_menus\shaders\02_sg_ui_blur.md	44	reconstruction	// 1. Reconstruction de l'UV écran
 ui_menus\shaders\03_sg_ui_hologram.md	133	reconstruction	## 4. Reconstruction
 ui_menus\shaders\05_sg_ui_minimap.md	163	reconstruction	`FogOfWarOverlayPass` fait partie des custom passes du jeu absentes de HDRP 17.6 (voir `Documentation/HDRP/06_hdrp_et_rendu.md`). Pour une reconstruction, il fa
 ui_menus\shaders\07_ui_glow.md	81	reconstruction	Le `ZTest` sérialisé porte le **nom** `unity_GUIZTestMode` et non une valeur fixe : c'est le `Canvas` qui fournit la comparaison réelle au moment du rendu. Ne p
-ui_menus\shaders\07_ui_glow.md	270	probablement	Le matériau a probablement été dupliqué depuis un matériau HDRP puis son shader a été remplacé par `UI/Glow`. Unity conserve les propriétés sérialisées qui ne s
 ui_menus\shaders\07_ui_glow.md	437	reconstruction	12. **Le bloom n'est pas dans le shader.** La `UI Camera` a `EnableBloom: 0` dans son compositing (voir [01](01_pipeline_et_compositing.md)). Les valeurs > 1 de
 ui_menus\shaders\08_tmp_sdf.md	990	partiel	9. **Le header `.asm` n'annote pas `_GlowColor` ni `_ClipRect`.** `m_CommonParameters` est partiel. Les offsets `cb0[20]`, `cb0[21]`, `cb0[23].x`, `cb0[26]` son
 ui_menus\shaders\08_tmp_sdf.md	995	reconstruction	14. **Le bloom n'est pas dans le shader.** Les valeurs HDR `(2,2,2)` du `Bold Glow` saturent à blanc sans bloom. La `UI Camera` a `EnableBloom: 0` dans son comp
 ui_menus\shaders\09_materiaux_et_valeurs.md	90	reconstruction	La dernière ligne est une **référence manquante** dans `UIInGameContent.prefab` : `m_Shader`/`m_Material` pointe sur le GUID nul `0000…f000…`. Ce n'est pas un m
-ui_menus\shaders\09_materiaux_et_valeurs.md	474	probablement	Sur les 49 matériaux, **2 seulement** sont référencés par les prefabs : `Portrait_001_Default` (77 références, 8 prefabs) et `Banner_Ghosts_01` (48 références, 
 ui_menus\shaders\10_recettes_hlsl_et_shadergraph.md	5	reconstruction	**Périmètre** : reconstruction Unity 6 / HDRP 17.x. Le build retail est en Unity `2022.3.40f1` / HDRP `17.6.0`, mais les shaders Canvas et les Shader Graph se r
 ui_menus\shaders\10_recettes_hlsl_et_shadergraph.md	231	reconstruction	**Attention** : `UiValueNoise` est une **reconstruction** (hash + interpolation lisse), pas le hash LCG exact du portrait. Pour une correspondance bit à bit, re
 ui_menus\shaders\10_recettes_hlsl_et_shadergraph.md	392	reconstruction	Le flou retail est un custom pass gaussien séparable, `_radius: 16`, `_sampleCount: 25`, injecté après `SceneCameraCopy`. Squelette de reconstruction :
 ui_menus\shaders\10_recettes_hlsl_et_shadergraph.md	514	reconstruction	`SceneCameraCopy` doit être exécuté **avant** ce pass : il copie la couleur de la caméra principale dans la cible que lit l'UI. Dans une reconstruction minimale
-ui_menus\shaders\11_animations_et_transitions.md	3	reconstruction	**But** : expliquer comment les menus retail apparaissent, bougent, clignotent et disparaissent, puis donner une recette fidèle pour rejouer ces transitions dan
-ui_menus\shaders\11_animations_et_transitions.md	16	inferred	| Ordre exact aller/retour d'un cycle PingPong | IL de `GetAdjustedProgress` + données | **Inféré** |
-ui_menus\shaders\11_animations_et_transitions.md	336	inferred	4. **`Initialize()` est différé.** Il démarre la coroutine `InitializeLater` ; les références et la validation du `CanvasGroup` sont donc prêtes au plus tôt à l
-ui_menus\shaders\11_animations_et_transitions.md	414	inferred	`Loops = 0` signifie **une seule passe**. `Loops = -1` signifie **infini**. `Loops = 5` produit 5 cycles : c'est ce que montrent les `CountdownTimer` (5 bracket
-ui_menus\shaders\11_animations_et_transitions.md	868	inferred	Le câblage est prouvé dans `UIInGameContent.prefab`. Le corps IL exact qui les joue n'a pas été récupéré (`Invalid instruction` sur `CommandPanel`), mais `PlayT
-ui_menus\shaders\11_animations_et_transitions.md	1232	reconstruction	Les formules Penner ci-dessus sont la reconstruction standard ; seules les quatre `Easy` et `OutQuart` sont directement vérifiées dans le binaire. Pour un rendu
-ui_menus\shaders\11_animations_et_transitions.md	1297	reconstruction	doit plus être marquée « reconstruction ».
-ui_menus\shaders\12_pieges_et_limites.md	12	inferred	| **Inféré** | déduit d'un ensemble cohérent, mais sans preuve directe |
-ui_menus\shaders\12_pieges_et_limites.md	13	reconstruction	| **Reconstruction** | proposition pour le projet Unity 6, non retail |
-ui_menus\shaders\12_pieges_et_limites.md	20	partiel	2. **Lire `m_CommonParameters` pour reconstruire un constant buffer pixel.** Pour SSU et TMP, il est partiel ou vide. Les layouts réels viennent des **parameter
-ui_menus\shaders\12_pieges_et_limites.md	259	partiel	| `m_CommonParameters` | reconstruire les cbuffers pixel | partiel/vide, annotations fausses | parameter blobs par étape |
-ui_menus\shaders\12_pieges_et_limites.md	264	inferred	| Sondes `CommandPanel` | récupérer le corps IL qui joue `FadeOut` | `Invalid instruction` / `Jump target not found` | câblage prouvé + lecture reverse inférée 
-ui_menus\shaders\12_pieges_et_limites.md	276	reconstruction	| 1 | Le code source réel des shaders du jeu est absent (`DummyShaderTextExporter`) | pas de source HLSL officielle | reconstruction depuis `m_ParsedForm`, maté
-ui_menus\shaders\12_pieges_et_limites.md	277	inferred	| 2 | `m_CommonParameters` manque pour les passes HDRP de `SG_UiBlur` / `SG_UiMinimap` | association nom ↔ offset **inférée** | noms lus dans les instructions e
-ui_menus\shaders\12_pieges_et_limites.md	281	a_verifier	| 6 | Les en-têtes `.asm` n'annotent pas `_ClipRect` implicite (64 / 416) | offset à vérifier à la main | lire l'instruction `cb0[4]` / `cb0[26]` | étendre `_ui
-ui_menus\shaders\12_pieges_et_limites.md	283	inferred	| 8 | Le corps IL de `CommandPanel` qui joue `_fadeInTechAnimations` / `_fadeOutTechAnimations` n'est pas récupéré | sens de `FadeOut` inféré | `PlayReverse()` 
-ui_menus\shaders\12_pieges_et_limites.md	285	inferred	| 10 | Les déclencheurs des dialogues `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` sont inférés | enchaînement non prouvé | suivre `UIPrefabTable` et le
-ui_menus\shaders\12_pieges_et_limites.md	286	inferred	| 11 | ~~L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est inféré~~ **résolu le 01/11** | désassemblage des deux 
-ui_menus\shaders\12_pieges_et_limites.md	298	inferred	1. **Source** : la valeur vient-elle d'un asset, d'un DXBC ou d'un dump IL ? Sinon, la marquer **Inféré**.
+ui_menus\shaders\11_animations_et_transitions.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le s
+ui_menus\shaders\11_animations_et_transitions.md	6	reconstruction	**But** : expliquer comment les menus retail apparaissent, bougent, clignotent et disparaissent, puis donner une recette fidèle pour rejouer ces transitions dan
+ui_menus\shaders\11_animations_et_transitions.md	1235	reconstruction	Les formules Penner ci-dessus sont la reconstruction standard ; seules les quatre `Easy` et `OutQuart` sont directement vérifiées dans le binaire. Pour un rendu
+ui_menus\shaders\11_animations_et_transitions.md	1300	reconstruction	doit plus être marquée « reconstruction ».
+ui_menus\shaders\12_pieges_et_limites.md	3	inferred	> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le s
+ui_menus\shaders\12_pieges_et_limites.md	16	reconstruction	| **Reconstruction** | proposition pour le projet Unity 6, non retail |
+ui_menus\shaders\12_pieges_et_limites.md	23	partiel	2. **Lire `m_CommonParameters` pour reconstruire un constant buffer pixel.** Pour SSU et TMP, il est partiel ou vide. Les layouts réels viennent des **parameter
+ui_menus\shaders\12_pieges_et_limites.md	262	partiel	| `m_CommonParameters` | reconstruire les cbuffers pixel | partiel/vide, annotations fausses | parameter blobs par étape |
+ui_menus\shaders\12_pieges_et_limites.md	279	reconstruction	| 1 | Le code source réel des shaders du jeu est absent (`DummyShaderTextExporter`) | pas de source HLSL officielle | reconstruction depuis `m_ParsedForm`, maté
 ui_menus\shaders\README.md	13	partiel	| Algorithme | désassemblage DXBC (`_ui_shader_asm_annotated/`) | **Prouvé** pour les shaders UI critiques ; partiel pour les passes HDRP sans `m_CommonParamete
 ui_menus\shaders\README.md	15	reconstruction	Les formules proposées dans les fiches sont soit recopiées de l'assembleur, soit marquées **Reconstruction** quand elles ne font que reproduire l'effet visible.
 ui_menus\shaders\README.md	119	reconstruction	## Reconstruction dans le projet Unity
@@ -509,7 +358,6 @@ utils\08_verifications.md	57	inferred	ci-dessous, pour affirmer qu'aucune affirm
 vfx\05_instanced_vfx_et_binders.md	229	reconstruction	## 8. Recette de reconstruction
 vfx\13_recettes.md	5	reconstruction	**reconstruction**.
 vfx\README.md	119	reconstruction	- **Reconstruction** : proposition pour reproduire, non retail.
-warpath\04_progression_et_niveaux.md	186	hypothese	Hypothèse : 5 paliers, seuils `[0, 100, 250, 450, 700]` (XP cumulée), joueur à
 warpath\06_premium_et_achat_de_niveaux.md	209	reconstruction	### 3.6 Reconstruction du maillon manquant
 warpath\06_premium_et_achat_de_niveaux.md	242	reconstruction	niveau. Elle est explicitement marquée **reconstruction**, pas retail.
 warpath\06_premium_et_achat_de_niveaux.md	273	reconstruction	### 4.2 Achat de niveaux (reconstruction)

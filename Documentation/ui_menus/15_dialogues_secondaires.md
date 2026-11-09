@@ -115,8 +115,8 @@ liaison ; elle référence cinq blocs `HardCurrencyPurchaseVM` via
 
 Chaque bloc `HCn` est une offre distincte. `HardCurrencyPurchaseVM` expose
 `Price`, `PurchaseCount` et `Bonus`, et sa méthode `StartPurchase()` lance le
-flux Steam. Le bonus n'est pas lié dans ce prefab : il est probablement lu par
-le modèle ou affiché ailleurs. Les cinq composants enfants ne sérialisent que
+flux Steam. Le bonus n'est pas lié dans ce prefab (**limite** : lu par le
+modèle ou affiché ailleurs). Les cinq composants enfants ne sérialisent que
 `_bindings` ; les prix et quantités sont injectés à l'exécution.
 
 ### 3.2 `39` — `Shop_PurchaseItemDialog` / `ShopPurchaseItemVM`
@@ -137,8 +137,8 @@ l'ensemble de la sélection :
 | `HC` | `-508172582` `DigitalCurrencyVM` | `Count` → `HCText.text` |
 
 Le `BindableBoolLogicOperator` combine `ReleasesInOB` avec la valeur booléenne
-`FirstValue` de `ShopPurchaseItemVM` (probablement `CanPurchaseItem`) pour
-piloter le bouton HC. `InsufficientType` alimente aussi `FirstValue`, donc le
+`FirstValue` de `ShopPurchaseItemVM` (**limite** : `CanPurchaseItem` est le
+candidat cohérent) pour piloter le bouton HC. `InsufficientType` alimente aussi `FirstValue`, donc le
 bouton et le message d'erreur partagent la même source.
 
 `ShopPurchaseItemVM` référence un `RewardItemVM` par `_entitlementRewardVM`.
@@ -189,7 +189,8 @@ Le champ `_rewardConfirmationKey` vaut `36` dans
 sa grille avec `InitializeNewRewardItem()` et des `RewardItemVM` ; `IntKey`
 identifie l'objet acheté.
 
-Chaîne inférée, cohérente avec les champs et les méthodes :
+Chaîne de navigation (`109` → `36` **prouvée** par `_rewardConfirmationKey=36` ;
+`39`/`70` → `109` **non sérialisé** = limite) :
 
 ```text
 39 Shop_PurchaseItemDialog ──┐
@@ -320,8 +321,8 @@ quelconque.
 Piège : `BattlePass_ItemConfirmationDialog.prefab` contient un
 `ShowUIObjectComponent` sur `EquipCosmetic` qui cible `71`, c'est-à-dire
 **lui-même**. Ce n'est pas un prefab distinct ni une preuve d'ouverture
-externe ; c'est probablement un bouton d'équipement qui recharge la même
-confirmation avec un autre modèle.
+externe ; c'est un bouton d'équipement qui recharge la même confirmation avec
+un autre modèle (**limite** : pas de prefab distinct).
 
 ### 4.3 `43` — `Battlepass_SeasonEndDialog` / `UIBattlepassSeasonEndVM`
 
@@ -797,7 +798,7 @@ Les scripts spécifiques aux dialogues sont :
 | `-508172582` | `DigitalCurrencyVM` | `31`, `39`, `41`, `70`, `74`, `88` | solde SC/HC |
 | `1957982039` | `FeatureToggleVM` | `39`, `74` | `ReleasesInOB` |
 | `1436145482` | `BindableBoolLogicOperator` | `39`, `88` | combinaison de booléens |
-| `-518163228` | `Doozy.UIManager.UIContainer` (inféré) | les 22 | conteneur Doozy, pas un VM de jeu |
+| `-518163228` | `Doozy.UIManager.UIContainer` | les 22 | conteneur Doozy, pas un VM de jeu (prouvé : champs `OnStartBehaviour`, `OnShowCallback`, `AutoSelectTarget` de `UIContainer`) |
 | `1301386320`, `2055770883` | composants UI communs | plusieurs | plumbing de canvas/raycast, sans bindings |
 
 Le script `-518163228` est présent sur presque tous les prefabs avec les

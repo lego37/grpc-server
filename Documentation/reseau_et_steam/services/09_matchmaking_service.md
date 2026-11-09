@@ -290,7 +290,8 @@ de `MatchmakingQueueUpdate` et `MatchmakingPartyMember`.
 `matchmaking_queue_update` puis `matchmaking_game_found_notification` ; il
 remplit `game_mode` parce que le client en a besoin.
 
-**Inféré** : le routage front → Matchmaking et Matchmaking → GameManager.
+**Limite (externe)** : le routage front → Matchmaking et Matchmaking → GameManager
+n'est pas observable (backend non livré ; `../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucune capture d'un vrai matchmaking. Les règles de formation
 (MMR, région, latence, groupe) ne sont pas dans le contrat protobuf.

@@ -217,8 +217,9 @@ game_shutdown {
 
 **Observé** : aucun flux interne réel ; FrontEmu ne l'implémente pas.
 
-**Inféré** : la séquence de démarrage et l'usage de `GameServiceConfig` pour
-annoncer l'adresse au front.
+**Limite (externe)** : la séquence de démarrage et l'usage de `GameServiceConfig`
+pour annoncer l'adresse au front ne sont pas observables (backend non livré ;
+`../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : la politique d'arrêt (qui décide, quand, avec quel délai) n'est
 pas prouvée. Le contrat permet l'ordre et l'acquittement ; il ne dit pas qui

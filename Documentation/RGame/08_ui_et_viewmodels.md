@@ -385,8 +385,10 @@ Il est mis à jour par `AccountService` (flags serveur) et par
   des écrans est dans [`../ui_menus/`](../ui_menus/README.md).
 - Les transitions Doozy (`UIContainer`) ne sont pas détaillées : elles sont
   propres au package.
-- L'ordre exact des handlers dans `UILifecycleOwner` est inféré à partir des
-  tableaux et des interfaces.
+- L'ordre des handlers dans `UILifecycleOwner` est **prouvé** : `Initialize`
+  (`0x3C8E8A0`) parcourt `_initializeHandlers` (`+0x50`) et appelle
+  `IInitializeHandler.Initialize()` dans l'ordre du tableau (idem `_createHandlers`
+  `+0x48`, `_resetHandlers` `+0x58`, `_destroyHandlers` `+0x60`).
 - Les bindings sont déclarés dans les prefabs ; le dump ne permet pas de
   reconstituer tous les liens propriété ↔ composant.
 - `UIMenuController.Initialize` et `UIGameController.SetContentVisibility` sont

@@ -178,8 +178,11 @@ dédié : c'est un ancien état, conservé pour compatibilité.
 - `TransitionOut` (`0x183DEE570`) dépile le listener set, retire le receiver
   `UIObjectRequestSignal` et poste un signal.
 
-**Inféré** : `[singleton+0x30] → [+0x1B0]` est la porte « présentation de la
-carte terminée ». La chaîne exacte du champ n'est pas nommée dans le dump.
+**Prouvé** : la chaîne est `state.Context` (`FSMState<>.Context`, `+0x18`) →
+`RGameSingleton.PlayerGameInstance` (`+0x30`) → `RGameInstance.Simulation`
+(`+0x10`) → `Simulation.IsCatchingUp` (`+0x1B0`). La transition
+(`FSMState.TransitionTo`, `0x1804DD1D0`, retourne `FSMStatus.Transition`) n'a
+lieu que si `_isGameUILoaded` (`+0x20`) **et** `!IsCatchingUp`.
 
 ### 4.4 `RGameInGameState`
 

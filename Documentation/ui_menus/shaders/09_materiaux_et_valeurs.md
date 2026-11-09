@@ -471,7 +471,7 @@ Les 23 autres `GUI SSU` et l'autre `Additive SSU` sont référencés.
 
 ### 5.2 Portraits
 
-Sur les 49 matériaux, **2 seulement** sont référencés par les prefabs : `Portrait_001_Default` (77 références, 8 prefabs) et `Banner_Ghosts_01` (48 références, 9 prefabs). Les 47 autres portraits existent dans le bundle et sont probablement sélectionnés par code (émotion, personnage), mais aucun lien sérialisé ne le prouve dans les 131 prefabs. Ne pas les supprimer sur la seule base du comptage.
+Sur les 49 matériaux, **2 seulement** sont référencés par les prefabs : `Portrait_001_Default` (77 références, 8 prefabs) et `Banner_Ghosts_01` (48 références, 9 prefabs). Les 47 autres portraits existent dans le bundle et sont sélectionnés par code (émotion, personnage) — **limite** : aucun lien sérialisé ne le prouve dans les 131 prefabs. Ne pas les supprimer sur la seule base du comptage.
 
 ### 5.3 TMP
 

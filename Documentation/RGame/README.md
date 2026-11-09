@@ -107,7 +107,7 @@ pas confondre les deux.
 | [04_reseau_front_et_game.md](04_reseau_front_et_game.md) | gRPC, front, matchmaking, connexion de partie, inputs | première version |
 | [05_partie_simulation_et_gameplay.md](05_partie_simulation_et_gameplay.md) | `Simulation`, `RGameInstance`, systèmes, unités, IA | première version |
 | [06_donnees_tables_et_progression.md](06_donnees_tables_et_progression.md) | tables Addressables, `StaticGameData`, progression, inventaire | première version |
-| [07_options_variables_et_config.md](07_options_variables_et_config.md) | `VariableRegister`, TOML, ligne de commande, options | variables prouvées, CLI inférée |
+| [07_options_variables_et_config.md](07_options_variables_et_config.md) | `VariableRegister`, TOML, ligne de commande, options | variables et CLI prouvées |
 | [08_ui_et_viewmodels.md](08_ui_et_viewmodels.md) | architecture UI, ViewModels, contrôleurs, pools, bindings | première version |
 | [09_replay.md](09_replay.md) | API `Replay`, FSM de lecture, intégration, renvoi HDRP | FSM et coroutine prouvées |
 | [10_plateforme_audio_et_telemetrie.md](10_plateforme_audio_et_telemetrie.md) | Steam, audio, télémétrie, crash reporting | première version |

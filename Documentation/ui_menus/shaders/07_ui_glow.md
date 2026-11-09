@@ -267,7 +267,7 @@ Le prefab contient aussi des copies « shadow » de ces blocs (`LoadingTextShado
 
 ### 5.3 Pourquoi un matériau HDRP Lit a des résidus
 
-Le matériau a probablement été dupliqué depuis un matériau HDRP puis son shader a été remplacé par `UI/Glow`. Unity conserve les propriétés sérialisées qui ne sont plus déclarées, et les mots-clés invalides (`m_InvalidKeywords`). C'est fréquent dans ce build : ne jamais déduire l'état d'un matériau UI de la liste complète de ses propriétés. Il faut recouper avec :
+Le matériau a été dupliqué depuis un matériau HDRP puis son shader a été remplacé par `UI/Glow`. Unity conserve les propriétés sérialisées qui ne sont plus déclarées, et les mots-clés invalides (`m_InvalidKeywords`). C'est fréquent dans ce build : ne jamais déduire l'état d'un matériau UI de la liste complète de ses propriétés. Il faut recouper avec :
 
 1. les propriétés déclarées dans `m_PropInfo` du shader ;
 2. les layouts `m_CommonParameters` / parameter blobs ;

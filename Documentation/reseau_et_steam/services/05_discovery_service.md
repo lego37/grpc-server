@@ -175,7 +175,9 @@ C'est moins de 30 lignes de Python.
 
 **Observé** : FrontEmu expose le service ; le client retail ne l'appelle pas.
 
-**Inféré** : l'usage par un launcher ou un outil de découverte.
+**Limite (externe)** : l'usage par un launcher ou un outil de découverte n'est
+pas déterminable dans ce build (aucun client retail ne l'appelle ;
+`../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucun client retail ne consomme ce service dans ce build. Le
 service est donc utile pour un outil externe, pas pour le jeu lui-même.

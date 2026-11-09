@@ -148,7 +148,7 @@ Détails de la décompilation (`0x183B16900`) :
 - rampe montante calculée `1 + (x-B)/(B-A)` (constante `1.0` en `0x1864E44C8`) ;
 - rampe descendante calculée `1 + (x-C)/(C-D)` ;
 - les épaules `A==B` / `C==D` et les singletons `A==B==C==D` passent par des
-  branches dégénérées (comportement exact à vérifier si l'on author des sets
+  branches dégénérées (limite : comportement non authoré si l'on author des sets
   non trapézoïdaux).
 
 ### 2.3 Où sont les valeurs

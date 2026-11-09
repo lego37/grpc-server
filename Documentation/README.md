@@ -107,7 +107,7 @@ et les fiches de chaque domaine.
 | `Simulation.dll` | `fuzzylogicai.dll` | chargement dynamique, **non chargée en partie** |
 | client | `FrontService` | gRPC bidirectionnel |
 | client | `GameService` | gRPC bidirectionnel (une connexion par partie) |
-| front | 9 services backend | gRPC (topologie inférée, non capturée) |
+| front | 9 services backend | gRPC (**limite externe** : topologie non capturée, backend non livré — `LEDGER/04` §2) |
 | UI | services UI | bootstrap, tables, localisation, pools, canvas, notifications |
 | HDRP | shaders/matériaux | HDRP 17.6 (Unity 6) vs retail 2022 |
 
@@ -203,7 +203,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Intégrations tierces | [`integrations/README.md`](integrations/README.md) | complet | 10 fiches transverses + 13 fiches de service (96 types) + 6 fonctions : DOTween, Bindy, WebView, TextAnimator, Odin |
 | Packages tiers (usage réel) | [`packages/README.md`](packages/README.md) | complet | 10 fiches transverses + 11 fiches de package + 4 fonctions : preuve asset+code, verdicts des 82 assemblies, 13 packages inertes |
 | Types `Uncapped` restants | [`uncapped_reste/README.md`](uncapped_reste/README.md) | complet | 5 fiches transverses + 8 fiches de service (276 types) : utilitaires, config, collections, composants — API exacte + 4 comportements prouvés |
-| **Reste à documenter** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 23 lots P0–P3 : LOT-01 systèmes … LOT-23 types `Uncapped` — **tous terminés** ; couverture 3 720 / 3 764 (99 %), 35 types hors périmètre |
+| **Feuille de route (lots)** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 23 lots P0–P3 : LOT-01 systèmes … LOT-23 types `Uncapped` — **tous terminés** ; couverture 3 720 / 3 764 (99 %), 35 types hors périmètre |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
 | IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
@@ -226,7 +226,7 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | `06_matrice_services.md` | matrice service → fiche → état |
 | `07_plan_de_completion.md` | checklist COMPLETED/PARTIAL/BLOCKER |
 | `08_inventaire_fonctions.md` | fonction → fiche de comportement (tous domaines) |
-| [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : ce qui reste à documenter, priorités P0–P3, dépendances, définition de « terminé », suivi |
+| [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : lots P0–P3, priorités, dépendances, définition de « terminé », suivi |
 | [`09_roadmap_annexes/`](LEDGER/09_roadmap_annexes/annexe_a_inventaire_types.md) | annexe A : inventaire exhaustif des types par lot ; annexe B : scripts, mesures, méthode d'audit |
 
 ---

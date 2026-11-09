@@ -208,9 +208,10 @@ Socle commun :
 - `Save(string, TomlTable)` / `Save(bool)` ;
 - `Assign`, `BuildNodeForVariables`, `Read`, `SetValue`.
 
-**Prouvé** : classes, méthodes, clés. **Inféré** : ordre de priorité exact
-entre les trois lecteurs (la ligne de commande semble écraser le TOML, mais
-le code IL n'est pas disponible).
+**Prouvé** : classes, méthodes, clés. **Limite (méthode)** : l'ordre de priorité
+entre les lecteurs est celui de `VariableRegister.ReaderWriters` (`+0x10`),
+itéré par `LoadInternal` (`0x3B0DB80`) ; l'ordre d'ajout de cette liste n'est pas
+énuméré ici.
 
 ---
 
@@ -324,10 +325,9 @@ lesquelles. `DefaultWriter` détermine la source d'écriture par défaut.
 `error in loading configuration, error: {0}`.
 
 **Prouvé** : l'existence des trois `IDType`, des trois lecteurs, et l'ordre
-« désabonner → charger → réabonner ». **Inféré** : la règle exacte « la
-ligne de commande gagne » — elle est cohérente avec les observations du
-démarrage, mais l'ordre d'itération des lecteurs dans `Load` n'est pas
-désassemblé.
+« désabonner → charger → réabonner ». **Limite (méthode)** : la règle exacte
+« la ligne de commande gagne » suit l'ordre de
+`VariableRegister.ReaderWriters` (`+0x10`) ; l'ordre d'ajout n'est pas énuméré.
 
 ---
 

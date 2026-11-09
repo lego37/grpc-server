@@ -61,7 +61,7 @@ le serveur** (donc envoyé par l'appelant) ; `XxxClientConsumer` est le message
 **consommé par le client** (donc envoyé par le serveur). Ce n'est pas une
 direction réseau, c'est un point de vue.
 
-**Qui ouvre quoi** (observé pour le client, inféré pour le serveur à serveur) :
+**Qui ouvre quoi** (observé pour le client ; **limite externe** pour le serveur à serveur, non livré) :
 
 | Flux | Appelant | Serveur | Preuve |
 |---|---|---|---|
@@ -235,5 +235,6 @@ Détail du transport : [`../03_transport_grpc.md`](../03_transport_grpc.md).
 - Le code généré prouve la **capacité**, pas l'ordre exact des messages dans
   chaque flux. Les ordres observés sont dans `02_front.md` et `03_game.md`.
 - Les services serveur à serveur n'ont pas été capturés en fonctionnement réel ;
-  leur topologie est inférée des enveloppes et du code appelant.
+  leur topologie est une **limite externe** déduite des enveloppes et du code
+  appelant (backend non livré).
 - Les noms proto des 56 messages sans descripteur sont dérivés.

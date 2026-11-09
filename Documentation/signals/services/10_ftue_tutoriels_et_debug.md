@@ -39,8 +39,9 @@
 - **Add** : `DebugDrawSystem.DebugDrawSystem(IGameDependenciesProvider)` (`0x183C1A110`).
 - **Statut** : **abonné sans producteur** (voir
   [`09_postgame_progression_et_boutique.md`](09_postgame_progression_et_boutique.md) §13).
-- **Note** : `DebugDrawSystem` est l'un des 2 systèmes **non enregistrés** de
-  LOT-01 ; ce signal est probablement réservé au debug.
+- **Note (limite)** : `DebugDrawSystem` est l'un des 2 systèmes **non
+  enregistrés** de LOT-01 ; ce signal n'a pas de producteur en jeu — usage
+  debug.
 
 ## 5. `ToggleDynamicResolutionTuningSignal`
 

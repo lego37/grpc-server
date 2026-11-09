@@ -155,8 +155,10 @@ Chaque service concret fournit :
 C'est un **patron template** : la mécanique de files et de thread est commune,
 la sémantique des messages est dans les sous-classes.
 
-**Prouvé** : champs, signatures, files et mutex. **Inféré** : ordre exact des
-opérations dans `ProcessUpdate`, les corps IL n'étant pas disponibles.
+- L'ordre exact des opérations dans `ProcessUpdate` est **prouvé** : pour
+  `FrontServerIntegration` (`0x3E38240`) et `GameServerIntegration`
+  (`0x3E4E020`) la séquence est `ProcessIncomingMessageQueue()`
+  (`0x18256CF10`) puis `ProcessDelayedMessages()` (`0x18256CDD0`).
 
 ---
 
@@ -309,8 +311,10 @@ public interface IInjectMenuDependencies
 Un `UIObject` ou un manager implémente l'une ou l'autre ; le pool ou le
 contrôleur appelle `Inject` avant `Create` / `Initialize`.
 
-**Prouvé** : interfaces et propriétés. **Inféré** : moment exact de l'appel
-selon le type d'objet.
+**Prouvé** : le constructeur `UILifecycleOwner` (`0x3C8DFC0`) invoque, dans
+l'ordre, `IInjectGameDependencies.Inject` → `IInjectMenuDependencies.Inject` →
+`IInjectUILifecycleOwner.Inject` → `ICreateHandler.Create()` ; `Initialize()`
+(`0x3C8E8A0`) est appelé ensuite.
 
 ---
 

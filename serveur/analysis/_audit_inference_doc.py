@@ -1,9 +1,15 @@
 """Genere Documentation/stack/05_audit_inference.md a partir de l'audit.
 
-Classe chaque occurrence de « inféré » en :
-  - methode  : la phrase parle de la methode / des niveaux de preuve ;
-  - limite   : elle porte sur du natif sans symboles / du bytecode / un stub ;
+Classe chaque occurrence de « inféré » (et formes proches) en :
+  - methode  : la phrase parle de la methode / des niveaux de preuve, ou c'est
+               une legende de tableau (« | **inféré** | ... | ») ;
+  - limite   : elle porte sur du natif sans symboles / du bytecode / un backend
+               non livre / un stub ;
   - claim    : a traiter (affirmation non prouvee).
+
+Regles :
+  - l'identifiant `randomInferencePower` n'est PAS une mention d'inference ;
+  - la classification se fait sur la SEULE ligne courante (pas la precedente).
 
 Usage : python -u _audit_inference_doc.py
 """
@@ -15,14 +21,39 @@ OUT = os.path.join(DOC, "stack", "05_audit_inference.md")
 PAT = re.compile(r"inf[ée]r[ée]", re.IGNORECASE)
 EXCLUDE = ("LEDGER", "_archive", "archive")
 SKIP_FILES = ("05_audit_inference.md",)
-METHOD = ("preuves vs inf", "niveau", "doit marquer", "marquer chaque",
-          "regle", "r\u00e8gle", "method", "m\u00e9thode", "grille", "honn\u00eate",
-          "transformer une inf", "interd", "contrat de documentation",
-          "aucune", "n'est", "ne sont", "sans inf", "plus d'inf",
-          "r\u00e9solu", "resolu", "d\u00e9duit sans", "d\u00e9finition",
-          "marqu\u00e9e \u00ab inf\u00e9r\u00e9e", "d\u00e9duit d'un ensemble")
-LIMIT = ("limite", "sans symbole", "stub", "bytecode", "non lisible",
-         "natif", "dxbc", "non r\u00e9cup\u00e9rable", "stripp")
+
+# Legendes de niveaux de preuve, regles de methode, identifiants, notes meta.
+METHOD = (
+    "randominference", "prouv\u00e9 / observ\u00e9", "prouv\u00e9, observ",
+    "prouv\u00e9 / observ", "prouv\u00e9 / mesur", "niveau",
+    "d\u00e9duit sans", "d\u00e9duction sans", "d\u00e9duit de plusieurs faits",
+    "d\u00e9duit d'un ensemble", "d\u00e9duit, marqu", "aucune affirmation",
+    "n'est \u00ab inf\u00e9r\u00e9e", "marqu\u00e9e \u00ab inf\u00e9r\u00e9e",
+    "aucune affirmation inf\u00e9r\u00e9e", "affirmation inf\u00e9r\u00e9e",
+    "affirmation \u00ab inf\u00e9r\u00e9e \u00bb", "marquer **inf\u00e9r\u00e9",
+    "marquer **Inf\u00e9r\u00e9", "doit le marquer", "doit \u00eatre marqu\u00e9",
+    "doit \u00eatre converti", "**r\u00e8gle**", "r\u00e8gle :", "regle :",
+    "note de preuve", "remplacent \u00ab inf\u00e9r\u00e9 \u00bb",
+    "autrefois", "ancienne note", "est donc lev\u00e9e", "est donc lev\u00e9",
+    "sans inf\u00e9rence", "plus d'inf\u00e9rence", "d\u00e9cod\u00e9 par IL",
+    "journal vivant", "tracker", "audit", "les fiches signalent",
+    "le mot \u00ab inf\u00e9r\u00e9 \u00bb", "n'appara\u00eet", "aucun point de documentation",
+    "prouv\u00e9 / observ\u00e9 / inf\u00e9r\u00e9 / reconstruction",
+    # legendes de tableau (cellule definissant le mot « inféré ») :
+    "| **inf\u00e9r\u00e9** |", "| **Inf\u00e9r\u00e9** |", "| **inf\u00e9r\u00e9** ",
+    "| **Inf\u00e9r\u00e9** ",
+    # corrections resolues, titres de section, regles, legendes inline :
+    "r\u00e9solu", "~~", "`inf\u00e9r\u00e9` =", "`inf\u00e9r\u00e9s` =",
+    "`inf\u00e9r\u00e9es` =", "ce qui reste inf", "r\u00f4le inf\u00e9r\u00e9",
+    "chemins inf", "encore inf", "plus des inf", "plus une inf\u00e9rence",
+    "une inf\u00e9rence qui devient", "aucun fait marqu", "marquer chaque",
+    "points marqu", "marqu\u00e9s \u00ab inf", "prouv\u00e9s ou inf",
+)
+LIMIT = (
+    "limite", "sans symbole", "stub", "bytecode", "non lisible", "natif",
+    "dxbc", "non r\u00e9cup\u00e9rable", "stripp", "backend non livr\u00e9",
+    "backend retail",
+)
 
 
 def classify(line):
@@ -64,8 +95,8 @@ def main():
            "| Classe | Nombre | Sens |",
            "|---|---:|---|",
            "| `claim` | %d | affirmation non prouv\u00e9e \u2014 **\u00e0 traiter** |" % counts["claim"],
-           "| `limite` | %d | s\u00e9mantique de natif sans symboles / bytecode : "
-           "**limite prouv\u00e9e par \u00e9puisement** (`LEDGER/04` \u00a73.12\u201313) |"
+           "| `limite` | %d | s\u00e9mantique native/backend non livr\u00e9 : "
+           "**limite prouv\u00e9e par \u00e9puisement** (`LEDGER/04` \u00a72, \u00a73.12\u201313) |"
            % counts["limite"],
            "| `methode` | %d | la phrase d\u00e9crit la **m\u00e9thode** (niveaux de preuve) |"
            % counts["methode"], ""]
@@ -83,8 +114,9 @@ def main():
         out.append("| Fichier | Ligne | Extrait |")
         out.append("|---|---:|---|")
         for path, line, _c, text in sel:
-            out.append("| `%s` | %d | %s |" % (path.replace("\\", "/"), line,
-                                              text.replace("|", "\\|").replace("[", "&#91;").replace("]", "&#93;")))
+            out.append("| `%s` | %d | %s |" % (
+                path.replace("\\", "/"), line,
+                text.replace("|", "\\|").replace("[", "&#91;").replace("]", "&#93;")))
         out.append("")
 
     open(OUT, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")

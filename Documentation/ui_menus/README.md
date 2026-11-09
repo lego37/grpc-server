@@ -115,7 +115,7 @@ Les fiches signalent explicitement les inférences. En cas de doute, la source r
 **Limites de méthode** (détail dans [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md)) :
 - le contenu textuel des 24 collections non exportées (5 sont dans `_loc_ui_menus.json`, dont `OptionsMenu`, `PlayMain`, `EditDeck`, `Shop` et `Battlepass`) ;
 - les sprites hors atlas et les matériaux non addressables ;
-- le statut réel de `PlayMainScreen` (probablement hérité/inutilisé) ;
+- le statut réel de `PlayMainScreen` (hérité/inutilisé — **limite**) ;
 - les cinq dialogues catalogués mais jamais ouverts (`38`, `43`, `44`, `45`, `75`) : **non utilisés en retail** ; aucun déclencheur sérialisé ni code identifié (voir [15_dialogues_secondaires.md](15_dialogues_secondaires.md) § 8.2).
 
 **À ne pas refaire** : les sondes Frida d'UI et la lecture massive des 95 555 MonoBehaviours du bundle `2fa2…` (voir [09_echecs_et_pieges.md](09_echecs_et_pieges.md)).

@@ -169,9 +169,9 @@ pourcentage.
 | 1 | `LogName` | `string` | nom du log |
 | 2 | `Dataset` | `string` | jeu de données cible |
 
-Il n'est référencé par aucun champ C#. C'est probablement la base commune des
-tables BI (nom de log et dataset), mais l'héritage n'est pas visible dans le
-C# généré. Le traiter comme un message autonome à deux champs.
+Il n'est référencé par aucun champ C#. C'est une **limite** : base commune
+présumée des tables BI (nom de log et dataset), l'héritage n'étant pas visible
+dans le C# généré. Le traiter comme un message autonome à deux champs.
 
 Le fichier manquant est `bi_server_common_pb.proto`. Les tables BI
 (`BIPlayerInfo`, `EndOfGameEventTable`, etc.) ont, elles, un descripteur
@@ -246,9 +246,9 @@ identifié où un `AICheatModifier` doit être sérialisé.
 ### 6.3 Le cas `UnreleasedGameDataConfig`
 
 `ProtocolUtil.BuildUnreleasedGameDataConfig()` existe mais n'est appelé nulle
-part dans le code `RGame` décompilé. Le message sert probablement à filtrer
-les unités non sorties dans l'éditeur ou dans un outil interne. Il n'a pas de
-rôle réseau prouvé.
+part dans le code `RGame` décompilé. Le message sert à filtrer
+les unités non sorties dans l'éditeur ou dans un outil interne (limite : rôle
+backend). Il n'a pas de rôle réseau prouvé.
 
 ## 7. Reconstruire un `.proto` utilisable
 
@@ -308,8 +308,10 @@ contiennent que les wire types 0 (varint), 1 (64 bits), 2 (longueur), 5
   des numéros compte.
 - Les options de fichier (`version`, `unified_build_version`) ne sont pas
   visibles dans ces messages.
-- `DispatchBase` n'a aucun référent : son rôle de base BI est inféré.
+- `DispatchBase` n'a aucun référent : son rôle de base BI est une **limite
+  externe** (backend non livré).
 - `AICheatModifierByDifficultyLevel` est orphelin ; son usage historique n'est
   pas prouvé.
 - `UnreleasedGameDataConfig` n'est appelé nulle part dans le code `RGame`
-  décompilé ; son usage réel est inféré.
+  décompilé (absence d'appelant prouvée) ; tout usage réel relève du backend non
+  livré.

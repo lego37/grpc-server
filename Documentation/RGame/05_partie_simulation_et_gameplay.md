@@ -88,8 +88,13 @@ CreateGame(GameData, onGameCreated, recordFrames)
 ```
 
 **Prouvé** : `_simThread` (`Thread`), `StartSimThread`, `StopSimThread`,
-`SimThread`, les verrous et l'outbox. **Inféré** : la cadence exacte de la
-boucle et la politique de rattrapage (`CaughtUpFrameDeltaThreshold = 3`).
+`SimThread`, les verrous et l'outbox. La boucle **attend un handle**
+(`Wait`, `0x1836238A0`), pas un `Sleep` fixe ; la cadence est
+`GameServerIntegration.DefaultSimTickRate = 20` / `RGameConsts.DataImpliedSimTickRate = 20`,
+exposée par `GetScaledSimTickRate` / `GetScaledSimTimeStepSeconds` ; le
+rattrapage utilise `CaughtUpFrameDeltaThreshold = 3` dans `CheckForCatchUp`
+(`0x3E6AC10`, `sub eax,3` + `WaitUntilTrue`) et est exposé par `IsCatchingUp`
+(`+0x1B0`).
 
 ### 1.4 API principale
 
@@ -207,8 +212,10 @@ ou de toute l'armée.
 - `_includeInSelectAllArmy`, `_variableBlockerFilter`,
 - `_hqShockWaveFilter`.
 
-**Prouvé** : les champs et les types. **Inféré** : l'ordre d'application des
-filtres dans une sélection.
+**Prouvé** : les champs et les types. **Limite (native)** : l'ordre d'application
+des filtres dans une sélection est dans la simulation native (`Simulation.dll`
+sans symboles) ; les `LabelFilter` sont transmis via `GameData` (voir
+[`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md)).
 
 ---
 
@@ -406,7 +413,9 @@ primitives ; `aiprogram.dll` les consomme.
 
 - Le thread de simulation est prouvé par les champs et les méthodes, pas par
   une trace d'exécution.
-- L'ordre exact des systèmes dans `InitSystems` est inféré.
+- L'ordre exact des systèmes dans `InitSystems` est **prouvé** : voir
+  [`../systems/fonctions/01_initsystems.md`](../systems/fonctions/01_initsystems.md)
+  (31 systèmes, appel `0x183DE1510`).
 - Le format des `SimFrameComponentBuffers` et le décodage flatbuffer ne sont
   pas documentés ici : voir [`../HDRP/02_simulation_native.md`](../HDRP/02_simulation_native.md).
 - Le comportement de l'IA dépend de `aiprogram.dll` et de `fuzzylogicai.dll` ;

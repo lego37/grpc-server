@@ -441,8 +441,9 @@ le fait que `check_client_version` n'est pas envoyé ; la nécessité de remplir
 `game_mode` dans `MatchmakingQueueUpdate` ; le traitement local de
 `end_of_game_request` et `reconcile_progression_request`.
 
-**Inféré** : le routage exact vers Account/Data/Party/Matchmaking/Reward.
-Aucune capture du backend retail n'est disponible.
+**Limite (externe)** : le routage exact vers Account/Data/Party/Matchmaking/Reward
+n'est pas observable — le backend retail n'est pas livré (voir
+[`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §2).
 
 **Limite** : le client tolère certains champs absents, mais pas tous. Les
 sous-messages de `LoginResponse` et `ProfileData` sont les plus sensibles :

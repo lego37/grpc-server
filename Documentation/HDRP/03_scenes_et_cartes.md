@@ -127,9 +127,10 @@ Team_0_FTUE_Attack_Expansion, Team_0_FTUE_Attack_Expansion_AttackTarget
 Team_0_FTUE2_Enemy_Spawn
 ```
 
-**Inféré** : ces marqueurs sont consommés par l'IA, les objectifs, la caméra et
-le didacticiel. Ils ne sont pas nécessaires à une partie « sandbox », mais leur
-absence peut casser les profils d'IA et les scripts Ftue.
+**Limite** : les consommateurs de ces marqueurs (IA, objectifs, caméra,
+didacticiel) ne sont pas prouvés dans le code managé ; leur lecture dépend du
+contenu natif/scénario. Ils ne sont pas nécessaires à une partie « sandbox »,
+mais leur absence peut casser les profils d'IA et les scripts Ftue.
 
 ### 2.5 `RMapShared`
 

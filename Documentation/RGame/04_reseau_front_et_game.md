@@ -315,8 +315,9 @@ peut être en avance ou en retard ; `GetScaledSimTickRate` et
 | `_systemNames` | noms des systèmes vérifiés |
 | `DebugSystemChecksumMismatches` | rapport protobuf |
 
-**Prouvé** : les types et la méthode. **Inféré** : la politique de sanction
-ou de resynchronisation exacte.
+**Prouvé** : les types et la méthode. **Limite (native)** : la politique de
+sanction ou de resynchronisation exacte dépend des checksums natifs, non
+comparés par FrontEmu.
 
 ### 4.4 Fin de partie
 
@@ -329,7 +330,12 @@ GameServerIntegration.SimEvent_GameCompleted   (RVA 0x3E50680)
        -> GameServerConsumer.EndOfGameRequest
 ```
 
-**Inféré** : la suite de la chaîne de réception.
+**Prouvé** : `ProcessEndOfGameResponse` (`0x3E51620`) écrit l'erreur dans
+`LastGameError` (`+0xC0`), journalise, poste sur `_signalRouter` (`+0x138`) si
+`error != 0`, puis invoque le délégué `OnEndOfGameResponse` (`+0xA8`,
+`Action<EndOfGameResponse, Error>`) avec `(response, error)`. L'abonné nommé de
+ce délégué est `MatchDataManager.EndOfGameResponse` (`0x3DB8500`, même
+signature ; invoqué indirectement, aucun appel direct).
 
 ```text
 GameClientConsumer.EndOfGameResponse
@@ -425,8 +431,9 @@ en protobuf pour la simulation.
 | `GetConnectionState()` | état lisible |
 | `IsConnectionReady()` / `IsConnectionUsable()` | tests |
 
-**Prouvé** : les callbacks et les types. **Inféré** : la stratégie de retry
-(backoff, nombre d'essais) selon le service.
+**Limite** : la stratégie de retry (backoff, nombre d'essais) n'est pas portée
+par un paramètre applicatif observable — la reconnexion est assurée par gRPC ;
+les callbacks et les types sont, eux, prouvés (voir ci-dessus).
 
 > **Précision (31/10/2026)** : `OnConnectionLost`, `GameStateCleanedUp`,
 > `SucceededToJoinGame`, `FailedToJoinGame` et `OnEndOfGameResponse` sont des

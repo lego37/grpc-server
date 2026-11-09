@@ -119,8 +119,11 @@ dépile côté Unity.
 
 > **Précision (31/10/2026)** : les champs (`MessageQueue` de type
 > `ConcurrentQueue<object>`, `RunCallbacks`) sont prouvés ; l'affectation
-> « hors du thread Unity » est une inférence cohérente avec le modèle Steamworks,
-> pas une lecture du corps IL.
+> « hors du thread Unity » est **mesurée** : `ba_thread.js` relève le même tid
+> (10116) pour `RGameSingleton.Awake`, `Init`, `RGameInstance.InitSystems`,
+> `OnSteamInventoryUpdated` et `OnSteamDefinitionsUpdated` — les callbacks
+> tournent donc sur le **thread principal Unity** (voir
+> [`../stack/04_runtime_et_boucles.md`](../stack/04_runtime_et_boucles.md)).
 
 ### 1.4 `SteamRichPresence`
 
@@ -169,8 +172,9 @@ Synchronisation des fichiers de sauvegarde via Steam Cloud.
 les abstractions internes ; `SteamRemoteFile<TTailored, TSerialized>` porte un
 fichier JSON typé.
 
-**Prouvé** : classes, champs, constantes, méthodes, adresses. **Inféré** : la
-politique de résolution de conflit entre le cloud et le fichier local.
+**Prouvé** : classes, champs, constantes, méthodes, adresses. **Limite
+(externe)** : la politique de résolution de conflit entre le cloud et le fichier
+local n'est pas observable sans le backend Steam réel.
 
 ### 1.6 Dépendance Steam
 
@@ -408,8 +412,8 @@ Les messages correspondants sont dans `BusinessIntelligencePb`
 `ClientWalletBalanceTable`, `ClientWalletEventTable`,
 `SampleClientTelemetryEventTable`).
 
-**Prouvé** : les méthodes et les types protobuf. **Inféré** : la cadence
-d'envoi et le regroupement des événements.
+**Prouvé** : les méthodes et les types protobuf. **Limite (méthode)** : la
+cadence d'envoi et le regroupement des événements ne sont pas mesurés.
 
 ---
 
@@ -445,8 +449,8 @@ public struct CrashMetadata
 dans Bugsnag.
 
 > **Précision (31/10/2026)** : les valeurs exactes des sections ne sont pas
-> lisibles dans `RGame.dll` (corps stubs). Les exemples « game », « config » et
-> « replay » sont **inférés** ; seul `Replay.GenerateCrashMetadata()` et
+> toutes lisibles. Les exemples « game », « config » et « replay » restent une
+> **limite** ; seul `Replay.GenerateCrashMetadata()` et
 > `BugsnagCrashReporter.GenerateUserConfigCrashMetadata()` montrent l'usage du
 > type.
 
@@ -503,8 +507,10 @@ Le rapport contient donc :
 `GetDisplayConfiguration` choisit le panneau selon le type d'exception ;
 `OnContinue` / `OnQuit` terminent.
 
-**Prouvé** : le handler, les configurations et les méthodes. **Inféré** : la
-liste exacte des types d'exception qui autorisent « continuer ».
+**Prouvé** : `GetDisplayConfiguration` (`0x3DAC980`) renvoie
+`_failedSimDllLoadConfiguration` (`+0x50`) si l'exception est
+`NativePluginLoadException`, sinon `_defaultConfiguration` (`+0x40`) ; c'est
+`AllowContinue` de la configuration retenue qui autorise « Continuer ».
 
 ---
 

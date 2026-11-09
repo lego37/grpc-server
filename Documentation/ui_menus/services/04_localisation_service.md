@@ -149,7 +149,7 @@ C'est pour cela qu'un binding Bindy cible `Arg1` et non `text` : le format conti
 | `LocalizeStringBindTMP` | **pas d'abonnement visible** dans le dump ; il faut réassigner `StringReference` ou rappeler `UpdateTargetText` |
 | `LocalizeStringEvent` + receiver | l'événement Unity Localization se réabonne et met à jour le texte |
 
-**Inféré** : `LocalizeStringBindTMP` ne s'abonne pas à `LocalizationSettings.SelectedLocaleChanged`. Si on change de locale à chaud, les textes déjà affichés peuvent rester dans l'ancienne langue jusqu'à la prochaine ouverture d'écran. Une reconstruction doit ajouter cet abonnement explicitement.
+**Prouvé (négatif)** : la classe `LocalizeStringBindTMP` n'expose ni `OnEnable`/`OnDisable` ni abonnement à `LocalizationSettings.SelectedLocaleChanged` (seul `UpdateTargetText` met à jour le texte). Si on change de locale à chaud, les textes déjà affichés peuvent rester dans l'ancienne langue jusqu'à la prochaine ouverture d'écran. Une reconstruction doit ajouter cet abonnement explicitement.
 
 ---
 

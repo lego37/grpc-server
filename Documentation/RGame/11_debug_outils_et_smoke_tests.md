@@ -507,7 +507,8 @@ Champs de la state machine : `gameModes`, `gameModeCount`,
 `hostAI`, `currentMapMeta`, `joiningAI`.
 
 **Prouvé** : les méthodes, les champs et l'ordre des étapes tel qu'il ressort
-des display classes. **Inféré** : les conditions exactes de succès.
+des display classes. **Limite (méthode)** : les conditions exactes de succès
+(assertions natives) ne sont pas toutes lisibles.
 
 ---
 

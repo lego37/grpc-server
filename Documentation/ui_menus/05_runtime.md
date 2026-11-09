@@ -80,8 +80,10 @@ Champs sérialisés et offsets (désassemblage 2022) :
 - si autorisé : `_showMainMenu.Show(_pool)` (`0x183D50D29`) et stocke le
   résultat dans `_mainMenu`.
 
-Le booléen `[+0x30][+0x10]` est **inféré** comme l'état « UI 3D / cockpit
-actif ». La méthode `OnCockpitLoaded` appelle `UpdateVisibility(true)`, et
+Le booléen `[+0x30][+0x10]` est **prouvé** : `UpdateVisibility(true)` teste
+`FeatureToggles.Is3dUIEnabled` (`UIMenuController._featureToggles` à `+0x40`,
+`FeatureToggles.Is3dUIEnabled` (`ObservableValue<bool>`) à `+0x30`, valeur à
+`+0x10`) ; la méthode `OnCockpitLoaded` appelle `UpdateVisibility(true)`, et
 `On3dUIEnabledChanged` réagit aux `FeatureToggles`.
 
 ### 2.3 Autres méthodes

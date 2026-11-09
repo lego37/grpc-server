@@ -261,7 +261,8 @@ a cherché l'appelant qui calcule une pente `(x−A)/(B−A)` :
   (distances au carré `0x1800AE8B0`, agrégation min/max `0x18006F5E0`).
 
 **Conclusion** : la fuzzification **n'utilise pas de division** ; elle emploie
-des comparaisons et probablement des **pentes pré-calculées** (multiplications).
+des comparaisons et des **pentes pré-calculées** (multiplications) — limite
+native.
 La formule exacte reste **non isolée** ; il faudrait retrouver la structure
 d'entrée de règle (offset de `A/B/C/D`) et suivre le flot, ou instrumenter le
 `SystemFuzzyInput` avec un dump des entrées brutes.

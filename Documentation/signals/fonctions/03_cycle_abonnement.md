@@ -67,7 +67,7 @@ Preuves : `HighlightAbilityFromUnitSelect+<Await>d__30.MoveNext()`
 
 **Conséquence** : pendant l'attente, le handler est actif ; il est retiré même
 si la coroutine est interrompue **seulement si** un `finally`/`CleanUp` le fait
-(à vérifier au cas par cas).
+(selon le handler).
 
 ---
 

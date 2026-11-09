@@ -97,8 +97,12 @@ diagnostic sur ces exports.
 
 `fuzzylogicai.dll` expose un sous-ensemble de `aiprogram.dll` : sept fonctions
 communes, sans `AIAddAIArmyId`, `AIUpdateSimFrame` ni `GetAIInputAction`.
-**Inféré** : c'est la couche de logique floue utilisée par `aiprogram` quand
-le profil d'IA l'exige, pas un moteur d'IA complet.
+**Prouvé (par la table d'exports)** : `fuzzylogicai.dll` (7 exports strictement
+contenus dans les 14 de `aiprogram.dll`) est le **noyau de logique floue** ; il
+lui manque les points d'intégration à la simulation (`AIUpdateSimFrame`,
+`AIUpdateLabel`, `AIUpdateRule`, `AISpyOnSimFrame`) et l'entrée d'action
+(`GetAIInputAction`), donc ce n'est pas un moteur d'IA complet. Il est chargé
+dynamiquement et **n'est pas chargé en partie**.
 
 ---
 
@@ -198,7 +202,11 @@ Champs de `MapManager` : `OnLoadMapStarted` `0x50`,
 
 ### 3.2 `Simulation.CreateSimulationWorld`
 
-**Inféré à partir des délégués et de `CreateGame`** :
+**Prouvé** (`Simulation.CreateGame` `0x3E67540` → `<CreateGame>b__0`
+`0x3E69C70`) : la lambda convertit le `GameData` (`StaticGameData.FromProto`
+`0x3E70980`), invoque les délégués `Sim*` puis `StartSimThread` (`0x3E60DD0`,
+appel `0x183E6A9E9`), et arme `CheckForCatchUp` (`0x183E6A680`,
+`IsCatchingUp` `+0x1B0`).
 
 ```
 SimInit(enableProfiling)

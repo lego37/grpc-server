@@ -285,7 +285,8 @@ start_session_response {
 
 **Observé** : aucun flux Data réel ; FrontEmu ne l'implémente pas.
 
-**Inféré** : le rôle de magasin et le routage front → Data.
+**Limite (externe)** : le rôle de magasin et le routage front → Data ne sont pas
+observables (backend non livré ; `../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : la frontière Account/Data n'est pas prouvée. Le plus sûr est de
 choisir un seul magasin de vérité et de faire de l'autre une façade.

@@ -210,7 +210,8 @@ front et le jeu, `GameConnectionInfo`.
 **Observé** : FrontEmu répond localement à `create_game_request` et à
 `get_game_versions` ; il ne contacte pas GameManager.
 
-**Inféré** : le routage front/matchmaking → GameManager.
+**Limite (externe)** : le routage front/matchmaking → GameManager n'est pas
+observable (backend non livré ; `../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucun GameManager réel n'a été capturé. La stratégie d'allocation
 (port par instance, processus par partie, réutilisation d'instance) n'est pas

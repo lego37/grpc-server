@@ -470,7 +470,7 @@ Le champ `+0x10` n'est pas un simple filtre par arête : il est comparé au
 champ `+0x18` de l'**état courant**. Si `état+0x18 < seuil`, `0x1801354D0`
 **retourne immédiatement** et abandonne les arêtes restantes de la plage
 (`0x180014640`, `setl`). Le champ `+0x18` est ensuite recopié dans l'état
-successeur `+0x18`. Les arêtes d'une plage (même source) sont **probablement**
+successeur `+0x18`. Les arêtes d'une plage (même source) sont **(limite native)**
 triées par seuil décroissant : c'est la condition de sûreté du `return`.
 
 L'interprétation géométrique est maintenant **prouvée** : `+0x10` et `+0x18`

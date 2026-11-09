@@ -48,8 +48,8 @@ l'exception : charge utile au **champ 4**, pas au bloc 10+.
 
 Le client retail n'ouvre que `FrontConnection` et `GameConnection`. Les autres
 flux sont **internes au backend** : c'est le front qui les ouvre. La topologie
-est inférée des enveloppes et de `FrontServerIntegration` ; elle n'a pas été
-capturée en fonctionnement réel.
+est une **limite externe** déduite des enveloppes et de `FrontServerIntegration` ; elle n'a pas été
+capturée en fonctionnement réel (backend non livré).
 
 ## 2. `AccountService`
 
@@ -748,12 +748,14 @@ base des tables BI ; aucun message C# ne le référence directement.
 ## 13. Limites
 
 - La topologie exacte des flux backend (qui ouvre quoi, dans quel ordre) est
-  **inférée** des enveloppes et du code client ; elle n'a pas été capturée.
+  **limite externe** déduite des enveloppes et du code client ; elle n'a pas été
+  capturée (backend non livré).
 - `DataService` et `AccountService` se recouvrent largement ; la frontière
   exacte (qui persiste, qui met en cache) n'est pas prouvée.
 - Les colonnes communes 1–11 des tables BI ne sont pas générées dans le C# :
   leur contenu est inconnu.
-- `DispatchBase` n'a aucun référent C# ; son rôle de base BI est inféré.
+- `DispatchBase` n'a aucun référent C# ; son rôle de base BI est une **limite
+  externe** (backend non livré).
 - Les champs de debug (voyage temporel, grants forcés) sont prouvés par le
   contrat mais leur usage réel n'est pas observé.
 - Aucun flux backend n'a été testé avec deux comptes Steam réels.

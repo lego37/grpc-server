@@ -61,7 +61,7 @@ reconstruire sans preuve d'usage.
 
 | Affirmation d'ébauche | Correction prouvée |
 |---|---|
-| `RGame/03` §8 : « ordre de distribution **inféré** » | **prouvé** : ordre d'abonnement (`HandlerCollection.Handle` `0x1817E67A0`) |
+| `RGame/03` §8 : « ordre de distribution » (marqué limite à l'origine) | **prouvé** : ordre d'abonnement (`HandlerCollection.Handle` `0x1817E67A0`) |
 | « `SignalRouter` est un pub/sub classique » | il est **typé par `Type`** avec une collection par type et Add/Remove différés ; ce n'est pas un `event` C# |
 | « 84 fichiers = 84 types » | 84 fichiers, **86 types** (2 enums imbriqués) |
 | « tous les signaux sont des structs » | 81 structs + 1 classe (`CinematicFinishedSignal`) + 2 enums |

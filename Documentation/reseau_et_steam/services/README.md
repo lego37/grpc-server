@@ -47,7 +47,7 @@ Les niveaux de preuve sont ceux du reste du dépôt :
 | **inféré** | déduit des noms, des directions et de la topologie, sans capture |
 | **reconstruction** | code du projet, pas le build retail |
 
-Quand une fiche dit « le front appelle… », c'est une **inférence de
+Quand une fiche dit « le front appelle… », c'est une **limite de
 topologie**, pas une capture réseau du backend retail. Les trames client →
 front et client → jeu, elles, sont observées.
 
@@ -388,7 +388,7 @@ protocole l'exige.
 
 ---
 
-## 9. Limites (inférées)
+## 9. Limites
 
 - L'ordre exact des appels backend du retail : aucune capture des flux
   `Account`, `Data`, `Party`, `Matchmaking`, `Reward`, `External`,

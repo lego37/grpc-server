@@ -364,7 +364,8 @@ joined_game {
 `GameData` ; le protobuf brut des inputs ; l'hôte IA et son second flux ; le
 délai de 40 s ; le traitement local de `end_of_game_request`.
 
-**Inféré** : l'appel à `RewardService` depuis le serveur de jeu.
+**Limite (externe)** : l'appel à `RewardService` depuis le serveur de jeu n'est
+pas observable (backend non livré ; `../../LEDGER/04_points_ouverts.md` §2).
 
 **Limite** : aucun `EndOfGameRequest` complet produit par le retail n'a été
 capturé avec tous ses champs. Les champs obligatoires indiqués sont ceux que

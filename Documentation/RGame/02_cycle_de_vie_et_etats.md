@@ -61,7 +61,7 @@ Start()  (async)
 
 **Rôle des méthodes** (noms et signatures dans `RGameInit.cs`) :
 
-| Méthode | Rôle inféré |
+| Méthode | Rôle (déduit du nom) |
 |---|---|
 | `Awake` | initialisation locale, caméra, ratio |
 | `Start` | chargement asynchrone des tables et scènes |
@@ -314,8 +314,9 @@ Voir [`09_replay.md`](09_replay.md) et
 
 Ancien état de didacticiel 2, conservé dans le source mais sans champ dans le
 singleton. Il porte encore `ShowBotMatchDialog`, `StartBotMatch` et
-`Simulation_SimulationShutdownUIFlow`. **Inféré** : il n'est plus atteint par
-la FSM actuelle, mais le code reste compilé.
+`Simulation_SimulationShutdownUIFlow`. **Prouvé (négatif)** : aucun champ
+`_rgame*State` ni transition du singleton ne le référence (les 13 champs vont
+de `0x2B8` à `0x318`), mais le code reste compilé.
 
 ---
 

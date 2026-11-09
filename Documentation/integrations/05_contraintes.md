@@ -69,5 +69,5 @@
   hors LOT-21.
 - **Drawers Odin** : `Sirenix.OdinInspector.Attributes` ne contient que les
   attributs ; les *processors* sont dans une DLL éditeur non exportée.
-- **`DoozyRuntime`** : cœur de la bibliothèque non documenté ici (hors
-  périmètre), seuls les points d'extension du jeu le sont.
+- **`DoozyRuntime`** : cœur de la bibliothèque hors périmètre (voir le package),
+  seuls les points d'extension du jeu le sont.

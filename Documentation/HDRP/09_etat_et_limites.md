@@ -2,7 +2,7 @@
 
 **Rôle** : journal vivant de ce qui est prouvé, inféré, reconstruit ou ouvert.
 Cette fiche ne raconte pas l'architecture : elle dit **ce qu'on peut affirmer**
-et **ce qu'il reste à vérifier**.
+et les **limites de méthode**.
 
 Dernière mise à jour : **30/10/2026**.
 
@@ -145,15 +145,15 @@ Dernière mise à jour : **30/10/2026**.
 
 ---
 
-## 3. Ce qui est inféré
+## 3. Points résolus et limites
 
-| Affirmation | Base | Pourquoi ce n'est pas prouvé |
+| Affirmation | Statut | Preuve / raison |
 |---|---|---|
-| `[singleton+0x30] → [+0x1B0]` = présentation de carte terminée | `RGameLoadingGameUIState.Update` | chaîne de champs non nommée |
-| Les marqueurs `MapMarker` servent l'IA, la caméra et le FTUE | noms + absence de code appelant | aucun consommateur prouvé |
-| `fuzzylogicai.dll` est la couche de logique floue de `aiprogram` | sous-ensemble d'exports | pas de trace d'appel (non chargée en partie) |
-| Le hangar 3D explique les fonds translucides | scène `Hangar Scene` + `PrepareScreen` | pas de capture retail comparée |
-| Les variantes `RGame1v1_A/B/C/D/Evening/Night` sont des variantes de lighting | `GameModeConfig.AlternateScenes` | contenu des scènes non comparé |
+| `[singleton+0x30] → [+0x1B0]` = porte de sortie du chargement | **prouvé** | `Context+0x18 → PlayerGameInstance+0x30 → Simulation+0x10 → IsCatchingUp+0x1B0` (`0x3DEE6B0`) |
+| `fuzzylogicai.dll` = noyau de logique floue | **prouvé** | exports (7 ⊆ 14), voir `02` §3.1 |
+| Les marqueurs `MapMarker` servent l'IA, la caméra et le FTUE | **limite** | aucun consommateur managé prouvé ; lecture native/scénario |
+| Le hangar 3D explique les fonds translucides | **limite** | pas de capture retail comparée |
+| Les variantes `RGame1v1_A/B/C/D/Evening/Night` sont des variantes de lighting | **limite** | contenu des scènes non comparé |
 
 > **Résolus depuis** : `SimCreateWorld` reçoit bien le `GameData` (parse +
 > `FUN_180033120`) — voir [`12_exports_simulation.md`](12_exports_simulation.md) ;

@@ -93,9 +93,9 @@
 - **Champs** : `CycleForward` bool @0x0.
 - **Post** : aucun producteur statique trouvé (voir note).
 - **Add** : `OverlayCanvasController.ICreateHandler.Create()` (`0x183B55480`).
-- **Note** : le producteur est probablement un bouton/timer du
-  `OverlayCanvasController` ; aucune instantiation `PostSignal` n'apparaît dans
-  `methodInfoPointers` pour ce type. Voir
+- **Note (limite)** : le producteur n'est pas trouvé statiquement ; il s'agit
+  d'un bouton/timer du `OverlayCanvasController`. Aucune instantiation
+  `PostSignal` n'apparaît dans `methodInfoPointers` pour ce type. Voir
   [`../07_pieges_et_limites.md`](../07_pieges_et_limites.md) §3 (limite de la
   méthode). Le type est bien **présent** dans le binaire (abonné prouvé).
 
