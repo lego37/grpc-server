@@ -32,17 +32,17 @@ vérifiées pour le détail d'un composant.
 | 01 | Front (session, profil, salon) | [`services/01_front.md`](services/01_front.md) | **complet** |
 | 02 | Game (partie, commandes) | [`services/02_game.md`](services/02_game.md) | **complet** |
 | 03 | Discovery (environnements) | [`services/03_discovery.md`](services/03_discovery.md) | **complet** |
-| 04 | Account (identité, droits) | `services/04_account.md` | à faire |
-| 05 | Data (persistance, social) | `services/05_data.md` | à faire |
-| 06 | External (tiers) | `services/06_external.md` | à faire |
-| 07 | GameManager (allocation) | `services/07_game_manager.md` | à faire |
-| 08 | Matchmaking | `services/08_matchmaking.md` | à faire |
-| 09 | Party (groupe) | `services/09_party.md` | à faire |
-| 10 | Reward (récompenses) | `services/10_reward.md` | à faire |
-| 11 | BI / télémétrie | `services/11_bi_telemetry.md` | à faire |
-| 12 | Données statiques (tables/assets) | `services/12_donnees_statiques.md` | à faire |
-| 13 | Simulation (natif) | `services/13_simulation.md` | à faire |
-| 14 | Présentation (scènes, HDRP) | `services/14_presentation.md` | à faire |
+| 04 | Account (identité, droits) | [`services/04_account.md`](services/04_account.md) | **complet** |
+| 05 | Data (persistance, social) | [`services/05_data.md`](services/05_data.md) | **complet** |
+| 06 | External (tiers) | [`services/06_external.md`](services/06_external.md) | **complet** |
+| 07 | GameManager (allocation) | [`services/07_game_manager.md`](services/07_game_manager.md) | **complet** |
+| 08 | Matchmaking | [`services/08_matchmaking.md`](services/08_matchmaking.md) | **complet** |
+| 09 | Party (groupe) | [`services/09_party.md`](services/09_party.md) | **complet** |
+| 10 | Reward (récompenses) | [`services/10_reward.md`](services/10_reward.md) | **complet** |
+| 11 | BI / télémétrie | [`services/11_bi_telemetry.md`](services/11_bi_telemetry.md) | **complet** |
+| 12 | Données statiques (tables/assets) | [`services/12_donnees_statiques.md`](services/12_donnees_statiques.md) | **complet** |
+| 13 | Simulation (natif) | [`services/13_simulation.md`](services/13_simulation.md) | **complet** |
+| 14 | Présentation (scènes, HDRP) | [`services/14_presentation.md`](services/14_presentation.md) | **complet** |
 
 > Le statut est mis à jour **dans le même commit** que la fiche. Un service
 > « à faire » n'a pas de fiche : il ne doit pas être cité comme documenté.

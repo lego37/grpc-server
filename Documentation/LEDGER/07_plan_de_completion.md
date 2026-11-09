@@ -607,7 +607,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AH5 | Service front | **COMPLETED** | [`../stack/services/01_front.md`](../stack/services/01_front.md) |
 | AH6 | Service game | **COMPLETED** | [`../stack/services/02_game.md`](../stack/services/02_game.md) |
 | AH7 | Service discovery | **COMPLETED** | [`../stack/services/03_discovery.md`](../stack/services/03_discovery.md) |
-| AH8 | Services 04–14 (account, data, external, game manager, matchmaking, party, reward, BI, données, simulation, présentation) | **PARTIAL** | fiches à écrire (index : `../stack/services/README.md`) |
+| AH8 | Services 04–14 (account, data, external, game manager, matchmaking, party, reward, BI, données, simulation, présentation) | **COMPLETED** | [`../stack/services/README.md`](../stack/services/README.md) |
 
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 

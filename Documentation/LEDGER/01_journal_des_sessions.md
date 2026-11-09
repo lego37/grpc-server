@@ -1528,6 +1528,23 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   matchmaking, party, reward, BI, données statiques, simulation,
   présentation) — index et statut dans `stack/services/README.md`.
 
+## 2026-11-09 — stack du jeu : services 04–14 (session 49)
+
+- **Fiches ajoutées** : `04_account` (profil, droits, decks, VAs
+  `AccountService.*`), `05_data`, `06_external`, `07_game_manager`
+  (contrats backend : seuls `BindService`/`Descriptor`, le client passe par
+  Front), `08_matchmaking`, `09_party`, `10_reward` (pièges `Reward`/`Items[0]`),
+  `11_bi_telemetry` (10 `SendBIClient*`), `12_donnees_statiques`
+  (GameData gzip / GameConfig), `13_simulation` (VAs `Simulation.*` + exports
+  natifs), `14_presentation` (scènes, HDRP, UI).
+- **Découverte structurante** : `DataService`, `ExternalService`,
+  `GameManagerService`, `MatchmakingService`, `PartyService`, `RewardService`
+  n'exposent que l'infrastructure gRPC **serveur** ; le client n'ouvre que
+  **front / game / discovery**.
+- **Stack** : `stack/README.md` et `stack/services/README.md` à jour
+  (15/15 services complets).
+- **Vérifs** : liens 5 195 / 0 cassé ; fences 0 impaire.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
