@@ -22,7 +22,13 @@ Rareté (LOT-26, **mécanisme prouvé** par `EntitlementConfig(InventoryDef)`,
 rareté que si `tags` contient la sous-chaîne `rarity` (IndexOfOrdinal
 ignoreCase), puis il cherche le nom d'une valeur de `RarityType`
 (`None/Common/Rare/Epic/Legendary`) dans `tags`. La propriété `rarity`
-elle-même est lue puis ignorée. D'où le préfixe `rarity_<Nom>`.
+elle-même est lue puis ignorée.
+
+**Ordre du menu** : `SelectCosmeticItemComparer` trie par `Owned`, puis
+`Rarity`, puis id. Mettre `rarity` sur **tous** les items les force en
+`Common` et **reordonne** le menu. Par défaut, aucun token n'est émis
+(`_rarity = 0 = None`), ce qui préserve l'ordre ; `RARITY_OVERRIDE` (ou
+`--rarity-all`) active la rareté pour les items dont on connaît la valeur.
 
 Usage :
     python -u _steam_inventory_gen.py                 # sur stdout
@@ -70,11 +76,15 @@ RARITY_NAME = {0: "None", 1: "Common", 2: "Rare", 3: "Epic", 4: "Legendary"}
 
 # Valeurs retail des itemdefs Valve : **non livrees** (limite externe). La table
 # ci-dessous permet de distinguer des items sans changer le mecanisme. Vide =
-# valeur de `CosmeticDefinition.ExplicitRarity` (asset, aujourd'hui 1 = Common
-# pour les 107 definitions).
+# **aucun token `rarity`** -> `_rarity = 0` (None), ce qui preserve l'ordre du
+# menu (`SelectCosmeticItemComparer` trie par Owned, puis Rarity, puis id).
 RARITY_OVERRIDE = {
     # 137: 4, 139: 4, 146: 3, 152: 3,
 }
+
+# `--rarity-all` : force `Common` pour tous (demonstration du mecanisme ; cela
+# REORDONNE le menu, puisque le comparateur trie par rarete).
+RARITY_ALL = False
 
 # Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
 CURRENCY = {2: 100000, 3: 100000}
@@ -135,11 +145,15 @@ def render():
         ent = int(ent)
         seen.add(ent)
         tag = TAG.get(int(label), "cosmetic")
-        rar = RARITY_OVERRIDE.get(ent, rarity_of(dev) if dev else 1)
-        if rar < 0 or rar > 4:
+        rar = RARITY_OVERRIDE.get(ent)
+        if RARITY_ALL and rar is None:
             rar = 1
-        lines.append("def %d type=item tags=rarity_%s;%s price_category=None "
-                     "name=%s" % (ent, RARITY_NAME[rar], tag, dev))
+        rar_tag = None
+        if rar is not None and 0 <= rar <= 4:
+            rar_tag = "rarity_%s" % RARITY_NAME[rar]
+        tags = "%s;%s" % (rar_tag, tag) if rar_tag else tag
+        lines.append("def %d type=item tags=%s price_category=None "
+                     "name=%s" % (ent, tags, dev))
         lines.append("item %d 1" % ent)
 
     # ---- unites ----------------------------------------------------------
@@ -153,7 +167,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=rarity_Common;unit "
+        lines.append("def %d type=item tags=unit "
                      "price_category=None name=%s" % (ent, name))
         lines.append("item %d 1" % ent)
 
@@ -162,7 +176,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=rarity_Common;currency "
+        lines.append("def %d type=item tags=currency "
                      "price_category=None name=Currency_%d" % (ent, ent))
         lines.append("item %d %d" % (ent, qty))
 
@@ -171,7 +185,7 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=rarity_Common;mock_shop "
+        lines.append("def %d type=item tags=mock_shop "
                      "price_category=None name=%s" % (ent, name))
 
     out = ["# battle-aces-steam-inventory 1"]
@@ -184,6 +198,9 @@ def render():
 
 
 def main():
+    global RARITY_ALL
+    if "--rarity-all" in sys.argv:
+        RARITY_ALL = True
     out_path = None
     if "--out" in sys.argv:
         out_path = sys.argv[sys.argv.index("--out") + 1]

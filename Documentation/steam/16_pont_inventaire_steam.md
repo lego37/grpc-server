@@ -357,9 +357,10 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 - les valeurs exactes de `type`/`tags`/`price_category` des itemdefs **retail**
   ne sont pas connues (itemdefs Valve non livrés) ; le client accepte les
   valeurs fournies ;
-- la **rareté** est désormais pilotée par `tags=rarity_<Nom>` (mécanisme
-  prouvé, `17` §3 ; 126/126 configs à `Common` sans Frida) ; la valeur par item
-  reste l'`ExplicitRarity` de l'asset (limite externe) ;
+- la **rareté** est **optionnelle** : par défaut `tags` ne porte pas de token
+  `rarity` (`_rarity=0`, ordre du menu préservé) ; ajouter
+  `tags=rarity_<Nom>` (via `RARITY_OVERRIDE`) pour un item dont la valeur est
+  prouvée — cela le **reclasse** dans le menu (tri par rareté, `17` §3) ;
 - **achat / consommation (LOT-25)** : `StartPurchase`, `GenerateItems`,
   `ConsumeItem`, `AddPromoItem`, `TriggerItemDrop` **mutent**
   `g_inventory_items` et réarment 4701+4702 ; vérifié hors-ligne

@@ -626,8 +626,9 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AJ2 | Exposer les servicers et partager l'état | **COMPLETED** | `add_to_server` dans `front_emu.build_server` (`bound 10159`) ; `BackendState` |
 | AJ3 | Achat réel : `StartPurchase` mute `g_inventory_items` + 4701/4702 | **COMPLETED** | `smoke_steam_inventory.py` (122→123→122) ; `ba_purchase_test.js` (`present:true`, `updates:1`) |
 | AJ4 | Consommation réelle : `ConsumeItem` retire la quantité | **COMPLETED** | `smoke_steam_inventory.py` |
-| AJ5 | Rareté : mécanisme retail prouvé (`tags` → `RarityType`) | **COMPLETED** | `EntitlementConfig(InventoryDef)` `0x183E74AF0` ; `ba_entcfg_fields.js` → 126/126 `_rarity=1` |
-| AJ6 | Rareté visible sans Frida | **COMPLETED** | `tags=rarity_<Nom>` dans `steam_inventory.txt` |
+| AJ5 | Rareté : mécanisme retail prouvé (`tags` → `RarityType`) | **COMPLETED** | `EntitlementConfig(InventoryDef)` `0x183E74AF0` |
+| AJ6 | Rareté **opt-in** sans Frida, ordre du menu préservé par défaut | **COMPLETED** | `RARITY_OVERRIDE` ; défaut `_rarity=0` (126/126) ; `--rarity-all` → `_rarity=1` (126/126) |
+| AJ8 | Ordre des cosmétiques restauré | **COMPLETED** | `SelectCosmeticItemComparer` trie par `Rarity` ; défaut `None` → même ordre qu'avant |
 | AJ7 | Aucune régression du client | **COMPLETED** | login + menu OK ; liens 0 cassé |
 
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)

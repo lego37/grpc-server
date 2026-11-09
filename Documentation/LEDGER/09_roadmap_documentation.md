@@ -1437,7 +1437,7 @@ Ce sont des fonctionnalités d'émulation/reconstruction à compléter.
 |---|---|---|---|
 | LOT-24 | Émulation des services backend `data`, `external`, `game manager`, `matchmaking`, `party`, `reward` | **terminé (2026-11-09)** | `serveur/frontemu/backend_services.py` (8 servicers) + `smoke_backend_services.py` → **9/9** ; fiche `stack/services/15` |
 | LOT-25 | Achat et consommation **réels** dans le pont Steam (mutation de `g_inventory_items`, 4701+4702) | **terminé (2026-11-09)** | `relay/shim/src/proxy.c` (`inventory_grant`/`consume`) + `smoke_steam_inventory.py` + `ba_purchase_test.js` (achat def 12 → cache client) |
-| LOT-26 | Rareté retail et `EntitlementDefinition` (mécanisme inconnu, `_rarity`=0) | **terminé (2026-11-09)** | mécanisme **prouvé** : `tags=rarity_<Nom>` ; 126/126 configs `_rarity=1` sans Frida (`ba_entcfg_fields.js`) |
+| LOT-26 | Rareté retail et `EntitlementDefinition` (mécanisme inconnu, `_rarity`=0) | **terminé (2026-11-09)** | mécanisme **prouvé** : `tags` → `RarityType` (`0x183E74AF0`) ; **opt-in** via `RARITY_OVERRIDE` (`tags=rarity_<Nom>`) ; défaut `None` = ordre du menu préservé (`SelectCosmeticItemComparer` trie par rareté) |
 | LOT-27 | Multijoueur réel (2 comptes Steam) : party, matchmaking, custom game, join | à faire | validation finale du backend |
 | LOT-28 | Audit de complétude des 23 lots de domaine (remplacer les ébauches par des fiches conformes au contrat) | **terminé (2026-11-09)** | `_audit_lot28.py` : **34/34 domaines OK** sur les 10 thèmes du contrat ; 10 fiches transverses ajoutées (cartographie/points d'entrée/contraintes) |
 

@@ -74,6 +74,26 @@ class BackendState:
         self.lock = threading.RLock()
 
     # -- helpers -----------------------------------------------------------
+    def load_inventory(self, path):
+        """Charge un catalogue `steam_inventory.txt` (lignes `item <def> <qty>`)."""
+        try:
+            lines = open(path, encoding="utf-8").read().splitlines()
+        except OSError:
+            return 0
+        count = 0
+        for line in lines:
+            if not line.startswith("item "):
+                continue
+            parts = line.split()
+            if len(parts) < 3:
+                continue
+            try:
+                self.add_item(int(parts[1]), int(parts[2]))
+                count += 1
+            except ValueError:
+                continue
+        return count
+
     def add_item(self, item_def_id, quantity=1):
         with self.lock:
             for it in self.inventory:

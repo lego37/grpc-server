@@ -4030,6 +4030,11 @@ def build_server(bind, port, workers=8, cert=None, key=None):
     # reward/account) exposes sur le meme endpoint. Le client ne les ouvre pas
     # directement ; ils sont la pour l'emulation et les tests de conformite.
     backend_state = backend_services.BackendState()
+    inventory_catalog = os.path.normpath(
+        os.path.join(HERE, "..", "analysis", "_steam_inventory.txt"))
+    loaded = backend_state.load_inventory(inventory_catalog)
+    log("backend: inventaire initialise (%d item(s), %s)"
+        % (loaded, inventory_catalog))
     if CFG is not None:
         backend_state.address = getattr(CFG, "game_address", "127.0.0.1")
         backend_state.port = getattr(CFG, "game_port", 7777)

@@ -82,7 +82,6 @@ entity_config\README.md	175	inferred	dossier n'est « inférée »**.
 entity_config\README.md	176	reconstruction	- **reconstruction** : proposition, pas le retail.
 fixed_point\00_sources_et_preuves.md	42	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 fixed_point\00_sources_et_preuves.md	42	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
-fixed_point\11_cartographie_entrees_contraintes.md	8	inferred	mention inférée.
 fixed_point\README.md	108	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 fixed_point\README.md	108	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 fog_of_war\00_sources_et_preuves.md	60	inferred	- **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune
@@ -171,7 +170,6 @@ packages\services\01_magicacloth2.md	137	reconstruction	// Forcer une reconstruc
 quests_social\00_sources_et_preuves.md	49	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 quests_social\00_sources_et_preuves.md	49	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 quests_social\01_quetes_et_filtres.md	19	reconstruction	// reconstruction
-quests_social\08_cartographie_entrees_contraintes.md	8	inferred	inférée.
 quests_social\README.md	120	inferred	- **prouvé / observé / inféré / reconstruction** : voir README des autres lots.
 quests_social\README.md	120	reconstruction	- **prouvé / observé / inféré / reconstruction** : voir README des autres lots.
 quests_social\README.md	121	inferred	Aucune affirmation « inférée ».
@@ -179,7 +177,6 @@ replay\00_sources_et_preuves.md	43	inferred	- **prouvé / observé / inféré / 
 replay\00_sources_et_preuves.md	43	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 replay\01_spectateur.md	31	reconstruction	// reconstruction
 replay\02_replay_ui.md	26	reconstruction	// reconstruction
-replay\07_cartographie_entrees_contraintes.md	8	inferred	inférée.
 replay\README.md	111	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 replay\README.md	111	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 reseau_et_steam\04_contrats_front.md	656	reconstruction	livré. Il est documenté comme **reconstruction** dans
@@ -248,19 +245,19 @@ stack\00_sources_et_preuves.md	55	reconstruction	- Une valeur « reconstruction 
 stack\README.md	5	reconstruction	du code** (émulateur, patch, reconstruction) sans relire le binaire.
 stack\README.md	23	reconstruction	(journal/Frida) ; **reconstruction** = code que nous écrivons.
 stack\README.md	24	inferred	- Tout fait « inféré » doit être converti en **prouvé** ou en **mesure** avant
-stack\README.md	59	inferred	| [`05_audit_inference.md`](05_audit_inference.md) | audit des mentions « inféré » (tracker) | **vivant** |
+stack\README.md	60	inferred	| [`05_audit_inference.md`](05_audit_inference.md) | audit des mentions « inféré » (tracker) | **vivant** |
 stack\services\13_simulation.md	76	reconstruction	certaines sémantiques de champs restent marquées « reconstruction » dans
+stack\services\15_backend_emulation.md	5	reconstruction	messages (protos générés) ; **`reconstruction`** pour la logique (le backend
+stack\services\15_backend_emulation.md	87	reconstruction	- **Backend retail absent** : la logique est une reconstruction ; seuls les
 steam\08_remote_storage.md	142	reconstruction	> (signature + effets observables) ; le détail JSON est une reconstruction
 steam\16_pont_inventaire_steam.md	209	hypothese	plat (pas un appel de vtable) ; l'hypothèse « la vtable est en cause » est
-steam\16_pont_inventaire_steam.md	396	reconstruction	**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
+steam\16_pont_inventaire_steam.md	406	reconstruction	**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
 steam_stack\00_sources_et_preuves.md	55	reconstruction	4. Une valeur « reconstruction » (nous la choisissons) est marquée comme telle.
 steam_stack\04_points_entree_et_extensions.md	67	reconstruction	Deux options pour une reconstruction fidèle :
 steam_stack\04_points_entree_et_extensions.md	71	reconstruction	(Frida) — c'est une **reconstruction**, pas le retail.
 steam_stack\07_pieges_et_limites.md	58	reconstruction	| prendre `MockShopData` pour un catalogue réel | ids factices `12,13,14,25` | reconstruction marquée |
 steam_stack\README.md	43	reconstruction	exécution (journal/Frida) ; **reconstruction** = code que nous écrivons.
-steam_stack\services\11_rarete.md	42	reconstruction	## Correctif (reconstruction explicite)
-steam_stack\services\11_rarete.md	50	reconstruction	après chaque reconstruction (les configs sont recréées à chaque 4702,
-steam_stack\services\11_rarete.md	84	reconstruction	- Reconstruction : ce n'est **pas** le mécanisme retail (inconnu).
+steam_stack\services\11_rarete.md	83	reconstruction	rareté est relue depuis `tags` à chaque reconstruction.
 systems\00_sources_et_preuves.md	8	inferred	affirmation de ce dossier n'est marquée « inférée » : les points qui l'étaient
 systems\00_sources_et_preuves.md	142	inferred	4. Marquer chaque affirmation (`prouvé` / `inféré`).
 systems\06_recettes.md	4	reconstruction	Chaque recette indique ce qui est **prouvé** et ce qui est **reconstruction**.
@@ -374,7 +371,6 @@ warpath\README.md	148	reconstruction	effets observables. **Reconstruction** : pr
 warpath\fonctions\04_premium_prix.md	164	reconstruction	- niveaux : **le build retail ne l'appelle pas** (voir §4.1) ; la reconstruction
 world_input\00_sources_et_preuves.md	40	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 world_input\00_sources_et_preuves.md	40	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
-world_input\08_cartographie_entrees_contraintes.md	8	inferred	inférée.
 world_input\README.md	114	inferred	- **prouvé / observé / inféré / reconstruction** : voir README des autres lots.
 world_input\README.md	114	reconstruction	- **prouvé / observé / inféré / reconstruction** : voir README des autres lots.
 world_input\README.md	115	inferred	Aucune affirmation « inférée ».

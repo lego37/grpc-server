@@ -70,10 +70,13 @@ contenant à la fois `rarity` et le nom d'un `RarityType`).
 (`+0x28`, = 1 partout dans l'export) est court-circuité ; c'est donc bien le
 `tags` de l'itemdef qui pilote la bordure.
 
-**Valeur par item** : les itemdefs Valve retail ne sont pas livrés ; la valeur
-par défaut vient de `ExplicitRarity` (1 = Common). `_steam_inventory_gen.py`
-expose `RARITY_OVERRIDE` pour distinguer des items sans changer le mécanisme
-(limite externe documentée).
+**Valeur par item** : les itemdefs Valve retail ne sont pas livrés. Par défaut,
+`_steam_inventory_gen.py` n'émet **aucun** token `rarity` (`_rarity = 0 = None`),
+ce qui **préserve l'ordre du menu** (`SelectCosmeticItemComparer` trie par
+`Owned`, puis `Rarity`, puis id). Pour un item dont la rareté est prouvée,
+l'ajouter à `RARITY_OVERRIDE` (le générateur émet alors
+`tags=rarity_<Nom>;<tag>`) ; `--rarity-all` force `Common` partout et
+**réordonne** le menu (démonstration).
 
 ## 4. `price_category` — `SteamPrice`
 
@@ -162,7 +165,7 @@ public enum RarityType          { None = 0, Common = 1, Rare = 2, Epic = 3,
 
 ```text
 def <itemdefid> type=<Item|Bundle|Generator> \
-    tags=rarity_<RarityType>[;<tag libre>...] \
+    tags=[rarity_<RarityType>;]<tag libre>... \
     price_category=<SteamPrice> \
     name=<nom>
 # puis, selon le type :

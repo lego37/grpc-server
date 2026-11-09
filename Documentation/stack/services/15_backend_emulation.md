@@ -77,7 +77,8 @@ Cas speciaux : `join/leave_matchmaking_queue` → `matchmaking_update` ;
 | Démarrer un serveur backend dédié | `start_backend_server(port, state=None)` → `(server, bound)` |
 | Ajouter à un serveur existant | `add_to_server(server, state)` |
 | Lire/modifier l'état | `BackendState` (`profile`, `inventory`, `rating`, ...) |
-| Brancher le front | `front_emu.build_server` ajoute déjà les 8 servicers |
+| Charger un catalogue d'inventaire | `BackendState.load_inventory("steam_inventory.txt")` |
+| Brancher le front | `front_emu.build_server` ajoute déjà les 8 servicers, amorce le profil et l'inventaire |
 | Tester | [`smoke_backend_services.py`](../../../serveur/frontemu/smoke_backend_services.py) |
 
 ## 5. Contraintes
@@ -129,9 +130,12 @@ appelle Account, Data, External, GameManager, Matchmaking, Party, Reward
 |---|---|
 | Les 8 servicers répondent | `smoke_backend_services.py` → **9/9** |
 | Intégration au front | `build_server` ajoute les servicers ; `bound 10159` |
+| Amorçage réel | log FrontEmu : `backend: inventaire initialise (122 item(s))` |
+| Appel réel sur 10148 | `DataService.Profile` → `LANPlayer` ; `ExternalService.GetInventory` → **122** items |
 | Messages | descripteurs `*_server_pb_pb2` (build 37822) |
 | État | **complet** (émulation de référence) |
 
-**Limite** : le routage **front → ces services** n'est pas encore exercé (le
-front monolithique répond directement au client). Les servicers partagent le
-même endpoint et le même état, prêts à être branchés.
+**Limite** : le client retail n'ouvre que `front`/`game`/`discovery` ; il ne
+contacte pas directement ces services. Le front monolithique répond au client,
+et les servicers sont **joignables sur le même endpoint** avec un état amorcé
+(profil, progression, inventaire), prêts à être branchés (LOT-27).

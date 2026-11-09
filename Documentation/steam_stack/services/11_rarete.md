@@ -46,30 +46,36 @@ contenant à la fois `rarity` et un nom de `RarityType`).
 
 ## Implémentation (dans le proxy, sans Frida)
 
-`serveur/analysis/_steam_inventory_gen.py` émet pour chaque itemdef :
+`serveur/analysis/_steam_inventory_gen.py` émet, **par défaut**, un tag **sans**
+token `rarity` :
 
 ```text
-def <id> type=item tags=rarity_<RarityType>;<tag> price_category=None name=<nom>
+def <id> type=item tags=<tag> price_category=None name=<nom>
 item <id> <quantite>
 ```
 
-La valeur par défaut vient de `CosmeticDefinition.ExplicitRarity` (asset export
-2026 : **1 = Common** pour les 107 définitions). `RARITY_OVERRIDE` permet de
-distinguer des items sans changer le mécanisme.
+⇒ `_rarity = 0` (None) : c'est le **défaut retail quand l'itemdef ne porte pas
+de rareté**, et cela **préserve l'ordre du menu** (voir ci-dessous).
 
-`relay/shim/src/proxy.c` se contente de servir `tags` : aucune écriture mémoire
-nécessaire. L'ancien shim Frida `ba_rarity_fix.js` n'est **plus requis** ; il
-reste comme mesure d'appoint.
+Pour un item dont la rareté est connue, ajouter son id à `RARITY_OVERRIDE` :
+le générateur émet alors `tags=rarity_<Nom>;<tag>`. `--rarity-all` force
+`Common` partout (démonstration).
+
+**Ordre du menu (important)** : `SelectCosmeticItemComparer` (`0x183B6A550`)
+trie par `Owned`, puis **`Rarity` (décroissant)**, puis id. Forcer `Common` sur
+**tous** les items les fait passer de `None` à `Common` et **réordonne** le menu
+(les items à entitlement quittent leur groupe). C'est pourquoi le défaut est
+`None` ; n'activer la rareté que sur les items dont la valeur est prouvée.
 
 ## Mesure
 
-| Catalogue | `tags` | `_rarity` |
-|---|---|---|
-| ancien | `Common;army_color` (sans `rarity`) | `0` (None) — 126/126 |
-| corrigé | `rarity_Common;army_color` | **`1` (Common)** — 126/126 |
+| Catalogue | `tags` | `_rarity` | Ordre |
+|---|---|---|---|
+| défaut (sans token) | `army_color` | `0` (None) — 126/126 | préservé |
+| `--rarity-all` | `rarity_Common;army_color` | `1` (Common) — 126/126 | réordonné par rareté |
 
-Mesure : `ba_entcfg_fields.js` (2026-11-09) → 126 `CFG` avec
-`"rarity":1`, **sans Frida de correction** (le proxy suffit).
+Mesure : `ba_entcfg_fields.js` (2026-11-09) : `rarity:0` sur 126/126 avec le
+catalogue par défaut ; `rarity:1` sur 126/126 avec `--rarity-all`.
 
 ## Contraintes
 
@@ -96,21 +102,27 @@ rarity: cfg.add(0x38).readS32()   // 1 = Common, 0 = None
 
 ```powershell
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+# defaut : ordre du menu preserve (_rarity = 0)
 python -u _steam_inventory_gen.py --out _steam_inventory.txt
+# variante : rareté Common partout (reordonne le menu)
+python -u _steam_inventory_gen.py --rarity-all --out _steam_inventory_rarity.txt
 Copy-Item _steam_inventory.txt `
   'E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_inventory.txt' -Force
 # relancer le jeu, puis :
 cd 'E:\Battle Aces (Beta)\work'
 node serveur\analysis\frida_run.mjs serveur\analysis\ba_entcfg_fields.js `
      serveur\frontemu\frida_entcfg_rarity.log
-# attendu : 126 lignes "rarity":1
+# attendu (defaut) : 126 lignes "rarity":0
+# attendu (--rarity-all) : 126 lignes "rarity":1
 ```
 
 ## Limites
 
-- Les **valeurs retail** par item (itemdefs Valve) ne sont pas livrées : la
-  valeur par défaut est l'`ExplicitRarity` de l'asset (Common). C'est une
-  **limite externe**, pas un défaut du mécanisme.
+- Les **valeurs retail** par item (itemdefs Valve) ne sont pas livrées : aucune
+  valeur par défaut n'est inventée. Un item n'affiche une rareté que si son id
+  est dans `RARITY_OVERRIDE` (limite externe).
+- La rareté est un **critère de tri** : l'activer sur tous les items réordonne
+  le menu (comportement du jeu, pas un bug du proxy).
 - `EntitlementDefinition` (asset retail) n'existe pas dans le build ; la
   rareté vient bien de l'itemdef, pas de cet asset.
 

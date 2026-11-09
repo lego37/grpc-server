@@ -1585,12 +1585,13 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ## 2026-11-09 — LOT-24/25/26 : backend, achat, rareté (session 52)
 
-- **LOT-26 (rareté)** — le mécanisme était **prouvé mais mal appliqué** :
-  `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) ne décode `_rarity` que si
-  `tags` contient la sous-chaîne `rarity`, puis cherche un nom de `RarityType`.
-  Le catalogue émettait `tags=Common;...` (sans `rarity`) → `_rarity=0`.
-  Correctif : `_steam_inventory_gen.py` émet `tags=rarity_<Nom>;...`.
-  Mesure : `ba_entcfg_fields.js` → **126/126 `_rarity=1` sans Frida**.
+- **LOT-26 (rareté)** — mécanisme **prouvé** (`EntitlementConfig(InventoryDef)`
+  `0x183E74AF0` : `tags` doit contenir `rarity` + un nom de `RarityType`).
+  **Régression d'ordre** : forcer `Common` partout réordonnait le menu
+  (`SelectCosmeticItemComparer` trie par `Owned`, `Rarity`, id). Correctif :
+  défaut **sans** token (`_rarity = 0 = None`, ordre préservé, 126/126) ;
+  rareté **opt-in** via `RARITY_OVERRIDE` ; `--rarity-all` pour la démo
+  (126/126 `_rarity=1`).
 - **LOT-25 (achat/consommation)** — `relay/shim/src/proxy.c` :
   `inventory_grant` (fusion/ajout), `inventory_consume_instance_locked`,
   `inventory_arm_refresh` ; `StartPurchase`, `GenerateItems`, `ConsumeItem`,

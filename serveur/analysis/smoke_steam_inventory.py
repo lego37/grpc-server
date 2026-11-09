@@ -13,7 +13,9 @@ import os
 import sys
 
 DLL = r"E:\Battle Aces (Beta)\relay\shim\build\steam_api64.dll"
-INV = (sys.argv[1] if len(sys.argv) > 1 else
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+EXPECT_RARITY = "--expect-rarity" in sys.argv
+INV = (ARGS[0] if ARGS else
        r"E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data"
        r"\Plugins\x86_64\steam_inventory.txt")
 
@@ -92,14 +94,26 @@ def main():
     print("items avant :", len(before))
     assert before, "inventaire vide"
 
-    # LOT-26 : tags doit contenir "rarity" + un nom de RarityType.
-    sample_def = sorted(before)[0]
-    tags = prop(lib, sample_def, "tags")
-    print("tags(%d) = %r" % (sample_def, tags))
-    assert tags and "rarity" in tags.lower(), "gate 'rarity' absent des tags"
-    assert any(n.lower() in tags.lower()
-               for n in ("common", "rare", "epic", "legendary")), \
-        "nom de RarityType absent des tags"
+    # LOT-26 : mécanisme de rareté (token `rarity` + nom de RarityType).
+    sample_defs = sorted(before)[:30]
+    tags_map = {d: prop(lib, d, "tags") for d in sample_defs}
+    print("tags(exemples) =", list(tags_map.items())[:3])
+    if EXPECT_RARITY:
+        with_rarity = [d for d, t in tags_map.items()
+                       if t and "rarity" in t.lower()]
+        assert with_rarity, "aucun token 'rarity' dans les 30 premiers defs"
+        d = with_rarity[0]
+        t = tags_map[d]
+        assert any(n.lower() in t.lower()
+                   for n in ("common", "rare", "epic", "legendary")), \
+            "nom de RarityType absent des tags"
+        print("LOT-26 : token rarity present et valide (def %d -> %r)" % (d, t))
+    else:
+        with_rarity = [d for d, t in tags_map.items()
+                       if t and "rarity" in t.lower()]
+        assert not with_rarity, \
+            "token rarity inattendu (defaut = None pour preserver l'ordre)"
+        print("LOT-26 : aucun token rarity (defaut = None, ordre preserve)")
 
     # LOT-25 : achat d'un itemdef absent (12 = MockShop_12), puis consommation.
     buy = 12
