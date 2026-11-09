@@ -1609,12 +1609,20 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `11` corrigés ; `stack/services/15_backend_emulation.md` créé ; roadmap
   `09` §18 (LOT-24/25/26 terminés) ; `07` §2ah.
 
+- **LOT-27 (multijoueur)** — validé par 6 suites : `smoke_lan.py` (2 clients,
+  identités 1111/1112, même `create_game_response`, 2 armées), `smoke_party.py`
+  (A+B+C, dissolution, départ du chef), `smoke_lobby.py`, `smoke_lobby_actions.py`
+  (slots, promotion, exclusion), `smoke_lobby_capacity.py` (1v1=2, 2v2=4),
+  `smoke_backend_services.py` (9/9). `identity_for` (`front_emu.py` l. 1665)
+  décale les `steam_id` identiques. Fiche `stack/services/16` ; limite
+  « 2 instances Unity / 2 comptes Steam » documentée (`16` §7).
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 
-**Etat** : les **23 lots** de la feuille de route sont terminés
-(`09_roadmap_documentation.md` §15). Couverture : 3 720 / 3 764 noms (99 %) ;
+**Etat** : les **23 lots** de la feuille de route et les lots d'implémentation
+**LOT-24→28** sont terminés (`09_roadmap_documentation.md` §15 et §18). Couverture : 3 720 / 3 764 noms (99 %) ;
 les 35 types distincts restants sont hors périmètre prouvé (§13).
 
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.

@@ -631,6 +631,19 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AJ8 | Ordre des cosmétiques restauré | **COMPLETED** | `SelectCosmeticItemComparer` trie par `Rarity` ; défaut `None` → même ordre qu'avant |
 | AJ7 | Aucune régression du client | **COMPLETED** | login + menu OK ; liens 0 cassé |
 
+## 2ai. LOT-27 — validation multijoueur (2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AK1 | Identités distinctes pour plusieurs clients sur un même `steam_id` | **COMPLETED** | `front_emu.identity_for` (l. 1665) ; mesuré `1111` → `1112` → `1113` |
+| AK2 | Salon 1v1, ready, lancement, même `create_game_response` | **COMPLETED** | `smoke_lan.py` → **TEST LAN : OK** (2 armées, alliances 0/1) |
+| AK3 | Groupe (party) 2 et 3 joueurs, dissolution, départ du chef | **COMPLETED** | `smoke_party.py` → **TEST PARTY : OK** |
+| AK4 | Actions de salon (slot, promotion d'hôte, exclusion, ré-invitation) | **COMPLETED** | `smoke_lobby_actions.py` → **TEST ACTIONS SALON : OK** |
+| AK5 | Capacité 1v1=2 / 2v2=4, dissolution, `DISBANDED` | **COMPLETED** | `smoke_lobby_capacity.py` → **TEST CAPACITE SALON : OK** |
+| AK6 | `create_lobby_response` non vide (évite la `NullReferenceException`) | **COMPLETED** | `smoke_lobby.py` → **TEST SALON : OK** |
+| AK7 | Hôte **Unity réel** + invités simulés (2v2) | **COMPLETED (backend)** | `smoke_custom_guest.py` (recette fiche `16` §4) |
+| AK8 | Deux instances Unity / deux comptes Steam réels | **LIMITE d'environnement** | non disponible (un seul compte, même `steam_api64`/dossier) ; remplacé par 2–4 clients distincts + hôte Unity réel ; fiche [`../stack/services/16_multijoueur_validation.md`](../stack/services/16_multijoueur_validation.md) §7 |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

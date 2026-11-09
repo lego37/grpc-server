@@ -138,4 +138,5 @@ appelle Account, Data, External, GameManager, Matchmaking, Party, Reward
 **Limite** : le client retail n'ouvre que `front`/`game`/`discovery` ; il ne
 contacte pas directement ces services. Le front monolithique répond au client,
 et les servicers sont **joignables sur le même endpoint** avec un état amorcé
-(profil, progression, inventaire), prêts à être branchés (LOT-27).
+(profil, progression, inventaire), branchés et validés (LOT-27 :
+[`16_multijoueur_validation.md`](16_multijoueur_validation.md)).
