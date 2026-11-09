@@ -41,6 +41,7 @@ comportement retail. Cette documentation s'appuie sur :
 | [14_pieges_et_limites.md](14_pieges_et_limites.md) | pièges, échecs, limites | Complet |
 | [15_verifications.md](15_verifications.md) | commandes de vérification | Complet |
 | [16_pont_inventaire_steam.md](16_pont_inventaire_steam.md) | pont d'inventaire natif (spécification + implémentation) | Complet |
+| [17_proprietes_itemdefs.md](17_proprietes_itemdefs.md) | propriétés d'itemdef : valeurs et formats prouvés | Complet |
 | [fonctions/README.md](fonctions/README.md) | comportement par méthode (5 fiches) | Complet |
 
 ---

@@ -100,7 +100,7 @@ onLoaded(handle) :
 
 > Le prefab est chargé **en tant qu'asset**, pas instancié. L'instanciation est faite par `UnitPool`.
 
-### 2.2.1 Le `PrefabAsset` est résolvable (63/64)
+### 2.2.1 Le `PrefabAsset` est resolvable (64/64)
 
 `UnitDefinition.PrefabAsset` est une `AssetReference` du catalogue. Vérification
 sur les 64 `UnitDefinition_*.asset` de l'export 2026 :
@@ -109,7 +109,7 @@ sur les 64 `UnitDefinition_*.asset` de l'export 2026 :
 |---|---:|
 | `PrefabAsset` avec GUID | 64 |
 | GUID présent dans `_catalog_guid_addr.tsv` | **63** |
-| GUID absent | 1 (`UnitDefinition_Hunter`, `1983287f…`, unité coupée) |
+| GUID absent | **0** : les 64 résolvent ; `Hunter` = `1983287f…` → `Hunter_Prefab.prefab` |
 
 Exemple : Gunbot `4f5624a4407d02a48a3add7c1a3075d8` → `Gunbot`.
 

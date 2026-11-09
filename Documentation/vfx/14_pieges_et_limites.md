@@ -74,7 +74,7 @@ réelles (preuves partielles, assets absents, mesures non faites).
 | sites de `new VisualEffectManager` / `VisualEffectPool` | **résolu** | `RGameSingleton..ctor` `0x183DEA900` (TypeInfos `0x186AC51F0`, `0x186B15990`) |
 | corps exact de `<ProcessUpdate>d__11.MoveNext` | **contrat** | la coroutine appelle `ReclaimVisualEffects` ; le reste est du timing |
 | contenu intégral des 34 `EventConfigAsset` | **données** | volumineux ; la structure est prouvée par échantillon |
-| 2 GUID de swaps hologramme (`39af84c3`, `84234e9d`) | **asset absent** | voir [`../deck_unite/09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) §5.9 |
+| 2 GUID de swaps hologramme (`39af84c3`, `84234e9d`) | **RESOLU (2026-11-09)** : `Unit_Hologram_Mat.mat` / `Unit_Glass_Hologram_Mat.mat`, bundle `22afcd27...` (UnityPy) | voir [`../deck_unite/09_scene_hangar_et_preview_rt.md`](../deck_unite/09_scene_hangar_et_preview_rt.md) §5.9 |
 | rendu exact des VFX Graph (nodes) | **asset** | `.vfx` binaires ; le graphe est reconstructible par Unity |
 | trajectoire exacte des projectiles | **simulation** | côté `Simulation.dll`, pas VFX |
 

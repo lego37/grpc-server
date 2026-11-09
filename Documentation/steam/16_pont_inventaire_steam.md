@@ -67,10 +67,15 @@ Désassemblage de `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) : littéraux
 
 | Propriété | Usage |
 |---|---|
-| `type` | `EntitlementItemType` / `EntitlementType` (`item`, `bundle`, `generator`, ...) |
-| `rarity` | `RarityType` (0..3) |
-| `tags` | marqueurs (dont le type d'échange) |
-| `price_category` | `SteamPrice` (prix Steam) |
+| `type` | `EntitlementType` (`Item`/`Bundle`/`Generator`, casse libre) |
+| `tags` | **porte la rareté** (`Common`/`Rare`/`Epic`/`Legendary`) + tokens libres |
+| `rarity` | **ignoré** (log `" ignored."`) |
+| `price_category` | 1er token (`;`) = `SteamPrice` (`None`, `VLV0`…) |
+| `bundle` | `type=Bundle` : `"<defid>x<qty>;…"` |
+| `generator_content` | `type=Generator` : `"<defid>x<qty>;…"` |
+
+Détail prouvé (formats, enums, VAs) : **
+[`17_proprietes_itemdefs.md`](17_proprietes_itemdefs.md)**.
 
 Les valeurs exactes acceptées par `type`/`tags` n'ont pas été énumérées
 (chaînes construites dans `EntitlementConfig`) ; elles doivent être copiées des

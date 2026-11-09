@@ -183,7 +183,7 @@ public class CustomMaterialSwap
 | `HideLabels` | `[35]` |
 | `Rotation3DUIEnabled` | `(25.7, 1, 1.6)` |
 | `Rotation3DUIDisabled` | `(36.8, 30.6, 14.4)` |
-| `HologramMaterialSwaps` | 3 swaps (GUID `39af84c3…` ×2, `84234e9d…` ×1) |
+| `HologramMaterialSwaps` | 3 swaps : `Unit_Hologram_Mat.mat` (`39af84c3`) x2, `Unit_Glass_Hologram_Mat.mat` (`84234e9d`) x1 (bundle `22afcd27...`) |
 | `_excludeCopyMaterialProperties` | `_RenderQueueType`, `_SurfaceType`, `_ZTest…`, `_ZWrite`, `_BaseColor`, `_EmissiveFrenel`, `_AlphaCutoffEnable` |
 
 ### 5.2 `PreviewRender3DUnitConfig.asset` (Hangar)

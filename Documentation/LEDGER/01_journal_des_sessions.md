@@ -1464,6 +1464,32 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   (`ba_entcache.js` : `2,3,12,13,14,25,32,…,256`) ; `Login successful`.
 - **Outils** : `ba_entcfg.js`, `ba_entcache.js`, `_shop_entitlements_check.py`.
 
+## 2026-11-09 — Hunter, GUID hologramme et proprietes d'itemdef (session 45)
+
+- **Correction de methode** : `_catalog_guid_addr.tsv` (regex sur
+  `m_KeyDataString`) **decalait** les paires adresse/guid. Nouveau parseur
+  exact `_catalog_parse.py` (buckets + `m_EntryDataString`) et regeneration
+  `_catalog_guid_path.tsv` (`_catalog_dump.py`).
+- **`UnitDefinition_Hunter` resolu** : `1983287fdd762f344b802cfae44cbeed` ->
+  `Assets/RGame/Content/Units/Combat Units/Hunter/Hunter_Prefab.prefab`
+  (bundle `b482ef54...`, GameObject `Hunter_Prefab` verifie par UnityPy,
+  `_bundle_prefabs.py`). Les **64/64** prefabs d'unités resolvent.
+- **2 GUID de swaps hologramme resolus** : `39af84c3...` -> `Unit_Hologram_Mat.mat`
+  (x2), `84234e9d...` -> `Unit_Glass_Hologram_Mat.mat` (x1) ; tous deux dans le
+  bundle `22afcd27e427dc74c718d35a50f695e4.bundle` (2 `Material` Hologram,
+  UnityPy). Non-addressables, d'ou leur absence du catalogue.
+- **Proprietes d'itemdef (`InventoryDef`)** : spec complete prouvee
+  (`steam/17_proprietes_itemdefs.md`) - `type` = `EntitlementType` (Enum.Parse
+  ignoreCase), **`tags` porte la rarete** (`RarityType` cherche par
+  `IndexOfOrdinal`), **`rarity` est ignore**, `price_category` = 1er token
+  (`;`) d'un `SteamPrice`, `bundle` / `generator_content` = `defid x qty`
+  separes par `;`. `steam/16` §3 corrige, `_steam_inventory_gen.py` corrige
+  (rarete dans `tags`), `_catalog_parse.py` / `_catalog_dump.py` /
+  `_bundle_prefabs.py` ajoutes.
+- **Docs corrigees** : `deck_unite/08`, `deck_unite/00`, `deck_unite/10`,
+  `deck_unite/13`, `vfx/14`, `HDRP/09`, `LEDGER/02`, `04`, `07`.
+
+## Prochaine session - checklist
 ## Prochaine session - checklist
 
 **Etat** : les **23 lots** de la feuille de route sont terminés

@@ -117,7 +117,7 @@
 | 6 | ~~`_cockpitSceneAsset` pointe une scène absente~~ **résolu** : la scène n'est **pas** dans le catalogue Addressables (seul `RGameMenuScene.unity` y est) ; le repli `UIMenuCanvas` est le chemin livré ; reconstruction possible (voir [09](09_scene_hangar_et_preview_rt.md) §5.9) | — | repli `UIMenuCanvas` |
 | 7 | `PlayMainScreen` hérité | aucun | ne pas l'utiliser |
 | 8 | le format exact des `UIEventConfigList` dépend du prefab | audio/événements | les relire |
-| 9 | ~~certaines propriétés de matériaux hologramme sont des GUID sans nom~~ **résolu** : `_Hologram_Noise` = `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`, `Assets/RGame/Content/Basic/Textures/scanline_distorted.png`, bundle `c072a1a9…`) ; `Hologram_Subtle.mat` = `25c1b9cf…`. Restent 2 GUID de swaps (`39af84c3…`/`84234e9d…`) absents du catalogue | — | voir [`../ui_menus/shaders/03_sg_ui_hologram.md`](../ui_menus/shaders/03_sg_ui_hologram.md) §3.1 |
+| 9 | ~~certaines propriétés de matériaux hologramme sont des GUID sans nom~~ **résolu** : `_Hologram_Noise` = `scanline_distorted.png` (GUID export `31a687e3…`, catalogue `60dca22f…`, `Assets/RGame/Content/Basic/Textures/scanline_distorted.png`, bundle `c072a1a9…`) ; `Hologram_Subtle.mat` = `25c1b9cf…`. Les **2 swaps sont resolus (2026-11-09)** : `Unit_Hologram_Mat.mat` (`39af84c3` x2) et `Unit_Glass_Hologram_Mat.mat` (`84234e9d` x1), tous deux dans le bundle `22afcd27e427dc74c718d35a50f695e4.bundle` (UnityPy : 2 `Material` Hologram) | — | voir [`../ui_menus/shaders/03_sg_ui_hologram.md`](../ui_menus/shaders/03_sg_ui_hologram.md) §3.1 |
 | 10 | le rendu exact des sous-meshes dépend des `UnitStateEvent` | VFX | charger via `LoadUnitAsset` |
 
 ---

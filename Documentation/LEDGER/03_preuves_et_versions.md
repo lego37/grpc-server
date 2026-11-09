@@ -149,7 +149,10 @@ deux copies.
 | `ba_enttable.js` | dump de `StaticTables.Tables` et de l'`EntitlementTable` via l'API IL2CPP exportée | `serveur/analysis/` |
 | `ba_entcache.js` | dump de `SteamInventory.EntitlementCache` (clés = itemdefs résolus) | `serveur/analysis/` |
 | `ba_entcfg.js` | logge les `EntitlementConfig(InventoryDef)` construits | `serveur/analysis/` |
-| `_shop_entitlements_check.py` | couverture de `MockShopData.asset` par `steam_inventory.txt` | `serveur/analysis/` |
+| `_shop_entitlements_check.py` |
+| `_catalog_parse.py` | parse `catalog.json` (buckets + entrees) et resout une cle (adresse/guid) -> chemin | `serveur/analysis/` |
+| `_catalog_dump.py` | regenere `_catalog_guid_path.tsv` (GUID -> chemin) | `serveur/analysis/` |
+| `_bundle_prefabs.py` | liste/inspecte les prefabs et materiaux d'un bundle (UnityPy) | `serveur/analysis/` | couverture de `MockShopData.asset` par `steam_inventory.txt` | `serveur/analysis/` |
 
 
 

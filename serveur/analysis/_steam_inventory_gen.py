@@ -53,6 +53,11 @@ TAG = {
     42: "army_color",
 }
 
+# `EntitlementConfig(InventoryDef)` (0x183E74AF0) derive la rarete en cherchant
+# le NOM d'un `RarityType` DANS la propriete `tags` (IndexOfOrdinal ignoreCase) ;
+# la propriete `rarity` est lue puis loguee " ignored." et n'est PAS utilisee.
+RARITY_NAME = {0: "None", 1: "Common", 2: "Rare", 3: "Epic", 4: "Legendary"}
+
 # Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
 CURRENCY = {2: 100000, 3: 100000}
 
@@ -113,10 +118,10 @@ def render():
         seen.add(ent)
         tag = TAG.get(int(label), "cosmetic")
         rar = rarity_of(dev) if dev else 1
-        if rar < 0 or rar > 3:
+        if rar < 0 or rar > 4:
             rar = 1
-        lines.append("def %d type=item rarity=%d tags=%s price_category=none "
-                     "name=%s" % (ent, rar, tag, dev))
+        lines.append("def %d type=item tags=%s;%s price_category=None "
+                     "name=%s" % (ent, RARITY_NAME[rar], tag, dev))
         lines.append("item %d 1" % ent)
 
     # ---- unites ----------------------------------------------------------
@@ -130,8 +135,8 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item rarity=1 tags=unit "
-                     "price_category=none name=%s" % (ent, name))
+        lines.append("def %d type=item tags=Common;unit "
+                     "price_category=None name=%s" % (ent, name))
         lines.append("item %d 1" % ent)
 
     # ---- monnaie ---------------------------------------------------------
@@ -139,8 +144,8 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item rarity=1 tags=currency "
-                     "price_category=none name=Currency_%d" % (ent, ent))
+        lines.append("def %d type=item tags=Common;currency "
+                     "price_category=None name=Currency_%d" % (ent, ent))
         lines.append("item %d %d" % (ent, qty))
 
     # ---- boutique mock (def seule : non possedee, donc achetable) ---------
@@ -148,8 +153,8 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item rarity=1 tags=mock_shop "
-                     "price_category=none name=%s" % (ent, name))
+        lines.append("def %d type=item tags=Common;mock_shop "
+                     "price_category=None name=%s" % (ent, name))
 
     out = ["# battle-aces-steam-inventory 1"]
     out.append("# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (%d) "
