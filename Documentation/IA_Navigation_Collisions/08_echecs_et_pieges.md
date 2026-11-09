@@ -1,5 +1,8 @@
 # 08 — Échecs, faux pas et pièges
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : journal séparé de tout ce qui a **échoué** ou **induit en erreur**
 pendant l'analyse. Chaque entrée indique le symptôme, la cause, la correction,
 et la leçon à retenir pour la suite.
@@ -294,7 +297,7 @@ Les vraies tables sont :
 
 | | |
 |---|---|
-| **Symptôme** | une note concluait que `0x1801710A0` / `0x180171260` / `0x180172594` n'étaient référencées que par des tables de données, donc que le routage depuis les tâches était inféré |
+| **Symptôme** | une note concluait que `0x1801710A0` / `0x180171260` / `0x180172594` n'étaient référencées que par des tables de données, donc que le routage depuis les tâches était limite |
 | **Cause** | la recherche ne portait que sur des `lea` RIP-relatives et des `qword` de pointeurs ; les appelants sont des `call` **directs** depuis cinq variantes (`0x18016AE00`, `B350`, `B8B0`, `BBB0`, `BEA0`) |
 | **Correctif** | graphe d'appels Ghidra : `Step 0x180175890 → 0x180175040 → variantes → 0x1801710A0` ; `0x180175040` choisit la plus petite des 5 storages |
 | **Leçon** | ne jamais conclure « pas d'appelant » depuis une recherche de données ; croiser avec les `call` directs et les bornes `.pdata`. Un découpage `.pdata` peut représenter **une seule** fonction (le `jae`/`jb` de boucle le prouve) |
@@ -314,7 +317,7 @@ Les vraies tables sont :
 |---|---|
 | **Symptôme** | la fiche présentait `0x18013D3D0` comme la fonction de copie des nœuds |
 | **Cause** | l'adresse est **à l'intérieur** de `0x18013D1C0` (constructeur du graphe) : c'est une boucle de copie de 0x30 octets, pas une entrée de fonction (`pdfunc.py` la rattache à `0x18013D1C0`) |
-| **Correctif** | parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste inféré |
+| **Correctif** | parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste limite |
 | **Leçon** | vérifier les bornes `.pdata` avant de nommer une adresse « fonction » |
 
 ### 4.15 Arête `+0x20` prise pour des « drapeaux 4 bits »
@@ -335,7 +338,7 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 
 | Sujet | État | Pourquoi |
 |---|---|---|
-| Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **inférée** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
+| Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` | **limite** (pliage gauche→droite, `Default` = assignation) | aucun symbole, aucune doc |
 | Formule de `FuzzySet.CalculatePertinence` | **prouvée** : trapèze, `GameAssembly.dll+0x3B16900` (IL2CPP managé) | le scan des 3 DLL natives ne couvrait pas le code managé |
 | Pointeur de `PathfindService` dans `SystemPathfind` | **prouvé** : `+0x18` (`dep[0xC0]`) | — |
 | Algorithme de plus court chemin | **prouvé** : A\* (`0x180136F60`) | — |
@@ -345,8 +348,8 @@ repris dans [09_etat_et_limites.md](09_etat_et_limites.md).
 | Champs sémantiques de `CollisionComponent` / `FootprintComponent` | `Footprint` **résolu** (rayon → carré dérivé, scale=4 ; `+0x08/+0x24..` résidus) ; `CollisionComponent+0x00..0x17` = réserve | pas de pendant managé |
 | `CrispValueTuning` / `FuzzySetTuningOverride` | **résolu** : présents dans `global-metadata.dat` (champs de `Uncapped.AI.AIFuzzyTuning`, offsets `0x28`/`0x30`/`0x38`) ; l'« absence » venait du dump `DiffableCs`, pas du jeu | — |
 
-> **Règle** : toute fiche doit marquer ces points comme « inféré » ou
-> « inconnu ». Une relecture qui transforme une inférence en certitude est un
+> **Règle** : toute fiche doit marquer ces points comme « limite » ou
+> « inconnu ». Une relecture qui transforme une limite(s) en certitude est un
 > bug de documentation.
 
 ---

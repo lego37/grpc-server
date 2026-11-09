@@ -1,5 +1,8 @@
 # 02 — `SG_UiBlur` : compositeur screen-space
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecode DXBC** compilé ; épuisement dans ../../LEDGER/04_points_ouverts.md §3.13.
+
+
 **Fiche source** : `Shader Graphs/SG_UiBlur`, bundle `c072a1a956f8f9f33c43dc30422eafb5`, `path_id` `1935105966387435023`.
 
 **Idée fausse à corriger** : ce shader ne floute pas. Il relit la couleur de la caméra déjà rendue et la mélange avec `_MainTex`. Le flou vient de `BlurCustomPass` (voir [01](01_pipeline_et_compositing.md)).
@@ -76,7 +79,7 @@ Points importants :
 | `CB1` | 180 registres | `ShaderVariablesGlobal` | `cb1[54].x`, `cb1[56].xy`, `cb1[75].x`, `cb1[79].y`, `cb1[176].x/.y`, `cb1[179].w` |
 | `CB2` | 2 registres | constant buffer matériau | `cb2[1].xyzw` = `_Color` |
 
-`m_CommonParameters` est **vide** pour cette passe : les noms ne sont pas attachés aux offsets. La table de noms de la passe contient néanmoins `_RTScale`, `_OffScreenDownsampleFactor`, `_OffScreenRendering`, `_DeExposureMultiplier`, `_Color`. L'association exacte nom ↔ offset est **inférée** :
+`m_CommonParameters` est **vide** pour cette passe : les noms ne sont pas attachés aux offsets. La table de noms de la passe contient néanmoins `_RTScale`, `_OffScreenDownsampleFactor`, `_OffScreenRendering`, `_DeExposureMultiplier`, `_Color`. L'association exacte nom ↔ offset est **limite** :
 
 | Offset | Usage prouvé | Nom probable |
 |---|---|---|

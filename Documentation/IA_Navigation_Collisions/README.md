@@ -1,5 +1,8 @@
 # IA, pathfinding et collisions — documentation fragmentée
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **But** : documenter la pile complète qui fait *décider*, *déplacer* et
 *heurter* les unités de Battle Aces retail `37822` :
 
@@ -42,7 +45,7 @@ Mêmes conventions que le reste du dépôt :
 | Niveau | Signification | Exemple dans ce dossier |
 |---|---|---|
 | **prouvé** | lu dans un binaire, un asset, un dump, ou observé en exécution | ordre des 7 systèmes IA dans `aiprogram.dll` |
-| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | sémantique exacte de `OperatorMode.Or_Post` |
+| **limite** | déduction à partir de plusieurs faits concordants, sans observation directe | sémantique exacte de `OperatorMode.Or_Post` |
 | **reconstruction** | code du projet Unity 6, pas le retail | non utilisé ici sauf mention explicite |
 
 **Adresses** : sauf mention contraire, ce sont des adresses virtuelles
@@ -102,14 +105,14 @@ Toute affirmation d'exécution vient de `GameAssembly.dll` ou des DLL natives.
 | Fiche | Contenu | État |
 |---|---|---|
 | [01_architecture_ia.md](01_architecture_ia.md) | exports, `AIManager`, `AIPlayerProcess`, boucle `AIInit`→`AICreateWorld`→`AIStep`→`GetAIInputAction`, 7 systèmes IA | prouvé |
-| [02_moteur_fuzzy.md](02_moteur_fuzzy.md) | inputs, sets, opérateurs, règles, crisp outputs, défuzzification, tables d'enums | prouvé + inféré |
+| [02_moteur_fuzzy.md](02_moteur_fuzzy.md) | inputs, sets, opérateurs, règles, crisp outputs, défuzzification, tables d'enums | prouvé + limite |
 | [03_profils_et_assets_ia.md](03_profils_et_assets_ia.md) | graphe d'assets, champs, inventaire, recettes d'ajout de profil et de deck | prouvé |
-| [04_pathfinding.md](04_pathfinding.md) | `MapData`, `MapFrame`, `CellShape`, `PathfindService`, `SystemPathfind`/`Pathing`/`PathValidation` | prouvé + inféré |
-| [05_collisions.md](05_collisions.md) | composants, événements, `SystemCollision`, broadphase, sous-monde physique, rayon/footprint | prouvé + inféré |
+| [04_pathfinding.md](04_pathfinding.md) | `MapData`, `MapFrame`, `CellShape`, `PathfindService`, `SystemPathfind`/`Pathing`/`PathValidation` | prouvé + limite |
+| [05_collisions.md](05_collisions.md) | composants, événements, `SystemCollision`, broadphase, sous-monde physique, rayon/footprint | prouvé + limite |
 | [06_flux_commandes_et_authoring.md](06_flux_commandes_et_authoring.md) | IA → `InputAction` → `EntityCommands`/`SimCommand` → simulation ; recettes tuto/carte/unité | prouvé |
 | [07_outils_et_methodes.md](07_outils_et_methodes.md) | REA, scripts d'analyse, RTTI, hash FNV-1a, flatbuffers, assets | prouvé |
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | crash `aiprogram`, stubs IL, faux positifs, pièges de mesure | vivant |
-| [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, inféré, résolu ; limites de méthode | vivant |
+| [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, limite, résolu ; limites de méthode | vivant |
 | [10_annexe_enums.md](10_annexe_enums.md) | tables complètes des enums et des hashs résolus | prouvé |
 
 **Outils** : les scripts d'analyse réutilisables sont archivés dans

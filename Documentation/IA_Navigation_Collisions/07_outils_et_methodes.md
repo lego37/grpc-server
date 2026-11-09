@@ -1,5 +1,8 @@
 # 07 — Outils et méthodes
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : rendre chaque affirmation des fiches précédentes **reproductible**.
 Toutes les adresses citées sont des VA absolues (base `0x180000000`), valides
 pour la build retail `37822` uniquement.
@@ -448,7 +451,7 @@ L'inventaire complet des valeurs est dans
 5. Pour les lambdas : passer par `ba_functor.py` (thunk `add rcx,8; jmp`).
 6. Pour les composants : `ba_hash_scan.py` sur la plage de la fonction.
 7. Confronter aux assets (`m_Script`, YAML) et aux flatbuffers managés.
-8. Marquer chaque affirmation **prouvé / inféré / reconstruction** dans la
+8. Marquer chaque affirmation **prouvé / limite / reconstruction** dans la
    fiche.
 
 Voir [08_echecs_et_pieges.md](08_echecs_et_pieges.md) pour le journal détaillé

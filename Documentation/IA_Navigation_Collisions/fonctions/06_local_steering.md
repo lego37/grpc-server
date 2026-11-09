@@ -1,8 +1,11 @@
 # `SystemLocalSteering::Step` — direction locale, évitement et contournement
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x1801898E0` (`vtable[1]` ; constructeur `0x1801810F0`)
 **Signature native** : `void Step(SystemLocalSteering* self, JobContext* ctx)`
-**Niveau** : **prouvé** (orchestration, deux noyaux, primitives) + **inféré**
+**Niveau** : **prouvé** (orchestration, deux noyaux, primitives) + **limite**
 (labels `0x3548B443`, `0x55BD2E33`, `0x350FC0AA`)
 **Appelée par** : sous-monde de `SystemPathing`, une fois par pas.
 **Appelle** : 8 catégories (`0x18017F940`, `0x18017B970`, `0x18017C450`,
@@ -40,9 +43,9 @@ faut **pas** le confondre avec `SystemCollision` (détection) ni avec
 | `0x0BC75F94` | `FootprintComponent` | rayon de séparation |
 | `0x7BDB80E5` | `PathStateComponent` | waypoint courant |
 | `0x4B5B21` | état d'ancrage | si présent et `+0x22 != 0` → ignorer |
-| `0x350FC0AA` | ancre / cible de formation | **inféré** |
+| `0x350FC0AA` | ancre / cible de formation | **limite** |
 | `0x55BD2E33` | pool d'obstacles | utilisé par le noyau 2 |
-| `0x3548B443` | service d'évitement | **inféré** |
+| `0x3548B443` | service d'évitement | **limite** |
 
 ---
 

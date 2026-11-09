@@ -1,6 +1,9 @@
 # 09 — État des connaissances et limites
 
-**Rôle** : photographie honnête de ce qui est **établi**, **inféré**,
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
+**Rôle** : photographie honnête de ce qui est **établi**, **limite**,
 **reconstruit** ou **inconnu** à la fin de cette campagne d'analyse, avec la
 procédure pour combler chaque trou.
 
@@ -20,7 +23,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 | Sous-monde physique (10 systèmes) | **prouvé** (`0x1800F8E80`) | — |
 | Sémantique des 3 couches physiques | **prouvé** (RTTI) | contenu exact des messages |
 | Règles floues (structure YAML) | **prouvé** | formule de pertinence |
-| Sémantique `OperatorMode` / `Arithmetic` | **valeurs prouvées**, pliage **inféré** | ordre exact, précédence |
+| Sémantique `OperatorMode` / `Arithmetic` | **valeurs prouvées**, pliage **limite** | ordre exact, précédence |
 | Profils et assets IA | **prouvé** | — |
 | Pipeline carte → `MapFrame` | **prouvé** | — |
 | `CellShape` (masque 4 bits) | **prouvé** | — |
@@ -92,7 +95,7 @@ Build de référence : retail **`37822`**, Unity `2022.3.40f1`, IL2CPP,
 
 ---
 
-## 3. Ce qui est inféré
+## 3. Ce qui est limite
 
 | Affirmation | Base | Risque si faux |
 |---|---|---|

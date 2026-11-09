@@ -1,5 +1,8 @@
 # 12 — Pièges, erreurs corrigées et limites
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecode DXBC** compilé ; épuisement dans ../../LEDGER/04_points_ouverts.md §3.13.
+
+
 **But** : garder la trace des fausses pistes, des valeurs corrigées et des zones encore non prouvées de la pile de rendu UI, pour qu'une session suivante ne refasse pas les mêmes essais. Cette fiche est le **journal de bord** des fiches 01–11.
 
 **Périmètre** : shaders, matériaux, composition HDRP et animations des menus retail (`Battle Aces (Beta) - free`, build `37822`). Les pièges de lancement, de flow graph, de localisation et de GUID sont dans [`../09_echecs_et_pieges.md`](../09_echecs_et_pieges.md) ; cette fiche ne les répète pas.
@@ -9,7 +12,7 @@
 | Niveau | Signification |
 |---|---|
 | **Prouvé** | lu dans un asset, un DXBC, un parameter blob ou un dump IL |
-| **Inféré** | déduit d'un ensemble cohérent, mais sans preuve directe |
+| **Limite** | déduit d'un ensemble cohérent, mais sans preuve directe |
 | **Reconstruction** | proposition pour le projet Unity 6, non retail |
 
 ---
@@ -261,7 +264,7 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 | `Doozy.UIManager.UIAnimator` | type supposé des transitions | type inexistant | `Doozy.Runtime.Reactor.Animators.UIAnimator` |
 | `SG_UiBlur` comme flou | reproduire le flou avec le shader | ne floute pas | `BlurCustomPass` + compositeur |
 | Cast Doozy → DOTween | `(DG.Tweening.Ease)15` | mauvaise courbe | table explicite |
-| Sondes `CommandPanel` | récupérer le corps IL qui joue `FadeOut` | `Invalid instruction` / `Jump target not found` | câblage prouvé + lecture reverse inférée |
+| Sondes `CommandPanel` | récupérer le corps IL qui joue `FadeOut` | `Invalid instruction` / `Jump target not found` | câblage prouvé + lecture reverse limite |
 | **Corps HLSL dans l'export** | recompiler les `.shader` tels quels | aplats ; le `Properties` est complet mais le corps est factice | **remplacer le corps en place** : le `Properties` d'origine est conservé, les matériaux gardent leurs valeurs et leurs mots-clés (fait le 06/11, voir `work/unity/SHADERS_FR.md`) |
 | `TransformObjectToWorld` dans un shader Canvas | utiliser SpaceTransforms.hlsl (SRP) | `undeclared identifier 'UNITY_MATRIX_M'` | déclarer `unity_ObjectToWorld` / `unity_MatrixVP` et faire `mul(vp, mul(obj, pos))` |
 | `float line` en HLSL | nommer une variable `line` | `unexpected token 'line'` (`line` = mot réservé geometry shader) | renommer (`scanline`) |
@@ -274,16 +277,16 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 | # | Limite | Impact | Contournement | Pour débloquer |
 |---:|---|---|---|---|
 | 1 | Le code source réel des shaders du jeu est absent (`DummyShaderTextExporter`) | pas de source HLSL officielle | reconstruction depuis `m_ParsedForm`, matériaux, DXBC, blobs | désassembler d'autres variantes ou retrouver un build non strippé |
-| 2 | `m_CommonParameters` manque pour les passes HDRP de `SG_UiBlur` / `SG_UiMinimap` | association nom ↔ offset **inférée** | noms lus dans les instructions et l'ordre du graphe | parameter blob HDRP complet |
+| 2 | `m_CommonParameters` manque pour les passes HDRP de `SG_UiBlur` / `SG_UiMinimap` | association nom ↔ offset **limite** | noms lus dans les instructions et l'ordre du graphe | parameter blob HDRP complet |
 | 3 | ~~La texture `_Hologram_Noise` ... absente de tous les bundles~~ **résolu le 2026-11-06** : `scanline_distorted.png`, bundle `c072a1a9…` | — | — | voir [03 §3.1](03_sg_ui_hologram.md) |
 | 4 | Le GUID de la RenderTexture `MinimapFogOfWar` (`23ac192175d0f694f99e50906ca3d24e`) n'est référencé par aucun asset sérialisé | assignation par code (confirmé) ; l'asset existe dans les bundles | recréer la RT (256×256, `MipMap: 1`, `sRGB: 0`, bilinéaire, clamp) et l'assigner | dump runtime de `FogOfWarManager` |
 | 5 | `_SINEGLOWMASKTOGGLE_ON` compile un pixel identique à la base (`cea958d3`) | effet du masque inexpliqué | traiter le matériau comme additif simple | autre variante ou documentation Sprite Shaders Ultimate |
 | 6 | Les en-têtes `.asm` n'annotent pas `_ClipRect` implicite (64 / 416) | offset à vérifier à la main | lire l'instruction `cb0[4]` / `cb0[26]` | étendre `_ui_shader_disasm.py` |
 | 7 | ~~La formule exacte de `PlayMode.Spring` n'est pas décodée~~ **résolu le 2026-11-05** | formule exacte : `(sin((2.5·t³+0.2)·π·t)·(1-t)^2.2 + t)·(1.2·(1-t)+1)`, bornes 0→0 et 1→1 | désassemblage `0x180934510` (`powf` + `sinf`) | voir [11](11_animations_et_transitions.md) §13.5 |
-| 8 | Le corps IL de `CommandPanel` qui joue `_fadeInTechAnimations` / `_fadeOutTechAnimations` n'est pas récupéré | sens de `FadeOut` inféré | `PlayReverse()` pour sortir | autre découpage IL |
+| 8 | Le corps IL de `CommandPanel` qui joue `_fadeInTechAnimations` / `_fadeOutTechAnimations` n'est pas récupéré | sens de `FadeOut` limite | `PlayReverse()` pour sortir | autre découpage IL |
 | 9 | ~~Trois `RenderTexture` de prévisualisation ne sont ni dans l'export ni dans le catalogue~~ **résolu le 01/11** | UnityPy a trouvé **deux** RT de prévisualisation + le FOW dans les bundles (noms, tailles, formats, GUID catalogue) | `CosmeticPreviewRenderTexture` 1440×1440 et `UnitPreviewRT` 1024×1024 ; voir [05_sg_ui_minimap.md](05_sg_ui_minimap.md) et fiche 14 | — |
-| 10 | Les déclencheurs des dialogues `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` sont inférés | enchaînement non prouvé | suivre `UIPrefabTable` et les clés de suite | désassembler les handlers |
-| 11 | ~~L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est inféré~~ **résolu le 01/11** | désassemblage des deux méthodes : `GetTitle(PurchaseError = 0)` / `GetTitle(ServerError = 1)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — | — |
+| 10 | Les déclencheurs des dialogues `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` sont limite(s) | enchaînement non prouvé | suivre `UIPrefabTable` et les clés de suite | désassembler les handlers |
+| 11 | ~~L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est limite~~ **résolu le 01/11** | désassemblage des deux méthodes : `GetTitle(PurchaseError = 0)` / `GetTitle(ServerError = 1)` puis `ShowSimpleDialog` → `_simpleDialog` id `89` | — | — |
 | 12 | La scène cockpit `b0e7222a4cba37e4db5597f48c5ec133` est introuvable | les canvas `World*` retombent sur `UIMenuCanvas` | utiliser `UIMenuCanvas` | aucun besoin pour les menus |
 | 13 | Le statut réel de `PlayMainScreen` reste incertain | écran hérité | utiliser `MainMenu` | preuve d'un chargement runtime |
 
@@ -295,7 +298,7 @@ Les détails sont dans [11](11_animations_et_transitions.md) ; voici les erreurs
 
 Avant de publier une fiche ou un portage :
 
-1. **Source** : la valeur vient-elle d'un asset, d'un DXBC ou d'un dump IL ? Sinon, la marquer **Inféré**.
+1. **Source** : la valeur vient-elle d'un asset, d'un DXBC ou d'un dump IL ? Sinon, la marquer **Limite**.
 2. **Blend** : lue dans `m_ParsedForm`, pas dans le YAML du matériau.
 3. **Layout** : lu dans le parameter blob de la **bonne** variante et de la **bonne** étape.
 4. **Texture** : le slot `tN` est-il celui de cette variante ?

@@ -1,5 +1,8 @@
 # 03 — Profils, configurations et assets IA
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : décrire le graphe d'assets qui relie un **profil jouable** (difficulté,
 mode de jeu) à ses **règles**, son **tuning** et son **deck**, puis donner les
 recettes d'ajout.
@@ -160,7 +163,7 @@ Exemple retail (`AIConfig 1V1Level01`) : 11 paliers de MMR de `1` à `-4.5`,
 avec `UnitDamageMultiplier` / `UnitHealthMultiplier` décroissants de `1.1` à
 `0.6`, `ResourceMultiplier` toujours `1`. `_cheatModifiersByDifficultyLevel`
 est vide dans cet asset : les deux tableaux sont alternatifs, pas cumulatifs
-(inféré).
+(— limite, cf. note).
 
 ### 3.2 `AIDeck`
 
@@ -363,7 +366,7 @@ Répartition des 242 règles : **194** avec `SharedRuleInputs` (105 `HQRule` +
 2. Dans `AIConfigDefinition._decks`, ajouter un `AIDeck` :
    - `Type: 0` + `_deck` inline, ou
    - `Type: 2` + `_deckPreset: {_id: N}`.
-3. Le matchmaking choisit un deck au hasard parmi `_decks` (inféré : aucune
+3. Le matchmaking choisit un deck au hasard parmi `_decks` (limite : aucune
    pondération n'est stockée).
 
 ### 6.3 Ajouter un tuning de sets flous

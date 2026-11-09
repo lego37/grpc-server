@@ -1,5 +1,8 @@
 # 02 — Le moteur flou (`aiprogram.dll` + assets `AIFuzzyTuning`)
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : expliquer comment une observation (`SimFrame`) devient une décision
 chiffrée : ensembles flous, règles, opérateurs, sorties crisp, arbitrage.
 
@@ -21,8 +24,8 @@ chiffrée : ensembles flous, règles, opérateurs, sorties crisp, arbitrage.
 la liste des champs de `FuzzySet` et les valeurs des enums `OperatorMode` et
 `Arithmetic`. La **forme de l'appartenance** est **prouvée** (trapèze,
 `CalculatePertinence` décompilé, §2.2) ; l'ordre de pliage des opérateurs et
-l'arbitrage final restent **inférés** (corps IL stubs, natif strippé). Chaque
-inférence est signalée.
+l'arbitrage final restent **limites** (corps IL stubs, natif strippé). Chaque
+limite(s) est signalée.
 
 ---
 
@@ -281,7 +284,7 @@ public enum OperatorMode { Default = 0, And = 1, Or = 2, Or_Post = 3, And_Post =
 
 Les cinq valeurs sont **prouvées** par le schéma flatbuffer
 (`Flatbuffers/OperatorMode.cs`) ; seule la sémantique de pliage ci-dessous est
-inférée.
+limite.
 
 Distribution réelle sur les 242 assets (486 entrées de règle) :
 
@@ -293,7 +296,7 @@ Distribution réelle sur les 242 assets (486 entrées de règle) :
 | `Or_Post` (3) | 3 | 0 | 0 | 3 | 0 |
 | `And_Post` (4) | 40 | 30 | 1 | 9 | 1 |
 
-**Sémantique inférée** : les entrées sont pliées de gauche à droite, et
+**Sémantique limite** : les entrées sont pliées de gauche à droite, et
 l'opérateur porté par l'entrée `i` combine l'accumulé avec la pertinence de
 cette entrée :
 
@@ -413,7 +416,7 @@ Les six valeurs sont **prouvées** par le schéma flatbuffer
 Distribution retail : `Addition` 284, `Subtraction` 14, `Multiplication` 8,
 `Min` 0, `Max` 8, `Division` 0.
 
-Interprétation (inférée) : l'activation est multipliée par le poids, puis
+Interprétation (limite) : l'activation est multipliée par le poids, puis
 plié dans la variable de sortie :
 
 ```

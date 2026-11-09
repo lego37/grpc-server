@@ -1,12 +1,15 @@
 # IA native (`aiprogram.dll`) — comportement des fonctions
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **But** : décrire ce que fait réellement chaque fonction exportée et chaque
 système IA, pour pouvoir réécrire l'IA ou l'interfacer sans deviner.
 
 **Identité** : `aiprogram.dll`, build `37822`, SHA-256
 `14B504D4946FE60D0D62E1E8B8A641B4C1BBD07277D1BBCA09E0151512FF19CA`.
 Base `0x180000000`.
-**Niveau** : **prouvé** (signatures, boucle, ordre, appels) + **inféré**
+**Niveau** : **prouvé** (signatures, boucle, ordre, appels) + **limite**
 (sémantique interne des systèmes flous, détaillée dans
 [`../02_moteur_fuzzy.md`](../02_moteur_fuzzy.md)).
 

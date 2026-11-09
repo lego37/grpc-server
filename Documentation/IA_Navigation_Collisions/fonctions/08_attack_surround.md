@@ -1,8 +1,11 @@
 # `SystemAttackSurround::Step` — répartir les attaquants autour d'une cible
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x18015B290` (`vtable[1]`)
 **Signature native** : `void Step(SystemAttackSurround* self, JobContext* ctx)`
-**Niveau** : **prouvé** (orchestration, pools, deux dispatcheurs) + **inféré**
+**Niveau** : **prouvé** (orchestration, pools, deux dispatcheurs) + **limite**
 (labels de `0x6A658B3C`, `0x350FC0AA`, `0x8258C94E`)
 **Appelée par** : sous-monde de `SystemPathing`, après le steering.
 **Appelle** : `0x180157E80`, `0x180159AF0`, `0x18015B680`, puis 16 fonctions de
@@ -83,7 +86,7 @@ de surround.
 
 ---
 
-## 4. Algorithme de répartition (inféré, cohérent avec les noyaux)
+## 4. Algorithme de répartition (limite, cohérent avec les noyaux)
 
 ```text
 for each target T with attackers A0..An:

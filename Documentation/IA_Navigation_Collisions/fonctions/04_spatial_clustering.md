@@ -1,8 +1,11 @@
 # `SystemSpatialClustering::Step` — reconstruire les clusters spatiaux
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x180194450` (`vtable[1]` ; constructeur `0x180191F50`)
 **Signature native** : `void Step(SystemSpatialClustering* self)`
-**Niveau** : **prouvé** (orchestration, pools, taskflow) + **inféré**
+**Niveau** : **prouvé** (orchestration, pools, taskflow) + **limite**
 (algorithme de grille uniforme)
 **Appelée par** : sous-monde de `SystemPathing`, juste après
 `SystemCollisionFilter`.
@@ -82,7 +85,7 @@ mise à jour du high-water mark).
 
 ---
 
-## 4. Algorithme d'affectation (inféré, cohérent avec les pools)
+## 4. Algorithme d'affectation (limite, cohérent avec les pools)
 
 ```text
 for e in entities(Position):

@@ -1,8 +1,11 @@
 # `SystemPositionUpdate::Step` — écrire la position et l'orientation finales du tick
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x18018E270` (`vtable[1]` ; constructeur `0x18018C8C0`)
 **Signature native** : `void Step(SystemPositionUpdate* self, JobContext* ctx)`
-**Niveau** : **prouvé** (orchestration, pools, formules, primitives) + **inféré**
+**Niveau** : **prouvé** (orchestration, pools, formules, primitives) + **limite**
 (labels des composants `0x58715FF1`, `0x50BA40A0`, `0x2E6DBF31`)
 **Appelée par** : le planificateur de systèmes (`0x18008EA30`), une fois par pas
 de simulation (`dt = 0.025 s`).
@@ -36,7 +39,7 @@ Deux points essentiels pour écrire du code :
 | `0x4FD5B184` | `PositionComponent` | `0x48` | **écrit** : position (3 × Fixed) + historique |
 | `0xFC9BDF18` | `VelocityComponent` | `0x90` | **lu/écrit** : 6 triplets Fixed (vitesse, cap, historique) |
 | `0x6F37CC7D` | `CollisionComponent` | `0x38` | reçoit une normale/impulsion (24 octets) |
-| `0x58715FF1` | composant d'état de mouvement | `0x10` | écrit ; **label inféré** |
+| `0x58715FF1` | composant d'état de mouvement | `0x10` | écrit ; **label limite** |
 | `0x50BA40A0` | événement « position changée » | — | publié si la position a changé |
 | `0x2E6DBF31` | marqueur de mouvement | — | écrit dans la branche « inchangé » |
 | `0xADB52B9D` | composant de position auxiliaire | — | utilisé par les vues |

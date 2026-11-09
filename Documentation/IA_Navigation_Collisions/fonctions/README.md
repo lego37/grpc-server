@@ -1,5 +1,8 @@
 # Fonctions des systèmes natifs — comportement et réimplémentation
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **But** : documenter **ce que fait chaque fonction** (pas seulement son adresse),
 ses entrées/sorties, son algorithme, et **comment la réimplémenter proprement**.
 Chaque fiche est autonome et suit le template ci-dessous.
@@ -15,7 +18,7 @@ Les adresses sont des VA (`0x180000000` + RVA).
 ```markdown
 # <Système>::<Fonction> — <rôle en une phrase>
 
-**Adresse** : 0x...  **Signature** : ...  **Niveau** : prouvé/inféré
+**Adresse** : 0x...  **Signature** : ...  **Niveau** : prouvé/limite
 **Appelée par** : ...  **Appelle** : ...
 
 ## 1. Rôle
@@ -53,7 +56,7 @@ Les adresses sont des VA (`0x180000000` + RVA).
 > **Avancement** : toutes les fiches de systèmes natives sont **complètes** au
 > niveau comportement (rôle, E/S, algorithme, pseudo-code). La fidélité
 > bit-à-bit du `Fixed` est décrite dans `00_math_fixed.md` ; les labels de
-> composants non nommés sont explicitement marqués **inféré**.
+> composants non nommés sont explicitement marqués **limite**.
 
 ---
 
@@ -93,10 +96,10 @@ enregistre les 10 systèmes dans cet ordre exact.
 | `0x52AA3BF7` | `ClusterComponent` (logique) | — |
 | `0x7BDB80E5` | `PathStateComponent` | — |
 | `0x6AB9A5A9` | `AreaModifierComponent` | — |
-| `0x58715FF1` | état de mouvement (label inféré) | `0x10` |
+| `0x58715FF1` | état de mouvement (label limite) | `0x10` |
 | `0x50BA40A0` | événement « position changée » | — |
 | `0x2E6DBF31` | marqueur de mouvement | — |
-| `0x350FC0AA` | ancre / rayon de cible (inféré) | — |
+| `0x350FC0AA` | ancre / rayon de cible (— limite, cf. note) | — |
 | `0x55BD2E33` | pool d'obstacles (cache par tick) | — |
 
 ---

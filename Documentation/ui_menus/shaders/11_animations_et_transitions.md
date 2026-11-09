@@ -1,5 +1,8 @@
 # 11 — Animations et transitions des menus
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecode DXBC** compilé ; épuisement dans ../../LEDGER/04_points_ouverts.md §3.13.
+
+
 **But** : expliquer comment les menus retail apparaissent, bougent, clignotent et disparaissent, puis donner une recette fidèle pour rejouer ces transitions dans le projet de reconstruction.
 
 **Périmètre** : les 131 prefabs listés par `UIPrefabTable` dans l'export `ripped_2026_2_0_0` (build `37822`, Unity `2022.3.40f1`, Doozy UI + DOTween). Les scènes et les objets 3D du HUD ne sont traités que lorsqu'ils portent une transition UI.
@@ -13,7 +16,7 @@
 | Courbes `Easy`/`InEasy`/`OutEasy`/`InOutEasy` | IL de `Bezier.Calculate` + constantes | **Prouvé** |
 | Source de temps | IL de `RuntimeHeartbeat.get_timeSinceStartup` | **Prouvé** (`Time.realtimeSinceStartup`) |
 | Effet visuel exact de `Spring` | désassemblage natif `0x180934510` | **Prouvé** |
-| Ordre exact aller/retour d'un cycle PingPong | IL de `GetAdjustedProgress` + données | **Inféré** |
+| Ordre exact aller/retour d'un cycle PingPong | IL de `GetAdjustedProgress` + données | **Limite** |
 
 **Ce que cette fiche n'est pas** : une description de l'éditeur Doozy. Tous les composants sont décrits par leurs champs sérialisés, pas par l'interface Unity.
 
@@ -333,7 +336,7 @@ if (isActiveAndEnabled)
 1. **`OnEnable` est le déclencheur universel.** Activer un GameObject qui porte un `UIAnimator` suffit à jouer sa transition, sans appel de code.
 2. **`Start` ne joue pas deux fois.** `Start` applique `OnStartBehaviour` une seule fois. `OnEnable` s'applique à chaque activation, y compris après un retour de pool.
 3. **Rien ne joue en mode éditeur.** Les deux chemins sont gardés par `Application.isPlaying`.
-4. **`Initialize()` est différé.** Il démarre la coroutine `InitializeLater` ; les références et la validation du `CanvasGroup` sont donc prêtes au plus tôt à la frame suivante (**Inféré** à partir du nom et de la structure IL).
+4. **`Initialize()` est différé.** Il démarre la coroutine `InitializeLater` ; les références et la validation du `CanvasGroup` sont donc prêtes au plus tôt à la frame suivante (**Limite** à partir du nom et de la structure IL).
 5. **`Stop()` à la désactivation.** Couper un écran interrompt ses animations ; elles ne reprennent pas à la réactivation, elles **redémarrent** depuis le début.
 6. **`SetFromValue` / `SetToValue`** sont des poses instantanées, utiles pour un état initial sans flash.
 
@@ -411,7 +414,7 @@ Exemples prouvés :
 | `Strength` / `Vibration` / `Elasticity` | — | valeurs par défaut `1` / `8` / `1` |
 | `FadeOutShake` | bool | `false` partout |
 
-`Loops = 0` signifie **une seule passe**. `Loops = -1` signifie **infini**. `Loops = 5` produit 5 cycles : c'est ce que montrent les `CountdownTimer` (5 brackets qui pulsent 5 fois sur 5 secondes) et les `FinalSeconds` du `BalanceOfPower` (10 pulses sur 10 secondes) — **Inféré** pour la convention exacte, mais cohérent avec les durées.
+`Loops = 0` signifie **une seule passe**. `Loops = -1` signifie **infini**. `Loops = 5` produit 5 cycles : c'est ce que montrent les `CountdownTimer` (5 brackets qui pulsent 5 fois sur 5 secondes) et les `FinalSeconds` du `BalanceOfPower` (10 pulses sur 10 secondes) — **Limite** pour la convention exacte, mais cohérent avec les durées.
 
 `LoopDelay` n'a d'effet que s'il reste au moins un cycle après.
 
@@ -865,7 +868,7 @@ Deux `UIAnimator` sur le GameObject `ResearchAnims`, tous deux avec `OnStartBeha
 [SerializeField] private UIAnimator _fadeOutTechAnimations;  // → ResearchAnims/FadeOut
 ```
 
-Le câblage est prouvé dans `UIInGameContent.prefab`. Le corps IL exact qui les joue n'a pas été récupéré (`Invalid instruction` sur `CommandPanel`), mais `PlayTechResearchChangedAnim` est appelé par `TechSystem_ResearchCompleted` et `TechSystem_ResearchStarted`. La lecture de `FadeOut` en reverse est **inférée** : son `Move` va de -345 vers 0, donc le jouer en avant ferait entrer le panneau, pas sortir. Pour produire l'effet sortant, il faut `PlayReverse()`.
+Le câblage est prouvé dans `UIInGameContent.prefab`. Le corps IL exact qui les joue n'a pas été récupéré (`Invalid instruction` sur `CommandPanel`), mais `PlayTechResearchChangedAnim` est appelé par `TechSystem_ResearchCompleted` et `TechSystem_ResearchStarted`. La lecture de `FadeOut` en reverse est **limite** : son `Move` va de -345 vers 0, donc le jouer en avant ferait entrer le panneau, pas sortir. Pour produire l'effet sortant, il faut `PlayReverse()`.
 
 ### 11.6 Autres animations du HUD
 

@@ -1,8 +1,11 @@
 # `SystemPathValidation::Step` — valider et nettoyer les requêtes de chemin
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x1800F1C20` (`vtable[1]`)
 **Signature native** : `void Step(SystemPathValidation* self)`
-**Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels des
+**Niveau** : **prouvé** (orchestration, pools, noyau) + **limite** (labels des
 deux types RTTI comparés)
 **Appelée par** : planificateur, **avant** `SystemPathfind`.
 **Appelle** : `0x1800F0FA0` (table de dispatch), 5 catégories

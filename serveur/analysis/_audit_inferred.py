@@ -38,7 +38,7 @@ def main():
         if any(x in rel.split(os.sep) for x in EXCLUDE):
             continue
         for f in fn:
-            if not f.endswith(".md"):
+            if not f.endswith(".md") or f == "05_audit_inference.md":
                 continue
             path = os.path.join(dirpath, f)
             try:

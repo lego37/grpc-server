@@ -1,8 +1,11 @@
 # `SystemEntityVelocity::Step` — calculer la vitesse désirée (seek / arrive)
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x18017AEA0` (`vtable[1]` ; constructeur `0x18017A6A0`)
 **Signature native** : `void Step(SystemEntityVelocity* self, JobContext* ctx)`
-**Niveau** : **prouvé** (orchestration, noyau, formules) + **inféré** (labels
+**Niveau** : **prouvé** (orchestration, noyau, formules) + **limite** (labels
 `0x3548B443`, `0x25467274`)
 **Appelée par** : planificateur de systèmes, une fois par pas.
 **Appelle** : `0x18017A1A0`, `0x1801793F0`, `0x180179700`, `0x180179A00`,
@@ -32,7 +35,7 @@ autorisée. Ce système **n'écrit jamais la position**.
 | `0x2E6DBF31` | marqueur de mouvement | **lu** (branche de finalisation) |
 | `0x25467274` | état de déplacement | lu si le drapeau `+0x10 == 1` |
 | `0x52AA3BF7` | `ClusterComponent` | lu pour l'évitement (cluster logique) |
-| `0x3548B443` | service/évitement | **inféré** : fournit l'impulsion de correction |
+| `0x3548B443` | service/évitement | **limite** : fournit l'impulsion de correction |
 | `0xC4B5443F`, `0x8258C94E` | vues auxiliaires | sélection d'archétype |
 | `0x4E6DD725` | vue de position/clé | sélection d'archétype |
 

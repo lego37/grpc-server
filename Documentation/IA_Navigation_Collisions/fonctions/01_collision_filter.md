@@ -1,8 +1,11 @@
 # `SystemCollisionFilter::Step` — préparer/filtrer les entités de collision
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x180179190` (`vtable[1]` ; ctor `0x180178020`)
 **Signature** : `void Step(SystemCollisionFilter* self)` (`self` = `rcx`)
-**Niveau** : prouvé (calls, pools, écriture de flag) + inféré (sémantique exacte
+**Niveau** : prouvé (calls, pools, écriture de flag) + limite (sémantique exacte
 des conditions)
 **Appelée par** : le planificateur de systèmes, une fois par pas de simulation.
 **Appelle** : `0x180178B00`, `0x180177D50`, `0x180177AE0`, `0x180177910`,
@@ -68,7 +71,7 @@ FUN_180178070(container, entity, A, B):
       FUN_18005F160(storage, entity)                    # emplace
       filter = ... ; *filter = 0                        # flags = 0
 
-  # conditions (détail inféré) : présence de 0x5823025F / 0x1D659654 /
+  # conditions (détail limite) : présence de 0x5823025F / 0x1D659654 /
   # 0xA13523CA, plus FUN_1800BA0C0 / FUN_180177330 / FUN_1801450D0
   if <conditions>:
       *filter |= 0x40                                  # marqueur observé

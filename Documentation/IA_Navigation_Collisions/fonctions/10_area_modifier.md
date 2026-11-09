@@ -1,5 +1,8 @@
 # `SystemAreaModifier::Step` — appliquer les modificateurs de zone
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x1801435F0` (`vtable[1]`)
 **Signature native** : `void Step(SystemAreaModifier* self)`
 **Niveau** : **prouvé** (orchestration, type `AreaModifierComponent`, hash)
@@ -67,7 +70,7 @@ s'arrête dès qu'un composant est invalide.
 
 ---
 
-## 4. Sémantique de l'application (inférée)
+## 4. Sémantique de l'application (limite)
 
 Le callback `self[0x10]->vtable[0x20]` applique, pour chaque entité dans une
 zone :

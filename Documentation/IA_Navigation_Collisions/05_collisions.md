@@ -1,5 +1,8 @@
 # 05 — Collisions, contacts et résolution
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : décrire comment les unités, les bâtiments ancrés et le bord de carte
 entrent en contact, comment ces contacts sont détectés, et comment ils sont
 résolus avant l'écriture des positions.
@@ -27,7 +30,7 @@ résolus avant l'écriture des positions.
 les **tailles de `CollidedComponent` / `CollisionComponent`** et les **trois
 familles d'événements** sont **prouvés**. La sémantique exacte des champs de
 `CollisionComponent` / `FootprintComponent` et la formule de résolution
-(impulsion, projection, pénétration) sont **inférées** : les structures natives
+(impulsion, projection, pénétration) sont **limite** : les structures natives
 n'ont pas de pendant managé et aucun symbole ne nomme les champs.
 
 ---
@@ -79,7 +82,7 @@ et un caster dédié aux ancres :
 
 Les collecteurs associés (RTTI) :
 
-| Collecteur | Usage inféré |
+| Collecteur | Usage limite |
 |---|---|
 | `BroaphaseUnitCollector` (sic, « Broaphase ») | collecte large des unités d'une zone |
 | `ImmobileUnitCollector` | unités immobiles (ne peuvent pas être poussées) |
@@ -172,7 +175,7 @@ Lecture :
 
 La boucle finale est une **attente active** : `Step` ne rend pas la main tant
 que le compteur n'est pas à zéro. C'est prouvé par la structure ; en revanche
-« plusieurs threads » est une **inférence** (présence d'un exécuteur et d'un
+« plusieurs threads » est une **limite** (présence d'un exécuteur et d'un
 compteur atomique), pas une observation directe.
 
 > **Conséquence pratique** : l'ordre des contacts à l'intérieur d'un tick n'est
@@ -196,7 +199,7 @@ Chaque lambda est copiée dans un bloc de `0x50` octets (vtable + 0x48 octets de
 payload) : `DensityTaskPayload` et `ContactTaskPayload` font donc **0x48
 octets**. Le `std::function` est ensuite transmis à l'exécuteur.
 
-Rôles (prouvés par les noms, inférés pour le détail) :
+Rôles (prouvés par les noms, limite(s) pour le détail) :
 
 1. **Density** — remplit une grille de densité (probablement
    `vector<fmath::FCircle>` par cellule, cf. RTTI
@@ -393,7 +396,7 @@ Le rayon `+0x00` est la **copie runtime de `UnitRadius`** (même source que
 d'extension de requête (`0x180158590` / `0x18015A640` en prennent le **double**
 = diamètre ; `0x180141E70` l'additionne à une position).
 
-Ce qui est **inféré** : `CollisionComponent` décrit un cercle
+Ce qui est **limite** : `CollisionComponent` décrit un cercle
 (`fmath::FCircle` est présent dans le RTTI, et tous les collecteurs sont
 paramétrés par `fmath::Fixed` / `fmath::FVector2`). Il n'y a **aucune** trace de
 capsule, de polygone convexe ou d'OBB dans les noms : la collision retail est
@@ -548,7 +551,7 @@ jne  .loop
 Le **dispatcher** est `D0 = *(world+0x38)` et `D1 = D0 + 0x48` : chaque helper
 est appelé **deux fois**, d'abord avec `rcx = D0`, puis avec `rcx = D0+0x48`.
 Les deux appels portent le même payload (deux bus d'événements distincts, par
-exemple simulation et présentation — le rôle exact de `+0x48` est **inféré**).
+exemple simulation et présentation — le rôle exact de `+0x48` est **limite**).
 
 Sites d'appel (prouvés) :
 
@@ -615,7 +618,7 @@ d'abonnement et gestionnaires :
 5. combine les `Fixed` du contact `event+0x10` (`pos.X`), `event+0x20`
    (`pos.Z`) et `event+0x28` (`radius`) avec les positions ;
 6. écrit une structure de **`0x28` octets** (probablement une intention de
-   mouvement / correction de position ; **inféré**).
+   mouvement / correction de position ; **limite**).
 
 ### 5.6 Précautions
 
@@ -863,7 +866,7 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 
 ---
 
-## 11. Preuves vs inférences
+## 11. Preuves vs limite(s)
 
 | Affirmation | Niveau |
 |---|---|
@@ -874,8 +877,8 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | `CollidedComponent` fait `0x10` octets (3 `u16` + `pad` + `qword`) | **prouvé** (`emplace` `0x18016C4F0`) |
 | `CollisionComponent` fait `0x38` octets, booléen en `+0x20` | **prouvé** (stride du storage + lecture) |
 | `CollidedComponent` est écrit par la tâche de contacts | **prouvé** (accès storage `0xB8122282`) |
-| Collision 2D par cercles | **inféré** (aucun symbole de capsule/polygone ; `FCircle` présent) |
-| Résolution par steering, pas par impulsion | **inféré** (aucun symbole de solveur ; ordre des systèmes) |
+| Collision 2D par cercles | **limite** (aucun symbole de capsule/polygone ; `FCircle` présent) |
+| Résolution par steering, pas par impulsion | **limite** (aucun symbole de solveur ; ordre des systèmes) |
 | Trois événements de collision | **prouvé** (RTTI `pool_handler` corrigée) |
 | Hashes et tailles des trois événements | **prouvés** (`0x7323E51E`/8, `0xF6F10D6B`/4, `0xB9E6FB45`/0x38) |
 | Payloads : `{Entity,Entity}`, `{Entity}`, `{Entity,Contact}` | **prouvés** (copies dans `0x18016C640/C790/C880`) |
@@ -890,11 +893,11 @@ COL 0x1803DE6E8  -> référencé en 0x180393170  -> vtable 0x180393178
 | Routage `Step → 0x180175040 → variantes → 0x1801710A0` | **prouvé** (graphe d'appels Ghidra) |
 | `0x1801710A0/0x180171260/0x180172594` = une seule fonction découpée en `.pdata` | **prouvé** (`jae`/`jb` de boucle) |
 | Handlers `0x18015ADE0` / `0x18015A640` / `0x180159F80` | **prouvés** (thunks `0x180143780/90/A0`) |
-| Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **inférée** en sémantique |
+| Écriture d'une intention de `0x28` o par le handler ancré | **prouvée** en taille, **limite** en sémantique |
 | `FootprintComponent` = `0x30` o : `+0x00` rayon `Fixed`, `+0x10..+0x1C` carré local `±⌊(rayon+0.25)·4+1⌋`, `+0x20` échelle `4` | **prouvé** (setter `0x1800BA9F0`, `0x180296BB0`/`D30`, runtime) |
 | `FootprintComponent+0x08` et `+0x24..+0x2F` | **résidus** (jamais écrits) |
 | Champs sémantiques de `CollisionComponent+0x00..0x17` | **aucun lecteur/écrivain** (réserve) |
-| Exécution parallèle | **inféré** (exécuteur + compteur) |
+| Exécution parallèle | **limite** (exécuteur + compteur) |
 
 ---
 

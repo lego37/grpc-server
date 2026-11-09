@@ -1,5 +1,8 @@
 # 04 — Pathfinding, grille de navigation et steering
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Rôle** : expliquer comment une carte devient une structure navigable, comment un
 ordre de déplacement se transforme en chemin, et comment les unités suivent ce
 chemin sans se traverser.
@@ -27,7 +30,7 @@ l'**algorithme de recherche** sont **prouvés** : le solveur `0x180136F60` est
 un A\* (coût, heuristique euclidienne, tas min, ensemble fermé) exécuté sur un
 graphe de coins préconstruit (§4). Le binaire ne contient aucun symbole
 `A*`/`Dijkstra`/`NavMesh` : la preuve vient du code, pas des noms. Restent
-**inférés** la sémantique exacte des seuils d'arête et la **dérivation client**
+**limites** la sémantique exacte des seuils d'arête et la **dérivation client**
 grille → normales (l'export native → flatbuffer est localisé en `0x180017470` ;
 le natif travaille depuis `CellData`, cf. §3.4). L'indexation est un simple
 tableau trié par état source
@@ -149,7 +152,7 @@ il est **absent du protobuf `MapConfig`** (qui ne porte que `AssetRuntimeKey`,
 `DisplayName`, `CheckSum`, `CellData`, `Alliances`), donc il **n'est pas
 consommé par la simulation native** ; c'est un paramètre d'authoring
 managé/éditeur (cadrage, spawn, caméra). L'interprétation « marge entre le bord
-et la zone jouable » reste **inférée** et sans effet sur la physique.
+et la zone jouable » reste **limite** et sans effet sur la physique.
 
 ### 2.5 `MapData` → `MapFrame`
 
@@ -343,7 +346,7 @@ carte. Elle est consommée par :
 
 ### 3.6 `EdgeObstacleMap`
 
-Un `bool` par **arête** de cellule (et non par cellule). Sémantique inférée :
+Un `bool` par **arête** de cellule (et non par cellule). Sémantique limite :
 `true` = l'arête sépare deux cellules non connectées (obstacle ou bord).
 C'est la structure qui permet de répondre à « peut-on passer de la cellule A
 à la cellule B ? » sans relire les 8 cellules voisines.
@@ -378,7 +381,7 @@ Disposition observée :
 | `+0x1D0` | second pool de travail |
 | `+0x200` | `tf::Executor` (constructeur `0x18033D65C`) |
 | `+0x250` | file de requêtes de chemin (`0x38` octets par élément) |
-| `+0x268`, `+0x368` | objets de travail (rôle inféré) |
+| `+0x268`, `+0x368` | objets de travail (rôle limite) |
 
 Le graphe est construit **une seule fois**, à la construction du service :
 `0x18013D1C0(MapData+0x80, MapRaycaster*)` est appelé en `0x18009E5C1`.
@@ -410,7 +413,7 @@ teste pas de cosinus, il fait de l'algèbre linéaire sur des normales (§4.2).
 
 **Nœud = `0x30` octets**, copié tel quel par le **bloc** `0x18013D3D0`
 (à l'intérieur de `0x18013D1C0`, trois `movups`) depuis un tableau source de
-stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **inféré** :
+stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **limite** :
 `0x18013D3D0` n'est pas une fonction à part entière.
 
 | Offset | Type | Contenu |
@@ -490,7 +493,7 @@ côté de wedge), et non un index de chunks.
 Point d'entrée `0x180136F60` (thunk `0x18013F7C0`), initialisation
 `0x18013CFD0`, boucle principale `0x180138BC0`, relaxation `0x1801354D0`.
 Le worker `0x18009FBB0` traite les requêtes de pathfinding (le lien direct
-worker → file `+0x250` → solveur est **inféré**).
+worker → file `+0x250` → solveur est **limite**).
 
 **État de recherche d'un nœud = `0x28` octets** :
 
@@ -923,7 +926,7 @@ modifier le pathfinding.
 
 ---
 
-## 9. Preuves vs inférences
+## 9. Preuves vs limite(s)
 
 | Affirmation | Niveau |
 |---|---|

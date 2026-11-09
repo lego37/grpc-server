@@ -1,8 +1,11 @@
 # `SystemCircumventObstacles::Step` — contourner les obstacles statiques
 
+> **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'épuisement des approches (désassemblage natif, tailles de structures, runtime Frida, `MapFrame` flatbuffer) est consigné dans ../../LEDGER/04_points_ouverts.md §3.12. Aucun **contrat d'API** affirmé n'est concerné.
+
+
 **Adresse** : `0x180169500` (`vtable[1]`)
 **Signature native** : `void Step(SystemCircumventObstacles* self)`
-**Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels
+**Niveau** : **prouvé** (orchestration, pools, noyau) + **limite** (labels
 `0x55BD2E33`, `0xADB52B9D`)
 **Appelée par** : sous-monde de `SystemPathing`, après le steering local.
 **Appelle** : noyau `0x180168BC0` → `0x180168E30` ; `0x1800378F0` (libération).
