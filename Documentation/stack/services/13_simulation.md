@@ -9,11 +9,11 @@ frame au client managé.
 
 | Élément | VA |
 |---|---|
-| `Simulation.CreateGame` (managé) | `0x183DDF07D` |
+| `Simulation.CreateGame` (managé) | `0x183E67540` |
 | `Simulation.TryReadSimView` | `0x183E60840` |
 | `Simulation.TryViewRecordedFrame` | `0x183E60D20` |
 | `Simulation.TryUpdateSimLabelsBuffer` | `0x183E626D0` |
-| `Simulation.get_SimFrames` | `0x183E920D50` |
+| `Simulation.get_SimFrames` | `0x180920D50` |
 | `Simulation.GetLocalPlayerPerspective` | `0x183E62AC0` |
 | `Simulation.GetSimPlayerByArmyId` | `0x183E62B40` |
 | exports natifs `Sim*` | `Hitman`/`Simulation.dll` |
@@ -26,7 +26,7 @@ Exports natifs (wrapper → lambda → corps) : `0x18000EF80` (create),
 
 ```text
 GameData --gzip--> client
-  -> Simulation.CreateGame(...)          // 0x183DDF07D
+  -> Simulation.CreateGame(...)          // 0x183E67540
   -> boucle : step(fixed64 time)
        -> SimFrameComponentBuffers (buffers de composants)
   -> systems lisent TryReadSimView / SimFrames

@@ -24,7 +24,7 @@ Champs de `GameConfig` (getters, `0x1837F8FF0`+) : `Entities`, `Armies`,
 
 ```text
 front -> joined_game { game_data_encoded = gzip(GameData) }
-client : GameData -> Simulation.CreateGame(...)  (0x183DDF07D)
+client : GameData -> Simulation.CreateGame(...)  (0x183E67540)
 client : GameConfig -> EntityConfig.FromProto, AbilityConfig.FromProto, ...
 ```
 
@@ -59,7 +59,7 @@ wrap.joined_game.game_data_encoded = gzip.compress(
 
 ```csharp
 // client
-Simulation.CreateGame(gamedata, recordFrames: 1);   // 0x183DDF07D
+Simulation.CreateGame(gamedata, recordFrames: 1);   // 0x183E67540
 ```
 
 ## Recette

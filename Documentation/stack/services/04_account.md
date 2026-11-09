@@ -11,7 +11,7 @@ matchmaking, drapeaux de fonctionnalités, quêtes.
 |---|---|
 | `AccountService.Init` | `0x183E29900` |
 | `AccountService.LoadProfileData` | `0x183E2CE60` |
-| `get_ProfileCache` | `0x183E717FA0` |
+| `get_ProfileCache` | `0x180717FA0` |
 | `SaveDeckAtIndex` | `0x183E2DE40` |
 | `SaveSelectedDeck` | `0x183E2E040` |
 | `SaveDecks` | `0x183E2E260` |

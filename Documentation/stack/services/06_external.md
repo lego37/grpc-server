@@ -9,9 +9,9 @@ partenaires). Le **client ne l'ouvre pas**.
 
 | Élément | VA |
 |---|---|
-| `ExternalService.get_Descriptor` | `0x38535E0` |
-| `ExternalService.BindService` | `0x38536A0` |
-| `ExternalService.ExternalService` | `0x38538F0` |
+| `ExternalService.get_Descriptor` | `0x1838535E0` |
+| `ExternalService.BindService` | `0x1838536A0` |
+| `ExternalService.ExternalService` | `0x1838538F0` |
 | `ExternalPb.*` | messages |
 
 ## Flux

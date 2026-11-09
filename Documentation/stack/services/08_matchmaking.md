@@ -9,7 +9,7 @@ partie.
 
 | Élément | Rôle |
 |---|---|
-| `MatchmakingService` (backend) | contrat serveur (`0x3827CC0` etc.) |
+| `MatchmakingService` (backend) | contrat serveur (`0x183827CC0` etc.) |
 | `front_matchmaking_pb_pb2` | messages **front** utilisés par le client |
 | `common_pb.MatchmakingRating` | note (`rating`, `league`, `wins`, `losses`) |
 | `MatchmakingStatusPanelVM`, `MatchmakingButtonVM` | UI |

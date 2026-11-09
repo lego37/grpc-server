@@ -9,7 +9,7 @@ synchronisation de l'état du salon.
 
 | Élément | Rôle |
 |---|---|
-| `PartyService` (backend) | contrat serveur (`0x381F620` etc.) |
+| `PartyService` (backend) | contrat serveur (`0x18381F620` etc.) |
 | `front_party_pb_pb2` | messages **front** |
 | `FrontEmu.LobbyState` | état du salon (hôte, membres, statut) |
 | `lobby_member`, `lobby_broadcast`, `lobby_receiver` | helpers FrontEmu |

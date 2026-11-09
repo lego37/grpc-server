@@ -14,7 +14,7 @@ commandes et les états de simulation.
 | `NewGrpcConnection(client)` | `0x183E4CC90` |
 | `OnConnectionEstablished` | `0x183E4DD00` |
 | `CleanupServiceConnection` | `0x183E4DC50` |
-| `ConnectionRequirementsMet` | `0x181E61550` |
+| `ConnectionRequirementsMet` | `0x1806E1550` |
 | `LoadServiceConfigFromFile` | `0x183E4D7E0` |
 
 Côté émulateur : `serveur/frontemu/front_emu.py` → `GameServicer`,

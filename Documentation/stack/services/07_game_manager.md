@@ -9,9 +9,9 @@ instances) et renvoie au client de quoi se connecter.
 
 | Élément | VA |
 |---|---|
-| `GameManagerService.get_Descriptor` | `0x3835DB0` |
-| `GameManagerService.BindService` | `0x3835E70` |
-| `GameManagerService.GameManagerService` | `0x38360C0` |
+| `GameManagerService.get_Descriptor` | `0x183835DB0` |
+| `GameManagerService.BindService` | `0x183835E70` |
+| `GameManagerService.GameManagerService` | `0x1838360C0` |
 | `GameManagerPb.*` | messages |
 
 ## Flux
@@ -49,7 +49,7 @@ ou `joined_game`).
 
 ```csharp
 // client : lit l'adresse allouée
-var info = GameServerIntegration.CurrentConnectionInfo;  // 0x183E92CEE0
+var info = GameServerIntegration.CurrentConnectionInfo;  // 0x18092CEE0
 ```
 
 ## Recette

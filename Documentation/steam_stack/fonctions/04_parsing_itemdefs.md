@@ -57,8 +57,8 @@ public RuntimeBundle(InventoryDef def)
 
 ## Preuves
 
-Littéraux désassemblés : `"bundle"` `0x183E78E9D`, `"generator_content"`
-`0x183E7A392`, `"exchange"` `0x180A94AE7`, séparateurs `;` (`0x3b`), `,` (`0x2c`),
+Littéraux désassemblés : `"bundle"` site `0x183E78E9D`, `"generator_content"`
+site `0x183E7A392`, `"exchange"` site `0x180A94AE7`, séparateurs `;` (`0x3b`), `,` (`0x2c`),
 `x` (`0x78`).
 
 ## Limites

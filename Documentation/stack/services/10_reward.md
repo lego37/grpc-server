@@ -9,7 +9,7 @@ partie et télémétrie associée.
 
 | Élément | Rôle |
 |---|---|
-| `RewardService` (backend) | contrat serveur (`0x3ADF0E0` etc.) |
+| `RewardService` (backend) | contrat serveur (`0x183ADF0E0` etc.) |
 | `common_pb.Reward` / `RewardItemEntitlementList` | format |
 | `REWARD_STATE_GRANTED` | état d'un palier |
 | `front_emu.py` `reward_feature`, `reward_entitlement` | helpers |
