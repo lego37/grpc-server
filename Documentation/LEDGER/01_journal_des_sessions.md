@@ -1489,6 +1489,21 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Docs corrigees** : `deck_unite/08`, `deck_unite/00`, `deck_unite/10`,
   `deck_unite/13`, `vfx/14`, `HDRP/09`, `LEDGER/02`, `04`, `07`.
 
+## 2026-11-09 — documentation de la stack Steam (session 46)
+
+- **Livrable** : `Documentation/steam_stack/` — 9 transverses + 10 services
+  + 4 fonctions, chacun avec cartographie, flux, dépendances, points
+  d'entrée, contraintes, exemples techniques et recette.
+- **Contenu** : proxy (17 exports + 2 callbacks), Facepunch, caches
+  (`InventoryCache` / `EntitlementCache`), entitlements, monnaie, bundles et
+  générateurs, microtransactions, Cloud, amis/présence, locale.
+- **Fonctions** : `EntitlementConfig(InventoryDef)`, dispatch manuel 4701/4702,
+  `IsOwned`, parsing `bundle`/`generator_content`/`exchange`.
+- **Preuves** : désassemblage (VAs), mesures Frida, journal proxy.
+- **Renvois** : `steam/01..17` (fiches historiques) et les outils
+  `serveur/analysis/`.
+
+## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 

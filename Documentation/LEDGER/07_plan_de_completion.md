@@ -566,7 +566,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AF13 | Limites consignées | **COMPLETED** | `steam/16` §8.6 ; `04` §5b |
 | AF14 | Bundles/generators retail : existence tranchée | **COMPLETED (négatif)** | `steam/16` §8.7 : export 0 `EntitlementDefinition`, Addressables 0, runtime 49 tables sans `EntitlementTable` (`ba_enttable.js`) ; boutique mock (`_shop_entitlements_check.py` : 2/10, 0 bundle/generator) |
 | AF15 | `EntitlementCache` rempli (boutique/collection) | **COMPLETED** | `GetItemDefinitionIDs(NULL) -> true` + callback 4702 ; **126 clés** (`ba_entcache.js`) |
-| AF16 | Entrées de la boutique mock résolvables | **COMPLETED** | ids `12,13,14,25` émis (reconstruction marquée) ; `_shop_entitlements_check.py` → **10/10** |
+| AF16 | Entrées de la boutique mock résolvables |
+
+---
+
+## 2ae. Stack Steam native (2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AG1 | Cartographie (couches, types, offsets, VAs) | **COMPLETED** | [`../steam_stack/01_cartographie_stack.md`](../steam_stack/01_cartographie_stack.md) |
+| AG2 | Flux d'exécution (boot → login → inventaire → définitions → UI) | **COMPLETED** | [`../steam_stack/02_flux_execution.md`](../steam_stack/02_flux_execution.md) |
+| AG3 | Dépendances et ordre | **COMPLETED** | [`../steam_stack/03_dependances.md`](../steam_stack/03_dependances.md) |
+| AG4 | Points d'entrée et extensions | **COMPLETED** | [`../steam_stack/04_points_entree_et_extensions.md`](../steam_stack/04_points_entree_et_extensions.md) |
+| AG5 | Contraintes (ABI, IL2CPP, encodages, threads) | **COMPLETED** | [`../steam_stack/05_contraintes.md`](../steam_stack/05_contraintes.md) |
+| AG6 | Recettes reproductibles | **COMPLETED** | [`../steam_stack/06_recettes.md`](../steam_stack/06_recettes.md) |
+| AG7 | Pièges et limites | **COMPLETED** | [`../steam_stack/07_pieges_et_limites.md`](../steam_stack/07_pieges_et_limites.md) |
+| AG8 | Vérifications exécutables | **COMPLETED** | [`../steam_stack/08_verifications.md`](../steam_stack/08_verifications.md) |
+| AG9 | 10 fiches de service | **COMPLETED** | [`../steam_stack/services/README.md`](../steam_stack/services/README.md) |
+| AG10 | 4 fiches de fonction | **COMPLETED** | [`../steam_stack/fonctions/README.md`](../steam_stack/fonctions/README.md) |
+ **COMPLETED** | ids `12,13,14,25` émis (reconstruction marquée) ; `_shop_entitlements_check.py` → **10/10** |
 
 
 
