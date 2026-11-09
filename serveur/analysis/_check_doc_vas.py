@@ -1,9 +1,11 @@
 """Verifie que chaque VA citee dans une doc existe dans names_index.tsv.
 
-VA = 0x180000000 + RVA. Les TypeInfo/chaines (0x186..., 0x185..., 0x1806...)
-ne sont pas des methodes : elles sont signalees a part.
+VA = 0x180000000 + RVA. Les TypeInfo/chaines (0x186..., 0x185...) et le code
+natif (0x1800...) ne sont pas des methodes : ils sont ignores.
 
-Usage : python -u _check_doc_vas.py <fichier.md> [...]
+Usage :
+    python -u _check_doc_vas.py <fichier.md> [...]
+    python -u _check_doc_vas.py --root <dossier>      (tous les *.md)
 """
 import os
 import re
@@ -28,22 +30,44 @@ def load_vas():
     return vas
 
 
-def main(paths):
+def collect(paths):
+    out = []
+    for p in paths:
+        if os.path.isdir(p):
+            for dirpath, _dn, fn in os.walk(p):
+                for f in fn:
+                    if f.endswith(".md"):
+                        out.append(os.path.join(dirpath, f))
+        else:
+            out.append(p)
+    return out
+
+
+def main(args):
     vas = load_vas()
-    bad = 0
-    for path in paths:
-        text = open(path, encoding="utf-8").read()
+    files = collect(args)
+    bad = {}
+    for path in files:
+        try:
+            text = open(path, encoding="utf-8").read()
+        except OSError:
+            continue
         for m in VA_RE.finditer(text):
             va = int(m.group(1), 16)
             if va in vas:
                 continue
-            # TypeInfo / chaines / code natif : hors names_index
-            if va >= 0x186000000 or va < 0x180000000:
-                continue
-            bad += 1
-            print("%-55s %s" % (os.path.basename(path), m.group(0)))
-    print("# VAs inconnues :", bad)
+            if va >= 0x186000000 or va < 0x180010000:
+                continue          # TypeInfo / base / natif
+            bad.setdefault(path, []).append(m.group(0))
+    total = sum(len(v) for v in bad.values())
+    for path, vas_ in sorted(bad.items(), key=lambda kv: -len(kv[1]))[:40]:
+        print("%-58s %2d  %s" % (os.path.basename(path), len(vas_),
+                                 " ".join(sorted(set(vas_))[:4])))
+    print("# fichiers=%d, VAs inconnues=%d" % (len(files), total))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    if args and args[0] == "--root":
+        args = args[1:]
+    main(args)
