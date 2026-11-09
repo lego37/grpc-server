@@ -8,7 +8,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | # | Exigence | Statut | Preuve |
 |---:|---|---|---|
 | 1 | Hub global (cartographie, flux, dépendances, points d'entrée, contraintes) | **COMPLETED** | [`../README.md`](../README.md) |
-| 2 | Vérifier toutes les documentations | **COMPLETED** | `_check_ui_links.py --root ui_menus deck_unite cosmetiques LEDGER HDRP` : **998 liens, 0 cassé** ; 199+ fichiers `Documentation/` (hors archive), 0 fence impaire |
+| 2 | Vérifier toutes les documentations | **COMPLETED** | `_check_ui_links.py --root E:\Battle Aces (Beta)\work\Documentation` : **5 072 liens, 0 cassé** ; 380 fichiers `Documentation/`, 0 fence impaire |
 | 3 | Détail par service (backend 11) | **COMPLETED** | `reseau_et_steam/services/01..11` + §10 dépendances/entrées/contraintes + `12_serveur_de_reference.md` (FrontEmu handler par handler). |
 | 4 | Détail par service (UI 13) | **COMPLETED** | `ui_menus/services/01..13` + section dépendances/entrées/contraintes |
 | 5 | Comportement des fonctions natives (pas seulement l'adresse) | **COMPLETED** | `IA_Navigation_Collisions/fonctions/` : 00 (primitives Fixed) + 01–13 (14 systèmes + IA native), chacun avec rôle, E/S, algorithme, effets, pseudo-code, pièges, preuves. |
@@ -545,6 +545,26 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AE5 | Couverture `Uncapped` à 100 % | **COMPLETED** | `_audit_doc_coverage.py` : plus aucun type `Uncapped` absent |
 | AE6 | 44 types restants classés hors périmètre avec preuve | **COMPLETED** | [`09_roadmap_documentation.md`](09_roadmap_documentation.md) §13 |
 
+---
+
+## 2ad. Pont d'inventaire Steam natif (2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AF1 | Clé d'entitlement = `itemdefid` prouvée | **COMPLETED** | `EntitlementConfig.get_Key` `0x183E76280` |
+| AF2 | `k_iCallback` de `SteamInventoryFullUpdate_t` prouvé | **COMPLETED** | `0x125D` (`4701`), `get_CallbackType` `0x180AC2F90` |
+| AF3 | Cause du blocage de login identifiée | **COMPLETED** | dispatch **manuel** ; callback absent → `HasReceivedFirstInventoryUpdate` jamais posé |
+| AF4 | `GetResultItems(NULL) -> true` | **COMPLETED** | sinon `ItemCount = 0` |
+| AF5 | Proxy natif : 17 exports + 2 `ManualDispatch` | **COMPLETED** | `relay/shim/src/proxy.c` ; build 1 065 exports + probe OK |
+| AF6 | Clés des cosmétiques (74) | **COMPLETED** | `_entitlements_cosmetics.py` (2026 + revérif retail) |
+| AF7 | Clés des unités (46) | **COMPLETED** | `_entitlements_units.py` ; `UnitDefinition + 0x140` |
+| AF8 | Clés de monnaie (2) | **COMPLETED** | `ToEntitlement` `0x183E7AC60` (identité) |
+| AF9 | Inventaire servi : 122 itemdefs | **COMPLETED** | `inventory loaded: 122 item(s)` |
+| AF10 | Déblocage mesuré en jeu | **COMPLETED** | Frida `ba_unlock.js` : `GetUnitUnlockedFlags` **90/90 `Owned`**, `firstUpdate 0→1` |
+| AF11 | Login aboutit | **COMPLETED** | `[Front] FinalizeLoginResponse Login successful!` |
+| AF12 | Recette reproductible | **COMPLETED** | [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3 |
+| AF13 | Limites consignées | **COMPLETED** | `steam/16` §8.6 ; `04` §5b (bundles/generators retail non fournis) |
+
 
 
 
@@ -561,8 +581,10 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
    extraits (BLOCKER externe, voir `04`).
 2. **Domaines non natifs** (RGame/HDRP/UI/backend/shaders) : la couche native
    est complète ; les fiches de domaine sont vérifiées une par une (voir
-   `08_inventaire_fonctions.md`). Restent des mesures externes (ticket Steam,
-   backend retail, assets non extraits), pas des fonctions non décrites.
+   `08_inventaire_fonctions.md`). Restent des mesures externes (backend retail,
+   assets non extraits), pas des fonctions non décrites. Le **ticket Steam réel**
+   et le **pont d'inventaire natif** sont désormais **résolus** (`§2ad`,
+   [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md)).
 3. **Sujets du jeu non encore documentés** : la liste, les priorités et les
    dépendances sont désormais dans
    [`09_roadmap_documentation.md`](09_roadmap_documentation.md) (22 lots P0–P3,
