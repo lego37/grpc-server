@@ -85,6 +85,10 @@ public static bool IsOwned(IntKey<Entitlement> key)
 node serveur\analysis\frida_run.mjs serveur\analysis\ba_entcache.js frontemu\frida_entcache.log
 ```
 
+## Threads (mesuré)
+
+`ba_thread.js` montre que `RGameSingleton.Awake`, `RGameSingleton.Init`, `RGameInstance.InitSystems`, `OnSteamInventoryUpdated` et `OnSteamDefinitionsUpdated` s'exécutent sur le **même tid (10116)** : les callbacks Steam tournent sur le **thread principal Unity**, pas sur un thread Steam séparé.
+
 ## Limites
 
 L'`EntitlementTable` n'est pas chargée (cf. `01_cartographie_stack.md` §4).

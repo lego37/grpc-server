@@ -343,7 +343,7 @@ D'après les observations du client retail (voir
 | Environnement | `-targetenvironment` / `VariableRegister` | — |
 | Résolution | config utilisateur | — |
 | Options graphiques | `OptionsTable` | — |
-| Replays | `ReplayFiles` | **prouvé** (variable) ; nom d'argument **inféré** |
+| Replays | `ReplayFiles` | **prouvé** : littéral `global-metadata.dat` (13952) + `ParseAliases` case-sensitive |
 | Smoke tests | `AISmokeTest`, `ReplaySmokeTest` | **prouvé** ; sélectionnés par `RGameInitialState` si `ReplayFiles` est vide |
 
 **Piège** : `gameconfig-client.toml` ne contrôle pas l'adresse du front. Le

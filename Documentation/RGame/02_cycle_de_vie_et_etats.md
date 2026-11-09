@@ -425,8 +425,9 @@ RGameSingleton.PlayerGameInstance = new RGameInstance(...)
 ```
 
 **Prouvé** : les champs et méthodes existent et sont référencés par
-`RGameSingleton`. L'ordre exact de `InitSystems` est **inféré** à partir des
-noms et des dépendances.
+`RGameSingleton`. L'ordre exact de `InitSystems` est **prouvé** par
+désassemblage (`0x183DE1510`) : voir
+[`../systems/fonctions/01_initsystems.md`](../systems/fonctions/01_initsystems.md).
 
 ---
 

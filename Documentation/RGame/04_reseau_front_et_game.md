@@ -204,8 +204,10 @@ FrontServerIntegration.Login()
 `GetFilteredEnvironmentList`, les champs `_isLoggedIn`, `_isLoggingIn`,
 `_pendingLoginResponse`, `_steamLoginRetryBackoff`.
 
-**Inféré** : l'ordre exact des trois premiers appels. Le dump montre les
-méthodes et les messages, pas la séquence.
+**Prouvé (mesure)** : l'ordre est visible dans
+`serveur/frontemu/tap_messages.jsonl` : `steam_login_request` →
+`login_response` → `version_response` → `debug_info_update` →
+`get_game_versions` → `get_game_versions_response`.
 
 ### 3.2 Version et environnements
 
@@ -448,8 +450,9 @@ en protobuf pour la simulation.
 
 ## 8. Limites
 
-- Les corps IL de `RGame.dll` sont des stubs : les enchaînements exacts
-  `Login → CheckVersion → GetEnvironments` sont inférés.
+- Les corps IL de `RGame.dll` sont des stubs ; les enchaînements exacts
+  `Login → CheckVersion → GetEnvironments` sont **prouvés par les
+  journaux** (`tap_messages.jsonl`, `front_emu.log`).
 - Les services `Account`, `Data`, `Matchmaking`, `Party`, `Reward`,
   `Discovery`, `External`, `GameManager` et `GameManagerInternalGame` sont
   générés, mais aucun de leurs clients gRPC n'est référencé par le code managé

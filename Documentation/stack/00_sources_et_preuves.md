@@ -7,8 +7,8 @@
 | Élément | Valeur |
 |---|---|
 | Client | `E:\Battle Aces (Beta)\Battle Aces (Beta) - free` |
-| Version | **37822** |
-| Moteur | Unity IL2CPP (`GameAssembly.dll` ≈ 116 Mo) |
+| Version | **37822** (`Player.log` : `Build Version: 37822`) |
+| Moteur | **Unity 2022.3.40f1**, IL2CPP, non-development (`Player.log`) ; `GameAssembly.dll` ≈ 116 Mo |
 | Version non modifiée | `E:\Battle Aces (Beta)\default` (comparaison) |
 | Métadonnées | `BattleAces_Data\il2cpp_data\Metadata\global-metadata.dat` |
 

@@ -46,8 +46,8 @@ qu'un champ existe ne prouve pas qu'il est lu.
 | Question | Réponse | Statut |
 |---|---|---|
 | D'où vient `RGame.dll` ? | `serveur/analysis/uint32_test/RGame.dll` | prouvé |
-| Est-ce le binaire retail ? | même version d'assembly, mêmes types | inféré |
-| Est-ce le binaire du build `37822` ? | cohérent avec les autres artefacts | inféré |
+| Est-ce le binaire retail ? | `Player.log` : `Build Version: 37822`, `Unity version: 2022.3.40f1`, `Development build: False` | **prouvé** |
+| Est-ce le binaire du build `37822` ? | `Player.log` `Build Version: 37822` + `Front` `Build Version match successful ... Client Build = 37822` | **prouvé** |
 | Les corps sont-ils volontairement vidés ? | oui, stubs systématiques | prouvé |
 | Les adresses RVA viennent-elles du même build ? | `serveur/analysis/names_index.tsv` | prouvé pour les noms, inféré pour la correspondance exacte |
 
@@ -370,7 +370,7 @@ remplacées par les anciennes.
 | tableau des services sans `GameManagerInternalGame` | le flux `GameManagerInternalGameConnection` existe dans `GameManagerPb` et a été ajouté | `GameManagerPb/GameManagerInternalGameService.cs` |
 | chaîne de fin de partie présentée comme un enchaînement prouvé | `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste inféré (signal générique non résolu) | `0x3E50680`, `0x3E54620`, `0x3E51620` |
 | sections Bugsnag « game », « config », « replay » | exemples **inférés** : les valeurs ne sont pas lisibles dans les stubs | `CrashMetadata.cs`, `BugsnagCrashReporter.cs` |
-| callbacks Steam « hors du thread Unity » | file `ConcurrentQueue<object>` prouvée ; provenance exacte du thread **inférée** | `SteamInventory.cs` |
+| callbacks Steam « hors du thread Unity » | file `ConcurrentQueue<object>` prouvée ; provenance **prouvée** : `ba_thread.js` mesure le **même tid (10116)** pour `RGameSingleton.Awake`, `RGameSingleton.Init`, `RGameInstance.InitSystems`, `OnSteamInventoryUpdated` et `OnSteamDefinitionsUpdated` ; les callbacks tournent donc sur le **thread principal Unity** | `SteamInventory.cs` |
 
 Ces corrections portent sur la **description** ; elles ne changent pas le
 comportement observé du client `37822`.
