@@ -61,13 +61,13 @@ Services : Simulation, UnitManager, MapManager, SignalRouter,
 | Domaine | Où |
 |---|---|
 | signaux (`MapLoadedSignal`, `LocalArmyChangedSignal`, `PerspectiveArmyColorsChangedSignal`, `InGameUICreatedSignal`) | LOT-03 (`signals/`) — **documentés** |
-| `AlertPingSignal`, `PlayerPingSignal`, `PingType` (namespace `Uncapped`) | LOT-14 (`quests_social/`) — **à faire** (enregistré dans la feuille de route) |
+| `AlertPingSignal`, `PlayerPingSignal`, `PingType` (namespace `Uncapped`) | LOT-14 (`quests_social/`) — **documentés** |
 | unités et `SimFrame` | LOT-01/LOT-04 |
-| caméra et entrées (`CameraController`, `PlayerInputHandler`, `CameraFrustumRenderer`, `MinimapInputHandler`) | LOT-13 (`world_input/`) — **à faire** (enregistré dans la feuille de route) |
-| UI des réglages (`FogOfWarSettingModel`) | LOT-12 (`ui_vm/`) — **à faire** (enregistré) |
-| `ApplyBlurRT` (pont de flou) | LOT-12 (`ui_vm/`) — **à faire** (enregistré) ; `BlurCustomPass` déjà décrit dans `../ui_menus/shaders/02_sg_ui_blur.md` |
+| caméra et entrées (`CameraController`, `PlayerInputHandler`, `CameraFrustumRenderer`, `MinimapInputHandler`) | LOT-13 (`world_input/`) — **documentés** |
+| UI des réglages (`FogOfWarSettingModel`) | LOT-12 (`ui_vm/`) — **documentés** |
+| `ApplyBlurRT` (pont de flou) | LOT-12 (`ui_vm/`) — **documentés** ; `BlurCustomPass` déjà décrit dans `../ui_menus/shaders/02_sg_ui_blur.md` |
 | brouillard HDRP `Fog`/`VolumetricFog` (Unity) | moteur |
-| Volumetric War Fog (package `com.tencent.lqt.volumetric-war-fog`) | LOT-21 (`integrations/`) — **à faire** (enregistré) ; interface extraite dans [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) |
+| Volumetric War Fog (package `com.tencent.lqt.volumetric-war-fog`) | LOT-21 (`integrations/`) — **documentés** ; interface extraite dans [`annexes/shaders_et_kernels.md`](annexes/shaders_et_kernels.md) |
 
 ---
 

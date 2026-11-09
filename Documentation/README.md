@@ -176,9 +176,9 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 12 fiches (dont exports natifs) |
 | Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie + fonctions | 12 fiches + `fonctions/` (9 fiches) |
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + serveur de référence + annexes protobuf |
-| Steam | [`steam/README.md`](steam/README.md) | complet |
-| Stack Steam native | [`steam_stack/README.md`](steam_stack/README.md) |
-| Stack du jeu (par service) | [`stack/README.md`](stack/README.md) | en cours | boot/chargement, transport gRPC, front, game, discovery (04–14 à faire) | complet | 9 transverses + 10 services + 4 fonctions : proxy, Facepunch, caches, entitlements, monnaie, bundles/generateurs, microtxn, Cloud, amis, locale | 16 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes |
+| Steam | [`steam/README.md`](steam/README.md) | complet | 18 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes/pont d'inventaire |
+| Stack Steam native | [`steam_stack/README.md`](steam_stack/README.md) | complet | 9 transverses + 11 services + 4 fonctions : proxy, Facepunch, caches, entitlements, monnaie, bundles/générateurs, microtxn, Cloud, amis, locale |
+| Stack du jeu (par service) | [`stack/README.md`](stack/README.md) | complet | 6 transverses + 15 services : boot, transport gRPC, front, game, discovery, account, data, external, game manager, matchmaking, party, reward, BI, données, simulation, présentation |
 | Warpath (battle pass) | [`warpath/README.md`](warpath/README.md) | complet | 12 fiches + 5 fonctions : modèle, progression, récompenses, premium, achat de niveaux, UI, acquisition cosmétiques |
 | VFX | [`vfx/README.md`](vfx/README.md) | complet | 16 fiches + 5 fonctions : événements, manager/pool, instanced GPU, tracers, décalques/sprays/emotes, matériaux, UI, assets, scènes |
 | Systèmes de gameplay | [`systems/README.md`](systems/README.md) | complet | 9 fiches transverses + 31 fiches système + 2 non enregistrés + settings + 5 fonctions : contrat, ordre, dépendances, recettes |
