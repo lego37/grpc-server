@@ -334,9 +334,39 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 
 - les valeurs exactes de `type`/`tags`/`price_category` des itemdefs **retail**
   ne sont pas connues (itemdefs Valve non livrés) ; le client accepte les
-  valeurs fournies, mais un itemdef retail pourrait emprunter des chemins
-  (`bundle`, `generator`) non couverts ;
-- les **bundles** et **generators** retail ne sont pas fournis : les
-  entitlements correspondants restent non possédés ;
+  valeurs fournies ;
 - le contournement Frida (`BA_UNLOCK=1`) reste disponible et ne dépend pas du
   proxy.
+
+### 8.7 Pas de bundles ni de générateurs dans ce build (prouvé)
+
+La question « ajouter les bundles/generators retail » a été instruite ; la
+réponse est **négative**, avec trois preuves indépendantes :
+
+1. **Export AssetRipper** : aucun asset ne porte les champs
+   d'`EntitlementDefinition` (`_itemType`, `_bundle`, `_generator`,
+   `_exchangeRules`) — recherche dans
+   `ripped_2026_2_0_0/ExportedProject/Assets` → **0 résultat** ; aucun asset
+   `InventoryServiceTable` (nom de fichier de `EntitlementTable`).
+2. **Addressables** : `assets_map.json` et `_catalog_guid_addr.tsv` ne
+   contiennent aucune table de ScriptableObject (`InventoryService*` → 0).
+3. **Runtime (Frida + API IL2CPP exportée)** :
+   [`../../serveur/analysis/ba_enttable.js`](../../serveur/analysis/ba_enttable.js)
+   lit `StaticTables.Tables` → **49 tables chargées** ; `EntitlementTable` **n'y
+   est pas**. Le binaire n'expose que son constructeur (`0x3E1CA40`) et des AOT
+   stubs : la table n'est **jamais chargée**.
+
+Conséquence : les **contenus** de bundle/generator viennent uniquement de la
+propriété d'itemdef `bundle` (`RuntimeBundle`, `0x183E78E40` : `"defid x qty;…"`),
+c'est-à-dire des serveurs Valve, dont les itemdefs ne sont pas livrés.
+
+La « boutique » de ce build est **mock** : `MockShopData.asset` (export 2026)
+liste `Featured = [14, 25]`, `DailyDeals = [39, 87, 12, 25, 13]`,
+`Bundles = [25, 25, 25]`. Ce sont des `IntKey<Entitlement>` **factices** :
+`12`, `13`, `14`, `25` ne correspondent à aucun entitlement du jeu. Vérification
+`_shop_entitlements_check.py` → **2/10 couverts, 0 `type=bundle`, 0
+`type=generator`**. De même
+`SeasonOneDefinition._paidBattlePassEntitlement._id = 0`.
+
+⇒ **Aucun bundle/generator retail n'existe à ajouter** ; en fabriquer
+n'exercerait aucun chemin réel et introduirait des entitlements fantômes.

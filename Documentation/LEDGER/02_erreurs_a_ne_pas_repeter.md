@@ -92,6 +92,7 @@ domaine ; ici on garde ce qui coûte cher.
 | Frida : clé lue fausse (`0`) | `SteamInventory.IsOwned` est **statique** → `args[0]` | ne pas utiliser `args[1]` (honteux à l'instance) |
 | Unités verrouillées | itemdef d'unité absent de `steam_inventory.txt` | fournir `UnitDefinition.EntitlementKey` (offsets `0x140`) comme def+item |
 | Entitlement 0 « possédé » | `IsOwned(0)` renvoie `true` par conception | ne pas confondre avec une vraie possession (bit `invalid`) |
+| Chercher des bundles/generators retail | il n'y en a **aucun** dans ce build | `EntitlementTable` absent de l'export, des Addressables et du runtime ; `MockShopData` = ids factices (`steam/16` §8.7) |
 
 ## F. RGame / Unity 6
 

@@ -146,6 +146,8 @@ deux copies.
 | `_entitlements_units.py` | extrait `UnitDefinition.EntitlementKey` (offset `0x140`, export 2026) | `serveur/analysis/` |
 | `_steam_inventory_gen.py` | génère `steam_inventory.txt` (cosmétiques + unités + monnaie), `--out` UTF-8 | `serveur/analysis/` |
 | `ba_unlock.js` | mesure Frida `GetUnitUnlockedFlags` + `SteamInventory.IsOwned` | `serveur/analysis/` |
+| `ba_enttable.js` | dump de `StaticTables.Tables` et de l'`EntitlementTable` via l'API IL2CPP exportée | `serveur/analysis/` |
+| `_shop_entitlements_check.py` | couverture de `MockShopData.asset` par `steam_inventory.txt` | `serveur/analysis/` |
 
 
 

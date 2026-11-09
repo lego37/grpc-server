@@ -563,7 +563,8 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AF10 | Déblocage mesuré en jeu | **COMPLETED** | Frida `ba_unlock.js` : `GetUnitUnlockedFlags` **90/90 `Owned`**, `firstUpdate 0→1` |
 | AF11 | Login aboutit | **COMPLETED** | `[Front] FinalizeLoginResponse Login successful!` |
 | AF12 | Recette reproductible | **COMPLETED** | [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3 |
-| AF13 | Limites consignées | **COMPLETED** | `steam/16` §8.6 ; `04` §5b (bundles/generators retail non fournis) |
+| AF13 | Limites consignées | **COMPLETED** | `steam/16` §8.6 ; `04` §5b |
+| AF14 | Bundles/generators retail : existence tranchée | **COMPLETED (négatif)** | `steam/16` §8.7 : export 0 `EntitlementDefinition`, Addressables 0, runtime 49 tables sans `EntitlementTable` (`ba_enttable.js`) ; boutique mock (`_shop_entitlements_check.py` : 2/10, 0 bundle/generator) |
 
 
 
