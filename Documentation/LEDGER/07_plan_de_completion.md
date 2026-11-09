@@ -596,6 +596,19 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 
 ---
 
+## 2af. Stack du jeu, par service (2026-11-09)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AH1 | Sources et méthode | **COMPLETED** | [`../stack/00_sources_et_preuves.md`](../stack/00_sources_et_preuves.md) |
+| AH2 | Boot et chargement (ordre, VAs) | **COMPLETED** | [`../stack/01_boot_et_chargement.md`](../stack/01_boot_et_chargement.md) |
+| AH3 | Transport et services (gRPC, configs) | **COMPLETED** | [`../stack/02_transport_et_services.md`](../stack/02_transport_et_services.md) |
+| AH4 | Service loader | **COMPLETED** | [`../stack/services/00_loader.md`](../stack/services/00_loader.md) |
+| AH5 | Service front | **COMPLETED** | [`../stack/services/01_front.md`](../stack/services/01_front.md) |
+| AH6 | Service game | **COMPLETED** | [`../stack/services/02_game.md`](../stack/services/02_game.md) |
+| AH7 | Service discovery | **COMPLETED** | [`../stack/services/03_discovery.md`](../stack/services/03_discovery.md) |
+| AH8 | Services 04–14 (account, data, external, game manager, matchmaking, party, reward, BI, données, simulation, présentation) | **PARTIAL** | fiches à écrire (index : `../stack/services/README.md`) |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

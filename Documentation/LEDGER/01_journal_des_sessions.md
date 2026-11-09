@@ -1516,6 +1516,19 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Doc** : `steam_stack/services/11_rarete.md`, `steam/17` §3,
   `steam_stack/04` §5, `LEDGER/02`.
 
+## 2026-11-09 — stack du jeu : boot, transport, 4 services (session 48)
+
+- **Nouveau dossier** `Documentation/stack/` : index + avancement par service.
+- **Transverses** : `00_sources_et_preuves`, `01_boot_et_chargement`
+  (ordre observé + VAs), `02_transport_et_services` (gRPC, configs TOML,
+  enveloppes duplex).
+- **Services** : `00_loader` (Unity/Addressables/tables), `01_front`,
+  `02_game` (gzip vs protobuf brut), `03_discovery`.
+- **Reste** : services 04–14 (account, data, external, game manager,
+  matchmaking, party, reward, BI, données statiques, simulation,
+  présentation) — index et statut dans `stack/services/README.md`.
+
+## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
