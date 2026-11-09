@@ -93,7 +93,9 @@ domaine ; ici on garde ce qui coûte cher.
 | Pont d'inventaire : **0 item** chargé côté proxy | fichier généré par redirection PowerShell `>` = **UTF-16** | écrire en **UTF-8 sans BOM** (`_steam_inventory_gen.py --out`) |
 | Frida : clé lue fausse (`0`) | `SteamInventory.IsOwned` est **statique** → `args[0]` | ne pas utiliser `args[1]` (honteux à l'instance) |
 | Unités verrouillées | itemdef d'unité absent de `steam_inventory.txt` | fournir `UnitDefinition.EntitlementKey` (offsets `0x140`) comme def+item |
-| Entitlement 0 « possédé » | `IsOwned(0)` renvoie `true` par conception | ne pas confondre avec une vraie possession (bit `invalid`) |
+| Entitlement 0 « possédé » |
+| Rareté affichée « None » | `_rarity` reste 0 : le client ne demande jamais `rarity` et sa recherche sur `tags` renvoie -1 (mesure) | `ba_rarity_fix.js` écrit `_rarity` et se réattache à `OnSteamDefinitionsUpdated` (`steam_stack/services/11_rarete.md`) |
+| Correctif de rareté perdu toutes les 7,5 s | les configs sont recréées à chaque 4702 | réappliquer sur `OnSteamDefinitionsUpdated` (0x183E812B0) | `IsOwned(0)` renvoie `true` par conception | ne pas confondre avec une vraie possession (bit `invalid`) |
 | Chercher des bundles/generators retail | il n'y en a **aucun** dans ce build | `EntitlementTable` absent de l'export, des Addressables et du runtime ; `MockShopData` = ids factices (`steam/16` §8.7) |
 
 ## F. RGame / Unity 6

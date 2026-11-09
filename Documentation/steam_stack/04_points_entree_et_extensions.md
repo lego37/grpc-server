@@ -70,6 +70,11 @@ Deux options pour une reconstruction fidèle :
 2. patcher `EntitlementConfig.get_Rarity` ou `_rarity` (`+0x38`) à l'exécution
    (Frida) — c'est une **reconstruction**, pas le retail.
 
+Le correctif prêt à l'emploi est `serveur/analysis/ba_rarity_fix.js` : il écrit
+`_rarity` et se réattache à `OnSteamDefinitionsUpdated` (les configs sont
+recréées à chaque 4702). Détail et mesure :
+[`services/11_rarete.md`](services/11_rarete.md).
+
 ## 6. Simuler un achat
 
 `StartPurchase` (`SteamAPI_ISteamInventory_StartPurchase`) renvoie aujourd'hui un

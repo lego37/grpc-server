@@ -60,6 +60,8 @@ bordure de rarete. `CosmeticDefinition.IsRarityInferredFromEntitlement`
 `RarityType` reste utile pour ecrire d'autres defs, mais **ce build ne
 l'applique pas**.
 
+**Correctif** : `serveur/analysis/ba_rarity_fix.js` écrit `_rarity` (`+0x38`) et se réattache à `OnSteamDefinitionsUpdated` (les configs sont recréées à chaque 4702). Mesure : `FIX total=126 fixed=126`. Détail : [`../steam_stack/services/11_rarete.md`](../steam_stack/services/11_rarete.md).
+
 ## 4. `price_category` — `SteamPrice`
 
 Le ctor lit `price_category`, le **découpe par `;`**

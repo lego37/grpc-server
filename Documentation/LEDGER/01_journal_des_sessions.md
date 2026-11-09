@@ -1503,6 +1503,20 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Renvois** : `steam/01..17` (fiches historiques) et les outils
   `serveur/analysis/`.
 
+## 2026-11-09 — rareté : défaut mesuré et correctif (session 47)
+
+- **Défaut** : `EntitlementConfig._rarity` = 0 (None) pour les 126 configs,
+  même avec `tags=Common` (mesures `ba_entcfg_fields.js`, `ba_getprop.js`,
+  `ba_rarity.js` : la recherche sur `tags` renvoie toujours -1).
+  `CosmeticDefinition.IsRarityInferredFromEntitlement` (0x183E0EB50) étant
+  vrai dès qu'un entitlement existe, `ExplicitRarity` est court-circuité.
+- **Correctif** : `serveur/analysis/ba_rarity_fix.js` écrit `_rarity` et se
+  réattache à `OnSteamDefinitionsUpdated` (0x183E812B0).
+  Mesure : `FIX total=126 fixed=126 sample=[[47,1],[48,1],[50,1]]`.
+- **Doc** : `steam_stack/services/11_rarete.md`, `steam/17` §3,
+  `steam_stack/04` §5, `LEDGER/02`.
+
+## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist
