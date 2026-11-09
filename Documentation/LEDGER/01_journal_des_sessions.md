@@ -1438,6 +1438,32 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `_steam_inventory_gen.py` (`--out` UTF-8), `_entitlements_units.py`,
   `ba_unlock.js`.
 
+## 2026-11-09 — boutique mock, `EntitlementCache` et callbacks de définitions (session 44)
+
+- **Contexte** : rendre la boutique testable (catalogue `MockShopData`) après
+  la preuve qu'il n'existe ni bundle ni générateur retail (`steam/16` §8.7).
+- **Découverte 1 — `EntitlementCache` vide** : le dump runtime de
+  `SteamInventory.EntitlementCache` (statique `+0x40`) donne **0 clé**.
+  Cause prouvée : `GetItemDefinitionIDs(NULL)` (requête de taille) renvoyait
+  `false` ; `Facepunch GetDefinitions()` (`0x180A5DC90`) prend alors le chemin
+  d'échec (`test al, al; je …`) et renvoie un tableau **vide**.
+- **Découverte 2 — callback manquant** : `LoadDefinitions` est déclenchée par
+  `SteamInventoryDefinitionUpdate_t` (`b__3_1` `0x180A5EFE0` = `jmp
+  0x180A5D370`). Il faut donc émettre **4701 et 4702** (et non 4701 seul) ;
+  l'`EntitlementCache` est rempli par `OnSteamDefinitionsUpdated`
+  (`0x183E812B0`), lui-même déclenché par l'événement `OnDefinitionsUpdated`.
+- **Correctifs** (`proxy.c` + `_shim_inventory_patch.py`) :
+  - `GetItemDefinitionIDs(NULL) -> true` ;
+  - callbacks synthétiques en deux étapes : 4701 (4 o) puis 4702 (0 o).
+- **Boutique mock** : `MockShopData.asset` référence `12`, `13`, `14`, `25`,
+  absents de tout asset. Ajoutés à `steam_inventory.txt` en **reconstruction
+  marquée** (`type=item`, `tags=mock_shop`, sans `item`).
+  `_shop_entitlements_check.py` : **10/10** entrées résolvables (avant 2/10).
+- **Mesures** : `inventory loaded: 122 item(s), 126 itemdef(s)` ;
+  `GetItemDefinitionIDs count-query -> 126` ; `EntitlementCache` = **126 clés**
+  (`ba_entcache.js` : `2,3,12,13,14,25,32,…,256`) ; `Login successful`.
+- **Outils** : `ba_entcfg.js`, `ba_entcache.js`, `_shop_entitlements_check.py`.
+
 ## Prochaine session - checklist
 
 **Etat** : les **23 lots** de la feuille de route sont terminés

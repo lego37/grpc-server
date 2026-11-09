@@ -147,6 +147,8 @@ deux copies.
 | `_steam_inventory_gen.py` | génère `steam_inventory.txt` (cosmétiques + unités + monnaie), `--out` UTF-8 | `serveur/analysis/` |
 | `ba_unlock.js` | mesure Frida `GetUnitUnlockedFlags` + `SteamInventory.IsOwned` | `serveur/analysis/` |
 | `ba_enttable.js` | dump de `StaticTables.Tables` et de l'`EntitlementTable` via l'API IL2CPP exportée | `serveur/analysis/` |
+| `ba_entcache.js` | dump de `SteamInventory.EntitlementCache` (clés = itemdefs résolus) | `serveur/analysis/` |
+| `ba_entcfg.js` | logge les `EntitlementConfig(InventoryDef)` construits | `serveur/analysis/` |
 | `_shop_entitlements_check.py` | couverture de `MockShopData.asset` par `steam_inventory.txt` | `serveur/analysis/` |
 
 

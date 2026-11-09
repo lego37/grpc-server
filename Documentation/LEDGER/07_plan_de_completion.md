@@ -565,6 +565,8 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AF12 | Recette reproductible | **COMPLETED** | [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3 |
 | AF13 | Limites consignées | **COMPLETED** | `steam/16` §8.6 ; `04` §5b |
 | AF14 | Bundles/generators retail : existence tranchée | **COMPLETED (négatif)** | `steam/16` §8.7 : export 0 `EntitlementDefinition`, Addressables 0, runtime 49 tables sans `EntitlementTable` (`ba_enttable.js`) ; boutique mock (`_shop_entitlements_check.py` : 2/10, 0 bundle/generator) |
+| AF15 | `EntitlementCache` rempli (boutique/collection) | **COMPLETED** | `GetItemDefinitionIDs(NULL) -> true` + callback 4702 ; **126 clés** (`ba_entcache.js`) |
+| AF16 | Entrées de la boutique mock résolvables | **COMPLETED** | ids `12,13,14,25` émis (reconstruction marquée) ; `_shop_entitlements_check.py` → **10/10** |
 
 
 

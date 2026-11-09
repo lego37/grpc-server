@@ -148,6 +148,9 @@ proxy peut répondre à chaque appel.
 | clés des **46 unités** | **prouvées** (`UnitDefinition.EntitlementKey`, cf. §8.5) |
 | clés de **monnaie** (`2`, `3`) | **prouvées** (`ToEntitlement`, identité) |
 | `k_iCallback` de `SteamInventoryFullUpdate_t` | **prouvé = 4701** (`0x125D`, cf. §8.3) |
+| `k_iCallback` de `SteamInventoryDefinitionUpdate_t` | **prouvé = 4702** (`0x125E`, cf. §8.2) |
+| `GetResultItems(NULL)` / `GetItemDefinitionIDs(NULL)` | **doivent renvoyer `true`** (cf. §8.2) |
+| `EntitlementCache` (boutique/collection) | **rempli** : 126 clés (`ba_entcache.js`) |
 
 **Où intervenir** : `E:\Battle Aces (Beta)\relay\shim\src\proxy.c`
 (17 overrides + 2 overrides `SteamAPI_ManualDispatch_*` + un fichier
@@ -214,16 +217,25 @@ Facepunch `SteamInventory.OnInventoryUpdated` ne part jamais, donc
 `Uncapped.SteamInventory.OnSteamInventoryUpdated` non plus, et le login reste
 bloqué sur `HasReceivedFirstInventoryUpdate`.
 
-Deux corrections, toutes deux nécessaires :
+Quatre corrections, toutes nécessaires :
 
 1. **`GetResultItems(NULL)` doit renvoyer `true`** (requête de taille) : sinon
    `ItemCount = 0` ;
-2. **émettre le callback `SteamInventoryFullUpdate_t`** au prochain
-   `SteamAPI_ManualDispatch_GetNextCallback`, avec pour charge utile le handle
-   `SteamInventoryResult_t`.
+2. **`GetItemDefinitionIDs(NULL)` doit renvoyer `true`** (même règle) : sinon
+   `Facepunch GetDefinitions()` (`0x180A5DC90`) prend le chemin d'échec
+   (`test al, al; je …`) et renvoie un tableau **vide** ⇒ aucune définition ⇒
+   `EntitlementCache` vide ⇒ boutique/collection muettes ;
+3. **émettre `SteamInventoryFullUpdate_t` (4701)** : cache des items possédés ;
+4. **émettre `SteamInventoryDefinitionUpdate_t` (4702)** :
+   `Facepunch InstallEvents` `b__3_1` (`0x180A5EFE0`) = `jmp LoadDefinitions`
+   (`0x180A5D370`) qui relit les définitions ; l'événement
+   `OnDefinitionsUpdated` déclenche
+   `Uncapped.SteamInventory.OnSteamDefinitionsUpdated` (`0x183E812B0`) qui
+   construit les `EntitlementConfig` (`EntitlementCache`, statique `+0x40`) et
+   publie `SteamDefinitionsUpdatedSignal`.
 
-**`k_iCallback` de `SteamInventoryFullUpdate_t` = `4701` (`0x125D`)** — prouvé
-par désassemblage des getters Facepunch (`get_CallbackType`) :
+**`k_iCallback` des callbacks** — prouvé par désassemblage des getters
+Facepunch (`get_CallbackType`) :
 
 | Type de callback | RVA | corps | valeur |
 |---|---|---|---|
@@ -231,18 +243,19 @@ par désassemblage des getters Facepunch (`get_CallbackType`) :
 | `SteamInventoryFullUpdate_t` | `0x180AC2F90` | `mov eax, 0x125d` | **`4701`** |
 | `SteamInventoryDefinitionUpdate_t` | `0x180AC3100` | `mov eax, 0x125e` | `4702` |
 
-Charge utile : `SteamInventoryResult_t` (int32, 4 octets).
+Charge utile : `SteamInventoryResult_t` (int32, 4 octets) pour 4701 ; **vide**
+(0 octet) pour 4702.
 `Facepunch SteamInventory.InventoryUpdated(SteamInventoryFullUpdate_t)`
 (`0x180A5CD20`) lit le handle puis appelle `GetItems(false)`.
 
-**Boucle de mise à jour** : `OnSteamInventoryUpdated` (`0x183E80F10`) →
-`UpdateInventoryFromSteamInternal` (`0x183E86190`) → `UpdateInventoryCache`
-remplit `SteamInventory.InventoryCache`
-(`Dictionary<IntKey<Entitlement>, List<EntitlementItem>>`, offset `0x30`) et
-`PendingInventoryCache` (`HashSet`, `0x38`). `SteamInventory.IsOwned`
-(`0x183E86920`) renvoie `true` ssi l'entitlement est dans l'un des deux caches
-(deux `FindEntry`/`Contains`, plus `SteamClient.IsValid` ; un entitlement
-**invalide** (`0`) renvoie `true`).
+**Deux caches distincts** (ne pas les confondre) :
+
+- `InventoryCache` (`Dictionary<IntKey<Entitlement>, List<EntitlementItem>>`,
+  `+0x30`) + `PendingInventoryCache` (`HashSet`, `+0x38`) : alimentés par
+  **4701**, lus par `IsOwned` (`0x183E86920`) ;
+- `EntitlementCache` (`Dictionary<IntKey<Entitlement>, EntitlementConfig>`,
+  `+0x40`) : alimenté par **4702**, lu par la boutique/collection
+  (`EntitlementVM`, `SteamInventory.TryGetEntitlementConfig`).
 
 ### 8.3 Correctif et recette (reproductible)
 
@@ -284,20 +297,24 @@ Copy-Item serveur\analysis\_steam_inventory.txt `
 ### 8.4 Vérification (2026-11-09)
 
 ```text
-[info] inventory loaded: 122 item(s), 122 itemdef(s) (...\steam_inventory.txt)
+[info] inventory loaded: 122 item(s), 126 itemdef(s) (...\steam_inventory.txt)
+[info] inventory GetItemDefinitionIDs count-query -> 126
 [info] inventory GetAllItems -> handle 2 (122 item(s)) ; full-update callback arme
 [info] inventory GetResultStatus(2) -> 1
 [info] inventory SteamInventoryFullUpdate_t callback (handle 2)
 [info] inventory GetResultItems(2) count-query -> 122
+[info] inventory SteamInventoryDefinitionUpdate_t callback
+[info] inventory GetItemDefinitionIDs count-query -> 126
 ```
 
 Côté client : `[Front] FinalizeLoginResponse Login successful!`.
-Mesure Frida (`serveur/analysis/ba_unlock.js`) : `firstUpdate` `0 → 1`,
-`OnSteamInventoryUpdated` déclenché, et **`GetUnitUnlockedFlags` : 90/90 appels
-avec le bit `Owned` (`0x4`)**, dont 22 pour des unités sans entitlement (clé
-`0`, « invalide » → possédée par conception). Clés unités observées et
-possédées : `120`, `100`, `92`, `79`, `110`, `104`, `217`, `96`... (toutes les
-clés de `steam_inventory.txt`).
+
+Mesures Frida :
+- `ba_unlock.js` : `firstUpdate` `0 → 1`, `OnSteamInventoryUpdated` déclenché,
+  **`GetUnitUnlockedFlags` : 90/90 appels avec le bit `Owned` (`0x4`)** ;
+- `ba_entcache.js` (dump de `SteamInventory.EntitlementCache`) : **126 clés**,
+  soit exactement les 126 itemdefs servis —
+  `2, 3, 12, 13, 14, 25, 32, 36, 39 … 217 … 256`.
 
 ### 8.5 Unités et monnaie (complément 2026-11-09)
 
@@ -370,3 +387,9 @@ liste `Featured = [14, 25]`, `DailyDeals = [39, 87, 12, 25, 13]`,
 
 ⇒ **Aucun bundle/generator retail n'existe à ajouter** ; en fabriquer
 n'exercerait aucun chemin réel et introduirait des entitlements fantômes.
+
+**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
+4 ids référencés mais absents (`12`, `13`, `14`, `25`) sont émis comme itemdefs
+génériques (`type=item`, `tags=mock_shop`, `name=MockShop_<id>`) **sans item**
+— donc résolvables (`EntitlementCache`) mais non possédés. `MockShopData` passe
+de **2/10 à 10/10** entrées résolvables (`_shop_entitlements_check.py`).

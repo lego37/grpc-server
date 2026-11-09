@@ -187,14 +187,18 @@ public static int GetTotalItemCount(IntKey<Entitlement> key)
 Pour qu'un émulateur suffise :
 
 1. fournir `ISteamInventory::GetAllItems` avec les items possédés ;
-2. `GetResultItems(NULL)` doit renvoyer **`true`** (requête de taille) ;
+2. `GetResultItems(NULL)` **et** `GetItemDefinitionIDs(NULL)` doivent renvoyer
+   **`true`** (requêtes de taille) : Facepunch traite `false` comme un échec
+   (`GetDefinitions()` renvoie alors un tableau vide) ;
 3. fournir les définitions (`GetItemDefinitionIDs` + `GetItemDefinitionProperty`)
    avec les propriétés (type `item`/`bundle`/`generator`, rareté) ;
-4. **émettre le callback `SteamInventoryFullUpdate_t`** (`k_iCallback = 4701`,
-   `0x125D`) sur `SteamAPI_ManualDispatch_GetNextCallback` — le client n'appelle
-   **jamais** `SteamAPI_RunCallbacks` ; sans ce callback,
-   `OnSteamInventoryUpdated` ne part pas et le login reste bloqué sur
-   `HasReceivedFirstInventoryUpdate` ;
+4. **émettre deux callbacks** sur `SteamAPI_ManualDispatch_GetNextCallback` — le
+   client n'appelle **jamais** `SteamAPI_RunCallbacks` :
+   - `SteamInventoryFullUpdate_t` (`k_iCallback = 4701`, `0x125D`, payload =
+     `SteamInventoryResult_t`) → `InventoryCache` (items possédés) ;
+   - `SteamInventoryDefinitionUpdate_t` (`k_iCallback = 4702`, `0x125E`,
+     payload vide) → `LoadDefinitions` → `EntitlementCache`
+     (boutique/collection). Sans 4702, `EntitlementCache` reste **vide** ;
 5. respecter le throttle : le client ne redemande pas avant `7.5 s`.
 
 ```python

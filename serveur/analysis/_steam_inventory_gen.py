@@ -56,6 +56,13 @@ TAG = {
 # Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
 CURRENCY = {2: 100000, 3: 100000}
 
+# Entitlements references par `MockShopData.asset` (boutique mock du build) mais
+# absents de tout asset (ni cosmetique ni unite). Sans def, `EntitlementVM` ne
+# peut pas resoudre l'entree de boutique. Reconstruction explicite : itemdefs
+# generiques (PAS des bundles ; voir steam/16 §8.7).
+MOCK_SHOP = {12: "MockShop_12", 13: "MockShop_13",
+             14: "MockShop_14", 25: "MockShop_25"}
+
 
 def rarity_of(dev_name):
     """Lit `ExplicitRarity` dans l'export 2026 (fallback 1)."""
@@ -136,10 +143,18 @@ def render():
                      "price_category=none name=Currency_%d" % (ent, ent))
         lines.append("item %d %d" % (ent, qty))
 
+    # ---- boutique mock (def seule : non possedee, donc achetable) ---------
+    for ent, name in sorted(MOCK_SHOP.items()):
+        if ent in seen:
+            continue
+        seen.add(ent)
+        lines.append("def %d type=item rarity=1 tags=mock_shop "
+                     "price_category=none name=%s" % (ent, name))
+
     out = ["# battle-aces-steam-inventory 1"]
     out.append("# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (%d) "
-               "+ monnaie (%d) -> %d itemdef(s)"
-               % (len(nz_units), len(CURRENCY), len(seen)))
+               "+ monnaie (%d) + boutique mock (%d) -> %d itemdef(s)"
+               % (len(nz_units), len(CURRENCY), len(MOCK_SHOP), len(seen)))
     out.extend(lines)
     out.append("# %d itemdef(s)" % len(seen))
     return "\n".join(out) + "\n"

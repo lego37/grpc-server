@@ -1,5 +1,5 @@
 # battle-aces-steam-inventory 1
-# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (46) + monnaie (2) -> 122 itemdef(s)
+# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (46) + monnaie (2) + boutique mock (4) -> 126 itemdef(s)
 def 47 type=item rarity=1 tags=army_color price_category=none name=ArmyColor_016
 item 47 1
 def 48 type=item rarity=1 tags=army_color price_category=none name=ArmyColor_017
@@ -244,4 +244,8 @@ def 2 type=item rarity=1 tags=currency price_category=none name=Currency_2
 item 2 100000
 def 3 type=item rarity=1 tags=currency price_category=none name=Currency_3
 item 3 100000
-# 122 itemdef(s)
+def 12 type=item rarity=1 tags=mock_shop price_category=none name=MockShop_12
+def 13 type=item rarity=1 tags=mock_shop price_category=none name=MockShop_13
+def 14 type=item rarity=1 tags=mock_shop price_category=none name=MockShop_14
+def 25 type=item rarity=1 tags=mock_shop price_category=none name=MockShop_25
+# 126 itemdef(s)

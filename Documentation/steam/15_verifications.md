@@ -187,24 +187,29 @@ Attendu : aucun lien cassé.
 # 1) generer l'inventaire (UTF-8 sans BOM) et verifier
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u _steam_inventory_gen.py --out _steam_inventory.txt
-(Select-String -Path _steam_inventory.txt -Pattern '^def ').Count   # 122
+(Select-String -Path _steam_inventory.txt -Pattern '^def ').Count   # 126
+python -u _shop_entitlements_check.py                               # 10/10
 
-# 2) prouver le k_iCallback du callback
-python -u il2cpp_disasm.py 0x180AC2F90
-# SteamInventoryFullUpdate_t.get_CallbackType -> mov eax, 0x125d  (4701)
+# 2) prouver les k_iCallback des callbacks
+python -u il2cpp_disasm.py 0x180AC2F90   # FullUpdate -> 0x125d (4701)
+python -u il2cpp_disasm.py 0x180AC3100   # DefinitionUpdate -> 0x125e (4702)
 
 # 3) mesurer le deblocage en jeu (Frida)
 cd 'E:\Battle Aces (Beta)\work'
 node serveur\analysis\frida_run.mjs serveur\analysis\ba_unlock.js frontemu\frida_unlock.log
 # attendu : SUM unitOwned == unitCalls, firstUpdate=1
+node serveur\analysis\frida_run.mjs serveur\analysis\ba_entcache.js frontemu\frida_entcache.log
+# attendu : SUM count=126, ids=[2,3,12,13,14,25,...,256]
 ```
 
 Attendu (journal du proxy, `%LOCALAPPDATA%\BattleAcesRelay\steam_api64_relay.log`) :
 
 ```text
-inventory loaded: 122 item(s), 122 itemdef(s)
+inventory loaded: 122 item(s), 126 itemdef(s)
+inventory GetItemDefinitionIDs count-query -> 126
 inventory SteamInventoryFullUpdate_t callback (handle 2)
 inventory GetResultItems(2) count-query -> 122
+inventory SteamInventoryDefinitionUpdate_t callback
 ```
 
 Côté client : `[Front] FinalizeLoginResponse Login successful!`.

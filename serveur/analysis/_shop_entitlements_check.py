@@ -54,6 +54,7 @@ def main():
     print("# MockShopData.asset -> %d defs servis" % len(defs))
     total = 0
     missing = 0
+    owned_count = 0
     for group, ids in mock.items():
         print("\n## %s (%d)" % (group, len(ids)))
         for ent in ids:
@@ -63,14 +64,16 @@ def main():
             kind = (d or {}).get("type", "-")
             tags = (d or {}).get("tags", "-")
             name = (d or {}).get("name", "-")
-            ok = d is not None and owned
-            if not ok:
+            ok = d is not None
+            if ok:
+                owned_count += 1 if owned else 0
+            else:
                 missing += 1
             print("  %-4d %-6s %-10s %-32s %s"
                   % (ent, "DEF" if d else "ABSENT", tags, name,
-                     "possedee" if owned else "NON POSSEDEE"))
-    print("\n# %d/%d entrees couvertes (%d manquante(s))"
-          % (total - missing, total, missing))
+                     "possedee" if owned else "non possedee"))
+    print("\n# %d/%d entrees resolvables (%d manquante(s)) ; %d possedee(s)"
+          % (total - missing, total, missing, owned_count))
     # Un bundle retail serait `type=bundle` : il n'y en a aucun.
     bundles = [k for k, v in defs.items() if v.get("type") == "bundle"]
     generators = [k for k, v in defs.items() if v.get("type") == "generator"]

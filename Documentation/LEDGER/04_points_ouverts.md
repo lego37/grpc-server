@@ -210,6 +210,7 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | DLL `steam_api64.dll` maison | **hors périmètre** | l'ABI Valve (vtables) n'est pas reproduite ; le transport est documenté dans `serveur/steam_emu/native/README_FR.md` |
 | ticket Valve réel | **RÉSOLU (chemin Steam réel)** | vérifié le 2026-11-08 : `bypass_steam_auth = false` + Steam réel (AppID 480 forcé par le proxy) → `login STEAM ... ticket=234 octets` (`front_emu.log`) ; l'émulateur `steam_emu` émet toujours un ticket factice (limite de l'émulateur, pas du chemin réel) |
 | **pont d'inventaire Steam natif** (`ISteamInventory`) | **RÉSOLU (2026-11-09)** | 17 exports plats + 2 overrides `SteamAPI_ManualDispatch_*` + `GetResultItems(NULL) -> true` ; le client charge **122 items** (74 cosmétiques + **46 unités** + 2 monnaies), `GetUnitUnlockedFlags` renvoie `Owned` **90/90** (mesure Frida) et le login aboutit. `k_iCallback` de `SteamInventoryFullUpdate_t` **prouvé = 4701**. Recette : [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3. Limites : valeurs `type`/`tags` approximatives ; **aucun bundle/generator retail n'existe dans ce build** (prouvé, `steam/16` §8.7 : export, Addressables et runtime sans `EntitlementTable` ; boutique mock) |
+| **catalogue de définitions** (`EntitlementCache`) | **RÉSOLU (2026-11-09)** | `GetItemDefinitionIDs(NULL) -> true` + callback `SteamInventoryDefinitionUpdate_t` (4702) ; **126 clés** (`ba_entcache.js`), dont les 4 ids de `MockShopData` (10/10 résolvables) |
 
 ---
 

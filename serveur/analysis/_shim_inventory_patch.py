@@ -68,6 +68,7 @@ static int g_inventory_status_logs;
 static int g_inventory_prop_logs;
 static LONG g_pending_full_update;   /* handle a annoncer par callback */
 static int g_full_update_last;       /* notre callback est le dernier servi */
+static int g_synth_stage;            /* 0 rien, 1 full update, 2 def update */
 static int32_t g_full_update_payload[2];
 
 static int inv_parse_i32(const char** cursor, int32_t* out)
@@ -539,7 +540,16 @@ bool SteamAPI_ISteamInventory_GetItemDefinitionIDs(void* self,
 
     AcquireSRWLockShared(&g_inventory_lock);
     required = (uint32_t)g_inventory_def_count;
-    if (definitions == NULL || *count < required) {
+    if (definitions == NULL) {
+        /* Requete de taille : Facepunch exige `true` (meme regle que
+         * GetResultItems(NULL) ; sinon GetDefinitions() renvoie vide). */
+        *count = required;
+        ReleaseSRWLockShared(&g_inventory_lock);
+        log_message(LOG_INFO, "inventory GetItemDefinitionIDs count-query -> %u",
+                    required);
+        return true;
+    }
+    if (*count < required) {
         *count = required;
         ReleaseSRWLockShared(&g_inventory_lock);
         return false;
@@ -638,18 +648,19 @@ bool SteamAPI_ISteamInventory_TriggerItemDrop(void* self, int32_t* handle,
 
 CALLBACK_IMPL = """
 /*
- * Callbacks : le client utilise le dispatch MANUEL
- * (SteamAPI_ManualDispatch_* ; aucun SteamAPI_RunCallbacks importe). Sans
- * callback SteamInventoryFullUpdate_t, l'evenement Facepunch
- * SteamInventory.OnInventoryUpdated ne part jamais et
- * Uncapped.SteamInventory.OnSteamInventoryUpdated n'est pas appele : le login
- * reste bloque sur HasReceivedFirstInventoryUpdate.
+ * Callbacks : le client utilise le dispatch MANUEL (SteamAPI_ManualDispatch_* ;
+ * aucun SteamAPI_RunCallbacks importe). Deux callbacks sont necessaires :
  *
- * k_iCallback de SteamInventoryFullUpdate_t = 4701 (0x125D), prouve par
- * desassemblage de `SteamInventoryFullUpdate_t.get_CallbackType`
- * (0x180AC2F90 : `mov eax, 0x125d`). Charge utile = `SteamInventoryResult_t`
- * (int32, 4 octets) ; Facepunch y lit le handle puis appelle `GetItems`.
- * (4700 = ResultReady, 4702 = DefinitionUpdate, 4703 = hors plage.)
+ *   4701 SteamInventoryFullUpdate_t       -> Facepunch InventoryUpdated ->
+ *        GetItems (cache des items possedes)
+ *        (prouve : get_CallbackType 0x180AC2F90, `mov eax,0x125d`)
+ *   4702 SteamInventoryDefinitionUpdate_t -> LoadDefinitions, puis
+ *        OnDefinitionsUpdated -> Uncapped.OnSteamDefinitionsUpdated qui
+ *        construit les EntitlementConfig (boutique, collection, craft)
+ *        (prouve : get_CallbackType 0x180AC3100, `mov eax,0x125e` ;
+ *         InstallEvents b__3_1 = jmp LoadDefinitions 0x180A5D370)
+ *
+ * 4700 (ResultReady) n'est pas necessaire ; 4703 n'existe pas.
  */
 
 typedef bool (*fn_manual_next_t)(int32_t pipe, void* msg);
@@ -657,24 +668,37 @@ typedef void (*fn_manual_free_t)(int32_t pipe);
 
 bool SteamAPI_ManualDispatch_GetNextCallback(int32_t pipe, void* message)
 {
-    LONG pending;
-
     if (message == NULL)
         return false;
-    pending = InterlockedExchange(&g_pending_full_update, 0);
-    if (pending != 0) {
+
+    if (g_synth_stage == 0) {
+        LONG pending = InterlockedExchange(&g_pending_full_update, 0);
+        if (pending != 0) {
+            g_full_update_payload[0] = (int32_t)pending;
+            g_full_update_payload[1] = 0;
+            g_synth_stage = 1;
+        }
+    }
+
+    if (g_synth_stage == 1 || g_synth_stage == 2) {
         unsigned char* bytes = (unsigned char*)message;
-        g_full_update_payload[0] = (int32_t)pending;
-        g_full_update_payload[1] = 0;
+        int32_t id = (g_synth_stage == 1) ? 4701 : 4702;
+        int32_t size = (g_synth_stage == 1) ? 4 : 0;
+
         memset(bytes, 0, 24);
-        *(int32_t*)(bytes + 0) = pipe;              /* m_hSteamUser */
-        *(int32_t*)(bytes + 4) = 4701;              /* m_iCallback   */
+        *(int32_t*)(bytes + 0) = pipe;              /* m_hSteamUser   */
+        *(int32_t*)(bytes + 4) = id;                /* m_iCallback    */
         *(void**)(bytes + 8) = g_full_update_payload;
-        *(int32_t*)(bytes + 16) = 4;                /* m_cubCallback */
+        *(int32_t*)(bytes + 16) = size;             /* m_cubCallback  */
         g_full_update_last = 1;
-        log_message(LOG_INFO,
-                    "inventory SteamInventoryFullUpdate_t callback (handle %d)",
-                    (int)pending);
+        if (id == 4701)
+            log_message(LOG_INFO,
+                        "inventory SteamInventoryFullUpdate_t callback "
+                        "(handle %d)", (int)g_full_update_payload[0]);
+        else
+            log_message(LOG_INFO,
+                        "inventory SteamInventoryDefinitionUpdate_t callback");
+        g_synth_stage = (g_synth_stage == 1) ? 2 : 0;
         return true;
     }
     {
