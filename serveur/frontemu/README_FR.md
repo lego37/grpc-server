@@ -2209,4 +2209,53 @@ dépendances ont été installé "D:\Program Files\Unity\Hub\Editor"
 ### Les replay, une autre source d’analyse ###
 Il a été noté que l’utilisation de replay archivé pour comparer une situation c’est avéré fructueux à chaque reprise maintenant que le jeu peu jouer les replay
 Les replay archivé ne doivent pas être déplacé ou modifier, il sera préférable d’en faire une copie dans l’espace de travail
-Les replay archivé du build 37822 sont stocké 
+Les replay archivé du build 37822 sont stocké
+
+## Interception des messages (mode « Burp ») et trace ASM
+
+### 1. Tap applicatif (`tap.py`)
+
+Tout message entrant/sortant passe par `tap.py` (active avec `BA_TAP=1`) :
+
+- journal **JSONL** `tap_messages.jsonl` : horodatage, sens (`in`/`out`),
+  pair, type protobuf complet, texte ;
+- **regles de reecriture a chaud** (`tap_rules.json`, recharge si mtime change) :
+
+```json
+[
+  {"dir": "out", "type": "front_pb.FrontClientConsumer",
+   "match": "connected_client_count: 1",
+   "merge": "debug_info_update { connected_client_count: 42 }"},
+  {"dir": "in", "type": "front_pb.FrontServerConsumer",
+   "match": "get_game_versions { }", "action": "drop"}
+]
+```
+
+`merge` fusionne un texte protobuf dans le message (reecriture), `drop`
+supprime le message (`apply` renvoie `None`). Test hors-ligne :
+`python tap_selftest.py` -> `merge -> 42`, `drop -> None`,
+`passthrough -> True`.
+
+Activation :
+
+```powershell
+$env:BA_TAP="1"
+python front_emu.py --port 10148 --bind 0.0.0.0 --game-address 127.0.0.1 --game-port 10148
+Get-Content tap_messages.jsonl -Tail 5
+```
+
+### 2. Trace ASM (Frida/Stalker) — `analysis/ba_asm_trace.js`
+
+Trace **les appels executes** dans une fonction et ses callees :
+
+```powershell
+$env:BA_ASM_RVA="3e86920"      # RVA (IsOwned)
+node analysis/frida_run.mjs analysis/ba_asm_trace.js frontemu/frida_asm.log
+python analysis/_asm_summary.py frontemu/frida_asm.log
+```
+
+`_asm_summary.py` convertit chaque cible en nom via `names_index.tsv`.
+Application a `SteamInventory.IsOwned` : appels a `Dictionary.FindEntry` (les
+deux caches) et `IsValid` -> confirme le corps documente. Les appels ont lieu
+**au demarrage** (login, ~91 appels) et pas seulement a l'ouverture du menu
+cosmetiques.

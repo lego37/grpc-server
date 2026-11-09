@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "gen"))
 
 import grpc
+import tap as tap_mod
 from google.protobuf import descriptor_pool, json_format, message_factory, text_format
 
 import common_pb_pb2          # noqa: F401  (enregistre les descripteurs)
@@ -3125,6 +3126,11 @@ class FrontServicer(front_grpc.FrontServiceServicer):
         def reader():
             try:
                 for msg in request_iterator:
+                    msg = tap_mod.apply("in", msg, peer)
+                    if msg is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("in", msg, peer)
                     log("<<<", desc(msg))
                     try:
                         for r in process_front(msg, CFG, peer):
@@ -3153,6 +3159,11 @@ class FrontServicer(front_grpc.FrontServiceServicer):
                 r = sess.out.get()
                 if r is None:
                     break
+                r = tap_mod.apply("out", r, peer)
+                if r is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("out", r, peer)
                 log(">>>", desc(r))
                 yield r
         finally:
@@ -3165,6 +3176,11 @@ class DiscoveryServicer(disc_grpc.DiscoveryServiceServicer):
         log("=== DiscoveryConnection ouverte  (peer=%s)" % context.peer())
         try:
             for msg in request_iterator:
+                msg = tap_mod.apply("in", msg, context.peer())
+                if msg is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("in", msg, context.peer())
                 log("<<<", desc(msg))
                 if msg.HasField("get_environments_request"):
                     e = mk("common_pb.EnvironmentConfig")
@@ -3175,6 +3191,11 @@ class DiscoveryServicer(disc_grpc.DiscoveryServiceServicer):
                     r = mk("discovery_pb.DiscoveryClientConsumer")
                     r.message_context.CopyFrom(context_of(msg))
                     r.get_environments_response.environments.append(e)
+                    r = tap_mod.apply("out", r, context.peer())
+                    if r is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("out", r, context.peer())
                     log(">>>", desc(r))
                     yield r
         except grpc.RpcError as e:
@@ -3948,6 +3969,11 @@ class GameServicer(game_grpc.GameServiceServicer):
         def reader():
             try:
                 for m in request_iterator:
+                    m = tap_mod.apply("in", m, s.peer)
+                    if m is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("in", m, s.peer, {"service": "game"})
                     log("<<<GAME", desc_cut(m))
                     try:
                         process_game(m, s)
@@ -3974,6 +4000,11 @@ class GameServicer(game_grpc.GameServiceServicer):
                 m = s.out.get()
                 if m is None:
                     break
+                m = tap_mod.apply("out", m, s.peer)
+                if m is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("out", m, s.peer, {"service": "game"})
                 log_game_out(s, m)
                 yield m
         finally:
@@ -4019,6 +4050,7 @@ def build_server(bind, port, workers=8, cert=None, key=None):
 
 
 def main():
+    tap_mod.init(desc)
     global CFG, GAME
     ap = argparse.ArgumentParser(description="FrontEmu Battle Aces")
     ap.add_argument("--port", type=int, default=10148, help="port d'ecoute du front")
