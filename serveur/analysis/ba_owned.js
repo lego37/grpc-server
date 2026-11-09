@@ -20,7 +20,7 @@ setTimeout(() => {
   try {
     Interceptor.attach(BASE.add(RVAS.IsOwned), {
       onEnter(args) {
-        this.key = args[1].toInt32();
+        this.key = args[0].toInt32();   /* IntKey<Entitlement> passe dans ecx */
       },
       onLeave(ret) {
         const owned = ret.toInt32() & 0xff;

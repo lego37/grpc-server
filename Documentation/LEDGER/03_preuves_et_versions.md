@@ -143,6 +143,9 @@ deux copies.
 | `_entitlements_cosmetics.py` | extrait `CosmeticDefinition.EntitlementKey` (export 2026) | `serveur/analysis/` (LOT-22/steam) |
 | `_retail_cosmetic_ent.py` | revérifie une valeur dans les bundles retail | `serveur/analysis/` |
 | `_il2cpp_keys.py` | schéma de clés d'`il2cpp.json` | `serveur/analysis/` (LOT-22) |
+| `_entitlements_units.py` | extrait `UnitDefinition.EntitlementKey` (offset `0x140`, export 2026) | `serveur/analysis/` |
+| `_steam_inventory_gen.py` | génère `steam_inventory.txt` (cosmétiques + unités + monnaie), `--out` UTF-8 | `serveur/analysis/` |
+| `ba_unlock.js` | mesure Frida `GetUnitUnlockedFlags` + `SteamInventory.IsOwned` | `serveur/analysis/` |
 
 
 

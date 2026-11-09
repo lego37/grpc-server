@@ -133,18 +133,25 @@ Appelé à la (re)connexion Steam (`OnSteamServersConnected`).
 ### 5.1 `IsOwned` — VA `0x183E86920`
 
 ```text
-si PendingInventoryCache contient l'entitlement : vrai   // achat en cours
-si InventoryCache contient l'entitlement et sa liste non vide : vrai
-sinon : faux
+si cle invalide (0) : vrai                  // garde, PAS une possession
+si !SteamClient.IsValid : vrai
+si InventoryCache contient la cle : vrai    // Dictionary.FindEntry (+0x30)
+sinon PendingInventoryCache.Contains(cle)   // HashSet (+0x38)
 ```
 
 ```csharp
 public static bool IsOwned(IntKey<Entitlement> key)
 {
-    if (PendingInventoryCache.Contains(key)) return true;
-    return InventoryCache.TryGetValue(key, out var items) && items.Count > 0;
+    if (!key.IsValid) return true;            // 0x1818FD140 (IntKey.IsValid)
+    if (!SteamClient.IsValid) return true;    // 0x180A7A870
+    if (InventoryCache.ContainsKey(key)) return true;
+    return PendingInventoryCache.Contains(key);
 }
 ```
+
+> Conséquence mesurée : un entitlement `0` est « possédé ». Dans
+> `GetUnitUnlockedFlags`, cela donne les bits `invalid` (`0x2`) **et**
+> `Owned` (`0x4`) simultanément pour les unités sans `EntitlementKey`.
 
 ### 5.2 `TryGetEntitlementConfig` — VA `0x183E865C0`
 
@@ -180,15 +187,23 @@ public static int GetTotalItemCount(IntKey<Entitlement> key)
 Pour qu'un émulateur suffise :
 
 1. fournir `ISteamInventory::GetAllItems` avec les items possédés ;
-2. fournir les définitions (`GetItemDefinition`) avec les propriétés
-   (type `item`/`bundle`/`generator`, `entitlement_id`, rareté) ;
-3. émettre un `InventoryResult` après chaque achat/génération ;
-4. respecter le throttle : le client ne redemande pas avant `7.5 s`.
+2. `GetResultItems(NULL)` doit renvoyer **`true`** (requête de taille) ;
+3. fournir les définitions (`GetItemDefinitionIDs` + `GetItemDefinitionProperty`)
+   avec les propriétés (type `item`/`bundle`/`generator`, rareté) ;
+4. **émettre le callback `SteamInventoryFullUpdate_t`** (`k_iCallback = 4701`,
+   `0x125D`) sur `SteamAPI_ManualDispatch_GetNextCallback` — le client n'appelle
+   **jamais** `SteamAPI_RunCallbacks` ; sans ce callback,
+   `OnSteamInventoryUpdated` ne part pas et le login reste bloqué sur
+   `HasReceivedFirstInventoryUpdate` ;
+5. respecter le throttle : le client ne redemande pas avant `7.5 s`.
 
 ```python
 def get_all_items(steam_id):
     return [inventory_item(def_id, qty) for def_id, qty in owned_items(steam_id)]
 ```
+
+Détail et recette complète : [16_pont_inventaire_steam.md](16_pont_inventaire_steam.md)
+§8.
 
 ---
 

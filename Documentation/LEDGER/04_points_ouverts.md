@@ -175,7 +175,7 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | pas de scène cosmétique dédiée | **limite de conception** | l'aperçu 3D réutilise le Hangar |
 | slots 13–17 hors loadout | **limite de conception** | 12 champs proto fixes |
 | `CosmeticPreviewRenderTexture` absente de l'export | **BLOCKER asset** | présente dans le bundle `2fa2…` |
-| propriété Steam | **BLOCKER externe** | `SteamInventory.IsOwned` |
+| propriété Steam | **RÉSOLU (2026-11-09)** | pont d'inventaire natif : 122 itemdefs (74 cosmétiques + 46 unités + 2 monnaies) ; `steam/16` §8 |
 
 ---
 
@@ -209,7 +209,7 @@ Aucun `BLOCKER`, aucun `PARTIAL`. Le domaine est entièrement documenté
 | `UpgradeBattlePassLevel` | **résolu (négatif)** | IL + natif : validation d'index seulement, aucune transaction ; fonctionnalité inachevée du build 37822 |
 | DLL `steam_api64.dll` maison | **hors périmètre** | l'ABI Valve (vtables) n'est pas reproduite ; le transport est documenté dans `serveur/steam_emu/native/README_FR.md` |
 | ticket Valve réel | **RÉSOLU (chemin Steam réel)** | vérifié le 2026-11-08 : `bypass_steam_auth = false` + Steam réel (AppID 480 forcé par le proxy) → `login STEAM ... ticket=234 octets` (`front_emu.log`) ; l'émulateur `steam_emu` émet toujours un ticket factice (limite de l'émulateur, pas du chemin réel) |
-| **pont d'inventaire Steam natif** (`ISteamInventory`) | **RÉSOLU (2026-11-09)** | 17 exports plats + 2 overrides `SteamAPI_ManualDispatch_*` + `GetResultItems(NULL) -> true` ; le client charge **74 items**, `IsOwned` répond vrai (22/91) et le login aboutit. Recette : [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3. Limites : unités/monnaies non extraites ; valeurs `type`/`tags` approximatives |
+| **pont d'inventaire Steam natif** (`ISteamInventory`) | **RÉSOLU (2026-11-09)** | 17 exports plats + 2 overrides `SteamAPI_ManualDispatch_*` + `GetResultItems(NULL) -> true` ; le client charge **122 items** (74 cosmétiques + **46 unités** + 2 monnaies), `GetUnitUnlockedFlags` renvoie `Owned` **90/90** (mesure Frida) et le login aboutit. `k_iCallback` de `SteamInventoryFullUpdate_t` **prouvé = 4701**. Recette : [`../steam/16_pont_inventaire_steam.md`](../steam/16_pont_inventaire_steam.md) §8.3. Limites : valeurs `type`/`tags` approximatives ; bundles/generators retail non fournis |
 
 ---
 

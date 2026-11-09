@@ -68,7 +68,7 @@ static int g_inventory_status_logs;
 static int g_inventory_prop_logs;
 static LONG g_pending_full_update;   /* handle a annoncer par callback */
 static int g_full_update_last;       /* notre callback est le dernier servi */
-static int32_t g_full_update_payload;
+static int32_t g_full_update_payload[2];
 
 static int inv_parse_i32(const char** cursor, int32_t* out)
 {
@@ -645,8 +645,11 @@ CALLBACK_IMPL = """
  * Uncapped.SteamInventory.OnSteamInventoryUpdated n'est pas appele : le login
  * reste bloque sur HasReceivedFirstInventoryUpdate.
  *
- * k_iCallback de SteamInventoryFullUpdate_t = 4702 ; charge utile =
- * SteamInventoryResult_t (int32).
+ * k_iCallback de SteamInventoryFullUpdate_t = 4701 (0x125D), prouve par
+ * desassemblage de `SteamInventoryFullUpdate_t.get_CallbackType`
+ * (0x180AC2F90 : `mov eax, 0x125d`). Charge utile = `SteamInventoryResult_t`
+ * (int32, 4 octets) ; Facepunch y lit le handle puis appelle `GetItems`.
+ * (4700 = ResultReady, 4702 = DefinitionUpdate, 4703 = hors plage.)
  */
 
 typedef bool (*fn_manual_next_t)(int32_t pipe, void* msg);
@@ -661,11 +664,12 @@ bool SteamAPI_ManualDispatch_GetNextCallback(int32_t pipe, void* message)
     pending = InterlockedExchange(&g_pending_full_update, 0);
     if (pending != 0) {
         unsigned char* bytes = (unsigned char*)message;
+        g_full_update_payload[0] = (int32_t)pending;
+        g_full_update_payload[1] = 0;
         memset(bytes, 0, 24);
         *(int32_t*)(bytes + 0) = pipe;              /* m_hSteamUser */
-        *(int32_t*)(bytes + 4) = 4702;              /* m_iCallback   */
-        g_full_update_payload = (int32_t)pending;
-        *(void**)(bytes + 8) = &g_full_update_payload;
+        *(int32_t*)(bytes + 4) = 4701;              /* m_iCallback   */
+        *(void**)(bytes + 8) = g_full_update_payload;
         *(int32_t*)(bytes + 16) = 4;                /* m_cubCallback */
         g_full_update_last = 1;
         log_message(LOG_INFO,

@@ -1,8 +1,15 @@
 """Genere `steam_inventory.txt` pour le proxy Steam (LOT-22/steam).
 
-Source : `_ent_cosmetics.tsv` (CosmeticDefinition -> EntitlementKey, export
-2026, valeurs revérifiées dans les bundles retail) + un jeu d'entitlements de
-monnaie.
+Sources :
+  - cosmetiques : `_ent_cosmetics.tsv` (`CosmeticDefinition.EntitlementKey`,
+    export 2026, valeurs revérifiées dans les bundles retail) ;
+  - unites : `UnitDefinition.EntitlementKey` (offset 0x140), lu dans l'export
+    2026. Prouve par desassemblage de
+    `UnitType.Uncapped.IEntitlementEnforced.GetEntitlement` (`0x183E93ED0` :
+    `mov eax, [rax + 0x140]`) et de `AccountService.GetUnitUnlockedFlags`
+    (`0x183E2E320` : `SteamInventory.IsOwned([UnitDefinition + 0x140])`).
+  - monnaie : `SteamDigitalCurrencyTypeExtensions.ToEntitlement`
+    (`0x183E7AC60`, identite) -> `HardCurrency = 2`, `SoftCurrency = 3`.
 
 Format (lu par `relay/shim/src/proxy.c`) :
 
@@ -10,14 +17,24 @@ Format (lu par `relay/shim/src/proxy.c`) :
     def <itemdefid> type=item rarity=<0..3> tags=<liste> price_category=none
     item <itemdefid> <quantite>
 
-Usage : python -u _steam_inventory_gen.py > steam_inventory.txt
+Usage :
+    python -u _steam_inventory_gen.py                 # sur stdout
+    python -u _steam_inventory_gen.py --out FILE      # ecrit le fichier
+        (UTF-8 sans BOM, fins de ligne LF : le proxy lit des octets ASCII ;
+         une redirection PowerShell `>` produirait de l'UTF-16 et le proxy
+         chargerait 0 item.)
 """
+import glob
 import os
 import re
 import sys
 
 A = os.path.dirname(os.path.abspath(__file__))
 TSV = os.path.join(A, "_ent_cosmetics.tsv")
+UNITS_TSV = os.path.join(A, "_ent_units.tsv")
+UNIT_ROOT = (
+    r"E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject"
+    r"\Assets\RGame\ScriptableObject\UnitDefinitions")
 YAML_ROOT = (r"E:\Battle Aces (Beta)\unity\ripped_2026_2_0_0\ExportedProject"
              r"\Assets\RGame\ScriptableObject\CosmeticDefinitions")
 
@@ -36,6 +53,9 @@ TAG = {
     42: "army_color",
 }
 
+# Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
+CURRENCY = {2: 100000, 3: 100000}
+
 
 def rarity_of(dev_name):
     """Lit `ExplicitRarity` dans l'export 2026 (fallback 1)."""
@@ -52,8 +72,27 @@ def rarity_of(dev_name):
     return 1
 
 
-def main():
+def unit_rows(root=UNIT_ROOT):
+    """(nom, entitlement, unitType) des `UnitDefinition`."""
     rows = []
+    for p in sorted(glob.glob(os.path.join(root, "**", "*.asset"),
+                              recursive=True)):
+        t = open(p, encoding="utf-8", errors="replace").read()
+        ent = re.search(r"EntitlementKey:\s*\n\s*_id:\s*(-?\d+)", t)
+        ut = re.search(r"UnitType:\s*\n\s*_id:\s*(-?\d+)", t)
+        name = re.search(r"m_Name:\s*(.*)", t)
+        rows.append((name.group(1).strip() if name else os.path.basename(p),
+                     int(ent.group(1)) if ent else 0,
+                     int(ut.group(1)) if ut else 0))
+    return rows
+
+
+def render():
+    """Retourne le contenu complet du fichier d'inventaire."""
+    lines = []
+    seen = set()
+
+    # ---- cosmetiques ------------------------------------------------------
     for l in open(TSV, encoding="utf-8"):
         if l.startswith("#"):
             continue
@@ -61,25 +100,62 @@ def main():
         if len(p) != 4:
             continue
         path, dev, label, ent = p
-        if ent in ("None", "0"):
+        if ent in ("None", "0") or int(ent) in seen:
             continue
-        rows.append((int(ent), dev or os.path.basename(path), int(label), path))
-
-    print("# battle-aces-steam-inventory 1")
-    print("# CosmeticDefinition.EntitlementKey (74) -> itemdefs + items")
-    seen = set()
-    for ent, dev, label, path in sorted(rows):
-        if ent in seen:
-            continue
+        ent = int(ent)
         seen.add(ent)
-        tag = TAG.get(label, "cosmetic")
+        tag = TAG.get(int(label), "cosmetic")
         rar = rarity_of(dev) if dev else 1
         if rar < 0 or rar > 3:
             rar = 1
-        print("def %d type=item rarity=%d tags=%s price_category=none name=%s"
-              % (ent, rar, tag, dev))
-        print("item %d 1" % ent)
-    print("# %d itemdef(s)" % len(seen))
+        lines.append("def %d type=item rarity=%d tags=%s price_category=none "
+                     "name=%s" % (ent, rar, tag, dev))
+        lines.append("item %d 1" % ent)
+
+    # ---- unites ----------------------------------------------------------
+    units = unit_rows()
+    nz_units = [(n, e, u) for (n, e, u) in units if e != 0]
+    with open(UNITS_TSV, "w", encoding="utf-8", newline="\n") as f:
+        f.write("# UnitDefinition\tUnitType\tEntitlementKey\n")
+        for n, e, u in units:
+            f.write("%s\t%d\t%d\n" % (n, u, e))
+    for name, ent, _ut in nz_units:
+        if ent in seen:
+            continue
+        seen.add(ent)
+        lines.append("def %d type=item rarity=1 tags=unit "
+                     "price_category=none name=%s" % (ent, name))
+        lines.append("item %d 1" % ent)
+
+    # ---- monnaie ---------------------------------------------------------
+    for ent, qty in sorted(CURRENCY.items()):
+        if ent in seen:
+            continue
+        seen.add(ent)
+        lines.append("def %d type=item rarity=1 tags=currency "
+                     "price_category=none name=Currency_%d" % (ent, ent))
+        lines.append("item %d %d" % (ent, qty))
+
+    out = ["# battle-aces-steam-inventory 1"]
+    out.append("# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (%d) "
+               "+ monnaie (%d) -> %d itemdef(s)"
+               % (len(nz_units), len(CURRENCY), len(seen)))
+    out.extend(lines)
+    out.append("# %d itemdef(s)" % len(seen))
+    return "\n".join(out) + "\n"
+
+
+def main():
+    out_path = None
+    if "--out" in sys.argv:
+        out_path = sys.argv[sys.argv.index("--out") + 1]
+    text = render()
+    if out_path:
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        sys.stderr.write("wrote %s (%d octets)\n" % (out_path, len(text)))
+    else:
+        sys.stdout.write(text)
 
 
 if __name__ == "__main__":

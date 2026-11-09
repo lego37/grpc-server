@@ -86,6 +86,12 @@ domaine ; ici on garde ce qui coûte cher.
 | Attente infinie de l'hôte IA | l'hôte doit être fourni | `ai_assignment_notification` |
 | TLS direct | pas de TLS sur ce transport | HTTP/2 clair |
 | Émulateur Steam comme source | ce n'est pas le retail | ticket Steam réel |
+| Pont d'inventaire : login bloqué (`FinalizeLoginResponse delayed`) | aucun callback `SteamInventoryFullUpdate_t` émis sur le dispatch **manuel** du client | émettre `k_iCallback = 4701` (`0x125D`) avec le handle ; **pas** `4702` (= `DefinitionUpdate`) |
+| Pont d'inventaire : `ItemCount = 0` | `GetResultItems(NULL)` (requête de taille) renvoie `false` | renvoyer `true` avec `*count = n` |
+| Pont d'inventaire : **0 item** chargé côté proxy | fichier généré par redirection PowerShell `>` = **UTF-16** | écrire en **UTF-8 sans BOM** (`_steam_inventory_gen.py --out`) |
+| Frida : clé lue fausse (`0`) | `SteamInventory.IsOwned` est **statique** → `args[0]` | ne pas utiliser `args[1]` (honteux à l'instance) |
+| Unités verrouillées | itemdef d'unité absent de `steam_inventory.txt` | fournir `UnitDefinition.EntitlementKey` (offsets `0x140`) comme def+item |
+| Entitlement 0 « possédé » | `IsOwned(0)` renvoie `true` par conception | ne pas confondre avec une vraie possession (bit `invalid`) |
 
 ## F. RGame / Unity 6
 

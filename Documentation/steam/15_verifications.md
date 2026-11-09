@@ -178,3 +178,33 @@ Attendu : aucun lien cassé.
 - [00_sources_et_preuves.md](00_sources_et_preuves.md)
 - [14_pieges_et_limites.md](14_pieges_et_limites.md)
 - [`../warpath/11_verifications.md`](../warpath/11_verifications.md)
+
+---
+
+## 13. Pont d'inventaire natif (2026-11-09)
+
+```powershell
+# 1) generer l'inventaire (UTF-8 sans BOM) et verifier
+cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
+python -u _steam_inventory_gen.py --out _steam_inventory.txt
+(Select-String -Path _steam_inventory.txt -Pattern '^def ').Count   # 122
+
+# 2) prouver le k_iCallback du callback
+python -u il2cpp_disasm.py 0x180AC2F90
+# SteamInventoryFullUpdate_t.get_CallbackType -> mov eax, 0x125d  (4701)
+
+# 3) mesurer le deblocage en jeu (Frida)
+cd 'E:\Battle Aces (Beta)\work'
+node serveur\analysis\frida_run.mjs serveur\analysis\ba_unlock.js frontemu\frida_unlock.log
+# attendu : SUM unitOwned == unitCalls, firstUpdate=1
+```
+
+Attendu (journal du proxy, `%LOCALAPPDATA%\BattleAcesRelay\steam_api64_relay.log`) :
+
+```text
+inventory loaded: 122 item(s), 122 itemdef(s)
+inventory SteamInventoryFullUpdate_t callback (handle 2)
+inventory GetResultItems(2) count-query -> 122
+```
+
+Côté client : `[Front] FinalizeLoginResponse Login successful!`.

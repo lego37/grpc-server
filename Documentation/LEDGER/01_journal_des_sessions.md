@@ -1395,10 +1395,48 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
     `firstUpdate` 0→1, `Login successful!`, `IsOwned` **22/91** vrai ;
   - livrables : `_shim_inventory_patch.py`, `_steam_inventory_gen.py`,
     `ba_inventory3.js`, `ba_owned.js` ; recette dans `steam/16` §8.3.
-- **Reste (limites)** : unités/monnaies non extraites ; valeurs `type`/`tags`
-  approximatives.
-  et les valeurs exactes de `type`/`tags` ; contournement de test déjà
-  disponible (`frida_hooks.js` `BA_UNLOCK=1`). Registre : `04` §5b.
+- **Reste (limites)** : valeurs `type`/`tags` des itemdefs retail non connues ;
+  contournement de test toujours disponible (`frida_hooks.js` `BA_UNLOCK=1`).
+  Registre : `04` §5b.
+
+## 2026-11-09 — unités, monnaie et `k_iCallback` du pont d'inventaire (session 43)
+
+- **Contexte** : terminer le pont d'inventaire (unités/monnaie) et lever les
+  deux derniers points ouverts.
+- **Prouvé par désassemblage** :
+  - `k_iCallback` de `SteamInventoryFullUpdate_t` par les getters Facepunch
+    `get_CallbackType` : `SteamInventoryResultReady_t` = `4700` (`0x180AC2E20`),
+    `SteamInventoryFullUpdate_t` = **`4701`** (`0x180AC2F90`, `mov eax,0x125d`),
+    `SteamInventoryDefinitionUpdate_t` = `4702` (`0x180AC3100`) ; la valeur
+    `4702` du correctif précédent était donc fausse (`DefinitionUpdate`) ;
+  - entité d'une unité : `UnitType.IEntitlementEnforced.GetEntitlement`
+    (`0x183E93ED0`) lit `UnitDefinition + 0x140` ;
+    `AccountService.GetUnitUnlockedFlags` (`0x183E2E320`) appelle
+    `SteamInventory.IsOwned` et pose le bit `Owned` (`or esi,4`) ;
+    `OnSteamDefinitionsUpdated` (`0x183E812B0`) →
+    `PostLoadEntitlementAssignAsUnit` (`0x183E75B90`) si un itemdef de même id
+    existe ;
+  - `SteamInventory.IsOwned` (`0x183E86920`) = présence dans `InventoryCache`
+    (`0x30`) ou `PendingInventoryCache` (`0x38`) ; clé invalide (`0`) → `true` ;
+  - monnaie : `SteamDigitalCurrencyTypeExtensions.ToEntitlement` (`0x183E7AC60`)
+    est l'identité (`Hard=2`, `Soft=3`).
+- **Extraction** : `_entitlements_units.py` → **46 / 64** `UnitDefinition` avec
+  `EntitlementKey != 0` (espace disjoint des cosmétiques) ;
+  `_steam_inventory_gen.py` génère désormais **122 itemdefs** (74 + 46 + 2
+  monnaies).
+- **Correctif proxy** : callback unique `4701`, charge utile 4 octets
+  (`SteamInventoryResult_t`) — remplace la sonde `4700..4703` (`proxy.c` +
+  `_shim_inventory_patch.py`).
+- **Mesure (jeu réel)** : `inventory loaded: 122 item(s)`,
+  `GetResultItems -> 122`, `[Front] FinalizeLoginResponse Login successful!`,
+  et Frida `ba_unlock.js` : `firstUpdate 0→1`, `GetUnitUnlockedFlags`
+  **90/90 `Owned`** (dont 22 unités sans entitlement, clé `0`).
+- **Pièges consignés** (`02_erreurs`) : redirection PowerShell `>` = UTF-16
+  → le proxy charge **0 item** ; `SteamInventory.IsOwned` lit `args[0]` (pas
+  `args[1]`) ; `FullUpdate_t` = `4701`.
+- **Livrables** : `steam/16` §8 réécrit (résolution + recette) ;
+  `_steam_inventory_gen.py` (`--out` UTF-8), `_entitlements_units.py`,
+  `ba_unlock.js`.
 
 ## Prochaine session - checklist
 

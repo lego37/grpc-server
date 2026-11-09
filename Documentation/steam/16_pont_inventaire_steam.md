@@ -2,8 +2,8 @@
 
 **Rôle** : spécifier **exactement** ce qu'un proxy `steam_api64.dll` doit
 répondre pour que `SteamInventory.IsOwned` soit vrai et que les cosmétiques /
-unités / monnaies se débloquent. **État : spécification complète et
-vérifiée ; implémentation native non réalisée** (voir §6).
+unités / monnaies se débloquent. **État : spécification complète, implémentation
+native réalisée et vérifiée** (voir §6 et §8).
 
 ---
 
@@ -49,7 +49,7 @@ item d'inventaire avec `definition = N` rend `IsOwned(N)` vrai.
 > les `MonoBehaviour` **strippés** (seul `m_Name` subsiste), donc l'export 2026
 > a servi de source — puis des valeurs ont été **revérifiées dans les bundles
 > retail** :
-> - `Cosmetic_Army_002_Corona` (2026 : `39`) → bundle `400d3940…`, `uint32 == 39`
+> - `Cosmetic_Army_002_Corona` (2026 : `39`) → bundle `400d3940...`, `uint32 == 39`
 >   à `0x74` du `MonoBehaviour` ;
 > - `Cosmetic_ArmyColor_019` (2026 : `50`) → même bundle, `uint32 == 50` à `0x70`.
 >
@@ -67,7 +67,7 @@ Désassemblage de `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) : littéraux
 
 | Propriété | Usage |
 |---|---|
-| `type` | `EntitlementItemType` / `EntitlementType` (`item`, `bundle`, `generator`, …) |
+| `type` | `EntitlementItemType` / `EntitlementType` (`item`, `bundle`, `generator`, ...) |
 | `rarity` | `RarityType` (0..3) |
 | `tags` | marqueurs (dont le type d'échange) |
 | `price_category` | `SteamPrice` (prix Steam) |
@@ -143,16 +143,22 @@ proxy peut répondre à chaque appel.
 | propriétés d'itemdef requises | **prouvées** (`0x183E74AF0`) |
 | clés des 74 cosmétiques | **prouvées** (2026 + revérif retail) |
 | exports à surcharger | **prouvés** (imports `GameAssembly.dll`) |
-| **implémentation native** | **NON RÉALISÉE** |
-| **valeurs exactes de `type`/`tags`** | **non extraites** (itemdefs retail absents) |
+| **implémentation native** | **RÉALISÉE et vérifiée** (17 exports plats + 2 `ManualDispatch`) |
+| entité d'un itemdef | **prouvée** : `type` (+ `rarity`/`tags`/`price_category`) |
+| clés des **46 unités** | **prouvées** (`UnitDefinition.EntitlementKey`, cf. §8.5) |
+| clés de **monnaie** (`2`, `3`) | **prouvées** (`ToEntitlement`, identité) |
+| `k_iCallback` de `SteamInventoryFullUpdate_t` | **prouvé = 4701** (`0x125D`, cf. §8.3) |
 
 **Où intervenir** : `E:\Battle Aces (Beta)\relay\shim\src\proxy.c`
-(ajouter les 12 overrides + un fichier `steam_inventory.txt`), puis
-`relay\shim\build.ps1` (VS 2022/2026 requis) et `install.ps1`.
+(17 overrides + 2 overrides `SteamAPI_ManualDispatch_*` + un fichier
+`steam_inventory.txt`), puis `relay\shim\build.ps1` (VS 2022/2026 requis) et
+`install.ps1`. Le patch est reproductible avec
+`serveur/analysis/_shim_inventory_patch.py` ; le fichier d'inventaire est généré
+par `serveur/analysis/_steam_inventory_gen.py`.
 
-**Contournement disponible immédiatement** : `frida_hooks.js` (`BA_UNLOCK=1`)
-force `SteamInventory.IsOwned` → `1` et permet de **tester** tout le flux
-cosmétiques sans le pont natif.
+**Contournement** (sans le pont) : `frida_hooks.js` (`BA_UNLOCK=1`) force
+`SteamInventory.IsOwned` → `1` et permet de **tester** tout le flux
+cosmétiques/unités sans le pont natif.
 
 ## 7. Vérifications exécutées (2026-11-08)
 
@@ -166,82 +172,171 @@ python -u _retail_cosmetic_ent.py Cosmetic_Army_002_Corona 39
 python -u il2cpp_disasm.py 0x183E76280 0x183E74AF0
 ```
 
-## 8. Échec mesuré du pont « flat exports » (2026-11-08)
+## 8. Résolution du pont d'inventaire (2026-11-09)
+
+Deux tentatives : la première a **échoué** (§8.1, cause mesurée), la seconde a
+**réussi** (§8.2) et est en production.
+
+### 8.1 Échec de la première tentative (2026-11-08) — cause mesurée
 
 **Ce qui a été implémenté puis retiré** : 17 overrides
-`SteamAPI_ISteamInventory_*` dans `relay/shim/src/proxy.c` (build OK,
-1 065 exports identiques, probe OK). Le fichier `steam_inventory.txt`
-(74 itemdefs + 74 items) est bien chargé par le proxy :
+`SteamAPI_ISteamInventory_*` dans `relay/shim/src/proxy.c` (build OK, 1 065
+exports identiques, probe OK). Le fichier `steam_inventory.txt` (74 itemdefs +
+74 items) était bien chargé par le proxy :
 
 ```text
 [info] inventory loaded: 74 item(s), 74 itemdef(s) (...\steam_inventory.txt)
-[debug] inventory GetAllItems -> handle 2 (74 item(s))
-```
-
-**Mais le client reste bloqué** après le login
-(`[Front] FinalizeLoginResponse delayed due to not meeting criteria`, CPU qui
-grimpe) : `FinalizeLoginResponse` attend la première mise à jour
-d'inventaire, et celle-ci ne se termine jamais.
-
-### 8.1 Mesure : les exports plats **sont** bien appelés
-
-Deuxième essai, instrumenté (`log_level = debug`, compteurs) :
-
-```text
-[info] inventory loaded: 74 item(s), 74 itemdef(s)
 [info] inventory GetAllItems -> handle 2 (74 item(s))
 [info] inventory GetResultStatus(2) -> 1        (k_EResultOK)
    ... puis plus aucun appel d'inventaire ...
 ```
 
-`ISteamInventory._GetResultStatus` (`0x180A18D30`) est un **thunk** qui `jmp`
-vers le pointeur résolu de l'export plat `SteamAPI_ISteamInventory_GetResultStatus`
-(pas un appel de vtable). Notre override **est** donc appelé et renvoie `OK`.
+**Mais le client restait bloqué** après le login
+(`[Front] FinalizeLoginResponse delayed due to not meeting criteria`, CPU qui
+grimpe) : `FinalizeLoginResponse` attend la première mise à jour d'inventaire,
+qui ne se terminait jamais.
 
-> Correction de l'hypothèse précédente : la vtable n'est **pas** en cause.
+Les exports plats **sont** bien appelés : `ISteamInventory._GetResultStatus`
+(`0x180A18D30`) est un **thunk** qui `jmp` vers le pointeur résolu de l'export
+plat (pas un appel de vtable) ; l'hypothèse « la vtable est en cause » est
+réfutée. `InventoryResult.GetAsync` (`0x180A98DF0`) sort de sa boucle quand
+`status == 1` (`k_EResultOK`) ; après cela le client n'appelait plus
+`GetResultItems`/`GetResultTimestamp`/`CheckResultSteamID`, donc la chaîne
+asynchrone s'arrêtait avant `PostInventoryTaskAsync` ⇒ interblocage login ↔
+inventaire.
 
-### 8.2 Cause réelle (mesurée) : la chaîne asynchrone s'arrête
+### 8.2 Deuxième tentative — RÉUSSIE (2026-11-09)
 
-`InventoryResult.GetAsync` (`0x180A98DF0`) sort de sa boucle quand
-`status == 1` (`k_EResultOK`) ou `0x1B` ; c'est le cas. Après cela, le client
-**n'appelle plus** `GetResultItems`, `GetResultTimestamp`, `CheckResultSteamID`
-ni `GetItemDefinitionProperty`. Donc le `Task<InventoryResult?>` n'est jamais
-consommé par `PostInventoryTaskAsync` :
+**Cause exacte (prouvée)** : le client n'importe aucun `SteamAPI_RunCallbacks` ;
+il utilise le **dispatch manuel** (`SteamAPI_ManualDispatch_GetNextCallback` /
+`FreeLastCallback`). Sans callback `SteamInventoryFullUpdate_t`, l'événement
+Facepunch `SteamInventory.OnInventoryUpdated` ne part jamais, donc
+`Uncapped.SteamInventory.OnSteamInventoryUpdated` non plus, et le login reste
+bloqué sur `HasReceivedFirstInventoryUpdate`.
 
-- `UpdateInventoryFromSteamInternal` a posé `OutstandingRequest != 0` ;
-- `FinalizeLoginResponse` attend la fin de cette requête ;
-- la continuation async ne s'exécute pas (thread principal occupé à
-  boucler) ;
+Deux corrections, toutes deux nécessaires :
 
-⇒ **interblocage** : login en attente ↔ mise à jour d'inventaire en attente.
+1. **`GetResultItems(NULL)` doit renvoyer `true`** (requête de taille) : sinon
+   `ItemCount = 0` ;
+2. **émettre le callback `SteamInventoryFullUpdate_t`** au prochain
+   `SteamAPI_ManualDispatch_GetNextCallback`, avec pour charge utile le handle
+   `SteamInventoryResult_t`.
 
-Sans l'override, Valve renvoie `false` à `GetAllItems` : aucune requête n'est
-posée, le critère n'existe pas et le login aboutit (c'était l'état
-d'origine).
+**`k_iCallback` de `SteamInventoryFullUpdate_t` = `4701` (`0x125D`)** — prouvé
+par désassemblage des getters Facepunch (`get_CallbackType`) :
 
-### 8.3 Correctif à instruire (pas à deviner)
+| Type de callback | RVA | corps | valeur |
+|---|---|---|---|
+| `SteamInventoryResultReady_t` | `0x180AC2E20` | `mov eax, 0x125c` | `4700` |
+| `SteamInventoryFullUpdate_t` | `0x180AC2F90` | `mov eax, 0x125d` | **`4701`** |
+| `SteamInventoryDefinitionUpdate_t` | `0x180AC3100` | `mov eax, 0x125e` | `4702` |
 
-Avant de coder quoi que ce soit, instrumenter le client pour identifier le
-critère bloquant :
+Charge utile : `SteamInventoryResult_t` (int32, 4 octets).
+`Facepunch SteamInventory.InventoryUpdated(SteamInventoryFullUpdate_t)`
+(`0x180A5CD20`) lit le handle puis appelle `GetItems(false)`.
 
-1. hooks Frida sur `SteamInventory.OnSteamInventoryUpdated` (`0x183E80F10`),
-   `UpdateInventoryFromSteamInternal` (`0x183E86190`) et
-   `SteamInventory.GetOutStandingRequestInFlight` (`0x183E7F870`) ;
-2. hooks sur `FinalizeLoginResponse` pour lire la condition testée ;
-3. si la boucle vient du `Task.Delay(10)` non rejoué, la parade est de rendre
-   `GetAllItems` **synchrone** : renvoyer `false` (comme Valve) et alimenter
-   `InventoryCache` par un autre chemin n'existe pas ; il faudra alors un hook
-   Frida qui appelle directement `OnSteamInventoryUpdated` avec un
-   `InventoryResult` construit — c'est le même travail que `BA_UNLOCK=1`.
+**Boucle de mise à jour** : `OnSteamInventoryUpdated` (`0x183E80F10`) →
+`UpdateInventoryFromSteamInternal` (`0x183E86190`) → `UpdateInventoryCache`
+remplit `SteamInventory.InventoryCache`
+(`Dictionary<IntKey<Entitlement>, List<EntitlementItem>>`, offset `0x30`) et
+`PendingInventoryCache` (`HashSet`, `0x38`). `SteamInventory.IsOwned`
+(`0x183E86920`) renvoie `true` ssi l'entitlement est dans l'un des deux caches
+(deux `FindEntry`/`Contains`, plus `SteamClient.IsValid` ; un entitlement
+**invalide** (`0`) renvoie `true`).
 
-**État** : le pont d'inventaire par exports plats est **mesuré comme
-inopérant** sur ce build ; il est retiré et le proxy d'origine est réinstallé.
+### 8.3 Correctif et recette (reproductible)
 
-### 8.3 État après retrait
+**Fichiers** (hors dépôt `work`) :
 
-Le proxy précédent (amis seulement, hash `BC255288…`) a été réinstallé ;
-le client atteint de nouveau `[Front] FinalizeLoginResponse Login successful!`.
-Les sources patchées sont conservées dans
-`relay/shim/src/proxy.c.bak_20261108_232844` (patché) à côté de
-`proxy.c` restauré ; le patch est reproductible avec
-`serveur/analysis/_shim_inventory_patch.py`.
+- `relay/shim/src/proxy.c` : 17 overrides `SteamAPI_ISteamInventory_*` +
+  2 overrides `SteamAPI_ManualDispatch_*` (sections
+  `/* @@INVENTORY-SECTION@@ */` et `/* ISteamInventory overrides */`) ;
+- `relay/shim/src/overrides.txt` : les 19 noms ajoutés ;
+- `steam_inventory.txt` : itemdefs + items, copié **à côté** de
+  `steam_api64.dll` (chemin par défaut du proxy ; surchargeable par
+  `BA_RELAY_INVENTORY` ou `inventory_file` dans `steam_api64_relay.ini`).
+
+**Patch et génération** (dépôt `work`) :
+
+```powershell
+python -u serveur\analysis\_shim_inventory_patch.py            # patch proxy.c + overrides.txt
+python -u serveur\analysis\_steam_inventory_gen.py --out serveur\analysis\_steam_inventory.txt
+```
+
+> `--out` écrit en **UTF-8 sans BOM** (LF). Une redirection PowerShell `>` écrit
+> de l'**UTF-16** : le proxy charge alors **0 item** (son parseur lit des octets
+> ASCII et voit des `NUL`). Piège vérifié.
+
+**Build et installation** :
+
+```powershell
+powershell -File relay\shim\build.ps1          # 1 065 exports identiques + probe OK
+powershell -File relay\shim\install.ps1 -StopGame
+# copier l'inventaire dans le dossier du plugin :
+Copy-Item serveur\analysis\_steam_inventory.txt `
+  "E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_inventory.txt" -Force
+```
+
+> `install.ps1` écrit `steam_api64_relay.ini` **sans** `inventory_file` : le
+> défaut `<dll dir>\steam_inventory.txt` s'applique, d'où la copie ci-dessus.
+> Re-copier le fichier après chaque réinstallation/regénération.
+
+### 8.4 Vérification (2026-11-09)
+
+```text
+[info] inventory loaded: 122 item(s), 122 itemdef(s) (...\steam_inventory.txt)
+[info] inventory GetAllItems -> handle 2 (122 item(s)) ; full-update callback arme
+[info] inventory GetResultStatus(2) -> 1
+[info] inventory SteamInventoryFullUpdate_t callback (handle 2)
+[info] inventory GetResultItems(2) count-query -> 122
+```
+
+Côté client : `[Front] FinalizeLoginResponse Login successful!`.
+Mesure Frida (`serveur/analysis/ba_unlock.js`) : `firstUpdate` `0 → 1`,
+`OnSteamInventoryUpdated` déclenché, et **`GetUnitUnlockedFlags` : 90/90 appels
+avec le bit `Owned` (`0x4`)**, dont 22 pour des unités sans entitlement (clé
+`0`, « invalide » → possédée par conception). Clés unités observées et
+possédées : `120`, `100`, `92`, `79`, `110`, `104`, `217`, `96`... (toutes les
+clés de `steam_inventory.txt`).
+
+### 8.5 Unités et monnaie (complément 2026-11-09)
+
+L'entitlement d'une unité est `UnitDefinition.EntitlementKey` (offset `0x140`).
+Prouvé par désassemblage :
+
+- `UnitType.IEntitlementEnforced.GetEntitlement` (`0x183E93ED0`) :
+  `mov eax, [UnitDefinition + 0x140]` ;
+- `AccountService.GetUnitUnlockedFlags` (`0x183E2E320`) :
+  `SteamInventory.IsOwned([UnitDefinition + 0x140])` → `or esi, 4`
+  (bit `Owned`) ;
+- `OnSteamDefinitionsUpdated` (`0x183E812B0`) : pour chaque `UnitType`,
+  `PostLoadEntitlementAssignAsUnit(unitType)` (`0x183E75B90`) si un itemdef de
+  même id existe dans `EntitlementCache` (`0x40`) ;
+  `PostLoadEntitlementAssignAsUnit` écrit `_entityKey` (`+0x24`) et
+  `_entitlementItemType = 2` (`Unit`).
+
+**46 unités** ont un `EntitlementKey != 0` (extrait par
+`_entitlements_units.py`, export 2026, 64 `UnitDefinition`) :
+`70,71,74,75,76,78,79,81,82,83,84,85,86,87,89,90,91,92,93,94,95,96,98,99,100,`
+`101,102,103,104,105,106,107,109,110,111,112,113,114,115,116,117,118,119,120,122,`
+`217`. Cet espace est **disjoint** des cosmétiques (`32–65`, `137–256`), donc
+aucune collision d'entitlement.
+
+Monnaie : `SteamDigitalCurrencyTypeExtensions.ToEntitlement` (`0x183E7AC60`)
+est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
+(`CommonPb.SteamDigitalCurrencyType`). Fournis comme items
+(`item 2 100000`, `item 3 100000`).
+
+`steam_inventory.txt` final = **122 itemdefs** (74 cosmétiques + 46 unités +
+2 monnaies).
+
+### 8.6 Limites qui subsistent
+
+- les valeurs exactes de `type`/`tags`/`price_category` des itemdefs **retail**
+  ne sont pas connues (itemdefs Valve non livrés) ; le client accepte les
+  valeurs fournies, mais un itemdef retail pourrait emprunter des chemins
+  (`bundle`, `generator`) non couverts ;
+- les **bundles** et **generators** retail ne sont pas fournis : les
+  entitlements correspondants restent non possédés ;
+- le contournement Frida (`BA_UNLOCK=1`) reste disponible et ne dépend pas du
+  proxy.
