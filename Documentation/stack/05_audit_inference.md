@@ -6,9 +6,9 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 
 | Classe | Nombre | Sens |
 |---|---:|---|
-| `claim` | 151 | affirmation non prouvée — **à traiter** |
-| `limite` | 8 | sémantique de natif sans symboles / bytecode : **limite prouvée par épuisement** (`LEDGER/04` §3.12–13) |
-| `methode` | 100 | la phrase décrit la **méthode** (niveaux de preuve) |
+| `claim` | 100 | affirmation non prouvée — **à traiter** |
+| `limite` | 9 | sémantique de natif sans symboles / bytecode : **limite prouvée par épuisement** (`LEDGER/04` §3.12–13) |
+| `methode` | 93 | la phrase décrit la **méthode** (niveaux de preuve) |
 
 ## 1. Affirmations à traiter
 
@@ -32,46 +32,6 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `HDRP/09_etat_et_limites.md` | 3 | **Rôle** : journal vivant de ce qui est prouvé, inféré, reconstruit ou ouvert. |
 | `HDRP/09_etat_et_limites.md` | 148 | ## 3. Ce qui est inféré |
 | `HDRP/10_replays.md` | 14 | asset ; `inféré` = déduction à partir de plusieurs faits ; `reconstruction` = |
-| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 25 | inférence est signalée. |
-| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 284 | inférée. |
-| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 296 | **Sémantique inférée** : les entrées sont pliées de gauche à droite, et |
-| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 416 | Interprétation (inférée) : l'activation est multipliée par le poids, puis |
-| `IA_Navigation_Collisions/03_profils_et_assets_ia.md` | 163 | (inféré). |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 30 | **inférés** la sémantique exacte des seuils d'arête et la **dérivation client** |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 152 | et la zone jouable » reste **inférée** et sans effet sur la physique. |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 346 | Un `bool` par **arête** de cellule (et non par cellule). Sémantique inférée : |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 381 | \| `+0x268`, `+0x368` \| objets de travail (rôle inféré) \| |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 413 | stride `0x30`. Le lien exact de ce tableau avec `MapData+0x80` est **inféré** : |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 493 | worker → file `+0x250` → solveur est **inféré**). |
-| `IA_Navigation_Collisions/05_collisions.md` | 30 | (impulsion, projection, pénétration) sont **inférées** : les structures natives |
-| `IA_Navigation_Collisions/05_collisions.md` | 82 | \| Collecteur \| Usage inféré \| |
-| `IA_Navigation_Collisions/05_collisions.md` | 175 | « plusieurs threads » est une **inférence** (présence d'un exécuteur et d'un |
-| `IA_Navigation_Collisions/05_collisions.md` | 199 | Rôles (prouvés par les noms, inférés pour le détail) : |
-| `IA_Navigation_Collisions/05_collisions.md` | 396 | Ce qui est **inféré** : `CollisionComponent` décrit un cercle |
-| `IA_Navigation_Collisions/05_collisions.md` | 551 | exemple simulation et présentation — le rôle exact de `+0x48` est **inféré**). |
-| `IA_Navigation_Collisions/05_collisions.md` | 618 | mouvement / correction de position ; **inféré**). |
-| `IA_Navigation_Collisions/05_collisions.md` | 877 | \| Collision 2D par cercles \| **inféré** (aucun symbole de capsule/polygone ; `FCircle` présent) \| |
-| `IA_Navigation_Collisions/05_collisions.md` | 893 | \| Écriture d'une intention de `0x28` o par le handler ancré \| **prouvée** en taille, **inférée** en sémantique \| |
-| `IA_Navigation_Collisions/05_collisions.md` | 897 | \| Exécution parallèle \| **inféré** (exécuteur + compteur) \| |
-| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 297 | \| **Symptôme** \| une note concluait que `0x1801710A0` / `0x180171260` / `0x180172594` n'étaient référencées que par des tables de données, donc que le routage depuis les tâches était inféré \| |
-| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 317 | \| **Correctif** \| parler du « bloc `0x18013D3D0` » et non d'une fonction ; le tableau source exact (lien avec `MapData+0x80`) reste inféré \| |
-| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 349 | > « inconnu ». Une relecture qui transforme une inférence en certitude est un |
-| `IA_Navigation_Collisions/09_etat_et_limites.md` | 23 | \| Sémantique `OperatorMode` / `Arithmetic` \| **valeurs prouvées**, pliage **inféré** \| ordre exact, précédence \| |
-| `IA_Navigation_Collisions/09_etat_et_limites.md` | 95 | ## 3. Ce qui est inféré |
-| `IA_Navigation_Collisions/README.md` | 45 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| sémantique exacte de `OperatorMode.Or_Post` \| |
-| `IA_Navigation_Collisions/README.md` | 107 | \| &#91;04_pathfinding.md&#93;(04_pathfinding.md) \| `MapData`, `MapFrame`, `CellShape`, `PathfindService`, `SystemPathfind`/`Pathing`/`PathValidation` \| prouvé + inféré \| |
-| `IA_Navigation_Collisions/README.md` | 108 | \| &#91;05_collisions.md&#93;(05_collisions.md) \| composants, événements, `SystemCollision`, broadphase, sous-monde physique, rayon/footprint \| prouvé + inféré \| |
-| `IA_Navigation_Collisions/fonctions/01_collision_filter.md` | 71 | # conditions (détail inféré) : présence de 0x5823025F / 0x1D659654 / |
-| `IA_Navigation_Collisions/fonctions/02_position_update.md` | 39 | \| `0x58715FF1` \| composant d'état de mouvement \| `0x10` \| écrit ; **label inféré** \| |
-| `IA_Navigation_Collisions/fonctions/03_entity_velocity.md` | 35 | \| `0x3548B443` \| service/évitement \| **inféré** : fournit l'impulsion de correction \| |
-| `IA_Navigation_Collisions/fonctions/04_spatial_clustering.md` | 85 | ## 4. Algorithme d'affectation (inféré, cohérent avec les pools) |
-| `IA_Navigation_Collisions/fonctions/06_local_steering.md` | 43 | \| `0x350FC0AA` \| ancre / cible de formation \| **inféré** \| |
-| `IA_Navigation_Collisions/fonctions/06_local_steering.md` | 45 | \| `0x3548B443` \| service d'évitement \| **inféré** \| |
-| `IA_Navigation_Collisions/fonctions/08_attack_surround.md` | 86 | ## 4. Algorithme de répartition (inféré, cohérent avec les noyaux) |
-| `IA_Navigation_Collisions/fonctions/10_area_modifier.md` | 70 | ## 4. Sémantique de l'application (inférée) |
-| `IA_Navigation_Collisions/fonctions/README.md` | 56 | > composants non nommés sont explicitement marqués **inféré**. |
-| `IA_Navigation_Collisions/fonctions/README.md` | 96 | \| `0x58715FF1` \| état de mouvement (label inféré) \| `0x10` \| |
-| `IA_Navigation_Collisions/fonctions/README.md` | 99 | \| `0x350FC0AA` \| ancre / rayon de cible (inféré) \| — \| |
 | `objectives/00_sources_et_preuves.md` | 63 | - **prouvé / observé / inféré / reconstruction** : voir README §5. |
 | `quests_social/README.md` | 119 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
 | `reseau_et_steam/README.md` | 119 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| valeur exacte de l'en-tête `unified-build-version` non capturée \| |
@@ -113,13 +73,9 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `RGame/10_plateforme_audio_et_telemetrie.md` | 122 | > « hors du thread Unity » est une inférence cohérente avec le modèle Steamworks, |
 | `RGame/10_plateforme_audio_et_telemetrie.md` | 449 | > « replay » sont **inférés** ; seul `Replay.GenerateCrashMetadata()` et |
 | `RGame/11_debug_outils_et_smoke_tests.md` | 510 | des display classes. **Inféré** : les conditions exactes de succès. |
-| `RGame/12_echecs_limites_et_questions.md` | 52 | \| Les adresses RVA viennent-elles du même build ? \| `serveur/analysis/names_index.tsv` \| prouvé pour les noms, inféré pour la correspondance exacte \| |
 | `RGame/12_echecs_limites_et_questions.md` | 61 | ## 3. Chemins inférés |
 | `RGame/12_echecs_limites_et_questions.md` | 88 | ### 3.2 Chemins encore inférés |
 | `RGame/12_echecs_limites_et_questions.md` | 114 | Si une fiche affirme un enchaînement, elle doit le marquer **inféré**. |
-| `RGame/12_echecs_limites_et_questions.md` | 228 | \| prouver le nom d'argument de `ReplayFiles` \| `ReadVariables` pointe vers `0x6AF170`, adresse partagée \| prouver la variable, marquer le nom CLI comme inféré \| |
-| `RGame/12_echecs_limites_et_questions.md` | 280 | l'état exact qui précède reste inféré. |
-| `RGame/12_echecs_limites_et_questions.md` | 286 | 16. **Inféré** : `ReadyReplayState` précède `PlayReplayState` dans le flux |
 | `RGame/12_echecs_limites_et_questions.md` | 337 | 2. Une inférence qui devient un fait doit être déplacée de la section 3 vers |
 | `RGame/README.md` | 20 | chercher, ce qui est prouvé, et ce qui reste inféré. Elle ne recopie pas les |
 | `RGame/README.md` | 42 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| ordre exact de deux transitions FSM \| |
@@ -136,7 +92,7 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `signals/fonctions/02_handler_collection_et_ordre.md` | 3 | **Rôle** : prouver l'**ordre** (point autrefois « inféré »), la réentrance, et |
 | `stack/00_sources_et_preuves.md` | 53 | - Aucun fait marqué « inféré » ne reste : il devient prouvé (VA/asset) ou mesuré |
 | `stack/README.md` | 24 | - Tout fait « inféré » doit être converti en **prouvé** ou en **mesure** avant |
-| `stack/README.md` | 58 | \| &#91;`05_audit_inference.md`&#93;(05_audit_inference.md) \| audit des mentions « inféré » (tracker) \| **vivant** \| |
+| `stack/README.md` | 59 | \| &#91;`05_audit_inference.md`&#93;(05_audit_inference.md) \| audit des mentions « inféré » (tracker) \| **vivant** \| |
 | `steam/06_craft_et_doublons.md` | 136 | La rareté vient de `EntitlementConfig` (`ExplicitRarity` ou inférée). |
 | `systems/README.md` | 173 | - **inféré** : déduit de plusieurs faits concordants, sans observation directe. |
 | `systems/fonctions/README.md` | 23 | - **inféré** : déduit, marqué comme tel. |
@@ -155,13 +111,6 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `ui_menus/services/12_canvas_et_rendu.md` | 72 | L'ancienne note « mapping inféré » est donc levée. |
 | `ui_menus/services/README.md` | 122 | **Reste inféré** : |
 | `ui_menus/services/README.md` | 124 | - le choix exact du type de pool (`IsModal` → `UIObjectModalPool`, sinon `UIObjectCollectionPool`) : les deux constructeurs et les deux seules sous-classes sont prouvés dans `Init`, la condition exact |
-| `ui_menus/shaders/11_animations_et_transitions.md` | 16 | \| Ordre exact aller/retour d'un cycle PingPong \| IL de `GetAdjustedProgress` + données \| **Inféré** \| |
-| `ui_menus/shaders/11_animations_et_transitions.md` | 336 | 4. **`Initialize()` est différé.** Il démarre la coroutine `InitializeLater` ; les références et la validation du `CanvasGroup` sont donc prêtes au plus tôt à la frame suivante (**Inféré** à partir du |
-| `ui_menus/shaders/11_animations_et_transitions.md` | 414 | `Loops = 0` signifie **une seule passe**. `Loops = -1` signifie **infini**. `Loops = 5` produit 5 cycles : c'est ce que montrent les `CountdownTimer` (5 brackets qui pulsent 5 fois sur 5 secondes) et  |
-| `ui_menus/shaders/11_animations_et_transitions.md` | 868 | Le câblage est prouvé dans `UIInGameContent.prefab`. Le corps IL exact qui les joue n'a pas été récupéré (`Invalid instruction` sur `CommandPanel`), mais `PlayTechResearchChangedAnim` est appelé par ` |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 264 | \| Sondes `CommandPanel` \| récupérer le corps IL qui joue `FadeOut` \| `Invalid instruction` / `Jump target not found` \| câblage prouvé + lecture reverse inférée \| |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 277 | \| 2 \| `m_CommonParameters` manque pour les passes HDRP de `SG_UiBlur` / `SG_UiMinimap` \| association nom ↔ offset **inférée** \| noms lus dans les instructions et l'ordre du graphe \| parameter blob HDR |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 285 | \| 10 \| Les déclencheurs des dialogues `33`, `35`, `37`, `38`, `41`, `43`, `44`, `45`, `75` sont inférés \| enchaînement non prouvé \| suivre `UIPrefabTable` et les clés de suite \| désassembler les handl |
 | `ui_vm/00_sources_et_preuves.md` | 53 | affirmation « inférée ». |
 | `utils/08_verifications.md` | 56 | Le mot « inféré » n'apparaît que dans &#91;`00`&#93;(00_sources_et_preuves.md) §5 et |
 | `world_input/README.md` | 113 | - **prouvé / observé / inféré / reconstruction** : voir README des autres lots. |
@@ -174,10 +123,11 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `ai_managed/03_dependances.md` | 67 | \| moteur flou natif (fuzzy sets, inférence, pathfinding) \| &#91;`../IA_Navigation_Collisions/`&#93;(../IA_Navigation_Collisions/README.md) \| |
 | `deck_unite/README.md` | 127 | **Ouvert / inféré** : **aucun point de documentation**. Les anciennes limites |
 | `HDRP/README.md` | 23 | \| **Inféré** \| déduit de plusieurs faits, sans symbole explicite \| |
-| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 24 | l'arbitrage final restent **inférés** (corps IL stubs, natif strippé). Chaque |
 | `reseau_et_steam/services/README.md` | 39 | 9. **Preuves et limites** : ce qui est prouvé, observé, inféré ou reconstruit. |
 | `reseau_et_steam/services/README.md` | 391 | ## 9. Limites (inférées) |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 298 | 1. **Source** : la valeur vient-elle d'un asset, d'un DXBC ou d'un dump IL ? Sinon, la marquer **Inféré**. |
+| `ui_menus/shaders/02_sg_ui_blur.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecod |
+| `ui_menus/shaders/11_animations_et_transitions.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecod |
+| `ui_menus/shaders/12_pieges_et_limites.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecod |
 
 ## 3. Méthode (référence)
 
@@ -217,28 +167,27 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `fog_of_war/00_sources_et_preuves.md` | 60 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `fog_of_war/README.md` | 175 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `fog_of_war/README.md` | 176 | dossier n'est « inférée »**. |
-| `IA_Navigation_Collisions/03_profils_et_assets_ia.md` | 366 | 3. Le matchmaking choisit un deck au hasard parmi `_decks` (inféré : aucune |
-| `IA_Navigation_Collisions/04_pathfinding.md` | 926 | ## 9. Preuves vs inférences |
-| `IA_Navigation_Collisions/05_collisions.md` | 866 | ## 11. Preuves vs inférences |
-| `IA_Navigation_Collisions/05_collisions.md` | 878 | \| Résolution par steering, pas par impulsion \| **inféré** (aucun symbole de solveur ; ordre des systèmes) \| |
-| `IA_Navigation_Collisions/07_outils_et_methodes.md` | 451 | 8. Marquer chaque affirmation **prouvé / inféré / reconstruction** dans la |
-| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 338 | \| Sémantique exacte de `OperatorMode.Or_Post` / `And_Post` \| **inférée** (pliage gauche→droite, `Default` = assignation) \| aucun symbole, aucune doc \| |
-| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 348 | > **Règle** : toute fiche doit marquer ces points comme « inféré » ou |
-| `IA_Navigation_Collisions/09_etat_et_limites.md` | 3 | **Rôle** : photographie honnête de ce qui est **établi**, **inféré**, |
-| `IA_Navigation_Collisions/README.md` | 105 | \| &#91;02_moteur_fuzzy.md&#93;(02_moteur_fuzzy.md) \| inputs, sets, opérateurs, règles, crisp outputs, défuzzification, tables d'enums \| prouvé + inféré \| |
-| `IA_Navigation_Collisions/README.md` | 112 | \| &#91;09_etat_et_limites.md&#93;(09_etat_et_limites.md) \| ce qui est prouvé, inféré, résolu ; limites de méthode \| vivant \| |
-| `IA_Navigation_Collisions/fonctions/01_collision_filter.md` | 5 | **Niveau** : prouvé (calls, pools, écriture de flag) + inféré (sémantique exacte |
-| `IA_Navigation_Collisions/fonctions/02_position_update.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, formules, primitives) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/03_entity_velocity.md` | 5 | **Niveau** : **prouvé** (orchestration, noyau, formules) + **inféré** (labels |
-| `IA_Navigation_Collisions/fonctions/04_spatial_clustering.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, taskflow) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/06_local_steering.md` | 5 | **Niveau** : **prouvé** (orchestration, deux noyaux, primitives) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/07_circumvent.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels |
-| `IA_Navigation_Collisions/fonctions/08_attack_surround.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, deux dispatcheurs) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/09_circling.md` | 5 | **Niveau** : **prouvé** (orchestration, reset, trois passes) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/11_path_validation.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, noyau) + **inféré** (labels des |
-| `IA_Navigation_Collisions/fonctions/12_height.md` | 5 | **Niveau** : **prouvé** (orchestration, pools, deux passes) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/13_ai_native.md` | 9 | **Niveau** : **prouvé** (signatures, boucle, ordre, appels) + **inféré** |
-| `IA_Navigation_Collisions/fonctions/README.md` | 18 | **Adresse** : 0x...  **Signature** : ...  **Niveau** : prouvé/inféré |
+| `IA_Navigation_Collisions/02_moteur_fuzzy.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/03_profils_et_assets_ia.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/04_pathfinding.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/05_collisions.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/07_outils_et_methodes.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/09_etat_et_limites.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/README.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/01_collision_filter.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/02_position_update.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/03_entity_velocity.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/04_spatial_clustering.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/06_local_steering.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/07_circumvent.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/08_attack_surround.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/09_circling.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/10_area_modifier.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/11_path_validation.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/12_height.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/13_ai_native.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/fonctions/README.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
 | `objectives/00_sources_et_preuves.md` | 64 | Aucune affirmation « inférée » dans ce dossier. |
 | `objectives/README.md` | 156 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `objectives/README.md` | 157 | dossier n'est « inférée »** : l'enchaînement des états et le rôle des unités |
@@ -260,9 +209,7 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `RGame/11_debug_outils_et_smoke_tests.md` | 111 | > **Plus d'inférence** : le nom n'est plus deviné — il est calculé par |
 | `RGame/12_echecs_limites_et_questions.md` | 66 | qui ne sont donc plus des inférences : |
 | `RGame/12_echecs_limites_et_questions.md` | 113 | **Règle** : ne pas transformer une inférence en fait dans une fiche voisine. |
-| `RGame/12_echecs_limites_et_questions.md` | 171 | **Inféré** : elle n'est plus atteinte par la FSM actuelle ; c'est un reliquat. |
-| `RGame/12_echecs_limites_et_questions.md` | 371 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste in |
-| `RGame/12_echecs_limites_et_questions.md` | 372 | \| sections Bugsnag « game », « config », « replay » \| exemples **inférés** : les valeurs ne sont pas lisibles dans les stubs \| `CrashMetadata.cs`, `BugsnagCrashReporter.cs` \| |
+| `RGame/12_echecs_limites_et_questions.md` | 371 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste un |
 | `RGame/fonctions/README.md` | 24 | **Niveau** : prouvé / observé / inféré |
 | `richfx/00_sources_et_preuves.md` | 48 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `richfx/README.md` | 122 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
@@ -273,10 +220,6 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | `ui_menus/15_dialogues_secondaires.md` | 192 | Chaîne inférée, cohérente avec les champs et les méthodes : |
 | `ui_menus/README.md` | 82 | \| **Inféré** \| Déduit de plusieurs faits, sans symbole explicite \| Le cockpit n'est pas chargé dans ce build ; `CanvasType.World*` retombe sur `UIMenuCanvas` \| |
 | `ui_menus/services/README.md` | 28 | \| **Inféré** \| déduit d'un ensemble cohérent, sans symbole direct \| |
-| `ui_menus/shaders/02_sg_ui_blur.md` | 79 | `m_CommonParameters` est **vide** pour cette passe : les noms ne sont pas attachés aux offsets. La table de noms de la passe contient néanmoins `_RTScale`, `_OffScreenDownsampleFactor`, `_OffScreenRen |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 12 | \| **Inféré** \| déduit d'un ensemble cohérent, mais sans preuve directe \| |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 283 | \| 8 \| Le corps IL de `CommandPanel` qui joue `_fadeInTechAnimations` / `_fadeOutTechAnimations` n'est pas récupéré \| sens de `FadeOut` inféré \| `PlayReverse()` pour sortir \| autre découpage IL \| |
-| `ui_menus/shaders/12_pieges_et_limites.md` | 286 | \| 11 \| ~~L'usage effectif de `89` par `HandleShowPurchaseErrorDialog` / `HandleShowServerErrorDialog` est inféré~~ **résolu le 01/11** \| désassemblage des deux méthodes : `GetTitle(PurchaseError = 0)` |
 | `ui_vm/00_sources_et_preuves.md` | 52 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `ui_vm/README.md` | 151 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `ui_vm/README.md` | 152 | dossier n'est « inférée »**. |
