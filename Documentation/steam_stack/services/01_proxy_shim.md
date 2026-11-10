@@ -23,7 +23,9 @@ Blocs internes :
 | config | `load_config` (env > INI > défaut) ; `g_inventory_path` |
 | inventaire | `inventory_load`, `inv_parse_line`, `inv_find_def/prop` |
 | résultats | `inventory_new_handle`, `inventory_handle_valid` |
-| overrides | 17 `SteamAPI_ISteamInventory_*` |
+| overrides | 20 `SteamAPI_ISteamInventory_*` |
+| mutation | `inventory_grant_def_locked` (grant + expansion des bundles), `inventory_consume_instance_locked` |
+| achats | `StartPurchase`, `ExchangeItems` (monnaie du jeu), `GenerateItems`, promo/drop |
 | callbacks | `SteamAPI_ManualDispatch_GetNextCallback/FreeLastCallback` |
 
 ## Flux
@@ -85,5 +87,13 @@ if (*count < required) { *count = required; return false; }
 
 ## Limites
 
-Inventaire statique (pas d'achat réel), `SerializeResult` non implémenté,
-handles limités à 256.
+- Inventaire muté **en mémoire** (achat/craft) : un redémarrage recharge
+  `steam_inventory.txt` (les achats ne sont pas persistés).
+- `SerializeResult` non implémenté ; handles limités à 256.
+- `TransferItemQuantity` avec `destination = k_ItemInstanceIDInvalid`
+  (découpage de pile) est **ignoré** : le proxy ne conserve qu'une instance par
+  définition et `UpdateInventoryCache` indexe par entitlement (deux instances de
+  monnaie s'écraseraient). Mesure : le client le demande une fois par monnaie au
+  login (`qty=32767`), sans erreur ; les cosmétiques/unités sont uniques.
+- Prix numériques Steam (`GetItemsWithPrices`, `GetItemPrice`) non servis : le
+  client lit `price_category` (`SteamPrice`), pas le prix valence.

@@ -159,6 +159,13 @@ l'achat, `UpdateInventoryFromSteam(expectDifferent:true)` relit le proxy : sans
 contenus accordés, les cosmétiques du bundle resteraient non possédés.
 (Seul `ExchangeResult.Complete`, `0x183E76B70`, déplie le lot *en attente*.)
 
+Deux autres exports plats sont surchargés depuis (mesurés via le journal) :
+
+| Export | Appel | Traitement |
+|---|---|---|
+| `LoadItemDefinitions` | à chaque 4702 (`Facepunch SteamInventory.LoadDefinitions` `0x180A5D370`) | `true` sans appeler le vrai Steam (défs servies par `GetItemDefinitionIDs`) |
+| `TransferItemQuantity` | au login, `qty=32767`, `dst=k_ItemInstanceIDInvalid` (découpage de pile de monnaie) | **ignoré** (une instance par définition ; 2 instances écraseraient la quantité dans le cache) |
+
 ---
 
 ## 4. Dépendances
@@ -242,6 +249,8 @@ node analysis/frida_run.mjs analysis/ba_exchange_test.js
 | `inventory_probe.exe` (hors-ligne) | `INVENTORY PROBE OK` : SC 10000→13000, HC 100→200, bundle 25=1 ; puis `StartPurchase(14)` : HC 200→600, bundle 14=1 |
 | `ba_exchange_test.js` (en jeu) | `ok=1`, `present25=true`, `sc_after=5001`, `updates=1` |
 | journal proxy | `inventory ExchangeItems : 1 def(s) generee(s), 1/1 instance(s) detruite(s)` |
+| journal proxy (`LoadItemDefinitions`) | `138 def(s) servies localement` (appelé 2× au login) |
+| journal proxy (`TransferItemQuantity`) | `decoupage ignore ...` (2×, sans erreur) |
 
 ## 10. Limites
 
