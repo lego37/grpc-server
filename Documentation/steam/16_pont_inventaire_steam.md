@@ -354,13 +354,11 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 
 ### 8.6 Limites qui subsistent
 
-- les valeurs exactes de `type`/`tags`/`price_category` des itemdefs **retail**
-  ne sont pas connues (itemdefs Valve non livrés) ; le client accepte les
-  valeurs fournies ;
-- la **rareté** est **optionnelle** : par défaut `tags` ne porte pas de token
-  `rarity` (`_rarity=0`, ordre du menu préservé) ; ajouter
-  `tags=rarity_<Nom>` (via `RARITY_OVERRIDE`) pour un item dont la valeur est
-  prouvée — cela le **reclasse** dans le menu (tri par rareté, `17` §3) ;
+- les **itemdefs réels** sont désormais connus via le **cache Steam**
+  (`serveur/analysis/_steam_itemdefs_from_cache.py` →
+  `_steam_itemdefs_real.json`, **132 itemdefs**) : `tags` (`rarity:*`), `name`,
+  `price_category`, `exchange`, `bundle` réels sont servis. Seuls les ids
+  postérieurs à la beta 2024 (absents du cache) gardent des valeurs neutres ;
 - **achat / consommation (LOT-25)** : `StartPurchase`, `GenerateItems`,
   `ConsumeItem`, `AddPromoItem`, `TriggerItemDrop` **mutent**
   `g_inventory_items` et réarment 4701+4702 ; vérifié hors-ligne
@@ -370,7 +368,7 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 - le contournement Frida (`BA_UNLOCK=1`) reste disponible et ne dépend pas du
   proxy.
 
-### 8.7 Pas de bundles ni de générateurs dans ce build (prouvé)
+### 8.7 Bundles et générateurs : sources
 
 La question « ajouter les bundles/generators retail » a été instruite ; la
 réponse est **négative**, avec trois preuves indépendantes :
@@ -388,23 +386,17 @@ réponse est **négative**, avec trois preuves indépendantes :
    est pas**. Le binaire n'expose que son constructeur (`0x3E1CA40`) et des AOT
    stubs : la table n'est **jamais chargée**.
 
-Conséquence : les **contenus** de bundle/generator viennent uniquement de la
-propriété d'itemdef `bundle` (`RuntimeBundle`, `0x183E78E40` : `"defid x qty;…"`),
-c'est-à-dire des serveurs Valve, dont les itemdefs ne sont pas livrés.
+Le **build** ne contient pas la table (`EntitlementTable`), mais les itemdefs
+**réels** du cache Steam portent `type=bundle` avec `bundle="<defid>x<qty>;…"` et
+`exchange` (`rarity:common*1`, `3x700;2x75`), lus par `RuntimeBundle` (`0x183E78E40`).
 
-La « boutique » de ce build est **mock** : `MockShopData.asset` (export 2026)
+La « boutique » de ce build reste **mock** : `MockShopData.asset` (export 2026)
 liste `Featured = [14, 25]`, `DailyDeals = [39, 87, 12, 25, 13]`,
-`Bundles = [25, 25, 25]`. Ce sont des `IntKey<Entitlement>` **factices** :
-`12`, `13`, `14`, `25` ne correspondent à aucun entitlement du jeu. Vérification
-`_shop_entitlements_check.py` → **2/10 couverts, 0 `type=bundle`, 0
-`type=generator`**. De même
-`SeasonOneDefinition._paidBattlePassEntitlement._id = 0`.
+`Bundles = [25, 25, 25]` — des `IntKey<Entitlement>` qui ne correspondent à
+aucun itemdef réel (`12,13,14,25`). Ils restent émis en reconstruction
+(`type=item`, `tags=mock_shop`) pour que l'écran de boutique soit résolvable.
 
-⇒ **Aucun bundle/generator retail n'existe à ajouter** ; en fabriquer
-n'exercerait aucun chemin réel et introduirait des entitlements fantômes.
-
-**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
-4 ids référencés mais absents (`12`, `13`, `14`, `25`) sont émis comme itemdefs
-génériques (`type=item`, `tags=mock_shop`, `name=MockShop_<id>`) **sans item**
-— donc résolvables (`EntitlementCache`) mais non possédés. `MockShopData` passe
-de **2/10 à 10/10** entrées résolvables (`_shop_entitlements_check.py`).
+**Servis** : bundles réels `8,9,10,11` (Rarity Exchange), `126–130`, `157–159`
+(`type=bundle` + `bundle` réel, non possédés) ; la boutique mock `12,13,14,25`
+reste `type=item`, `tags=mock_shop` (résolvable, non possédée ; `MockShopData`
+10/10 via `_shop_entitlements_check.py`).

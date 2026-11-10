@@ -1617,6 +1617,26 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   décale les `steam_id` identiques. Fiche `stack/services/16` ; limite
   « 2 instances Unity / 2 comptes Steam » documentée (`16` §7).
 
+## 2026-11-10 — raretés réelles depuis le cache Steam (session 53)
+
+- **Découverte** : le cache Steam local
+  (`userdata/130031416/inventorymsgcache/*.cachedmsg`) contient les **itemdefs
+  réels** de l'App **2820350** (`RGameConsts.SteamApplicationId`) : `name`,
+  `type`, `tags` (`rarity:<common|rare|epic|legendary>`), `price_category`,
+  `exchange`, `bundle`. C'est la **source serveur Valve**, absente du build.
+- **Outil** : `_steam_itemdefs_from_cache.py` → `_steam_itemdefs_real.json`
+  (**132 itemdefs, 62 tags**).
+- **Générateur** : `_steam_inventory_gen.py` sert `tags`/`name`/`price`/
+  `exchange`/`bundle` réels (plus d'heuristique de rareté).
+- **Mesure** : `ba_entcfg_fields.js` → **2 Legendary / 8 Epic / 9 Rare /
+  5 Common** (24 cosmétiques mappés) ; menu groupé par rareté **comme en
+  retail**.
+- **Bundles** : les vrais bundles (`8–11` Rarity Exchange, `126–130`,
+  `157–159`) corrigent la conclusion « aucun bundle » de `steam/16` §8.7
+  (le build ne les contient pas, mais Steam les fournit).
+- **SteamDB** : contacté, répond « pas d'API, utiliser l'API Steam officielle »
+  → arrêt des requêtes ; le cache local fournit les mêmes données.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

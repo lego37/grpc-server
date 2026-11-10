@@ -98,22 +98,18 @@ def main():
     sample_defs = sorted(before)[:30]
     tags_map = {d: prop(lib, d, "tags") for d in sample_defs}
     print("tags(exemples) =", list(tags_map.items())[:3])
-    if EXPECT_RARITY:
-        with_rarity = [d for d, t in tags_map.items()
-                       if t and "rarity" in t.lower()]
-        assert with_rarity, "aucun token 'rarity' dans les 30 premiers defs"
-        d = with_rarity[0]
+    with_rarity = [d for d, t in tags_map.items()
+                   if t and "rarity" in t.lower()]
+    for d in with_rarity:
         t = tags_map[d]
         assert any(n.lower() in t.lower()
                    for n in ("common", "rare", "epic", "legendary")), \
-            "nom de RarityType absent des tags"
-        print("LOT-26 : token rarity present et valide (def %d -> %r)" % (d, t))
-    else:
-        with_rarity = [d for d, t in tags_map.items()
-                       if t and "rarity" in t.lower()]
-        assert not with_rarity, \
-            "token rarity inattendu (defaut = None pour preserver l'ordre)"
-        print("LOT-26 : aucun token rarity (defaut = None, ordre preserve)")
+            "nom de RarityType absent des tags (def %d -> %r)" % (d, t)
+    if EXPECT_RARITY:
+        assert with_rarity, "aucun token 'rarity' dans les 30 premiers defs"
+    print("LOT-26 : %d/%d defs avec token rarity (ex. %r)"
+          % (len(with_rarity), len(tags_map),
+             tags_map[with_rarity[0]] if with_rarity else None))
 
     # LOT-25 : achat d'un itemdef absent (12 = MockShop_12), puis consommation.
     buy = 12

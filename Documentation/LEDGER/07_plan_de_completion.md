@@ -627,8 +627,8 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AJ3 | Achat réel : `StartPurchase` mute `g_inventory_items` + 4701/4702 | **COMPLETED** | `smoke_steam_inventory.py` (122→123→122) ; `ba_purchase_test.js` (`present:true`, `updates:1`) |
 | AJ4 | Consommation réelle : `ConsumeItem` retire la quantité | **COMPLETED** | `smoke_steam_inventory.py` |
 | AJ5 | Rareté : mécanisme retail prouvé (`tags` → `RarityType`) | **COMPLETED** | `EntitlementConfig(InventoryDef)` `0x183E74AF0` |
-| AJ6 | Rareté **opt-in** sans Frida, ordre du menu préservé par défaut | **COMPLETED** | `RARITY_OVERRIDE` ; défaut `_rarity=0` (126/126) ; `--rarity-all` → `_rarity=1` (126/126) |
-| AJ8 | Ordre des cosmétiques restauré | **COMPLETED** | `SelectCosmeticItemComparer` trie par `Rarity` ; défaut `None` → même ordre qu'avant |
+| AJ6 | Raretés **réelles** servies (source serveur Valve) | **COMPLETED** | `_steam_itemdefs_from_cache.py` → `_steam_itemdefs_real.json` (132 itemdefs) ; `ba_entcfg_fields.js` → 2 Legendary / 8 Epic / 9 Rare / 5 Common |
+| AJ8 | Menu groupé par rareté retail | **COMPLETED** | `SelectCosmeticItemComparer` trie par `Rarity` ; tags réels `rarity:*` |
 | AJ7 | Aucune régression du client | **COMPLETED** | login + menu OK ; liens 0 cassé |
 
 ## 2ai. LOT-27 — validation multijoueur (2026-11-09)

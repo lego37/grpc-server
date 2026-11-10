@@ -1,6 +1,10 @@
 """Genere `steam_inventory.txt` pour le proxy Steam (LOT-22/steam).
 
 Sources :
+  - **itemdefs reels** : `_steam_itemdefs_real.json`, extrait du **cache Steam**
+    (`userdata/<id>/inventorymsgcache/*.cachedmsg`, app **2820350**). Chaque
+    itemdef porte `name`, `type`, `tags` (`rarity:<common|rare|epic|legendary>`),
+    `price_category`, `exchange`, `bundle`. Source **retail** (serveur Valve).
   - cosmetiques : `_ent_cosmetics.tsv` (`CosmeticDefinition.EntitlementKey`,
     export 2026, valeurs revérifiées dans les bundles retail) ;
   - unites : `UnitDefinition.EntitlementKey` (offset 0x140), lu dans l'export
@@ -14,7 +18,7 @@ Sources :
 Format (lu par `relay/shim/src/proxy.c`) :
 
     # battle-aces-steam-inventory 1
-    def <itemdefid> type=item tags=rarity_<Nom>;<liste> price_category=none
+    def <itemdefid> type=item tags=<tags> price_category=<pc> [exchange=<ex>] name=<nom>
     item <itemdefid> <quantite>
 
 Rareté (LOT-26, **mécanisme prouvé** par `EntitlementConfig(InventoryDef)`,
@@ -25,10 +29,9 @@ ignoreCase), puis il cherche le nom d'une valeur de `RarityType`
 elle-même est lue puis ignorée.
 
 **Ordre du menu** : `SelectCosmeticItemComparer` trie par `Owned`, puis
-`Rarity`, puis id. Mettre `rarity` sur **tous** les items les force en
-`Common` et **reordonne** le menu. Par défaut, aucun token n'est émis
-(`_rarity = 0 = None`), ce qui préserve l'ordre ; `RARITY_OVERRIDE` (ou
-`--rarity-all`) active la rareté pour les items dont on connaît la valeur.
+`Rarity`, puis id. Comme les raretés **reelles** sont connues, on sert les
+`tags` retail (`rarity:epic`, ...) : le menu est donc groupé par rareté comme en
+retail. `RARITY_OVERRIDE` (ou `--rarity-all`) reste disponible en secours.
 
 Usage :
     python -u _steam_inventory_gen.py                 # sur stdout
@@ -96,6 +99,51 @@ CURRENCY = {2: 100000, 3: 100000}
 MOCK_SHOP = {12: "MockShop_12", 13: "MockShop_13",
              14: "MockShop_14", 25: "MockShop_25"}
 
+# --- itemdefs reels (cache Steam, app 2820350) ----------------------------
+REAL_JSON = os.path.join(A, "_steam_itemdefs_real.json")
+
+# itemdefs `bundle` reels a servir (resolubles, non possedes).
+REAL_BUNDLES = ("8", "9", "10", "11", "126", "127", "128",
+                "129", "130", "157", "158", "159")
+
+
+def load_real():
+    import json
+    try:
+        with open(REAL_JSON, encoding="utf-8") as f:
+            return json.load(f)["itemdefs"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+REAL = load_real()
+
+
+def sanitize(value):
+    """Rend une valeur d'itemdef compatible avec le parseur `cle=valeur`."""
+    if not value:
+        return ""
+    return re.sub(r"\s+", "_", str(value).strip())
+
+
+def real(ent):
+    return REAL.get(str(ent)) or {}
+
+
+def render_def(ent, kind, tags, r, name):
+    """Ligne `def` avec proprietes reelles (price_category, exchange, bundle)."""
+    parts = ["def", str(ent), "type=%s" % kind, "tags=%s" % (tags or kind)]
+    pc = r.get("price_category")
+    parts.append("price_category=%s" % (pc if pc else "None"))
+    ex = r.get("exchange")
+    if ex:
+        parts.append("exchange=%s" % sanitize(ex))
+    bd = r.get("bundle")
+    if bd:
+        parts.append("bundle=%s" % sanitize(bd))
+    parts.append("name=%s" % (sanitize(name) or ("Item_%s" % ent)))
+    return " ".join(parts)
+
 
 def rarity_of(dev_name):
     """Lit `ExplicitRarity` dans l'export 2026 (fallback 1)."""
@@ -144,16 +192,15 @@ def render():
             continue
         ent = int(ent)
         seen.add(ent)
-        tag = TAG.get(int(label), "cosmetic")
-        rar = RARITY_OVERRIDE.get(ent)
-        if RARITY_ALL and rar is None:
-            rar = 1
-        rar_tag = None
-        if rar is not None and 0 <= rar <= 4:
-            rar_tag = "rarity_%s" % RARITY_NAME[rar]
-        tags = "%s;%s" % (rar_tag, tag) if rar_tag else tag
-        lines.append("def %d type=item tags=%s price_category=None "
-                     "name=%s" % (ent, tags, dev))
+        r = real(ent)
+        rank = RARITY_OVERRIDE.get(ent)
+        if RARITY_ALL and rank is None:
+            rank = 1
+        rar_tag = ("rarity_%s" % RARITY_NAME[rank]) if (
+            rank is not None and 0 <= rank <= 4) else None
+        tags = r.get("tags") or rar_tag or TAG.get(int(label), "cosmetic")
+        name = r.get("name") or dev
+        lines.append(render_def(ent, "item", tags, r, name))
         lines.append("item %d 1" % ent)
 
     # ---- unites ----------------------------------------------------------
@@ -167,8 +214,9 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=unit "
-                     "price_category=None name=%s" % (ent, name))
+        r = real(ent)
+        lines.append(render_def(ent, "item", r.get("tags") or "unit", r,
+                                r.get("name") or name))
         lines.append("item %d 1" % ent)
 
     # ---- monnaie ---------------------------------------------------------
@@ -176,8 +224,9 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=currency "
-                     "price_category=None name=Currency_%d" % (ent, ent))
+        r = real(ent)
+        lines.append(render_def(ent, "item", r.get("tags") or "currency", r,
+                                r.get("name") or ("Currency_%d" % ent)))
         lines.append("item %d %d" % (ent, qty))
 
     # ---- boutique mock (def seule : non possedee, donc achetable) ---------
@@ -185,13 +234,22 @@ def render():
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append("def %d type=item tags=mock_shop "
-                     "price_category=None name=%s" % (ent, name))
+        lines.append(render_def(ent, "item", "mock_shop", {}, name))
+
+    # ---- bundles reels (def seule : resolubles, non possedes) -------------
+    for bid in REAL_BUNDLES:
+        if bid in seen:
+            continue
+        r = real(bid)
+        if not r:
+            continue
+        seen.add(bid)
+        lines.append(render_def(bid, "bundle", r.get("tags") or "bundle",
+                                r, r.get("name")))
 
     out = ["# battle-aces-steam-inventory 1"]
-    out.append("# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (%d) "
-               "+ monnaie (%d) + boutique mock (%d) -> %d itemdef(s)"
-               % (len(nz_units), len(CURRENCY), len(MOCK_SHOP), len(seen)))
+    out.append("# sources : itemdefs reels (cache Steam app 2820350) + "
+               "EntitlementKey assets -> %d itemdef(s)" % len(seen))
     out.extend(lines)
     out.append("# %d itemdef(s)" % len(seen))
     return "\n".join(out) + "\n"

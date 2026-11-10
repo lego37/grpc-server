@@ -15,6 +15,7 @@ Afficher la rareté (bordure/couleur) d'un cosmétique ou d'une unité.
 | `CosmeticDefinition.IsRarityInferredFromEntitlement` | `0x183E0EB50` |
 | `CosmeticDefinition.EntitlementKey` | `+0x54` |
 | `EntitlementVM.Rarity` | lit `EntitlementConfig.Rarity` |
+| `SelectCosmeticItemComparer.Compare` | `0x183B6A550` (tri du menu) |
 
 ## Flux
 
@@ -25,7 +26,7 @@ itemdef Steam (GetItemDefinitionProperty "tags")
     -> EntitlementVM.Rarity -> bordure / couleur
 ```
 
-## Mécanisme prouvé (2026-11-09)
+## Mécanisme prouvé
 
 `EntitlementConfig(InventoryDef)` (`0x183E74AF0`) :
 
@@ -41,89 +42,79 @@ itemdef Steam (GetItemDefinitionProperty "tags")
 4. la propriété `rarity` est lue puis **ignorée** (chaînes `"rarity"` +
    `" ignored."`).
 
-⇒ **Le format qui active la rareté est `tags=rarity_<Nom>;...`** (toute chaîne
-contenant à la fois `rarity` et un nom de `RarityType`).
+## Source des valeurs : itemdefs réels (cache Steam)
 
-## Implémentation (dans le proxy, sans Frida)
-
-`serveur/analysis/_steam_inventory_gen.py` émet, **par défaut**, un tag **sans**
-token `rarity` :
+Les itemdefs sont **côté serveur Valve**, servis par
+`ISteamInventory::GetItemDefinitionIDs/GetItemDefinitionProperty`. Le client
+Steam les met en cache localement :
 
 ```text
-def <id> type=item tags=<tag> price_category=None name=<nom>
-item <id> <quantite>
+<Steam>\userdata\<accountid>\inventorymsgcache\*.cachedmsg
 ```
 
-⇒ `_rarity = 0` (None) : c'est le **défaut retail quand l'itemdef ne porte pas
-de rareté**, et cela **préserve l'ordre du menu** (voir ci-dessous).
+pour l'App **2820350** (`RGameConsts.SteamApplicationId`). Format réel observé :
 
-Pour un item dont la rareté est connue, ajouter son id à `RARITY_OVERRIDE` :
-le générateur émet alors `tags=rarity_<Nom>;<tag>`. `--rarity-all` force
-`Common` partout (démonstration).
-
-**Ordre du menu (important)** : `SelectCosmeticItemComparer` (`0x183B6A550`)
-trie par `Owned`, puis **`Rarity` (décroissant)**, puis id. Forcer `Common` sur
-**tous** les items les fait passer de `None` à `Common` et **réordonne** le menu
-(les items à entitlement quittent leur groupe). C'est pourquoi le défaut est
-`None` ; n'activer la rareté que sur les items dont la valeur est prouvée.
-
-## Mesure
-
-| Catalogue | `tags` | `_rarity` | Ordre |
-|---|---|---|---|
-| défaut (sans token) | `army_color` | `0` (None) — 126/126 | préservé |
-| `--rarity-all` | `rarity_Common;army_color` | `1` (Common) — 126/126 | réordonné par rareté |
-
-Mesure : `ba_entcfg_fields.js` (2026-11-09) : `rarity:0` sur 126/126 avec le
-catalogue par défaut ; `rarity:1` sur 126/126 avec `--rarity-all`.
-
-## Contraintes
-
-- Le ctor est **rejoué** à chaque `OnSteamDefinitionsUpdated` (4702) : la
-  rareté est relue depuis `tags` à chaque reconstruction.
-- `_rarity` est un `int32` simple (écriture sûre si l'on patche).
-- La recherche est **ignoreCase** et par **sous-chaîne** : éviter les noms
-  ambigus (`Rare` ne doit pas apparaître dans un autre tag).
-
-## Exemples techniques
-
-```text
-# catalogue (steam_inventory.txt)
-def 47 type=item tags=rarity_Common;army_color price_category=None name=ArmyColor_016
-item 47 1
+```json
+{ "appid":2820350, "itemdefid":"47", "type":"item",
+  "tags":"rarity:epic", "name":"ArmyColor_Hunter",
+  "price_category":"1;VLV300", ... }
 ```
 
-```js
-// lecture cote client (ba_entcfg_fields.js)
-rarity: cfg.add(0x38).readS32()   // 1 = Common, 0 = None
-```
+Extraction **reproductible** :
+`serveur/analysis/_steam_itemdefs_from_cache.py` →
+`serveur/analysis/_steam_itemdefs_real.json` (**132 itemdefs, 62 avec tags**).
+
+`_steam_inventory_gen.py` sert le `tags` réel (ex. `rarity:epic`) et le `name`
+réel ; les ids absents du cache gardent `_rarity = 0` (inconnu).
+
+## Ordre du menu
+
+`SelectCosmeticItemComparer` (`0x183B6A550`) trie par `Owned`, puis **`Rarity`
+(décroissant)**, puis id. Comme on sert les raretés **réelles**, le menu est
+groupé **comme en retail** (Legendary → Epic → Rare → Common → None).
+
+## Mesure (build `37822`, 2026-11-09)
+
+`ba_entcfg_fields.js` → 126 `EntitlementConfig` :
+
+| `_rarity` | Nom | Nombre |
+|---|---|---:|
+| 4 | Legendary | 2 |
+| 3 | Epic | 8 |
+| 2 | Rare | 9 |
+| 1 | Common | 5 |
+| 0 | None | 114 |
+
+Échantillon : `key=47 → 3 (Epic)`, `48 → 2 (Rare)`, `50 → 1 (Common)`,
+`45 → 4 (Legendary)`.
 
 ## Recette
 
 ```powershell
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
-# defaut : ordre du menu preserve (_rarity = 0)
+python -u _steam_itemdefs_from_cache.py          # _steam_itemdefs_real.json
 python -u _steam_inventory_gen.py --out _steam_inventory.txt
-# variante : rareté Common partout (reordonne le menu)
-python -u _steam_inventory_gen.py --rarity-all --out _steam_inventory_rarity.txt
 Copy-Item _steam_inventory.txt `
   'E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_inventory.txt' -Force
 # relancer le jeu, puis :
 cd 'E:\Battle Aces (Beta)\work'
 node serveur\analysis\frida_run.mjs serveur\analysis\ba_entcfg_fields.js `
-     serveur\frontemu\frida_entcfg_rarity.log
-# attendu (defaut) : 126 lignes "rarity":0
-# attendu (--rarity-all) : 126 lignes "rarity":1
+     serveur\frontemu\frida_entcfg_real.log
+# attendu : distribution 2/8/9/5 (legendary/epic/rare/common) + 114 None
 ```
+
+## Contraintes
+
+- Les cachedmsg datent de la **beta 2024** ; les items ajoutés ensuite (ids
+  `137`, `165+`, `169+`, `2xx`) n'y sont pas → `None` (inconnu).
+- La recherche est **ignoreCase** et par **sous-chaîne** : éviter les noms
+  ambigus (`Rare` ne doit pas apparaître dans un autre tag).
+- Le ctor est rejoué à chaque 4702 : la rareté est relue depuis `tags`.
 
 ## Limites
 
-- Les **valeurs retail** par item (itemdefs Valve) ne sont pas livrées : aucune
-  valeur par défaut n'est inventée. Un item n'affiche une rareté que si son id
-  est dans `RARITY_OVERRIDE` (limite externe).
-- La rareté est un **critère de tri** : l'activer sur tous les items réordonne
-  le menu (comportement du jeu, pas un bug du proxy).
-- `EntitlementDefinition` (asset retail) n'existe pas dans le build ; la
-  rareté vient bien de l'itemdef, pas de cet asset.
+- Aucune : les raretés connues proviennent de la **source serveur retail**
+  (cache Steam). Les ids non couverts restent `None`, comme un itemdef sans
+  `tags` (comportement retail).
 
 Voir aussi [`../../steam/17_proprietes_itemdefs.md`](../../steam/17_proprietes_itemdefs.md) §3.

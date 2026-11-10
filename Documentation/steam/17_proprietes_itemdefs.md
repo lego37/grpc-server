@@ -70,13 +70,15 @@ contenant à la fois `rarity` et le nom d'un `RarityType`).
 (`+0x28`, = 1 partout dans l'export) est court-circuité ; c'est donc bien le
 `tags` de l'itemdef qui pilote la bordure.
 
-**Valeur par item** : les itemdefs Valve retail ne sont pas livrés. Par défaut,
-`_steam_inventory_gen.py` n'émet **aucun** token `rarity` (`_rarity = 0 = None`),
-ce qui **préserve l'ordre du menu** (`SelectCosmeticItemComparer` trie par
-`Owned`, puis `Rarity`, puis id). Pour un item dont la rareté est prouvée,
-l'ajouter à `RARITY_OVERRIDE` (le générateur émet alors
-`tags=rarity_<Nom>;<tag>`) ; `--rarity-all` force `Common` partout et
-**réordonne** le menu (démonstration).
+**Valeur par item** : les itemdefs sont **côté serveur Valve** et le client
+Steam les **met en cache** (`userdata/<id>/inventorymsgcache/*.cachedmsg`, app
+`2820350`) : ils portent `tags=rarity:<common|rare|epic|legendary>`, `name`,
+`price_category`, `exchange`, `bundle`. Source extraite par
+`serveur/analysis/_steam_itemdefs_from_cache.py` →
+[`_steam_itemdefs_real.json`](../../serveur/analysis/_steam_itemdefs_real.json)
+(132 itemdefs). `_steam_inventory_gen.py` sert ces valeurs ; les ids absents du
+cache gardent `_rarity = 0` (inconnu). Mesure : 24 items mappés
+(2 Legendary, 8 Epic, 9 Rare, 5 Common).
 
 ## 4. `price_category` — `SteamPrice`
 
@@ -165,8 +167,9 @@ public enum RarityType          { None = 0, Common = 1, Rare = 2, Epic = 3,
 
 ```text
 def <itemdefid> type=<Item|Bundle|Generator> \
-    tags=[rarity_<RarityType>;]<tag libre>... \
+    tags=<tags retail, ex. rarity:epic> \
     price_category=<SteamPrice> \
+    [exchange=<...>] [bundle=<...>] \
     name=<nom>
 # puis, selon le type :
 #   type=bundle     -> bundle=<defid>x<qty>;...

@@ -1,36 +1,36 @@
 # battle-aces-steam-inventory 1
-# CosmeticDefinition.EntitlementKey (74) + UnitDefinition (46) + monnaie (2) + boutique mock (4) -> 126 itemdef(s)
-def 47 type=item tags=army_color price_category=None name=ArmyColor_016
+# sources : itemdefs reels (cache Steam app 2820350) + EntitlementKey assets -> 138 itemdef(s)
+def 47 type=item tags=rarity:epic price_category=1;VLV300 name=ArmyColor_Hunter
 item 47 1
-def 48 type=item tags=army_color price_category=None name=ArmyColor_017
+def 48 type=item tags=rarity:rare price_category=1;VLV50 name=ArmyColor_Iron
 item 48 1
-def 50 type=item tags=army_color price_category=None name=ArmyColor_019
+def 50 type=item tags=rarity:common price_category=1;VLV50 name=ArmyColor_Medical
 item 50 1
-def 39 type=item tags=army_color price_category=None name=ArmyColor_002_Corona
+def 39 type=item tags=rarity:common price_category=1;VLV25 name=ArmyColor_Barbershop
 item 39 1
-def 40 type=item tags=army_color price_category=None name=ArmyColor_003_HeavyU
+def 40 type=item tags=rarity:common price_category=1;VLV25 name=ArmyColor_Black
 item 40 1
-def 41 type=item tags=army_color price_category=None name=ArmyColor_004_FHC
+def 41 type=item tags=rarity:common price_category=1;VLV25 name=ArmyColor_Blue
 item 41 1
-def 42 type=item tags=army_color price_category=None name=ArmyColor_005_Iron
+def 42 type=item tags=rarity:rare price_category=1;VLV50 name=ArmyColor_Corona
 item 42 1
-def 43 type=item tags=army_color price_category=None name=ArmyColor_006_NP
+def 43 type=item tags=rarity:epic price_category=None name=ArmyColor_006_NP
 item 43 1
-def 44 type=item tags=army_color price_category=None name=ArmyColor_007_Sen
+def 44 type=item tags=rarity:rare price_category=1;VLV50 name=ArmyColor_Ghosts
 item 44 1
-def 45 type=item tags=army_color price_category=None name=ArmyColor_008_Ghost
+def 45 type=item tags=rarity:legendary price_category=1;VLV500 name=ArmyColor_Gold
 item 45 1
-def 36 type=item tags=cosmetic price_category=None name=Banner_003
+def 36 type=item tags=rarity:epic price_category=None name=Banner_003
 item 36 1
-def 148 type=item tags=cosmetic price_category=None name=Banner_009
+def 148 type=item tags=rarity:rare price_category=None name=Banner_009
 item 148 1
-def 160 type=item tags=cosmetic price_category=None name=Banner_011
+def 160 type=item tags=rarity:rare price_category=None name=Banner_011
 item 160 1
-def 161 type=item tags=cosmetic price_category=None name=Banner_012
+def 161 type=item tags=rarity:common price_category=None name=Banner_012
 item 161 1
 def 221 type=item tags=cosmetic price_category=None name=Banner_021
 item 221 1
-def 146 type=item tags=cosmetic price_category=None name=Emote_008
+def 146 type=item tags=rarity:rare price_category=None name=Emote_008
 item 146 1
 def 165 type=item tags=cosmetic price_category=None name=Emote_014
 item 165 1
@@ -106,19 +106,19 @@ def 225 type=item tags=cosmetic price_category=None name=Emote_049
 item 225 1
 def 226 type=item tags=cosmetic price_category=None name=Emote_050
 item 226 1
-def 63 type=item tags=cosmetic price_category=None name=Fatality_002
+def 63 type=item tags=rarity:legendary price_category=None name=Fatality_002
 item 63 1
-def 65 type=item tags=cosmetic price_category=None name=HQ_002
+def 65 type=item tags=rarity:epic price_category=None name=HQ_002
 item 65 1
-def 152 type=item tags=cosmetic price_category=None name=HQ_005
+def 152 type=item tags=rarity:rare price_category=None name=HQ_005
 item 152 1
 def 202 type=item tags=cosmetic price_category=None name=HQ_007
 item 202 1
 def 137 type=item tags=portrait price_category=None name=Portrait_003
 item 137 1
-def 139 type=item tags=portrait price_category=None name=Portrait_005
+def 139 type=item tags=rarity:epic price_category=None name=Portrait_005
 item 139 1
-def 153 type=item tags=portrait price_category=None name=Portrait_009
+def 153 type=item tags=rarity:rare price_category=None name=Portrait_009
 item 153 1
 def 198 type=item tags=portrait price_category=None name=Portrait_016
 item 198 1
@@ -128,7 +128,7 @@ def 236 type=item tags=portrait price_category=None name=Portrait_022
 item 236 1
 def 254 type=item tags=portrait price_category=None name=Portrait_023
 item 254 1
-def 197 type=item tags=cosmetic price_category=None name=ResBase_003
+def 197 type=item tags=rarity:epic price_category=None name=ResBase_003
 item 197 1
 def 209 type=item tags=cosmetic price_category=None name=ResBase_006
 item 209 1
@@ -136,116 +136,128 @@ def 238 type=item tags=cosmetic price_category=None name=ResBase_009
 item 238 1
 def 240 type=item tags=cosmetic price_category=None name=ResBase_011
 item 240 1
-def 32 type=item tags=cosmetic price_category=None name=Spray_002
+def 32 type=item tags=rarity:rare price_category=None name=Spray_002
 item 32 1
 def 256 type=item tags=cosmetic price_category=None name=Spray_003
 item 256 1
 def 246 type=item tags=cosmetic price_category=None name=Spray_014
 item 246 1
-def 156 type=item tags=cosmetic price_category=None name=Worker_004
+def 156 type=item tags=rarity:epic price_category=None name=Worker_004
 item 156 1
 def 211 type=item tags=cosmetic price_category=None name=Worker_005
 item 211 1
 def 253 type=item tags=cosmetic price_category=None name=Worker_012
 item 253 1
-def 112 type=item tags=unit price_category=None name=UnitDefinition_AdvancedBlink
+def 112 type=item tags=unit price_category=None exchange=3x700;2x75 name=Advanced_Blink
 item 112 1
-def 95 type=item tags=unit price_category=None name=UnitDefinition_AdvancedDestroyer
+def 95 type=item tags=unit price_category=None exchange=3x500;2x75 name=Advanced_Destroyer
 item 95 1
-def 122 type=item tags=unit price_category=None name=UnitDefinition_AdvancedMortar
+def 122 type=item tags=unit price_category=None exchange=3x5000;2x75 name=Advanced_Mortar
 item 122 1
-def 99 type=item tags=unit price_category=None name=UnitDefinition_AdvancedRecall
+def 99 type=item tags=unit price_category=None exchange=3x700;2x75 name=Advanced_Recall
 item 99 1
-def 92 type=item tags=unit price_category=None name=UnitDefinition_Advancedbot
+def 92 type=item tags=unit price_category=None exchange=3x700;2x75 name=Advancedbot
 item 92 1
-def 74 type=item tags=unit price_category=None name=UnitDefinition_Airship
+def 74 type=item tags=unit price_category=None name=Airship
 item 74 1
-def 87 type=item tags=unit price_category=None name=UnitDefinition_Artillery
+def 87 type=item tags=unit price_category=None exchange=3x400;2x75 name=Artillery
 item 87 1
-def 90 type=item tags=unit price_category=None name=UnitDefinition_Assaultbot
+def 90 type=item tags=unit price_category=None exchange=3x700;2x50 name=Assaultbot
 item 90 1
-def 111 type=item tags=unit price_category=None name=UnitDefinition_Beetle
+def 111 type=item tags=unit price_category=None exchange=3x500;2x75 name=Beetle
 item 111 1
-def 101 type=item tags=unit price_category=None name=UnitDefinition_Behemoth
+def 101 type=item tags=unit price_category=None exchange=3x500;2x75 name=Behemoth
 item 101 1
-def 85 type=item tags=unit price_category=None name=UnitDefinition_Blaster
+def 85 type=item tags=unit price_category=None exchange=3x300;2x50 name=Blaster
 item 85 1
-def 94 type=item tags=unit price_category=None name=UnitDefinition_Blink
+def 94 type=item tags=unit price_category=None exchange=3x200;2x30 name=Blink
 item 94 1
-def 81 type=item tags=unit price_category=None name=UnitDefinition_BlinkHunter
+def 81 type=item tags=unit price_category=None exchange=3x400;2x50 name=Blink_Hunter
 item 81 1
-def 110 type=item tags=unit price_category=None name=UnitDefinition_Bomber
+def 110 type=item tags=unit price_category=None exchange=3x500;2x30 name=Bomber
 item 110 1
-def 75 type=item tags=unit price_category=None name=UnitDefinition_Bulwark
+def 75 type=item tags=unit price_category=None name=Bulwark
 item 75 1
-def 71 type=item tags=unit price_category=None name=UnitDefinition_Crossbow
+def 71 type=item tags=unit price_category=None name=Crossbow
 item 71 1
-def 82 type=item tags=unit price_category=None name=UnitDefinition_Crusader
+def 82 type=item tags=unit price_category=None exchange=3x400;2x50 name=Crusader
 item 82 1
-def 98 type=item tags=unit price_category=None name=UnitDefinition_Destroyer
+def 98 type=item tags=unit price_category=None exchange=3x500;2x50 name=Destroyer
 item 98 1
-def 104 type=item tags=unit price_category=None name=UnitDefinition_Dragonfly
+def 104 type=item tags=unit price_category=None exchange=3x500;2x75 name=Dragonfly
 item 104 1
-def 117 type=item tags=unit price_category=None name=UnitDefinition_Falcon
+def 117 type=item tags=unit price_category=None exchange=3x700;2x50 name=Falcon
 item 117 1
-def 106 type=item tags=unit price_category=None name=UnitDefinition_FlakTurret
+def 106 type=item tags=unit price_category=None exchange=3x300;2x30 name=Flak_Turret
 item 106 1
-def 91 type=item tags=unit price_category=None name=UnitDefinition_Gargantua
+def 91 type=item tags=unit price_category=None exchange=3x1500;2x100 name=Gargantua
 item 91 1
 def 217 type=item tags=unit price_category=None name=UnitDefinition_GuardianShield
 item 217 1
-def 78 type=item tags=unit price_category=None name=UnitDefinition_Gunbot
+def 78 type=item tags=unit price_category=None exchange=3x300;2x30 name=Gunbot
 item 78 1
-def 109 type=item tags=unit price_category=None name=UnitDefinition_HeavyHunter
+def 109 type=item tags=unit price_category=None exchange=3x700;2x50 name=Heavy_Hunter
 item 109 1
-def 120 type=item tags=unit price_category=None name=UnitDefinition_Hornet
+def 120 type=item tags=unit price_category=None exchange=3x700;2x50 name=Hornet
 item 120 1
-def 89 type=item tags=unit price_category=None name=UnitDefinition_Katbus
+def 89 type=item tags=unit price_category=None exchange=3x1500;2x75 name=Katbus
 item 89 1
-def 70 type=item tags=unit price_category=None name=UnitDefinition_Knight
+def 70 type=item tags=unit price_category=None name=Knight
 item 70 1
-def 105 type=item tags=unit price_category=None name=UnitDefinition_Kraken
+def 105 type=item tags=unit price_category=None exchange=3x1500;2x100 name=Kraken
 item 105 1
-def 107 type=item tags=unit price_category=None name=UnitDefinition_Locust
+def 107 type=item tags=unit price_category=None exchange=3x700;2x50 name=Locust
 item 107 1
-def 93 type=item tags=unit price_category=None name=UnitDefinition_Mammoth
+def 93 type=item tags=unit price_category=None exchange=3x400;2x30 name=Mammoth
 item 93 1
-def 114 type=item tags=unit price_category=None name=UnitDefinition_MissileBot
+def 114 type=item tags=unit price_category=None exchange=3x400;2x50 name=MissileBot
 item 114 1
-def 119 type=item tags=unit price_category=None name=UnitDefinition_Mortar
+def 119 type=item tags=unit price_category=None exchange=3x700;2x50 name=Mortar
 item 119 1
-def 76 type=item tags=unit price_category=None name=UnitDefinition_Predator
+def 76 type=item tags=unit price_category=None exchange=3x700;2x75 name=Predator
 item 76 1
-def 96 type=item tags=unit price_category=None name=UnitDefinition_Recall
+def 96 type=item tags=unit price_category=None name=Recall
 item 96 1
-def 113 type=item tags=unit price_category=None name=UnitDefinition_RecallHunter
+def 113 type=item tags=unit price_category=None exchange=3x700;2x50 name=Recall_Hunter
 item 113 1
-def 83 type=item tags=unit price_category=None name=UnitDefinition_RecallShocker
+def 83 type=item tags=unit price_category=None exchange=3x700 name=Recall_Shocker
 item 83 1
-def 103 type=item tags=unit price_category=None name=UnitDefinition_Scorpion
+def 103 type=item tags=unit price_category=None exchange=3x500;2x75 name=Scorpion
 item 103 1
-def 79 type=item tags=unit price_category=None name=UnitDefinition_Shade
+def 79 type=item tags=unit price_category=None exchange=3x300;2x50 name=Shade
 item 79 1
-def 84 type=item tags=unit price_category=None name=UnitDefinition_Shocker
+def 84 type=item tags=unit price_category=None exchange=3x300;2x30 name=Shocker
 item 84 1
-def 86 type=item tags=unit price_category=None name=UnitDefinition_Sniper
+def 86 type=item tags=unit price_category=None exchange=3x700;2x50 name=Sniper
 item 86 1
-def 115 type=item tags=unit price_category=None name=UnitDefinition_Stinger
+def 115 type=item tags=unit price_category=None exchange=3x700;2x75 name=Stinger
 item 115 1
-def 116 type=item tags=unit price_category=None name=UnitDefinition_SwiftShocker
+def 116 type=item tags=unit price_category=None exchange=3x400;2x75 name=Swift_Shocker
 item 116 1
-def 100 type=item tags=unit price_category=None name=UnitDefinition_Turret
+def 100 type=item tags=unit price_category=None exchange=3x400;2x50 name=Turret
 item 100 1
-def 102 type=item tags=unit price_category=None name=UnitDefinition_Valkyrie
+def 102 type=item tags=unit price_category=None exchange=3x500;2x75 name=Valkyrie
 item 102 1
-def 118 type=item tags=unit price_category=None name=UnitDefinition_Wasp
+def 118 type=item tags=unit price_category=None exchange=3x400;2x50 name=Wasp
 item 118 1
-def 2 type=item tags=currency price_category=None name=Currency_2
+def 2 type=item tags=currency price_category=1;VLV100 name=Ace_Points_(Hard_Currency)
 item 2 100000
-def 3 type=item tags=currency price_category=None name=Currency_3
+def 3 type=item tags=currency price_category=1;VLV25 name=War_Credits_(Soft_Currency)
 item 3 100000
 def 12 type=item tags=mock_shop price_category=None name=MockShop_12
 def 13 type=item tags=mock_shop price_category=None name=MockShop_13
 def 14 type=item tags=mock_shop price_category=None name=MockShop_14
 def 25 type=item tags=mock_shop price_category=None name=MockShop_25
-# 126 itemdef(s)
+def 8 type=bundle tags=bundle price_category=None exchange=rarity:common*1 bundle=2x10 name=Rarity_Exchange_-_Common
+def 9 type=bundle tags=bundle price_category=None exchange=rarity:rare*1 bundle=2x25 name=Rarity_Exchange_-_Rare
+def 10 type=bundle tags=rarity:epic price_category=None exchange=rarity:epic*1 bundle=2x50 name=Rarity_Exchange_-_Epic
+def 11 type=bundle tags=bundle price_category=None exchange=rarity:legendary*1 bundle=2x100 name=Rarity_Exchange_-_Legendary
+def 126 type=bundle tags=bundle price_category=None bundle=3x600 name=Reward_-_ProvingGrounds_-_600_WarCredits
+def 127 type=bundle tags=bundle price_category=None bundle=3x5 name=Reward_-_EndOfGame_-_5_WarCredits
+def 128 type=bundle tags=bundle price_category=None bundle=3x8 name=Reward_-_EndOfGame_-_8_WarCredits
+def 129 type=bundle tags=bundle price_category=None bundle=3x40 name=Reward_-_EndOfGame_-_40_WarCredits
+def 130 type=bundle tags=bundle price_category=None bundle=3x50 name=Reward_-_EndOfGame_-_50_WarCredits
+def 157 type=bundle tags=bundle price_category=None bundle=3x400 name=Reward_-_ProvingGrounds_-_400_WarCredits
+def 158 type=bundle tags=bundle price_category=None bundle=3x140 name=Reward_-_BP_-_FREE_WC
+def 159 type=bundle tags=bundle price_category=None bundle=3x80 name=Reward_-_BP_-_PAID_WC
+# 138 itemdef(s)
