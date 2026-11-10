@@ -110,6 +110,7 @@ calculer la progression et convertit le résultat.
 | 9 | `MatchmakingService` | `MatchmakingConnection` | front | entrée/sortie de file, formation du match | [`09_matchmaking_service.md`](09_matchmaking_service.md) |
 | 10 | `PartyService` | `PartyConnection` | front | invitations, groupe, lobby, inventaire | [`10_party_service.md`](10_party_service.md) |
 | 11 | `RewardService` | `RewardConnection` | front et/ou serveur de jeu | fin de partie, réconciliation, événement périodique | [`11_reward_service.md`](11_reward_service.md) |
+| 11b | RewardService (implémentation) | — | FrontEmu | XP quêtes, notes, idempotence, persistance | [`12_reward_service_mise_en_oeuvre.md`](12_reward_service_mise_en_oeuvre.md) |
 | — | **Serveur de référence** | FrontEmu (`FrontConnection` + `GameConnection` + discovery) | — | implémentation de test complète | [`12_serveur_de_reference.md`](12_serveur_de_reference.md) |
 
 Le client retail n'ouvre **que** `FrontConnection` et `GameConnection`. Les

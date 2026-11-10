@@ -1711,6 +1711,30 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `daily login : 7 jour(s) reels servis (track_id=1)`.
   Fiche [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md).
 
+## 2026-11-10 — RewardService : XP, quêtes, notes (session 56)
+
+- **Constat** : le serveur ne calculait rien en fin de partie ; il renvoyait la
+  progression du login. Le contrat complet existait
+  (`reseau_et_steam/services/11_reward_service.md`, 844 lignes) mais n'était pas
+  implémenté.
+- **Assets** : `_quests_from_assets.py` → **65 quêtes réelles** (`QuestTable` +
+  `QuestDefinition`) + planning journalier (21 entrées). Les quêtes récompensent
+  la stat 2 (`REWARD_TYPE_STAT`, `TOTAL_XP_EARNED`) : c'est la **seule source
+  d'XP prouvée** (aucun asset d'XP par partie).
+- **Mesure clé** : le client n'envoie **NI** `players` **NI**
+  `winning_alliance_id` **NI** `game_mode` **NI** `update_rating` (dump
+  `resultats/20261110-205841_partie.json`). Le gagnant se déduit de
+  `game_analytics_stats.army_conceded` (`[false,true,…]`).
+- **Implémentation** : `reward_service.py` (module) + câblage `front_emu.py`
+  (`apply_reward_login`, `build_end_of_game_response`, réconciliation,
+  `service_event_notification`). Idempotence `(game_handle, joueur)`,
+  persistance `reward_state.json`.
+- **Tests** : `smoke_reward_service.py` **5/5** (login 4 quêtes, XP 0→1500,
+  5 `new_rewards`, idempotence, notes 1500→1516 persistées, `process_game`).
+  Login live : `RewardService : ... 4 quete(s) du jour` +
+  `service_event_notification : 4 quete(s)`.
+- **Doc** : [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md).
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

@@ -4,9 +4,11 @@
 et les notes à la fin d'une partie, lors d'une réconciliation et lors d'un
 événement périodique.
 
-**C'est le service qui manque au FrontEmu actuel.** Le client retail ne s'y
-connecte pas : il reçoit le résultat final par
-`GameClientConsumer.end_of_game_response` (tag 17) ou par
+**C'est le service qui manquait au FrontEmu d'origine ; il est désormais
+implémenté** (`serveur/frontemu/reward_service.py`, LOT-34) : voir
+[`12_reward_service_mise_en_oeuvre.md`](12_reward_service_mise_en_oeuvre.md).
+Le client retail ne se connecte pas à `RewardService` : il reçoit le résultat
+final par `GameClientConsumer.end_of_game_response` (tag 17) ou par
 `FrontClientConsumer.reconcile_progression_response` (tag 34). `RewardService`
 est un flux **serveur à serveur**.
 

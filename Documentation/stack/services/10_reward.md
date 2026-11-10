@@ -70,3 +70,8 @@ Get-Content 'E:\Battle Aces (Beta)\work\serveur\frontemu\front_emu.log' |
 
 Le catalogue de récompenses retail n'est pas livré ; FrontEmu sert un contenu
 local (comme `MockShopData`).
+
+**Depuis LOT-34**, l'XP, les victoires, les quêtes journalières (assets réels),
+le login quotidien et les notes sont calculés et **persistés** par le
+`RewardService` monolithique (`serveur/frontemu/reward_service.py`) : voir
+[`../../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md).

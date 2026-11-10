@@ -695,6 +695,19 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AP4 | Daily login : clé `track_id` correcte + 7 jours réels | **COMPLETED** | `_dailylogin_from_assets.py` → `_dailylogin_real.json` ; `_dailylogin_fill_state` |
 | AP5 | Tests + doc | **COMPLETED** | `smoke_proving_grounds.py` 4/4 (dont `end_of_game_response` PG=6/BP=9+11/daily=7) ; [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md) |
 
+## 2ao. LOT-34 — RewardService monolithique (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AQ1 | Extraire les 65 quêtes réelles + planning journalier | **COMPLETED** | `_quests_from_assets.py` → `_quests_real.json` (65) + `_dailyquests_schedule.json` (21) |
+| AQ2 | XP de saison depuis les récompenses de quête (stat 2) | **COMPLETED** | `reward_service.apply_end_of_game` ; `smoke : XP 0→1500` |
+| AQ3 | Quêtes journalières réelles servies au login + progression | **COMPLETED** | 4 quêtes (25/6/11/60) ; `lr.daily_quests` + `pd.progression.daily_quests` |
+| AQ4 | Victoires déduites de `army_conceded` (le client n'envoie rien) | **COMPLETED** | dump `resultats/20261110-205841_partie.json` `armyConceded=[false,true,…]` |
+| AQ5 | Notes persistées (Elo, reconstruction) | **COMPLETED** | `smoke : mmr 1500→1516` ; relogin → 1516 |
+| AQ6 | Idempotence par `(game_handle, joueur)` | **COMPLETED** | `smoke : meme game_handle -> XP inchangee` |
+| AQ7 | Login quotidien + `service_event_notification` | **COMPLETED** | journal : `service_event_notification : 4 quete(s)` |
+| AQ8 | Tests + doc | **COMPLETED** | `smoke_reward_service.py` 5/5 (dont `process_game`) ; [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md) |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

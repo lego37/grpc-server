@@ -53,6 +53,7 @@ import discovery_server_pb_pb2_grpc as disc_grpc
 import game_pb_pb2_grpc as game_grpc
 import replay_dec
 import backend_services
+import reward_service
 
 POOL = descriptor_pool.Default()
 CFG = None
@@ -887,6 +888,7 @@ def fill_battle_pass(cfg, cs, pp):
     ent_id = real.get("paid_entitlement_id") or 3
     cs.battle_pass.battle_pass_entitlement_id = ent_id
     if real.get("free") and real.get("paid"):
+        cfg.bp_config = []
         for name, bp, items, prog in (
                 ("gratuit", cs.battle_pass.battle_pass_free,
                  real["free"], real.get("free_progression_id", 1)),
@@ -897,6 +899,12 @@ def fill_battle_pass(cfg, cs, pp):
                           if d["required_progress"] <= xp)
             log("    battle pass %s (reel, id %d) : %d palier(s), %d accorde(s), "
                 "XP %d" % (name, prog, len(items), granted, xp))
+            # config pour reward_service (_bp_new_tiers) : seuil + reward
+            cfg.bp_config.append((prog, [
+                {"id": d["id"], "required_progress": d["required_progress"],
+                 "reward": {"reward_type": 0,
+                            "entitlement": (d.get("entitlements") or [0])[0]}}
+                for d in items]))
     else:
         n, step = cfg.bp_items, cfg.bp_step
         lvl = int(xp // step) if step else 0
@@ -962,6 +970,69 @@ def fill_battle_pass(cfg, cs, pp):
             c.granted_reward.CopyFrom(it.granted_reward)
             c.state = it.state
     return cs
+
+
+def apply_reward_login(cfg, lr, pd, ident):
+    """Applique l'etat `RewardService` (LOT-34) au login : notes persistantes,
+    quetes journalieres REELLES (QuestTable), piste de connexion quotidienne."""
+    rs = reward_service
+    st = rs.state_for(cfg, ident)
+    mmr = int(st.get("mmr") or cfg.rating)
+    league = league_for_rating(mmr)
+
+    def apply_rating(dst, mode):
+        dst.mmr = float(mmr)
+        dst.variance = 100.0
+        dst.min_mmr = 0.0
+        dst.external_rating = mmr
+        dst.external_rating_prev = mmr
+        dst.updated_external_team_rating = mmr
+        dst.game_mode = mode
+        dst.league = league
+        dst.league_prev = league
+        dst.games_played = int(st.get("games_played") or 0)
+        dst.games_won = int(st.get("games_won") or 0)
+        dst.current_streak = int(st.get("streak") or 0)
+        ph = dst.player_handle.player_handle_with_name
+        ph.player_handle.steam_id = ident[0] if ident else cfg.steam_id
+        ph.player_name = ident[1] if ident else cfg.player_name
+
+    apply_rating(pd.account_data.ratings.rating_1v1, 1)
+    apply_rating(pd.account_data.ratings.rating_2v2, 2)
+    apply_rating(pd.account_data.ratings.rating_2vAI, 4)
+
+    # XP de saison dans la progression (stat 2 = TOTAL_XP_EARNED) : c'est ce
+    # que lit l'ecran de fin / le battle pass.
+    xp = int(st.get("season_xp") or 0)
+    sc = pd.progression.current_season.stat_source
+    sc.source_type = 1                       # PROGRESSION_SOURCE_TYPE_SEASON
+    sc.source_key.season_id = 1
+    sc.source_key.progression_id = 1
+    del sc.stats[:]
+    sstat = sc.stats.add()
+    sstat.stat.stat_type = 2
+    sstat.value = xp
+
+    quests, _granted = rs.login_quests(cfg, ident)
+    del lr.daily_quests[:]
+    del pd.progression.daily_quests[:]
+    for qrs in quests:
+        lr.daily_quests.add().CopyFrom(qrs)
+        dq = pd.progression.daily_quests.add()
+        dq.quest.state.CopyFrom(qrs.quest_state)
+        if qrs.HasField("optional_stat_source"):
+            dq.quest.stat_source.CopyFrom(qrs.optional_stat_source)
+
+    day = rs.login_day(cfg, ident)
+    for container in (lr.daily_login_rewards_track
+                      .daily_login_reward_track_state,
+                      pd.progression.daily_login_reward_track):
+        for it in container.items:
+            it.state = 2 if int(it.id) <= day else 0
+    log("    RewardService : mmr=%d (joue=%d, gagne=%d), XP saison=%d, "
+        "%d quete(s) du jour, login jour %d"
+        % (mmr, st.get("games_played", 0), st.get("games_won", 0),
+           st.get("season_xp", 0), len(quests), day))
 
 
 def build_login_response(cfg, req, ident=None):
@@ -1237,6 +1308,9 @@ def build_login_response(cfg, req, ident=None):
     fill_player_progression(pp)
 
     cs = lr.current_season
+    # XP de saison = etat RewardService (LOT-34) : la progression du battle pass
+    # avance avec l'XP gagne en partie (recompenses de quetes, stat 2).
+    cfg.bp_xp = reward_service.season_xp(cfg, (steam_id, name))
     fill_battle_pass(cfg, cs, pp)
 
     dlr = lr.daily_login_rewards_track
@@ -1265,6 +1339,7 @@ def build_login_response(cfg, req, ident=None):
     lr.server_flags.eu_region_enabled = True
     # profile_request / debug : on garde ce profil complet pour le renvoyer tel
     # quel plus tard (voir profile_data()).
+    apply_reward_login(cfg, lr, pd, (steam_id, name))
     cfg.profile = mk("common_pb.ProfileData")
     cfg.profile.CopyFrom(lr.profile_data)
     # Pistes completes, reutilisees telles quelles dans profile_response et
@@ -1943,6 +2018,22 @@ def peer_identity(cfg, peer):
     s = FRONTS.get(peer)
     if s is not None and s.steam_id:
         return s.steam_id, s.name
+    return cfg.steam_id, cfg.player_name
+
+
+def game_identity(cfg, s):
+    """(steam_id, nom) d'une connexion GAME (process_game n'a pas `peer`).
+
+    Le client renvoie dans `connect_request.player_handle` le handle attribue au
+    login (LoginResponse.player_handle) : c'est la meme identite que cote front.
+    """
+    try:
+        ph = s.player_handle.player_handle_with_name
+        sid = ph.player_handle.steam_id
+        if sid:
+            return sid, (ph.player_name or cfg.player_name)
+    except (AttributeError, ValueError):
+        pass
     return cfg.steam_id, cfg.player_name
 
 
@@ -2656,16 +2747,30 @@ def apply_debug_command(cfg, dc):
             cfg.pg_wins = (cfg.pg_wins + v) if add else v
             return "stat %d -> pg_wins=%d" % (t, cfg.pg_wins)
         if t == 2:                          # XP totale (battle pass)
-            base = (cfg.bp_xp if getattr(cfg, "bp_xp", None) is not None
-                    else cfg.bp_level * cfg.bp_step)
-            cfg.bp_xp = (base + v) if add else v
-            return "XP -> %d (niveau %d)" % (cfg.bp_xp,
-                                             cfg.bp_xp // cfg.bp_step)
+            ident = (cfg.steam_id, cfg.player_name)
+            cur = reward_service.season_xp(cfg, ident)
+            new = (cur + v) if add else v
+            reward_service.set_season_xp(cfg, ident, new)
+            cfg.bp_xp = new
+            return "XP -> %d (etat RewardService)" % new
+        if t in (0, 1):                     # parties classees
+            ident = (cfg.steam_id, cfg.player_name)
+            st = reward_service.state_for(cfg, ident)
+            key = "games_won" if t == 0 else "games_played"
+            st[key] = (int(st.get(key) or 0) + v) if add else v
+            reward_service.save_state(cfg)
+            return "stat %d -> %s=%d" % (t, key, st[key])
         return "stat %d non geree (valeur %d)" % (t, v)
     if dc.HasField("clear_progression"):
         cfg.pg_wins = 0
         cfg.bp_xp = 0
-        return "progression remise a zero"
+        ident = (cfg.steam_id, cfg.player_name)
+        st = reward_service.state_for(cfg, ident)
+        st.update({"season_xp": 0, "games_played": 0, "games_won": 0,
+                   "mmr": None, "streak": 0, "granted_games": [],
+                   "daily_quests": {}})
+        reward_service.save_state(cfg)
+        return "progression remise a zero (etat RewardService inclus)"
     if dc.HasField("set_feature_flag"):
         b = 1 << int(dc.set_feature_flag.feature_flag)
         set_feature_flags(cfg, cfg.feature_flags | b)
@@ -2679,6 +2784,9 @@ def apply_debug_command(cfg, dc):
             cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("set_matchmaking_rating"):
         cfg.rating = int(dc.set_matchmaking_rating.mmr)
+        reward_service.state_for(
+            cfg, (cfg.steam_id, cfg.player_name))["mmr"] = cfg.rating
+        reward_service.save_state(cfg)
         return "mmr = %d (ligue %d %s)" % (
             cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("clear_matchmaking_rating"):
@@ -2797,6 +2905,23 @@ def process_front(msg, cfg, peer):
         di.connected_client_count = n_clients
         log("    debug_info_update : %d client(s) connecte(s)" % n_clients)
         emit("debug_info_update", di)
+
+        # evenement de service : quetes du jour + progression + echeances
+        # (RewardService, cf. reseau_et_steam/services/11 §7).
+        se = mk("front_pb.ServiceEventNotification")
+        deep_fill(se, 2)
+        for q in lr.daily_quests:
+            se.daily_quests.add().CopyFrom(q)
+        if getattr(CFG, "profile", None) is not None:
+            se.player_progression.CopyFrom(CFG.profile.progression)
+        se.feature_flags = CFG.feature_flags
+        dl = reward_service.next_deadlines()
+        sei = se.service_event_information
+        for key in dl:
+            setattr(sei, key, dl[key])
+        log("    service_event_notification : %d quete(s) du jour"
+            % len(se.daily_quests))
+        emit("service_event_notification", se)
 
     # ------------------------------------------------------------ profil / decks
     elif msg.HasField("profile_request"):
@@ -3172,13 +3297,18 @@ def process_front(msg, cfg, peer):
     elif msg.HasField("judge_pay_request"):
         emit("judge_pay_response", mk("common_pb.JudgePayResponse"))
     elif msg.HasField("reconcile_progression_request"):
+        # Reconciliation (RewardService, contrat §6) : rafraichit les evenements
+        # temporels (quisotines journalieres, login quotidien) puis renvoie la
+        # progression COMPLETE. On reconstruit donc le profil depuis CFG.
+        ident = peer_identity(cfg, peer)
+        pr = refresh_profile(cfg, ident)
         r = mk("common_pb.ReconcileProgressionResponse")
         deep_fill(r, 6)
-        fill_player_progression(r.player_progression)
+        r.player_progression.CopyFrom(pr.profile_data.progression)
         r.feature_flags = cfg.feature_flags
-        log("    reconcile_progression -> player_progression renseignee "
-            "(reponse vide = NullReferenceException cote client), "
-            "feature_flags=0x%x" % cfg.feature_flags)
+        log("    reconcile_progression -> player_progression complete "
+            "(quetes %d, feature_flags=0x%x)"
+            % (len(r.player_progression.daily_quests), cfg.feature_flags))
         emit("reconcile_progression_response", r)
     elif msg.HasField("save_cosmetic_loadout_request"):
         # Le client envoie UN slot a la fois (mesure :
@@ -4030,16 +4160,32 @@ def rewrite_ftue_wave(pi, game_mode):
     return n
 
 
-def build_end_of_game_response(cfg, eo):
+def build_end_of_game_response(cfg, eo, ident=None):
     """Construit un `common_pb.EndOfGameResponse` complet depuis `cfg`.
 
     Extrait de `process_game` pour etre testable sans GameSession. Le client
     applique cette reponse en revenant au menu (`AccountService.
     HandleProgressionUpdate` / `HandleNewRewards`) : elle doit porter la
     progression COMPLETE (piste Proving Grounds reelle, battle pass, daily
-    login) sinon la saison et le rang repartent a zero / l'ecran de fin
+    login, quetes) sinon la saison et le rang repartent a zero / l'ecran de fin
     affiche `18446744073709551615/0`.
+
+    Applique d'abord le resultat de la partie via `RewardService`
+    (`reward_service.apply_end_of_game`) : XP de saison, victoires, quetes,
+    notes, login quotidien, idempotence.
     """
+    deltas = None
+    if ident is not None:
+        deltas = reward_service.apply_end_of_game(cfg, eo, ident)
+        if deltas.get("duplicate"):
+            log("    end_of_game : partie deja accordee (%s) -> idempotent"
+                % deltas.get("game_key"))
+        else:
+            log("    RewardService : %s, XP +%d (%d total), %d recompense(s)"
+                % ("victoire" if deltas.get("won") else "defaite",
+                   deltas.get("xp_gained", 0), deltas.get("season_xp", 0),
+                   len(deltas.get("new_rewards") or [])))
+        refresh_profile(cfg, ident)      # reconstruit CFG.profile (etat a jour)
     r = mk("common_pb.EndOfGameResponse")
     deep_fill(r, 6)
     prof = getattr(cfg, "profile", None)
@@ -4053,6 +4199,9 @@ def build_end_of_game_response(cfg, eo):
             if src_rt.ByteSize():
                 r.player_ratings.add().CopyFrom(src_rt)
     r.feature_flags = cfg.feature_flags
+    if deltas is not None:
+        for nr in deltas.get("new_rewards") or []:
+            r.new_rewards.add().CopyFrom(nr)
     # --- note de l'IA gagnante (test) -------------------------------------
     if getattr(cfg, "ai_rating", False):
         gd = getattr(cfg, "game_data", None)
@@ -4239,7 +4388,7 @@ def process_game(msg, s):
         eo = msg.end_of_game_request
         log("    end_of_game_request : gagnant=alliance %d, frame %d" %
             (eo.winning_alliance_id, eo.frame_game_ended))
-        r = build_end_of_game_response(CFG, eo)
+        r = build_end_of_game_response(CFG, eo, game_identity(CFG, s))
         dump_end_of_game(eo)
         emit("end_of_game_response", r)
 
