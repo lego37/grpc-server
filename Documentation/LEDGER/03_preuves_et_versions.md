@@ -71,7 +71,7 @@ deux copies.
 | `_battlepass_from_assets.py` | extrait les paliers réels du battle pass (`SeasonOneDefinition` + `CBT2*BattlePassDefinition`) → `_battlepass_real.json` | `serveur/analysis/` |
 | `_battlepass_real.json` | 9 paliers gratuits + 11 payants (entitlements/seuils CBT2) | `serveur/analysis/` |
 | `ba_purchase_test.js` | achat réel en jeu + lecture `InventoryCache` (LOT-25) | `serveur/analysis/` |
-| `ba_exchange_test.js` | achat en monnaie du jeu (`ExchangeItems`) en jeu + `InventoryCache` (LOT-30) | `serveur/analysis/` |
+| `ba_exchange_test.js` | achat en monnaie du jeu (`ExchangeItems`) en jeu + `InventoryCache` ; `BA_TARGET`/`BA_CURRENCY`/`BA_DESTROY_QTY` (LOT-30/32) | `serveur/analysis/` |
 | `inventory_probe.c` | test hors-ligne du proxy : `ExchangeItems` (destruction + grant + expansion de bundle) | `relay/shim/tests/` |
 | `smoke_cosmetic_loadout.py` | persistance du loadout (in-process) : fusion / re-service / déséquipement (LOT-31) | `serveur/frontemu/` |
 | `smoke_cosmetic_live.py` | persistance du loadout sur le serveur réel (gRPC `FrontConnection`) (LOT-31) | `serveur/frontemu/` |

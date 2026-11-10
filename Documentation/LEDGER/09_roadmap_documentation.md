@@ -1443,6 +1443,7 @@ Ce sont des fonctionnalités d'émulation/reconstruction à compléter.
 | LOT-29 | Warpath (battle pass) rempli avec les **paliers réels** CBT2 (assets) | **terminé (2026-11-10)** | `_battlepass_from_assets.py` → `_battlepass_real.json` ; `front_emu.fill_battle_pass` sert 9 paliers gratuits + 11 payants (entitlements/seuils réels), premium débloqué ; fiche [`warpath/12`](../warpath/12_donnees_reelles_battlepass.md) |
 | LOT-30 | Boutique utilisable + grant d'achat dans le proxy (`ExchangeItems`) | **terminé (2026-11-10)** | `MockShopData` 10/10 résolvable (12/13/14/25 en `type=Bundle`) ; proxy `ExchangeItems` + expansion des bundles ; `inventory_probe.exe` OK, `ba_exchange_test.js` `present25=true` ; fiche [`steam_stack/services/12`](../steam_stack/services/12_boutique.md) |
 | LOT-31 | Persistance de la sélection cosmétique | **terminé (2026-11-10)** | `save_cosmetic_loadout_request` fusionné et écrit dans `cosmetic_loadout.json`, re-servi au login ; `smoke_cosmetic_loadout.py` 3/3, `smoke_cosmetic_live.py` 2/2 ; [`cosmetiques/04`](../cosmetiques/04_persistance_et_compte.md) §7.4 |
+| LOT-32 | Achat d'une **unité pour le deck** avec la monnaie du jeu | **terminé (2026-11-10)** | `PurchaseUnitVM` → `ItemPurchaseModel(unitEntitlement, 3|2, 1)` → `CraftItems` → `ExchangeItems` ; 5 unités servies achetables (dont `87` Artillery) ; en jeu `target=87 present=true, SC 65535→64035` ; [`steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6 |
 
 ## 16. Annexes
 ## 16. Annexes

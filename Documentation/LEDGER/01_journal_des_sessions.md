@@ -1686,8 +1686,15 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Docs** : nouvelle fiche [`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md) ;
   `steam_stack/06`, `07`, `README` ; `cosmetiques/04` §7.3/7.4 ;
   `steam/16` §8.7 ; `steam/17` (138 defs).
-- **Déploiement** : proxy SHA-256 `C8DDB97A…B0FB43` installé ; inventaire
-  11 454 octets ; login OK.
+- **Déploiement** : proxy SHA-256 `4E595BC1…78DA6` installé ; inventaire
+  11 522 octets ; login OK.
+- **Complément (même session)** : overrides `LoadItemDefinitions` (servi
+  localement) et `TransferItemQuantity` (fusion ; **découpage de pile ignoré**,
+  mesuré 2× au login) ; **achat d'unité pour le deck** reconstruit — 5 unités
+  non possédées avec `exchange` SC/HC (dont `87` Artillery, déjà dans
+  `MockShopData`). Mesures : `EntitlementConfig 87 → itemType=2 (Unit),
+  sc=1500, hc=75` ; `ExchangeItems → target=87 present=true, SC 65535→64035`.
+  Fiche [`../steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6.
 
 ## Prochaine session - checklist
 ## Prochaine session - checklist

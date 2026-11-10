@@ -75,6 +75,8 @@ setTimeout(function () {
       itemType: cfg.add(0x1C).readS32(),
       rarity: cfg.add(0x38).readS32(),
       type: cfg.add(0x3C).readS32(),
+      sc: cfg.add(0x30).readS32(),
+      hc: cfg.add(0x34).readS32(),
     });
   }
   send({ ev: 'SUM', count: count, dumped: out.length });

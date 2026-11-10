@@ -136,6 +136,11 @@ Le client envoie donc à Steam : **générer l'item**, **détruire la monnaie**.
 NO_RECIPE_FOUND=3, REQUIRED_ITEMS_NOT_FOUND=4, UNIQUE_ITEM_ALREADY_PURCHASED=5,
 PENDING_INVENTORY_ACTION_EXISTS=6, FAILED=7, NONE=8`.
 
+> Le **même** chemin sert l'achat d'une **unité pour le deck** :
+> `PurchaseUnitVM` remplit `ShopPurchaseItemVM` SC/HC avec
+> `ItemPurchaseModel(unitEntitlement, 3|2, 1)`. Détail et mesures :
+> [`05_monnaie.md`](05_monnaie.md) §6.
+
 ### 3.2 Argent réel (`StartPurchase`)
 
 Voir [`07_microtransactions.md`](07_microtransactions.md) : overlay Steam,
@@ -248,6 +253,7 @@ node analysis/frida_run.mjs analysis/ba_exchange_test.js
 | `EntitlementConfig` en jeu (`ba_entcfg_fields.js`) | `12 → type=1 rarity=2`, `13 → type=1 rarity=3`, `14 → type=1 rarity=4`, `25 → type=1 rarity=1` |
 | `inventory_probe.exe` (hors-ligne) | `INVENTORY PROBE OK` : SC 10000→13000, HC 100→200, bundle 25=1 ; puis `StartPurchase(14)` : HC 200→600, bundle 14=1 |
 | `ba_exchange_test.js` (en jeu) | `ok=1`, `present25=true`, `sc_after=5001`, `updates=1` |
+| `ba_exchange_test.js` (unité 87) | `target=87`, `present=true`, `sc 65535→64035`, `updates=2` |
 | journal proxy | `inventory ExchangeItems : 1 def(s) generee(s), 1/1 instance(s) detruite(s)` |
 | journal proxy (`LoadItemDefinitions`) | `138 def(s) servies localement` (appelé 2× au login) |
 | journal proxy (`TransferItemQuantity`) | `decoupage ignore ...` (2×, sans erreur) |

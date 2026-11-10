@@ -89,6 +89,23 @@ RARITY_OVERRIDE = {
 # REORDONNE le menu, puisque le comparateur trie par rarete).
 RARITY_ALL = False
 
+# Unites ACHETABLES (reconstruction explicite) : la boutique du deck utilise
+# `PurchaseUnitVM` -> `ShopPurchaseItemVM` SC (currency 3) et HC (currency 2),
+# donc le MEME chemin `CraftItems` -> `ExchangeItems` que la boutique.
+# Preuve du contrat : `PurchaseUnitVM.RefreshViewModel` (0x183D40C80) lit
+# `UnitDefinition.EntitlementKey` (+0x140) et pose
+# `ItemPurchaseModel(entitlement, currency, 1)` sur `_scPurchaseVM` (+0x60,
+# currency 3) et `_hcPurchaseVM` (+0x68, currency 2).
+# Les prix retail ne sont pas livres : valeurs de reconstruction.
+# entitlement -> (prix Steam, exchange SC/HC)
+PURCHASABLE_UNITS = {
+    78: ("1;VLV25", "2x25;3x500"),       # Gunbot
+    84: ("1;VLV100", "2x120;3x2500"),    # Shocker
+    87: ("1;VLV75", "2x75;3x1500"),      # Artillery (deja dans MockShopData)
+    114: ("1;VLV50", "2x50;3x1000"),     # MissileBot
+    118: ("1;VLV50", "2x40;3x750"),      # Wasp
+}
+
 # Entitlements de monnaie (ToEntitlement est l'identite) : montant symbolique.
 CURRENCY = {2: 100000, 3: 100000}
 
@@ -236,9 +253,19 @@ def render():
             continue
         seen.add(ent)
         r = real(ent)
-        lines.append(render_def(ent, "item", r.get("tags") or "unit", r,
-                                r.get("name") or name))
-        lines.append("item %d 1" % ent)
+        purchasable = PURCHASABLE_UNITS.get(ent)
+        if purchasable:
+            price, exchange = purchasable
+            r = dict(r)
+            r["price_category"] = price
+            r["exchange"] = exchange
+            lines.append(render_def(ent, "item", r.get("tags") or "unit", r,
+                                    r.get("name") or name))
+            # PAS de ligne `item` : l'unite s'achete (SC/HC) dans l'editeur.
+        else:
+            lines.append(render_def(ent, "item", r.get("tags") or "unit", r,
+                                    r.get("name") or name))
+            lines.append("item %d 1" % ent)
 
     # ---- monnaie ---------------------------------------------------------
     for ent, qty in sorted(CURRENCY.items()):

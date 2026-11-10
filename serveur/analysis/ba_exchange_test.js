@@ -18,9 +18,10 @@
 
 'use strict';
 
-const BUNDLE = 25;          /* War Credits Cache : bundle 3x5000, recette 2x50 */
-const CURRENCY = 3;         /* War Credits (SC) */
-const DESTROY_QTY = 0;      /* 0 = utiliser toute la quantite disponible - 1 */
+const ARGS = (typeof BA_ARGS !== 'undefined') ? BA_ARGS : {};
+const BUNDLE = Number(ARGS.BA_TARGET || 25);      /* def cible (bundle ou unite) */
+const CURRENCY = Number(ARGS.BA_CURRENCY || 3);   /* 2 = HC, 3 = SC */
+const DESTROY_QTY = Number(ARGS.BA_DESTROY_QTY || 0); /* 0 = disponible - 1 */
 
 setTimeout(function () {
   let ga, proxy;
@@ -152,7 +153,7 @@ setTimeout(function () {
     ev: 'CALL', ok: ok, handle: callHandle.readS32(),
     sc_before: scBefore ? scBefore.qty : -1,
     destroy: destroyQty.readU32(),
-    cache_had_25: beforeKeys.indexOf(BUNDLE) >= 0,
+    cache_had_target: beforeKeys.indexOf(BUNDLE) >= 0,
   });
 
   setTimeout(function () {
@@ -160,8 +161,8 @@ setTimeout(function () {
     const scAfter = after.find(x => x.def === CURRENCY);
     const afterKeys = cacheKeys();
     send({
-      ev: 'EXCH', ok: ok,
-      present25: afterKeys.indexOf(BUNDLE) >= 0,
+      ev: 'EXCH', ok: ok, target: BUNDLE,
+      present: afterKeys.indexOf(BUNDLE) >= 0,
       sc_before: scBefore ? scBefore.qty : -1,
       sc_after: scAfter ? scAfter.qty : -1,
       updates: updates,

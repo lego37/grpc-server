@@ -674,6 +674,16 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AN3 | Vérification sur le serveur réel | **COMPLETED** | `smoke_cosmetic_live.py` 2/2 (gRPC :10148) |
 | AN4 | Documentation | **COMPLETED** | [`../cosmetiques/04_persistance_et_compte.md`](../cosmetiques/04_persistance_et_compte.md) §7.4 |
 
+## 2am. LOT-32 — achat d'unité avec la monnaie du jeu (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AO1 | Flux `PurchaseUnitVM` → `ShopPurchaseItemVM` SC/HC → `CraftItems` | **COMPLETED** | `PurchaseUnitVM.RefreshViewModel` `0x183D40C80` : `ItemPurchaseModel(unitEntitlement, 3|2, 1)` |
+| AO2 | Unités achetables servies (non possédées + prix SC/HC) | **COMPLETED** | `_steam_inventory_gen.py` `PURCHASABLE_UNITS` (78/84/87/114/118) |
+| AO3 | Prix lus par le client | **COMPLETED** | `EntitlementConfig` : `87 sc=1500 hc=75`, etc. |
+| AO4 | Achat réel en jeu | **COMPLETED** | `ba_exchange_test.js` : `target=87 present=true, SC 65535→64035, updates=2` |
+| AO5 | Documentation | **COMPLETED** | [`../steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6 |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non
