@@ -183,9 +183,10 @@ Seuil cumulé nécessaire pour atteindre `level`.
 
 ## 8. Exemple numérique
 
-**Exemple illustratif** (seuils arbitraires ; les seuils réels viennent de
-`BattlePassRewardItem.RequiredProgress`, voir §7) : 5 paliers, seuils
-`[0, 100, 250, 450, 700]` (XP cumulée), joueur à `progress = 300`.
+**Données réelles** : voir [`12_donnees_reelles_battlepass.md`](12_donnees_reelles_battlepass.md)
+(seuils CBT2 : free `16500…110000`, paid `5500…104500`). L'exemple ci-dessous
+est **illustratif** : 5 paliers, seuils `[0, 100, 250, 450, 700]` (XP cumulée),
+joueur à `progress = 300`.
 
 ```text
 level = 0

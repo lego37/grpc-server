@@ -1639,6 +1639,22 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **SteamDB** : contacté, répond « pas d'API, utiliser l'API Steam officielle »
   → arrêt des requêtes ; le cache local fournit les mêmes données.
 
+## 2026-11-10 — Warpath réel depuis les assets (session 54)
+
+- **Besoin** : le battle pass servi était fabriqué (20 paliers FeatureUnlock).
+- **Source réelle** : `SeasonOneDefinition.asset` (`free=2`, `paid=3`,
+  `entitlement=0`), `ProgressionTable.asset`, `CBT2FreeBattlePassDefinition`
+  (9 paliers) et `CBT2PaidBattlePassDefinition` (11 paliers). Chaque palier
+  porte un entitlement et un seuil d'XP (`stat_type=2`, `>=`).
+- **Outil** : `_battlepass_from_assets.py` → `_battlepass_real.json`.
+- **Résultat** : `front_emu.fill_battle_pass` sert les paliers réels
+  (rewards = entitlements réels, résolus par `EntitlementCache` grâce aux
+  168 itemdefs) ; log `battle pass gratuit (reel, id 2) : 9 palier(s)`.
+- **Premium** : l'asset donne `entitlement=0` ; `IsSubscribed` =
+  `IsOwned(id)` → on sert `3` (War Credits, possédé), comme la CBT gratuite.
+- **Docs** : fiche [`../warpath/12_donnees_reelles_battlepass.md`](../warpath/12_donnees_reelles_battlepass.md) ;
+  roadmap `09` §18 LOT-29 ; `07` §2aj.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

@@ -644,6 +644,17 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AK7 | Hôte **Unity réel** + invités simulés (2v2) | **COMPLETED (backend)** | `smoke_custom_guest.py` (recette fiche `16` §4) |
 | AK8 | Deux instances Unity / deux comptes Steam réels | **LIMITE d'environnement** | non disponible (un seul compte, même `steam_api64`/dossier) ; remplacé par 2–4 clients distincts + hôte Unity réel ; fiche [`../stack/services/16_multijoueur_validation.md`](../stack/services/16_multijoueur_validation.md) §7 |
 
+## 2aj. LOT-29 — Warpath réel (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AL1 | Extraire les paliers réels CBT2 (free/paid) des assets | **COMPLETED** | `_battlepass_from_assets.py` → `_battlepass_real.json` |
+| AL2 | 9 paliers gratuits + 11 payants, entitlements et seuils exacts | **COMPLETED** | `CBT2Free/PaidBattlePassDefinition.asset` |
+| AL3 | `front_emu.fill_battle_pass` sert ces paliers au login | **COMPLETED** | log : `battle pass gratuit (reel, id 2) : 9 palier(s)` |
+| AL4 | Rewards = entitlements réels (résolus par `EntitlementCache`) | **COMPLETED** | 168 itemdefs servis par le proxy |
+| AL5 | Piste payante débloquée (CBT gratuite) | **COMPLETED** | `battle_pass_entitlement_id = 3` (possédé) |
+| AL6 | Fiche de données réelles | **COMPLETED** | [`../warpath/12_donnees_reelles_battlepass.md`](../warpath/12_donnees_reelles_battlepass.md) |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

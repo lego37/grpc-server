@@ -1440,6 +1440,7 @@ Ce sont des fonctionnalités d'émulation/reconstruction à compléter.
 | LOT-26 | Rareté retail et `EntitlementDefinition` (mécanisme inconnu, `_rarity`=0) | **terminé (2026-11-09)** | mécanisme **prouvé** (`tags` → `RarityType`) ; **raretés réelles** extraites des caches Steam C:/D: (`_steam_itemdefs_real.json`, 168 itemdefs) : 8 Legendary / 15 Epic / 8 Rare / 6 Common ; menu groupé comme en retail |
 | LOT-27 | Multijoueur réel (2 comptes Steam) : party, matchmaking, custom game, join | **terminé (2026-11-09)** | backend validé par 6 suites multi-clients (2–4 identités distinctes, hôte Unity réel) : `smoke_lan`/`smoke_party`/`smoke_lobby`/`smoke_lobby_actions`/`smoke_lobby_capacity`/`smoke_backend_services` ; fiche [`stack/services/16`](../stack/services/16_multijoueur_validation.md) ; 2 instances Unity / 2 comptes Steam = limite d'environnement documentée (`16` §7) |
 | LOT-28 | Audit de complétude des 23 lots de domaine (remplacer les ébauches par des fiches conformes au contrat) | **terminé (2026-11-09)** | `_audit_lot28.py` : **34/34 domaines OK** sur les 10 thèmes du contrat ; 10 fiches transverses ajoutées (cartographie/points d'entrée/contraintes) |
+| LOT-29 | Warpath (battle pass) rempli avec les **paliers réels** CBT2 (assets) | **terminé (2026-11-10)** | `_battlepass_from_assets.py` → `_battlepass_real.json` ; `front_emu.fill_battle_pass` sert 9 paliers gratuits + 11 payants (entitlements/seuils réels), premium débloqué ; fiche [`warpath/12`](../warpath/12_donnees_reelles_battlepass.md) |
 
 ## 16. Annexes
 ## 16. Annexes

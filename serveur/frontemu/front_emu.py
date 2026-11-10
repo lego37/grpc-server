@@ -19,6 +19,7 @@ Usage :
 """
 import argparse
 import gzip
+import json
 import logging
 import math
 import os
@@ -620,73 +621,128 @@ def free_unit_ids(cfg):
     return ids
 
 
+_BP_REAL = None
+
+
+def load_bp_real():
+    """Charge `_battlepass_real.json` (paliers reels extraits des assets)."""
+    global _BP_REAL
+    if _BP_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_battlepass_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _BP_REAL = json.load(f)
+        except (OSError, ValueError):
+            _BP_REAL = {}
+    return _BP_REAL
+
+
+def _bp_fill_track(bp, prog_id, season_id, items, xp):
+    """Remplit une piste (free/paid) avec des paliers REELS.
+
+    Chaque palier recoit un `ProgressionItemConfig` (reward = entitlement reel,
+    criteria = seuil) et un `ProgressionItemState` (state GRANTED si atteint).
+    """
+    bp.progression_config.id = prog_id
+    bp.progression_state.key.season_id = season_id
+    bp.progression_state.key.progression_id = prog_id
+    src = bp.optional_stat_source
+    src.source_type = 1
+    src.source_key.season_id = season_id
+    src.source_key.progression_id = prog_id
+    st = src.stats.add()
+    st.stat.stat_type = 2
+    st.value = xp
+    for d in items:
+        it = bp.progression_config.items.add()
+        deep_fill(it, 2)
+        it.id = d["id"]
+        ents = d.get("entitlements") or [0]
+        reward_entitlement(it.reward, ents[0])
+        it.criteria.operator = 0
+        cr = it.criteria.criteria.add()
+        cr.stat.stat_type = 2
+        cr.operator = 0
+        cr.value = d["required_progress"]
+        ist = bp.progression_state.items.add()
+        deep_fill(ist, 2)
+        ist.id = d["id"]
+        ist.granted_reward.CopyFrom(it.reward)
+        ist.state = 2 if d["required_progress"] <= xp else 0
+
+
 def fill_battle_pass(cfg, cs, pp):
     """Remplit la piste de battle pass servie au login.
 
-    Le client n'affiche des PALIERS que si
-    LoginResponse.current_season.battle_pass.battle_pass_{free,paid}
-    .progression_config.items est non vide (meme mecanique que la piste
-    Proving Grounds, cf. --pg-items). Piste vide = un niveau isole, aucun
-    palier visible, aucune progression possible.
+    Si `_battlepass_real.json` est present (extrait de `SeasonOneDefinition` +
+    `CBT2{Free,Paid}BattlePassDefinition`), on sert les **paliers reels** :
+    reward = entitlement (cosmetique/unit) et seuil d'XP exacts. Les itemdefs
+    correspondants sont servis par le proxy, donc `EntitlementCache` les
+    connait et l'ecran ne plante pas.
 
-    Les paliers se mesurent en XP : statistique 2
-    (CRITERION_STAT_TOTAL_XP_EARNED), un palier tous les --bp-step XP.
+    Sinon (fallback) : paliers fabriques (FeatureUnlock), un tous les
+    `--bp-step` XP (ancien comportement).
     """
-    n, step = cfg.bp_items, cfg.bp_step
+    real = load_bp_real()
     xp = cfg.bp_xp if getattr(cfg, "bp_xp", None) is not None \
-        else cfg.bp_level * step
-    lvl = int(xp // step) if step else 0
-    cs.season_id = 1
-    cs.battle_pass.battle_pass_entitlement_id = 1
-    for name, bp in (("gratuit", cs.battle_pass.battle_pass_free),
-                     ("payant", cs.battle_pass.battle_pass_paid)):
-        paid = name == "payant"
-        # La piste payante est decalee d'un demi-palier : le client INTERLEAVE
-        # les deux pistes (BattlePassRuntime.InterleaveFreeAndPaidRewardItems,
-        # 0x183E25630) puis exige des seuils STRICTEMENT croissants
-        # (ProgressionRuntime.AssignProgressionRequiredLevel, 0x183D317C0) :
-        # avec les memes seuils il logue 20 erreurs
-        # "Required progress for level N is the same as the previous level".
-        offset = step // 2 if paid else 0
-        bp.progression_config.id = 1
-        bp.progression_state.key.season_id = 1
-        bp.progression_state.key.progression_id = 1
-        src = bp.optional_stat_source
-        src.source_type = 1                 # PROGRESSION_SOURCE_TYPE_SEASON
-        src.source_key.season_id = 1
-        src.source_key.progression_id = 1
-        st = src.stats.add()
-        st.stat.stat_type = 2               # CRITERION_STAT_TOTAL_XP_EARNED
-        st.value = xp
-        for i in range(1, n + 1):
-            it = bp.progression_config.items.add()
-            # ProgressionItemConfig.reward est dereference SANS test :
-            #   Uncapped.Reward.FromProto(CommonPb.Reward)
-            #     <- ProgressionRewardItemRuntime.FromProto(item, state, isFree)
-            #     <- ProgressionRuntime.FromProto
-            #     <- BattlePassRuntime.FromProto        (crash au login)
-            # deep_fill garantit reward + criteria + leurs sous-messages.
-            deep_fill(it, 2)
-            it.id = i
-            reward_feature(it.reward, cfg.bp_feature)
-            it.criteria.operator = 0        # PROGRESSION_OPERATOR_AND
-            cr = it.criteria.criteria.add()
-            cr.stat.stat_type = 2
-            cr.operator = 0                 # >=
-            cr.value = i * step + offset
-            ist = bp.progression_state.items.add()
-            deep_fill(ist, 2)               # idem : granted_reward jamais null
-            ist.id = i
-            # granted_reward est PRIORITAIRE sur progression_config.items[i].reward
-            # (ProgressionRewardItemRuntime.FromProto, 0x183D2D470) : on y met la
-            # meme recompense, sinon l'ecran lit un Reward vide et plante.
-            ist.granted_reward.CopyFrom(it.reward)
-            # GRANTED pour les paliers franchis, NONE (pas encore atteint)
-            # pour les suivants : sinon le client propose de reclamer 20
-            # recompenses d'un coup.
-            ist.state = 2 if i <= lvl else 0
-        log("    battle pass %s : %d palier(s), niveau %d (%d XP, seuil +%d)"
-            % (name, n, lvl, xp, offset))
+        else cfg.bp_level * cfg.bp_step
+    cs.season_id = real.get("season_id", 1)
+    # L'asset CBT2 porte `_paidBattlePassEntitlement = 0` (aucun) ; or
+    # `BattlePassRuntime.IsSubscribed` = `IsOwned(entitlement)`. En CBT le
+    # premium etait gratuit : on pointe un entitlement POSSEDE (3 = War
+    # Credits), sinon la piste payante resterait verrouillee.
+    ent_id = real.get("paid_entitlement_id") or 3
+    cs.battle_pass.battle_pass_entitlement_id = ent_id
+    if real.get("free") and real.get("paid"):
+        for name, bp, items, prog in (
+                ("gratuit", cs.battle_pass.battle_pass_free,
+                 real["free"], real.get("free_progression_id", 1)),
+                ("payant", cs.battle_pass.battle_pass_paid,
+                 real["paid"], real.get("paid_progression_id", 2))):
+            _bp_fill_track(bp, prog, cs.season_id, items, xp)
+            granted = sum(1 for d in items
+                          if d["required_progress"] <= xp)
+            log("    battle pass %s (reel, id %d) : %d palier(s), %d accorde(s), "
+                "XP %d" % (name, prog, len(items), granted, xp))
+    else:
+        n, step = cfg.bp_items, cfg.bp_step
+        lvl = int(xp // step) if step else 0
+        for name, bp in (("gratuit", cs.battle_pass.battle_pass_free),
+                         ("payant", cs.battle_pass.battle_pass_paid)):
+            paid = name == "payant"
+            # La piste payante est decalee d'un demi-palier : le client INTERLEAVE
+            # les deux pistes (0x183E25630) puis exige des seuils STRICTEMENT
+            # croissants (0x183D317C0).
+            offset = step // 2 if paid else 0
+            bp.progression_config.id = 1
+            bp.progression_state.key.season_id = 1
+            bp.progression_state.key.progression_id = 1
+            src = bp.optional_stat_source
+            src.source_type = 1
+            src.source_key.season_id = 1
+            src.source_key.progression_id = 1
+            st = src.stats.add()
+            st.stat.stat_type = 2
+            st.value = xp
+            for i in range(1, n + 1):
+                it = bp.progression_config.items.add()
+                deep_fill(it, 2)
+                it.id = i
+                reward_feature(it.reward, cfg.bp_feature)
+                it.criteria.operator = 0
+                cr = it.criteria.criteria.add()
+                cr.stat.stat_type = 2
+                cr.operator = 0
+                cr.value = i * step + offset
+                ist = bp.progression_state.items.add()
+                deep_fill(ist, 2)
+                ist.id = i
+                ist.granted_reward.CopyFrom(it.reward)
+                ist.state = 2 if i <= lvl else 0
+            log("    battle pass %s : %d palier(s), niveau %d (%d XP, seuil +%d)"
+                % (name, n, lvl, xp, offset))
     # la saison elle-meme porte aussi ses statistiques
     ss = cs.season_stat_source
     ss.source_type = 1
@@ -703,7 +759,7 @@ def fill_battle_pass(cfg, cs, pp):
                      (pp.current_season.battle_pass.battle_pass_paid,
                       cs.battle_pass.battle_pass_paid)):
         dst.key.season_id = 1
-        dst.key.progression_id = 1
+        dst.key.progression_id = src.progression_config.id
         dst.source_type = 1
         # idempotent : refresh_profile() repasse par build_login_response, et
         # fill_player_progression() a pu deja copier la piste.
