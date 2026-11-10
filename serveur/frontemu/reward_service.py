@@ -466,6 +466,11 @@ def apply_end_of_game(cfg, eo, ident):
     if eo.HasField("game_handle"):
         gp.game_handle.CopyFrom(eo.game_handle)
     gp.reward_state = REWARD_STATE_GRANTED
+    # `HandleNewRewards` -> `DispatchBIClientTelemetryFromReward(record.reward)`
+    # dereference `reward` SANS test : un Reward nul = NullReferenceException
+    # cote client (mesure : end_of_game 1v1). On met l'XP gagnee.
+    _fill_reward(gp.reward, {"reward_type": 2, "stat_type": STAT_XP,
+                             "value": xp_gained})
     new_rewards.append(gpr)
     # persistance de l'historique (ecran "parties recentes")
     st["recent_games"] = (st.get("recent_games") or [])[-19:] + [{

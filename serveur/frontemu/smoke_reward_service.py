@@ -112,6 +112,15 @@ def main():
             if n.HasField(f):
                 kinds.append(f)
                 break
+        # aucun Reward nul : le client dereference sans test
+        if n.HasField("game_played_reward"):
+            assert n.game_played_reward.game_played_reward.reward.ByteSize() > 0
+        if n.HasField("quest_reward"):
+            assert n.quest_reward.reward_state.granted_reward.ByteSize() > 0
+        if n.HasField("progression_reward"):
+            assert n.progression_reward.reward_state.granted_reward.ByteSize() > 0
+        if n.HasField("daily_login_reward"):
+            assert n.daily_login_reward.reward_state.granted_reward.ByteSize() > 0
     print("OK 2. fin de partie : XP %d -> %d, %d recompense(s) %s, "
           "joue=%d gagne=%d" % (xp0, xp1, len(r.new_rewards), kinds,
                                 st["games_played"], st["games_won"]))

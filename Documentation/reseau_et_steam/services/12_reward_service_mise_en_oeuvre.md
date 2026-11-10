@@ -99,6 +99,16 @@ Mesure : le client n'envoie **NI** `players` **NI** `winning_alliance_id` **NI**
 `apply_end_of_game` puis `refresh_profile` (progression + notes à jour) +
 `new_rewards` → `common_pb.EndOfGameResponse`.
 
+> **Piège (mesuré)** : `AccountService.HandleNewRewards` (`0x183E2B4B0`) passe
+> chaque `Reward` à `DispatchBIClientTelemetryFromReward` →
+> `ProtocolUtil.ExtractCurrencyRewardQuantity` (`0x183DD2B50`). Ce dernier
+> **lève un `NullReferenceException`** si le `Reward` est nul
+> (`test rbx,rbx ; je 0x183DD2ECE` → `ThrowNullReferenceException`) et si
+> `reward_type == 0` sans `entitlement` actif. Chaque `new_reward` doit donc
+> porter un `Reward` **non nul** : `game_played_reward.game_played_reward.reward`
+> reçoit l'XP gagnée (stat 2), `quest/progression/daily_login` portent leur
+> `granted_reward`.
+
 ### 4.1 `army_conceded` (preuve)
 
 Dump `resultats/20261110-205841_partie.json` :

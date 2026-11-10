@@ -171,6 +171,8 @@ domaine ; ici on garde ce qui coûte cher.
 | achat en monnaie du jeu sans effet | `CraftItems` → `CraftItemAsync` → P/Invoke **`ExchangeItems`** (`0x180A5FEA0`) non implémenté : le stub forwarde vers le vrai `steam_api64.dll` (App 480 sans itemdefs) | implémenter `SteamAPI_ISteamInventory_ExchangeItems` (proxy) |
 | cosmétiques d'un bundle acheté non possédés | `UpdateInventoryCache` (`0x183E7FFD0`) **ne déplie pas** les bundles ; seul `ExchangeResult.Complete` (`0x183E76B70`) le fait (lot en attente) | accorder le bundle **et** ses contenus au grant (`inventory_grant_def_locked`) |
 | sélection cosmétique perdue au redémarrage | `save_cosmetic_loadout_request` seulement loggé ; le client en envoie **un slot à la fois** et n'attend pas de réponse | fusionner + persister par identité (`cosmetic_loadout.json`) et re-servir au login (`cosmetiques/04` §7.4) |
+| « UNEXPECTED ERROR » en fin de partie | `new_rewards.game_played_reward.reward` **nul** ; `HandleNewRewards` → `ExtractCurrencyRewardQuantity` (`0x183DD2B50`) **lève** un NRE sur `Reward` nul (`test rbx,rbx ; je ThrowNullReferenceException`) | renseigner un `Reward` non nul dans **chaque** `new_reward` (XP stat 2 pour `game_played_reward`) ; voir `reseau_et_steam/services/12` §4 |
+| NRE `SeasonRuntime.UpdateState` au login (`service_event_notification`) | `WeeklyQuestsProgression.quests[].stat_source` absent (déréférencé) | `deep_fill(quest, 2)` + `stat_source` renseigné |
 
 ---
 
