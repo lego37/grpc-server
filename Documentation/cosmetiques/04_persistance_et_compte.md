@@ -311,9 +311,40 @@ public void SaveCosmeticLoadout(CosmeticLoadout loadout)
 | Message | Où |
 |---|---|
 | `SaveCosmeticLoadoutRequest` | `AccountServerConsumer` champ 27 |
+| `SaveCosmeticLoadoutRequest` (front) | `FrontServerConsumer` champ 37 |
 | `SaveCosmeticLoadoutResponse` | `AccountClientConsumer` champ 25 |
 | `ProfileData.CosmeticLoadout` | champ 18 |
 | `FrontPb.UpdateCosmetics` | notification de mise à jour |
+
+> Le client envoie le message **sur le flux front** (`FrontServerConsumer`
+> champ 37), un **slot à la fois** : mesuré dans `front_emu.log`
+> (`save_cosmetic_loadout_request { cosmetic_loadout { emote_3 { id: 134 } } }`).
+> Il n'attend aucune réponse (le cas 36 de `ProcessMessage` tombe sur le handler
+> par défaut). Le champ 27 d'`AccountServerConsumer` couvre le même contrat côté
+> service account.
+
+### 7.4 Émulation `FrontEmu` (LOT-31)
+
+FrontEmu **conserve** le loadout reçu et le **re-sert** au login :
+
+```text
+save_cosmetic_loadout_request
+  -> fusionne le(s) slot(s) recu(s) dans l'entree du joueur
+     (identite = peer_identity : steam_id du login)
+  -> ecrit serveur/frontemu/cosmetic_loadout.json
+       { "76561198090297144": { "hq_skin": 11, "emote_3": 134 } }
+build_login_response
+  -> relit le fichier et remplit LoginResponse.cosmetic_loadout
+     ET ProfileData.cosmetic_loadout (prioritaire sur --cosmetic)
+  -> un slot a 0/absent reste EFFACE
+```
+
+Fonctions : `load_cosmetic_state`, `save_cosmetic_state`,
+`cosmetic_state_for`, `ensure_cosmetic_state` (`front_emu.py`). Sans ce
+stockage, la sélection revenait au défaut à chaque démarrage (défaut constaté).
+
+Tests : `smoke_cosmetic_loadout.py` (in-process, 3/3) et
+`smoke_cosmetic_live.py` (gRPC sur le serveur réel, 2/2).
 
 ---
 
@@ -395,6 +426,11 @@ public static class CosmeticPersistence
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u il2cpp_disasm.py 0x183CBFCB0 0x183CBF5E0 0x183CC05B0 0x183CC0940
 python -u il2cpp_disasm.py 0x183E2CE60 0x183E40D00 0x183E40DD0
+
+# persistance emulee (LOT-31)
+cd 'E:\Battle Aces (Beta)\work\serveur\frontemu'
+python -u smoke_cosmetic_loadout.py      # 3/3 (fusion, re-service, desquipement)
+python -u smoke_cosmetic_live.py         # 2/2 (serveur en direct sur :10148)
 ```
 
 Voir aussi : [03](03_modele_de_donnees.md), `fonctions/02_persistance_loadout.md`,

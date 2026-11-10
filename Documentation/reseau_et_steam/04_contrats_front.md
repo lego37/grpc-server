@@ -461,6 +461,13 @@ dépendre.
 | `save_cosmetic_loadout_request` | 37 | aucune | — |
 | `clear_last_game_conn_info_request` | 38 | `clear_last_game_conn_info_response` | 37 |
 
+> `save_cosmetic_loadout_request` n'a **pas** de réponse (le cas 36 de
+> `ProcessMessage` tombe sur le handler par défaut). Le client l'envoie **un
+> slot à la fois** ; c'est au serveur de conserver le loadout et de le renvoyer
+> au login (`LoginResponse.cosmetic_loadout`). FrontEmu le persiste dans
+> `serveur/frontemu/cosmetic_loadout.json` (LOT-31, voir
+> [`../cosmetiques/04_persistance_et_compte.md`](../cosmetiques/04_persistance_et_compte.md) §7.4).
+
 `SaveDecksRequest` contient `selected_deck` (1) et `decks` (2).
 `SaveDeckRequest` contient `deck` (1) et `deck_index` (2).
 `SaveSelectedDeckRequest` contient `deck` (1).

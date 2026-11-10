@@ -390,13 +390,19 @@ Le **build** ne contient pas la table (`EntitlementTable`), mais les itemdefs
 **réels** du cache Steam portent `type=bundle` avec `bundle="<defid>x<qty>;…"` et
 `exchange` (`rarity:common*1`, `3x700;2x75`), lus par `RuntimeBundle` (`0x183E78E40`).
 
-La « boutique » de ce build reste **mock** : `MockShopData.asset` (export 2026)
+La « boutique » de ce build reste **mock** : `MockShopData.asset` (build `37822`)
 liste `Featured = [14, 25]`, `DailyDeals = [39, 87, 12, 25, 13]`,
 `Bundles = [25, 25, 25]` — des `IntKey<Entitlement>` qui ne correspondent à
-aucun itemdef réel (`12,13,14,25`). Ils restent émis en reconstruction
-(`type=item`, `tags=mock_shop`) pour que l'écran de boutique soit résolvable.
+aucun asset pour `12, 13, 14, 25`.
+
+Depuis LOT-30, ces quatre entrées sont servies en **`type=Bundle` de monnaie**
+(`bundle=` réel + `exchange=` SC/HC + `price_category`) : c'est la branche
+`EntitlementType == 1` de `RewardItemVM` (`0x183D418A3`) qui affiche un aperçu,
+alors qu'un `type=item` sans cosmétique/unité laissait la carte vide
+(`HandleItemType`, `0x183D41C40`, n'a que Cosmetic/Unit/Currency). Détail :
+[`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md).
 
 **Servis** : bundles réels `8,9,10,11` (Rarity Exchange), `126–130`, `157–159`
 (`type=bundle` + `bundle` réel, non possédés) ; la boutique mock `12,13,14,25`
-reste `type=item`, `tags=mock_shop` (résolvable, non possédée ; `MockShopData`
-10/10 via `_shop_entitlements_check.py`).
+est `type=Bundle` non possédée (10/10 résolvable via
+`_shop_entitlements_check.py`).

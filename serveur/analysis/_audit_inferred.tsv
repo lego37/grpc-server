@@ -253,13 +253,13 @@ stack\services\16_multijoueur_validation.md	12	reconstruction	`reconstruction` p
 stack\services\16_multijoueur_validation.md	146	reconstruction	| Matchmaking réel (MMR/région/latence) | règles absentes du contrat protobuf | file et `create_game_notification` prouvés ; les **règles** restent une reconstr
 steam\08_remote_storage.md	142	reconstruction	> (signature + effets observables) ; le détail JSON est une reconstruction
 steam\16_pont_inventaire_steam.md	209	hypothese	plat (pas un appel de vtable) ; l'hypothèse « la vtable est en cause » est
-steam\16_pont_inventaire_steam.md	406	reconstruction	**Ce qui est servi à la place** (reconstruction explicitement marquée) : les
 steam_stack\00_sources_et_preuves.md	55	reconstruction	4. Une valeur « reconstruction » (nous la choisissons) est marquée comme telle.
 steam_stack\04_points_entree_et_extensions.md	67	reconstruction	Deux options pour une reconstruction fidèle :
 steam_stack\04_points_entree_et_extensions.md	71	reconstruction	(Frida) — c'est une **reconstruction**, pas le retail.
 steam_stack\07_pieges_et_limites.md	58	reconstruction	| prendre `MockShopData` pour un catalogue réel | ids factices `12,13,14,25` | reconstruction marquée |
 steam_stack\README.md	43	reconstruction	exécution (journal/Frida) ; **reconstruction** = code que nous écrivons.
-steam_stack\services\11_rarete.md	83	reconstruction	rareté est relue depuis `tags` à chaque reconstruction.
+steam_stack\services\12_boutique.md	112	reconstruction	> **Reconstruction explicite** : le *contenu* (`50 HC`, `2000 SC`…) n'a aucune
+steam_stack\services\12_boutique.md	251	reconstruction	une **reconstruction**, pas des valeurs retail.
 systems\00_sources_et_preuves.md	8	inferred	affirmation de ce dossier n'est marquée « inférée » : les points qui l'étaient
 systems\00_sources_et_preuves.md	142	inferred	4. Marquer chaque affirmation (`prouvé` / `inféré`).
 systems\06_recettes.md	4	reconstruction	Chaque recette indique ce qui est **prouvé** et ce qui est **reconstruction**.
@@ -369,7 +369,7 @@ warpath\06_premium_et_achat_de_niveaux.md	273	reconstruction	### 4.2 Achat de ni
 warpath\06_premium_et_achat_de_niveaux.md	324	reconstruction	retail ne consomme rien (voir §3.5) ; la reconstruction §3.6 utilise la même
 warpath\07_ui_et_scenes.md	154	reconstruction	reconstruction du maillon manquant.
 warpath\12_points_entree_et_contraintes.md	7	reconstruction	**Niveau** : `prouvé` / `contrat` / `reconstruction` (voir [README](README.md) §4).
-warpath\README.md	148	reconstruction	effets observables. **Reconstruction** : proposition non retail.
+warpath\README.md	149	reconstruction	effets observables. **Reconstruction** : proposition non retail.
 warpath\fonctions\04_premium_prix.md	164	reconstruction	- niveaux : **le build retail ne l'appelle pas** (voir §4.1) ; la reconstruction
 world_input\00_sources_et_preuves.md	40	inferred	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.
 world_input\00_sources_et_preuves.md	40	reconstruction	- **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée.

@@ -93,11 +93,32 @@ RARITY_ALL = False
 CURRENCY = {2: 100000, 3: 100000}
 
 # Entitlements references par `MockShopData.asset` (boutique mock du build) mais
-# absents de tout asset (ni cosmetique ni unite). Sans def, `EntitlementVM` ne
-# peut pas resoudre l'entree de boutique. Reconstruction explicite : itemdefs
-# generiques (PAS des bundles ; voir steam/16 §8.7).
-MOCK_SHOP = {12: "MockShop_12", 13: "MockShop_13",
-             14: "MockShop_14", 25: "MockShop_25"}
+# absents de tout asset (ni cosmetique ni unite). Sans def, `EntitlementVM`
+# (0x183B6DA70) prend la branche "config introuvable" et vide la carte.
+#
+# Pour que l'ecran soit UTILISABLE on les sert comme `type=Bundle` :
+#   - `RewardItemVM.RefreshViewModel` (0x183D415C0) teste `EntitlementType`
+#     (`EntitlementConfig+0x3c`) : `1 == Bundle` -> `HandleBundleType`
+#     (0x183D41EF0), qui assigne un `BundlePreviewModel` et affiche le contenu.
+#     La branche `type=Item` exigerait un `CosmeticItemModel`/`UnitModel`
+#     (switch sur `EntitlementItemType`, 0x183D41D0B) qu'un id absent des
+#     assets ne peut pas fournir : la carte restait vide.
+#   - contenu = monnaie REELLE (2 = Ace Points/HC, 3 = War Credits/SC),
+#     resolue par `EntitlementConfig` et rendue par `CurrencyPreviewModel`.
+#   - `exchange` = recette SC/HC : alimente `EntitlementConfig` (+0x30 SC,
+#     +0x34 HC) lu par `EntitlementVM`, et `ShopPurchaseItemVM` ->
+#     `SteamInventory.CraftItems` (0x183E84D10) -> `ExchangeItems` du proxy.
+#   - `price_category` = prix Steam (argent reel -> `StartPurchase`).
+#
+# Reconstruction EXPLICITE (ces ids n'ont aucune valeur retail) ; le mecanisme,
+# lui, est prouve par desassemblage. Format : (nom, contenu, exchange, prix, tags).
+MOCK_SHOP = {
+    12: ("Ace Points - Starter", "2x50", "3x2000", "1;VLV100", "rarity:rare"),
+    13: ("Ace Points - Standard", "2x150", "3x6000", "1;VLV250", "rarity:epic"),
+    14: ("Ace Points - Premium", "2x400", "3x15000", "1;VLV500",
+         "rarity:legendary"),
+    25: ("War Credits Cache", "3x5000", "2x50", "1;VLV50", "rarity:common"),
+}
 
 # --- itemdefs reels (cache Steam, app 2820350) ----------------------------
 REAL_JSON = os.path.join(A, "_steam_itemdefs_real.json")
@@ -229,12 +250,15 @@ def render():
                                 r.get("name") or ("Currency_%d" % ent)))
         lines.append("item %d %d" % (ent, qty))
 
-    # ---- boutique mock (def seule : non possedee, donc achetable) ---------
-    for ent, name in sorted(MOCK_SHOP.items()):
+    # ---- boutique mock (bundles de monnaie : def seule, non possedes) -----
+    for ent, (name, bundle, exchange, price, tags) in sorted(
+            MOCK_SHOP.items()):
         if ent in seen:
             continue
         seen.add(ent)
-        lines.append(render_def(ent, "item", "mock_shop", {}, name))
+        r = {"name": name, "bundle": bundle, "exchange": exchange,
+             "price_category": price, "tags": tags}
+        lines.append(render_def(ent, "bundle", tags, r, name))
 
     # ---- bundles reels (def seule : resolubles, non possedes) -------------
     for bid in REAL_BUNDLES:

@@ -327,6 +327,10 @@ class Cfg:
         # liste de couples (champ de CosmeticLoadout, id CosmeticItemTable),
         # cf. --cosmetic. Vide = loadout par defaut du client.
         self.cosmetics = []
+        # Cosmetiques EQUIPES persistes : dict slot -> id par identite Steam,
+        # alimente par save_cosmetic_loadout_request et re-servi au login.
+        # None = pas encore charge (voir ensure_cosmetic_state).
+        self.cosmetic_state = None
         # Cles de cosmetiques injectees dans le deck du joueur local
         # (ArmyConfig.deck.entitlements.cosmetic_asset_keys), cf.
         # --cosmetic-key. C'est la voie qui marche hors-Steam : le sim habille
@@ -574,6 +578,65 @@ def parse_cosmetic_args(items):
                              % (slot, ", ".join(COSMETIC_SLOTS)))
         out.append((slot, int(val, 0)))
     return out
+
+
+# --------------------------------------------------------------------------
+# Persistance du loadout cosmetique (save_cosmetic_loadout_request)
+# --------------------------------------------------------------------------
+# Le client envoie `save_cosmetic_loadout_request` a CHAQUE changement d'un seul
+# slot (mesure : `save_cosmetic_loadout_request { cosmetic_loadout { emote_3 {
+# id: 134 } } }`). Le vrai service data/account conserve ce loadout et le renvoie
+# au login (`LoginResponse.cosmetic_loadout` / `ProfileData.cosmetic_loadout`).
+# Sans ce stockage, la selection se reinitialise a chaque demarrage : c'est
+# exactement le defaut de depart.
+#
+# On persiste cote serveur dans `cosmetic_loadout.json`, par identite Steam :
+#     { "76561198090297144": { "hq_skin": 11, "emote_3": 134 } }
+COSMETIC_STATE_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "cosmetic_loadout.json")
+
+
+def load_cosmetic_state():
+    """Lit cosmetic_loadout.json ; dict vide si absent/illisible."""
+    try:
+        with open(COSMETIC_STATE_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def save_cosmetic_state(state):
+    """Ecrit cosmetic_loadout.json (UTF-8 sans BOM, fin de ligne LF)."""
+    try:
+        with open(COSMETIC_STATE_FILE, "w", encoding="utf-8",
+                  newline="\n") as f:
+            json.dump(state, f, indent=1, ensure_ascii=False, sort_keys=True)
+            f.write("\n")
+    except OSError as exc:
+        log("!! cosmetic_loadout.json non ecrit : %s" % exc)
+
+
+def ensure_cosmetic_state(cfg):
+    """Charge le loadout persiste une seule fois, puis le retourne."""
+    state = getattr(cfg, "cosmetic_state", None)
+    if state is None:
+        state = load_cosmetic_state()
+        cfg.cosmetic_state = state
+    return state
+
+
+def cosmetic_state_for(cfg, ident):
+    """Dict slot -> id du joueur `ident` (cree si absent)."""
+    state = ensure_cosmetic_state(cfg)
+    key = str(ident[0]) if ident and ident[0] else "default"
+    entry = state.get(key)
+    if not isinstance(entry, dict):
+        entry = {}
+        state[key] = entry
+    return entry
 
 
 def free_unit_ids(cfg):
@@ -847,6 +910,30 @@ def build_login_response(cfg, req, ident=None):
     if cfg.cosmetics:
         log("    cosmetiques equipes : %s" % ", ".join(
             "%s=%d" % (s, i) for s, i in cfg.cosmetics))
+    # --- loadout PERSISTE ------------------------------------------------
+    # Les changements recus par save_cosmetic_loadout_request sont stockes par
+    # identite puis RE-SERVIS ici : c'est ce qui fait survivre la selection au
+    # redemarrage. Ils priment sur --cosmetic (qui reste un override de debug).
+    # Un slot a 0/absent reste efface : deep_fill a rendu PRESENTS tous les
+    # sous-messages de cosmetic_loadout (id = 0) et le client equiperait un
+    # cosmetique inexistant -> crash de CosmeticItemTable.
+    saved = cosmetic_state_for(cfg, (steam_id, name))
+    served_saved = []
+    for slot, cid in sorted(saved.items()):
+        if slot not in COSMETIC_SLOTS:
+            continue
+        try:
+            cid = int(cid)
+        except (TypeError, ValueError):
+            continue
+        if cid <= 0:
+            continue
+        getattr(lr.cosmetic_loadout, slot).id = cid
+        getattr(pd.cosmetic_loadout, slot).id = cid
+        served_saved.append("%s=%d" % (slot, cid))
+    if served_saved:
+        log("    cosmetiques persistes (save_cosmetic_loadout_request) : %s"
+            % ", ".join(served_saved))
     # deblocages du compte (AccountData.feature_flags, champ 1) : c'est ce que
     # le client teste pour savoir si le didacticiel est termine.
     #   0 = nouveau compte (FTUE force)   15 = PROVING_GROUNDS|TUTO01|TUTO02|ONBOARDING
@@ -2953,12 +3040,30 @@ def process_front(msg, cfg, peer):
             "feature_flags=0x%x" % cfg.feature_flags)
         emit("reconcile_progression_response", r)
     elif msg.HasField("save_cosmetic_loadout_request"):
-        # NB : le champ FrontClientConsumer.save_cosmetic_loadout_request (36) existe
-        # bien dans le schema, MAIS le switch de ProcessMessage (0x183E39E60, cas 36)
-        # tombe sur le handler par defaut -> "[Front] ProcessMessage -- Received
-        # message of unsupported type". Le client ne l'attend donc pas : on
-        # n'envoie AUCUNE reponse (simple acquittement cote serveur).
-        log("    save_cosmetic_loadout_request (pas de reponse : non gere par le client)")
+        # Le client envoie UN slot a la fois (mesure :
+        # `save_cosmetic_loadout_request { cosmetic_loadout { emote_3 { id: 134 }
+        # } }`) ; il n'attend AUCUNE reponse (le cas 36 de ProcessMessage tombe
+        # sur le handler par defaut). On FUSIONNE donc dans le loadout persiste,
+        # puis on l'ecrit sur disque : c'est ce qui permet de re-servir la
+        # selection au prochain login (voir build_login_response).
+        req = msg.save_cosmetic_loadout_request
+        saved = cosmetic_state_for(cfg, peer_identity(cfg, peer))
+        updated = []
+        for slot in COSMETIC_SLOTS:
+            if not req.cosmetic_loadout.HasField(slot):
+                continue
+            cid = int(getattr(req.cosmetic_loadout, slot).id)
+            if cid > 0:
+                saved[slot] = cid
+            else:
+                saved.pop(slot, None)
+            updated.append("%s=%d" % (slot, cid))
+        if updated:
+            save_cosmetic_state(ensure_cosmetic_state(cfg))
+            log("    save_cosmetic_loadout_request : %s (persiste)"
+                % ", ".join(updated))
+        else:
+            log("    save_cosmetic_loadout_request : aucun slot modifie")
     elif msg.HasField("invite_player_to_party_request"):
         req = msg.invite_player_to_party_request
         me = ph_with_name(*peer_identity(cfg, peer))

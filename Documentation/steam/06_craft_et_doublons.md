@@ -77,6 +77,16 @@ public class SteamCraftItemsResults
 
 `SteamInventory.LastCraftResults` conserve le dernier craft.
 
+### 1.2 Chemin natif : `ExchangeItems`
+
+`CraftItems` construit la liste à détruire (`FindItemsForRecipe`,
+`0x183E86EC0`) puis `CraftItemAsync` (`0x180A5E550`) fait un **P/Invoke
+`ISteamInventory.ExchangeItems`** (mesuré dans `<CraftItemAsync>d__34.MoveNext`,
+`0x180A5FEA0` : une génération, N destructions). Le proxy l'implémente (LOT-30) :
+il détruit la monnaie, accorde l'item et déplie ses bundles — voir
+[`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md)
+§3.3.
+
 ---
 
 ## 2. `ConvertDuplicatesToCurrency` — VA `0x183E88B00`

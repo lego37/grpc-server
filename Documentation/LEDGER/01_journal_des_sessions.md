@@ -1655,6 +1655,40 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 - **Docs** : fiche [`../warpath/12_donnees_reelles_battlepass.md`](../warpath/12_donnees_reelles_battlepass.md) ;
   roadmap `09` §18 LOT-29 ; `07` §2aj.
 
+## 2026-11-10 — boutique utilisable, achat et persistance des cosmétiques (session 55)
+
+- **Boutique vide** : `MockShopData.asset` (build `37822`) liste
+  `Featured=[14,25]`, `DailyDeals=[39,87,12,25,13]`, `Bundles=[25,25,25]`.
+  Les ids `12/13/14/25` n'existent dans aucun asset ; servis en `type=item`
+  sans cosmétique/unité, ils tombaient dans la branche `Other` de
+  `RewardItemVM.HandleItemType` (`0x183D41C40`) : carte/aperçu vides.
+- **Correctif (LOT-30a)** : `_steam_inventory_gen.py` les sert en
+  **`type=Bundle` de monnaie** (`bundle=` réel + `exchange=` SC/HC +
+  `price_category`). `EntitlementType == 1` → `HandleBundleType`
+  (`0x183D41EF0`) affiche le contenu ; mesure en jeu (`ba_entcfg_fields.js`) :
+  `12/13/14/25 → type=1`, raretés `rare/epic/legendary/common`.
+- **Achat (LOT-30b)** : `CraftItems` (`0x183E84D10`) → `CraftItemAsync`
+  (`0x180A5E550`) → P/Invoke `ExchangeItems` (`0x180A5FEA0`). Le proxy
+  implémente `SteamAPI_ISteamInventory_ExchangeItems` (détruit la monnaie,
+  accorde l'item, **déplie les bundles**) et `inventory_grant` déplie aussi les
+  bundles pour `StartPurchase`/`GenerateItems`/promo/drop.
+- **Preuves** : `inventory_probe.exe` hors-ligne (`SC 10000→13000`,
+  `HC 100→200`, bundle 25=1) ; en jeu `ba_exchange_test.js`
+  (`ok=1, present25=true, sc_after=5001, updates=1`) ; journal proxy
+  `inventory ExchangeItems : 1 def(s) ...`.
+- **Persistance cosmétique (LOT-31)** : le client envoie
+  `save_cosmetic_loadout_request` (front champ 37) **un slot à la fois** ;
+  FrontEmu le fusionnait pas (simple log). Il stocke maintenant par identité
+  dans `serveur/frontemu/cosmetic_loadout.json` et le re-sert au login
+  (`LoginResponse.cosmetic_loadout` + `ProfileData.cosmetic_loadout`).
+  Tests : `smoke_cosmetic_loadout.py` **3/3**, `smoke_cosmetic_live.py`
+  (gRPC sur :10148) **2/2**.
+- **Docs** : nouvelle fiche [`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md) ;
+  `steam_stack/06`, `07`, `README` ; `cosmetiques/04` §7.3/7.4 ;
+  `steam/16` §8.7 ; `steam/17` (138 defs).
+- **Déploiement** : proxy SHA-256 `C8DDB97A…B0FB43` installé ; inventaire
+  11 454 octets ; login OK.
+
 ## Prochaine session - checklist
 ## Prochaine session - checklist
 ## Prochaine session - checklist

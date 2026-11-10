@@ -200,8 +200,9 @@ cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u il2cpp_disasm.py 0x183E74AF0 0x183E78E40 0x183E79610
 python -u il2cpp_disasm.py 0x183E7A2B0 0x183E79B40 0x183E0EB50
 python -u _steam_inventory_gen.py --out _steam_inventory.txt
-(Select-String -Path _steam_inventory.txt -Pattern '^def ').Count   # 126
+(Select-String -Path _steam_inventory.txt -Pattern '^def ').Count   # 138
 ```
 
 Voir aussi : [04_inventaire_et_entitlements.md](04_inventaire_et_entitlements.md),
-[16_pont_inventaire_steam.md](16_pont_inventaire_steam.md).
+[16_pont_inventaire_steam.md](16_pont_inventaire_steam.md),
+[`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md).

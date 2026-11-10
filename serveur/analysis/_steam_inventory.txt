@@ -244,10 +244,10 @@ def 2 type=item tags=currency price_category=1;VLV100 name=Ace_Points_(Hard_Curr
 item 2 100000
 def 3 type=item tags=currency price_category=1;VLV25 name=War_Credits_(Soft_Currency)
 item 3 100000
-def 12 type=item tags=mock_shop price_category=None name=MockShop_12
-def 13 type=item tags=mock_shop price_category=None name=MockShop_13
-def 14 type=item tags=mock_shop price_category=None name=MockShop_14
-def 25 type=item tags=mock_shop price_category=None name=MockShop_25
+def 12 type=bundle tags=rarity:rare price_category=1;VLV100 exchange=3x2000 bundle=2x50 name=Ace_Points_-_Starter
+def 13 type=bundle tags=rarity:epic price_category=1;VLV250 exchange=3x6000 bundle=2x150 name=Ace_Points_-_Standard
+def 14 type=bundle tags=rarity:legendary price_category=1;VLV500 exchange=3x15000 bundle=2x400 name=Ace_Points_-_Premium
+def 25 type=bundle tags=rarity:common price_category=1;VLV50 exchange=2x50 bundle=3x5000 name=War_Credits_Cache
 def 8 type=bundle tags=bundle price_category=None exchange=rarity:common*1 bundle=2x10 name=Rarity_Exchange_-_Common
 def 9 type=bundle tags=bundle price_category=None exchange=rarity:rare*1 bundle=2x25 name=Rarity_Exchange_-_Rare
 def 10 type=bundle tags=rarity:epic price_category=None exchange=rarity:epic*1 bundle=2x50 name=Rarity_Exchange_-_Epic

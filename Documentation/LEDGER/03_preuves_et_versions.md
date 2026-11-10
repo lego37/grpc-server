@@ -71,6 +71,10 @@ deux copies.
 | `_battlepass_from_assets.py` | extrait les paliers réels du battle pass (`SeasonOneDefinition` + `CBT2*BattlePassDefinition`) → `_battlepass_real.json` | `serveur/analysis/` |
 | `_battlepass_real.json` | 9 paliers gratuits + 11 payants (entitlements/seuils CBT2) | `serveur/analysis/` |
 | `ba_purchase_test.js` | achat réel en jeu + lecture `InventoryCache` (LOT-25) | `serveur/analysis/` |
+| `ba_exchange_test.js` | achat en monnaie du jeu (`ExchangeItems`) en jeu + `InventoryCache` (LOT-30) | `serveur/analysis/` |
+| `inventory_probe.c` | test hors-ligne du proxy : `ExchangeItems` (destruction + grant + expansion de bundle) | `relay/shim/tests/` |
+| `smoke_cosmetic_loadout.py` | persistance du loadout (in-process) : fusion / re-service / déséquipement (LOT-31) | `serveur/frontemu/` |
+| `smoke_cosmetic_live.py` | persistance du loadout sur le serveur réel (gRPC `FrontConnection`) (LOT-31) | `serveur/frontemu/` |
 | `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |
 | `_signals_report.py` | synthèse par signal (champs + producteurs/abonnés) à partir de `_signals_map.tsv` | `serveur/analysis/` (LOT-03) |

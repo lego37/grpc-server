@@ -165,6 +165,10 @@ domaine ; ici on garde ce qui coûte cher.
 | watermark lu comme du texte | c'est une palette de couleurs | `WatermarkColorTable`, 4 bits/couleur |
 | `SteamUtils.Language` utilisé pour la locale | le jeu utilise `GameLanguage` | `SteamLocaleSelector` |
 | shim / SmartSteamEmu = Steam | artefacts de test | ne pas s'en servir comme preuve |
+| boutique vide / carte sans contenu | `MockShopData` référence des ids absents des assets ; servis en `type=item` → branche `Other` de `HandleItemType` (`0x183D41C40`), aucun prefab | servir ces ids en `type=Bundle` (+ `bundle=`/`exchange=`/`price_category`) : `HandleBundleType` (`0x183D41EF0`) affiche un aperçu (`steam_stack/services/12`) |
+| achat en monnaie du jeu sans effet | `CraftItems` → `CraftItemAsync` → P/Invoke **`ExchangeItems`** (`0x180A5FEA0`) non implémenté : le stub forwarde vers le vrai `steam_api64.dll` (App 480 sans itemdefs) | implémenter `SteamAPI_ISteamInventory_ExchangeItems` (proxy) |
+| cosmétiques d'un bundle acheté non possédés | `UpdateInventoryCache` (`0x183E7FFD0`) **ne déplie pas** les bundles ; seul `ExchangeResult.Complete` (`0x183E76B70`) le fait (lot en attente) | accorder le bundle **et** ses contenus au grant (`inventory_grant_def_locked`) |
+| sélection cosmétique perdue au redémarrage | `save_cosmetic_loadout_request` seulement loggé ; le client en envoie **un slot à la fois** et n'attend pas de réponse | fusionner + persister par identité (`cosmetic_loadout.json`) et re-servir au login (`cosmetiques/04` §7.4) |
 
 ---
 

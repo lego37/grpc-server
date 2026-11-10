@@ -655,6 +655,25 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AL5 | Piste payante débloquée (CBT gratuite) | **COMPLETED** | `battle_pass_entitlement_id = 3` (possédé) |
 | AL6 | Fiche de données réelles | **COMPLETED** | [`../warpath/12_donnees_reelles_battlepass.md`](../warpath/12_donnees_reelles_battlepass.md) |
 
+## 2ak. LOT-30 — boutique et grant d'achat (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AM1 | Boutique non vide / non invocable par Frida « à vide » | **COMPLETED** | `12/13/14/25` servis en `type=Bundle` (branche `HandleBundleType` `0x183D41EF0`) ; `_shop_entitlements_check.py` 10/10 |
+| AM2 | Entrées affichables (nom, rareté, prix SC/HC, prix Steam) | **COMPLETED** | defs `bundle`/`exchange`/`price_category`/`tags` ; `ba_entcfg_fields.js` → `type=1`, rarity 2/3/4/1 |
+| AM3 | Grant d'achat en monnaie du jeu | **COMPLETED** | proxy `ExchangeItems` ; `inventory_probe.exe` OK ; `ba_exchange_test.js` `present25=true` |
+| AM4 | Expédition des bundles accordés (contenus possédés) | **COMPLETED** | `inventory_grant_def_locked` ; SC 10000→13000 en jeu |
+| AM5 | Fiche boutique | **COMPLETED** | [`../steam_stack/services/12_boutique.md`](../steam_stack/services/12_boutique.md) |
+
+## 2al. LOT-31 — persistance de la sélection cosmétique (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AN1 | Stocker le loadout reçu (`save_cosmetic_loadout_request`) | **COMPLETED** | `cosmetic_loadout.json` (`FrontEmu`) ; log `save_cosmetic_loadout_request : … (persiste)` |
+| AN2 | Re-servir au login | **COMPLETED** | `LoginResponse.cosmetic_loadout` + `ProfileData.cosmetic_loadout` ; `smoke_cosmetic_loadout.py` 3/3 |
+| AN3 | Vérification sur le serveur réel | **COMPLETED** | `smoke_cosmetic_live.py` 2/2 (gRPC :10148) |
+| AN4 | Documentation | **COMPLETED** | [`../cosmetiques/04_persistance_et_compte.md`](../cosmetiques/04_persistance_et_compte.md) §7.4 |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non
