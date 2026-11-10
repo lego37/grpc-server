@@ -239,7 +239,7 @@ node analysis/frida_run.mjs analysis/ba_exchange_test.js
 |---|---|
 | `_shop_entitlements_check.py` | 10/10 résolvables ; 2 possédées (39, 87) |
 | `EntitlementConfig` en jeu (`ba_entcfg_fields.js`) | `12 → type=1 rarity=2`, `13 → type=1 rarity=3`, `14 → type=1 rarity=4`, `25 → type=1 rarity=1` |
-| `inventory_probe.exe` (hors-ligne) | `INVENTORY PROBE OK` : SC 10000→13000, HC 100→200, bundle 25=1 |
+| `inventory_probe.exe` (hors-ligne) | `INVENTORY PROBE OK` : SC 10000→13000, HC 100→200, bundle 25=1 ; puis `StartPurchase(14)` : HC 200→600, bundle 14=1 |
 | `ba_exchange_test.js` (en jeu) | `ok=1`, `present25=true`, `sc_after=5001`, `updates=1` |
 | journal proxy | `inventory ExchangeItems : 1 def(s) generee(s), 1/1 instance(s) detruite(s)` |
 
