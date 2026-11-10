@@ -66,6 +66,8 @@ définit d'XP par partie ; le contrat `11` §5.4 dit explicitement qu'il n'y a
    `state` **et** `stat_source` — les deux sont déréférencés par
    `SeasonRuntime.UpdateState` `0x183E27E30`).
 5. **Login quotidien** : items de la piste à `GRANTED` jusqu'au jour courant.
+6. **Historique** : `account_data.game_history.recent_games` depuis les 20
+   dernières parties persistées (`fill_game_history`).
 
 `service_event_notification` est poussé après le login (quêtes du jour +
 progression + `ServiceEventInformation` : prochains minuit/lundi UTC).
@@ -145,7 +147,7 @@ python -u smoke_reward_service.py           # 6/6
 
 | Contrôle | Résultat |
 |---|---|
-| `smoke_reward_service.py` | 6/6 : quêtes réelles, XP, `new_rewards`, idempotence, notes persistées, `process_game`, hebdo |
+| `smoke_reward_service.py` | 6/6 : quêtes réelles, XP, `new_rewards`, idempotence, notes persistées, historique, `process_game`, hebdo |
 | login en direct | 4 quêtes (25/6/11/60) + 5 hebdo (semaine 2), XP=0, `service_event_notification` |
 | `_quests_from_assets.py` | 65 quêtes (reward XP + critères), planning 21 entrées + 3 semaines |
 

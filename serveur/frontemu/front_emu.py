@@ -1037,6 +1037,9 @@ def apply_reward_login(cfg, lr, pd, ident):
     lr.current_season.weekly_quests.add().CopyFrom(wruntime)
     del pd.progression.current_season.weekly_quests[:]
     pd.progression.current_season.weekly_quests.add().CopyFrom(wprog)
+
+    # historique des parties recentes (persiste par le RewardService)
+    n_hist = rs.fill_game_history(cfg, ident, pd)
     log("    RewardService : mmr=%d (joue=%d, gagne=%d), XP saison=%d, "
         "%d quete(s) du jour, %d hebdo (semaine %d), login jour %d"
         % (mmr, st.get("games_played", 0), st.get("games_won", 0),

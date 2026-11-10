@@ -94,6 +94,7 @@ def _default_player():
         "weekly_quests": {},    # "week_id" -> {quest_id: bool}
         "login_day": 0,         # jour courant de la piste (0 = rien accorde)
         "login_last_day": -1,   # derniere date UTC ou un jour a ete accorde
+        "recent_games": [],     # historique (game_handle, unix_time)
     }
 
 
@@ -466,6 +467,12 @@ def apply_end_of_game(cfg, eo, ident):
         gp.game_handle.CopyFrom(eo.game_handle)
     gp.reward_state = REWARD_STATE_GRANTED
     new_rewards.append(gpr)
+    # persistance de l'historique (ecran "parties recentes")
+    st["recent_games"] = (st.get("recent_games") or [])[-19:] + [{
+        "t": int(time.time()),
+        "name": game_name or ("ck:%d" % eo.final_checksum
+                              if eo.HasField("final_checksum") else ""),
+    }]
 
     # --- login quotidien ---------------------------------------------------
     login = login_day(cfg, ident)
@@ -536,6 +543,20 @@ def _update_rating(st, won, eo):
 # --------------------------------------------------------------------------
 # Evenement de service (quetes + echeances)
 # --------------------------------------------------------------------------
+def fill_game_history(cfg, ident, pd):
+    """Remplit `AccountData.game_history` avec les parties recentes persistees."""
+    st = state_for(cfg, ident)
+    hist = pd.account_data.game_history
+    del hist.recent_games[:]
+    for g in (st.get("recent_games") or [])[-20:]:
+        r = hist.recent_games.add()
+        deep_fill(r, 2)
+        r.unix_time_seconds = int(g.get("t") or 0)
+        r.game_handle.game_name = g.get("name") or ""
+        r.reward_state = REWARD_STATE_GRANTED
+    return len(hist.recent_games)
+
+
 def next_deadlines(now=None):
     now = now if now is not None else time.time()
     day_sec = 86400

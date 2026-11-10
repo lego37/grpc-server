@@ -128,8 +128,10 @@ def main():
     r3 = lr3.profile_data.account_data.ratings.rating_1v1
     assert r3.games_played == 1 and r3.mmr != 1500.0, \
         "notes non persistees (joue=%d mmr=%d)" % (r3.games_played, int(r3.mmr))
-    print("OK 4. notes persistees : joue=%d, mmr=%d (Elo)"
-          % (r3.games_played, int(r3.mmr)))
+    hist = list(lr3.profile_data.account_data.game_history.recent_games)
+    assert len(hist) >= 1, "historique de parties non persiste"
+    print("OK 4. notes persistees : joue=%d, mmr=%d (Elo) ; historique=%d"
+          % (r3.games_played, int(r3.mmr), len(hist)))
     ok += 1
 
     # --- 5. chemin reel du handler de partie (process_game) ---------------
