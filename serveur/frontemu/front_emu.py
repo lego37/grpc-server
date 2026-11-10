@@ -4030,6 +4030,67 @@ def rewrite_ftue_wave(pi, game_mode):
     return n
 
 
+def build_end_of_game_response(cfg, eo):
+    """Construit un `common_pb.EndOfGameResponse` complet depuis `cfg`.
+
+    Extrait de `process_game` pour etre testable sans GameSession. Le client
+    applique cette reponse en revenant au menu (`AccountService.
+    HandleProgressionUpdate` / `HandleNewRewards`) : elle doit porter la
+    progression COMPLETE (piste Proving Grounds reelle, battle pass, daily
+    login) sinon la saison et le rang repartent a zero / l'ecran de fin
+    affiche `18446744073709551615/0`.
+    """
+    r = mk("common_pb.EndOfGameResponse")
+    deep_fill(r, 6)
+    prof = getattr(cfg, "profile", None)
+    if prof is not None and prof.progression.ByteSize():
+        r.progression.CopyFrom(prof.progression)
+    else:
+        fill_player_progression(r.progression)
+    if prof is not None:
+        rt = prof.account_data.ratings
+        for src_rt in (rt.rating_1v1, rt.rating_2v2, rt.rating_2vAI):
+            if src_rt.ByteSize():
+                r.player_ratings.add().CopyFrom(src_rt)
+    r.feature_flags = cfg.feature_flags
+    # --- note de l'IA gagnante (test) -------------------------------------
+    if getattr(cfg, "ai_rating", False):
+        gd = getattr(cfg, "game_data", None)
+        if gd is not None:
+            for a in gd.game_config.armies:
+                for p in a.players:
+                    if not (p.HasField("ai_profile_id") and p.ai_profile_id):
+                        continue
+                    mr = r.player_ratings.add()
+                    mr.player_handle.CopyFrom(p)
+                    mr.mmr = float(cfg.rating)
+                    mr.min_mmr = float(cfg.rating)
+                    ai_league = served_league(cfg)
+                    mr.league = ai_league
+                    mr.league_prev = ai_league
+                    if eo.HasField("game_mode"):
+                        mr.game_mode = eo.game_mode
+                    log("    note IA ajoutee (test) : profil %d, ligue %d (%s)"
+                        % (p.ai_profile_id, ai_league, league_name(ai_league)))
+    # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
+    if eo.HasField("winning_alliance_id"):
+        r.winning_alliance_id = eo.winning_alliance_id
+    if eo.HasField("game_mode"):
+        r.game_mode = eo.game_mode
+    # Le client n'envoie PAS game_mode dans end_of_game_request : on reprend
+    # celui du GameData servi (sinon "Aucun(e)" dans l'entete).
+    if not r.game_mode:
+        gd = getattr(cfg, "game_data", None)
+        if gd is not None and gd.game_config.game_mode:
+            r.game_mode = gd.game_config.game_mode
+            log("    game_mode de la reponse : %d (repris du GameData)"
+                % r.game_mode)
+    log("    end_of_game_response -> progression + feature_flags=0x%x, "
+        "gagnant=alliance %d, mode=%d" %
+        (cfg.feature_flags, r.winning_alliance_id, r.game_mode))
+    return r
+
+
 def process_game(msg, s):
     """traite un GameServerConsumer et pousse les reponses dans s.out"""
     ctx = context_of(msg)
@@ -4178,67 +4239,7 @@ def process_game(msg, s):
         eo = msg.end_of_game_request
         log("    end_of_game_request : gagnant=alliance %d, frame %d" %
             (eo.winning_alliance_id, eo.frame_game_ended))
-        r = mk("common_pb.EndOfGameResponse")
-        deep_fill(r, 6)
-        # Le vrai serveur renvoie la progression ET les notes a jour : c'est ce
-        # que le client applique en revenant au menu (AccountService.
-        # HandleProgressionUpdate / HandleNewRewards). On renvoie donc l'etat
-        # complet deja construit au login (sinon la progression de saison et le
-        # rang repartent a zero apres chaque partie).
-        prof = getattr(CFG, "profile", None)
-        if prof is not None and prof.progression.ByteSize():
-            r.progression.CopyFrom(prof.progression)
-        else:
-            fill_player_progression(r.progression)
-        if prof is not None:
-            rt = prof.account_data.ratings
-            for src_rt in (rt.rating_1v1, rt.rating_2v2, rt.rating_2vAI):
-                if src_rt.ByteSize():
-                    r.player_ratings.add().CopyFrom(src_rt)
-        r.feature_flags = CFG.feature_flags
-        # --- note de l'IA gagnante (test) ---------------------------------
-        # L'entete de l'ecran de resultat affiche "Aucun(e)" au lieu du nom du
-        # vainqueur. Hypothese : ce texte n'est pas le nom mais la LIGUE du
-        # vainqueur, resolue depuis les notes de la reponse
-        # (EndOfGameResponse.player_ratings) -- et l'IA n'a evidemment aucune
-        # note, donc MATCHMAKING_LEAGUE_NONE (0) = "Aucun(e)". --ai-rating
-        # ajoute une note bidon pour chaque armee IA, a tester.
-        if getattr(CFG, "ai_rating", False):
-            gd = getattr(CFG, "game_data", None)
-            if gd is not None:
-                for a in gd.game_config.armies:
-                    for p in a.players:
-                        if not (p.HasField("ai_profile_id") and p.ai_profile_id):
-                            continue
-                        mr = r.player_ratings.add()
-                        mr.player_handle.CopyFrom(p)
-                        mr.mmr = float(CFG.rating)
-                        mr.min_mmr = float(CFG.rating)
-                        ai_league = served_league(CFG)
-                        mr.league = ai_league
-                        mr.league_prev = ai_league
-                        if eo.HasField("game_mode"):
-                            mr.game_mode = eo.game_mode
-                        log("    note IA ajoutee (test) : profil %d, ligue %d (%s)"
-                            % (p.ai_profile_id, ai_league, league_name(ai_league)))
-        # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
-        if eo.HasField("winning_alliance_id"):
-            r.winning_alliance_id = eo.winning_alliance_id
-        if eo.HasField("game_mode"):
-            r.game_mode = eo.game_mode
-        # Le client n'envoie PAS game_mode dans end_of_game_request (verifie
-        # dans resultats/*.json). Sans ce champ la reponse porte MODE_NONE (0)
-        # et l'entete de l'ecran de resultat affiche le libelle de "None",
-        # soit "Aucun(e)" en francais. On reprend donc le mode du GameData servi.
-        if not r.game_mode:
-            gd = getattr(CFG, "game_data", None)
-            if gd is not None and gd.game_config.game_mode:
-                r.game_mode = gd.game_config.game_mode
-                log("    game_mode de la reponse : %d (repris du GameData)"
-                    % r.game_mode)
-        log("    end_of_game_response -> progression + feature_flags=0x%x, "
-            "gagnant=alliance %d, mode=%d" %
-            (CFG.feature_flags, r.winning_alliance_id, r.game_mode))
+        r = build_end_of_game_response(CFG, eo)
         dump_end_of_game(eo)
         emit("end_of_game_response", r)
 

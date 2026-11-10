@@ -93,7 +93,26 @@ def main():
     print("OK 6. daily login : track_id=1, 7 jours, entitlements %s" % ents)
     ok += 1
 
-    print("\nPROVING GROUNDS / LOGIN STATE : %d/3 OK" % ok)
+    # --- 7. reponse de fin de partie : progression complete ---------------
+    lr3, cfg3 = login(-1)
+    eo = front_emu.mk("common_pb.EndOfGameRequest")
+    eo.winning_alliance_id = 0
+    eo.game_mode = 1
+    r = front_emu.build_end_of_game_response(cfg3, eo)
+    pg_end = list(r.progression.proving_grounds.items)
+    assert len(pg_end) == 6, "end_of_game PG items=%d" % len(pg_end)
+    bp = r.progression.current_season.battle_pass
+    assert len(bp.battle_pass_free.items) == 9, len(bp.battle_pass_free.items)
+    assert len(bp.battle_pass_paid.items) == 11, len(bp.battle_pass_paid.items)
+    assert len(r.progression.daily_login_reward_track.items) == 7
+    assert r.feature_flags == cfg3.feature_flags
+    print("OK 7. end_of_game_response : PG=%d, BP free=%d paid=%d, daily=%d"
+          % (len(pg_end), len(bp.battle_pass_free.items),
+             len(bp.battle_pass_paid.items),
+             len(r.progression.daily_login_reward_track.items)))
+    ok += 1
+
+    print("\nPROVING GROUNDS / LOGIN STATE : %d/4 OK" % ok)
     return 0
 
 

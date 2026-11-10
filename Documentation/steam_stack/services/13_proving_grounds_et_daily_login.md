@@ -113,7 +113,9 @@ Extraction : `serveur/analysis/_dailylogin_from_assets.py` →
 
 Le profil (`ProfileData.progression`) est rempli par `fill_player_progression`,
 donc la réponse `end_of_game_response.progression` porte **les mêmes** items
-(6 PG + 7 daily login + 9/11 battle pass).
+(6 PG + 7 daily login + 9/11 battle pass). La construction de cette réponse est
+isolée dans `build_end_of_game_response(cfg, eo)` (testable sans GameSession) et
+appelée par `process_game`.
 
 ---
 
@@ -147,7 +149,7 @@ python -u smoke_proving_grounds.py           # 3/3
 
 | Contrôle | Résultat |
 |---|---|
-| `smoke_proving_grounds.py` | 3/3 (piste 6 paliers, max 5, daily login track_id=1/7 jours) |
+| `smoke_proving_grounds.py` | 4/4 (piste 6 paliers, max 5, daily login track_id=1/7 jours, `end_of_game_response` PG=6/BP=9+11/daily=7) |
 | login en direct | `niveaux Proving Grounds REELS : 6 palier(s)` ; `daily login : 7 jour(s)` ; `Login successful!` |
 | `--pg-items 0` | piste vide (reproduit le bug, garde-fou) |
 

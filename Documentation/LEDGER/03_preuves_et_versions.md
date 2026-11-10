@@ -71,7 +71,7 @@ deux copies.
 | `_battlepass_from_assets.py` | extrait les paliers réels du battle pass (`SeasonOneDefinition` + `CBT2*BattlePassDefinition`) → `_battlepass_real.json` | `serveur/analysis/` |
 | `_provinggrounds_from_assets.py` | extrait la piste Proving Grounds réelle (`ProvingGroundsDefinition`, 6 paliers) → `_provinggrounds_real.json` | `serveur/analysis/` |
 | `_dailylogin_from_assets.py` | extrait la piste Daily Login réelle (7 jours) → `_dailylogin_real.json` | `serveur/analysis/` |
-| `smoke_proving_grounds.py` | piste PG 6 paliers (max 5), daily login track_id=1/7 jours, garde-fou `--pg-items 0` | `serveur/frontemu/` |
+| `smoke_proving_grounds.py` | piste PG 6 paliers (max 5), daily login track_id=1/7 jours, `end_of_game_response`, garde-fou `--pg-items 0` | `serveur/frontemu/` |
 | `_battlepass_real.json` | 9 paliers gratuits + 11 payants (entitlements/seuils CBT2) | `serveur/analysis/` |
 | `ba_purchase_test.js` | achat réel en jeu + lecture `InventoryCache` (LOT-25) | `serveur/analysis/` |
 | `ba_exchange_test.js` | achat en monnaie du jeu (`ExchangeItems`) en jeu + `InventoryCache` ; `BA_TARGET`/`BA_CURRENCY`/`BA_DESTROY_QTY` (LOT-30/32) | `serveur/analysis/` |

@@ -693,7 +693,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AP2 | Plus de `18446744073709551615/0 victoire(s)` | **COMPLETED** | `progression_state.items` non vide → `count-1` n'est plus `-1` |
 | AP3 | Extraire la piste PG des assets | **COMPLETED** | `_provinggrounds_from_assets.py` → `_provinggrounds_real.json` (6 paliers) |
 | AP4 | Daily login : clé `track_id` correcte + 7 jours réels | **COMPLETED** | `_dailylogin_from_assets.py` → `_dailylogin_real.json` ; `_dailylogin_fill_state` |
-| AP5 | Tests + doc | **COMPLETED** | `smoke_proving_grounds.py` 3/3 ; [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md) |
+| AP5 | Tests + doc | **COMPLETED** | `smoke_proving_grounds.py` 4/4 (dont `end_of_game_response` PG=6/BP=9+11/daily=7) ; [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md) |
 
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
