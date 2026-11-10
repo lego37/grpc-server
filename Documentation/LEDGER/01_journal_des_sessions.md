@@ -1699,6 +1699,17 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   (`front_emu.PURCHASABLE_UNIT_TYPES = (1, 2, 6, 41, 49)`), sinon le flag
   `8` (free rotation) les rendrait « unlocked » et le dialogue d'achat ne
   s'ouvrirait jamais. Mesure : rotation `62 unite(s)` (avant 67).
+- **Bug signalé (1v1 → écran PG + `18446744073709551615/0`)** : la piste
+  Proving Grounds était **vide** par défaut (`pg_items=0`), donc
+  `MaxLevelProgress=0` et `ShowProvingGroundsPostGameUI` (`0x183DD5260`)
+  comparait `0 == 0` → écran PG après n'importe quelle partie. Correctif : la
+  piste **réelle** des assets est servie (6 paliers, seuils 1..5), donc
+  `MaxLevelProgress=5` et la comparaison devient fausse. Au passage, la piste
+  **Daily Login** réelle (7 jours) est servie avec `track_id=1` (il était à 0
+  alors que la config vaut 1). Tests : `smoke_proving_grounds.py` **3/3** ;
+  log live `niveaux Proving Grounds REELS : 6 palier(s)` et
+  `daily login : 7 jour(s) reels servis (track_id=1)`.
+  Fiche [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md).
 
 ## Prochaine session - checklist
 ## Prochaine session - checklist

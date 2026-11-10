@@ -18,6 +18,7 @@ techniques, recette).
 | 10 | [`10_locale_identite.md`](10_locale_identite.md) | locale, identité, watermark |
 | 11 | [`11_rarete.md`](11_rarete.md) | rareté : défaut mesuré + correctif (`ba_rarity_fix.js`) |
 | 12 | [`12_boutique.md`](12_boutique.md) | boutique `MockShopData`, remplissage, achat (`ExchangeItems`) |
+| 13 | [`13_proving_grounds_et_daily_login.md`](13_proving_grounds_et_daily_login.md) | pistes PG (6) et Daily Login (7) réelles ; bug `18446744073709551615/0` |
 
 Chaque fiche suit le même plan : rôle → cartographie → flux → dépendances →
 points d'entrée → contraintes → exemples → recette → limites.

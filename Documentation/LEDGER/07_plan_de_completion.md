@@ -685,6 +685,16 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AO4 | Achat réel en jeu | **COMPLETED** | `ba_exchange_test.js` : `target=87 present=true, SC 65535→64035, updates=2` |
 | AO5 | Documentation | **COMPLETED** | [`../steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6 |
 
+## 2an. LOT-33 — piste Proving Grounds réelle (2026-11-10)
+
+| # | Exigence | Statut | Preuve |
+|---:|---|---|---|
+| AP1 | Plus d'écran « Proving Grounds » parasite après un 1v1 | **COMPLETED** | piste réelle 6 paliers → `MaxLevelProgress=5` ; `ShowProvingGroundsPostGameUI` (`0x183DD5260`) devient faux |
+| AP2 | Plus de `18446744073709551615/0 victoire(s)` | **COMPLETED** | `progression_state.items` non vide → `count-1` n'est plus `-1` |
+| AP3 | Extraire la piste PG des assets | **COMPLETED** | `_provinggrounds_from_assets.py` → `_provinggrounds_real.json` (6 paliers) |
+| AP4 | Daily login : clé `track_id` correcte + 7 jours réels | **COMPLETED** | `_dailylogin_from_assets.py` → `_dailylogin_real.json` ; `_dailylogin_fill_state` |
+| AP5 | Tests + doc | **COMPLETED** | `smoke_proving_grounds.py` 3/3 ; [`../steam_stack/services/13_proving_grounds_et_daily_login.md`](../steam_stack/services/13_proving_grounds_et_daily_login.md) |
+
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 
 1. **GUID non-UI** et **usage debug/A-B** : nécessitent les assets/backend non

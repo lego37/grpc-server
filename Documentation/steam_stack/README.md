@@ -30,7 +30,7 @@ et les écrans qui les consomment (boutique, collection, craft, battlepass).
 | [`06_recettes.md`](06_recettes.md) | build, install, génération, ajout d'items | **complet** |
 | [`07_pieges_et_limites.md`](07_pieges_et_limites.md) | erreurs à ne pas refaire | **complet** |
 | [`08_verifications.md`](08_verifications.md) | commandes et sorties attendues | **complet** |
-| [`services/`](services/README.md) | 12 fiches de service | **complet** |
+| [`services/`](services/README.md) | 13 fiches de service | **complet** |
 | [`fonctions/`](fonctions/README.md) | 4 fiches de fonction | **complet** |
 
 ## Conventions

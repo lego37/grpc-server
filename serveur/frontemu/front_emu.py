@@ -262,9 +262,13 @@ class Cfg:
         # fill_global_stats) : --pg-wins N force les stats "Proving Grounds"
         # (victoires du didacticiel) a N, ce qui le declare termine.
         self.pg_wins = 0
-        # Nombre de niveaux "Proving Grounds" a fabriquer dans la config servie
-        # (0 = ne rien fabriquer, comportement d'origine).
-        self.pg_items = 0
+        # Nombre de niveaux "Proving Grounds" servis.
+        #   -1 (defaut) = piste REELLE des assets (ProvingGroundsDefinition,
+        #                 6 paliers) ; c'est ce qui donne MaxLevelProgress > 0 et
+        #                 evite l'ecran PG parasite apres un 1v1.
+        #    0          = piste VIDE (opt-in : bug connu 18446744073709551615/0)
+        #    N > 0      = piste FABRIQUEE de N niveaux (tests)
+        self.pg_items = -1
         # Id d'entitlement mis dans les recompenses Proving Grounds (0 =
         # FEATURE_UNLOCK). Non nul par defaut : c'est ce qui evite le crash du
         # debrief 1v1 (Reward.Items vide, cf. reward_entitlement).
@@ -481,6 +485,117 @@ def reward_entitlement(r, ent_id):
             r.ClearField(other)             # oneof : un seul reward_item
     r.entitlement.list.add().id = ent_id
     return r
+
+
+# --------------------------------------------------------------------------
+# Proving Grounds : piste REELLE des assets (ProvingGroundsDefinition)
+# --------------------------------------------------------------------------
+_PG_REAL = None
+
+
+def load_pg_real():
+    """Charge `_provinggrounds_real.json` (6 paliers extraits des assets)."""
+    global _PG_REAL
+    if _PG_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_provinggrounds_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _PG_REAL = json.load(f)
+        except (OSError, ValueError):
+            _PG_REAL = {}
+    return _PG_REAL
+
+
+def _pg_fill_real(pg, cfg):
+    """Remplit les paliers REELS (`ProvingGroundsDefinition`) ; retourne le
+    nombre ajoute.
+
+    Pourquoi c'est indispensable (mesure) : `ProvingGroundsRuntime.
+    ShowProvingGroundsPostGameUI` (0x183DD5260) compare les victoires PG a
+    `MaxLevelProgress` (+0x20) :
+
+        si victoires > MaxLevelProgress                  -> true
+        si justWonMatch et victoires == MaxLevelProgress -> true
+
+    Avec une piste VIDE, `MaxLevelProgress = 0` : `0 == 0` -> l'ecran
+    "Proving Grounds" s'affiche apres N'IMPORTE QUELLE partie, et
+    `ProvingGroundsMatchResultVM` calcule `count-1 = -1` ->
+    "18446744073709551615/0 victoire(s)". La piste reelle (seuils 1..5,
+    max = 5) rend la comparaison fausse tant que le joueur n'a pas 5
+    victoires classees.
+    """
+    real = load_pg_real()
+    items = real.get("items") or []
+    if not items:
+        return 0
+    wins = int(getattr(cfg, "pg_wins", 0) or 0)
+    for d in items:
+        it = pg.progression_config.items.add()
+        deep_fill(it, 2)
+        it.id = d["id"]
+        if int(d.get("reward_type", 0)) == 1:
+            reward_feature(it.reward, int(d.get("feature", 0)))
+        else:
+            reward_entitlement(it.reward, int(d.get("entitlement") or 0))
+        it.criteria.operator = 0
+        cr = it.criteria.criteria.add()
+        cr.stat.stat_type = int(d.get("stat_type", 0))
+        cr.operator = 0
+        cr.value = int(d["required_progress"])
+        st = pg.progression_state.items.add()
+        deep_fill(st, 2)
+        st.id = d["id"]
+        st.granted_reward.CopyFrom(it.reward)
+        st.state = 2 if int(d["required_progress"]) <= wins else 0
+    return len(items)
+
+
+# --------------------------------------------------------------------------
+# Daily login : piste REELLE des assets (DailyLoginRewardTrackDefinition)
+# --------------------------------------------------------------------------
+_DL_REAL = None
+
+
+def load_dailylogin_real():
+    """Charge `_dailylogin_real.json` (7 jours extraits des assets)."""
+    global _DL_REAL
+    if _DL_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_dailylogin_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _DL_REAL = json.load(f)
+        except (OSError, ValueError):
+            _DL_REAL = {}
+    return _DL_REAL
+
+
+def _dailylogin_fill_state(state):
+    """Remplit un `common_pb.DailyLoginRewardTrackState` :
+
+        key.track_id = 1                       (table DailyLoginRewardTrackTable)
+        items[]      = 7 jours reels, state NONE, granted_reward = entitlement
+
+    Le `track_id` etait laisse a 0 alors que la config servie porte `id = 1` :
+    `DailyLoginRewardTrackRuntime.FromProto` (0x183D2C200) associe l'etat a la
+    config par cette cle. Les 7 recompenses viennent de l'asset (236, 209, 50,
+    246, 156, 196, 202). Le GRANT quotidien reste serveur (aucun message de
+    claim cote client) : on sert l'etat NONE, pas de recompense accordee.
+    """
+    real = load_dailylogin_real()
+    track_id = int(real.get("track_id") or 1)
+    state.key.track_id = track_id
+    items = real.get("items") or []
+    for d in items:
+        it = state.items.add()
+        deep_fill(it, 2)
+        it.id = int(d["id"])
+        reward_entitlement(it.granted_reward, int(d.get("entitlement") or 0))
+        it.state = 0                       # REWARD_STATE_NONE (non accorde)
+    return len(items)
 
 
 # Cles de l'asset UnitTable du client (analysis/UnitTable.asset.raw : 64
@@ -1068,7 +1183,18 @@ def build_login_response(cfg, req, ident=None):
     # stats de progression (dont les victoires "Proving Grounds" == didacticiel)
     fill_global_stats(pp)
     fill_progression_runtime_stats(pg)
-    if cfg.pg_items > 0:
+    if cfg.pg_items < 0:
+        # Piste REELLE (defaut) : ProvingGroundsDefinition, 6 paliers,
+        # seuils 1..5. MaxLevelProgress = 5 -> l'ecran PG ne s'affiche plus
+        # apres un 1v1 (voir _pg_fill_real).
+        n_real = _pg_fill_real(pg, cfg)
+        if n_real:
+            log("    niveaux Proving Grounds REELS : %d palier(s) "
+                "(ProvingGroundsDefinition, seuils 1..5)" % n_real)
+        else:
+            log("    !! _provinggrounds_real.json absent : piste PG VIDE "
+                "(l'ecran PG parasite peut revenir)")
+    elif cfg.pg_items > 0:
         # Structure de niveaux "Proving Grounds" FABRIQUEE.
         # Dans le vrai protocole cette config vient du serveur
         # (ProgressionConfig.items = un niveau par victoire exigee, avec son
@@ -1102,7 +1228,7 @@ def build_login_response(cfg, req, ident=None):
             % (n_pg, n_pg))
     if cfg.pg_wins > 0:
         log("    stats didacticiel forcees : PG victoires/jouees/total = %d "
-            "(CriterionStatType 18/19/20) -> didacticiel considere termine"
+            "(CriterionStatType 0/18/19/20) -> didacticiel considere termine"
             % cfg.pg_wins)
     # Le PROFIL doit porter le meme etat que la config servie au login : c'est
     # cet etat que relit la mise a jour de progression et que compte l'ecran de
@@ -1115,6 +1241,10 @@ def build_login_response(cfg, req, ident=None):
 
     dlr = lr.daily_login_rewards_track
     dlr.daily_login_reward_track_config.id = 1
+    n_dl = _dailylogin_fill_state(dlr.daily_login_reward_track_state)
+    if n_dl:
+        log("    daily login : %d jour(s) reels servis (track_id=%d)"
+            % (n_dl, dlr.daily_login_reward_track_state.key.track_id))
 
     jl = lr.judge_login_data
     jl.ais_country = "US"
@@ -1171,6 +1301,8 @@ def fill_global_stats(pp):
 
     Le didacticiel de Battle Aces n'est pas un simple drapeau : il avance selon
     des stats de compte (common_pb.CriterionStatType) servies par le serveur :
+        0 CRITERION_STAT_TOTAL_RANKED_GAMES_WON            (critere REEL des
+                                                            paliers ProvingGrounds)
       18 CRITERION_STAT_TOTAL_PG_GAMES_WON_FTUE_ONLY      (victoires "Proving Grounds")
       19 CRITERION_STAT_TOTAL_PG_GAMES_PLAYED_FTUE_ONLY
       20 CRITERION_STAT_TOTAL_GAMES_PLAYED_FTUE_ONLY
@@ -1186,7 +1318,7 @@ def fill_global_stats(pp):
     src = pp.global_stat_source
     src.source_type = 0                       # PROGRESSION_SOURCE_TYPE_GLOBAL
     src.source_key.progression_id = 1
-    for t in (18, 19, 20):
+    for t in (0, 18, 19, 20):
         st = src.stats.add()
         st.stat.stat_type = t
         st.value = n
@@ -1202,7 +1334,7 @@ def fill_progression_runtime_stats(rts):
     src = rts.optional_stat_source
     src.source_type = 0
     src.source_key.progression_id = 1
-    for t in (18, 19, 20):
+    for t in (0, 18, 19, 20):
         st = src.stats.add()
         st.stat.stat_type = t
         st.value = n
@@ -1226,11 +1358,7 @@ def fill_player_progression(pp):
     pp.proving_grounds.key.progression_id = 1
     pp.current_season.season_id = 1
     pp.last_played_season.season_id = 1
-    try:
-        pp.daily_login_reward_track.key.season_id = 1
-        pp.daily_login_reward_track.key.progression_id = 1
-    except (AttributeError, ValueError):
-        pass
+    _dailylogin_fill_state(pp.daily_login_reward_track)
     # --- etats Proving Grounds / battle pass, copies du login --------------
     pg = getattr(CFG, "pg_track", None)
     if pg is not None and len(pg.progression_state.items):
@@ -4337,11 +4465,12 @@ def main():
                          "valeur. 0 = comportement normal (didacticiel joue) ; "
                          "99 = didacticiel considere termine (menu principal "
                          "normal + parties personnalisees accessibles)")
-    ap.add_argument("--pg-items", type=int, default=0, metavar="N",
-                    help="fabrique une config 'Proving Grounds' de N niveaux "
-                         "cotes serveur (critere : victoires PG >= 1..N). "
-                         "A utiliser avec --pg-wins si le client continue de "
-                         "dire 'completed Tutorial: False'")
+    ap.add_argument("--pg-items", type=int, default=-1, metavar="N",
+                    help="piste 'Proving Grounds' servie. -1 (defaut) = piste "
+                         "REELLE des assets (ProvingGroundsDefinition, 6 "
+                         "paliers, seuils 1..5) ; 0 = piste VIDE (bug connu "
+                         "18446744073709551615/0) ; N > 0 = piste FABRIQUEE de "
+                         "N niveaux (critere : victoires PG >= 1..N)")
     ap.add_argument("--pg-ent-reward", type=int, default=1, metavar="ID",
                     help="id d'entitlement place dans les recompenses de la "
                          "piste Proving Grounds (defaut 1). Indispensable : "
