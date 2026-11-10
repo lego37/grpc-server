@@ -67,7 +67,7 @@ deux copies.
 | `smoke_backend_services.py` | conformité des services backend (9/9) | `serveur/frontemu/` |
 | `smoke_steam_inventory.py` | test ctypes du proxy : achat/consommation + `tags` (LOT-25/26) | `serveur/analysis/` |
 | `_steam_itemdefs_from_cache.py` | extrait les **itemdefs réels** (raretés, prix, exchanges, bundles) du cache Steam (app 2820350) → `_steam_itemdefs_real.json` | `serveur/analysis/` |
-| `_steam_itemdefs_real.json` | catalogue retail réel (132 itemdefs, 62 tags) | `serveur/analysis/` |
+| `_steam_itemdefs_real.json` | catalogue retail réel (168 itemdefs fusionnés C:/D:, 88 tags) | `serveur/analysis/` |
 | `ba_purchase_test.js` | achat réel en jeu + lecture `InventoryCache` (LOT-25) | `serveur/analysis/` |
 | `_audit_roadmap_types.py` | couverture des types d'un lot (`TOTAL N types, 0 absents`) | `serveur/analysis/` |
 | `_signals_map.py` | producteurs/abonnés d'un signal : scan des `MethodInfo*` de `PostSignal<S>` / `AddSignalReceiver<S>` / `RemoveSignalReceiver<S>` | `serveur/analysis/` (LOT-03) |

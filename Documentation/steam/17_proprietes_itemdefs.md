@@ -77,8 +77,8 @@ Steam les **met en cache** (`userdata/<id>/inventorymsgcache/*.cachedmsg`, app
 `serveur/analysis/_steam_itemdefs_from_cache.py` →
 [`_steam_itemdefs_real.json`](../../serveur/analysis/_steam_itemdefs_real.json)
 (132 itemdefs). `_steam_inventory_gen.py` sert ces valeurs ; les ids absents du
-cache gardent `_rarity = 0` (inconnu). Mesure : 24 items mappés
-(2 Legendary, 8 Epic, 9 Rare, 5 Common).
+cache gardent `_rarity = 0` (inconnu). Mesure : 37 items mappés
+(8 Legendary, 15 Epic, 8 Rare, 6 Common).
 
 ## 4. `price_category` — `SteamPrice`
 

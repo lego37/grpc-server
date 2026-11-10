@@ -1619,17 +1619,19 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ## 2026-11-10 — raretés réelles depuis le cache Steam (session 53)
 
-- **Découverte** : le cache Steam local
-  (`userdata/130031416/inventorymsgcache/*.cachedmsg`) contient les **itemdefs
-  réels** de l'App **2820350** (`RGameConsts.SteamApplicationId`) : `name`,
-  `type`, `tags` (`rarity:<common|rare|epic|legendary>`), `price_category`,
-  `exchange`, `bundle`. C'est la **source serveur Valve**, absente du build.
-- **Outil** : `_steam_itemdefs_from_cache.py` → `_steam_itemdefs_real.json`
-  (**132 itemdefs, 62 tags**).
+- **Découverte** : les caches Steam locaux
+  (`userdata/130031416/inventorymsgcache/*.cachedmsg`) contiennent les
+  **itemdefs réels** de l'App **2820350** (`RGameConsts.SteamApplicationId`) :
+  `name`, `type`, `tags` (`rarity:<common|rare|epic|legendary>`),
+  `price_category`, `exchange`, `bundle`. Le cache **D:** (2025–2026) est bien
+  plus complet que le **C:** (2024) ; la fusion des deux donne
+  **168 itemdefs, 88 tags**.
+- **Outil** : `_steam_itemdefs_from_cache.py` (auto-détecte et fusionne les
+  installs C:/D:) → `_steam_itemdefs_real.json`.
 - **Générateur** : `_steam_inventory_gen.py` sert `tags`/`name`/`price`/
   `exchange`/`bundle` réels (plus d'heuristique de rareté).
-- **Mesure** : `ba_entcfg_fields.js` → **2 Legendary / 8 Epic / 9 Rare /
-  5 Common** (24 cosmétiques mappés) ; menu groupé par rareté **comme en
+- **Mesure** : `ba_entcfg_fields.js` → **8 Legendary / 15 Epic / 8 Rare /
+  6 Common** (37 cosmétiques mappés) ; menu groupé par rareté **comme en
   retail**.
 - **Bundles** : les vrais bundles (`8–11` Rarity Exchange, `126–130`,
   `157–159`) corrigent la conclusion « aucun bundle » de `steam/16` §8.7

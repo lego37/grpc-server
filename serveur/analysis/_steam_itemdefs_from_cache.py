@@ -40,34 +40,52 @@ def steam_root():
 
 
 def find_cache(explicit=None):
+    """Retourne la LISTE des dossiers `inventorymsgcache` connus.
+
+    Le cache le plus recent est sur l'installation Steam utilisee le plus
+    recemment (plusieurs installs C:/D: possibles) : on les fusionne tous,
+    le plus recent gagnant par itemdef.
+    """
     if explicit:
-        return explicit
-    root = steam_root()
-    if not root:
-        return None
-    hits = glob.glob(os.path.join(root, "userdata", "*",
-                                  "inventorymsgcache", "*.cachedmsg"))
-    return os.path.dirname(hits[0]) if hits else None
+        return [explicit]
+    roots = []
+    reg = steam_root()
+    if reg:
+        roots.append(reg)
+    for cand in (r"C:\Program Files (x86)\Steam", r"C:\Program Files\Steam",
+                 r"D:\Program Files (x86)\Steam", r"D:\Program Files\Steam"):
+        if os.path.isdir(cand) and cand not in roots:
+            roots.append(cand)
+    caches = []
+    for root in roots:
+        for path in glob.glob(os.path.join(root, "userdata", "*",
+                                           "inventorymsgcache")):
+            if os.path.isdir(path):
+                caches.append(path)
+    return caches
 
 
-def extract(cache_dir):
-    """Fusionne les cachedmsg par `itemdefid` (le plus recent gagne)."""
+def extract(cache_dirs):
+    """Fusionne les cachedmsg de plusieurs installs (le plus recent gagne)."""
     decoder = json.JSONDecoder()
+    if isinstance(cache_dirs, str):
+        cache_dirs = [cache_dirs]
     per_file = []
-    for path in sorted(glob.glob(os.path.join(cache_dir, "*.cachedmsg"))):
-        raw = open(path, "rb").read().decode("utf-8", "replace")
-        try:
-            arr, _ = decoder.raw_decode(raw)
-        except ValueError:
-            continue
-        if not isinstance(arr, list):
-            continue
-        for entry in arr:
-            if str(entry.get("appid")) != str(APPID):
-                continue            # items possedes (pas des itemdefs)
-            if "itemdefid" not in entry or "type" not in entry:
+    for cache_dir in cache_dirs:
+        for path in sorted(glob.glob(os.path.join(cache_dir, "*.cachedmsg"))):
+            raw = open(path, "rb").read().decode("utf-8", "replace")
+            try:
+                arr, _ = decoder.raw_decode(raw)
+            except ValueError:
                 continue
-            per_file.append((os.path.getmtime(path), entry))
+            if not isinstance(arr, list):
+                continue
+            for entry in arr:
+                if str(entry.get("appid")) != str(APPID):
+                    continue        # items possedes (pas des itemdefs)
+                if "itemdefid" not in entry or "type" not in entry:
+                    continue
+                per_file.append((os.path.getmtime(path), entry))
     per_file.sort(key=lambda x: x[0])      # ancien -> recent
     items = {}
     for _mtime, entry in per_file:
@@ -84,16 +102,16 @@ def main():
     out = DEFAULT_OUT
     if "--out" in sys.argv:
         out = sys.argv[sys.argv.index("--out") + 1]
-    cache = find_cache(explicit)
-    if not cache:
+    caches = find_cache(explicit)
+    if not caches:
         print("cache introuvable (Steam non installe ?) ; fournir le dossier.")
         return 2
-    items = extract(cache)
+    items = extract(caches)
     if not items:
-        print("aucun itemdef pour appid %d dans %s" % (APPID, cache))
+        print("aucun itemdef pour appid %d dans %s" % (APPID, caches))
         return 1
     doc = {"_source": "Steam userdata inventorymsgcache (app %d)" % APPID,
-           "_cache": cache,
+           "_caches": caches,
            "itemdefs": items}
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False)

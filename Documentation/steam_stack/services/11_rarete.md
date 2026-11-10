@@ -52,17 +52,20 @@ Steam les met en cache localement :
 <Steam>\userdata\<accountid>\inventorymsgcache\*.cachedmsg
 ```
 
-pour l'App **2820350** (`RGameConsts.SteamApplicationId`). Format réel observé :
+pour l'App **2820350** (`RGameConsts.SteamApplicationId`). **Plusieurs
+installations Steam** peuvent coexister (C:/D:) : le cache le plus récent
+(2026) est le plus complet ; l'outil **fusionne tous les caches** (le plus
+récent gagne par itemdef). Format réel observé :
 
 ```json
 { "appid":2820350, "itemdefid":"47", "type":"item",
-  "tags":"rarity:epic", "name":"ArmyColor_Hunter",
-  "price_category":"1;VLV300", ... }
+  "tags":"rarity:epic", "name":"ArmyColor_016", "price_category":"1;VLV300", ... }
 ```
 
 Extraction **reproductible** :
-`serveur/analysis/_steam_itemdefs_from_cache.py` →
-`serveur/analysis/_steam_itemdefs_real.json` (**132 itemdefs, 62 avec tags**).
+`serveur/analysis/_steam_itemdefs_from_cache.py` (auto-détecte les installs
+C:/D:) → `serveur/analysis/_steam_itemdefs_real.json` (**168 itemdefs, 88 avec
+tags**).
 
 `_steam_inventory_gen.py` sert le `tags` réel (ex. `rarity:epic`) et le `name`
 réel ; les ids absents du cache gardent `_rarity = 0` (inconnu).
@@ -75,15 +78,15 @@ groupé **comme en retail** (Legendary → Epic → Rare → Common → None).
 
 ## Mesure (build `37822`, 2026-11-09)
 
-`ba_entcfg_fields.js` → 126 `EntitlementConfig` :
+`ba_entcfg_fields.js` → 138 `EntitlementConfig` :
 
 | `_rarity` | Nom | Nombre |
 |---|---|---:|
-| 4 | Legendary | 2 |
-| 3 | Epic | 8 |
-| 2 | Rare | 9 |
-| 1 | Common | 5 |
-| 0 | None | 114 |
+| 4 | Legendary | 8 |
+| 3 | Epic | 15 |
+| 2 | Rare | 8 |
+| 1 | Common | 6 |
+| 0 | None | 101 |
 
 Échantillon : `key=47 → 3 (Epic)`, `48 → 2 (Rare)`, `50 → 1 (Common)`,
 `45 → 4 (Legendary)`.
@@ -100,7 +103,7 @@ Copy-Item _steam_inventory.txt `
 cd 'E:\Battle Aces (Beta)\work'
 node serveur\analysis\frida_run.mjs serveur\analysis\ba_entcfg_fields.js `
      serveur\frontemu\frida_entcfg_real.log
-# attendu : distribution 2/8/9/5 (legendary/epic/rare/common) + 114 None
+# attendu : distribution 8/15/8/6 (legendary/epic/rare/common) + 101 None
 ```
 
 ## Contraintes

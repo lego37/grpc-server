@@ -1,6 +1,10 @@
 {
  "_source": "Steam userdata inventorymsgcache (app 2820350)",
- "_cache": "c:/program files (x86)/steam\\userdata\\130031416\\inventorymsgcache",
+ "_caches": [
+  "c:/program files (x86)/steam\\userdata\\130031416\\inventorymsgcache",
+  "C:\\Program Files (x86)\\Steam\\userdata\\130031416\\inventorymsgcache",
+  "D:\\Program Files (x86)\\Steam\\userdata\\130031416\\inventorymsgcache"
+ ],
  "itemdefs": {
   "2": {
    "name": "Ace Points (Hard Currency)",
@@ -65,7 +69,7 @@
   "32": {
    "name": "Spray_002",
    "type": "item",
-   "tags": "rarity:rare",
+   "tags": "rarity:common",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -75,7 +79,7 @@
   "33": {
    "name": "Spray_004",
    "type": "item",
-   "tags": "rarity:epic",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -113,10 +117,10 @@
    "display_type": ""
   },
   "37": {
-   "name": "WarzoneBanner",
+   "name": "Banner_002",
    "type": "item",
-   "tags": "rarity:rare",
-   "price_category": "1;VLV50",
+   "tags": "rarity:epic",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
@@ -165,7 +169,7 @@
   "43": {
    "name": "ArmyColor_006_NP",
    "type": "item",
-   "tags": "rarity:epic",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -203,20 +207,20 @@
    "display_type": ""
   },
   "47": {
-   "name": "ArmyColor_Hunter",
+   "name": "ArmyColor_016",
    "type": "item",
    "tags": "rarity:epic",
-   "price_category": "1;VLV300",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
   },
   "48": {
-   "name": "ArmyColor_Iron",
+   "name": "ArmyColor_017",
    "type": "item",
    "tags": "rarity:rare",
-   "price_category": "1;VLV50",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
@@ -233,10 +237,10 @@
    "display_type": ""
   },
   "50": {
-   "name": "ArmyColor_Medical",
+   "name": "ArmyColor_019",
    "type": "item",
-   "tags": "rarity:common",
-   "price_category": "1;VLV50",
+   "tags": "rarity:epic",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
@@ -343,20 +347,20 @@
    "display_type": ""
   },
   "61": {
-   "name": "WorkerCosmetic-Iron",
+   "name": "Worker_002",
    "type": "item",
-   "tags": "rarity:epic",
-   "price_category": "1;VLV500",
+   "tags": "rarity:legendary",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
   },
   "62": {
-   "name": "Fatality_Dusted",
+   "name": "Fatality_003",
    "type": "item",
    "tags": "rarity:legendary",
-   "price_category": "1;VLV1000",
+   "price_category": null,
    "exchange": null,
    "bundle": null,
    "description": "",
@@ -385,7 +389,7 @@
   "65": {
    "name": "HQ_002",
    "type": "item",
-   "tags": "rarity:epic",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -497,7 +501,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -517,7 +521,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x300;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -527,7 +531,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x300;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -537,7 +541,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -547,7 +551,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -557,7 +561,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -567,7 +571,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -577,7 +581,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x300;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -587,7 +591,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x300;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -597,7 +601,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -607,7 +611,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -617,7 +621,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -627,7 +631,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x1500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -637,7 +641,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -647,7 +651,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x1500;2x100",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -657,7 +661,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -667,7 +671,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -677,7 +681,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x200;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -687,7 +691,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -717,7 +721,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -727,7 +731,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -737,7 +741,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -747,7 +751,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -757,7 +761,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -767,7 +771,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -777,7 +781,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -787,7 +791,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x1500;2x100",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -797,7 +801,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x300;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -807,7 +811,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -827,7 +831,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -837,7 +841,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x30",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -847,7 +851,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x500;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -857,7 +861,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -867,7 +871,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -877,7 +881,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -887,7 +891,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -897,7 +901,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -907,7 +911,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -917,7 +921,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x400;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -927,7 +931,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -937,7 +941,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x700;2x50",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -947,7 +951,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x5000",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -957,7 +961,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x5000;2x75",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -967,7 +971,7 @@
    "type": "item",
    "tags": null,
    "price_category": null,
-   "exchange": "3x5000",
+   "exchange": null,
    "bundle": null,
    "description": "",
    "display_type": ""
@@ -1055,7 +1059,7 @@
   "139": {
    "name": "Portrait_005",
    "type": "item",
-   "tags": "rarity:epic",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -1125,7 +1129,7 @@
   "146": {
    "name": "Emote_008",
    "type": "item",
-   "tags": "rarity:rare",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -1215,7 +1219,7 @@
   "155": {
    "name": "Portrait_011",
    "type": "item",
-   "tags": "rarity:legendary",
+   "tags": "rarity:epic",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -1265,7 +1269,7 @@
   "160": {
    "name": "Banner_011",
    "type": "item",
-   "tags": "rarity:rare",
+   "tags": "rarity:epic",
    "price_category": null,
    "exchange": null,
    "bundle": null,
@@ -1315,7 +1319,367 @@
   "197": {
    "name": "ResBase_003",
    "type": "item",
+   "tags": "rarity:legendary",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "132": {
+   "name": "Banner_004",
+   "type": "item",
+   "tags": "rarity:rare",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "133": {
+   "name": "Banner_005",
+   "type": "item",
    "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "134": {
+   "name": "Banner_006",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "135": {
+   "name": "Banner_007",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "136": {
+   "name": "Banner_008",
+   "type": "item",
+   "tags": "rarity:rare",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "196": {
+   "name": "Emote_045",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "202": {
+   "name": "HQ_007",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "203": {
+   "name": "HQ_008",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "205": {
+   "name": "HQ_010",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "206": {
+   "name": "Banner_018",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "207": {
+   "name": "Portrait_017",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "208": {
+   "name": "ResBase_005",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "209": {
+   "name": "ResBase_006",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "210": {
+   "name": "ResBase_007",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "211": {
+   "name": "Worker_005",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "212": {
+   "name": "Worker_006",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "213": {
+   "name": "ArmyColor_015",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "214": {
+   "name": "Fatality_005",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "215": {
+   "name": "Fatality_006",
+   "type": "item",
+   "tags": "rarity:legendary",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "216": {
+   "name": "Fatality_004",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "217": {
+   "name": "GuardianShield",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "218": {
+   "name": "CBT3 Unit Unlocks",
+   "type": "bundle",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": "78x1;114x1;113x1;103x1;111x1;94x1;81x1;118x1;120x1;70x1;71x1;82x1;110x1;84x1;119x1;116x1;109x1;98x1;100x1;91x1;86x1;112x1;90x1;92x1;101x1;104x1;99x1;93x1;115x1;106x1;89x1;107x1;105x1;76x1;102x1;95x1;87x1;85x1;79x1;122x1;83x1;117x1",
+   "description": "",
+   "display_type": ""
+  },
+  "221": {
+   "name": "Banner_021",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "222": {
+   "name": "Emote_046",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "227": {
+   "name": "Fatality_007",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "232": {
+   "name": "Portrait_018",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "233": {
+   "name": "Portrait_019",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "234": {
+   "name": "Portrait_020",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "235": {
+   "name": "Portrait_021",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "236": {
+   "name": "Portrait_022",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "240": {
+   "name": "ResBase_011",
+   "type": "item",
+   "tags": "rarity:rare",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "246": {
+   "name": "Spray_014",
+   "type": "item",
+   "tags": "rarity:epic",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "253": {
+   "name": "Worker_012",
+   "type": "item",
+   "tags": "rarity:rare",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "254": {
+   "name": "Portrait_023",
+   "type": "item",
+   "tags": "rarity:common",
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "255": {
+   "name": "Portrait_015",
+   "type": "item",
+   "tags": null,
+   "price_category": null,
+   "exchange": null,
+   "bundle": null,
+   "description": "",
+   "display_type": ""
+  },
+  "256": {
+   "name": "Spray_003",
+   "type": "item",
+   "tags": "rarity:legendary",
    "price_category": null,
    "exchange": null,
    "bundle": null,

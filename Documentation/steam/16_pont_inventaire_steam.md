@@ -354,11 +354,11 @@ est l'**identité** → `UncappedHardCurrency = 2`, `UncappedSoftCurrency = 3`
 
 ### 8.6 Limites qui subsistent
 
-- les **itemdefs réels** sont désormais connus via le **cache Steam**
-  (`serveur/analysis/_steam_itemdefs_from_cache.py` →
-  `_steam_itemdefs_real.json`, **132 itemdefs**) : `tags` (`rarity:*`), `name`,
-  `price_category`, `exchange`, `bundle` réels sont servis. Seuls les ids
-  postérieurs à la beta 2024 (absents du cache) gardent des valeurs neutres ;
+- les **itemdefs réels** sont désormais connus via les **caches Steam**
+  (`serveur/analysis/_steam_itemdefs_from_cache.py`, fusion C:/D: →
+  `_steam_itemdefs_real.json`, **168 itemdefs, 88 tags**) : `tags`
+  (`rarity:*`), `name`, `price_category`, `exchange`, `bundle` réels sont
+  servis. Seuls les ids absents de tous les caches gardent des valeurs neutres ;
 - **achat / consommation (LOT-25)** : `StartPurchase`, `GenerateItems`,
   `ConsumeItem`, `AddPromoItem`, `TriggerItemDrop` **mutent**
   `g_inventory_items` et réarment 4701+4702 ; vérifié hors-ligne
