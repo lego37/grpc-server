@@ -33,11 +33,14 @@ QUESTS_FILE = os.path.normpath(os.path.join(
     AREA, "..", "analysis", "_quests_real.json"))
 SCHEDULE_FILE = os.path.normpath(os.path.join(
     AREA, "..", "analysis", "_dailyquests_schedule.json"))
+WEEKLY_FILE = os.path.normpath(os.path.join(
+    AREA, "..", "analysis", "_weeklyquests_schedule.json"))
 
 STAT_RANKED_WON = 0
 STAT_RANKED_PLAYED = 1
 STAT_XP = 2
 QUEST_TYPE_DAILY = 0
+QUEST_TYPE_WEEKLY = 1
 REWARD_STATE_NONE = 0
 REWARD_STATE_GRANTED = 2
 ELO_K = 32
@@ -69,6 +72,7 @@ def _load(path, key):
 
 QUESTS = _load(QUESTS_FILE, "quests")
 SCHEDULE = _load(SCHEDULE_FILE, "schedule") or []
+WEEKLY = _load(WEEKLY_FILE, "schedule") or []
 
 
 # --------------------------------------------------------------------------
@@ -87,6 +91,7 @@ def _default_player():
         "season_xp": 0,
         "granted_games": [],
         "daily_quests": {},     # "day" -> {quest_id: bool}
+        "weekly_quests": {},    # "week_id" -> {quest_id: bool}
         "login_day": 0,         # jour courant de la piste (0 = rien accorde)
         "login_last_day": -1,   # derniere date UTC ou un jour a ete accorde
     }
@@ -151,6 +156,17 @@ def daily_quest_ids(now=None):
     return list(groups[0]) if groups else []
 
 
+def weekly_slot(now=None):
+    """(weekly_id, [quest ids]) de la semaine courante (rotation /7 jours)."""
+    if not WEEKLY:
+        return 0, []
+    first = min(int(e.get("start") or 0) for e in WEEKLY)
+    idx = ((_utc_day(now) - (first // 86400)) // 7) % len(WEEKLY)
+    entry = WEEKLY[idx]
+    groups = [g for g in (entry.get("groups") or []) if g]
+    return int(entry.get("id") or 0), (list(groups[0]) if groups else [])
+
+
 def _fill_reward(r, spec):
     rt = int(spec.get("reward_type", 0))
     r.reward_type = rt
@@ -165,15 +181,17 @@ def _fill_reward(r, spec):
     return r
 
 
-def quest_runtime(qid, granted):
+def quest_runtime(qid, granted, qtype=QUEST_TYPE_DAILY):
     """Construit un `common_pb.QuestRuntimeState` depuis l'asset."""
     q = QUESTS.get(str(qid))
     qrs = mk("common_pb.QuestRuntimeState")
     deep_fill(qrs, 2)
+    uid = int(qid) + (100000 if qtype == QUEST_TYPE_WEEKLY else 0)
     if not q:
         qrs.quest_config.id = qid
         qrs.quest_state.key.quest_id = qid
-        qrs.quest_state.key.quest_type = QUEST_TYPE_DAILY
+        qrs.quest_state.key.quest_type = qtype
+        qrs.quest_state.instance_id = uid
         return qrs
     qc = qrs.quest_config
     qc.id = qid
@@ -190,9 +208,9 @@ def quest_runtime(qid, granted):
         cr.value = int(c.get("value") or 0)
     qc.queue_type = int(q.get("queue_type") or 0)
     qs = qrs.quest_state
-    qs.instance_id = int(qid)
+    qs.instance_id = uid
     qs.key.quest_id = int(qid)
-    qs.key.quest_type = QUEST_TYPE_DAILY
+    qs.key.quest_type = qtype
     it = qs.items.add()
     deep_fill(it, 2)
     it.state = REWARD_STATE_GRANTED if granted else REWARD_STATE_NONE
@@ -240,6 +258,26 @@ def login_quests(cfg, ident, now=None):
     for qid in daily_quest_ids(now):
         out.append(quest_runtime(qid, bool(granted.get(str(qid)))))
     return out, granted
+
+
+def login_weekly(cfg, ident, now=None):
+    """(WeeklyQuestsRuntimeState, WeeklyQuestsProgression) de la semaine."""
+    st = state_for(cfg, ident)
+    wid, ids = weekly_slot(now)
+    granted = st["weekly_quests"].setdefault(str(wid), {})
+    runtime = mk("common_pb.WeeklyQuestsRuntimeState")
+    prog = mk("common_pb.WeeklyQuestsProgression")
+    prog.weekly_id = wid
+    for qid in ids:
+        qrs = quest_runtime(qid, bool(granted.get(str(qid))), QUEST_TYPE_WEEKLY)
+        runtime.quests.add().CopyFrom(qrs)
+        qasp = prog.quests.add()
+        deep_fill(qasp, 2)          # state ET stat_source presents (non null)
+        qasp.state.CopyFrom(qrs.quest_state)
+        qasp.stat_source.source_type = 1
+        qasp.stat_source.source_key.season_id = 1
+        qasp.stat_source.source_key.progression_id = 1
+    return runtime, prog
 
 
 def login_day(cfg, ident, now=None):
@@ -385,13 +423,31 @@ def apply_end_of_game(cfg, eo, ident):
                 first = rw
         new_rewards.append(qr)
 
+    # --- quetes hebdomadaires ---------------------------------------------
+    wid, wids = weekly_slot()
+    wgranted = st["weekly_quests"].setdefault(str(wid), {})
+    for qid in wids:
+        if wgranted.get(str(qid)) or not _quest_met(qid, statmap):
+            continue
+        wgranted[str(qid)] = True
+        xp_gained += _quest_xp(qid)
+        qr = mk("common_pb.GrantedNewReward")
+        qr.quest_reward.key.quest_id = int(qid)
+        qr.quest_reward.key.quest_type = QUEST_TYPE_WEEKLY
+        qr.quest_reward.instance_id = int(qid) + 100000
+        deep_fill(qr.quest_reward.reward_state, 2)
+        qr.quest_reward.reward_state.state = REWARD_STATE_GRANTED
+        for spec in (QUESTS.get(str(qid)) or {}).get("rewards") or []:
+            _fill_reward(qr.quest_reward.reward_state.granted_reward, spec)
+        new_rewards.append(qr)
+
     # --- XP de saison ------------------------------------------------------
     xp_before = int(st.get("season_xp") or 0)
     st["season_xp"] = xp_before + xp_gained
     statmap[STAT_XP] = st["season_xp"]
 
     # --- paliers de battle pass nouvellement atteints ---------------------
-    for tier, title in _bp_new_tiers(cfg, xp_before, st["season_xp"]):
+    for tier in _bp_new_tiers(cfg, xp_before, st["season_xp"]):
         nr = mk("common_pb.GrantedNewReward")
         nr.progression_reward.key.progression_id = tier["prog"]
         nr.progression_reward.key.season_id = 1

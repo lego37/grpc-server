@@ -72,7 +72,7 @@ deux copies.
 | `_provinggrounds_from_assets.py` | extrait la piste Proving Grounds réelle (`ProvingGroundsDefinition`, 6 paliers) → `_provinggrounds_real.json` | `serveur/analysis/` |
 | `_dailylogin_from_assets.py` | extrait la piste Daily Login réelle (7 jours) → `_dailylogin_real.json` | `serveur/analysis/` |
 | `smoke_proving_grounds.py` | piste PG 6 paliers (max 5), daily login track_id=1/7 jours, `end_of_game_response`, garde-fou `--pg-items 0` | `serveur/frontemu/` |
-| `_quests_from_assets.py` | extrait les 65 quêtes réelles (`QuestTable` + `QuestDefinition`) et le planning (`DailyQuestsManagementConfigDefinition`) → `_quests_real.json` + `_dailyquests_schedule.json` | `serveur/analysis/` |
+| `_quests_from_assets.py` | extrait les 65 quêtes réelles (`QuestTable` + `QuestDefinition`), le planning journalier (21) et hebdomadaire (3) → `_quests_real.json` + `_dailyquests_schedule.json` + `_weeklyquests_schedule.json` | `serveur/analysis/` |
 | `reward_service.py` | RewardService monolithique (XP quêtes, notes Elo, login quotidien, idempotence, persistance `reward_state.json`) | `serveur/frontemu/` |
 | `smoke_reward_service.py` | quêtes réelles, XP, `new_rewards`, idempotence, notes persistées, `process_game` (5/5) | `serveur/frontemu/` |
 | `_battlepass_real.json` | 9 paliers gratuits + 11 payants (entitlements/seuils CBT2) | `serveur/analysis/` |

@@ -1729,10 +1729,10 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   (`apply_reward_login`, `build_end_of_game_response`, réconciliation,
   `service_event_notification`). Idempotence `(game_handle, joueur)`,
   persistance `reward_state.json`.
-- **Tests** : `smoke_reward_service.py` **5/5** (login 4 quêtes, XP 0→1500,
-  5 `new_rewards`, idempotence, notes 1500→1516 persistées, `process_game`).
-  Login live : `RewardService : ... 4 quete(s) du jour` +
-  `service_event_notification : 4 quete(s)`.
+- **Tests** : `smoke_reward_service.py` **6/6** (login 4 quêtes + 5 hebdo, XP
+  0→11 100, 10 `new_rewards`, idempotence, notes 1500→1516 persistées,
+  `process_game`). Login live : `RewardService : ... 4 quete(s) du jour,
+  5 hebdo (semaine 2)` + `service_event_notification : 4 quete(s), 5 hebdo`.
 - **Doc** : [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md).
 
 ## Prochaine session - checklist

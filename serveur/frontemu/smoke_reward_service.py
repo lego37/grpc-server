@@ -153,7 +153,21 @@ def main():
     print("OK 5. process_game : end_of_game_response emise (identite game)")
     ok += 1
 
-    print("\nREWARD SERVICE : %d/5 OK" % ok)
+    # --- 6. quetes hebdomadaires ------------------------------------------
+    cfg6, lr6 = login()
+    assert len(lr6.current_season.weekly_quests) >= 1, "pas de semaine"
+    wq = list(lr6.current_season.weekly_quests[0].quests)
+    assert len(wq) > 0, "aucune quete hebdo"
+    assert all(q.quest_state.key.quest_type == 1 for q in wq)
+    assert all(len(q.quest_config.reward) >= 1 for q in wq)
+    wp = list(lr6.profile_data.progression.current_season.weekly_quests)
+    assert len(wp) >= 1 and len(wp[0].quests) == len(wq)
+    print("OK 6. hebdo : semaine %d, %d quete(s) %s"
+          % (wp[0].weekly_id, len(wq),
+             [q.quest_config.id for q in wq]))
+    ok += 1
+
+    print("\nREWARD SERVICE : %d/6 OK" % ok)
     return 0
 
 

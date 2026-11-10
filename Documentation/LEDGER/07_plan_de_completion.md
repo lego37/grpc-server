@@ -705,8 +705,9 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | AQ4 | Victoires déduites de `army_conceded` (le client n'envoie rien) | **COMPLETED** | dump `resultats/20261110-205841_partie.json` `armyConceded=[false,true,…]` |
 | AQ5 | Notes persistées (Elo, reconstruction) | **COMPLETED** | `smoke : mmr 1500→1516` ; relogin → 1516 |
 | AQ6 | Idempotence par `(game_handle, joueur)` | **COMPLETED** | `smoke : meme game_handle -> XP inchangee` |
-| AQ7 | Login quotidien + `service_event_notification` | **COMPLETED** | journal : `service_event_notification : 4 quete(s)` |
-| AQ8 | Tests + doc | **COMPLETED** | `smoke_reward_service.py` 5/5 (dont `process_game`) ; [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md) |
+| AQ7 | Login quotidien + `service_event_notification` | **COMPLETED** | journal : `service_event_notification : 4 quete(s)`, 5 hebdo |
+| AQ8 | Quêtes **hebdomadaires** réelles (assets) | **COMPLETED** | `_weeklyquests_schedule.json` (3 semaines) ; semaine 2, ids 31/32/33/41/42 servis |
+| AQ9 | Tests + doc | **COMPLETED** | `smoke_reward_service.py` 6/6 (dont `process_game` + hebdo) ; [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md) |
 
 ## 3. Ce qui reste réellement (hors systèmes natifs, désormais complets)
 

@@ -121,6 +121,23 @@ def parse_schedule(text):
     return out
 
 
+def parse_weekly(text):
+    """WeeklyQuestsManagementConfigDefinition : {id, start, groups}."""
+    out = []
+    for eb in re.split(r"\n  - _id:", text)[1:]:
+        wid = re.match(r"\s*(\d+)", eb)
+        start = re.search(r"_unixTimeSeconds:\s*(-?\d+)", eb)
+        groups = []
+        for gb in re.split(r"\n      - _elements:", eb)[1:]:
+            ids = [int(x) for x in re.findall(r"\n        - _id:\s*(-?\d+)",
+                                              gb)]
+            groups.append([i for i in ids if i != 0])
+        out.append({"id": int(wid.group(1)) if wid else 0,
+                    "start": int(start.group(1)) if start else 0,
+                    "groups": groups})
+    return out
+
+
 def main():
     export = DEFAULT_EXPORT
     if "--export" in sys.argv:
@@ -157,9 +174,18 @@ def main():
                               % export,
                    "schedule": sched}, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    wpath = os.path.join(export, "WeeklyQuestsManagementConfigDefinition.asset")
+    weekly = parse_weekly(read(wpath)) if os.path.isfile(wpath) else []
+    wout = os.path.join(HERE, "_weeklyquests_schedule.json")
+    with open(wout, "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"_source": "%s : WeeklyQuestsManagementConfigDefinition"
+                              % export,
+                   "schedule": weekly}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
     print("wrote %s : %d quete(s) (%d introuvable(s))" % (qout, len(quests),
                                                           missing))
     print("wrote %s : %d entree(s) de planning" % (sout, len(sched)))
+    print("wrote %s : %d semaine(s)" % (wout, len(weekly)))
     return 0
 
 

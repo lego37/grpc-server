@@ -17,6 +17,7 @@ explicite, documentée §5).
 |---|---|---|
 | Quêtes (65) | `QuestTable.asset` → `QuestDefinition` | `_quests_from_assets.py` → `_quests_real.json` |
 | Planning journalier (21 entrées) | `DailyQuestsManagementConfigDefinition.asset` | idem → `_dailyquests_schedule.json` |
+| Planning **hebdomadaire** (3 semaines) | `WeeklyQuestsManagementConfigDefinition.asset` | idem → `_weeklyquests_schedule.json` |
 | XP | récompense de quête `REWARD_TYPE_STAT`, stat 2 (`TOTAL_XP_EARNED`) | `_quests_real.json` |
 | Battle pass | `CBT2{Free,Paid}BattlePassDefinition` | `_battlepass_from_assets.py` |
 | Proving Grounds | `ProvingGroundsDefinition` | `_provinggrounds_from_assets.py` |
@@ -59,7 +60,12 @@ définit d'XP par partie ; le contrat `11` §5.4 dit explicitement qu'il n'y a
 3. **Quêtes journalières** : `lr.daily_quests` +
    `pd.progression.daily_quests` (`QuestRuntimeState` réels : config +
    état + `granted_reward`).
-4. **Login quotidien** : items de la piste à `GRANTED` jusqu'au jour courant.
+4. **Quêtes hebdomadaires** : `lr.current_season.weekly_quests`
+   (`WeeklyQuestsRuntimeState`) + `pd.progression.current_season.weekly_quests`
+   (`WeeklyQuestsProgression` : semaine réelle + `QuestStateAndStatSource` avec
+   `state` **et** `stat_source` — les deux sont déréférencés par
+   `SeasonRuntime.UpdateState` `0x183E27E30`).
+5. **Login quotidien** : items de la piste à `GRANTED` jusqu'au jour courant.
 
 `service_event_notification` est poussé après le login (quêtes du jour +
 progression + `ServiceEventInformation` : prochains minuit/lundi UTC).
@@ -79,8 +85,8 @@ Mesure : le client n'envoie **NI** `players` **NI** `winning_alliance_id` **NI**
 3. gagnant      : game_analytics_stats.army_conceded (l'armee non concedee gagne)
 4. games_played += 1 ; games_won += 1 si gagnant ; streak
 5. statmap = stats sim de l'armee locale + stats de compte a jour (0/1)
-6. pour chaque quete du jour non accordee : criteres satisfaits ->
-      accorder, XP += reward (stat 2), new_reward quest_reward
+6. pour chaque quete du jour (et de la semaine) non accordee : criteres
+      satisfaits -> accorder, XP += reward (stat 2), new_reward quest_reward
 7. season_xp += XP -> new_reward progression_reward pour chaque palier franchi
 8. new_reward game_played_reward (historique) ; daily_login_reward si du
 9. notes : Elo si mode classe (1/2) ou update_rating
@@ -130,7 +136,7 @@ reconstruction** ; le client ne vérifie pas la formule (contrat §5.4).
 cd 'E:\Battle Aces (Beta)\work\serveur\analysis'
 python -u _quests_from_assets.py            # 65 quetes + planning 21
 cd ..\frontemu
-python -u smoke_reward_service.py           # 5/5
+python -u smoke_reward_service.py           # 6/6
 # journal attendu :
 #   RewardService : mmr=1500 (joue=0, gagne=0), XP saison=0, 4 quete(s)...
 #   RewardService : victoire, XP +1500 (1500 total), 5 recompense(s)
@@ -139,9 +145,9 @@ python -u smoke_reward_service.py           # 5/5
 
 | Contrôle | Résultat |
 |---|---|
-| `smoke_reward_service.py` | 5/5 : quêtes réelles, XP, `new_rewards`, idempotence, notes persistées, `process_game` |
-| login en direct | 4 quêtes (25/6/11/60), XP=0, `service_event_notification` |
-| `_quests_from_assets.py` | 65 quêtes (reward XP + critères), planning 21 entrées |
+| `smoke_reward_service.py` | 6/6 : quêtes réelles, XP, `new_rewards`, idempotence, notes persistées, `process_game`, hebdo |
+| login en direct | 4 quêtes (25/6/11/60) + 5 hebdo (semaine 2), XP=0, `service_event_notification` |
+| `_quests_from_assets.py` | 65 quêtes (reward XP + critères), planning 21 entrées + 3 semaines |
 
 ---
 
@@ -150,9 +156,8 @@ python -u smoke_reward_service.py           # 5/5
 - **Formule Elo** et **valeurs de quêtes** : la formule est une reconstruction ;
   les quêtes, elles, viennent des assets.
 - Le **grant** sans critère (login quotidien) est accordé une fois par jour UTC.
-- Les **quêtes hebdomadaires** existent dans le proto
-  (`WeeklyQuestsRuntimeState`) mais aucun asset de planing hebdo n'est livré :
-  listes vides (le client les accepte).
+- Les quêtes **hebdomadaires** suivent la rotation des assets (3 semaines,
+  cycle `/7 jours`) ; aucun asset de quête **saisonnière** n'est livré.
 
 Voir aussi : [`11_reward_service.md`](11_reward_service.md) (contrat),
 [`../../warpath/12_donnees_reelles_battlepass.md`](../../warpath/12_donnees_reelles_battlepass.md),

@@ -1019,6 +1019,7 @@ def apply_reward_login(cfg, lr, pd, ident):
     for qrs in quests:
         lr.daily_quests.add().CopyFrom(qrs)
         dq = pd.progression.daily_quests.add()
+        deep_fill(dq.quest, 2)          # state ET stat_source presents
         dq.quest.state.CopyFrom(qrs.quest_state)
         if qrs.HasField("optional_stat_source"):
             dq.quest.stat_source.CopyFrom(qrs.optional_stat_source)
@@ -1029,10 +1030,18 @@ def apply_reward_login(cfg, lr, pd, ident):
                       pd.progression.daily_login_reward_track):
         for it in container.items:
             it.state = 2 if int(it.id) <= day else 0
+
+    # quetes hebdomadaires (WeeklyQuestsManagementConfigDefinition)
+    wruntime, wprog = rs.login_weekly(cfg, ident)
+    del lr.current_season.weekly_quests[:]
+    lr.current_season.weekly_quests.add().CopyFrom(wruntime)
+    del pd.progression.current_season.weekly_quests[:]
+    pd.progression.current_season.weekly_quests.add().CopyFrom(wprog)
     log("    RewardService : mmr=%d (joue=%d, gagne=%d), XP saison=%d, "
-        "%d quete(s) du jour, login jour %d"
+        "%d quete(s) du jour, %d hebdo (semaine %d), login jour %d"
         % (mmr, st.get("games_played", 0), st.get("games_won", 0),
-           st.get("season_xp", 0), len(quests), day))
+           st.get("season_xp", 0), len(quests), len(wruntime.quests),
+           wprog.weekly_id, day))
 
 
 def build_login_response(cfg, req, ident=None):
@@ -2912,6 +2921,10 @@ def process_front(msg, cfg, peer):
         deep_fill(se, 2)
         for q in lr.daily_quests:
             se.daily_quests.add().CopyFrom(q)
+        ident_se = (lr.player_handle.player_handle.steam_id,
+                    lr.player_handle.player_name)
+        wruntime, _wprog = reward_service.login_weekly(CFG, ident_se)
+        se.weekly_quests.add().CopyFrom(wruntime)
         if getattr(CFG, "profile", None) is not None:
             se.player_progression.CopyFrom(CFG.profile.progression)
         se.feature_flags = CFG.feature_flags
@@ -2919,8 +2932,8 @@ def process_front(msg, cfg, peer):
         sei = se.service_event_information
         for key in dl:
             setattr(sei, key, dl[key])
-        log("    service_event_notification : %d quete(s) du jour"
-            % len(se.daily_quests))
+        log("    service_event_notification : %d quete(s) du jour, %d hebdo"
+            % (len(se.daily_quests), len(wruntime.quests)))
         emit("service_event_notification", se)
 
     # ------------------------------------------------------------ profil / decks
