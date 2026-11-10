@@ -3,8 +3,9 @@
  *
  * Rattache (build retail 37822) :
  *   GetUnitUnlockedFlags   0x3e2e320  -> (unitType, flags)
- *       bit 2 = entitlement non configure, bit 4 = Owned,
- *       bit 8 = free rotation, bit 0x10 = ...
+ *       flag 4  = Owned (SteamInventory.IsOwned)
+ *       flag 8  = free rotation (IsUnitInFreeRotation, appartenance a la liste)
+ *       flag 16 = flag global d'AccountData ([+0x18] & 0x10)
  *   SteamInventory.IsOwned 0x3e86920  -> (entitlement, owned)
  *   OnSteamInventoryUpdated 0x3e80f10 -> compteur
  *   HasReceivedFirstInventoryUpdate 0x3e7e630 -> etat

@@ -643,20 +643,24 @@ def free_unit_ids(cfg):
     """Ids a servir dans LoginResponse.free_unit_rotation.unit_list.
 
     Pourquoi c'est le seul levier hors-Steam : le deblocage d'une unite passe
-    par AccountService.GetUnitUnlockedFlags (0x183E2E320), dont le bit 4
-    (Owned) vient de SteamInventory.IsOwned et le bit 2 (Free) exige que
-    l'unite n'ait PAS de cle d'entitlement. Or les cles viennent de l'itemdef
-    Steam (EntitlementConfig n'a qu'un constructeur EntitlementConfig(InventoryDef))
-    et SmartSteamEmu ne fournit aucun inventaire : rien n'est "Owned", tout ce
-    qui a une cle reste verrouille. Reste le bit 8 (InRotation).
+    par AccountService.GetUnitUnlockedFlags (0x183E2E320) :
+
+        flag 4  (bit 2) = Owned            <- SteamInventory.IsOwned(UnitDefinition+0x140)
+        flag 8  (bit 3) = FreeRotation     <- IsUnitInFreeRotation(unitType)
+        flag 16 (bit 4) = deblocage global <- feature_flags & 0x10
+
+    et IsUnitUnlocked (0x183E2E300) = `flags > 0`. Les bits viennent d'etre
+    verifies par desassemblage : 0x183E2E4E4 `or esi,4` (IsOwned), 0x183E2E513
+    `or esi,8` (IsUnitInFreeRotation), 0x183E2E536 `or eax,0x10` (flag global).
 
     Deux espaces d'ids coexistent cote client :
       - IntKey<UnitType> = cles de l'asset UnitTable (1..64), teste par
         IsUnitInFreeRotation ;
       - les ids echangees dans les decks du protocole (75, 74, 76, 73 dans le
         deck annonce par le client), qui ne sont PAS ces cles.
-    On sert l'union des deux : une entree en trop ne peut que deverrouiller une
-    unite non jouable (HQ, tourelle...), donc c'est sans risque.
+    On sert l'union des deux, SAUF les unites vendues (PURCHASABLE_UNIT_TYPES) :
+    sinon la rotation les rendrait "unlocked" et le dialogue d'achat
+    (PurchaseUnitVM) ne s'ouvrirait jamais.
     """
     if cfg.free_units == "off":
         return []
@@ -681,7 +685,16 @@ def free_unit_ids(cfg):
             if u not in seen:
                 seen.add(u)
                 ids.append(u)
-    return ids
+    return [u for u in ids if u not in PURCHASABLE_UNIT_TYPES]
+
+
+# UnitTypes VENDUS dans l'editeur de deck (reconstruction LOT-32) : ils ne sont
+# pas dans la rotation gratuite, donc `IsUnitUnlocked` = faux et le clic de slot
+# ouvre `PurchaseUnitVM`. Doit rester aligne sur `PURCHASABLE_UNITS` de
+# `serveur/analysis/_steam_inventory_gen.py` (entitlement -> UnitType) :
+#   78 Gunbot->1, 84 Shocker->41, 87 Artillery->49, 114 MissileBot->6,
+#   118 Wasp->2.
+PURCHASABLE_UNIT_TYPES = (1, 2, 6, 41, 49)
 
 
 _BP_REAL = None

@@ -680,6 +680,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 |---:|---|---|---|
 | AO1 | Flux `PurchaseUnitVM` → `ShopPurchaseItemVM` SC/HC → `CraftItems` | **COMPLETED** | `PurchaseUnitVM.RefreshViewModel` `0x183D40C80` : `ItemPurchaseModel(unitEntitlement, 3|2, 1)` |
 | AO2 | Unités achetables servies (non possédées + prix SC/HC) | **COMPLETED** | `_steam_inventory_gen.py` `PURCHASABLE_UNITS` (78/84/87/114/118) |
+| AO2b | Unités vendues **hors rotation** (sinon jamais « locked ») | **COMPLETED** | `front_emu.free_unit_ids` retire `PURCHASABLE_UNIT_TYPES` ; log : `62 unite(s)` (avant 67) |
 | AO3 | Prix lus par le client | **COMPLETED** | `EntitlementConfig` : `87 sc=1500 hc=75`, etc. |
 | AO4 | Achat réel en jeu | **COMPLETED** | `ba_exchange_test.js` : `target=87 present=true, SC 65535→64035, updates=2` |
 | AO5 | Documentation | **COMPLETED** | [`../steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6 |

@@ -1695,6 +1695,10 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   `MockShopData`). Mesures : `EntitlementConfig 87 → itemType=2 (Unit),
   sc=1500, hc=75` ; `ExchangeItems → target=87 present=true, SC 65535→64035`.
   Fiche [`../steam_stack/services/05_monnaie.md`](../steam_stack/services/05_monnaie.md) §6.
+- **Rotation** : les unités vendues sont retirées de `free_unit_rotation`
+  (`front_emu.PURCHASABLE_UNIT_TYPES = (1, 2, 6, 41, 49)`), sinon le flag
+  `8` (free rotation) les rendrait « unlocked » et le dialogue d'achat ne
+  s'ouvrirait jamais. Mesure : rotation `62 unite(s)` (avant 67).
 
 ## Prochaine session - checklist
 ## Prochaine session - checklist

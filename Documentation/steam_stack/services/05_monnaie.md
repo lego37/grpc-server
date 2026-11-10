@@ -107,10 +107,30 @@ Les **prix** affichés viennent de `EntitlementConfig` : `+0x30` = SC,
 
 ### 6.4 Déblocage / possession
 
-`IsUnitUnlocked` = `AccountService.GetUnitUnlockedFlags` (`0x183E2E320`) :
-bit 4 `Owned` = `SteamInventory.IsOwned(UnitDefinition+0x140)`, bit 2 `Free`
-= rotation. En émulation, `free_unit_rotation` rend les unités **jouables**,
-mais l'achat bascule `Owned` (et le dialogue disparaît).
+`IsUnitUnlocked` (`0x183E2E300`) = `GetUnitUnlockedFlags(...) > 0`
+(`test eax,eax ; setg al`). `GetUnitUnlockedFlags` (`0x183E2E320`), bits
+**mesurés** au désassemblage :
+
+| Flag | Origine |
+|---:|---|
+| `4` (bit 2) | `SteamInventory.IsOwned(UnitDefinition+0x140)` (`or esi,4`, `0x183E2E4E4`) |
+| `8` (bit 3) | `IsUnitInFreeRotation(unitType)` (`or esi,8`, `0x183E2E513`) — **appartenance** à `free_unit_rotation.unit_list` |
+| `16` (bit 4) | flag global d'`AccountData` (`[..+0x18] & 0x10`, `0x183E2E536`) |
+
+Conséquence d'émulation : servir **toutes** les unités dans la rotation les
+rend `unlocked` (flag 8) et le dialogue d'achat ne s'ouvre jamais. FrontEmu
+exclut donc les unités vendues de `free_unit_rotation` :
+
+```python
+# front_emu.py
+PURCHASABLE_UNIT_TYPES = (1, 2, 6, 41, 49)   # Gunbot, Wasp, MissileBot,
+                                             # Shocker, Artillery (UnitType)
+# free_unit_ids() retire ces UnitType de la rotation `all`.
+```
+
+Ainsi, pour une unité vendue : `flags = 0` (non possédée, hors rotation, flag
+global `feature_flags & 0x10 = 0`) → `IsUnitUnlocked` faux → le clic de slot
+ouvre `PurchaseUnitVM`. L'achat bascule le flag `4` (Owned).
 
 ### 6.5 Reconstruction des prix (explicite)
 
@@ -137,6 +157,7 @@ Une unité listée est servie **sans ligne `item`** (donc non possédée) avec
 | `EntitlementConfig` en jeu | `78/84/87/114/118 → itemType=2` (Unit), `type=0` (Item) |
 | prix SC/HC lus | `87 → sc=1500 hc=75`, `78 → 500/25`, `114 → 1000/50`, `84 → 2500/120`, `118 → 750/40` |
 | achat en jeu (`ExchangeItems`) | `target=87, present=true, sc 65535→64035, updates=2` |
+| `GetUnitUnlockedFlags` (`ba_unlock.js`) | unités `1, 2, 6, 41, 49` → `flags=0` (donc `IsUnitUnlocked=false`) ; rotation servie : `62` unités (avant 67) |
 | `_shop_entitlements_check.py` | `87` (DailyDeals) passe **non possédée** ; 10/10 résolvable |
 
 ```powershell
