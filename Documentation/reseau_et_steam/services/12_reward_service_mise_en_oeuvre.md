@@ -93,6 +93,13 @@ Mesure : le client n'envoie **NI** `players` **NI** `winning_alliance_id` **NI**
 8. new_reward game_played_reward (historique) ; daily_login_reward si du
 9. notes : Elo si mode classe (1/2) ou update_rating
 10. save_state ; refresh_profile reconstruit la progression de la reponse
+11. `winner_alliance` (deduit de `army_conceded`) -> `EndOfGameResponse.winning_alliance_id`
+12. `mmr_before`/`mmr_after` -> `player_ratings[i].external_rating_prev/external_rating`
+    + `league_prev/league` (sinon le client affiche un delta nul) :
+    `LocalPlayerInfoCache.Rating/PrevRating` (`quests_social/03`)
+13. `global_stat_source` porte les stats 0 (gagnees), 1 (jouees), 2 (XP) :
+    sans elles `GetStatValue` vaut 0 partout et la piste Proving Grounds
+    (critere stat 0) n'avance pas
 ```
 
 `build_end_of_game_response(cfg, eo, ident)` :

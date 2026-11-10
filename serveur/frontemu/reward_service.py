@@ -491,15 +491,34 @@ def apply_end_of_game(cfg, eo, ident):
     # --- notes (Elo, reconstruction) --------------------------------------
     # Le client n'envoie pas `update_rating` : on met a jour les notes si le
     # mode servi est classe (1v1/2v2), comme le ferait le serveur de jeu.
+    mmr_before = int(st.get("mmr") or 1500)
     rating = None
     mode = _served_mode(cfg)
     if bool(eo.update_rating) or (not eo.HasField("update_rating")
                                   and mode in (1, 2)):
         rating = _update_rating(st, won, eo)
+    mmr_after = int(st.get("mmr") or mmr_before)
+
+    # gagnant (alliance) : le client ne l'envoie pas, on le deduit de
+    # `army_conceded` ; sans lui, l'ecran de resultat n'affiche NI victoire NI
+    # defaite (juste le trophee).
+    conceded = list(eo.game_analytics_stats.army_conceded)
+    n_real = len(eo.game_stats.army_stat_trackers) or len(conceded)
+    real = conceded[:n_real]
+    winner = -1
+    if any(real):
+        for i, c in enumerate(real):
+            if not c:
+                winner = i
+                break
+    elif eo.HasField("winning_alliance_id"):
+        winner = win_ally
 
     save_state(cfg)
     return {"new_rewards": new_rewards, "xp_gained": xp_gained, "won": won,
             "duplicate": False, "game_key": game_key, "rating": rating,
+            "mmr_before": mmr_before, "mmr_after": mmr_after,
+            "winner_alliance": winner,
             "games_played": st["games_played"], "games_won": st["games_won"],
             "season_xp": st["season_xp"]}
 

@@ -103,6 +103,16 @@ def main():
     assert len(r.player_ratings) >= 1
     assert r.player_ratings[0].player_handle.player_handle_with_name. \
         player_handle.steam_id == SID
+    assert r.winning_alliance_id == 0, \
+        "winning_alliance_id=%d (victoire -> 0)" % r.winning_alliance_id
+    pr = r.player_ratings[0]
+    assert pr.external_rating_prev != pr.external_rating, \
+        "delta de note nul (%d == %d)" % (pr.external_rating_prev,
+                                          pr.external_rating)
+    gst = {int(s.stat.stat_type): int(s.value)
+           for s in r.progression.global_stat_source.stats}
+    assert gst.get(0) == 1 and gst.get(1) == 1, \
+        "global_stat_source incomplet : %s" % gst
     st = reward_service.state_for(cfg, ident)
     assert st["games_played"] == 1 and st["games_won"] == 1
     kinds = []

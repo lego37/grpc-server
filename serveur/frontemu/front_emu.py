@@ -1013,6 +1013,21 @@ def apply_reward_login(cfg, lr, pd, ident):
     sstat.stat.stat_type = 2
     sstat.value = xp
 
+    # Stats de compte (source GLOBALE) : sans elles, `GetStatValue` renvoie 0
+    # partout, la piste Proving Grounds (critere stat 0) n'avance pas et
+    # `ShowProvingGroundsPostGameUI` peut repondre vrai.
+    gsrc = pd.progression.global_stat_source
+    gsrc.source_type = 0                     # PROGRESSION_SOURCE_TYPE_GLOBAL
+    have = {int(s.stat.stat_type) for s in gsrc.stats}
+    for stat_type, value in ((0, int(st.get("games_won") or 0)),
+                             (1, int(st.get("games_played") or 0)),
+                             (2, xp)):
+        if stat_type in have:
+            continue
+        s = gsrc.stats.add()
+        s.stat.stat_type = stat_type
+        s.value = value
+
     quests, _granted = rs.login_quests(cfg, ident)
     del lr.daily_quests[:]
     del pd.progression.daily_quests[:]
@@ -4214,6 +4229,23 @@ def build_end_of_game_response(cfg, eo, ident=None):
         for src_rt in (rt.rating_1v1, rt.rating_2v2, rt.rating_2vAI):
             if src_rt.ByteSize():
                 r.player_ratings.add().CopyFrom(src_rt)
+    # Delta de classement : le client calcule `RatingChange = Rating - PrevRating`
+    # (`LocalPlayerInfoCache`, `MatchResultModel.RatingChange`). Il lit
+    # `external_rating[_prev]` : sans `prev` distinct, le delta affiche 0.
+    if deltas is not None and ident is not None:
+        before = deltas.get("mmr_before")
+        after = deltas.get("mmr_after")
+        for pr in r.player_ratings:
+            ph = pr.player_handle.player_handle_with_name
+            if ph.player_handle.steam_id != ident[0]:
+                continue
+            if before is not None and after is not None:
+                pr.external_rating_prev = int(before)
+                pr.external_rating = int(after)
+                pr.mmr = float(after)
+                pr.league_prev = league_for_rating(int(before))
+                pr.league = league_for_rating(int(after))
+                pr.updated_external_team_rating = int(after)
     r.feature_flags = cfg.feature_flags
     if deltas is not None:
         for nr in deltas.get("new_rewards") or []:
@@ -4238,7 +4270,9 @@ def build_end_of_game_response(cfg, eo, ident=None):
                     log("    note IA ajoutee (test) : profil %d, ligue %d (%s)"
                         % (p.ai_profile_id, ai_league, league_name(ai_league)))
     # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
-    if eo.HasField("winning_alliance_id"):
+    if deltas is not None and int(deltas.get("winner_alliance", -1)) >= 0:
+        r.winning_alliance_id = int(deltas["winner_alliance"])
+    elif eo.HasField("winning_alliance_id"):
         r.winning_alliance_id = eo.winning_alliance_id
     if eo.HasField("game_mode"):
         r.game_mode = eo.game_mode
