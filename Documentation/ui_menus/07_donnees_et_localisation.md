@@ -301,15 +301,22 @@ portent pas le nom de leur dossier.
 | collections | 29 |
 | lignes `m_Id` brutes | 1 506 |
 | `m_Id` uniques | 1 504 |
-| clés uniques | 1 503 |
+| clés uniques (couple **collection + clé**) | 1 503 |
 | entrées localisées | 13 973 |
 | locales | 16, dont 9 complètes et 7 partielles |
 | entrées orphelines | 83 (46 `CosmeticItems`, 37 `Units`, en-US seulement) |
 | traductions vides | 343 |
 
-Les écarts 1 506 → 1 504 → 1 503 viennent de `Units` : deux `m_Id` sont
-répétés, et la clé `ExpansionBuilt` apparaît deux fois. Ne pas compter les
-lignes `m_Id` comme des clés.
+Les écarts 1 506 → 1 504 → 1 503 viennent tous de `UnitLocalization` :
+`ExpansionBuilt` y figure **4 fois**, avec seulement **2 `m_Id` distincts**
+(chacun dupliqué). Définitions à utiliser telles quelles :
+
+- **entrée** = une ligne `- m_Id:` (1 506) ;
+- **ID** = `m_Id` distinct (1 504) ;
+- **clé** = couple `(collection, m_Key)` (1 503). Une même chaîne (`Attack`) dans
+  deux collections est **deux** clés Unity distinctes : la déduplication
+  strictement globale donnerait 1 491, ce qui n'est pas la sémantique des
+  tables de localisation.
 
 Locales présentes : `de-DE`, `en-US`, `es-419`, `es-ES`, `fr-FR`, `it-IT`,
 `ja-JP`, `ko-KR`, `nl-BE`, `pl-PL`, `pt-BR`, `pt-PT`, `ru-RU`, `sv-SE`,

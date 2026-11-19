@@ -48,4 +48,5 @@ documentation**. Voir [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_rep
 | [`09_roadmap_annexes/annexe_a_inventaire_types.md`](09_roadmap_annexes/annexe_a_inventaire_types.md) | inventaire exhaustif des types par lot |
 | [`09_roadmap_annexes/annexe_b_preuves_et_outils.md`](09_roadmap_annexes/annexe_b_preuves_et_outils.md) | scripts d'audit, mesures, méthode |
 | [`10_traitement_inferences.md`](10_traitement_inferences.md) | dispositions des mentions « inféré » (claim / limite / méthode) |
-| [`11_matrice_conformite_par_domaine.md`](11_matrice_conformite_par_domaine.md) | **34/34 domaines** couvrent les 6 aspects exigés, avec le fichier de preuve |
+| [`11_matrice_conformite_par_domaine.md`](11_matrice_conformite_par_domaine.md) | **35/35 domaines** couvrent les 6 aspects exigés, avec le fichier de preuve |
+| [`12_audit_des_compteurs.md`](12_audit_des_compteurs.md) | chaque chiffre affirmé : valeur mesurée, méthode, commande de reproduction |

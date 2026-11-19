@@ -57,7 +57,9 @@ code, ou assets **et** table `MonoScript`).
 
 ## 4. Ce que la table `MonoScript` du joueur ne prouve PAS
 
-`globalgamemanagers.assets` contient **5 302 `MonoScript`** (82 assemblies) —
+`globalgamemanagers.assets` contient **5 560 `MonoScript`** (82 assemblies) —
+mesure 2026-11-19 : `UnityPy.load(...).objects` filtré sur `MonoScript`,
+5 560 objets, tous avec `m_ClassName` non vide, 82 `m_AssemblyName` distincts —
 **y compris des scripts d'éditeur** (`AnimancerComponentEditor`,
 `UltEventDrawer`, `GraphyDebugger`) et des scripts de **démos** (`ChromaLines`,
 `CanvasWebViewDemo`). La présence d'un `MonoScript` prouve **seulement** que

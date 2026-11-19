@@ -18,6 +18,22 @@ protobuf `GameData` et sa construction dans
 
 ## 1. Les 50 tables requises
 
+> **Définitions (mesurées le 2026-11-19)** : `RGameRequiredTables` déclare
+> **50 champs** `AssetReferenceT<T>` (offsets `0x18`→`0x1A0`, pas de 8), donc
+> **50 types** distincts et **50 assets** présents. Les bundles contiennent
+> **59** assets de table : les 50 requis + 9 non requis (`AICharacterTable`,
+> `AIDeckPresetTable`, `DailyLoginRewardTrackTable`, `EventCollectionLabelTable`,
+> `FactionTable`, `PopUpTitleTable`, `ProgressionTable`,
+> `PurchaseErrorStringTable`, `ServerErrorStringTable`). « 50 » et « 59 » ne
+> se contredisent pas : l'un est la liste requise, l'autre l'inventaire complet
+> (`_retail_tables.json`).
+>
+> **Piège de nom** : 4 champs portent un nom différent de leur type —
+> `EntityTable` → `EntityLabelTable`, `UnitDetailsTable` →
+> `UnitDetailsFieldConfigTable`, `PriorityTargetTable` →
+> `TargetPriorityFilterTable`, `RepeatableAbilityTimeTable` →
+> `AbilityRepeatTimeTable`.
+
 `RGameRequiredTables` est un `ScriptableObject` qui référence, par
 `AssetReferenceT<T>`, les tables Addressables dont le client a besoin.
 

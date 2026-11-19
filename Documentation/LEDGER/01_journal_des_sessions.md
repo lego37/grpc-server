@@ -1818,6 +1818,31 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-19 (suite) — Audit des preuves et des compteurs (session 11)
+- **Audit des VA** : contrôle automatique des lignes `| Nom | 0x... |` contre
+  `names_index.tsv`. **1 erreur réelle** : `Replay+ReadyReplayState.Update`
+  était cité `0x3DDF040` (milieu du corps) au lieu de **`0x3DDEF40`** ;
+  `0x3DDF040` n'est même pas une frontière d'instruction. Corrigé dans 5
+  fichiers ; `0x3DDF07D` reste l'adresse de l'appel `CreateGame`.
+- **Ordres prouvés (plus d'inférence)** :
+  - login : **capture** `front_emu.prev.log` → `check_client_version` →
+    `get_filtered_environments` → `steam_login_request` ;
+  - `ServiceManager.Init` (`0x183E57470`) : `FrontServerIntegration()` →
+    `.Init` → `GameServerIntegration.Init` → `SeasonRuntime.Init` →
+    `ProvingGroundsRuntime.Init` ;
+  - correction : `CreateReplayGame`/`CreateSpectatorGame` n'ont **aucun
+    appelant** ; le chemin `.rep` passe par `CreateGame`.
+- **Topologie** : **11** services gRPC (et non 9) ; `front → backend` est une
+  **limite externe** (backend non livré), plus jamais marquée « inférée ».
+  Tracker : **0 claim, 0 limite**.
+- **Compteurs** : nouveau registre [`12_audit_des_compteurs.md`](12_audit_des_compteurs.md)
+  (chaque chiffre + commande). Corrections : `MonoScript` **5 302 → 5 560** ;
+  `ExpansionBuilt` **2 → 4** occurrences ; `50` tables requises vs `59` assets
+  explicité (9 non requis, 4 noms de champ différents du type).
+- Vérification : **974** fichiers, 0 lien cassé, 0 tableau irrégulier, 0 fence.
+
+---
+
 ## Prochaine session - checklist
 
 **Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de

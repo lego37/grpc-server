@@ -232,7 +232,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : lots P0–P3, priorités, dépendances, définition de « terminé », suivi |
 | [`09_roadmap_annexes/`](LEDGER/09_roadmap_annexes/annexe_a_inventaire_types.md) | annexe A : inventaire exhaustif des types par lot ; annexe B : scripts, mesures, méthode d'audit |
 | [`10_traitement_inferences.md`](LEDGER/10_traitement_inferences.md) | dispositions des mentions « inféré » (claim / limite / méthode) |
-| [`11_matrice_conformite_par_domaine.md`](LEDGER/11_matrice_conformite_par_domaine.md) | **34/34** domaines couvrent les 6 aspects exigés (cartographie, flux, dépendances, entrées, contraintes, exemples) |
+| [`11_matrice_conformite_par_domaine.md`](LEDGER/11_matrice_conformite_par_domaine.md) | **35/35** domaines couvrent les 6 aspects exigés (cartographie, flux, dépendances, entrées, contraintes, exemples) |
+| [`12_audit_des_compteurs.md`](LEDGER/12_audit_des_compteurs.md) | chaque chiffre affirmé : valeur mesurée, méthode, commande de reproduction |
 
 ---
 

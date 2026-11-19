@@ -23,7 +23,7 @@ _aucune_
 | Fichier | Ligne | Extrait |
 |---|---:|---|
 | `README.md` | 234 | \| &#91;`10_traitement_inferences.md`&#93;(LEDGER/10_traitement_inferences.md) \| dispositions des mentions « inféré » (claim / limite / méthode) \| |
-| `README.md` | 241 | 1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré / |
+| `README.md` | 242 | 1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré / |
 | `abilities/00_sources_et_preuves.md` | 69 | \| **inféré** \| déduction sans observation directe \| |
 | `abilities/00_sources_et_preuves.md` | 72 | **État** : aucune affirmation de ce dossier n'est « inférée ». |
 | `abilities/README.md` | 164 | - **inféré** : déduit sans observation directe ; à ce jour **aucune affirmation |
