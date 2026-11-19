@@ -132,6 +132,8 @@ Chaque « N types » d'un domaine est adossé à un fichier figé de
 | Signaux | `_signals_report.u8.tsv` | **86** |
 | Systèmes | `_audit_roadmap_types.py Uncapped.Systems Uncapped.Systems.Settings` | **99 + 6 = 105** |
 | Collections | `... Uncapped.Collections Uncapped.Collections.ComponentBuffers` | **56 + 21 = 77** |
+| Utilitaires | 19 (`Uncapped.Extensions`) + 4 (`Uncapped.Utils`) + 6 (`Uncapped.Instrumentation`) + 14 (`FuzzyLogicAI.Debug`) + 5 (`Folder` + `FolderInternal`) | **48** |
+| Intégrations (lot) | `_audit_roadmap_types.py <3 ns>` : 8 + 42 + 8 = **58** ; `_integ_coverage_check.py` : **38** | **96** (ensembles disjoints) |
 
 ---
 
@@ -194,6 +196,10 @@ Détail et classification : [`09_roadmap_documentation.md`](09_roadmap_documenta
 | `HDRP/*`, `README`, `LEDGER/02/03/04/07` | 710/728 shaders factices | **729/729 dumps** | marqueur dans chaque fichier |
 | `HDRP/06` | 52 copies de `HDRP/Lit` | **53** | `HDRP_Lit.shader` + `_0`…`_51` |
 | `HDRP/06` | 18 shaders TMP « réels » | **0** (corps synthétisé) | `TMP_SDF Overlay.shader` contient `_MainTex.Sample` |
+| `HDRP/06` | Matériaux 1 211 | **1 209** `.mat` | `os.walk` sur les deux exports |
+| `LEDGER/09` §13 | 35 types absents / 4 namespaces | **44 mentions, 41 noms, 12 namespaces** | `_audit_doc_coverage.py --top 60` + `--missing` |
+| 6 README + hub | fiches transverses périmées (8/11/7…) | assembly_csharp **10**, fixed_point **12**, quests_social **9**, replay **8**, richfx **12**, world_input **9** | comptage des fichiers racine |
+| 5 fiches | `ReadyReplayState.Update` `0x3DDF040` | **`0x3DDEF40`** (l'autre est l'appel `CreateGame` à `0x3DDF07D`) | `names_index.tsv` + désassemblage |
 
 ---
 
