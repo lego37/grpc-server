@@ -149,9 +149,13 @@ d'entrée synthétique.
 
 - ni dans le catalogue (`_catalog_guid_addr.tsv`) ;
 - ni dans l'export 2026 ;
-- ni dans les containers de bundles ;
-- ni dans **aucun** bundle : un scan brut de `StreamingAssets/aa` (build
-  `default` et build de travail) ne trouve aucune occurrence du GUID.
+- ni dans les containers de bundles.
+
+Sans entrée de catalogue, `Addressables` ne peut pas le charger : c'est la
+preuve décisive. **Ne pas** chercher ce GUID dans les bundles : ils ne
+stockent ni GUID ni nom d'asset (seulement des `path_id`), un scan n'y prouve
+rien — l'erreur a déjà été payée sur `_Hologram_Noise`
+([`../LEDGER/02`](../LEDGER/02_erreurs_a_ne_pas_repeter.md)).
 
 Le cockpit n'est donc pas chargé. `MenuSceneManager.GetWorldUIRoot` retombe
 sur `GetCanvasRoot(CanvasType.Menu)`, c'est-à-dire `UIMenuCanvas`.

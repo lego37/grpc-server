@@ -1800,6 +1800,24 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-19 (suite) — Correction d'une preuve invalide (session 10)
+- **Erreur** : conclure « `_Hologram_Noise` absente de tous les bundles » depuis un
+  scan brut du **nom de propriété** et d'un `path_id`. Les bundles ne stockent
+  **ni GUID ni nom d'asset** : le scan ne pouvait rien trouver, même si la
+  texture était présente.
+- **Fait établi** : `UIHologram.mat` référence `scanline_distorted.png`
+  (GUID export 2022 `31a687e3…`, copie addressable `60dca22f…`, bundle `c072a1a9…`).
+  La conclusion « présente » était déjà dans `ui_menus/shaders/03` ; ce sont
+  les fiches ajoutées en session 5 qui la contredisaient.
+- **Corrigé** : `shaders_globaux/05` et `08`, `ui_menus/07`, `09`, `11`. La
+  scène cockpit garde sa conclusion (absente) mais appuyée sur la **seule**
+  preuve valide : absence du catalogue Addressables et de l'export.
+- **Règle ajoutée** à `LEDGER/02` §K : un scan de bundle par GUID/nom est
+  invalide ; résoudre par matériau → `.meta` → catalogue.
+- Vérification : **973** fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session - checklist
 
 **Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de

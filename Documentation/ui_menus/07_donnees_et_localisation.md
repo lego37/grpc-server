@@ -140,8 +140,8 @@ SceneAddress:
   m_AssetGUID: b0e7222a4cba37e4db5597f48c5ec133
 ```
 
-Ce GUID de scène n'est **ni dans le catalogue, ni dans l'export, ni dans les
-containers de bundles**. Le cockpit est donc absent du build. Ce n'est pas
+Ce GUID de scène n'est **ni dans le catalogue Addressables, ni dans l'export** :
+aucune adresse ne permet de le charger. Le cockpit est donc absent du build. Ce n'est pas
 bloquant : `MenuSceneManager.GetWorldUIRoot` retombe sur `UIMenuCanvas`
 (voir [04_canvas_et_prefabs.md](04_canvas_et_prefabs.md)).
 

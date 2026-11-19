@@ -205,6 +205,7 @@ domaine ; ici on garde ce qui coûte cher.
 | **carte GUID↔adresse decalee** | `_catalog_guid_addr.tsv` etait produit par une **regex** sur `m_KeyDataString` : elle decalait les paires (adresse, guid) d'une entree et attribuait `Hunter` a `a2ac7356…` (= `HeavyHunter_Prefab`) | parser le catalogue (`_catalog_parse.py` / `_catalog_dump.py`) : buckets + `m_EntryDataString` ; sortie `_catalog_guid_path.tsv` |
 | conclure qu'un prefab est absent du catalogue | artefact de la carte decalee | verifier avec le parseur : `1983287f…` → `Hunter_Prefab.prefab` (64/64 prefabs) |
 | croire qu'un GUID non-addressable est introuvable | les materiaux projet (ex. `39af84c3…`) ne sont pas des cles Addressables | lire le `.meta` de l'export et verifier le bundle avec UnityPy (`_bundle_prefabs.py`) |
+| **chercher un GUID ou un nom d'asset dans les bundles** | les bundles ne stockent **ni GUID ni nom d'asset** : seulement des `path_id` et des références externes | un scan de ce type ne prouve **rien**. Résoudre par le **matériau** (`m_Texture.guid`) -> `.meta` de l'export -> `assets_map.json` / catalogue. Erreur payée deux fois : `_Hologram_Noise` (« absente » alors qu'elle est présente) et la scène cockpit |
 
 ---
 

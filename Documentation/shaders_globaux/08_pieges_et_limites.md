@@ -116,13 +116,14 @@ les glyphes.
 
 ## 10. Croire qu'une texture manquante est un bug de shader
 
-**Piège** : l'hologramme est « cassé ».
+**Piège** : l'hologramme est « cassé », donc la texture manque.
 
-**Réalité** : `_Hologram_Noise` est absente de **tous** les bundles (scan brut
-des deux builds).
-
-**Correctif** : fallback procédural documenté dans
-[`../ui_menus/shaders/03_sg_ui_hologram.md`](../ui_menus/shaders/03_sg_ui_hologram.md) §8.
+**Réalité** : `_Hologram_Noise` **existe** — c'est `scanline_distorted.png`
+(GUID export 2022 `31a687e3…`, copie addressable `60dca22f…`, bundle
+`c072a1a9…`). Un scan des bundles par **nom de propriété** ne trouve rien :
+les bundles ne stockent pas les GUID ni les noms d'asset, seulement des
+`path_id`. La résolution passe par le matériau + le `.meta`
+([`../ui_menus/shaders/03`](../ui_menus/shaders/03_sg_ui_hologram.md) §3.1).
 
 ---
 

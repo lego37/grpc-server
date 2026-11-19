@@ -49,7 +49,7 @@ build, et la conséquence pratique de chacune.
 
 | Contrainte | Preuve | Conséquence |
 |---|---|---|
-| Textures parfois absentes du build | `_Hologram_Noise` absente de **tous** les bundles | prévoir un fallback procédural |
+| Textures résolues par le matériau, pas par leur nom | `_Hologram_Noise` = `scanline_distorted.png` (GUID 2022 `31a687e3…`, catalogue `60dca22f…`) | ne pas conclure « absente » depuis un scan de nom |
 | 3 GUID UI = RenderTextures runtime | `ui_menus/07` §3.2 | à créer par code |
 | Certains matériaux pointent vers des entrées non extraites | export incomplet | passer par le catalogue |
 

@@ -117,8 +117,8 @@ _aucune_
 | `RGame/12_echecs_limites_et_questions.md` | 88 | ### 3.2 Chemins encore inférés |
 | `RGame/12_echecs_limites_et_questions.md` | 113 | **Règle** : ne pas transformer une inférence en fait dans une fiche voisine. |
 | `RGame/12_echecs_limites_et_questions.md` | 114 | Si une fiche affirme un enchaînement, elle doit le marquer **inféré**. |
-| `RGame/12_echecs_limites_et_questions.md` | 337 | 2. Une inférence qui devient un fait doit être déplacée de la section 3 vers |
-| `RGame/12_echecs_limites_et_questions.md` | 371 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste un |
+| `RGame/12_echecs_limites_et_questions.md` | 341 | 2. Une inférence qui devient un fait doit être déplacée de la section 3 vers |
+| `RGame/12_echecs_limites_et_questions.md` | 375 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste un |
 | `RGame/README.md` | 20 | chercher, ce qui est prouvé, et ce qui reste inféré. Elle ne recopie pas les |
 | `RGame/README.md` | 42 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| ordre exact de deux transitions FSM \| |
 | `RGame/fonctions/README.md` | 24 | **Niveau** : prouvé / observé / inféré |
