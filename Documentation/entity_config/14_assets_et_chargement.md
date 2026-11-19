@@ -46,7 +46,7 @@ Sans table chargée : `IntKey.Name` renvoie `[Invalid Key {0}]` (voir
 
 | Type | Source | Usage |
 |---|---|---|
-| `IntKey<T>` | `IntKey`1.cs` | clé sérialisée (`uint`) |
+| `IntKey<T>` | ``IntKey`1.cs`` | clé sérialisée (`uint`) |
 | `LocalizedString` | Unity Localization | noms/descriptions |
 | `UncappedDateTime` | `UncappedDateTime` | dates de démarrage (rotation, quêtes) |
 | `Reward` | `Reward` | récompense (entitlement/devise) |

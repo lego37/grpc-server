@@ -279,8 +279,9 @@ invisible pour la simulation même si son prefab est correct.
 
 ## 6. Limites actuelles
 
-- Les 64 assets sont exportés, mais leurs `PrefabAsset` pointent vers des
-  entrées Addressables non résolues dans l'export.
+- **Résolu** : les 64 `PrefabAsset` sont résolus par le catalogue
+  Addressables (63 adresses + 1 chemin) ; table complète dans
+  [`13_unites_addressables.md`](13_unites_addressables.md).
 - Les `Ability`, `AttackDefinition`, `GameAttribute` et tables de labels sont
   des assets séparés ; ils ne sont pas tous inventoriés ici.
 - Le rendu 3D des unités dépend des shaders : 710 des 728 shaders exportés

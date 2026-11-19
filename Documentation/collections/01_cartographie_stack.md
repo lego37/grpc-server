@@ -63,48 +63,48 @@ natif, précisé).
 | `Enumerator` | struct (nested) | `AbstractSparseSet.cs` | itérateur sur `Values` |
 | `SparseSet` | class | `SparseSet.cs` | sparse set managé (`_dense uint[]`, `_sparse int[]`) |
 | `SparseSetCollisionException` | class | `SparseSetCollisionException.cs` | collision de valeur masquée |
-| `SparseSetDebugView` | class | `SparseSetDebugView`1.cs` | proxy du débogueur |
+| `SparseSetDebugView` | class | ``SparseSetDebugView`1.cs`` | proxy du débogueur |
 | `NativeSparseSet` | class | `NativeSparseSet.cs` | sparse set non managé (`NativeArray`) |
 | `NativeEntityIdSet` | class | `NativeEntityIdSet.cs` | `NativeSparseSet` pour entityIds |
-| `NativeSparseSetJobData` | struct | `NativeSparseSetJobData`1.cs` | vue job (`ReadOnly<int> _sparse`, `NativeSlice<T> _data`) |
+| `NativeSparseSetJobData` | struct | ``NativeSparseSetJobData`1.cs`` | vue job (`ReadOnly<int> _sparse`, `NativeSlice<T> _data`) |
 | `EntityIdSet` | class | `EntityIdSet.cs` | ids versionnés (20 bits id / 12 bits version) |
 | `EntityIdSetDebugView` | class | `EntityIdSetDebugView.cs` | affiche `id`, version |
 | `IReadOnlySparseSet` | interface | `IReadOnlySparseSet.cs` | lecture : `Values`, `GetIndex`, `TryFindIndex`, `ValueMask` |
-| `IReadOnlySet` | interface | `IReadOnlySet`1.cs` | contrat ensembliste |
-| `ISparseDataSet_Common` | interface | `ISparseDataSet_Common`1.cs` | `Add`, `Remove`, `Clear` |
+| `IReadOnlySet` | interface | ``IReadOnlySet`1.cs`` | contrat ensembliste |
+| `ISparseDataSet_Common` | interface | ``ISparseDataSet_Common`1.cs`` | `Add`, `Remove`, `Clear` |
 | `NativeSliceExtensions` | static class | `NativeSliceExtensions.cs` | `CopyFrom`/`CopyTo` `NativeSlice ↔ NativeArray` |
 
 ### 2.2 Famille sparse data (id → valeur)
 
 | Type | Genre | Fichier | Rôle |
 |---|---|---|---|
-| `SparseDataSet` | class | `SparseDataSet`1.cs` | `_values T[]` + `_ids SparseSet` |
-| `SlowEnumerator` | struct (nested) | `SparseDataSet`1.cs` | énumère `(id, value)` avec contrôle de version |
-| `SparseDataSetDebugView` | class | `SparseDataSetDebugView`1.cs` | affiche les paires |
-| `NativeSparseDataSet` | class | `NativeSparseDataSet`1.cs` | `_valuesArray NativeArray<T>` + `_ids NativeSparseSet` |
-| `IReadOnlySparseDataSet` | interface | `IReadOnlySparseDataSet`1.cs` | `Values`, `TryGetValue` |
-| `IReadOnlySparseDataSet_Common` | interface | `IReadOnlySparseDataSet_Common`1.cs` | `IdSet`, `Item`, `Contains`, `CopyTo` |
-| `IReadOnlyNativeSparseDataSet` | interface | `IReadOnlyNativeSparseDataSet`1.cs` | `Values` (`NativeSlice`), `MarshallForJob`, `CopyTo` |
+| `SparseDataSet` | class | ``SparseDataSet`1.cs`` | `_values T[]` + `_ids SparseSet` |
+| `SlowEnumerator` | struct (nested) | ``SparseDataSet`1.cs`` | énumère `(id, value)` avec contrôle de version |
+| `SparseDataSetDebugView` | class | ``SparseDataSetDebugView`1.cs`` | affiche les paires |
+| `NativeSparseDataSet` | class | ``NativeSparseDataSet`1.cs`` | `_valuesArray NativeArray<T>` + `_ids NativeSparseSet` |
+| `IReadOnlySparseDataSet` | interface | ``IReadOnlySparseDataSet`1.cs`` | `Values`, `TryGetValue` |
+| `IReadOnlySparseDataSet_Common` | interface | ``IReadOnlySparseDataSet_Common`1.cs`` | `IdSet`, `Item`, `Contains`, `CopyTo` |
+| `IReadOnlyNativeSparseDataSet` | interface | ``IReadOnlyNativeSparseDataSet`1.cs`` | `Values` (`NativeSlice`), `MarshallForJob`, `CopyTo` |
 
 ### 2.3 Génériques divers
 
 | Type | Genre | Fichier | Rôle |
 |---|---|---|---|
-| `FixedCapacityArray` | class | `FixedCapacityArray`1.cs` | tableau de capacité fixe (`_data T[]`, `Count`) |
-| `FixedCapacityArrayView` | class | `FixedCapacityArrayView`1.cs` | proxy `View` pour le débogueur |
-| `ImmutableList` | class | `ImmutableList`1.cs` | vue `IReadOnlyList<T>` sur une `List<T>` |
+| `FixedCapacityArray` | class | ``FixedCapacityArray`1.cs`` | tableau de capacité fixe (`_data T[]`, `Count`) |
+| `FixedCapacityArrayView` | class | ``FixedCapacityArrayView`1.cs`` | proxy `View` pour le débogueur |
+| `ImmutableList` | class | ``ImmutableList`1.cs`` | vue `IReadOnlyList<T>` sur une `List<T>` |
 | `IndexSetCollection` | class | `IndexSetCollection.cs` | ensemble d'ensembles indexés (`_indexSetStorage`) |
-| `OrderedDictionary` | class | `OrderedDictionary`2.cs` | dictionnaire avec ordre d'insertion |
-| `KeysCollection` | class (nested) | `OrderedDictionary`2.cs` | vue `ICollection<TKey>` |
-| `ValuesCollection` | class (nested) | `OrderedDictionary`2.cs` | vue `ICollection<TValue>` |
-| `Enumerator` (×2) | struct (nested) | `OrderedDictionary`2.cs` | itérateurs clé/valeur |
-| `Pool` | class abstraite | `Pool`1.cs` | pool d'objets (`_availableObjects Stack<T>`, `_createdObjectTracker`) |
-| `PriorityQueue` | class | `PriorityQueue`2.cs` | tas 4-aire (`Arity=4`, `Log2Arity=2`) |
-| `UnorderedItemsCollection` | class (nested) | `PriorityQueue`2.cs` | vue non ordonnée |
-| `Enumerator` | struct (nested) | `PriorityQueue`2.cs` | itérateur |
-| `PriorityQueueDebugView` | class | `PriorityQueueDebugView`2.cs` | proxy du débogueur |
-| `RingBuffer` | class | `RingBuffer`1.cs` | tampon circulaire |
-| `FastParallelArrayEnumerator` | struct | `FastParallelArrayEnumerator`2.cs` | énumère 2 spans en parallèle |
+| `OrderedDictionary` | class | ``OrderedDictionary`2.cs`` | dictionnaire avec ordre d'insertion |
+| `KeysCollection` | class (nested) | ``OrderedDictionary`2.cs`` | vue `ICollection<TKey>` |
+| `ValuesCollection` | class (nested) | ``OrderedDictionary`2.cs`` | vue `ICollection<TValue>` |
+| `Enumerator` (×2) | struct (nested) | ``OrderedDictionary`2.cs`` | itérateurs clé/valeur |
+| `Pool` | class abstraite | ``Pool`1.cs`` | pool d'objets (`_availableObjects Stack<T>`, `_createdObjectTracker`) |
+| `PriorityQueue` | class | ``PriorityQueue`2.cs`` | tas 4-aire (`Arity=4`, `Log2Arity=2`) |
+| `UnorderedItemsCollection` | class (nested) | ``PriorityQueue`2.cs`` | vue non ordonnée |
+| `Enumerator` | struct (nested) | ``PriorityQueue`2.cs`` | itérateur |
+| `PriorityQueueDebugView` | class | ``PriorityQueueDebugView`2.cs`` | proxy du débogueur |
+| `RingBuffer` | class | ``RingBuffer`1.cs`` | tampon circulaire |
+| `FastParallelArrayEnumerator` | struct | ``FastParallelArrayEnumerator`2.cs`` | énumère 2 spans en parallèle |
 
 ### 2.4 Sélection
 
@@ -132,15 +132,15 @@ natif, précisé).
 
 | Type | Genre | Fichier | Rôle |
 |---|---|---|---|
-| `ComponentBuffer` | class | `ComponentBuffer`1.cs` | `SparseDataSet<T>` indexé par entityId |
-| `ComponentBufferDebugView` | class | `ComponentBufferDebugView`1.cs` | proxy du débogueur |
-| `IReadOnlyComponentBuffer` | interface | `IReadOnlyComponentBuffer`1.cs` | `IReadOnlySparseDataSet<T>` typé composant |
+| `ComponentBuffer` | class | ``ComponentBuffer`1.cs`` | `SparseDataSet<T>` indexé par entityId |
+| `ComponentBufferDebugView` | class | ``ComponentBufferDebugView`1.cs`` | proxy du débogueur |
+| `IReadOnlyComponentBuffer` | interface | ``IReadOnlyComponentBuffer`1.cs`` | `IReadOnlySparseDataSet<T>` typé composant |
 | `ComponentBufferExtensions` | static class | `ComponentBufferExtensions.cs` | `Fill_Unchecked(ComponentBuffer<Range>, ArrayRange, string)` |
-| `ComponentArrayBuffer` | class | `ComponentArrayBuffer`1.cs` | id → plusieurs valeurs (via `ComponentBuffer<Range>`) |
-| `Enumerator` | struct (nested) | `ComponentArrayBuffer`1.cs` | itérateur `(id, ReadOnlyMemory<T>)` |
-| `ComponentArrayBufferDebugView` | class | `ComponentArrayBufferDebugView`1.cs` | proxy du débogueur |
-| `IReadOnlyComponentArrayBuffer` | interface | `IReadOnlyComponentArrayBuffer`1.cs` | `Ids`, `IdSet`, `Item`, `Values` |
-| `NativeComponentBuffer` | class | `NativeComponentBuffer`1.cs` | `NativeSparseDataSet<T>` + `CreateMutable/ReadOnly` |
+| `ComponentArrayBuffer` | class | ``ComponentArrayBuffer`1.cs`` | id → plusieurs valeurs (via `ComponentBuffer<Range>`) |
+| `Enumerator` | struct (nested) | ``ComponentArrayBuffer`1.cs`` | itérateur `(id, ReadOnlyMemory<T>)` |
+| `ComponentArrayBufferDebugView` | class | ``ComponentArrayBufferDebugView`1.cs`` | proxy du débogueur |
+| `IReadOnlyComponentArrayBuffer` | interface | ``IReadOnlyComponentArrayBuffer`1.cs`` | `Ids`, `IdSet`, `Item`, `Values` |
+| `NativeComponentBuffer` | class | ``NativeComponentBuffer`1.cs`` | `NativeSparseDataSet<T>` + `CreateMutable/ReadOnly` |
 | `ComponentLookup` | class | `ComponentLookup.cs` | index inverse valeur → `EntityIdSet` |
 | `SimFrameComponentBuffers` | class | `SimFrameComponentBuffers.cs` | les 30+ buffers d'une frame |
 | `IReadOnlySimFrameComponentBuffers` | interface | `IReadOnlySimFrameComponentBuffers.cs` | accès lecture seule |

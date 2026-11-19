@@ -144,11 +144,18 @@ HQ. Ne pas générer une carte 2v2 en tournant la carte 1v1.
 
 **Constat** : `UnitDefinition_Crab.PrefabAsset` = GUID
 `a58393920d03b224b9a4ca0685632875`, alors que `Crab_Prefab.prefab` a pour GUID
-`018cb33a0c21be74b96856cc7418863f`. Plusieurs références pointent vers des
-entrées Addressables non extraites.
+`018cb33a0c21be74b96856cc7418863f`.
 
-**Règle** : un GUID qui ne résout pas ne prouve pas qu'un asset manque. Se
-fier au nom et au dossier.
+**Résolution (prouvée)** : `a5839392...` **est** dans le catalogue
+Addressables, où il résout vers l'adresse `Crab`
+(`serveur/analysis/_catalog_guid_addr.tsv`). Ce n'est pas une référence morte :
+c'est une entrée Addressables **non extraite** dans le projet AssetRipper. Les
+64 unités sont résolues de la même façon (63 adresses + 1 chemin) dans
+[`13_unites_addressables.md`](13_unites_addressables.md).
+
+**Règle** : un GUID qui ne résout pas dans l'export ne prouve pas qu'un asset
+manque. Croiser **`_catalog_guid_addr.tsv`** et **`_catalog_guid_path.tsv`**
+avant de conclure.
 
 ### 3.6 Assets de configuration en stubs 404 octets
 

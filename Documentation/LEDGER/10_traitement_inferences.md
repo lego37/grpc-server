@@ -102,6 +102,33 @@ puis les 30 affirmations révélées ont été traitées :
 > `probablement 0`, `a_verifier 2`, `hypothese 17`, `todo 10`, `partiel 13`,
 > **0** `claim` au tracker.
 
+## Vague 4 — re-audit 2026-11-19 (faux positifs lexicaux levés)
+
+Re-exécution de `serveur/analysis/_audit_inference_doc.py` après correction de
+la doc (tables, annexe unités) :
+
+```text
+claim=0  limite=0  methode=136
+```
+
+Les **3 anciennes `limite`** n'étaient pas des limites : le mot « inférence » y
+désignait l'**inférence floue** (fuzzy sets), pas une affirmation non prouvée.
+Elles sont dans :
+
+| Fichier | Ligne | Sens réel |
+|---|---:|---|
+| `ai_managed/00_sources_et_preuves.md` | 55 | moteur flou **natif** (fuzzy sets) |
+| `ai_managed/03_dependances.md` | 67 | idem (cellule de tableau) |
+| `ai_managed/README.md` | 25 | « ce n'est **pas** le moteur flou natif » |
+
+Le classificateur a donc été corrigé (exclusion `moteur flou` / `fuzzy` /
+`inférence floue`) et le tracker régénéré. **Aucune limite de documentation
+ne subsiste** au sens du tracker ; les vraies impossibilités externes restent
+listées dans [`04_points_ouverts.md`](04_points_ouverts.md) §2 (backend non livré,
+ordres d'appels serveur) et sont, elles, prouvées par épuisement (§3.12–13).
+
+---
+
 ## Désassemblages de référence
 
 ```powershell

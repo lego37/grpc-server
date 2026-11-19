@@ -70,7 +70,7 @@ casse et au préfixe `_` près.
 ## 4. `GlobalConfigDefinition` (asset)
 
 | Offset | Champ | Offset | Champ |
-|---|---:|---|---:|---|
+|---|---:|---|---:|
 | `0x18` | `_deckConfiguration` | `0x84` | `_workerBuildTime` |
 | `0x20` | `_workerUnitType` | `0x88` | `_hqHealthIncreasePerSupply` |
 | `0x24` | `_hqUnitType` | `0x8C` | `_supplyCapacity` |
@@ -110,7 +110,7 @@ N° de champ et offsets : voir [`09_modele_entityconfig.md`](09_modele_entitycon
 ## 6. `GlobalConfig` (runtime)
 
 | Offset | Champ | Offset | Champ |
-|---|---:|---|---:|---|
+|---|---:|---|---:|
 | `0x10` | `GameLength` | `0x50` | `PingCadenceRules` |
 | `0x14` | `PregameCountdownLength` | `0x58` | `PingAdditionalCadenceRules` |
 | `0x18` | `BalanceOfPowerLength` | `0x60` | `SprayCadenceRules` |

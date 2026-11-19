@@ -5,8 +5,8 @@
 | Type | Base | Champs (offset) | Cible |
 |---|---|---|---|
 | `IToProtoConverter` | interface | — | contrat |
-| `BaseToProto`2` | `IToProtoConverter` | — | socle |
-| `OverrideToProto`2` | `BaseToProto<T,T1>` | `_baseConverter`@`0x0` | chaînage |
+| ``BaseToProto`2`` | `IToProtoConverter` | — | socle |
+| ``OverrideToProto`2`` | `BaseToProto<T,T1>` | `_baseConverter`@`0x0` | chaînage |
 | `GameDataConverter` | `ScriptableObject` | `GlobalConfigConverter`@`0x18`, `AbilityConfigConverter`@`0x20`, `ArmiesConverter`@`0x28`, `InitialActionConverter`@`0x30` | point d'entrée |
 | `GlobalConfigToProto` | `BaseToProto<GlobalConfigDefinition, GamePb.GlobalConfig>` | `AiAutoJoin`@`0x10`, `ShowDynamicTutorial`@`0x11`, `AllowSkippingPregameCountdown`@`0x12`, `Player0AlwaysWinBalanceOfPower`@`0x13` | `GamePb.GlobalConfig` |
 | `DevGlobalConfigToProto` | `OverrideToProto<...>` | `GameLengthOverride`@`0x18`, `StartingAmountPrimaryResource`@`0x1C`, `StartingAmountSecondaryResource`@`0x20` | `GamePb.GlobalConfig` |

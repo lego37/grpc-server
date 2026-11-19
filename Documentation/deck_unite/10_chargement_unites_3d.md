@@ -108,8 +108,12 @@ sur les 64 `UnitDefinition_*.asset` de l'export 2026 :
 | Résultat | Nombre |
 |---|---:|
 | `PrefabAsset` avec GUID | 64 |
-| GUID présent dans `_catalog_guid_addr.tsv` | **63** |
-| GUID absent | **0** : les 64 résolvent ; `Hunter` = `1983287f…` → `Hunter_Prefab.prefab` |
+| GUID présent dans `_catalog_guid_addr.tsv` | **63** (adresse Addressables) |
+| GUID présent dans `_catalog_guid_path.tsv` | **1** : `Hunter` = `1983287f…` → `Assets/RGame/Content/Units/Combat Units/Hunter/Hunter_Prefab.prefab` |
+| GUID absent des deux tables | **0** |
+
+> Table **ligne par ligne** des 64 unités (GUID → adresse/chemin + `UnitType`
+> id, avec les prefabs partagés) : [`../HDRP/13_unites_addressables.md`](../HDRP/13_unites_addressables.md).
 
 Exemple : Gunbot `4f5624a4407d02a48a3add7c1a3075d8` → `Gunbot`.
 
@@ -119,9 +123,11 @@ Select-String -Path _catalog_guid_addr.tsv -Pattern '4f5624a4407d02a48a3add7c1a3
 # -> 4f5624a4407d02a48a3add7c1a3075d8    Gunbot
 ```
 
-Donc, pour une reconstruction, **on peut charger le prefab d'une unité par son
-GUID** via `Addressables.LoadAssetAsync<GameObject>(guid)`. Seul `Hunter` doit
-être traité comme absent (fallback ou retrait de la table).
+Donc, pour une reconstruction, **on charge le prefab d’une unité par son GUID**
+via `Addressables.LoadAssetAsync<GameObject>(guid)` (ou `LoadAssetAsync` sur
+l’adresse `Crab`, `Gunbot`, …). Pour `Hunter`, seul le **chemin** est disponible :
+le charger par `Assets/RGame/Content/Units/Combat Units/Hunter/Hunter_Prefab.prefab`
+(ou par l’adresse du bundle `b482ef54…`). Aucune unité n’est sans cible.
 
 ### 2.3 Sous-meshes et événements
 

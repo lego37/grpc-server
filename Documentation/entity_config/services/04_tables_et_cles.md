@@ -4,9 +4,9 @@
 
 | Type | Genre | Base | Champs (offset) | Rôle |
 |---|---|---|---|---|
-| `IntegerElement`2` | class (abstraite) | `IIntegerElement, IComparable` | `_edit`@`0x10`, `_id`@`0x14` | élément indexé |
-| `IntTable`2` | class (abstraite) | `ScriptableObject, IIntTable` | `_fastLookUp`@`0x18`, `_elements`@`0x20` | catalogue |
-| `IntKey`1` | struct | `IIntKey, IComparable, IEquatable` | `_id`@`0x0` | clé sérialisée |
+| ``IntegerElement`2`` | class (abstraite) | `IIntegerElement, IComparable` | `_edit`@`0x10`, `_id`@`0x14` | élément indexé |
+| ``IntTable`2`` | class (abstraite) | `ScriptableObject, IIntTable` | `_fastLookUp`@`0x18`, `_elements`@`0x20` | catalogue |
+| ``IntKey`1`` | struct | `IIntKey, IComparable, IEquatable` | `_id`@`0x0` | clé sérialisée |
 | `IIntegerElement` | interface | — | — | `ID`, `GetName` |
 | `IIntKey` | interface | — | — | `ID`, `Name`, `ToProto` |
 | `IIntTable` | interface | — | — | `Elements`, `ElementType`, `TableType`, ... |

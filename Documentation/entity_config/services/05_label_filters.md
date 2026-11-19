@@ -5,7 +5,7 @@
 
 | Type | Base | Champs (offset) | Rôle |
 |---|---|---|---|
-| `GenericLabelFilter`1` | `IGenericLabelFilter` | `RequiredLabels`@`0x0`, `ExcludedLabels`@`0x0`, `_requiredLabelSet`@`0x0`, `_excludedLabelSet`@`0x0` | filtre générique |
+| ``GenericLabelFilter`1`` | `IGenericLabelFilter` | `RequiredLabels`@`0x0`, `ExcludedLabels`@`0x0`, `_requiredLabelSet`@`0x0`, `_excludedLabelSet`@`0x0` | filtre générique |
 | `IGenericLabelFilter` | interface | — | `PassesFilter(IReadOnlySparseSet)` |
 | `LabelFilter` | `GenericLabelFilter<EntityLabel>` | — | labels d'entité |
 | `PresentationLabelFilter` | `GenericLabelFilter<PresentationLabel>` | — | labels de présentation |

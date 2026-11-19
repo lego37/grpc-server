@@ -52,7 +52,7 @@ Chaque entrée donne la **déclaration exacte**, les champs (offset) et les memb
 | `LocalAllianceNameCache` | classe (3 champ(s), 8 membre(s)) | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/LocalAllianceNameCache`) |
 | `LoopEventHandle` | classe dérivant de `IEventHandle, IDisposable` | compilé (`RGame.dll/Uncapped/LoopEventHandle`) |
 | `MainMenuTutorialContextData` | classe dérivant de `IContextData` | compilé (`RGame.dll/Uncapped/MainMenuTutorialContextData`) |
-| `ManagedLifecyclePoolAllocator` | classe dérivant de `IPoolAllocator<ManagedLifecyclePool`1<T>>` | aucune trace dans `il2cpp.json` (inliné/supprimé) |
+| `ManagedLifecyclePoolAllocator` | classe dérivant de ``IPoolAllocator<ManagedLifecyclePool`1<T>>`` | aucune trace dans `il2cpp.json` (inliné/supprimé) |
 | `MatchInformation` | classe (11 champ(s), 2 membre(s)) | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/MatchInformation`) |
 | `MateralPropertyLoopHandle` | classe dérivant de `IEventHandle, IDisposable` | compilé (`RGame.dll/Uncapped/MateralPropertyLoopHandle`) |
 | `MaterialColorValue` | classe dérivant de `IMaterialMetaValue` | compilé (`RGame.dll/Uncapped/MaterialColorValue`) |
@@ -115,7 +115,7 @@ Cité par : `RGame/Uncapped/AlertEventCreator.cs`, `RGame/Uncapped/AnnouncerMana
 ### `GenericPayloadContextData`
 
 **Déclaration** : `public class GenericPayloadContextData : IContextData`
-**Source** : `DiffableCs/RGame/Uncapped/GenericPayloadContextData`1.cs`
+**Source** : ``DiffableCs/RGame/Uncapped/GenericPayloadContextData`1.cs``
 **Nature** : classe dérivant de `IContextData` — *observé* (nom + membres)
 **Usage** : aucune trace dans `il2cpp.json` (inliné/supprimé)
 
@@ -524,7 +524,7 @@ public InterruptContextData()
 ### `IPoolAllocator`
 
 **Déclaration** : `public interface IPoolAllocator`
-**Source** : `DiffableCs/RGame/Uncapped/IPoolAllocator`1.cs`
+**Source** : ``DiffableCs/RGame/Uncapped/IPoolAllocator`1.cs``
 **Nature** : contrat d'interface (1 membre(s)) — *observé* (nom + membres)
 **Usage** : cité par 4 fichier(s) de jeu
 
@@ -532,14 +532,14 @@ public InterruptContextData()
 public TPool Allocate(string poolName)
 ```
 
-Cité par : `RGame/Uncapped/ManagedLifecyclePoolAllocator`1.cs`, `RGame/Uncapped/PoolManager`2.cs`, `RGame/Uncapped/UnitPoolManager.cs`, `RGame/Uncapped/WaypointPoolAllocator.cs`
+Cité par : ``RGame/Uncapped/ManagedLifecyclePoolAllocator`1.cs``, ``RGame/Uncapped/PoolManager`2.cs``, `RGame/Uncapped/UnitPoolManager.cs`, `RGame/Uncapped/WaypointPoolAllocator.cs`
 
 ---
 
 ### `ISelectionDataProvider`
 
 **Déclaration** : `public interface ISelectionDataProvider`
-**Source** : `DiffableCs/RGame/Uncapped/ISelectionDataProvider`1.cs`
+**Source** : ``DiffableCs/RGame/Uncapped/ISelectionDataProvider`1.cs``
 **Nature** : contrat d'interface (3 membre(s)) — *observé* (nom + membres)
 **Usage** : cité par 1 fichier(s) de jeu
 
@@ -549,7 +549,7 @@ public void Refresh()
 public void set_Data(T value)
 ```
 
-Cité par : `RGame/Uncapped/UISelectBehaviour`1.cs`
+Cité par : ``RGame/Uncapped/UISelectBehaviour`1.cs``
 
 ---
 
@@ -853,8 +853,8 @@ public override void Release()
 ### `ManagedLifecyclePoolAllocator`
 
 **Déclaration** : `public class ManagedLifecyclePoolAllocator : IPoolAllocator<ManagedLifecyclePool`1<T>>`
-**Source** : `DiffableCs/RGame/Uncapped/ManagedLifecyclePoolAllocator`1.cs`
-**Nature** : classe dérivant de `IPoolAllocator<ManagedLifecyclePool`1<T>>` — *observé* (nom + membres)
+**Source** : ``DiffableCs/RGame/Uncapped/ManagedLifecyclePoolAllocator`1.cs``
+**Nature** : classe dérivant de ``IPoolAllocator<ManagedLifecyclePool`1<T>>`` — *observé* (nom + membres)
 **Usage** : aucune trace dans `il2cpp.json` (inliné/supprimé)
 
 ```csharp

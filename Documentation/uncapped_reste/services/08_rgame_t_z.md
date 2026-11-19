@@ -596,8 +596,8 @@ Cité par : `RGame/Uncapped/WaypointPoolManager.cs`
 
 | Champ | Type | Offset |
 |---|---|---|
-| `_meshRendererMap` | `Dictionary<GameObject, List`1<MeshRenderer>>` | `0x60` |
-| `_materialInstanceMap` | `Dictionary<GameObject, List`1<PoolObject`1<Material>>>` | `0x68` |
+| `_meshRendererMap` | ``Dictionary<GameObject, List`1<MeshRenderer>>`` | `0x60` |
+| `_materialInstanceMap` | ``Dictionary<GameObject, List`1<PoolObject`1<Material>>>`` | `0x68` |
 | `_instancedMaterialsScratchPad` | `List<Material>` | `0x70` |
 
 ```csharp

@@ -40,6 +40,7 @@ unité dans le projet Unity 6 / HDRP.
 | [09_etat_et_limites.md](09_etat_et_limites.md) | Journal d'état, preuves, questions ouvertes | Vivant |
 | [10_replays.md](10_replays.md) | Format `.rep`, création, stockage, chargement, parsing, playback retail | Complet |
 | [12_exports_simulation.md](12_exports_simulation.md) | Corps réel des exports natifs (`SimInit`, `SimCreateWorld`, `SimStep`, `SimProcessMsg`, `SimGetMapFrame`, `SimGetSimFrameBuffer`) | Complet |
+| [13_unites_addressables.md](13_unites_addressables.md) | 64 `UnitDefinition` → prefab Addressables (GUID → adresse/chemin), `UnitType` id | Complet |
 | [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md) | IA de combat, pathfinding et collisions (10 fiches dédiées) | Complet |
 
 ---

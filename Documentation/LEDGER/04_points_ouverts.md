@@ -22,6 +22,7 @@ les points **non résolus**, avec la raison exacte.
 | **Primitives `fmath::Fixed`** | `mul/add/sub/div/sqrt/rsqrt/recip/square/near` prouvées | [`../IA_Navigation_Collisions/fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) |
 | **Corps réel des exports `Sim*`** | wrapper → lambda → corps | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |
 | **Arguments CLI replay** | `--ReplayFiles` etc., casse exacte | littéraux metadata 13952/13954/13955/13951 + `ParseAliases` case-sensitive |
+| **GUID des 64 unités** | 63 adresses Addressables + 1 chemin | [`../HDRP/13_unites_addressables.md`](../HDRP/13_unites_addressables.md) |
 | **Badges de gain des cartes de mode** | `RatingRankContainer` activé, bannière opaque, valeur `1500` ; insigne importé depuis le PNG brut (`BuildApp.ImportRetailBadgeIcon`) car la copie d'atlas est en `0x0` | `unity/UI_REELLE_FR.md` § « Badge de gain » |
 | **Format de sauvegarde du deck** | JSON `{SelectedDeck, Decks}` en chaîne dans `[account] decks` du TOML ; `LocalDeckStorage.Load/Save` = `VariableRegister` + `JsonUtility` | `deck_unite/04` ; TOML réel |
 | **Layout du deck** | 8 unités + 4 capacités, `GlobalConfig.DeckConfiguration` (8 `DeckSlotFlags`) ; `_id:0` = absence | `deck_unite/03` |

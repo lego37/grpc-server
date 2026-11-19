@@ -7,8 +7,8 @@ Chaque entrée donne la **déclaration exacte**, les champs (offset) et les memb
 
 | Type | Nature | Usage |
 |---|---|---|
-| `ABTestingGroupDailyQuestIds` | classe dérivant de `AbGroup<IntKey`1<QuestItem>>` | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupDailyQuestIds`) |
-| `ABTestingGroupWeeklyQuestIds` | classe dérivant de `AbGroup<IntKey`1<QuestItem>>` | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupWeeklyQuestIds`) |
+| `ABTestingGroupDailyQuestIds` | classe dérivant de ``AbGroup<IntKey`1<QuestItem>>`` | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupDailyQuestIds`) |
+| `ABTestingGroupWeeklyQuestIds` | classe dérivant de ``AbGroup<IntKey`1<QuestItem>>`` | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupWeeklyQuestIds`) |
 | `ABTestingPGBotDifficultyAdjustmentsByGameMode` | classe (2 champ(s), 2 membre(s)) | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingPGBotDifficultyAdjustmentsByGameMode`) |
 | `ActivateTransformLabelEventConfig` | classe dérivant de `UnitEventData` | compilé (`RGame.dll/Uncapped/ActivateTransformLabelEventConfig`) |
 | `ActiveObjectiveInstance` | classe (15 champ(s), 16 membre(s)) | cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ActiveObjectiveInstance`) |
@@ -83,7 +83,7 @@ Chaque entrée donne la **déclaration exacte**, les champs (offset) et les memb
 
 **Déclaration** : `public class ABTestingGroupDailyQuestIds : AbGroup<IntKey`1<QuestItem>>`
 **Source** : `DiffableCs/RGame/Uncapped/ABTestingGroupDailyQuestIds.cs`
-**Nature** : classe dérivant de `AbGroup<IntKey`1<QuestItem>>` — *observé* (nom + membres)
+**Nature** : classe dérivant de ``AbGroup<IntKey`1<QuestItem>>`` — *observé* (nom + membres)
 **Usage** : cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupDailyQuestIds`)
 
 ```csharp
@@ -99,7 +99,7 @@ Cité par : `RGame/Uncapped/ABTestingGroupDailyQuestGroup.cs`
 
 **Déclaration** : `public class ABTestingGroupWeeklyQuestIds : AbGroup<IntKey`1<QuestItem>>`
 **Source** : `DiffableCs/RGame/Uncapped/ABTestingGroupWeeklyQuestIds.cs`
-**Nature** : classe dérivant de `AbGroup<IntKey`1<QuestItem>>` — *observé* (nom + membres)
+**Nature** : classe dérivant de ``AbGroup<IntKey`1<QuestItem>>`` — *observé* (nom + membres)
 **Usage** : cité par 1 fichier(s) de jeu ; compilé (`RGame.dll/Uncapped/ABTestingGroupWeeklyQuestIds`)
 
 ```csharp
@@ -672,7 +672,7 @@ Cité par : `RGame/Uncapped/CadenceManager.cs`, `RGame/Uncapped/DynamicObjective
 | `UnsubscribeAfterCallback` | 0 |
 | `RemainSubscribedAfterCallback` | 1 |
 
-Cité par : `RGame/Uncapped/ManagedLifecyclePool`1.cs`
+Cité par : ``RGame/Uncapped/ManagedLifecyclePool`1.cs``
 
 ---
 
@@ -1503,7 +1503,7 @@ Cité par : `RGame/Uncapped/FactionType.cs`
 
 | Champ | Type | Offset |
 |---|---|---|
-| `_fastLookUp` | `HashSet<IntKey`1<UnitType>>` | `0x10` |
+| `_fastLookUp` | ``HashSet<IntKey`1<UnitType>>`` | `0x10` |
 | `_date` | `DateTime` | `0x18` |
 
 ```csharp

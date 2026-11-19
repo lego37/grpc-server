@@ -7,8 +7,8 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 | Classe | Nombre | Sens |
 |---|---:|---|
 | `claim` | 0 | affirmation non prouvée — **à traiter** |
-| `limite` | 3 | sémantique native/backend non livré : **limite prouvée par épuisement** (`LEDGER/04` §2, §3.12–13) |
-| `methode` | 133 | la phrase décrit la **méthode** (niveaux de preuve) |
+| `limite` | 0 | sémantique native/backend non livré : **limite prouvée par épuisement** (`LEDGER/04` §2, §3.12–13) |
+| `methode` | 136 | la phrase décrit la **méthode** (niveaux de preuve) |
 
 ## 1. Affirmations à traiter
 
@@ -16,11 +16,7 @@ _aucune_
 
 ## 2. Limites de méthode (prouvées par épuisement)
 
-| Fichier | Ligne | Extrait |
-|---|---:|---|
-| `ai_managed/00_sources_et_preuves.md` | 55 | - Le moteur flou natif (fuzzy sets, inférence, pathfinding) est documenté dans |
-| `ai_managed/03_dependances.md` | 67 | \| moteur flou natif (fuzzy sets, inférence, pathfinding) \| &#91;`../IA_Navigation_Collisions/`&#93;(../IA_Navigation_Collisions/README.md) \| |
-| `ai_managed/README.md` | 25 | - ce n'est **pas** le moteur flou natif (fuzzy sets, inférence, pathfinding) : |
+_aucune_
 
 ## 3. Méthode (référence)
 
@@ -31,8 +27,11 @@ _aucune_
 | `abilities/00_sources_et_preuves.md` | 72 | **État** : aucune affirmation de ce dossier n'est « inférée ». |
 | `abilities/README.md` | 164 | - **inféré** : déduit sans observation directe ; à ce jour **aucune affirmation |
 | `abilities/README.md` | 165 | de ce dossier n'est « inférée »** : les points qui l'étaient (mapping |
+| `ai_managed/00_sources_et_preuves.md` | 55 | - Le moteur flou natif (fuzzy sets, inférence, pathfinding) est documenté dans |
 | `ai_managed/00_sources_et_preuves.md` | 58 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
 | `ai_managed/00_sources_et_preuves.md` | 59 | affirmation « inférée ». |
+| `ai_managed/03_dependances.md` | 67 | \| moteur flou natif (fuzzy sets, inférence, pathfinding) \| &#91;`../IA_Navigation_Collisions/`&#93;(../IA_Navigation_Collisions/README.md) \| |
+| `ai_managed/README.md` | 25 | - ce n'est **pas** le moteur flou natif (fuzzy sets, inférence, pathfinding) : |
 | `ai_managed/README.md` | 160 | - **inféré** : déduit sans observation ; à ce jour **aucune affirmation de ce |
 | `ai_managed/README.md` | 161 | dossier n'est « inférée »**. |
 | `animation/00_sources_et_preuves.md` | 57 | - **prouvé / observé / inféré / reconstruction** : voir README §5. Aucune |
