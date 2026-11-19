@@ -33,7 +33,7 @@ TOTAL 38 types, 0 absent(s)
 
 Détail du décompte par famille : 24 tween + 8 Bindy base + 42 transformeurs
 + 9 convertisseurs + 2 runtime Doozy + 2 WebView + 1 TextAnimator + 8 attributs
-Odin = **96** (voir [`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §5undecies).
+Odin = **96** (voir [`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md) §5undecies).
 
 > Les deux scripts couvrent des ensembles **disjoints** : le premier part des
 > namespaces de bibliothèque, le second des points d'intégration côté jeu. Les
