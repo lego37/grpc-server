@@ -1847,8 +1847,8 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 **Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de
 domaine + 11 lots d'implémentation (`09_roadmap_documentation.md` §15).
-Couverture : 3 720 / 3 764 noms (99 %) ; les 35 types distincts restants sont
-hors périmètre prouvé (§13).
+Couverture : 3 720 / 3 764 noms (99 %) ; les types restants (**44 mentions,
+41 noms distincts, 12 namespaces**) sont tous tiers ou générés (§13).
 
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse (build `37822`).

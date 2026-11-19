@@ -151,6 +151,26 @@ Les exports **2022** et **2026** donnent exactement les mêmes nombres :
 
 ---
 
+## 2quater. Couverture des types (audit de documentation)
+
+Mesuré par `_audit_doc_coverage.py --top 60` :
+
+| Mesure | Valeur |
+|---|---:|
+| Namespaces de jeu | **58** |
+| Types recensés | **3 764** |
+| Types mentionnés dans `Documentation/` | **3 720** |
+| Taux | **99 %** |
+| Mentions absentes | **44** (dans **12** namespaces) |
+| Noms distincts absents | **41** (3 noms présents dans 2 assemblies) |
+
+Les 44 mentions sont **toutes** hors logique de jeu : démo `SpriteShadersUltimate`
+(26), polyfills BCL (6), sandbox/exemples Doozy (7), attributs Roslyn (2),
+`ProceduralSkyRenderer` (1), `SimpleCameraController` (1), `AotStubs` (1).
+Détail et classification : [`09_roadmap_documentation.md`](09_roadmap_documentation.md) §13.
+
+---
+
 ## 3. Faux écarts tranchés (ne pas les re-signaler)
 
 | Paire | Pourquoi ce n'est pas une contradiction |

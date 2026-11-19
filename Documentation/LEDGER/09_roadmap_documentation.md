@@ -1342,20 +1342,33 @@ Un lot est **terminé** quand :
 | démos/tests de `Assembly-CSharp` (`IE.RichFX` samples, `Doozy` sandbox, `SpriteShadersUltimate` + `.Demo`) | code de démonstration d'un pack de shaders tiers (`DiffableCs/Assembly-CSharp/SpriteShadersUltimate/**`) |
 | `System.Runtime.CompilerServices` (6 types) | polyfills BCL |
 
-**Décompte exact des 35 types absents** (mesuré par
-`_audit_doc_coverage.py --missing <namespace>`) :
+**Décompte exact des types absents** (mesuré le 2026-11-19 par
+`_audit_doc_coverage.py --top 60` puis `--missing <namespace>`) :
 
-| Namespace | Types | Nature |
+**44 mentions** (type × assembly), **41 noms distincts**, **12 namespaces** :
+
+| Namespace(s) | Mentions | Nature |
 |---|---:|---|
-| `SpriteShadersUltimate` | 13 | démo d'un pack de shaders tiers (Assembly-CSharp) |
-| `SpriteShadersUltimate.Demo` | 13 | idem |
-| `System.Runtime.CompilerServices` | 6 | polyfills BCL (`NullableAttribute`, …) |
+| `SpriteShadersUltimate` (13) + `SpriteShadersUltimate.Demo` (13) | 26 | démo d'un pack de shaders tiers |
+| `System.Runtime.CompilerServices` | 6 | polyfills BCL (2 noms présents dans 2 assemblies) |
 | `Doozy.Sandbox.Bindy` | 3 | sandbox Doozy |
+| `Doozy._Examples.*` (E22, E24, E25, `Common.Runtime`) | 4 | exemples Doozy |
+| `Microsoft.CodeAnalysis` | 2 | `EmbeddedAttribute` (×2 assemblies) |
+| `UnityEngine.Rendering.HighDefinition` | 1 | `ProceduralSkyRenderer` (script de template HDRP) |
+| `IE.RichFX.UnityTemplateProjects` | 1 | `SimpleCameraController` (template Unity) |
+| `Unity.VisualScripting.Generated.Aot` | 1 | `AotStubs` (généré) |
+| **Total** | **44** | dont **41 noms distincts** |
 
-> Le total du tableau de couverture (3 720 / 3 764) compte les **noms** de types :
-> un nom présent dans deux namespaces peut être compté deux fois. Le nombre de
-> types **distincts** absents est **35**. Aucun type du jeu n'est hors de ces
-> 4 namespaces.
+> Les 3 noms comptés deux fois sont `NullableAttribute`,
+> `NullableContextAttribute` et `EmbeddedAttribute` (présents dans deux
+> assemblies). `44 − 3 = 41`.
+>
+> **Aucun type du jeu** n'est dans cette liste : ce sont des démos de packs, des
+> polyfills BCL, des exemples/sandbox Doozy, deux attributs de compilateur, deux
+> scripts de template et un stub AOT. Le total du tableau de couverture
+> (3 720 / 3 764) est inchangé et **mesuré** ; l'ancien « 35 types / 4
+> namespaces » était incomplet.
+
 
 **Réserve** : `MagicaCloth2`, `Flexalon`, `Sirenix`, `VolumetricWarFog` n'ont
 **aucune référence** dans les assemblies de jeu, mais l'export ne permet pas de
