@@ -283,8 +283,12 @@ désassembler les `Update` et les handlers de signaux dans
     13952/13954/13955/13951, comparaison case-sensitive).
 15. **Résolu** : `Replay.AutoSaveReplay` (`0x183DDDC10`) purge les plus anciens
     au-delà de 100 fichiers (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md)).
-16. **Limite** : `ReadyReplayState` précède `PlayReplayState` dans le flux
-    fichier ; non prouvé frame par frame.
+16. **Résolu** : dans le flux fichier, `ReadyReplayState.Update`
+    (`0x3DDF040`) crée la simulation (`Simulation.CreateGame` à `0x3DDF07D`,
+    `recordFrames: true`), puis `Play(speed)` appelle
+    `ChangeState(PlayReplayState)` ; `PlayReplayState.Update` fait
+    `StepTo(frame)` + `LockStepAdvanceFrame()`. Voir
+    [`fonctions/07_replay.md`](fonctions/07_replay.md) §4.22.
 17. **Résolu (négatif)** : aucun chemin UI ; `ReplayUI` est un overlay in-game,
     pas un sélecteur.
 

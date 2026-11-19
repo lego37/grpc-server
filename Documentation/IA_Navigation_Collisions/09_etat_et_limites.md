@@ -152,9 +152,19 @@ restantes sont des **limites de méthode** (§6), pas des inconnues.
 | ~~Comportement réel de l'IA~~ | `AIStep`, `SystemFuzzyInput.Step`, `GetAIInputAction` appelées en partie |
 | ~~`EdgeAirSpace`~~ | champ d'authoring managé, absent du protobuf `MapConfig` |
 
-**Aucun point ouvert.** Les éléments non détaillés (algorithme exact
-d'extraction des coins, nombre de pas par frame) sont **internes/scheduler** et
-n'affectent ni l'authoring ni le modèle de données.
+**Aucun point ouvert.** Ce qui n'est pas décrit au niveau du corps natif est
+borné explicitement, et chaque élément a sa règle :
+
+- **position des coins** : le `CellShape` 4 bits désigne le coin **ouvert**
+  ([04 §3.3](04_pathfinding.md#33-cellshape--masque-4-bits)) ; l'apex est ce coin de
+  cellule et les deux normales bornent le wedge ([04 §3.4](04_pathfinding.md#34-convexcorner-et-dualwedge)) ;
+- **cadence** : 2 pas de simulation de 25 ms par frame de ~50 ms
+  ([04 §5.1](04_pathfinding.md), [05](05_collisions.md)) ;
+- **sérialisation `MapFrame`** : six visiteurs de `MapFrameBuilder::UpdateMapFrame`
+  ([04 §2.5](04_pathfinding.md)).
+
+Aucun de ces points n'expose de paramètre d'authoring : ils ne changent ni la
+donnée de carte ni l'API publique.
 
 ---
 
