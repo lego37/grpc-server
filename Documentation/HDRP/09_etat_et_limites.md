@@ -213,7 +213,7 @@ Dernière mise à jour : **30/10/2026**.
 6. **Le HUD peut-il fonctionner sans `CountdownTimer` ?**
    Le prefab l'assemble, mais le contrôleur peut le masquer.
 7. ~~Comment la simulation est-elle créée pour un replay fichier ?~~
-   **Résolu** : `ReadyReplayState.Update` (`0x183DDF040`) appelle
+   **Résolu** : `ReadyReplayState.Update` (`0x183DDEF40`) appelle
    `Simulation.CreateGame(_gameData, ..., recordFrames: true)` à
    `0x183DDF07D` ; `Replay.LoadFromStream` enchaîne `Load` puis `Play`.
 
@@ -266,7 +266,7 @@ Dernière mise à jour : **30/10/2026**.
 | `0x183DDD5B0` | `Replay.WriteToStream` |
 | `0x183DDDC10` | `Replay.AutoSaveReplay` |
 | `0x183DDE500` | `Replay.SaveReplayFile` |
-| `0x183DDF040` | `Replay+ReadyReplayState.Update` |
+| `0x183DDEF40` | `Replay+ReadyReplayState.Update` |
 | `0x183DDF3C0` | `Replay+PlayReplayState.Update` |
 | `0x183E4FE70` | `GameServerIntegration.AutoSaveReplay` |
 | `0x183E65950` | `Simulation.PresentRecordedFrame` |

@@ -79,10 +79,12 @@
 | Niveau | Signification | Exemples |
 |---|---|---|
 | **Prouvé** | Lu dans un asset, un dump ou un désassemblage | `MainMenu` id `1`, `UIMenuCanvas` 2086,9565 × 1173,913, `ShowUIObject.Show` appelle `TakeByKey` |
-| **Inféré** | Déduit de plusieurs faits, sans symbole explicite | Le cockpit n'est pas chargé dans ce build ; `CanvasType.World*` retombe sur `UIMenuCanvas` |
+| **Prouvé (désassemblage)** | Lu dans un binaire, même sans source C# | `MenuSceneManager.IsCockpitLoaded` (`0x3B6F910`) ; repli `CanvasType.World*` → `UIMenuCanvas` |
 | **Reconstruction** | Code du projet Unity 6, utile pour tester mais non retail | `MenuController`, `ScreenCatalog`, prefabs instanciés à la main |
 
-Les fiches signalent explicitement les inférences. En cas de doute, la source retail (asset 2026 ou désassemblage) prime.
+Aucune affirmation de ce dossier n'est « inférée » : chaque point est prouvé par
+un asset, un désassemblage ou une observation ; ce qui n'est pas observable est
+classé en limite externe (`05_audit_inference.md` : 0 claim).
 
 ---
 

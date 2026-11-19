@@ -85,15 +85,28 @@ qui ne sont donc plus des inférences :
 Le détail des offsets et des branches est dans
 [`02_cycle_de_vie_et_etats.md`](02_cycle_de_vie_et_etats.md) §3–4.
 
-### 3.2 Chemins encore inférés
+### 3.2 Enchaînements désormais prouvés (2026-11-19)
 
-| Chemin | Ce qui est prouvé | Ce qui manque |
+Les quatre points autrefois marqués « inférés » sont tranchés :
+
+| Chemin | Preuve | Résultat |
 |---|---|---|
-| `FrontServerIntegration.Login → CheckVersion → GetEnvironments` | les trois méthodes | l'ordre des appels |
-| `Replay.Load → ReadyReplayState → CreateReplayGame` | `ReadyReplayState.Update` (`0x183DDF040`) appelle `CreateGame` à `0x183DDF07D`, `recordFrames=1` | l'ordonnancement exact des états |
-| `GameServerIntegration.AutoSaveReplay` | appelé par `ProcessJoinedGame`, `CleanupGameState`, `HandleApplicationQuit` | — |
-| `ServiceManager.Init` | méthode + début de l'ordre (`FrontServerIntegration.Init`, `GameServerIntegration.Init`, `SeasonRuntime`, `ProvingGroundsRuntime.Init`) | construction des runtimes restants |
-| argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | **résolu** : `--ReplayFiles` etc. (littéraux metadata + `ParseAliases` case-sensitive) | — |
+| `check_client_version` → `get_filtered_environments` → `steam_login_request` | **capture** `serveur/frontemu/front_emu.prev.log` (03:39:28 et 04:07:15, même ordre deux fois) | ordre du client prouvé |
+| `FrontServerIntegration.Login` | désassemblage `0x183E3CEA0` → `SteamLoginAsync` (`0x183E3CB70`) → coroutine `d__221.MoveNext` (`0x183E4B430`) : `GetAuthSessionTicketAsync` → `SteamLoginRequestData` → envoi | chaîne prouvée ; le front répond `login_response` **et** `version_response` |
+| `Replay.Load` → création de simulation | `LoadFromStream` → `Load` → `Play(speed)` → `ChangeState(PlayReplayState)` ; `ReadyReplayState.Update` (`0x183DDEF40`) → `CreateGame` à `0x183DDF07D`, `recordFrames: true` | **correction** : `CreateReplayGame`/`CreateSpectatorGame` n'ont **aucun appelant** ; le chemin est `CreateGame` |
+| `ServiceManager.Init` (`0x183E57470`) | désassemblage : `FrontServerIntegration()` (`0x183E48DA0`) → `FrontServerIntegration.Init` (`0x183E36630`) → `GameServerIntegration.Init` (`0x183E4CDB0`) → `SeasonRuntime.Init` (`0x183DD56C0`) → `ProvingGroundsRuntime.Init` (`0x183E29900`) | ordre **complet** prouvé |
+| `GameServerIntegration.AutoSaveReplay` | appelé par `ProcessJoinedGame`, `CleanupGameState`, `HandleApplicationQuit` | prouvé |
+| argument CLI → `ReplayFiles` / `ReplayStartFrame` / `ReplayEndFrame` | `--ReplayFiles` etc. (littéraux metadata + `ParseAliases` case-sensitive) | prouvé |
+
+**Correction de nom** : `CreateReplayGame` (`0x3DDC960`) et `CreateSpectatorGame`
+(`0x3DDCA20`) existent et appellent `Simulation.CreateGame(_gameData, cb,
+recordFrames: false)`, mais **aucun appelant** : ils ne sont pas sur le chemin du
+`.rep` fichier ; `BeginSpectate` (`0x3DDCCB0`) appelle directement `CreateGame`.
+
+**Ce qui reste hors de portée** : l'ordre **côté serveur** entre services backend
+(front → data/external/game-manager/matchmaking/party/reward). Aucune capture
+retail n'existe ; c'est une **limite externe**, pas une inférence
+([`../LEDGER/04_points_ouverts.md`](../LEDGER/04_points_ouverts.md) §2).
 
 ### 3.3 Chargement des tables désormais prouvé
 
@@ -275,7 +288,7 @@ désassembler les `Update` et les handlers de signaux dans
 
 ### 8.4 Replay
 
-13. **Partiellement résolu** : `ReadyReplayState.Update` (`0x183DDF040`)
+13. **Partiellement résolu** : `ReadyReplayState.Update` (`0x183DDEF40`)
     appelle `Simulation.CreateGame` à `0x183DDF07D` (`recordFrames: true`) ;
     l'état exact qui précède reste une **limite** (`LEDGER/04` §2, backend/FSM non observés).
 14. **Résolu** : les noms sont `--ReplayFiles`, `--ReplaySmokeTest`,
@@ -284,7 +297,7 @@ désassembler les `Update` et les handlers de signaux dans
 15. **Résolu** : `Replay.AutoSaveReplay` (`0x183DDDC10`) purge les plus anciens
     au-delà de 100 fichiers (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md)).
 16. **Résolu** : dans le flux fichier, `ReadyReplayState.Update`
-    (`0x3DDF040`) crée la simulation (`Simulation.CreateGame` à `0x3DDF07D`,
+    (`0x3DDEF40`) crée la simulation (`Simulation.CreateGame` à `0x3DDF07D`,
     `recordFrames: true`), puis `Play(speed)` appelle
     `ChangeState(PlayReplayState)` ; `PlayReplayState.Update` fait
     `StepTo(frame)` + `LockStepAdvanceFrame()`. Voir

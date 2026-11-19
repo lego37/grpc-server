@@ -39,7 +39,7 @@ Les mêmes niveaux que dans le reste du dépôt :
 | Niveau | Signification | Exemple |
 |---|---|---|
 | **prouvé** | lu dans un binaire, un asset ou un dump, ou observé en exécution | champ `_mainFSM` à `0x2B0` dans `GameAssembly.dll` |
-| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | ordre exact de deux transitions FSM |
+| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | **aucun cas dans ce dossier** : les transitions FSM sont prouvées ([`12`](12_echecs_limites_et_questions.md) §3.1–3.2) |
 | **reconstruction** | code du projet Unity 6, pas le retail | `ripped_2026_2_0_0_level2_u6` |
 
 **Limite majeure** : le `RGame.dll` exporté disponible dans

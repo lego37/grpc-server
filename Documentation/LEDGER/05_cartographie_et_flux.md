@@ -185,7 +185,8 @@ GamePb.Replay { GameData, repeated InputActions }
 | `Simulation.dll` → `fuzzylogicai.dll` | chargement dynamique | non chargée en partie |
 | client → `FrontService` | flux bidirectionnel | observé |
 | client → `GameService` | flux bidirectionnel | observé |
-| front → backend | 9 services | inféré (topologie) |
+| client → services | **11** services gRPC (`RGame.Generated`) | canaux **front** et **game** observés (`reseau_et_steam/01_pile_et_boot.md` §5.1) ; `discovery` documenté (§11) |
+| front → backend | non observable | **limite externe** : backend non livré (`04_points_ouverts.md` §2) — ne pas la marquer « inféré » |
 | UI → services UI | bootstrap/tables/localisation/pools | prouvé |
 
 ---

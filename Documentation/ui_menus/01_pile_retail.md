@@ -2,8 +2,9 @@
 
 Dernière mise à jour : 30/10/2026.
 
-Statut : **complet** pour la structure. Les points marqués « inféré » sont
-signalés.
+Statut : **complet** pour la structure. **Aucun point n'est marqué « inféré »** :
+chaque enchaînement est prouvé par désassemblage ou observé en exécution, sinon
+classé en limite externe.
 
 ## 1. Vue en couches
 

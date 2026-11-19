@@ -116,7 +116,7 @@ Les mêmes niveaux que dans le reste du dépôt :
 |---|---|---|
 | **prouvé** | lu dans un binaire, un dump ou un fichier, ou observé en exécution | `ChannelCredentials.Insecure` dans `ConnectToService` |
 | **observé** | constaté dans un journal ou une capture, sans garantie que ce soit le seul chemin | `steam_login_request` en premier dans `h2_dumps` |
-| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | valeur exacte de l'en-tête `unified-build-version` non capturée |
+| **inféré** | déduction à partir de plusieurs faits concordants, sans observation directe | **aucun cas restant** : ce qui n'est pas capturé est classé **limite externe** (ex. valeur de l'en-tête `unified-build-version`, capture HTTP/2 non réalisée) |
 | **reconstruction** | code du projet Unity 6 ou du relais, pas le retail | relais Resurrection |
 
 Chaque affirmation importante est accompagnée de sa source. Les adresses sont

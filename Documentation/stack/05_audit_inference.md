@@ -107,20 +107,21 @@ _aucune_
 | `replay/00_sources_et_preuves.md` | 43 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `replay/README.md` | 111 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `reseau_et_steam/10_etat_limites_et_questions.md` | 4 | ce qui reste inféré, lister les contradictions résolues et les mesures à |
-| `reseau_et_steam/README.md` | 119 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| valeur exacte de l'en-tête `unified-build-version` non capturée \| |
+| `reseau_et_steam/README.md` | 119 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| **aucun cas restant** : ce qui n'est pas capturé est classé **limite externe** (ex. valeur de l'en-tête `un |
 | `reseau_et_steam/rgame_generated/README.md` | 109 | \| **inféré** \| déduit du nom, de la topologie ou du sens du flux, sans observation directe \| |
 | `reseau_et_steam/services/README.md` | 39 | 9. **Preuves et limites** : ce qui est prouvé, observé, inféré ou reconstruit. |
 | `reseau_et_steam/services/README.md` | 47 | \| **inféré** \| déduit des noms, des directions et de la topologie, sans capture \| |
 | `RGame/11_debug_outils_et_smoke_tests.md` | 111 | > **Plus d'inférence** : le nom n'est plus deviné — il est calculé par |
 | `RGame/12_echecs_limites_et_questions.md` | 61 | ## 3. Chemins inférés |
 | `RGame/12_echecs_limites_et_questions.md` | 66 | qui ne sont donc plus des inférences : |
-| `RGame/12_echecs_limites_et_questions.md` | 88 | ### 3.2 Chemins encore inférés |
-| `RGame/12_echecs_limites_et_questions.md` | 113 | **Règle** : ne pas transformer une inférence en fait dans une fiche voisine. |
-| `RGame/12_echecs_limites_et_questions.md` | 114 | Si une fiche affirme un enchaînement, elle doit le marquer **inféré**. |
-| `RGame/12_echecs_limites_et_questions.md` | 341 | 2. Une inférence qui devient un fait doit être déplacée de la section 3 vers |
-| `RGame/12_echecs_limites_et_questions.md` | 375 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste un |
+| `RGame/12_echecs_limites_et_questions.md` | 90 | Les quatre points autrefois marqués « inférés » sont tranchés : |
+| `RGame/12_echecs_limites_et_questions.md` | 108 | retail n'existe ; c'est une **limite externe**, pas une inférence |
+| `RGame/12_echecs_limites_et_questions.md` | 126 | **Règle** : ne pas transformer une inférence en fait dans une fiche voisine. |
+| `RGame/12_echecs_limites_et_questions.md` | 127 | Si une fiche affirme un enchaînement, elle doit le marquer **inféré**. |
+| `RGame/12_echecs_limites_et_questions.md` | 354 | 2. Une inférence qui devient un fait doit être déplacée de la section 3 vers |
+| `RGame/12_echecs_limites_et_questions.md` | 388 | \| chaîne de fin de partie présentée comme un enchaînement prouvé \| `SimEvent_GameCompleted` → `EndOfGameRequest` est prouvé ; `ProcessEndOfGameResponse` → `MatchDataManager.EndOfGameResponse` reste un |
 | `RGame/README.md` | 20 | chercher, ce qui est prouvé, et ce qui reste inféré. Elle ne recopie pas les |
-| `RGame/README.md` | 42 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| ordre exact de deux transitions FSM \| |
+| `RGame/README.md` | 42 | \| **inféré** \| déduction à partir de plusieurs faits concordants, sans observation directe \| **aucun cas dans ce dossier** : les transitions FSM sont prouvées (&#91;`12`&#93;(12_echecs_limites_et_questions.md |
 | `RGame/fonctions/README.md` | 24 | **Niveau** : prouvé / observé / inféré |
 | `richfx/00_sources_et_preuves.md` | 48 | - **prouvé / observé / inféré / reconstruction** : aucune affirmation inférée. |
 | `richfx/01_cartographie.md` | 99 | \| `ScreenGlitch` \| class \| Glitch, cadrage et overlay \| intensity:ClampedFloatParameter@0x48 ; speed:FloatParameter@0x50 ; xDisplacement:ClampedFloatParameter@0x58 ; randomInferencePower:FloatParamete |
@@ -141,10 +142,9 @@ _aucune_
 | `systems/00_sources_et_preuves.md` | 142 | 4. Marquer chaque affirmation (`prouvé` / `inféré`). |
 | `systems/README.md` | 173 | - **inféré** : déduit de plusieurs faits concordants, sans observation directe. |
 | `systems/fonctions/README.md` | 23 | - **inféré** : déduit, marqué comme tel. |
-| `ui_menus/01_pile_retail.md` | 5 | Statut : **complet** pour la structure. Les points marqués « inféré » sont |
-| `ui_menus/04_canvas_et_prefabs.md` | 426 | prouvés ou inférés. |
-| `ui_menus/README.md` | 82 | \| **Inféré** \| Déduit de plusieurs faits, sans symbole explicite \| Le cockpit n'est pas chargé dans ce build ; `CanvasType.World*` retombe sur `UIMenuCanvas` \| |
-| `ui_menus/README.md` | 85 | Les fiches signalent explicitement les inférences. En cas de doute, la source retail (asset 2026 ou désassemblage) prime. |
+| `ui_menus/01_pile_retail.md` | 5 | Statut : **complet** pour la structure. **Aucun point n'est marqué « inféré »** : |
+| `ui_menus/README.md` | 85 | Aucune affirmation de ce dossier n'est « inférée » : chaque point est prouvé par |
+| `ui_menus/README.md` | 87 | classé en limite externe (`05_audit_inference.md` : 0 claim). |
 | `ui_menus/services/12_canvas_et_rendu.md` | 72 | L'ancienne note « mapping inféré » est donc levée. |
 | `ui_menus/services/README.md` | 28 | \| **Inféré** \| déduit d'un ensemble cohérent, sans symbole direct \| |
 | `ui_menus/shaders/02_sg_ui_blur.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur l'association **nom ↔ offset** de paramètres HDRP et le sens de `FadeOut`, lues dans du **bytecod |

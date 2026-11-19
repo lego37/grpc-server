@@ -397,7 +397,7 @@ Elle réinitialise l'état, remplit `_replayInputActions` et positionne
 | `Replay.CreateReplayGame` | `0x183DDC960` | création pour un replay |
 | `Replay.CreateSpectatorGame` | `0x183DDCA20` | création pour le mode spectateur |
 | `Replay.BeginSpectate` | `0x183DDCCB0` | `CreateGame` puis `Play`/`GoLive` |
-| `Replay+ReadyReplayState.Update` | `0x183DDF040` | `CreateGame(_gameData, callback, recordFrames: true)` |
+| `Replay+ReadyReplayState.Update` | `0x183DDEF40` | `CreateGame(_gameData, callback, recordFrames: true)` |
 | `GameServerIntegration.ProcessJoinedGame` | `0x183E50EBE`, `0x183E50F2E` | partie live / replay serveur |
 
 `CreateReplayGame` et `CreateSpectatorGame` ont des **corps prouvés** :
@@ -706,7 +706,7 @@ Ces réglages sont appliqués par le lecteur, pas stockés dans le `.rep`.
 | `0x183DDDAB0` | `Replay.LoadReplayFromFile` |
 | `0x183DDDC10` | `Replay.AutoSaveReplay` |
 | `0x183DDE500` | `Replay.SaveReplayFile` |
-| `0x183DDF040` | `Replay+ReadyReplayState.Update` |
+| `0x183DDEF40` | `Replay+ReadyReplayState.Update` |
 | `0x183DDF310` | `Replay+PlayReplayState.TransitionIn` |
 | `0x183DDF3C0` | `Replay+PlayReplayState.Update` |
 | `0x183DDF170` | `Replay+SeekingLiveReplayState.Update` |

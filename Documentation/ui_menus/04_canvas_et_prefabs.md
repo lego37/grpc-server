@@ -423,7 +423,8 @@ Les modales utilisent un pool **modal** : une seule instance à la fois
 Les 22 dialogues secondaires (achat, loot box, battlepass, post-partie) sont
 détaillés dans [15_dialogues_secondaires.md](15_dialogues_secondaires.md) :
 classes racines, liaisons Bindy, canvas et parenté réels, déclencheurs
-prouvés ou inférés.
+**prouvés** (modèle/type unique + désassemblage) ou explicitement **absents** du
+build.
 
 ## 9. Ce qu'il faut retenir
 

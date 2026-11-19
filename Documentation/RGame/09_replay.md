@@ -149,7 +149,7 @@ L'ordre `ReadyReplayState → PlayReplayState → (Seek|SeekingLive)` est donc
 ### 3.1 `ReadyReplayState`
 
 C'est l'état qui **crée la simulation de replay**. Le chemin est prouvé par
-désassemblage : `ReadyReplayState.Update` (`0x3DDF040`) appelle
+désassemblage : `ReadyReplayState.Update` (`0x3DDEF40`) appelle
 `Simulation.CreateGame(_gameData, ..., recordFrames: true)` à
 `0x3DDF07D` (voir [`../HDRP/10_replays.md`](../HDRP/10_replays.md) et
 [`../HDRP/09_etat_et_limites.md`](../HDRP/09_etat_et_limites.md)).
