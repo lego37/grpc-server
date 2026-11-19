@@ -100,7 +100,7 @@ INFRA GÉNÉRÉE
 
 | Livrable | État |
 |---|---|
-| Index + 8 fiches transverses | **complet** |
+| Index + 10 fiches transverses | **complet** |
 | 2 fiches de service (13 types) | **complet** |
 | 2 fiches de fonctions | **complet** |
 | Audit de couverture (13 types uniques, 0 absent) | **complet** |

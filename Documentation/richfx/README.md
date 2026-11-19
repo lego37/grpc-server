@@ -110,7 +110,7 @@ APPLICATION
 
 | Livrable | État |
 |---|---|
-| Index + 11 fiches transverses | **complet** |
+| Index + 12 fiches transverses | **complet** |
 | 5 fiches de service (60 types) | **complet** |
 | 2 fiches de fonctions | **complet** |
 | Audit de couverture (60 types, 0 absent) | **complet** |

@@ -107,7 +107,7 @@ JOUEUR / SOCIAL
 
 | Livrable | État |
 |---|---|
-| Index + 8 fiches transverses | **complet** |
+| Index + 9 fiches transverses | **complet** |
 | 3 fiches de service (20 types) | **complet** |
 | 2 fiches de fonctions | **complet** |
 | Audit de couverture (20 types, 0 absent) | **complet** |

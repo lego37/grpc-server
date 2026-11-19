@@ -196,12 +196,12 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | IA managée | [`ai_managed/README.md`](ai_managed/README.md) | complet | 13 fiches transverses + 6 fiches de service (57 types) + 5 fonctions : profils, règles, flatbuffer, lien natif, runtime |
 | Conditions et labels | [`conditions/README.md`](conditions/README.md) | complet | 13 fiches transverses + 6 fiches de service (135 types) + 5 fonctions : contrat, 55 conditions, labels, exigences, lien IA |
 | ViewModels et écrans | [`ui_vm/README.md`](ui_vm/README.md) | complet | 13 fiches transverses + 6 fiches de service (202 types) + 5 fonctions : VMs, models/réglages, binding, composants, accessors |
-| Carte, caméra et entrées | [`world_input/README.md`](world_input/README.md) | complet | 8 fiches transverses + 3 fiches de service (13 types) + 2 fonctions : marqueurs, caméra, entrées |
-| Quêtes, alertes et social | [`quests_social/README.md`](quests_social/README.md) | complet | 8 fiches transverses + 3 fiches de service (20 types) + 2 fonctions : quêtes, alertes/pings, joueur/social |
-| Replay et spectateur | [`replay/README.md`](replay/README.md) | complet | 7 fiches transverses + 2 fiches de service (3 types) + 2 fonctions : scaling, spectateurs |
-| Assembly-CSharp | [`assembly_csharp/README.md`](assembly_csharp/README.md) | complet | 8 fiches transverses + 2 fiches de service (13 types uniques / 92 occurrences) + 2 fonctions : colorblind, plein écran |
-| RichFX | [`richfx/README.md`](richfx/README.md) | complet | 11 fiches transverses + 5 fiches de service (60 types) + 2 fonctions : shader/matériau, dégradés |
-| Fixed-point et maths | [`fixed_point/README.md`](fixed_point/README.md) | complet | 11 fiches transverses + 2 fiches de service (17 types) + 2 fonctions : conversions, polynômes |
+| Carte, caméra et entrées | [`world_input/README.md`](world_input/README.md) | complet | 9 fiches transverses + 3 fiches de service (13 types) + 2 fonctions : marqueurs, caméra, entrées |
+| Quêtes, alertes et social | [`quests_social/README.md`](quests_social/README.md) | complet | 9 fiches transverses + 3 fiches de service (20 types) + 2 fonctions : quêtes, alertes/pings, joueur/social |
+| Replay et spectateur | [`replay/README.md`](replay/README.md) | complet | 8 fiches transverses + 2 fiches de service (3 types) + 2 fonctions : scaling, spectateurs |
+| Assembly-CSharp | [`assembly_csharp/README.md`](assembly_csharp/README.md) | complet | 10 fiches transverses + 2 fiches de service (13 types uniques / 92 occurrences) + 2 fonctions : colorblind, plein écran |
+| RichFX | [`richfx/README.md`](richfx/README.md) | complet | 12 fiches transverses + 5 fiches de service (60 types) + 2 fonctions : shader/matériau, dégradés |
+| Fixed-point et maths | [`fixed_point/README.md`](fixed_point/README.md) | complet | 12 fiches transverses + 2 fiches de service (17 types) + 2 fonctions : conversions, polynômes |
 | Utilitaires et extensions | [`utils/README.md`](utils/README.md) | complet | 11 fiches transverses + 12 fiches de service (48 types) + 5 fonctions : algèbre/hash, géométrie, sérialisation, listeners, filtres flous |
 | Intégrations tierces | [`integrations/README.md`](integrations/README.md) | complet | 10 fiches transverses + 13 fiches de service (96 types) + 6 fonctions : DOTween, Bindy, WebView, TextAnimator, Odin |
 | Packages tiers (usage réel) | [`packages/README.md`](packages/README.md) | complet | 10 fiches transverses + 11 fiches de package + 4 fonctions : preuve asset+code, verdicts des 82 assemblies, 13 packages inertes |

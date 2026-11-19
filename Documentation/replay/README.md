@@ -98,7 +98,7 @@ DONNÉES
 
 | Livrable | État |
 |---|---|
-| Index + 7 fiches transverses | **complet** |
+| Index + 8 fiches transverses | **complet** |
 | 2 fiches de service (3 types) | **complet** |
 | 2 fiches de fonctions | **complet** |
 | Audit de couverture (3 types, 0 absent) | **complet** |

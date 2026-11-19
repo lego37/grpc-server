@@ -101,7 +101,7 @@ ENTREES
 
 | Livrable | État |
 |---|---|
-| Index + 8 fiches transverses | **complet** |
+| Index + 9 fiches transverses | **complet** |
 | 3 fiches de service (13 types) | **complet** |
 | 2 fiches de fonctions | **complet** |
 | Audit de couverture (13 types, 0 absent) | **complet** |
