@@ -38,7 +38,7 @@ noms n'est pas suffisante.
 |---|---|---|
 | Corps du `SystemPathfind` (851 lignes) | l'algorithme A\* est décrit dans `04` (g+h, tas min, decrease-key) ; le détail ligne-à-ligne n'apporte pas de contrat supplémentaire | aucun pour réécrire |
 | Corps de `SystemCreateDebugView` | debug uniquement, sans effet simulation | aucun |
-| Tables polynomiales exactes des primitives `Fixed` | les primitives ont une sémantique standard ; les coefficients ne changent pas le contrat | fidélité bit-à-bit seulement |
+| ~~Tables polynomiales exactes des primitives `Fixed`~~ | **résolu** : les 3 tables (`0x180427070`, `0x180427110`, `0x180427190`) sont recopiées et l'algorithme Q2.30 vérifié à ≤ 1,4e-9 | — |
 
 ---
 

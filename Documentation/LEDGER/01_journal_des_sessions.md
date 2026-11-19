@@ -1783,6 +1783,23 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 
 ---
 
+## 2026-11-19 (suite) — Primitives `Fixed` : tables polynomiales (session 9)
+- Les 3 tables Q2.30 de `Simulation.dll` sont **recopiées** et l'algorithme
+  Horner est **vérifié par exécution** :
+  `0x180427070` (`div`/`recip`, 8×5), `0x180427110` (`sqrt`, 8×4),
+  `0x180427190` (`rsqrt`, 16×4).
+- Méthode : émulation exacte de `bit_length` (`0x1800152E0`, 64 bits),
+  puis comparaison numérique. Résultats : `recip` 9/9 (7,0e-10),
+  `div` 10/10 (7,0e-10), `sqrt` 9/9 (1,4e-9), `rsqrt` 9/9 (1,3e-9).
+- Cas limites prouvés : `recip(0)=0`, `div(x,0)=0`, `sqrt(x≤0)=0`,
+  saturation `INT64_MAX`, et **pas de `NaN`** (type entier).
+- `IA_Navigation_Collisions/fonctions/00_math_fixed.md` : nouvelle §5
+  (schéma, tables, code de référence) et §6 (bornes). L'ancienne
+  « table non recopiée » de `LEDGER/08` §1.1 est résolue.
+- Vérification : **973** fichiers, 0 lien cassé, 0 tableau irrégulier.
+
+---
+
 ## Prochaine session - checklist
 
 **Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de
