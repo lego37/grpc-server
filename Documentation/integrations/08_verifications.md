@@ -23,7 +23,21 @@ TextAnimator          1 types  manquants: 0
 TOTAL 38 types, 0 absent(s)
 ```
 
-**96 / 96 types documentés, 0 absent.**
+**Composition du total** (96 = 58 + 38) :
+
+| Source | Types | Contenu |
+|---|---:|---|
+| `_audit_roadmap_types.py` (namespaces de jeu) | **58** | DOTween/UI tween, Bindy base, runtime Doozy, WebView, TextAnimator |
+| `_integ_coverage_check.py` (contrôle dédié) | **38** | 24 tween + 9 convertisseurs + 2 Doozy + 2 WebView + 1 TextAnimator |
+| **Total** | **96** | 0 absent des deux côtés |
+
+Détail du décompte par famille : 24 tween + 8 Bindy base + 42 transformeurs
++ 9 convertisseurs + 2 runtime Doozy + 2 WebView + 1 TextAnimator + 8 attributs
+Odin = **96** (voir [`../../LEDGER/04_points_ouverts.md`](../../LEDGER/04_points_ouverts.md) §5undecies).
+
+> Les deux scripts couvrent des ensembles **disjoints** : le premier part des
+> namespaces de bibliothèque, le second des points d'intégration côté jeu. Les
+> additionner est légitime ; comparer 38 seul à 96 ne l'est pas.
 
 ## 2. Inventaire des usages tiers
 
