@@ -117,9 +117,9 @@ Mesuré par [`serveur/analysis/_audit_doc_coverage.py`](../../serveur/analysis/_
 | Warpath (battle pass) | [`../warpath/`](../warpath/README.md) | 13 fiches + 5 fonctions | modèle, progression, récompenses, premium |
 | VFX | [`../vfx/`](../vfx/README.md) | 16 fiches + 5 fonctions | événements, manager/pool, GPU instancié, tracers, décalques |
 | UI / menus | [`../ui_menus/`](../ui_menus/README.md) | 15 fiches + 13 services + 12 shaders | écrans, navigation, lifecycle, canvas, shaders |
-| HDRP / scènes / unités | [`../HDRP/`](../HDRP/README.md) | 12 fiches | pipeline, cartes, unités, replays |
+| HDRP / scènes / unités | [`../HDRP/`](../HDRP/README.md) | 13 fiches | pipeline, cartes, unités, replays, dépendances/entrées |
 | Réseau / backend | [`../reseau_et_steam/`](../reseau_et_steam/README.md) | 10 fiches + 11 services | contrats, protos, gRPC, flatbuffers |
-| IA / navigation / collisions | [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md) | 10 fiches + 14 fonctions | moteur natif, fuzzy, profils, commandes |
+| IA / navigation / collisions | [`../IA_Navigation_Collisions/`](../IA_Navigation_Collisions/README.md) | 11 fiches + 14 fonctions | moteur natif, fuzzy, profils, commandes |
 | `RGame` (cartographie) | [`../RGame/`](../RGame/README.md) | 12 fiches + 9 fonctions | structure, cycle de vie, services, simulation |
 
 **Règle** : un lot ci-dessous ne doit **pas** re-documenter ces domaines ; il

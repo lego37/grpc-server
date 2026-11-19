@@ -10,7 +10,7 @@ et on retient la **première section** (`#`-titre) dont le libellé contient un
 mot-clé de l'aspect. C'est une mesure de **présence**, pas de qualité
 rédactionnelle : la qualité se vérifie en lisant la fiche pointée.
 
-**Résultat** : **34/34** domaines couvrent les 6 aspects.
+**Résultat** : **35/35** domaines couvrent les 6 aspects.
 
 | Domaine | Fiches | Cartographie | Flux | Dépendances | Points d'entrée | Contraintes | Exemples |
 |---|---:|---|---|---|---|---|---|
@@ -36,6 +36,7 @@ rédactionnelle : la qualité se vérifie en lisant la fiche pointée.
 | `replay` | 15 | `replay/07_cartographie_entrees_contraintes.md`:1 | `replay/03_dependances_et_flux.md`:1 | `replay/03_dependances_et_flux.md`:1 | `replay/07_cartographie_entrees_contraintes.md`:1 | `replay/05_pieges_et_limites.md`:1 | `replay/04_recettes.md`:1 |
 | `reseau_et_steam` | 52 | `reseau_et_steam/01_pile_et_boot.md`:1 | `reseau_et_steam/03_transport_grpc.md`:75 | `reseau_et_steam/services/03_account_service.md`:222 | `reseau_et_steam/services/12_serveur_de_reference.md`:262 | `reseau_et_steam/01_pile_et_boot.md`:329 | `reseau_et_steam/02_configuration_et_decouverte.md`:321 |
 | `richfx` | 22 | `richfx/01_cartographie.md`:1 | `richfx/07_dependances_et_flux.md`:1 | `richfx/07_dependances_et_flux.md`:1 | `richfx/06_gradient_et_utilitaires.md`:34 | `richfx/09_pieges_et_limites.md`:1 | `richfx/04_blur_et_deformation.md`:47 |
+| `shaders_globaux` | 10 | `shaders_globaux/01_cartographie_stack.md`:1 | `shaders_globaux/02_flux_execution.md`:1 | `shaders_globaux/03_dependances.md`:1 | `shaders_globaux/01_cartographie_stack.md`:111 | `shaders_globaux/05_contraintes.md`:1 | `shaders_globaux/06_recettes.md`:1 |
 | `signals` | 29 | `signals/01_cartographie_stack.md`:1 | `signals/01_cartographie_stack.md`:76 | `signals/03_dependances.md`:1 | `signals/04_points_entree_et_extensions.md`:1 | `signals/05_contraintes.md`:1 | `signals/06_recettes.md`:1 |
 | `stack` | 25 | `stack/services/00_loader.md`:8 | `stack/01_boot_et_chargement.md`:23 | `stack/01_boot_et_chargement.md`:65 | `stack/01_boot_et_chargement.md`:6 | `stack/02_transport_et_services.md`:129 | `stack/04_runtime_et_boucles.md`:92 |
 | `steam` | 25 | `steam/01_cartographie_stack.md`:1 | `steam/05_generators_et_lootbox.md`:161 | `steam/01_cartographie_stack.md`:123 | `steam/12_points_entree_et_extensions.md`:1 | `steam/00_sources_et_preuves.md`:40 | `steam/13_recettes.md`:1 |
@@ -65,5 +66,14 @@ Deux fiches ont été créées pour combler les seuls trous mesurés :
 
 ## Régénérer
 
-Le script est reproduit dans le journal de session (`LEDGER/01`) ; il ne lit
-que `Documentation/` et n'écrit rien d'autre que cette fiche.
+Le script ne lit que `Documentation/` et n'écrit que cette fiche. Mots-clés
+utilisés par aspect (première section dont le titre les contient) :
+
+| Aspect | Mots-clés |
+|---|---|
+| cartographie | `cartographie`, `vue d'ensemble`, `architecture`, `pile et boot` |
+| flux | `flux`, `ordre d'ex`, `sequence`, `séquence`, `cycle de vie`, `boucle` |
+| dependances | `dépendance`, `dependance`, `dépend de`, `modules impliqués` |
+| entrees | `point d'entrée`, `points d'entrée`, `extension`, `points d'entr`, `où intervenir` |
+| contraintes | `contrainte`, `limite`, `piège`, `piege` |
+| exemples | `recette`, `exemple`, `signature`, `code`, `proto`, `pseudo` |

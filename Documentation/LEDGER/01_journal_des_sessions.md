@@ -1762,6 +1762,27 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
 ---
 
 
+## 2026-11-19 (suite) — Domaine `shaders_globaux` (session 8)
+- **Mesure corrigée** : l'export contient **729** `.shader` (pas 728) et
+  **729/729** portent `//DummyShaderTextExporter` (pas 710). **304** font plus
+  de 800 octets parce qu'ils conservent `Properties`/`SubShader` ; la taille ne
+  prouve rien. Le dumper écrit un corps **synthétisé** (souvent
+  `_MainTex.Sample`) : il compile, mais n'exécute pas l'algorithme retail.
+- **Inventaire** : **540** noms distincts, **10** familles (VFX Graph 287,
+  fallback 176, Shader Graph 63, HDRP 61, HLSL 59, RichFX 40, UI 29, Fog 10,
+  Autodesk 2, Graphy 2). Détail nom par nom : `shaders_globaux/07`.
+- **Nouveau domaine** `shaders_globaux/` (9 fiches + index) : cartographie,
+  flux (matériau → bundle → blob LZ4 → table 12 octets → DXBC →
+  `D3DDisassemble`), dépendances, points d'entrée, contraintes, **recette
+  générique en 8 étapes** + 5 cas de famille, pièges, vérifications.
+- **Corrections propagées** : hub, `HDRP/04`, `HDRP/06` (tableau), `HDRP/08`,
+  `HDRP/09`, `LEDGER/02`, `03`, `04`, `07` — le chiffre « 710/728 » et
+  « 18 TMP réels » étaient faux.
+- **Matrice** : `LEDGER/11` passe à **35/35** domaines.
+- Vérification : **973** fichiers, 0 lien cassé, 0 tableau irrégulier, 0 fence.
+
+---
+
 ## Prochaine session - checklist
 
 **Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de

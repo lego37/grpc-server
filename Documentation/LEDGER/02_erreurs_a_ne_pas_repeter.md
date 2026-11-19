@@ -56,7 +56,7 @@ domaine ; ici on garde ce qui coûte cher.
 | Positions 2v2 ≠ rotation 1v1 | hypothèse fausse | lire les positions réelles |
 | GUID `AssetReference` non résolu | entrée Addressables non extraite | ne pas conclure que l'asset manque |
 | Assets de config en stubs 404 o | export incomplet | utiliser le build retail |
-| 710/728 shaders factices | export | ne pas s'appuyer dessus pour le rendu 3D |
+| 729/729 shaders exportés = dumps | export AssetRipper | ne pas s'appuyer dessus pour le rendu : le code est en DXBC dans les bundles |
 
 ## D. UI / menus / shaders
 

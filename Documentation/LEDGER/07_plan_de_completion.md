@@ -22,7 +22,7 @@ exigence est classée **COMPLETED / PARTIAL / NOT COMPLETED**.
 | Sujet | Statut | Preuve |
 |---|---|---|
 | Corps réels de `RGame.dll` | **COMPLETED (méthode)** | l'export = stubs ; le comportement se lit dans `GameAssembly.dll` (Capstone/REA). Ce n'est pas un point ouvert, c'est la source de preuve. |
-| 710/728 shaders « factices » | **COMPLETED** | les `.shader` texte sont des aplats ; le code réel est en **DXBC** dans les bundles, décodé pour les 8 familles UI (`shaders/`). Les 710 restants sont des shaders HDRP/Unity internes, hors familles UI. |
+| 729/729 shaders « dumps » | **COMPLETED** | inventaire complet (540 noms, 10 familles) + recette générique : [`../shaders_globaux/`](../shaders_globaux/README.md) ; les `.shader` sont des aplats, le code réel est en DXBC dans les bundles |
 | GUID Addressables non résolus | **COMPLETED (64/64 + assets speciaux)** | les 64 `PrefabAsset` des `UnitDefinition_*.asset` : **64** dans `_catalog_guid_path.tsv` (carte regeneree ; `Hunter` → `Hunter_Prefab.prefab`). `_Hologram_Noise` = `scanline_distorted.png` (bundle `c072a1a9...`) ; cockpit = repli `UIMenuCanvas` (scène absente du catalogue). |
 | Création de simulation pour un `.rep` | **COMPLETED (chaîne)** | `RGameReplayFileState.TransitionIn` (`0x183DF48B0`) → `RunSmokeTestReplayUpdate` (`0x183DEA020`) ; `ReadyReplayState.Update` (`0x183DDF040`) → `Simulation.CreateGame` à `0x183DDF07D` (`recordFrames = 1`). |
 | Corps réel des exports `Sim*` | **COMPLETED** | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) : wrapper → lambda → `0x18000EF80` (create), `0x1800105F0` (step), etc. |

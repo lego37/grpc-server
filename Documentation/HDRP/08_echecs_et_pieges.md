@@ -298,8 +298,9 @@ nullité. Un seul champ nul fait échouer le constructeur HDRP.
 
 ### 5.4 Shaders factices
 
-710 des 728 shaders sont des templates AssetRipper. Le fragment renvoie
-`_Color`.
+**729/729** shaders exportés sont des dumps AssetRipper : le corps est
+**synthétisé** (souvent un simple `_MainTex.Sample`), pas l’algorithme retail.
+Un dump peut donc « avoir l’air » d’un shader complet ([`../shaders_globaux/08`](../shaders_globaux/08_pieges_et_limites.md) §2).
 
 **Faux diagnostics** :
 

@@ -17,7 +17,7 @@ les points **non résolus**, avec la raison exacte.
 | `MinObstacleWidthInv` | champ exporté, aucun lecteur | `MapFrame.cs` seul |
 | Bits `CollisionFilter` | bits utilisés prouvés, pas d'enum | `0x18016EE20` |
 | `_Post` | sans effet retail (1 entrée) | assets |
-| 710 shaders « factices » | code réel en DXBC, 8 familles décodées | `shaders/` |
+| 729 shaders « dumps » | code réel en DXBC, 8 familles UI décodées + recette générique | `shaders_globaux/`, `ui_menus/shaders/` |
 | **Sous-fonctions natives** | 14 systèmes + IA native + noyaux décrits | `IA_Navigation_Collisions/fonctions/00–13` |
 | **Primitives `fmath::Fixed`** | `mul/add/sub/div/sqrt/rsqrt/recip/square/near` prouvées | [`../IA_Navigation_Collisions/fonctions/00_math_fixed.md`](../IA_Navigation_Collisions/fonctions/00_math_fixed.md) |
 | **Corps réel des exports `Sim*`** | wrapper → lambda → corps | [`../HDRP/12_exports_simulation.md`](../HDRP/12_exports_simulation.md) |

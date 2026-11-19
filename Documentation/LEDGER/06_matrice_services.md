@@ -117,7 +117,11 @@ données, options, UI, replay, plateforme, debug, échecs/limites. Voir
 
 - **Aucun service sans fiche** dans les 11 services backend et les 13 services UI.
 - **Aucune famille de shader sans recette** : 12 fiches + recette générique.
-- Les modules IA/pathfinding/collisions sont couverts par 10 fiches + outils.
+- Les modules IA/pathfinding/collisions sont couverts par 11 fiches + 14 fiches de fonctions + outils.
+  Les dépendances et points d'entrée sont explicités dans `IA_Navigation_Collisions/11`.
+- Les shaders sont couverts globalement par `shaders_globaux/` (9 fiches,
+  729 fichiers / 540 noms / 10 familles) ; les recettes UI détaillées restent
+  dans `ui_menus/shaders/`.
 - Les points réellement bloqués sont dans
   [`04_points_ouverts.md`](04_points_ouverts.md) (statut `BLOCKER` ou
   `PARTIAL`) ; aucun système natif n'y figure.

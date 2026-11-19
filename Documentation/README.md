@@ -161,8 +161,10 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
    client exige un ticket réel.
 7. **gRPC** : enveloppes `ClientConsumer`/`ServerConsumer`, `MessageContext`,
    tags numériques ; ne pas réutiliser un tag.
-8. **Assets** : 710/728 shaders exportés sont factices ; les GUID Addressables
-   ne résolvent pas toujours.
+8. **Assets** : **729/729** `.shader` exportés sont des dumps
+   (`//DummyShaderTextExporter`, corps synthétisé) ; le code réel est en DXBC
+   dans les bundles. Voir [`shaders_globaux/README.md`](shaders_globaux/README.md).
+   Les GUID Addressables ne résolvent pas toujours.
 
 ---
 
@@ -173,7 +175,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | UI / menus | [`ui_menus/README.md`](ui_menus/README.md) | complet + services + shaders + fonctions | 15 fiches, 13 services, 12 fiches shaders, 3 fiches fonctions runtime |
 | Deck d'unité | [`deck_unite/README.md`](deck_unite/README.md) | complet | 14 fiches : modèle `Deck`, persistance TOML, `EditDeckScreen`, `SelectDeckUnitScreen`, 3D UI, scène Hangar, `LoadUnitAsset`, recettes |
 | Cosmétiques | [`cosmetiques/README.md`](cosmetiques/README.md) | complet | 15 fiches + 9 fonctions : slots/labels/items, loadout 12 slots, `SelectCosmeticScreen`, aperçus 2D/3D/vidéo, RT, couleurs d'armée, emotes/sprays |
-| HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 12 fiches (dont exports natifs) |
+| HDRP / scènes / unités / replays | [`HDRP/README.md`](HDRP/README.md) | complet | 13 fiches (dont exports natifs, unités Addressables, dépendances/points d'entrée) |
+| **Shaders (global)** | [`shaders_globaux/README.md`](shaders_globaux/README.md) | complet | 9 fiches : 729 shaders inventoriés, 540 noms, 10 familles, recette générique + 5 cas |
 | Assembly managée | [`RGame/README.md`](RGame/README.md) | cartographie + fonctions | 12 fiches + `fonctions/` (9 fiches) |
 | Réseau / Steam / backend | [`reseau_et_steam/README.md`](reseau_et_steam/README.md) | complet | 10 fiches + 11 services + serveur de référence + annexes protobuf |
 | Steam | [`steam/README.md`](steam/README.md) | complet | 18 fiches + 5 fonctions : init/auth/inventaire/générateurs/craft/achat/Cloud/amis/presence/locale/watermark/scènes/pont d'inventaire |
@@ -203,9 +206,9 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | Intégrations tierces | [`integrations/README.md`](integrations/README.md) | complet | 10 fiches transverses + 13 fiches de service (96 types) + 6 fonctions : DOTween, Bindy, WebView, TextAnimator, Odin |
 | Packages tiers (usage réel) | [`packages/README.md`](packages/README.md) | complet | 10 fiches transverses + 11 fiches de package + 4 fonctions : preuve asset+code, verdicts des 82 assemblies, 13 packages inertes |
 | Types `Uncapped` restants | [`uncapped_reste/README.md`](uncapped_reste/README.md) | complet | 5 fiches transverses + 8 fiches de service (276 types) : utilitaires, config, collections, composants — API exacte + 4 comportements prouvés |
-| **Feuille de route (lots)** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | 23 lots P0–P3 : LOT-01 systèmes … LOT-23 types `Uncapped` — **tous terminés** ; couverture 3 720 / 3 764 (99 %), 35 types hors périmètre |
+| **Feuille de route (lots)** | [`LEDGER/09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | feuille de route | **34 lots** : LOT-01 systèmes … LOT-23 types `Uncapped`, puis LOT-24→34 (backend, Steam, boutique, multi, Warpath, Proving Grounds, RewardService) — **tous terminés** ; couverture 3 720 / 3 764 (99 %), 35 types hors périmètre |
 | Émulateur Steam + Warpath | [`../serveur/steam_emu/README_FR.md`](../serveur/steam_emu/README_FR.md) | complet | implémentation Python (31 tests) + serveur HTTP + guide natif |
-| IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 10 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
+| IA / navigation / collisions | [`IA_Navigation_Collisions/README.md`](IA_Navigation_Collisions/README.md) | complet | 11 fiches + `fonctions/` (14 systèmes, IA native, primitives) + outils |
 | Démarrage retail | [`../demarrage/README_FR.md`](../demarrage/README_FR.md) | — | chronologie, diagnostic |
 | Reconstruction Unity 6 | [`../unity/README_FR.md`](../unity/README_FR.md) | — | migration, UI, replay |
 
@@ -228,6 +231,8 @@ Matrice service par service : [`LEDGER/06_matrice_services.md`](LEDGER/06_matric
 | `08_inventaire_fonctions.md` | fonction → fiche de comportement (tous domaines) |
 | [`09_roadmap_documentation.md`](LEDGER/09_roadmap_documentation.md) | **feuille de route** : lots P0–P3, priorités, dépendances, définition de « terminé », suivi |
 | [`09_roadmap_annexes/`](LEDGER/09_roadmap_annexes/annexe_a_inventaire_types.md) | annexe A : inventaire exhaustif des types par lot ; annexe B : scripts, mesures, méthode d'audit |
+| [`10_traitement_inferences.md`](LEDGER/10_traitement_inferences.md) | dispositions des mentions « inféré » (claim / limite / méthode) |
+| [`11_matrice_conformite_par_domaine.md`](LEDGER/11_matrice_conformite_par_domaine.md) | **34/34** domaines couvrent les 6 aspects exigés (cartographie, flux, dépendances, entrées, contraintes, exemples) |
 
 ---
 

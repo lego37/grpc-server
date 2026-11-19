@@ -233,5 +233,6 @@ python Documentation/IA_Navigation_Collisions/outils/ba_dis_range.py \
 - Le **player retail complet** n'est pas dans le dépôt ; certaines preuves de
   chargement (ordre des DLL, `RGame.dll`) ne sont pas observables.
 - Pas de **PDB** pour les DLL natives (noms issus de la RTTI/strings).
-- Les **710/728 shaders** exportés sont factices.
+- Les **729/729 shaders** exportés sont des dumps (`//DummyShaderTextExporter`) ;
+  le code réel est en DXBC dans les bundles.
 - Certains **GUID Addressables** ne résolvent pas dans l'export.

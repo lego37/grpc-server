@@ -42,7 +42,7 @@ unité dans le projet Unity 6 / HDRP.
 | [12_exports_simulation.md](12_exports_simulation.md) | Corps réel des exports natifs (`SimInit`, `SimCreateWorld`, `SimStep`, `SimProcessMsg`, `SimGetMapFrame`, `SimGetSimFrameBuffer`) | Complet |
 | [13_unites_addressables.md](13_unites_addressables.md) | 64 `UnitDefinition` → prefab Addressables (GUID → adresse/chemin), `UnitType` id | Complet |
 | [14_dependances_et_points_entree.md](14_dependances_et_points_entree.md) | Graphe de dépendances, flux de boot, points d'entrée par objectif, contraintes moteur | Complet |
-| [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md) | IA de combat, pathfinding et collisions (10 fiches dédiées) | Complet |
+| [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md) | IA de combat, pathfinding et collisions (11 fiches + 14 fiches de fonctions) | Complet |
 
 ---
 

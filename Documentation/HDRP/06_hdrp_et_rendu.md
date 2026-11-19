@@ -291,11 +291,12 @@ Mesures du 29/10/2026 (détail dans
 
 | Mesure | Valeur |
 |---|---:|
-| Shaders dans `Assets` | 728 |
-| Shaders factices (`//DummyShaderTextExporter`) | 710 |
-| Shaders réels | 18 (uniquement TMP `TMP_SDF*`, `TMP_Bitmap*`, `TMP_Sprite`) |
+| Shaders dans `Assets` | **729** |
+| Dumps (`//DummyShaderTextExporter`) | **729** |
+| Shaders dont le corps d’origine est présent | **0** |
+| Dumps > 800 octets (métadonnées conservées) | **304** |
 | Matériaux | 1 211 |
-| Copies de `HDRP/Lit` | 52 (`HDRP_Lit.shader`, `HDRP_Lit_0.shader`, … `HDRP_Lit_51.shader`) |
+| Copies de `HDRP/Lit` | **53** (`HDRP_Lit.shader`, `HDRP_Lit_0.shader`, … `HDRP_Lit_51.shader`) |
 
 AssetRipper a été utilisé en `ShaderExportMode.Dummy` : chaque shader garde son
 nom et ses propriétés, mais son fragment renvoie une couleur unie.
@@ -387,7 +388,9 @@ type retail n'existe pas en 17.6.
 
 ## 10. Limites
 
-- Les shaders spécifiques au jeu ne sont pas récupérables (710/728 factices).
+- Les shaders spécifiques au jeu ne sont pas récupérables depuis l’export :
+  **729/729** sont des dumps, le code réel est en DXBC dans les bundles
+  ([`../shaders_globaux/06_recettes.md`](../shaders_globaux/06_recettes.md)).
 - Les custom passes retail (`ProgressBarCustomPass`, `BlurCustomPass`,
   `SceneCameraCopy`, `FogOfWarOverlayPass`) ne sont pas dans HDRP 17.6.
 - Le rendu 3D du hangar n'est pas chargé par `MenuController`.

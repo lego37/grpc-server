@@ -8,7 +8,7 @@ Généré par `serveur/analysis/_audit_inference_doc.py`. Regénérer après cha
 |---|---:|---|
 | `claim` | 0 | affirmation non prouvée — **à traiter** |
 | `limite` | 0 | sémantique native/backend non livré : **limite prouvée par épuisement** (`LEDGER/04` §2, §3.12–13) |
-| `methode` | 136 | la phrase décrit la **méthode** (niveaux de preuve) |
+| `methode` | 139 | la phrase décrit la **méthode** (niveaux de preuve) |
 
 ## 1. Affirmations à traiter
 
@@ -22,7 +22,8 @@ _aucune_
 
 | Fichier | Ligne | Extrait |
 |---|---:|---|
-| `README.md` | 236 | 1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré / |
+| `README.md` | 234 | \| &#91;`10_traitement_inferences.md`&#93;(LEDGER/10_traitement_inferences.md) \| dispositions des mentions « inféré » (claim / limite / méthode) \| |
+| `README.md` | 241 | 1. Toute nouvelle affirmation est **marquée** : prouvé / observé / inféré / |
 | `abilities/00_sources_et_preuves.md` | 69 | \| **inféré** \| déduction sans observation directe \| |
 | `abilities/00_sources_et_preuves.md` | 72 | **État** : aucune affirmation de ce dossier n'est « inférée ». |
 | `abilities/README.md` | 164 | - **inféré** : déduit sans observation directe ; à ce jour **aucune affirmation |
@@ -80,6 +81,8 @@ _aucune_
 | `IA_Navigation_Collisions/07_outils_et_methodes.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
 | `IA_Navigation_Collisions/08_echecs_et_pieges.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
 | `IA_Navigation_Collisions/09_etat_et_limites.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
+| `IA_Navigation_Collisions/11_dependances_et_points_entree.md` | 46 | \| `fuzzylogicai.dll` \| utilitaires d'inférence floue \| **non chargée en partie** : la logique est dans `aiprogram` \| &#91;`02_moteur_fuzzy.md`&#93;(02_moteur_fuzzy.md), &#91;`../HDRP/02_simulation_native.md`&#93;(../ |
+| `IA_Navigation_Collisions/11_dependances_et_points_entree.md` | 56 | - **Pas de `fuzzylogicai.dll`** à l'exécution : l'inférence floue effective est |
 | `IA_Navigation_Collisions/README.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
 | `IA_Navigation_Collisions/fonctions/01_collision_filter.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |
 | `IA_Navigation_Collisions/fonctions/02_position_update.md` | 3 | > **Note de preuve** : les mentions « limite » de cette fiche remplacent « inféré ». Elles portent sur la **sémantique** de champs d'une bibliothèque native **sans symboles** (`Simulation.dll`) ; l'ép |

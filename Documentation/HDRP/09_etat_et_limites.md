@@ -97,7 +97,8 @@ Dernière mise à jour : **30/10/2026**.
 - Custom passes retail : highlight (DrawRenderers + FullScreen), barres de vie
   (4 `ProgressBarCustomPass`), copie couleur, blur.
 - Indices de passes codés en dur dans `CameraController` (0–5).
-- 710 des 728 shaders sont factices ; 18 shaders TMP sont réels.
+- **729/729** shaders exportés sont des dumps (corps synthétisé) ; le code
+  réel est en DXBC dans les bundles.
 
 ### 2.7 Replays
 
@@ -180,7 +181,7 @@ Dernière mise à jour : **30/10/2026**.
 |---|---|---|
 | GUID Addressables des prefabs d'unités | **RÉSOLU 64/64** (les `UnitDefinition_*.asset` → `_catalog_guid_addr.tsv` ; les 64 sont résolus (`Hunter` inclus : `1983287f…` → `Hunter_Prefab.prefab`)) | — |
 | GUID Addressables VFX / cockpit | **RÉSOLU** (`_Hologram_Noise` = `scanline_distorted.png`, bundle `c072a1a9…` ; cockpit = repli `UIMenuCanvas`) | voir `deck_unite/09` §5.9 et `ui_menus/shaders/03` §3.1 |
-| 710 shaders HDRP/Unity internes | non récupérables sans décompilateur GPU | réécrire les shaders critiques (FOW, unités, VFX) |
+| 729 shaders exportés (dumps) | code réel en DXBC dans les bundles | [`../shaders_globaux/06_recettes.md`](../shaders_globaux/06_recettes.md) |
 | Custom passes retail (`ProgressBarCustomPass`, `BlurCustomPass`, `SceneCameraCopy`, `FogOfWarOverlayPass`) | types `RGame` absents de HDRP 17.6 | réimplémenter (recettes dans `06`) |
 | `aiprogram.dll` hors partie | crash `GetAIInputAction` `+0xE383` | isolation processus / mode IA désactivé |
 | Sélecteur retail de replay | aucun `ReplayBrowser` | rester sur le smoke test patché |

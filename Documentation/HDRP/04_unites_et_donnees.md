@@ -284,9 +284,9 @@ invisible pour la simulation même si son prefab est correct.
   [`13_unites_addressables.md`](13_unites_addressables.md).
 - Les `Ability`, `AttackDefinition`, `GameAttribute` et tables de labels sont
   des assets séparés ; ils ne sont pas tous inventoriés ici.
-- Le rendu 3D des unités dépend des shaders : 710 des 728 shaders exportés
-  sont factices. Une unité peut être logiquement correcte et visuellement
-  invisible.
+- Le rendu 3D des unités dépend des shaders : **729/729** shaders exportés
+  sont des dumps (corps synthétisé). Une unité peut être logiquement correcte
+  et visuellement invisible. Voir [`../shaders_globaux/`](../shaders_globaux/README.md).
 - `aiprogram.dll` a déjà crashé sur `GetAIInputAction` au didacticiel 2 :
   tester une nouvelle unité IA avec l'IA désactivée d'abord.
 
