@@ -25,6 +25,9 @@ cas qui ont produit de faux écarts).
 | `UnitDefinition_*.asset` | **64** | fichiers d'export |
 | Prefabs d'unité résolus | **64** (63 adresses + 1 chemin) | [`../HDRP/13`](../HDRP/13_unites_addressables.md) |
 | Prefabs d'UI (`UIPrefabTable`) | **131** | `_uiprefab_table.json` (131 clés) |
+| Prefabs exportés (tous) | **1 635** | `os.walk` sur `Assets` (2022 et 2026 identiques) |
+| Matériaux (`.mat`) | **1 209** | idem |
+| Fichiers de police (`.ttf` / `.otf`) | **41 + 9 = 50** | idem ; les *font assets* TMP sont des `.asset` |
 | Dialogues secondaires | **22** | `_bind_dialogs_full.json` → `totals.prefabs = 22` |
 | Services gRPC | **11** | `RGame.Generated/**/*.cs` → `__ServiceName` |
 | `MonoScript` du joueur | **5 560** | `UnityPy.load(globalgamemanagers.assets)` |
@@ -101,6 +104,50 @@ for d in os.listdir(root):
 print(raw, len(keys))
 # -> 1506 1503
 ```
+
+---
+
+## 2bis. Compteurs de types : fichier de preuve par lot
+
+Chaque « N types » d'un domaine est adossé à un fichier figé de
+`serveur/analysis/` ; le nombre de lignes non vides **est** le compteur.
+
+| Lot | Fichier de preuve | Lignes |
+|---|---|---:|
+| Capacités / combat | `_abilities_types.txt` | **118** |
+| IA managée | `_ai_types.txt` | **57** |
+| Animation | `_anim_types.txt` | **51** |
+| Assembly-CSharp | `_asm_types.txt` | **13** |
+| Audio | `_audio_types.txt` | **79** |
+| Conditions | `_cond_types.txt` | **135** |
+| EntityConfig | `_entityconfig_types.txt` | **89** |
+| Fixed-point | `_fixed_types.txt` | **17** |
+| Fog of War | `_fog_types.txt` | **33** |
+| Objectifs / FTUE | `_objectives_types.txt` | **119** |
+| Quêtes / social | `_quest_types.txt` | **20** |
+| Replay | `_replay_types.txt` | **3** |
+| RichFX | `_richfx_types.txt` | **60** |
+| ViewModels | `_uivm_types.txt` | **202** |
+| Carte / entrées | `_world_types.txt` | **13** |
+| Signaux | `_signals_report.u8.tsv` | **86** |
+| Systèmes | `_audit_roadmap_types.py Uncapped.Systems Uncapped.Systems.Settings` | **99 + 6 = 105** |
+| Collections | `... Uncapped.Collections Uncapped.Collections.ComponentBuffers` | **56 + 21 = 77** |
+
+---
+
+## 2ter. Assets : compteurs mesurés dans l'export
+
+Les exports **2022** et **2026** donnent exactement les mêmes nombres :
+
+| Type de fichier | 2026 | 2022 |
+|---|---:|---:|
+| `.shader` | 729 | 729 |
+| `.prefab` | 1 635 | 1 635 |
+| `.mat` | 1 209 | 1 209 |
+| `.ttf` + `.otf` | 50 (41 + 9) | 50 |
+| files `.png/.tga/.jpg` | 2 430 | 2 430 |
+| `Tomorrow-*` dans `Assets/Material` | **13** (`10` noms + `3` `_0`) | 13 |
+| Atlas : 5 atlas / pages / sprites | 5 / 13+2+1+1+1 = **18** / 228+399+135+44+7 = **813** | idem |
 
 ---
 

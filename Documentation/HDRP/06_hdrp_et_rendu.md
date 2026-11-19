@@ -295,7 +295,7 @@ Mesures du 29/10/2026 (détail dans
 | Dumps (`//DummyShaderTextExporter`) | **729** |
 | Shaders dont le corps d’origine est présent | **0** |
 | Dumps > 800 octets (métadonnées conservées) | **304** |
-| Matériaux | 1 211 |
+| Matériaux (`.mat`) | **1 209** (identique dans les exports 2022 et 2026) |
 | Copies de `HDRP/Lit` | **53** (`HDRP_Lit.shader`, `HDRP_Lit_0.shader`, … `HDRP_Lit_51.shader`) |
 
 AssetRipper a été utilisé en `ShaderExportMode.Dummy` : chaque shader garde son
