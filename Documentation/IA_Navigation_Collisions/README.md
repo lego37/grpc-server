@@ -114,6 +114,7 @@ Toute affirmation d'exécution vient de `GameAssembly.dll` ou des DLL natives.
 | [08_echecs_et_pieges.md](08_echecs_et_pieges.md) | crash `aiprogram`, stubs IL, faux positifs, pièges de mesure | vivant |
 | [09_etat_et_limites.md](09_etat_et_limites.md) | ce qui est prouvé, limite, résolu ; limites de méthode | vivant |
 | [10_annexe_enums.md](10_annexe_enums.md) | tables complètes des enums et des hashs résolus | prouvé |
+| [11_dependances_et_points_entree.md](11_dependances_et_points_entree.md) | graphe de dépendances, ordre d'exécution, points d'entrée par objectif, contraintes dures | prouvé |
 
 **Outils** : les scripts d'analyse réutilisables sont archivés dans
 [`outils/`](outils/) — voir [07_outils_et_methodes.md](07_outils_et_methodes.md).

@@ -1735,13 +1735,39 @@ détaillées vont dans [`02_erreurs_a_ne_pas_repeter.md`](02_erreurs_a_ne_pas_re
   5 hebdo (semaine 2)` + `service_event_notification : 4 quete(s), 5 hebdo`.
 - **Doc** : [`../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md`](../reseau_et_steam/services/12_reward_service_mise_en_oeuvre.md).
 
-## Prochaine session - checklist
-## Prochaine session - checklist
+## 2026-11-19 — Conformité par domaine, tables et unités (session 7)
+- **64/64** `UnitDefinition` → prefab résolus : 63 adresses Addressables + 1
+  chemin (`Hunter`), table complète dans `HDRP/13`. L'ancienne note
+  « Hunter absent » de `deck_unite/10` était fausse et a été corrigée.
+- **Tables Markdown** : 40 anomalies réelles réparées (code spans génériques
+  `` `Type`1.cs` `` → double backtick, 2 séparateurs à 5 cellules pour un entête
+  à 4, 3 lignes fusionnées dans `LEDGER/02`, `03`, `07`, `AF16` complété,
+  2 génériques imbriqués dans `uncapped_reste/08`). Mesure finale : **0**
+  tableau irrégulier. Piège payé : une regex trop permissive sur les code
+  spans a produit 12 785 remplacements erronés ; restauration par
+  `git checkout -- Documentation` puis correction bornée (fichiers listés +
+  aperçu avant écriture).
+- **Audit d'inférence** : `claim=0`, `limite=0`, `methode=136`. Les 3 anciennes
+  « limites » étaient des faux positifs lexicaux (« inférence **floue** ») ;
+  exclusion ajoutée au classificateur, tracker régénéré (`LEDGER/10` Vague 4).
+- **Nouveaux fichiers** (seuls trous mesurés des 6 aspects) :
+  `HDRP/14_dependances_et_points_entree.md` et
+  `IA_Navigation_Collisions/11_dependances_et_points_entree.md`.
+- **Matrice de conformité** : `LEDGER/11` mesure domaine par domaine les 6
+  aspects (cartographie, flux, dépendances, points d'entrée, contraintes,
+  exemples) → **34/34**.
+- Vérification : **963** fichiers, 0 lien cassé, 0 tableau irrégulier, 0 fence
+  impaire.
+
+---
+
+
 ## Prochaine session - checklist
 
-**Etat** : les **23 lots** de la feuille de route et les lots d'implémentation
-**LOT-24→28** sont terminés (`09_roadmap_documentation.md` §15 et §18). Couverture : 3 720 / 3 764 noms (99 %) ;
-les 35 types distincts restants sont hors périmètre prouvé (§13).
+**Etat** : les **34 lots** (`LOT-01`→`LOT-34`) sont terminés : 23 lots de
+domaine + 11 lots d'implémentation (`09_roadmap_documentation.md` §15).
+Couverture : 3 720 / 3 764 noms (99 %) ; les 35 types distincts restants sont
+hors périmètre prouvé (§13).
 
 1. Lire ce journal, `02_erreurs`, `03_preuves`, `04_points_ouverts`.
 2. Vérifier le build/hash avant toute adresse (build `37822`).

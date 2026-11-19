@@ -41,6 +41,7 @@ unité dans le projet Unity 6 / HDRP.
 | [10_replays.md](10_replays.md) | Format `.rep`, création, stockage, chargement, parsing, playback retail | Complet |
 | [12_exports_simulation.md](12_exports_simulation.md) | Corps réel des exports natifs (`SimInit`, `SimCreateWorld`, `SimStep`, `SimProcessMsg`, `SimGetMapFrame`, `SimGetSimFrameBuffer`) | Complet |
 | [13_unites_addressables.md](13_unites_addressables.md) | 64 `UnitDefinition` → prefab Addressables (GUID → adresse/chemin), `UnitType` id | Complet |
+| [14_dependances_et_points_entree.md](14_dependances_et_points_entree.md) | Graphe de dépendances, flux de boot, points d'entrée par objectif, contraintes moteur | Complet |
 | [`../IA_Navigation_Collisions/README.md`](../IA_Navigation_Collisions/README.md) | IA de combat, pathfinding et collisions (10 fiches dédiées) | Complet |
 
 ---
@@ -170,7 +171,9 @@ Détail : [10_replays.md](10_replays.md). Pour le rendu Unity 6, voir
 - `RGame.dll` exporté = stubs ; le comportement se lit dans `GameAssembly.dll`.
 - Shaders : les `.shader` exportés sont des aplats, le code réel est en **DXBC**
   (8 familles UI décodées).
-- GUID Addressables : les GUID UI sont résolus ; les non-UI restent externes.
+- GUID Addressables : les GUID UI sont résolus ; les **64 unités** aussi
+  ([13](13_unites_addressables.md)). Restent externes : VFX/scènes 3D hors
+  unités, et 3 cibles de rendu runtime (`ui_menus/07` §3.2).
 - Replay `.rep` : `RGameReplayFileState.TransitionIn` → `RunSmokeTestReplayUpdate`
   → `ReadyReplayState.Update` → `Simulation.CreateGame(recordFrames=1)`.
 - Sélecteur replay : aucun (overlay uniquement).
