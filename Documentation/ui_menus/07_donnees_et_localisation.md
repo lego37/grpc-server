@@ -155,12 +155,22 @@ bloquant : `MenuSceneManager.GetWorldUIRoot` retombe sur `UIMenuCanvas`
 | `176aff3f8aa67e64ebfb2dcbb9209e11` | `m_TargetTexture` d'un `PlayableDirector`/Cinemachine | `BattlepassMainScreen.prefab`, `CosmeticItemPreview.prefab` |
 | `2402c73be7ff26842a7a207e919cc2a4` | `m_Value` d'une expression (`Confetti_VFG`) / minimap | `Confetti_VFG.asset`, `Minimap.prefab` |
 
-Un **scan brut de tous les bundles** (build `default` et build de travail) ne
-trouve **aucune** de ces trois GUID : ce sont des **cibles de rendu runtime**
-(ou des références mortes), pas des assets manquants. En reconstruction, créer
-les RenderTextures/matériaux correspondants et les assigner par code. Le 4e
-identifiant nul (`0000000000000000f000000000000000`) est une **référence
-built-in/morte** (251 références de sprites), pas un asset.
+**Preuve d'usage** : ces trois identifiants ne sont **pas** des textures
+d'asset mais des **cibles de rendu runtime**. `86f2a700…` et `176aff3f…` sont
+assignés à `m_TargetTexture` d'une `Camera` / d'un `PlayableDirector` : une
+`RenderTexture` est créée à l'exécution puis affectée, elle n'a donc pas de
+fichier dans l'export. `2402c73b…` est une valeur d'expression
+(`Confetti_VFG`) / minimap, résolue au runtime.
+
+En reconstruction : créer les `RenderTexture` et les assigner par code
+([`fonctions/03`](fonctions/03_popups_et_login.md) pour l'ordre d'init).
+Le 4e identifiant nul (`0000000000000000f000000000000000`) est une
+**référence built-in** (251 références de sprites), pas un asset.
+
+> **Ne pas** chercher ces GUID dans les bundles : ils n'y sont pas stockés
+> (seulement des `path_id`), et un scan négatif ne prouverait rien. La
+> preuve est ici l'**usage** (`m_TargetTexture`) et l'absence de fichier
+> correspondant dans l'export. Voir `LEDGER/02` §K.
 
 ## 4. Du `UIPrefabTable` au prefab
 
