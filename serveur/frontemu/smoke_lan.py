@@ -33,13 +33,17 @@ import front_emu as fe                         # noqa: E402
 import front_pb_pb2                            # noqa: E402
 import front_pb_pb2_grpc as front_grpc         # noqa: E402
 
+# journal separe : les sessions de test ne doivent pas polluer front_emu.log
+fe.LOG_FILE = os.path.join(HERE, "smoke_lan.log")
+
 
 class Client:
     """un client front vu par le test : un flux gRPC + une file d'envoi."""
 
-    def __init__(self, port, name, steam_id):
+    def __init__(self, port, name, steam_id, timeout=40):
         self.name = name
         self.steam_id = steam_id
+        self.timeout = timeout
         self.ch = grpc.insecure_channel("127.0.0.1:%d" % port)
         self.stub = front_grpc.FrontServiceStub(self.ch)
         self.q = queue.Queue()
@@ -59,7 +63,7 @@ class Client:
 
     def _run(self):
         try:
-            for r in self.stub.FrontConnection(self._requetes(), timeout=40):
+            for r in self.stub.FrontConnection(self._requetes(), timeout=self.timeout):
                 with self.lock:
                     self.recues.append(r)
                 print("  [%s] >>> %s" % (self.name, fe.desc_cut(r, 150)))

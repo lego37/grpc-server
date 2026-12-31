@@ -1,0 +1,158 @@
+### Boolean get_TrackEntityIdOfUnitsProduced()   (0x180717290, taille max 0x10)
+### ConditionStatsTrackingSystem(IGameDependenciesProvider)   (0x183C140D0, taille max 0x6F0)
+   0x183C14191: lea rcx, [rip + 0x2f09ee0]             0x186B1E078  ;= TypeInfo:Dictionary<uint, EntityIdSet>
+   0x183C141A2: lea rcx, [rip + 0x2f09ebf]             0x186B1E068  ;= TypeInfo:Dictionary<int, Dictionary<IntKey<UnitType>, int>>
+   0x183C141B3: lea rcx, [rip + 0x2f09efe]             0x186B1E0B8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<Ability>, int>>
+   0x183C141C4: lea rcx, [rip + 0x2f09ecd]             0x186B1E098  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, uint>>
+   0x183C141D5: lea rcx, [rip + 0x2eef43c]             0x186B03618  ;= TypeInfo:Dictionary<int, int>
+   0x183C141E6: lea rcx, [rip + 0x2f09f0b]             0x186B1E0F8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, int>>
+   0x183C141F7: lea rcx, [rip + 0x2ebe91a]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C14208: lea rcx, [rip + 0x2edf479]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C14219: lea rcx, [rip + 0x2ed9578]             0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C1422A: lea rcx, [rip + 0x2eeba27]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1424A: mov rcx, qword ptr [rip + 0x2f09ea7]   0x186B1E0F8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, int>>
+   0x183C142B9: mov rcx, qword ptr [rip + 0x2f09e38]   0x186B1E0F8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, int>>
+   0x183C14329: mov rcx, qword ptr [rip + 0x2f09dc8]   0x186B1E0F8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, int>>
+   0x183C14399: mov rcx, qword ptr [rip + 0x2f09cf8]   0x186B1E098  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<UnitType>, uint>>
+   0x183C14409: mov rcx, qword ptr [rip + 0x2f09c68]   0x186B1E078  ;= TypeInfo:Dictionary<uint, EntityIdSet>
+   0x183C14479: mov rcx, qword ptr [rip + 0x2f09c38]   0x186B1E0B8  ;= TypeInfo:Dictionary<uint, Dictionary<IntKey<Ability>, int>>
+   0x183C144E9: mov rcx, qword ptr [rip + 0x2eef128]   0x186B03618  ;= TypeInfo:Dictionary<int, int>
+   0x183C14559: mov rcx, qword ptr [rip + 0x2eef0b8]   0x186B03618  ;= TypeInfo:Dictionary<int, int>
+   0x183C145C9: mov rcx, qword ptr [rip + 0x2f09a98]   0x186B1E068  ;= TypeInfo:Dictionary<int, Dictionary<IntKey<UnitType>, int>>
+   0x183C1464F: mov rcx, qword ptr [rip + 0x2edf032]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C14688: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C1468D: mov rdx, qword ptr [rip + 0x2eeb5c4]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C146A1: mov rcx, qword ptr [rip + 0x2ebe470]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C146DA: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C146DF: mov rdx, qword ptr [rip + 0x2eeb572]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C146F3: mov rcx, qword ptr [rip + 0x2ed909e]   0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C1472C: call 0x183e60230                       0x183E60230  ;= Void add_SimulationShutdownEvent(EventHandler`1[Uncapped.SimulationShutdownEventArgs])
+   0x183C14731: mov rdx, qword ptr [rip + 0x2eeb520]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+### Void Simulation_SimulationShutdownEvent(Object, SimulationShutdownEventArgs)   (0x183C147C0, taille max 0xF0)
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C148B0, taille max 0x1680)
+   0x183C149A2: lea rcx, [rip + 0x2f0959f]             0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+   0x183C149B3: lea rcx, [rip + 0x2f095f6]             0x186B1DFB0  ;= TypeInfo:Dictionary<IntKey<Ability>, int>
+   0x183C149C4: lea rcx, [rip + 0x2f49e85]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C14A2A: lea rcx, [rip + 0x2ebdf3f]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C14A3B: lea rcx, [rip + 0x2f2252e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C14A4C: lea rcx, [rip + 0x2f224d5]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C14A5D: lea rcx, [rip + 0x2f224b4]             0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C14A90: lea rcx, [rip + 0x2ebe1c9]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C14AA1: lea rcx, [rip + 0x2f26548]             0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C14B54: mov rdx, qword ptr [rip + 0x2f22415]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C14B8D: call 0x18377dfc0                       0x18377DFC0  ;= ReadOnlySpan`1[Uncapped.Flatbuffers.UnitTrack] get_KillsBuffer()
+   0x183C14BFA: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14C0E: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C14C27: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C14C3C: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14C81: mov rcx, qword ptr [rip + 0x2f092c0]   0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+   0x183C14CBF: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C14CD1: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14DBC: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C14DCE: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14DDB: mov rcx, qword ptr [rip + 0x2ebde7e]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C14E04: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C14E16: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14E8A: call 0x18377e1c0                       0x18377E1C0  ;= ReadOnlySpan`1[Uncapped.Flatbuffers.UnitTrack] get_BuiltBuffer()
+   0x183C14F02: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14F16: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C14F2F: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C14F44: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C14F89: mov rcx, qword ptr [rip + 0x2f08fb8]   0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+   0x183C14FC7: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C14FD9: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C150BC: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C150CE: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C150DB: mov rcx, qword ptr [rip + 0x2ebdb7e]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C15104: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C15116: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C15182: call 0x18377e0c0                       0x18377E0C0  ;= ReadOnlySpan`1[Uncapped.Flatbuffers.UnitTrack] get_LossesBuffer()
+   0x183C151F2: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C15206: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C1521F: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C15234: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C15279: mov rcx, qword ptr [rip + 0x2f08cc8]   0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+   0x183C152B7: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C152C9: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C153AC: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C153BE: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C153CB: mov rcx, qword ptr [rip + 0x2ebd88e]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C153F4: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C15406: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C15472: call 0x18377e2c0                       0x18377E2C0  ;= ReadOnlySpan`1[Uncapped.Flatbuffers.AbilityUseTrack] get_AbilityUseBuffer()
+   0x183C154E7: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C154FB: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C15514: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C15529: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C1556E: mov rcx, qword ptr [rip + 0x2f08a3b]   0x186B1DFB0  ;= TypeInfo:Dictionary<IntKey<Ability>, int>
+   0x183C155AC: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C155BE: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C156AF: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C156C1: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C156CE: mov rcx, qword ptr [rip + 0x2f2591b]   0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C156F7: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C15709: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C15931: mov r9, qword ptr [rip + 0x2f21638]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C159A1: mov r9, qword ptr [rip + 0x2f21580]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C15A14: mov r9, qword ptr [rip + 0x2f214fd]    0x186B36F18  ;= TypeInfo:IReadOnlySparseDataSet_Common<uint>
+   0x183C15A8A: call 0x1837830f0                       0x1837830F0  ;= Void IntersectWith(IEnumerable`1[System.UInt32])
+   0x183C15B33: mov rdx, qword ptr [rip + 0x2f21436]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C15B50: mov rdx, qword ptr [rip + 0x2f213d1]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C15B6A: mov r8, qword ptr [rip + 0x2ebcdff]    0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C15C22: mov r9, qword ptr [rip + 0x2f21347]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C15C92: mov r9, qword ptr [rip + 0x2f2128f]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C15D02: mov r9, qword ptr [rip + 0x2ebcc67]    0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+   0x183C15D9D: mov rcx, qword ptr [rip + 0x2f48aac]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C15DBD: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C15E68: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Int32 UnitKilled(UInt32, IntKey`1[UnitType], LabelFilter, Object)   (0x183C15F30, taille max 0x150)
+   0x183C15FA1: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+### Int32 TotalUnitsKilled(UInt32, LabelFilter)   (0x183C16080, taille max 0xA0)
+   0x183C160A5: lea rcx, [rip + 0x2ebcbb4]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C160BD: mov rax, qword ptr [rip + 0x2ebcb9c]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C160D9: mov rax, qword ptr [rip + 0x2ebcb80]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16101: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+### Int32 UnitLost(UInt32, IntKey`1[UnitType], LabelFilter, Object)   (0x183C16120, taille max 0x150)
+   0x183C16191: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+### Int32 TotalUnitsLost(UInt32, LabelFilter)   (0x183C16270, taille max 0xA0)
+   0x183C16295: lea rcx, [rip + 0x2ebc9c4]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C162AD: mov rax, qword ptr [rip + 0x2ebc9ac]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C162C9: mov rax, qword ptr [rip + 0x2ebc990]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C162F1: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+### Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)   (0x183C16310, taille max 0x360)
+   0x183C163C4: lea rcx, [rip + 0x2ebc895]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16429: mov rcx, qword ptr [rip + 0x2ebc830]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16580: call 0x183e72100                       0x183E72100  ;= EntityConfig GetEntityConfig(IntKey`1[UnitType])
+### Int32 UnitProduced(UInt32, IntKey`1[UnitType], LabelFilter, Object)   (0x183C16670, taille max 0x280)
+   0x183C166FD: lea rcx, [rip + 0x2f07844]             0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+   0x183C16738: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+   0x183C16838: mov rcx, qword ptr [rip + 0x2f07709]   0x186B1DF48  ;= TypeInfo:Dictionary<IntKey<UnitType>, int>
+### Int32 TotalUnitsProduced(UInt32, LabelFilter)   (0x183C168F0, taille max 0xA0)
+   0x183C16915: lea rcx, [rip + 0x2ebc344]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C1692D: mov rax, qword ptr [rip + 0x2ebc32c]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16949: mov rax, qword ptr [rip + 0x2ebc310]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16971: call 0x183c16310                       0x183C16310  ;= Int32 LookUpCommon(Dictionary`2[System.UInt32,Dictionary`2[Uncapped.IntKey`1[UnitType],System.Int32]], UInt32, IntKey`1[UnitType], LabelFilter)
+### UInt32 UnitProducedLastEntity(UInt32, IntKey`1[UnitType], LabelFilter)   (0x183C16990, taille max 0x330)
+   0x183C16A4B: lea rcx, [rip + 0x2ebc20e]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16AB1: mov rcx, qword ptr [rip + 0x2ebc1a8]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C16BF0: call 0x183e72100                       0x183E72100  ;= EntityConfig GetEntityConfig(IntKey`1[UnitType])
+### Int32 TotalAbilityUsageCount(UInt32, IntKey`1[Ability])   (0x183C16CC0, taille max 0x150)
+   0x183C16D18: lea rcx, [rip + 0x2f242d1]             0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+   0x183C16D65: mov rcx, qword ptr [rip + 0x2f24284]   0x186B3AFF0  ;= TypeInfo:IntKey<Ability>
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C16E10, taille max 0x420)
+   0x183C16E75: lea rcx, [rip + 0x2f06c14]             0x186B1DA90  ;= TypeInfo:Dictionary<IntKey<UnitType>, uint>
+   0x183C16E86: lea rcx, [rip + 0x2f2009b]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C16E97: lea rcx, [rip + 0x2eec48a]             0x186B03328  ;= TypeInfo:IReadOnlySparseDataSet_Common<EntityState>
+   0x183C16EA8: lea rcx, [rip + 0x2ebbeb1]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C16F60: mov r9, qword ptr [rip + 0x2f1ffc1]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C16FD7: mov r9, qword ptr [rip + 0x2eec34a]    0x186B03328  ;= TypeInfo:IReadOnlySparseDataSet_Common<EntityState>
+   0x183C1703E: mov rdx, qword ptr [rip + 0x2f1fee3]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C17067: mov rdx, qword ptr [rip + 0x2eec2ba]   0x186B03328  ;= TypeInfo:IReadOnlySparseDataSet_Common<EntityState>
+   0x183C170BF: mov rcx, qword ptr [rip + 0x2f069ca]   0x186B1DA90  ;= TypeInfo:Dictionary<IntKey<UnitType>, uint>
+   0x183C17141: call 0x183bff010                       0x183BFF010  ;= IntKey`1[UnitType] get_UnitType()
+### Void SetTrackProducedEntityIds(Boolean)   (0x183C17230, taille max 0x60)
+### EntityIdSet GetTrackedProducedUnits(UInt32)   (0x183C17290, taille max 0x80)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C17310, taille max 0x10)
+   0x183C17316: jmp 0x183c17320                        0x183C17320  ;= Void CleanUpHistory()
+### Void CleanUpHistory()   (0x183C17320, taille max 0xA0)
+### Void CleanUpHistory(ConditionStatsContextType)   (0x183C173C0, taille max 0xC0)

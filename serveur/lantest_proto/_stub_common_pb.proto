@@ -1,0 +1,9 @@
+syntax = "proto3";
+package common_pb;
+option csharp_namespace = "LanTest.CommonPb";
+
+message AICheatModifier {}
+message FreeUnitRotationConfig {
+  repeated uint32 unit_list                               = 1;
+  optional int64     unix_time_start_seconds              = 2;
+}

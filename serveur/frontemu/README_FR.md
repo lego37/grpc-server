@@ -3,6 +3,10 @@
 Ce dossier contient un **serveur "front" réimplémenté à partir du protocole réel du jeu**
 (schéma protobuf extrait du binaire, pas deviné depuis Wireshark).
 
+> Guides courts : [fonctionnement du serveur](FONCTIONNEMENT_FR.md) /
+> [how it works](FONCTIONNEMENT_EN.md) et
+> [se connecter au serveur](CONNEXION_FR.md).
+
 ## Contenu
 
 | Fichier | Rôle |
@@ -16,13 +20,14 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 | `front_emu.log` | **journal de toutes les conversations** (ce que le client envoie/reçoit) |
 | `frida_hooks.js` + `ba_trace.mjs` | trace client (`frida_trace.log`) : protocole, VIS, IA |
 | `frida_asm.js` + `ba_trace_asm.mjs` + `asm_hooks.json` | trace assembleur (`frida_asm.log`) : appels horodatés à la ms |
-| `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (patch Frida, voir « Replays ») |
-| `replay_patch.mjs` | patch Frida du replay (exécuté **depuis le dépôt**, chemins relatifs) |
+| `lancer_replay.bat` + `replay_launch.py` | joue un `.rep` en jeu (délégué au lanceur unifié, voir « Replays ») |
+| `replay_patch.mjs` | patch Frida du replay : entrée smoke test + vitesse 1× (exécuté **depuis le dépôt**, chemins relatifs) |
 | `analysis\ba_exc.js` + `analysis\frida_run.mjs` | trace des **exceptions** (`frida_exc.log`) : type, message, pile managed + pile native. Lancement : `node analysis\frida_run.mjs analysis\ba_exc.js` |
-| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
+| `analysis\autotest.py` | pilote le jeu sans clavier : `shot`, `click X Y`, `rclick X Y`, `drag X1 Y1 X2 Y2`, `key F1`, `keys F1,F3`, `focus`, `wait` (coordonnées = pixels image ×2) |
 | `analysis\resolve.py` | RVA → méthode (symbole le plus proche dans `names_index.tsv`) |
 | `analysis\proto_inventory.md` | **inventaire complet du protocole** (généré) : chaque champ des enveloppes, traité ou non, et la réponse émise |
 | `analysis\ports_probe.py` | relève les ports réellement ouverts par le jeu (`--watch 300`) |
+| `analysis\OUTILS_FR.md` | **mode d'emploi des outils** : pilotage du jeu, tests serveur, journaux, Frida, assets, replays, archivage |
 
 ## Lancer
 
@@ -30,8 +35,36 @@ Ce dossier contient un **serveur "front" réimplémenté à partir du protocole 
 E:\Battle Aces (Beta)\work\serveur\frontemu\lancer_frontemu.bat
 ```
 
+### Lanceur unifie (recommande)
+
+```bat
+serveur\frontemu\lancer_battle_aces.bat
+serveur\frontemu\lancer_battle_aces.bat -Replay dernier
+serveur\frontemu\lancer_battle_aces.bat -Stop
+```
+
+Le lanceur fait, dans l'ordre :
+
+1. verifie que Steam tourne et **repare**
+   `HKCU\Software\Valve\Steam\ActiveProcess` si SmartSteamEmu y a laisse ses
+   DLL (sauvegarde dans `%TEMP%\steam_activeprocess_backup_*.txt`) ;
+2. verifie le proxy relais et la vraie `steam_api64_o.dll` signee Valve ;
+3. demarre FrontEmu sur `10148` s'il n'ecoute pas deja (journal
+   `front_emu.log`, options `--feature-flags 15`) ;
+4. lance `Battle Aces.exe` en direct avec
+   `-frontoverride 127.0.0.1:10148 -logFile %TEMP%\ba_retail.log`
+   (jamais SmartSteamLoader) ;
+5. `-Stop` ferme le client et FrontEmu **seulement s'il l'a demarre**.
+
+Le detail du piege SmartSteamEmu et la preuve du ticket Valve sont dans
+[`../analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md`](../analysis/STEAM_REGISTRE_SMARTSTEAMEMU_FR.md).
+`-ServeurSeul` lance uniquement le serveur.
+
 Le serveur écoute sur `0.0.0.0:10148` (l'adresse que le jeu attend déjà d'après
 `frontconfig-client.toml`).
+
+> Guide pas à pas (connexion locale, deuxième PC, VPN, dépannage, sans
+> secrets) : [`CONNEXION_FR.md`](CONNEXION_FR.md).
 
 Options utiles :
 
@@ -172,8 +205,10 @@ Détails importants :
 - **identités distinctes** : deux instances qui annoncent le même `steam_id`
   (même émulateur Steam) reçoivent du serveur `id+1` / `« nom (2) »`, sinon
   les deux clients se croiraient joueur 1 (un seul camp joue) ;
-- **GameData** : le témoin (replay) sert de gabarit ; chaque armée reçoit le
-  `PlayerHandle` du login d'un joueur et le deck envoyé dans `ready_to_start` ;
+- **GameData** : le témoin (replay) sert de gabarit ; l'armée `i` reçoit le
+  joueur de `role_slot == i` (armées 0/2 = alliance 0, 1/3 = alliance 1) avec
+  le deck envoyé dans `ready_to_start`. Un échange de slots dans le salon se
+  retrouve donc dans la partie : même équipe **et** même point de départ ;
 - **démarrage** : `GameRoom.expected_humans` empêche la simulation de partir
   tant que le 2e joueur n'est pas connecté au service de partie.
 
@@ -184,6 +219,44 @@ python test_patches.py     :: tests unitaires (dont l'appariement LAN)
 python smoke_lobby.py      :: salon, bout en bout gRPC (1 client)
 python smoke_lan.py        :: appariement 2 clients, bout en bout gRPC
 ```
+
+### Garde `change_mode` et salon 2v2 (21/10)
+
+`LOBBY_SIZE` fixe 1v1 = 2 joueurs et 2v2 = 4. `change_mode` refuse un mode
+dont la capacité est inférieure au nombre de joueurs déjà présents
+(`change_mode refuse : N joueur(s) pour un mode a M place(s)`) et renvoie
+l'état inchangé ; le passage 2v2 -> 1v1 n'est donc autorisé qu'à 2 joueurs.
+Test UI : salon 2v2 4/4 (hôte + 3 invités `smoke_custom_guest.py --count 3
+--mode 2`), clic sur 1v1 -> refus, l'écran reste en 2v2 avec 4 membres.
+
+**Redémarrer FrontEmu après toute modification de `front_emu.py`.** Un
+processus démarré avant l'ajout du garde accepte le mode invalide ; le client
+reçoit alors un `LobbyState` 1v1 avec 4 membres et lève
+`ArgumentOutOfRangeException: Lobby player Invite2 has role slot 2 with only 2
+available slots` -> « ERREUR INATTENDUE ». C'est arrivé le 21/10 avec le
+serveur 10148 démarré à 16:22:51 (garde ajouté à 17:10:12) ; après redémarrage,
+le même clic est refusé proprement.
+
+Tests : `smoke_lobby_capacity.py` (capacités, promotion, dissolution, garde)
+et `smoke_custom_guest.py --count 3 --mode 2` (invités gRPC ; pas de canal
+partie, donc armées inactives).
+
+### Échange de slots 2v2 : équipes dans la partie (21/10)
+
+Le glisser-déposer de l'UI envoie
+`update_member { player_to_change, role_slot, swap_with_player }`. Le serveur
+échange les deux `role_slot` **sans** affecter le slot cible avant l'échange
+(sinon les deux membres se retrouvent sur le même slot et l'hôte disparaît de
+l'UI), puis `prepare_lobby_game_data` place chaque joueur sur l'armée de son
+slot — pas dans l'ordre d'arrivée. C'est indispensable : l'armée `i` du témoin
+porte l'alliance `i % 2` et le point de départ de la carte. Avant le
+correctif, le salon affichait la nouvelle équipe mais la partie démarrait avec
+les camps de l'ordre d'arrivée (GameData identique avant/après le swap).
+
+Vérifié hors jeu par `smoke_lobby_capacity.py` étape 5b (4 clients gRPC 2v2 :
+échange hôte<->B -> armées `[B, A, C, D]`, alliances `[0, 1, 0, 1]`, puis
+échange inverse) et `smoke_lobby_actions.py` étape 2c (1v1 : armées
+`[invité (slot 0), hôte (slot 1)]`).
 
 ## Matchmaking / IA (1vAI)
 
@@ -508,6 +581,476 @@ serveur remplace automatiquement un profil muet (1 ou 8) par le profil de la
 de 17 (`Easy`, effectivement très passive : elle construit puis ne défend pas)
 à 18 (`Normal`).
 
+### Didacticiel 2 (mode 100) : plantage `aiprogram.dll` — résolu (24/10/2026)
+
+**Symptôme.** Le didacticiel 2 (`MODE_TEMP_FTUE_TUTORIAL2`, mode 100) plantait
+le client quelques secondes après le début de la mission, à chaque essai :
+
+```
+SimException: =>(aiprogram.dll) GetAIInputAction
+  -> AIUpdateSimFrame
+  -> GameAssembly...
+Unhandled exception ... aiprogram.dll (+0xe383):
+  0xC0000005: Access violation reading location 0x0000000000003FF8
+```
+
+Le plantage se produit après `-- [Objectives] - Start Mission - Tutorial 2` et
+`Enter Objective: 1_1_ShowIntelligenceBar`, pas au chargement de la carte.
+
+**Preuves (trois journaux + désassemblage).**
+
+| Source | Ce qu'on y lit |
+| --- | --- |
+| `front_emu.log` (ancien essai, 00:14:42-00:14:52) | partie mode 100, 2 armées ; le joueur publie **12 puis 101 `create_entity`** aux frames **41 et 42** (113 entités pour `army_id: 1`) ; l'hôte IA ne se connecte qu'à **00:14:46**, rejoint à la frame **99**, reçoit `game_started` puis les frames **100+** ; l'IA envoie `join_army` à la frame 100 puis ses premières commandes aux frames 101/133/143, et le client meurt à 00:14:48 |
+| `frida_trace.log:59728` | `CRASH access-violation`, `instr aiprogram.dll+0xe383`, `mem_addr 0x3ff8`, `r8=0x3ff8`, `rdi=0x3ff0` |
+| `frida_trace.log:59729` | `CRASHBT ["aiprogram.dll+0x56756","0x2"]` (pile native tronquée sur cet essai) |
+| `frida_trace.log:18496-18497` | même crash lors d'un autre essai (09:51:31), avec la pile complète : `aiprogram.dll+0x56756` -> `+0xd599` -> `+0x1b5a48` -> `+0xe1a2` -> `GameAssembly.dll+0x37bafd2` (`AIUpdateSimFrame`) |
+| `frida_asm.log` | même faute à 00:14:48.196 |
+| `Player.log` | `Start Mission - Tutorial 2`, `Enter Objective: 1_1_ShowIntelligenceBar`, puis `SimException: =>(aiprogram.dll) GetAIInputAction` |
+
+Désassemblage de `aiprogram.dll` (sha256 `14b504d4…ff19ca`, base
+`0x180000000`) :
+
+- la fonction fautive est `FUN_18000e380` :
+  `MOV RAX,[RCX]` / `SUB RAX,[R8]` / `MOV [RDX],RAX` / `MOV RAX,RDX` / `RET` ;
+  elle soustrait deux champs d'un même objet et écrit le résultat. Ici `R8`
+  vaut `0x3ff8`, d'où la lecture invalide ;
+- l'appel vient de `CALL 0x18000e380` à `0x180056751`, dans `FUN_180053530`
+  (adresse de retour `0x180056756` = `aiprogram.dll+0x56756`) ;
+- `FUN_180030590` est le résolveur de cellule d'une grille spatiale pour le
+  composant `0xc05d7aa5`. Avec `RDI = 0x3ff0`, il renvoie l'entrée nulle du
+  chunk et l'index de cellule **0x3ff** : la simulation IA interroge une case
+  qui n'a jamais été allouée.
+
+**Cause racine.** Le serveur lançait la partie pour le joueur humain à la frame
+0, mais l'hôte IA ouvre sa `GameConnection` **2 à 5 s plus tard** (le temps que
+le client démarre le processus IA). Avant le correctif, `ready_to_play`
+renvoyait seulement `game_started` au nouveau venu : l'IA commençait sa
+simulation à la frame courante (99/100) et ne recevait **jamais** les trames
+0-98. Dans le didacticiel 2, ces trames contiennent les 113 `create_entity`
+scriptés des frames 41-42 (les unités ennemies du tutoriel). L'IA et le joueur
+n'avaient donc pas le même monde ; la requête spatiale de l'IA est partie sur
+une cellule inexistante et `aiprogram.dll` a déréférencé `0x3ff8`.
+
+Pourquoi les autres modes fonctionnaient : en 1v1/2v2 classiques, l'IA se
+connecte elle aussi vers la frame 50-100, mais les actions publiées avant son
+arrivée (`join_army`, quelques commandes) ne créaient pas d'entités : la
+simulation IA retrouvait les unités dans les `initial_actions` du GameData et
+la dérive restait tolérable. Dans le didacticiel 2, les 113 `create_entity`
+des frames 41-42 modifient la population même du monde ; l'IA qui ne les a pas
+vues interroge une grille spatiale qui n'a pas ces entités. Le didacticiel 1
+n'a pas d'armée IA ennemie : son hôte IA se déclare prêt **avant** le joueur
+et attend `game_started` à la frame 0, donc il ne rate rien.
+
+**Premier correctif (24/10/2026) : attendre l'hôte IA avant la frame 0
+(nécessaire, mais insuffisant).** Le rattrapage d'historique corrigeait le
+premier lancement, mais restait un pansement : à la **deuxième partie d'un même
+processus client**, l'IA native garde l'état de la partie précédente et le rejeu
+la faisait déraper de nouveau (`SimException: =>(aiprogram.dll)
+GetAIInputAction` vers la frame 240). Le vrai serveur, lui, n'envoie
+`game_started` que lorsque **tous** les participants sont prêts. `GameRoom`
+expose donc :
+
+- `human_state()` : `ready` / `waiting` / `none` selon les joueurs humains
+  attendus (`expected_humans`, renseigné par les salons LAN) ;
+- `ai_state()` : compte les armées IA (`ai_profile_id` non nul) du GameData
+  servi et vérifie qu'autant d'hôtes IA sont connectés **et** prêts ;
+- le handler `ready_to_play` : tant que `human_state()` ou `ai_state()` vaut
+  `waiting`, il ne lance rien et journalise l'attente. Dès que les deux sont
+  prêts, il envoie `game_started` à tout le monde et démarre la boucle à la
+  frame 0.
+
+L'hôte IA se connecte même sans `game_started` : l'attente ne crée donc aucun
+interblocage (observé : joueur prêt à 15 s, hôte IA à 20 s, partie lancée à 20 s).
+
+**Reste le profil data-driven.** Ce correctif ne suffit pas : le 24/10 à 15:28
+puis 16:47, le tuto 2 plante encore avec le profil 5, vers la frame 2191
+(`2_2_UpgradeFoundry`). Le `SimException` n'est pas fatal — le jeu continue et
+les objectifs peuvent avancer — mais l'IA cesse ensuite d'émettre des inputs et
+la manche n'est plus jouable normalement. Le correctif définitif est le forçage
+du profil natif 1, documenté plus bas.
+
+Extraits du journal (24/10) :
+
+```
+[02:04:15]     ready_to_play (joueur) : en ATTENTE de l'hote IA (le sim ne doit pas demarrer sans lui)
+[02:04:20]     ready_to_play (IA, humains=ready, IA=ready) -> game_started
+[02:04:20] === partie : boucle lockstep demarree (20 fps, pas de 50 ms)
+```
+
+**Rattrapage d'historique : conservé pour les vraies connexions tardives.**
+`GameRoom.history` (une entrée par trame publiée) et
+`attach_late_session(s)` restent utiles au 2e joueur LAN, au client qui se
+reconnecte ou à un hôte IA qui arriverait après un `game_started` déjà envoyé
+(cas anormal). Ils ne sont plus le mécanisme principal :
+
+- `history` est construit une seule fois par frame dans `GameRoom._run` ;
+- seules les sessions **`ready` et `started`** reçoivent les trames live (sans
+  ce filtre, l'hôte IA pouvait recevoir les trames 100+ avant son
+  `game_started`) ;
+- `start()` et `reset_if_empty()` vident `history` à chaque nouvelle partie ;
+- un garde (`if s.started: return 0`) empêche un second `ready_to_play` de
+  rejouer l'historique une deuxième fois.
+
+**Vérifications.**
+
+| Test | Résultat |
+| --- | --- |
+| Didacticiel 2, `--feature-flags 2` (tuto 1 terminé), 24/10 01:00 | IA rejoint à la frame 100 ; **99 trames rejouées** (dont 0, 1, 41, 42 et 99) ; actions IA aux frames 100, 135, 145, 265, 400, 541, 955, 1095, 1236, 1360, 1375, 1455, 1545… ; **aucun `SimException`**, partie toujours vivante après plus de 4 min et 3 900 trames ; capture : unités et objectifs normaux |
+| 1v1 vs IA, mode 1, 24/10 01:08 | IA rejoint à la frame 99 ; `game_started + 99 trame(s) de rattrapage` ; actions IA dès la frame 100 ; aucun plantage, capture de partie normale |
+| Didacticiel 1, mode 3, 24/10 01:18 | l'hôte IA se déclare prêt avant le joueur et attend ; `game_started` à la frame 0 pour les deux ; objectif `2_Expand_2_Built` atteint, frames 1 199+ sans exception |
+| **4 parties consécutives, même processus client, 24/10 02:04-02:35** | 02:04:15 joueur prêt → 02:04:20 IA prête → frame 0 ; 02:19:35 → 02:19:40 ; 02:29:28 → 02:29:33 ; 02:35:23 → 02:35:28 (« entraînement contre IA »). Aucun `SimException`, parties jusqu'à la frame ~11 104 ; l'ancien crash survenait vers la frame 240 de la 2e partie |
+
+**Écarts avec les données retail — corrigés le 24/10/2026.** Les
+ScriptableObjects FTUE ont été décodés avec UnityPy
+(`analysis/dump_ftue_assets.py`, sorties dans `analysis/ftue_assets/`) :
+
+- `GameModeConfig_TEMP_FTUE_TUTORIAL2.asset` -> `GameMode=100`,
+  `GameDataProvider=FTUEGame_II`, `PrimaryGameScene=RGameFTUE` ;
+- `FTUEGame_II.asset` : `GameLengthOverride=3600`, ressources de départ 400,
+  supply 200, `WorkerBuildTime=60`, `AiAutoJoin=0`,
+  `TotalFundTimeInMin=60`, deck joueur `75,74,76,0,77,0,80,0`, deck ennemi
+  `75,74,76,0,0,0,58,0`, `EnemyAIProfile._id=5` ;
+- `RGameFTUE.asset` a pour `DisplayName` **`RGame1v1`** et pointe sur la scène
+  `RGame1v1` (GUID `e5faefad…`), dont les `InitialUnits` de
+  `RGame1v1_MetaData.asset` correspondent exactement aux 10 actions initiales
+  servies par le gabarit.
+
+Le GameData servi par FrontEmu (gabarit replay) utilisait `aiAutoJoin=True`,
+`gameLength=540`, 400/400 au départ dans les deux tutos, 60 s de construction
+d'ouvrier et 480 s de financement. Ces écarts n'étaient pas responsables du
+plantage, mais ils rendaient les manches injouables (tuto 1 sans ressource de
+départ, partie coupée à 9 min).
+
+**Correctif définitif (24/10/2026, 18:02) : forcer le profil NATIF 1 en FTUE.**
+Le profil 5 déclaré par `FTUEGame_II.asset` est un bot **data-driven** : il garde
+un handle périmé dans une liste de groupe tactique et lit `SimPositionComponent`
+sur une entité morte, d'où la lecture de `0x3ff8`. L'IA native du didacticiel
+(profil 1, `aiprogram.dll`, pilotée par le script de mission) ne fait pas cette
+lecture. `prepare_game_data` remplace donc tout profil d'IA en mode FTUE par
+`AI_PROFILE_FTUE = 1`, sauf `--ai-profile N` qui reste prioritaire :
+
+```
+IA : mode FTUE -> profil 5 remplace par le profil natif 1
+ai_assignment_notification -> armee 1, joueur "Robot d'entrainement", profil IA 1
+```
+
+Le profil reste **présent** (sinon `ai_armies()` est vide, aucun hôte IA n'est
+demandé et le cercle jaune reste vide). Hors modes 3 et 100, rien ne change :
+les profils du client sont conservés, hors profils muets 1/8.
+
+| Test | Résultat |
+| --- | --- |
+| Tuto 1, profil 1, 17:52-18:01 | manche jouée jusqu'au bout ; `tutorial_01_complete` à 18:01:56 ; `feature_flags` 0x0 → 0x2 |
+| Tuto 2, profil 1, 18:02-18:11 (10 783 frames) | manche jouée jusqu'au bout ; `tutorial_02_complete` à 18:11:21 ; `feature_flags` 0x2 → 0xf |
+| Rejeu tuto 1, 22:34-22:37 | `tutorial_01_complete` renvoyé de nouveau ; aucun blocage serveur |
+
+### Surcharges retail des didacticiels (`--ftue-data`)
+
+`front_emu.py` applique désormais `FTUE_GLOBAL_RETAIL` au `GlobalConfig` du
+GameData servi pour les modes 3 et 100, et porte le `fund_source` de chaque
+unité initiale à 3600 s (`TotalFundTimeInMin=60`). Les entiers de config sont
+en virgule fixe 32 bits (`secondes << 32`).
+
+| Valeur | Tuto 1 (mode 3) | Tuto 2 (mode 100) |
+| --- | --- | --- |
+| `GameLengthOverride` | 3600 s | 3600 s |
+| ressources de départ | 0 / 0 | 400 / 400 |
+| `SupplyCapacity` | 300 | 200 |
+| `WorkerBuildTime` | 5 s | 60 s |
+| `AiAutoJoin` | false | false |
+| `HqHealthIncreasePerSupply` | 0 | 0 |
+| `CallForHelpDistance` | 20 | 20 |
+| `MaxEntityFollowDistance` | 100 | 100 |
+| financement initial | 3600 s | 3600 s |
+
+Défaut : `--ftue-data playable` (manche retail jouable : 400/400 et 600 s,
+soit 10:00). `--ftue-data asset` sert les valeurs **littérales** des assets
+(3600 s, et 0/0 au didacticiel 1) ; `--ftue-data template` conserve l'ancien
+comportement (GameData du replay témoin) pour comparer. Les trois modes sont
+journalisés :
+
+```
+FTUE : GlobalConfig retail du mode 3 applique (...)
+FTUE : fund_source de 10 unite(s) initiale(s) porte a 3600 s
+```
+
+Vérifications réelles du 24/10 :
+
+| Test | Résultat |
+| --- | --- |
+| Tuto 1, données retail, 03:39-03:43 | `game_started` frame 0 pour joueur et IA ; chrono 3600 s ; 0/0 puis progression ; objectifs `2_Expand_*` ; aucun `SimException` |
+| Tuto 2, données retail, 03:54-04:13 | `game_started` frame 0 ; 400/400 ; chrono 3600 s ; objectifs progressant ; barre de renseignements après `key SPACE post` ; aucun `SimException` |
+
+Captures : `analysis/ftue1_retail.png`, `analysis/ftue1_placed.png`,
+`analysis/ftue2_ingame.png`, `analysis/ftue2_space.png`.
+
+### Profil d'IA des didacticiels : forcer le profil NATIF 1
+
+Le client demande `ai_profile_id: 1` pour le tuto 1 et `5` pour le tuto 2. Le
+profil 1 s'appelle « Reserved ID for other native non data driven AI »
+(`enable: 0`, `config/tuning 0:0`) : dans une partie **normale**, FrontEmu le
+remplaçait par le profil 6 (« Normal Bot I ») pour éviter une IA inerte. C'était
+une erreur en didacticiel : le profil 1 est l'**IA native du tuto**, pilotée par
+`aiprogram.dll` et le script de mission.
+
+Le profil 5 du tuto 2, lui, est un bot data-driven : il plantait
+(`SimException` `0x3ff8`) et cessait ensuite d'émettre des inputs. Les deux
+tutos sont donc servis en profil 1, quel que soit le profil envoyé par le
+client :
+
+```
+IA : mode FTUE -> profil 5 remplace par le profil natif 1
+IA : mode FTUE -> profil natif 1
+```
+
+`--ai-profile N` reste prioritaire (tests et instrumentation). Le remplacement
+automatique des profils muets 1/8 reste actif **hors FTUE** uniquement.
+
+**Didacticiel 1 : entrer dans le rayon d'aggro.** Avec l'IA native, la vague de
+15 Wasps apparaît à `(74.55, 54.66)` et reste immobile tant que le joueur ne
+l'approche pas. `minEntityAgroRange` vaut **10 unités** ; le marqueur jaune de
+`3b_AttackEnemy_Stage_1_Step_3_Target_Choke` est à environ **10.9 unités** du
+centre de la vague. Un attack-move pile sur le marqueur (relevé du 24/10
+05:16 : `(69.8, 44.8)`) s'arrête donc juste hors de portée, la vague n'engage
+pas et `Step_4_KillAny` finit en `DependencyFailed` en boucle. Mesure de la
+manche réussie du 24/10 17:52 : un attack-move à `(74.1, 46.1)`, soit **8.5
+unités**, déclenche l'aggro ; la vague vient au contact et les 15 kills sont
+possibles. C'est un défaut du scénario retail (le marqueur est mal placé pour
+une IA native passive), pas du serveur : rien n'est forcé côté FrontEmu.
+
+**Correctif optionnel `--ftue-wave-fix`.** Pour les tests automatisés (pas de
+souris pour viser `(74.1, 46.1)`), FrontEmu sait replacer la vague dans le
+cercle : les `create_entity` de l'armée 1 dont la position est
+`Team_0_Choke` sont déplacés à **5 unités** du centre au tuto 1 et **9.5** au
+tuto 2 (l'armée du joueur occupe le centre), en direction du choke. Le drapeau
+est **désactivé par défaut** : le comportement retail (vague à
+`(74.55, 54.66)`, joueur libre de son attaque) reste intact.
+`test_ftue_vague_dans_le_cercle` verrouille les deux modes, l'armée 1
+uniquement, et l'intégrité de la base ennemie du tuto 2 (`-92.4, -72.1` et
+`-87.09, -65.56`). Utilisation :
+
+```
+python front_emu.py --ftue --ftue-wave-fix
+```
+
+**Régression du 24/10 05:56.** Le commit `8040886` a retiré le profil en FTUE en
+s'appuyant sur une lecture erronée de `FTUEGame.asset` (mode 3 ne déclare aucun
+`EnemyAIProfile`). Conséquence : plus d'`ai_armies()`, plus
+d'`ai_assignment_notification`, armée 1 sans joueur connecté et **cercle jaune
+vide** dans les deux didacticiels (essais de 05:10 et 05:17). Le profil doit
+donc rester présent, mais forcé à 1. `test_ftue_profile_natif` verrouille les
+modes 3 et 100 → `[1]` avec `ai_armies() == 1`, et vérifie qu'un mode hors FTUE
+(mode 1, profil 5) n'est pas altéré.
+
+### Assignation de l'IA : état par partie, pas un cache de session (24/10/2026)
+
+`ai_assign` (faut-il envoyer `ai_assignment_notification` au client pour qu'il
+ouvre l'hôte IA ?) était calculé **une seule fois** puis conservé pour toute la
+vie du serveur. C'était un cache de session alors que la valeur dépend du
+GameData de la partie courante :
+
+| Heure | Partie | GameData | `ai_assign` réel | Effet |
+| --- | --- | --- | --- | --- |
+| 05:10 / 05:17 | tuto 1, profil 1 retiré | 0 armée IA | `False` (mémorisé) | attendu, mais le cache reste |
+| 05:41 | tuto 2, profil 5 conservé | 1 armée IA | `False` (cache) | pas de notification ; grâce de 20 s ; `game_started` à 05:42:02 sans IA |
+| 06:07 | 1v1, profil 6 servi | 1 armée IA | `False` (cache) | `ready_to_play` 06:07:20 → grâce expirée 06:07:40 → partie sans IA |
+| 06:09 | 1v1, profil 6 servi | 1 armée IA | `False` (cache) | `ready_to_play` 06:09:29 → grâce expirée 06:09:49 → partie sans IA |
+
+Les journaux ne montrent ni `IA : assignation ...` ni
+`ai_assignment_notification` à 05:41:34, 06:07:12 et 06:09:20, alors que les
+dumps `03_20261024-054129_mode100.json`, `04_20261024-060707_mode1.json` et
+`05_20261024-060915_mode1.json` contiennent bien une armée avec
+`ai_profile_id` (5 puis 6). Le serveur attendait donc 20 s un hôte IA qu'il
+n'avait jamais demandé, puis démarrait sans IA — d'où l'impression que « l'IA
+met un temps considérable à se déclarer prête » hors didacticiel.
+
+**Correctif.** `refresh_ai_assign(cfg)` recalcule la valeur à **chaque
+`join_game`** :
+
+- `--ai` / `--no-ai` sont mémorisés dans `cfg.ai_assign_force` et restent
+  prioritaires à chaque partie ;
+- sans option, `ai_assign = bool(ai_armies(cfg))` pour le GameData courant ;
+- le journal indique désormais explicitement le calcul :
+
+```
+IA : assignation ACTIVE (GameData = 1 armee(s) avec ai_profile_id)
+ai_assignment_notification -> armee 1, joueur "Robot d'entrainement", profil IA 1
+```
+
+Tests de non-régression : `test_ai_assign_par_partie` (recalcul avec puis sans
+armée IA, priorité `--no-ai`) et `test_ftue_profile_natif` (modes 3 et 100
+forcés au profil natif 1, mode 1 inchangé).
+
+**Constat à surveiller : défaite puis notification de fin.** Le 24/10 à
+03:43:34, avec le profil 6, le bot a gagné (`winning_alliance_id: 1`, frame
+4162) et le client a quand même envoyé `tutorial_01_complete` neuf secondes
+plus tard (03:43:43). Le script du tutoriel valide ses **objectifs**, pas le
+résultat du match : le serveur a donc avancé le flag. Avec le profil 1 restauré,
+cette configuration ne devrait plus se produire (l'IA native ne gagne pas la
+manche). On ne conditionne pas le flag à une victoire : le client est
+l'autorité sur la complétion du tutoriel, et un garde serveur risquerait de
+bloquer un tuto terminé autrement. À rouvrir si le cas réapparaît.
+
+> Note : `history` n'est pas borné (une entrée par frame pendant toute la
+> partie). Aux durées actuelles (540 s, ~10 800 trames) la mémoire reste
+> négligeable ; à borner si un mode à parties très longues est ajouté.
+
+## Feature flags : trois ensembles distincts (24/10/2026)
+
+Le mot « feature flag » recouvre **trois** mécanismes différents. Les confondre
+fait perdre des heures : le serveur peut très bien annoncer `2v2 = true` dans
+`ServerFlags` et le menu rester verrouillé à cause d'un bit de compte.
+
+### 1. Déblocages du compte : `AccountData.feature_flags` (uint64)
+
+C'est le masque que le client lit au login (`[Account] - Checking to see if
+completed Tutorial: ...`) et à chaque `reconcile_progression_response`. Il est
+servi depuis `--feature-flags` et, depuis le correctif du 24/10, avancé par le
+serveur quand un didacticiel se termine.
+
+| Bit | Valeur | `common_pb.FeatureUnlockBit` | Rôle |
+| --- | --- | --- | --- |
+| 0 | `0x01` | `ProvingGroundsComplete` | **seul bit testé par `IsFeatureUnlocked` dans ce build** |
+| 1 | `0x02` | `Tutorial01Complete` | didacticiel 1 terminé |
+| 2 | `0x04` | `Tutorial02Complete` | didacticiel 2 terminé |
+| 3 | `0x08` | `OnboardingExperienceComplete` | FTUE terminé |
+| 4 | `0x10` | `VipAccount` | compte VIP |
+| 5 | `0x20` | `RbpAccount` | battle pass payant |
+
+`AccountService.HasFeatureFlag(FeatureUnlockBit)` est **correct** : il fait un
+décalage variable (`1 << bit`) et teste le bon bit. C'est la fonction à utiliser
+pour interpréter un masque. En revanche `AccountService.IsFeatureUnlocked(...)`
+est un **stub** dans ce build :
+
+```
+AccountService.IsFeatureUnlocked(UInt64, GameFeatureFlags)   0x183E2E610
+  and  dl, 1                     ; rdx = featureFlags
+  movzx eax, dl
+  ret
+
+AccountService.IsFeatureUnlocked(GameFeatureFlags)           0x183E2E5D0
+  mov  rax, [rcx+0x10]           ; AccountService -> ProfileCache
+  mov  rax, [rax+0x80]           ; -> AccountData
+  mov  rax, [rax+0x18]           ; -> feature_flags
+  and  al, 1                     ; ignore le GameFeatureFlags demandé
+  ret
+```
+
+`GameFeatureUnlockVM.RefreshViewModel` (`0x183CD61F0`) est compilé avec cette
+version inline : il parcourt `_requiredFeatureFlags` mais ne lit jamais la
+valeur de l'enum, il teste `[AccountData+0x18] & 1` à chaque tour (le `xor dil,
+dil` sur échec est le seul état qui change). **Conséquence : dans ce build, le
+déverrouillage de toutes les tuiles du menu (2v2, parties personnalisées, …)
+dépend uniquement du bit 0**, quel que soit `GameFeatureFlags` demandé.
+
+### 2. Fonctionnalités serveur : `ServerFlags`
+
+`LoginResponse.server_flags` est un message distinct (`front_pb.ServerFlags`) :
+`two_vs_two_enabled` (1), `custom_games_enabled` (2), `spectating_enabled` (3),
+`eu_region_enabled` (4). FrontEmu les sert **tous à `true`** depuis le login.
+Ils pilotent la *disponibilité* (boutons de file, région), pas le cadenas de
+déblocage : `FeatureToggles.get_Is2v2Enabled` lit directement
+`ServerFlags+0x18`, sans passer par le compte.
+
+### 3. Fonctionnalités de partie : `GameFeatureFlags`
+
+Enum séparé (`RGame/Uncapped/GameFeatureFlags.cs`) : `Custom1v1 = 1`,
+`Pvp2v2 = 2`, `Custom2v2 = 4`, `FreeUnitRotation = 8`. C'est ce que les prefabs
+passent à `GameFeatureUnlockVM._requiredFeatureFlags`… et c'est justement
+l'argument que le stub ignore. Ne pas le confondre avec `FeatureUnlockBit`.
+
+### Pourquoi le menu est resté « ancien » après le didacticiel 2
+
+Chaîne observée le 24/10 à 02:33:45 (`front_emu.log` 222548-222552) :
+
+```
+<<< tutorial_part_complete_notification { tutorial_02_complete { } }
+    tutorial part complete : part=(?)                 <-- bug du handler
+<<< reconcile_progression_request { }
+    reconcile_progression -> ... feature_flags=0x2    <-- masque figé au lancement
+>>> reconcile_progression_response { ... feature_flags: 2 ... }
+```
+
+Le client avait bien envoyé `tutorial_02_complete`, mais :
+
+1. le `.proto` réel déclare `oneof tutorial_part { tutorial_01_complete = 10;
+   tutorial_02_complete = 11; }`. Le `.proto` extrait a perdu le `oneof` (les
+   deux champs sont `optional`) : `WhichOneof("tutorial_part")` lève
+   `ValueError`, le handler retombait sur `part=(?)` et **ne touchait pas aux
+   flags** ;
+2. le serveur avait été lancé avec `--feature-flags 2`, donc le masque restait
+   `0x2` pour toute la session. Or `0x2` n'allume pas le bit 0 : le client
+   logue `Checking to see if completed Tutorial: False` et `GameFeatureUnlockVM`
+   garde les tuiles 2v2 / personnalisées verrouillées. Le message serveur
+   « tutoriel terminé : True » était trompeur (il testait `0x2`), il affiche
+   maintenant séparément le bit 0 et les bits des didacticiels.
+
+Le menu complet a déjà été observé avec `--feature-flags 15` (`0x0F`) : le
+client logue alors `account_data.feature_flags = 0xf` et les tuiles 2v2 /
+parties personnalisées sont présentes et déverrouillées.
+
+**Preuve visuelle (24/10/2026, 03:28).** Serveur relancé avec
+`--feature-flags 15`, puis **client relancé à froid** (`launch_test.ps1 -Keep
+-Wait 50`, PID 9616 — ancien lanceur, déprécié depuis le 28/10/2026). Menu
+observé :
+
+- trois tuiles : **2vIA / 2v2 / 1v1**, toutes cliquables, avec le badge de rang
+  `1500` ;
+
+> **Note (06/11/2026)** : la ligue servie n'est plus une constante. Elle est
+> déduite de la note par `served_league()` / `LEAGUE_RATING_MIN` (voir
+> [`FONCTIONNEMENT_FR.md`](FONCTIONNEMENT_FR.md), « Rang et insigne »).
+> L'insigne de rang du client est dessiné depuis `MatchmakingRating.league` :
+> une ligue fixe face à une note qui évolue fait afficher un badge faux.
+> Les captures antérieures de cette section montrent donc le badge par défaut
+> du serveur, pas le rang réel de la note.
+
+- panneau de droite complet : **ACENET**, **INFOS RANGS**, **CONTRATS**,
+  **TOP QUOTIDIEN**, **TOP SAISONNIER**, **PARTIE PERSONNALISÉE** ;
+- colonne de gauche : **SAISON 0**, **DECK D'UNITÉS**, **OBJETS COSMÉTIQUES**,
+  **AMIS**.
+
+Capture : `C:\Users\lego37\AppData\Local\Temp\opencode\cold_flags15.png`
+(copie à archiver dans `analysis/` si besoin).
+
+**Une simple reconnexion ne suffit pas.** Après redémarrage du serveur avec
+`--feature-flags 15`, le client déjà lancé s'est reconnecté (log
+`account_data.feature_flags = 0xf`) mais le menu est resté **simplifié**
+(2 tuiles) : l'état de flux FTUE est mémorisé côté client pour la session. Il
+faut **quitter puis relancer le client** pour que le login reconstruise le
+menu. Autrement dit : changer les flags serveur = redémarrer serveur **et**
+client.
+
+### Correctif du handler (24/10/2026)
+
+`process_front` détecte désormais la partie avec `HasField` (fiable même sans
+`oneof`), puis :
+
+| Notification | Bits ajoutés | Effet |
+| --- | --- | --- |
+| `tutorial_01_complete` | `0x02` | didacticiel 1 terminé |
+| `tutorial_02_complete` | `0x04` **+ `0x01` + `0x08`** | sortie du FTUE, masque `0xF` si le compte était à `0x2` |
+
+Le bit 0 est ajouté à la fin du didacticiel 2 **à cause du stub ci-dessus** :
+sans lui, le menu resterait verrouillé même avec `0x0E`. Ce n'est pas la
+sémantique retail (le vrai serveur pose `ProvingGroundsComplete` à la fin des
+Proving Grounds) mais c'est la seule façon de rendre le menu complet à ce build.
+`set_feature_flags()` met à jour **les deux copies** : `cfg.feature_flags` et
+`cfg.profile.account_data.feature_flags` (sinon un `profile_request` ultérieur
+re-servirait l'ancien masque). La réponse `reconcile_progression_response`
+part immédiatement avec le nouveau masque, et le login suivant le reprend.
+
+Limite : le masque reste **en mémoire**. Un redémarrage du serveur repart de la
+valeur de `--feature-flags`. Pour ouvrir directement le menu complet :
+
+```bat
+python front_emu.py --feature-flags 15
+```
+
+puis relancer le client (le login est le seul moment où `AccountData` est lu).
+Pour un compte neuf/FTUE : `--feature-flags 0`.
+
 ## Profil, rang, battle pass
 
 `profile_request` arrive à chaque retour au menu / ouverture de l'éditeur de
@@ -596,7 +1139,47 @@ on ne peut ni afficher un prix, ni créditer le joueur. Le seul levier
 « propre » est le **`free_unit_rotation`** (bit 8 `InRotation` ci-dessous),
 qui ne demande aucune donnée Steam.
 
-Pour la rotation, la liste des clés du build est extraite :
+### App ID Steam : etat et procedure de bascule (22/10/2026)
+
+Configuration actuelle, verifiee dans le dossier du jeu :
+
+| Fichier | Valeur |
+| --- | --- |
+| `steam_appid.txt` (racine) | `480` |
+| `SmartSteamEmu/steam_appid.txt` | `480` |
+| `SmartSteamEmu/config.xml` | `AppId 480`, `ManualSteamId 76561198000...` |
+| `SmartSteamEmu/SmartSteamEmu.ini` | `AppId = 480` |
+| `SmartSteamEmu/launcher.ini` | `AppId = 480` |
+| `frontconfig-client.toml` | `bypass_steam_auth = true` |
+
+L'App ID 480 (Spacewar) est le seul utilisable tant que la licence beta est en
+pause : Steam refuse de delivrer un ticket pour l'App ID du jeu, et le client
+le journalise (`SteamLoginAsync: Failed to Get Authentication ticket from
+Steam!`) sans bloquer le login, car le FrontEmu accepte un ticket vide.
+
+Procedure de bascule vers le nouvel App ID (des qu'il sera fourni par Steam) :
+
+1. remplacer `480` par le nouvel ID dans `steam_appid.txt` (racine du jeu et
+   dossier `SmartSteamEmu`) ;
+2. `SmartSteamEmu/config.xml` : `<AppId>...</AppId>` ;
+3. `SmartSteamEmu/SmartSteamEmu.ini` et `launcher.ini` : `AppId = ...` ;
+4. relancer SmartSteamLoader (la config est relue au demarrage) ;
+5. garder `bypass_steam_auth = true` tant que la licence n'est pas active,
+   puis passer a `false` pour tester le vrai ticket Steam ;
+6. verifier dans `Player.log` : `Steam Initialized!`, l'App ID, puis l'absence
+   de `SteamLoginAsync: Failed...` ; cote serveur, `login STEAM ... ticket=N
+   octets` doit avoir N > 0.
+
+> **Verifie le 2026-11-08** : avec `bypass_steam_auth = false` et Steam reel
+> (AppID 480 force par le proxy), le client obtient un **ticket Valve reel de
+> 234 octets** et le login reussit :
+> `login STEAM : name='ilego37' steam_id=76561198090297144 ticket=234 octets`
+> (voir `Documentation/steam/16_pont_inventaire_steam.md`).
+
+Limites SSE inchangees : pas d'inventaire/devise Steam, pas de matchmaking
+Steam ; l'App ID ne change que l'identite presentee a Steam.
+
+Pour la rotation, la liste des cles du build est extraite :
 `analysis/UnitTable.asset.raw` + `analysis/hexdump_unit.py` donnent
 `UnitTable { count = 64 }` et les noms dans l'ordre
 (`1 Gunbot, 2 Wasp, 3 HQ, 4 MissileBot, 5 Worker, 6 Bomber, 7 Mortar, …`).
@@ -891,28 +1474,35 @@ replay ») : le replay est **local**. Le client contient une machine à états
 complète (`RGameSingleton+RGameReplayFileState`, `+RGameReplaySmokeTestState`,
 `Replay.LoadFromStream/Play/Seek`, `AutoSaveReplays`).
 
-### 1. Les options `-replayfiles` / `-replaysmoketest` sont INERTES
+### 1. Les options de replay : variables prouvées, noms d'arguments à retrouver
 
-Vérifié sur le vrai jeu (lancement par `SmartSteamLoader_x64.exe`, chemin
-absolu valide, argv correct) :
+**Correction du 30/10/2026** : l'ancienne conclusion « les options sont
+INERTES » était trop forte. Le désassemblage de `GameAssembly.dll` prouve que
+`ReplayFiles` (`VariableRegister+0x280`), `ReplaySmokeTest` (`+0x298`),
+`ReplayStartFrame` (`+0x288`) et `ReplayEndFrame` (`+0x290`) sont **lues** par
+la FSM (`RGameInitialState.Update`, `RGameReplayFileState`,
+`RunSmokeTestReplayUpdate`).
 
-```
-Command Line Args: ...\Battle Aces.exe -replayfiles C:\BAReplays\test.rep -replaystartframe 0 -replayendframe 1000
-(et aucune ligne "Load replay:" / "Starting replay smoke test" dans Player.log)
-```
+Ce qui est réellement établi :
 
-Cause, dans le binaire :
+- l'essai du 20/10 utilisait la forme `-replayfiles ...` (un seul tiret) ;
+- `ParseVariableArguments` (`0x183795520`) ne retient que les arguments
+  commençant par `--`, retire les deux caractères, et prend l'argument suivant
+  s'il ne commence pas par `-` ;
+- ces invocations n'ont donc jamais rempli le dictionnaire construit par
+  `ParseVariableArguments` ;
+- `ParseAliases` (`0x1837957A0`) ne reconnaît en plus que `-frontoverride` →
+  `Variable.set_Value` ;
+- `ReadVariables` pointe vers `0x6af170`, une adresse **partagée non
+  désassemblable** : on ne peut pas conclure qu'elle est vide, ni prouver le
+  mapping clé → variable.
 
-- `RGameConfigCommandLineLoader.Load` (`0x183795340`) ne fait que **stocker**
-  le dictionnaire (`this+0x10`) et les argv (`this+0x18`), puis appeler
-  `ParseAliases`.
-- `RGameConfigCommandLineLoader.ReadVariables` vaut le stub vide partagé
-  (`RVA 0x6af170`) : **personne n'applique le dictionnaire aux variables**.
-- `ParseAliases` (`0x1837957A0`) ne reconnaît qu'un seul alias :
-  `-frontoverride` → écrit directement `Variable.set_Value`.
-
-D'où : `-frontoverride` fonctionne, tout le reste est ignoré. Inutile de
-chercher un problème de guillemets ou d'antislash.
+Conséquence pratique : `-frontoverride` fonctionne ; pour les replays, il
+faut essayer la forme à double tiret, par exemple
+`--ReplayFiles C:\BAReplays\test.rep`, `--ReplaySmokeTest true`,
+`--ReplayStartFrame 0`, `--ReplayEndFrame 1000`. La casse et le nom exact des
+clés restent **non prouvés** ; un essai négatif ne suffira pas à conclure
+tant que `ReadVariables` n'est pas résolu.
 
 ### 2. Comment le jeu choisit (preuve assembleur)
 
@@ -935,17 +1525,29 @@ qui répond, `Update` sort avant (`[this+0x20] == 0`) et rien ne se passe —
 c'est pour ça qu'un premier essai de patch « sans serveur » semblait sans
 effet.
 
-`RGameReplaySmokeTestState.TransitionIn` (`0x183DF4BD0`) fait ensuite :
+`RGameReplaySmokeTestState.TransitionIn` (`0x183DF4BD0`) lance la coroutine
+`RGameSingleton.RunSmokeTestReplayUpdate`, qui fait :
 
 ```
 Path.Combine(Application.streamingAssetsPath, "SmokeTestReplay") + "*.rep"
 -> "Starting replay smoke test number of files: {0}"
--> Replay.LoadFromStream(FileStream) ; set_PlaybackSpeed(1.0) ; Play ; Seek
+-> Replay.LoadFromStream(FileStream)
+-> vitesse = ProfilingOutput ? 1.0f : 16.0f
+-> set_PlaybackSpeed(vitesse) ; Play(vitesse) ; Seek
 -> "Load replay: ..." puis "Completed replay: ..." puis Application.Quit(2)
 ```
 
-Vitesse vérifiée : constante `1.0` (f32 à `RVA 0x64E44C8`), donc lecture en
-temps réel (12289 frames ≈ 3 min 20 à 60 Hz).
+Le smoke test est **conçu pour aller vite** : la variable
+`VariableRegister.ProfilingOutput` (offset `0x2B0`) vaut `false` par défaut,
+donc le jeu choisit la constante `16.0f` (`RVA 0x64E4A90`, `00 00 80 41`).
+La constante `1.0f` est à `RVA 0x64E44C8` (`00 00 80 3F`). Le saut qui
+choisit entre les deux est à `0x183DF92A7` (`74 05`). C'est la cause du
+lecteur à ×16 observé le 26/10.
+
+`replay_patch.mjs` neutralise ce saut (`90 90`) : le replay démarre donc à
+**1×**, tout en laissant les boutons de vitesse de l'interface
+(`UIInGameReplayController`) utilisables ensuite. Détail et preuves :
+[`../analysis/REPLAY_VITESSE_FR.md`](../analysis/REPLAY_VITESSE_FR.md).
 
 ### 3. Procédure qui marche (patch Frida + dossier)
 
@@ -955,36 +1557,56 @@ work\frontemu\lancer_replay.bat
 work\frontemu\lancer_replay.bat "C:\...\AutoSaveReplays\mon.rep"
 ```
 
-Ce que fait `replay_launch.py` :
+Ce que fait le lanceur (`lancer_replay.bat` -> `lancer_battle_aces.ps1 -Replay`) :
 
 1. copie le `.rep` (argument, sinon le plus récent de `AutoSaveReplays`) dans
    `Battle Aces_Data\StreamingAssets\SmokeTestReplay\` (le dossier est vidé de
    ses `.rep` avant) ;
-2. remet `Target`/`StartIn`/`SteamClientPath*` de `SmartSteamEmu.ini` sur le
-   dossier courant (l'ini livré pointait vers un ancien `D:\`) ;
-3. lance `SmartSteamLoader_x64.exe` ;
+2. repare le registre Steam et demarre FrontEmu si besoin (voir « Lanceur
+   unifie ») ;
+3. lance `Battle Aces.exe` en direct, sans SmartSteamLoader ;
 4. lance `replay_patch.mjs` (Frida, attache le processus ~2 s après le départ)
-   qui patche 6 octets :
+   qui applique deux patchs, avec vérification des octets d'origine :
 
 ```
 0x183DEC8F6   0F 85 24 03 00 00   jne 0x183DECC20
       devient E9 25 03 00 00 90   jmp 0x183DECC20 ; nop
+
+0x183DF92A7   74 05               je 0x183DF92AE (choix de 16.0f)
+      devient 90 90               nop nop -> chemin 1.0f
 ```
 
-Le patch force la branche « ReplaySmokeTest » : le jeu charge tous les `.rep`
-du dossier, les joue avec la caméra spectateur, puis se ferme à la fin
-(`Application.Quit`). Captures d'écran du 20/10 : le match se rejoue bien
-(score, timer, unités, spectateur).
+Le premier patch force la branche « ReplaySmokeTest » : le jeu charge tous les
+`.rep` du dossier, les joue avec la caméra spectateur, puis se ferme à la fin
+(`Application.Quit`). Le second force la vitesse de départ à 1×.
+
+Revalidation du 26/10/2026 avec le vrai Steam : le replay de la partie 1v1
+solo (`ilego37-vs-Robot...15.06.36.rep`) est relu par ce chemin. Journal
+`%TEMP%\ba_retail_replay.log` : `Starting replay smoke test number of files:
+1`, `Load replay: ...`, `Completed replay: ...`, puis fermeture automatique
+du client. La barre de replay affiche **1x** ; l'horloge de partie passe de
+`09:56` à `08:16` en 100 secondes réelles, et le replay de 12 289 frames
+(≈ 3 min 20 à 60 Hz) se termine après ~3 min 20 de lecture. Il n'y a donc
+plus d'accélération ×16.
+
+`replay_launch.py` ne fait plus que déléguer au lanceur unifié ; l'ancien
+chemin SmartSteamLoader est supprimé (il detournait le registre Steam).
 
 Remarques :
 
-- l'adresse est propre au build **37822** ; à re-vérifier après mise à jour ;
+- les adresses sont propres au build **37822** ; à re-vérifier après mise à
+  jour. `replay_patch.mjs` vérifie les octets avant d'écrire et échoue
+  proprement si le build a changé ;
 - le patch est en mémoire seulement (rien n'est écrit dans le jeu) ;
 - plusieurs `.rep` dans `SmokeTestReplay\` = lus à la suite ;
 - le mode `RGameReplayFileState` (`ReplayFiles`) n'est pas utilisé : impossible
   de remplir un `string[]` sans passer par Frida, alors que le dossier suffit.
 
-## Points ouverts (à itérer)
+## Limites (registre : ../../Documentation/LEDGER/04_points_ouverts.md)
+
+> **Statut** : limites de méthode, pas des TODO. Registre : [LEDGER/04](../../Documentation/LEDGER/04_points_ouverts.md).
+
+
 
 - **Animations / atterrissage** : ⚠️ mesuré le 21/10 — le QG **ne se pose
   jamais** sur la 1ʳᵉ partie d'une session, quel que soit `--start-delay-ms`
@@ -1093,6 +1715,16 @@ Ces pièges ont coûté du temps ; ils sont ici pour ne pas les rechercher.
   tolère, mais mieux vaut le retirer (`[IO.File]::WriteAllBytes` avec
   `bytes[3..]`) pour les scripts JS. Pour le README et les fichiers accentués,
   utiliser l'éditeur, pas PowerShell.
+- **Coordonnées de clic** : `analysis/autotest.py shot` réduit l'image de moitié
+  (1920×1080 pour un client 3840×2160), donc **1 pixel de capture = 2 pixels
+  écran**. `wclick` attend des fractions du client (`x/1920`, `y/1080`) et évite
+  la conversion. Pour mesurer un bouton, `wcrop` recadre et agrandit une zone ;
+  on lit le centre sur l'image zoomée, puis on clique avec les mêmes fractions.
+  **Ne jamais réutiliser les coordonnées d'un autre écran** : le bouton
+  « COMMENCER L'ENTRAÎNEMENT » est à `y≈962` sur l'intro du tuto 1 et `y≈889`
+  sur celle du tuto 2 (70 px d'écart). La carte « W » du tuto 1 est à
+  `(105, 990)` sur la capture, soit `wclick 0.0547 0.9167` ; le clic
+  `0.039 0.930` tombait à gauche de la carte. Détails : `analysis/OUTILS_FR.md`.
 
 ## Menu de debug / console (touches livrées dans ce build)
 
@@ -1147,6 +1779,8 @@ en jeu (les touches de commandement sont celles qui manquaient) :
 | `Échap` | `CancelButton` | |
 | `Espace` | `Continue` | valider |
 
+Mettre la souris dans un bord de l'écran fera bouger la caméra, sa position peu être
+observé dans la minicarte en bas à droite de l'écran.
 À retenir pour nos tests automatiques : **F3 = abandon immédiat**, c'est le
 chemin le plus court pour atteindre l'écran de résultat (utilisé pour valider le
 correctif du débrief).
@@ -1168,7 +1802,12 @@ Côté automatisation, `analysis/autotest.py` fournit exactement ça :
 ```bat
 python analysis\autotest.py keys F1,F3          rem 0,12 s d'appui, 0,6 s entre les deux
 python analysis\autotest.py keys F1,F3 0.2 1.5  rem appui 0,2 s / pause 1,5 s
+python analysis\autotest.py rclick X Y          rem clic droit
+python analysis\autotest.py drag X1 Y1 X2 Y2    rem glisser-deposer (0,6 s)
 ```
+
+`drag` envoie 24 mouvements intermédiaires : Unity ne reconnaît pas un
+`down`/`up` sans mouvement entre les deux.
 
 Les touches sont envoyées en **scan code** (`MapVirtualKeyW` + `KEYEVENTF_SCANCODE`)
 et non en code virtuel seul. Limite mesurée le 20/10 : **le jeu ignore les
@@ -1513,8 +2152,17 @@ filtre pas sur `front_receiver`. Dumps : `analysis/d_lobby.txt`,
 
 ## Lancer le jeu nous-mêmes (utile pour tester sans embêter)
 
-Le jeu ne démarre pas via `Battle Aces.exe` seul (Steam non initialisé). Le
-lanceur est `SmartSteamEmu\SmartSteamLoader_x64.exe`, qui lit
+> **Mise à jour du 28/10/2026 — méthode actuelle.** Cette section décrit
+> l'ancienne méthode SmartSteamEmu, conservée pour l'historique. Le build
+> retail `Battle Aces (Beta) - free` démarre maintenant **directement** avec le
+> vrai Steam, le relais `steam_api64.dll` et `-frontoverride` ;
+> `SmartSteamLoader` n'est plus utilisé. Voir
+> `demarrage/05_lancement_et_diagnostic_FR.md` et
+> `demarrage/04_pannes_et_pieges_FR.md` (chemins relatifs à la racine `work/`).
+
+À l'époque de cette méthode, le jeu ne démarrait pas via `Battle Aces.exe`
+seul (Steam non initialisé). Le lanceur était
+`SmartSteamEmu\SmartSteamLoader_x64.exe`, qui lit
 `SmartSteamEmu\SmartSteamEmu.ini` (section `[Launcher]` : `Target`, `StartIn`,
 `CommandLine`) et injecte l'émulateur Steam. `SSELauncher.exe` (racine du jeu)
 écrit, lui, `SmartSteamEmu\launcher.ini` — les deux fichiers peuvent diverger
@@ -1540,12 +2188,11 @@ pas un artefact de section.
 
 Le jeu est installé à trois emplacements distinct et ne réagissent pas de la même
 manière.
-L'éditeur de jeu ce trouve là "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor"
-mais il ne dois servir que pour créer un nouveau build
 
 1. E:\Battle Aces (Beta)\Battle Aces (Beta) - free\
-   Installation la plus fiable utilisé, elle nécessite tout de même l'utilisation
-   d'un émulateur steam pour démarrer.
+   Installation la plus fiable. Depuis le 28/10/2026, elle démarre en direct
+   avec le vrai Steam et le relais, sans émulateur (voir
+   `demarrage/05_lancement_et_diagnostic_FR.md`, à la racine `work/`).
 2. E:\Battle Aces (Beta)\default
    Installation qui semble être la moins modifiée, car le jeu demande la licence
    à steam à son ouverture, mais se ferme si elle ne trouve pas de licence active
@@ -1553,3 +2200,62 @@ mais il ne dois servir que pour créer un nouveau build
    Installation qui ne nécessite pas d'émulateur pour démarrer, mais pose un
    problème à la connexion, peut-être causé par le fait que l'installation
    possède deux fichiers de plus que le précèdent
+
+L'éditeur de jeu ce trouve là "C:\Program Files\Unity\Hub\Editor\2022.3.40f1\Editor"
+mais il ne dois servir que pour créer un nouveau build
+D'autre éditeurs ont été trouvé sur D: et il a été confirmé via unity hub que les 
+dépendances ont été installé "D:\Program Files\Unity\Hub\Editor"
+
+### Les replay, une autre source d’analyse ###
+Il a été noté que l’utilisation de replay archivé pour comparer une situation c’est avéré fructueux à chaque reprise maintenant que le jeu peu jouer les replay
+Les replay archivé ne doivent pas être déplacé ou modifier, il sera préférable d’en faire une copie dans l’espace de travail
+Les replay archivé du build 37822 sont stocké
+
+## Interception des messages (mode « Burp ») et trace ASM
+
+### 1. Tap applicatif (`tap.py`)
+
+Tout message entrant/sortant passe par `tap.py` (active avec `BA_TAP=1`) :
+
+- journal **JSONL** `tap_messages.jsonl` : horodatage, sens (`in`/`out`),
+  pair, type protobuf complet, texte ;
+- **regles de reecriture a chaud** (`tap_rules.json`, recharge si mtime change) :
+
+```json
+[
+  {"dir": "out", "type": "front_pb.FrontClientConsumer",
+   "match": "connected_client_count: 1",
+   "merge": "debug_info_update { connected_client_count: 42 }"},
+  {"dir": "in", "type": "front_pb.FrontServerConsumer",
+   "match": "get_game_versions { }", "action": "drop"}
+]
+```
+
+`merge` fusionne un texte protobuf dans le message (reecriture), `drop`
+supprime le message (`apply` renvoie `None`). Test hors-ligne :
+`python tap_selftest.py` -> `merge -> 42`, `drop -> None`,
+`passthrough -> True`.
+
+Activation :
+
+```powershell
+$env:BA_TAP="1"
+python front_emu.py --port 10148 --bind 0.0.0.0 --game-address 127.0.0.1 --game-port 10148
+Get-Content tap_messages.jsonl -Tail 5
+```
+
+### 2. Trace ASM (Frida/Stalker) — `analysis/ba_asm_trace.js`
+
+Trace **les appels executes** dans une fonction et ses callees :
+
+```powershell
+$env:BA_ASM_RVA="3e86920"      # RVA (IsOwned)
+node analysis/frida_run.mjs analysis/ba_asm_trace.js frontemu/frida_asm.log
+python analysis/_asm_summary.py frontemu/frida_asm.log
+```
+
+`_asm_summary.py` convertit chaque cible en nom via `names_index.tsv`.
+Application a `SteamInventory.IsOwned` : appels a `Dictionary.FindEntry` (les
+deux caches) et `IsValid` -> confirme le corps documente. Les appels ont lieu
+**au demarrage** (login, ~91 appels) et pas seulement a l'ouverture du menu
+cosmetiques.

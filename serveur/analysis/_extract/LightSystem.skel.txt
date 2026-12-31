@@ -1,0 +1,35 @@
+### LightSystem(IGameDependenciesProvider)   (0x183C35650, taille max 0x450)
+   0x183C3567D: lea rcx, [rip + 0x2ef4c4c]             0x186B2A2D0  ;= TypeInfo:Action<ValidatedLightSignal>
+   0x183C3568E: lea rcx, [rip + 0x2eca5c3]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C356D2: lea rcx, [rip + 0x2ef4ae7]             0x186B2A1C0  ;= TypeInfo:List<ActiveLight>
+   0x183C356E3: lea rcx, [rip + 0x2ef4ac6]             0x186B2A1B0  ;= TypeInfo:List<ValidatedLightSignal>
+   0x183C3570C: mov rcx, qword ptr [rip + 0x2ef4a9d]   0x186B2A1B0  ;= TypeInfo:List<ValidatedLightSignal>
+   0x183C357F9: mov rcx, qword ptr [rip + 0x2ef49c0]   0x186B2A1C0  ;= TypeInfo:List<ActiveLight>
+   0x183C358E2: mov rdx, qword ptr [rip + 0x2eca36f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C358F6: mov rcx, qword ptr [rip + 0x2ef49d3]   0x186B2A2D0  ;= TypeInfo:Action<ValidatedLightSignal>
+   0x183C359BF: mov rdx, qword ptr [rip + 0x2eca292]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C35A1A: mov rdx, qword ptr [rip + 0x2eca237]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C35AA0, taille max 0x2E0)
+   0x183C35B26: lea rcx, [rip + 0x2edb8b3]             0x186B113E0  ;= TypeInfo:Object
+   0x183C35B6F: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C35C6A: mov rcx, qword ptr [rip + 0x2edb76f]   0x186B113E0  ;= TypeInfo:Object
+   0x183C35C88: lea rcx, [rip + 0x2edb751]             0x186B113E0  ;= TypeInfo:Object
+   0x183C35CA0: mov rcx, qword ptr [rip + 0x2edb739]   0x186B113E0  ;= TypeInfo:Object
+   0x183C35CBE: lea rcx, [rip + 0x2edb71b]             0x186B113E0  ;= TypeInfo:Object
+   0x183C35CDF: mov rcx, qword ptr [rip + 0x2edb6fa]   0x186B113E0  ;= TypeInfo:Object
+   0x183C35D11: call 0x1850846b0                       0x1850846B0  ;= Void set_enabled(Boolean)
+   0x183C35D54: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+### Void LateUpdate()   (0x183C35D80, taille max 0x750)
+   0x183C35DE1: lea rcx, [rip + 0x2ee08f0]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C35DF2: lea rcx, [rip + 0x2f01177]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C35E03: lea rcx, [rip + 0x2f0111e]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C35E14: lea rcx, [rip + 0x2e9ce05]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C361F2: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C362A6: mov rdx, qword ptr [rip + 0x2f00cc3]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C362D6: mov rdx, qword ptr [rip + 0x2f00c93]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C362F3: mov rdx, qword ptr [rip + 0x2f00c2e]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C36312: mov rdx, qword ptr [rip + 0x2e9c907]   0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C36345: mov rdx, qword ptr [rip + 0x2ee038c]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C363D8: call 0x1850846b0                       0x1850846B0  ;= Void set_enabled(Boolean)
+   0x183C364C9: call 0x1835bae20                       0x1835BAE20  ;= Void ThrowArgumentOutOfRange_IndexException()
+### Void OnLightEvent(ValidatedLightSignal)   (0x183C364D0, taille max 0x70)

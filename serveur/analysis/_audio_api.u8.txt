@@ -1,0 +1,983 @@
+===== ActiveAudioSource (class) RGame\Uncapped\ActiveAudioSource.cs =====
+  F public PoolObject<AudioSource> AudioSource; //Field offset: 0x10
+  F public float FadeGoalVolume; //Field offset: 0x20
+  F public float FadeFromVolume; //Field offset: 0x24
+  F public float FadeOutVolume; //Field offset: 0x28
+  F public AudioSourceState State; //Field offset: 0x2C
+  F public double FadeInTime; //Field offset: 0x30
+  F public double FadeInStartTime; //Field offset: 0x38
+  F public double FadeOutTime; //Field offset: 0x40
+  F public double FadeOutStartTime; //Field offset: 0x48
+  F public SoundEventType SoundEventType; //Field offset: 0x50
+  F public LostOwnerReleaseBehaviour LostOwnerBehaviour; //Field offset: 0x54
+  F public string TriggerName; //Field offset: 0x58
+  F public float Pitch; //Field offset: 0x60
+  F public IntKey<TransformLabel> AttachTo; //Field offset: 0x64
+  F public float PlaybackOffset; //Field offset: 0x68
+  F private Id _id; //Field offset: 0x6C
+  M public ActiveAudioSource() { }
+  M internal void AssignId(IdRegistry registry) { }
+  M public void Clean() { }
+  M public void FadeIn(double scheduledDspTime = 0, float fadeInTime = 0,1, float fadeFromVolume = 0) { }
+  M public void FadeOut(float fadeOutTime = 0,1) { }
+  M public void FadeToVolume(float fadeFromVolume, float fadeToVolume) { }
+  M public AudioClip get_Clip() { }
+  M public double get_ElapsedFadeInTime() { }
+  M public double get_ElapsedFadeOutTime() { }
+  M public Id get_ID() { }
+  M public double GetEndTime() { }
+  M public double GetPlayLength() { }
+  M public double GetStartTime() { }
+  M internal void Init(PoolObject<AudioSource> audioSource, float pitch) { }
+  M public bool IsFinished() { }
+  M internal void ReleaseId(IdRegistry registry) { }
+  M public void ScheduleEndTime(double endTime, float fadeOutTime = 0,1) { }
+  M public void set_Clip(AudioClip value) { }
+  M public void StopPlaying() { }
+  M public void StopScheduled(double stopAt) { }
+
+===== ActiveSoundEventSorter (class) RGame\Uncapped\ActiveSoundEventSorter.cs =====
+  M public ActiveSoundEventSorter() { }
+  M public override int Compare(double x, double y) { }
+
+===== AlertAudioConfiguration (class) RGame\Uncapped\AlertAudioConfiguration.cs =====
+  F private int _soundEventLimit; //Field offset: 0x10
+  F private AudioChannelType _channelType; //Field offset: 0x14
+  F private AudioManager _audioManager; //Field offset: 0x18
+  F private AudioChannelState _audioChannelState; //Field offset: 0x20
+  F private AudioChannelState _priorityACS; //Field offset: 0x28
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x30
+  M public AlertAudioConfiguration(AudioManager am, AudioChannelType chanType, AudioSourceManager asm) { }
+  M public override bool CanPlaySound(Nullable<Int32> audioOwner, AudioContainerState soundState, SoundEventType soundEventType) { }
+  M public override AudioChannelState get_AudioChannelState() { }
+  M public override void LimitModeHandling() { }
+  M public override void OnChannelsCreated() { }
+  M public bool PriorityChannelHasActivePlayback() { }
+  M public override void SetAudioChannelState(AudioChannelState audioChannelState) { }
+
+===== AlertEventAnnouncerAudioPair (struct) RGame\Uncapped\AlertEventAnnouncerAudioPair.cs =====
+  F public IntKey<AlertEvent> AlertEvent; //Field offset: 0x0
+  F public AudioContainer AnnouncerAlertAudioContainer; //Field offset: 0x8
+
+===== Announcer (class) RGame\Uncapped\Announcer.cs =====
+  M public Announcer() { }
+
+===== AnnouncerManager (class) RGame\Uncapped\AnnouncerManager.cs =====
+  F public Action<Announcer> onComplete; //Field offset: 0x10
+  M public <>c__DisplayClass37_0() { }
+  M internal void <LoadAsset>b__0(AsyncOperationHandle<Announcer> handle) { }
+  F public IntKey<AlertEventRequirementElement> ftueEvent; //Field offset: 0x10
+  M public <>c__DisplayClass50_0() { }
+  M internal bool <GetFTUEVOBasedOnEventIntKey>b__0(FTUEAnnouncerAudioPair pair) { }
+  F private IAudioManager _audioManager; //Field offset: 0x20
+  F private Simulation _simulation; //Field offset: 0x28
+  F private IGameDependenciesProvider _dependencies; //Field offset: 0x30
+  F private SignalRouter _signalRouter; //Field offset: 0x38
+  F private Cosmetics _cosmetics; //Field offset: 0x40
+  F private ServiceManager _serviceManager; //Field offset: 0x48
+  F private AlertManager <AlertManager>k__BackingField; //Field offset: 0x50
+  F private MenuUIAudioManager <MenuUIAudioManager>k__BackingField; //Field offset: 0x58
+  F private InGameAnnouncer <SelectedGameAnnouncer>k__BackingField; //Field offset: 0x60
+  F private MenuUIAnnouncer <SelectedMenuUIAnnouncer>k__BackingField; //Field offset: 0x68
+  F private IEnumerable<UI> <AnnouncerUIStreamIdNames>k__BackingField; //Field offset: 0x70
+  F public IntKey<CosmeticSlot> InGameAnnouncerCosmeticSlot; //Field offset: 0x78
+  F public IntKey<CosmeticSlot> MenuAnnouncerCosmeticSlot; //Field offset: 0x7C
+  F private Dictionary<IntKey`1<AlertEventRequirementElement>, List`1<AlertEvent>> _registeredAlertEvent; //Field offset: 0x80
+  F private SignalStream _previousScreenSignalStream; //Field offset: 0x88
+  M public AnnouncerManager() { }
+  M public override void Create() { }
+  M public AlertManager get_AlertManager() { }
+  M public IEnumerable<UI> get_AnnouncerUIStreamIdNames() { }
+  M public MenuUIAudioManager get_MenuUIAudioManager() { }
+  M public InGameAnnouncer get_SelectedGameAnnouncer() { }
+  M public MenuUIAnnouncer get_SelectedMenuUIAnnouncer() { }
+  M public AudioContainer GetFTUEVOBasedOnEventIntKey(IntKey<AlertEventRequirementElement> ftueEvent) { }
+  M public override void Initialize() { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M public void LoadFTUEAnnoucer() { }
+  M public void PlayFTUEAnnouncerAudio(IntKey<AlertEventRequirementElement> ftueVOEvent, AudioOwner audioOwner) { }
+  M public void PlayMenuAudioBasedOnSignal(Signal signal) { }
+  M public override void Release() { }
+  M public void TriggerAlertEvent(EventContext eventContext, AlertEvent alertEvent) { }
+  M public void TriggerAnnouncerTimelineEvent(EventContext context, Unit eventOwner, Nullable<Vector3> eventPosition, IntKey<AlertEventRequirementElement> eventRequirement) { }
+  M public void TriggerUISoundEvent(IntKey<AlertEventRequirementElement> eventRequirement, int currentGameFrame = 0) { }
+  M public void UnloadFTUEAnnouncer() { }
+
+===== AudioChannelHelpers (class) RGame\Uncapped\AudioChannelHelpers.cs =====
+  M public static int FindOldestByStartTimeIndex(AudioManager am, AudioChannelState acs) { }
+
+===== AudioChannelState (class) RGame\Uncapped\AudioChannelState.cs =====
+  F public List<PlaybackContextHandle> ActivePlayback; //Field offset: 0x10
+  F private IAudioConfigurationBase _audioConfiguration; //Field offset: 0x18
+  F private AudioManager _audioManager; //Field offset: 0x20
+  M public AudioChannelState(IAudioConfigurationBase audioConfiguration, AudioManager am) { }
+  M public void AddSoundEvent(PlaybackContextHandle playbackContext) { }
+  M public bool CanPlaySound(Nullable<Int32> audioOwner, AudioContainerState soundState, SoundEventType soundEventType) { }
+  M public bool LimitLoop() { }
+  M public void LimitModeHandling() { }
+  M public void OnChannelsCreated() { }
+  M public void ProcessUpdate() { }
+  M public void ResetAudio() { }
+
+===== AudioChannelType (enum) RGame\Uncapped\AudioChannelType.cs =====
+
+===== AudioCollision (class) RGame\Uncapped\AudioCollision.cs =====
+  F private AudioContainer _collisionSound; //Field offset: 0x20
+  F private float _impact; //Field offset: 0x28
+  F private float _impactThreshold; //Field offset: 0x2C
+  F private IAudioManager _audioManager; //Field offset: 0x30
+  M public AudioCollision() { }
+  M protected void OnCollisionEnter(Collision collision) { }
+
+===== AudioContainer (class) RGame\Uncapped\AudioContainer.cs =====
+  F public float ChanceToPlay; //Field offset: 0x18
+  F public Vector2 Pitch; //Field offset: 0x1C
+  F public Vector2 Volume; //Field offset: 0x24
+  F public bool OverrideFadeIn; //Field offset: 0x2C
+  F public float FadeInTimeMilliseconds; //Field offset: 0x30
+  F public Vector2 InitialPlayDelay; //Field offset: 0x34
+  F public Vector2 PlayCooldown; //Field offset: 0x3C
+  F public Vector2 PlaybackOffset; //Field offset: 0x44
+  F public bool ResumeFromPreviousPlay; //Field offset: 0x4C
+  F public bool EnableLoopPlaybackOffset; //Field offset: 0x4D
+  F public bool IsDirty; //Field offset: 0x4E
+  M protected AudioContainer() { }
+  M public abstract AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M public float get_MaxInitialDelay() { }
+  M public float get_MinInitialDelay() { }
+  M protected override bool OnlySupportOneSoundCollection(ref string errorMessage, ref Nullable<InfoMessageType>& messageType) { }
+  M protected override void OnValidate() { }
+  M public abstract float PlayLengthUI() { }
+  M protected override bool ShowResumeOption() { }
+
+===== AudioContainerSourceComponent (class) RGame\Uncapped\AudioContainerSourceComponent.cs =====
+  F public AudioContainer AudioContainer; //Field offset: 0x20
+  M public AudioContainerSourceComponent() { }
+
+===== AudioContainerState (class) RGame\Uncapped\AudioContainerState.cs =====
+  F protected AudioManager _audioManager; //Field offset: 0x10
+  F protected AudioSourceManager _audioSourceManager; //Field offset: 0x18
+  F protected AudioContainer _definition; //Field offset: 0x20
+  F private double _playCooldown; //Field offset: 0x28
+  F protected float _lastPlayedPlaybackOffset; //Field offset: 0x30
+  F protected int _preloadsRemaining; //Field offset: 0x34
+  M protected AudioContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, AudioContainer definition) { }
+  M public override bool ChildrenEndWithParent() { }
+  M public AudioContainer get_Definition() { }
+  M public bool get_IsPreloadComplete() { }
+  M protected AudioManager get_Manager() { }
+  M public bool GetLoopPlaybackOffset() { }
+  M public float GetMaxPlaybackOffset() { }
+  M public float GetMaxPlayCooldown() { }
+  M public float GetMinPlaybackOffset() { }
+  M public float GetMinPlayCooldown() { }
+  M public double GetPlayCooldown() { }
+  M public override bool HasLoop() { }
+  M public abstract double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+  M public override void PlaybackContextRelease(PlaybackContextHandle handleToRelease) { }
+  M public override void ResetAudio() { }
+  M public void SetPlayCooldown() { }
+  M protected override void SetupAudioClip(ActiveAudioSource activeAudioSource, SoundClip soundClip, AudioClip clip, SoundCollectionState soundState, PlaybackContext playbackContext) { }
+  M public void SetupAudioSource(ActiveAudioSource activeAudioSource, SoundClip soundClip, AudioClip clip, SoundCollectionState soundState, PlaybackContext playbackContext) { }
+  M protected override void SetupAudioSourceParameters(ActiveAudioSource activeAudioSource, SoundCollectionState soundState) { }
+  M protected override bool ShouldDelayContainer() { }
+  M protected override bool ShouldDelaySoundCollection(SoundCollectionState soundState) { }
+  M protected override bool ShouldParentContainerDelay(PlaybackContext parentPlayback) { }
+  M public override bool ShouldPlay() { }
+  M public bool ShouldPlayCooldown() { }
+  M public void Stop(PlaybackContext playbackContext) { }
+  M public override void StopScheduled(PlaybackContext playbackContext, double stopdspTime) { }
+
+===== AudioContainerTrack (class) RGame\Uncapped\AudioContainerTrack.cs =====
+  M public AudioContainerTrack() { }
+
+===== AudioEventConfig (class) RGame\Uncapped\AudioEventConfig.cs =====
+  F public static readonly <>c__12<T> <>9; //Field offset: 0x0
+  F public static Func<IAudioProperty, Boolean> <>9__12_0; //Field offset: 0x0
+  M public <>c__12`1() { }
+  M internal bool <HasProperty>b__12_0(IAudioProperty x) { }
+  F public IntKey<TransformLabel> AttachTo; //Field offset: 0x18
+  F public AudioContainer AudioContainer; //Field offset: 0x20
+  F public AudioChannelType AudioChannelType; //Field offset: 0x28
+  F public SoundEventType SoundEventType; //Field offset: 0x2C
+  F public IAudioProperty[] Properties; //Field offset: 0x30
+  M public AudioEventConfig() { }
+  M public virtual IEventHandle CreateEventHandle(EventContext eventContext) { }
+  M public virtual bool get_IsValid() { }
+  M public virtual bool HasProperty() { }
+  M public PlaybackContextHandle Play(EventContext eventContext) { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== AudioListenerControlContext (class) RGame\Uncapped\AudioListenerControlContext.cs =====
+  F public Transform Parent; //Field offset: 0x10
+  F public Vector3 LocalPosition; //Field offset: 0x18
+  F public Quaternion LocalRotation; //Field offset: 0x24
+  M public AudioListenerControlContext() { }
+
+===== AudioListenerControllable (class) RGame\Uncapped\AudioListenerControllable.cs =====
+  M public AudioListenerControllable() { }
+  M protected virtual void RefreshContext(AudioListenerControlContext context) { }
+
+===== AudioListenerController (class) RGame\Uncapped\AudioListenerController.cs =====
+  F public int ListenerControlPrioirty; //Field offset: 0x20
+  F private AudioListenerControllable _listener; //Field offset: 0x28
+  F private AudioListenerControlContext _listenerContext; //Field offset: 0x30
+  M public AudioListenerController() { }
+  M public void ReleaseControl() { }
+  M public void RequestControl(AudioListenerControllable listener) { }
+
+===== AudioLocTable (enum) RGame\Uncapped\AudioLocTable.cs =====
+
+===== AudioLocalizationHelpers (class) RGame\Uncapped\AudioLocalizationHelpers.cs =====
+  F public const string UnsetTableName = "<unset>"; //Field offset: 0x0
+  F public const string SoundCollectionTablePrefix = "LSC_"; //Field offset: 0x0
+  F public const string ScriptTextTablePrefix = "Script_"; //Field offset: 0x0
+  M public static string GenerateLocTableName(AudioLocTable table) { }
+  M public static string GenerateLocTableNameForScriptTextTable(AudioLocTable table) { }
+
+===== AudioLoopHandle (class) RGame\Uncapped\AudioLoopHandle.cs =====
+  F public AudioEventConfig Config; //Field offset: 0x10
+  F private PlaybackContextHandle _playback; //Field offset: 0x18
+  M public AudioLoopHandle() { }
+  M public override void Dispose() { }
+
+===== AudioManager (class) RGame\Uncapped\AudioManager.cs =====
+  F public AudioMixer audioMixer; //Field offset: 0x0
+  F private static bool HasDefaultValue; //Field offset: 0x0
+  F private static float <DefaultMasterVolume>k__BackingField; //Field offset: 0x4
+  F private static float <DefaultMusicVolume>k__BackingField; //Field offset: 0x8
+  F private static float <DefaultSFXVolume>k__BackingField; //Field offset: 0xC
+  F private static float <DefaultEnvironmentVolume>k__BackingField; //Field offset: 0x10
+  F private static float <DefaultDialogVolume>k__BackingField; //Field offset: 0x14
+  F private static float <DefaultAnnouncerVolume>k__BackingField; //Field offset: 0x18
+  F private static float <DefaultUnitVolume>k__BackingField; //Field offset: 0x1C
+  F private static float <DefaultUnitMovementVolume>k__BackingField; //Field offset: 0x20
+  F private UIAudioTemplate _uiAudioTemplate; //Field offset: 0x20
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x28
+  F private Dictionary<AudioContainer, AudioContainerState> _audioContainerStates; //Field offset: 0x30
+  F private Dictionary<SoundCollection, SoundCollectionState> _soundState; //Field offset: 0x38
+  F private IdRegistry _playerbackContextRegistry; //Field offset: 0x40
+  F private Dictionary<Int32, AudioOwner> _registeredAudioOwner; //Field offset: 0x48
+  F private Dictionary<PlaybackContextHandle, PlaybackContext> _activePlayback; //Field offset: 0x50
+  F private List<LoopUpdateContext> _updatingContext; //Field offset: 0x58
+  F private PriorityQueue<PlaybackContextHandle, Double> _futureSoundEventList; //Field offset: 0x60
+  F private Queue<QueuedMixerEvent> _mixerEventQueue; //Field offset: 0x68
+  F private SortedList<Double, List`1<QueuedMixerEvent>> _futureMixerEventList; //Field offset: 0x70
+  F private SparseDataSet<UInt32> _soundTypeEventCount; //Field offset: 0x78
+  F private Dictionary<UInt32, UInt32> _soundTypeCountSum; //Field offset: 0x80
+  F public AudioMixer MasterMixer; //Field offset: 0x88
+  F private Dictionary<AudioChannelType, AudioChannelState> _audioChannels; //Field offset: 0x90
+  F private UnitSelector _unitSelector; //Field offset: 0x98
+  F private UnitManager _unitManager; //Field offset: 0xA0
+  F private SignalRouter _signalRouter; //Field offset: 0xA8
+  F private Simulation _simulation; //Field offset: 0xB0
+  F private GameServerIntegration _gameServerIntegration; //Field offset: 0xB8
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0xC0
+  F private CoroutineHandle _processUpdateHandle; //Field offset: 0xC8
+  F private AudioListenerControllable _mainListener; //Field offset: 0xD0
+  F private List<AudioContainer> _cyclicDetectionVisitedNodes; //Field offset: 0xD8
+  M public AudioManager() { }
+  M internal static float <InitializeAudioMixer>g__GetMixerFloat|71_0(string parameter, ref <>c__DisplayClass71_0 unnamed_param_1) { }
+  M public bool ApplyLimitLoop(PlaybackContextHandle lookup) { }
+  M public override void CancelPlayback(PlaybackContextHandle lookup, bool stopNow) { }
+  M public void DeRegisterOwner(AudioOwner owner) { }
+  M public static float get_DefaultAnnouncerVolume() { }
+  M public static float get_DefaultDialogVolume() { }
+  M public static float get_DefaultEnvironmentVolume() { }
+  M public static float get_DefaultMasterVolume() { }
+  M public static float get_DefaultMusicVolume() { }
+  M public static float get_DefaultSFXVolume() { }
+  M public static float get_DefaultUnitMovementVolume() { }
+  M public static float get_DefaultUnitVolume() { }
+  M public UIAudioTemplate get_UIAudioTemplate() { }
+  M public AudioChannelState GetAudioChannel(AudioChannelType type) { }
+  M public float GetMusicMasterPitch() { }
+  M public override AudioOwner GetOwner(int ownerId) { }
+  M public void HandleFocus(bool focus) { }
+  M public void Init(AudioSourceManager audioSourceManager, IGameDependenciesProvider deps, Simulation simulation) { }
+  M public void InitializeAudioConfiguration() { }
+  M internal static void InitializeAudioMixer(AudioMixer audioMixer) { }
+  M public void InitializeAudioMixer() { }
+  M protected void LateUpdate() { }
+  M public bool OverFlowDetection(PlaybackContext context, string tryPlayClipName) { }
+  M public override PlaybackContextHandle PlayAudio(AudioOwner audioOwner, AudioContainerState soundCollectionState, double scheduledDspTime = 0, AudioChannelType audioChannelType = 0, SoundEventType soundEventType = 0, LostOwnerReleaseBehaviour lostOwnerBehaviour = 1, Nullable<Vector3> soundPosition = null, IntKey<TransformLabel> attachTo = null) { }
+  M public override void PlayAudioConfirmation(AbilityGroupType abilityType, Vector3 targetLocation) { }
+  M public static void PlayMixerEvent(QueuedMixerEvent mixerEvent) { }
+  M public override AudioContainerState RegisterAudioContainer(AudioContainer definition) { }
+  M public override void RegisterOwner(AudioOwner owner) { }
+  M public SoundCollectionState RegisterSoundCollectionState(SoundCollection definition) { }
+  M public void RegisterUpdate(PlaybackContextHandle context) { }
+  M public void RescheduleMixerEvent(double oldTime, float newTime) { }
+  M public void ResetAudio() { }
+  M public void ResetAudioStates() { }
+  M public override PlaybackContext Resolve(PlaybackContextHandle lookup) { }
+  M public void ScheduleMixerEvent(QueuedMixerEvent mixerEvent, double futureTime) { }
+  M public void ScheduleSoundEvent(PlaybackContextHandle handle, double futureTime) { }
+  M public bool TryGetPlaybackContext(SoundEventType soundEventType, out PlaybackContext context) { }
+
+===== AudioMenuOptions (class) RGame\Uncapped\AudioMenuOptions.cs =====
+  F private float _masterVolumeDecibelMinValue; //Field offset: 0x18
+  F private float _masterVolumeDecibelMaxValue; //Field offset: 0x1C
+  F private float _dialogueVolumeDecibelMinValue; //Field offset: 0x20
+  F private float _dialogueVolumeDecibelMaxValue; //Field offset: 0x24
+  F private float _sfxVolumeDecibelMinValue; //Field offset: 0x28
+  F private float _sfxVolumeDecibelMaxValue; //Field offset: 0x2C
+  F private float _musicVolumeDecibelMinValue; //Field offset: 0x30
+  F private float _musicVolumeDecibelMaxValue; //Field offset: 0x34
+  F private float _transferFunctionCurvature; //Field offset: 0x38
+  M public AudioMenuOptions() { }
+  M public float get_DialogueVolumeDecibelMaxValue() { }
+  M public float get_DialogueVolumeDecibelMinValue() { }
+  M public float get_MasterVolumeDecibelMaxValue() { }
+  M public float get_MasterVolumeDecibelMinValue() { }
+  M public float get_MusicVolumeDecibelMaxValue() { }
+  M public float get_MusicVolumeDecibelMinValue() { }
+  M public float get_SFXVolumeDecibelMaxValue() { }
+  M public float get_SFXVolumeDecibelMinValue() { }
+  M public float get_TransferFunctionCurvature() { }
+
+===== AudioOnSpawn (class) RGame\Uncapped\AudioOnSpawn.cs =====
+  F public AudioContainer Audio; //Field offset: 0x20
+  F private IAudioManager _audioManager; //Field offset: 0x28
+  M public AudioOnSpawn() { }
+
+===== AudioOwner (class) RGame\Uncapped\AudioOwner.cs =====
+  F private int _id; //Field offset: 0x10
+  F private ITransformProvider _transformProvider; //Field offset: 0x18
+  F private AudioManager _audioManager; //Field offset: 0x20
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x28
+  F private List<PlaybackContextHandle> _activePlayback; //Field offset: 0x30
+  F private List<ValueTuple`2<Int32, PlaybackContextHandle>> _seamlessTransitionPlayback; //Field offset: 0x38
+  M public AudioOwner() { }
+  M public bool AnyActiveSound() { }
+  M public void AttachToAudioOwner(ActiveAudioSource audio) { }
+  M public void FadeToVolume(float from, float to) { }
+  M public int get_ID() { }
+  M public float GetGoalVolume() { }
+  M public string GetPlayingName() { }
+  M public float GetVolume() { }
+  M public void Init(int id, ITransformProvider transformProvider) { }
+  M public bool RegisterAudioManager(AudioManager am) { }
+  M public void Release(bool stopAbruptly, float fadeoutTime = 0,1) { }
+  M public void StopAll() { }
+  M public void Track(PlaybackContext playback, AudioSourceManager audioSourceManager) { }
+  M public void TrackSeamlessTransition(PlaybackContextHandle handle, int eventHashCode) { }
+  M public void TransferTo(PlaybackContext playback, AudioOwner transferTo) { }
+  M public double TransitionEndTime(int lookupSetId) { }
+
+===== AudioSourceManager (class) RGame\Uncapped\AudioSourceManager.cs =====
+  F private const int MaxAudioObjectCount = 512; //Field offset: 0x0
+  F public Action<IReadOnlySparseSet> AudioFinished; //Field offset: 0x10
+  F private AudioSourcePool _audioSourcePool; //Field offset: 0x18
+  F private SparseDataSet<ActiveAudioSource> _inUseAudioSources; //Field offset: 0x20
+  F private SparseSet _tempFinishedAudio; //Field offset: 0x28
+  F private IdRegistry _activeAudioSourceIdRegistry; //Field offset: 0x30
+  F private float _musicPitch; //Field offset: 0x38
+  F private float _sfxPitch; //Field offset: 0x3C
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x40
+  F private GameServerIntegration _gameServerIntegration; //Field offset: 0x48
+  M public AudioSourceManager() { }
+  M public void EditorReset(bool editorShutDown) { }
+  M public ActiveAudioSource GetAvailableAudioSource(IntKey<TransformLabel> attachTo, bool canUseReserve) { }
+  M public ReadOnlySpan<ActiveAudioSource> GetInUseSources() { }
+  M public void Init(ClientGlobalConfigDefinition clientGlobalConfig, GameServerIntegration gameServerIntegration) { }
+  M public void ProcessUpdate() { }
+  M public void Reset() { }
+  M public ActiveAudioSource Resolve(uint handle) { }
+
+===== AudioSourcePool (class) RGame\Uncapped\AudioSourcePool.cs =====
+  M public AudioSourcePool() { }
+  M protected virtual AudioSource CreatePooledItem() { }
+  M protected virtual void OnDestroyPoolObject(AudioSource obj) { }
+  M protected virtual void OnReleasedToPool(AudioSource obj) { }
+  M protected virtual void OnTakeFromPool(AudioSource obj) { }
+
+===== AudioSourceState (enum) RGame\Uncapped\AudioSourceState.cs =====
+
+===== CosmeticAnnouncerAssetReference (class) RGame\Uncapped\CosmeticAnnouncerAssetReference.cs =====
+  F public AssetReference AnnouncerReference; //Field offset: 0x10
+  F public AssetReference AnnouncerDemoAudioReference; //Field offset: 0x18
+  M public CosmeticAnnouncerAssetReference() { }
+
+===== DialogAudioConfiguration (class) RGame\Uncapped\DialogAudioConfiguration.cs =====
+  F private int _soundEventLimit; //Field offset: 0x10
+  F private AudioChannelState _audioChannelState; //Field offset: 0x18
+  F private AudioManager _audioManager; //Field offset: 0x20
+  M public DialogAudioConfiguration(AudioManager am) { }
+  M public override bool CanPlaySound(Nullable<Int32> audioOwner, AudioContainerState soundState, SoundEventType soundEventType) { }
+  M public override AudioChannelState get_AudioChannelState() { }
+  M public override void LimitModeHandling() { }
+  M public override void OnChannelsCreated() { }
+  M public override void SetAudioChannelState(AudioChannelState audioChannelState) { }
+
+===== EnvironmentSFXAudioConfiguration (class) RGame\Uncapped\EnvironmentSFXAudioConfiguration.cs =====
+  F private AudioChannelState _audioChannelState; //Field offset: 0x10
+  F private AudioManager _audioManager; //Field offset: 0x18
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x20
+  M public EnvironmentSFXAudioConfiguration(AudioSourceManager asm, AudioManager am) { }
+  M public override AudioChannelState get_AudioChannelState() { }
+  M public override void LimitModeHandling() { }
+  M public override void OnChannelsCreated() { }
+  M public override void SetAudioChannelState(AudioChannelState audioChannelState) { }
+
+===== FTUEAnnouncer (class) RGame\Uncapped\FTUEAnnouncer.cs =====
+  F public FTUEAnnouncerAudioPair[] FTUEEventToAnnouncerVoiceOver; //Field offset: 0x18
+  M public FTUEAnnouncer() { }
+
+===== FTUEAnnouncerAudioPair (struct) RGame\Uncapped\FTUEAnnouncerAudioPair.cs =====
+  F public IntKey<AlertEventRequirementElement> FTUEAnnoucerEvent; //Field offset: 0x0
+  F public AudioContainer AnnouncerVoiceOver; //Field offset: 0x8
+
+===== IAudioConfigurationBase (interface) RGame\Uncapped\IAudioConfigurationBase.cs =====
+  M public bool CanPlaySound(Nullable<Int32> audioOwner, AudioContainerState soundState, SoundEventType soundEventType) { }
+  M public AudioChannelState get_AudioChannelState() { }
+  M public bool LimitLoop() { }
+  M public void LimitModeHandling() { }
+  M public void OnChannelsCreated() { }
+  M public void SetAudioChannelState(AudioChannelState audioChannelState) { }
+
+===== IAudioManager (interface) RGame\Uncapped\IAudioManager.cs =====
+  M public void CancelPlayback(PlaybackContextHandle lookup, bool stopNow) { }
+  M public AudioOwner GetOwner(int ownerId) { }
+  M public PlaybackContextHandle PlayAudio(AudioOwner audioOwner, AudioContainerState soundCollection, double scheduledDspTime = 0, AudioChannelType audioChannelType = 0, SoundEventType soundEventType = 0, LostOwnerReleaseBehaviour lostOwnerBehaviour = 0, Nullable<Vector3> soundPosition = null, IntKey<TransformLabel> attachTo = null) { }
+  M public void PlayAudioConfirmation(AbilityGroupType abilityGroupType, Vector3 position) { }
+  M public AudioContainerState RegisterAudioContainer(AudioContainer definition) { }
+  M public void RegisterOwner(AudioOwner owner) { }
+  M public PlaybackContext Resolve(PlaybackContextHandle handle) { }
+  M public void UpdateAudioMixerValue(string exposedParameter, float value) { }
+
+===== IAudioProperty (interface) RGame\Uncapped\IAudioProperty.cs =====
+  M public void Apply(IEventOwner data) { }
+
+===== IAudioSourcePool (interface) RGame\Uncapped\IAudioSourcePool.cs =====
+  M public PoolObject<AudioSource> Take() { }
+
+===== IAudioStateCondition (interface) RGame\Uncapped\IAudioStateCondition.cs =====
+  M public bool Compare(PlaybackContext context) { }
+
+===== IAudioStateManager (interface) RGame\Uncapped\IAudioStateManager`1.cs =====
+  M public T ReturnValue() { }
+
+===== InGameAnnouncer (class) RGame\Uncapped\InGameAnnouncer.cs =====
+  F public AssetReference FTUEAnnouncer; //Field offset: 0x18
+  F public AlertEventAnnouncerAudioPair[] AlertEventToAnnouncerAudios; //Field offset: 0x20
+  M public InGameAnnouncer() { }
+
+===== IngameMusicTrackElement (class) RGame\Uncapped\IngameMusicTrackElement.cs =====
+  F public string Name; //Field offset: 0x18
+  F public AudioContainer MusicTrack; //Field offset: 0x20
+  F public AudioContainer PreviewMusicTrack; //Field offset: 0x28
+  F public IntKey<FactionType> MusicFaction; //Field offset: 0x30
+  F public LocalizedString MusicName; //Field offset: 0x38
+  F public bool IsMusicDefaultSelected; //Field offset: 0x40
+  M public IngameMusicTrackElement() { }
+  M public override int CompareTo(IngameMusicTrackElement other) { }
+  M public virtual string GetName() { }
+
+===== IngameMusicTrackTable (class) RGame\Uncapped\IngameMusicTrackTable.cs =====
+  M public IngameMusicTrackTable() { }
+
+===== LargeGroupAudioElement (class) RGame\Uncapped\LargeGroupAudioElement.cs =====
+  F public IDirectionalSectorRequirement Requirement; //Field offset: 0x18
+  F public IUnitLoopingEventData AudioEvent; //Field offset: 0x20
+  F public float AudioMergeRadius; //Field offset: 0x28
+  F public AnimationCurve VolumnScaleByCount; //Field offset: 0x30
+  M public LargeGroupAudioElement() { }
+  M public virtual string GetName() { }
+
+===== LargeGroupAudioTable (class) RGame\Uncapped\LargeGroupAudioTable.cs =====
+  F public string Comment; //Field offset: 0x28
+  M public LargeGroupAudioTable() { }
+
+===== LimitMode (enum) RGame\Uncapped\LimitMode.cs =====
+
+===== LocalizedAudioStorage (class) RGame\Uncapped\LocalizedAudioStorage.cs =====
+  F private const string Unset = "<unset>"; //Field offset: 0x0
+  F private LocalizedAudioClip _audioClip; //Field offset: 0x10
+  F private AudioClip _internalAudioClip; //Field offset: 0x18
+  M public LocalizedAudioStorage() { }
+  M public LocalizedAudioClip get_AudioClip() { }
+  M public AudioClip get_InternalAudioClip() { }
+  M public bool IsSetupValid() { }
+  M public void LoadAudioClipToStorage(AudioClip clip) { }
+  M public AudioClip TryGetAudioClipOrLoadSync() { }
+  M public void UnloadAudioClip() { }
+
+===== LocalizedSoundCollection (class) RGame\Uncapped\LocalizedSoundCollection.cs =====
+  M public LocalizedSoundCollection() { }
+  M public LocalizedSoundCollection(AudioLocTable table, TableEntryReference entry) { }
+  M public LocalizedSoundCollection(TableReference table, TableEntryReference entry) { }
+
+===== LocalizedSoundCollectionAccess (class) RGame\Uncapped\LocalizedSoundCollectionAccess.cs =====
+  F public LocalizedSoundCollectionAccess <>4__this; //Field offset: 0x10
+  F public LoadCompleteHandler onPreloadComplete; //Field offset: 0x18
+  M public <>c__DisplayClass18_0() { }
+  M internal void <Preload>b__0(AsyncOperationHandle<SoundCollection> callback) { }
+  M public LoadCompleteHandler(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(bool success, SoundCollection collection, AsyncCallback callback, object object) { }
+  M public override void EndInvoke(IAsyncResult result) { }
+  M public override void Invoke(bool success, SoundCollection collection) { }
+  F private const string Unset = "<Unset>"; //Field offset: 0x0
+  F private SoundCollection _soundCollectionCache; //Field offset: 0x10
+  F private LocalizedSoundCollection _localizedSoundCollection; //Field offset: 0x18
+  F private List<ValueDropdownItem> _tableOptions; //Field offset: 0x20
+  F private List<ValueDropdownItem> _tableEntryOptions; //Field offset: 0x28
+  F public AudioLocTable Table; //Field offset: 0x30
+  F public string RowKey; //Field offset: 0x38
+  M public LocalizedSoundCollectionAccess() { }
+  M public void ClearCachedCollection() { }
+  M public bool get_HasBeenPreloaded() { }
+  M public bool get_IsEmpty() { }
+  M public LocalizedSoundCollection get_LocalizedSoundCollection() { }
+  M public SoundCollection get_SoundCollectionCache() { }
+  M public string GetDebugName() { }
+  M public void Preload(LoadCompleteHandler onPreloadComplete = null) { }
+
+===== LoopContainer (class) RGame\Uncapped\LoopContainer.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<SoundClip, Single> <>9__11_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal float <PlayLengthUI>b__11_0(SoundClip clip) { }
+  F public bool LoopIndefinitely; //Field offset: 0x50
+  F public int LoopCount; //Field offset: 0x54
+  F public bool EnableLoopOverride; //Field offset: 0x58
+  F public Vector2 LoopOverrideRange; //Field offset: 0x5C
+  F public Vector2 LoopDelay; //Field offset: 0x64
+  F public SoundCollection SoundCollection; //Field offset: 0x70
+  F public LocalizedSoundCollectionAccess LocalizedSoundCollection; //Field offset: 0x78
+  F private int _soundCollectionsHashe; //Field offset: 0x80
+  F private int _localizedSoundCollectionsHashe; //Field offset: 0x84
+  M public LoopContainer() { }
+  M public virtual AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M protected virtual bool OnlySupportOneSoundCollection(ref string errorMessage, ref Nullable<InfoMessageType>& messageType) { }
+  M protected void OnValidate() { }
+  M public virtual float PlayLengthUI() { }
+  M protected virtual bool ShowResumeOption() { }
+
+===== LoopContainerState (class) RGame\Uncapped\LoopContainerState.cs =====
+  F public LoopContainerState <>4__this; //Field offset: 0x10
+  F public LocalizedSoundCollectionAccess access; //Field offset: 0x18
+  M public <>c__DisplayClass12_0() { }
+  M internal void <.ctor>b__0(bool _, SoundCollection sc) { }
+  F private SoundCollectionState _soundState; //Field offset: 0x38
+  M public LoopContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, LoopContainer definition) { }
+  M public LoopContainer get_LoopContainerDef() { }
+  M public SoundCollectionState get_SoundCollectionState() { }
+  M public AudioContainer GetDefinition() { }
+  M public bool GetLoopOverride() { }
+  M public double GetLoopTime(PlaybackContext playbackContext) { }
+  M public float GetMaxLoopDelay() { }
+  M public float GetMaxLoopOverride() { }
+  M public float GetMinLoopDelay() { }
+  M public float GetMinLoopOverride() { }
+  M public virtual bool HasLoop() { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+  M public virtual void PlaybackContextRelease(PlaybackContextHandle handleToRelease) { }
+  M public virtual void ResetAudio() { }
+  M public virtual bool ShouldPlay() { }
+  M public bool ShouldPlayLoop(PlaybackContext playbackContext) { }
+  M public void TryPlay(PlaybackContext playbackContext) { }
+
+===== LostOwnerProperty (class) RGame\Uncapped\LostOwnerProperty.cs =====
+  F public LostOwnerReleaseBehaviour Behaviour; //Field offset: 0x10
+  M public LostOwnerProperty() { }
+
+===== LostOwnerReleaseBehaviour (enum) RGame\Uncapped\LostOwnerReleaseBehaviour.cs =====
+
+===== MenuUIAnnouncer (class) RGame\Uncapped\MenuUIAnnouncer.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<MenuUIStateAudioPair, UI> <>9__1_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal UI <GetUniqueMenuSignalNames>b__1_0(MenuUIStateAudioPair pair) { }
+  F public MenuUIStateAudioPair[] MenuStateAudioPairs; //Field offset: 0x18
+  M public MenuUIAnnouncer() { }
+  M public IEnumerable<UI> GetUniqueMenuSignalNames() { }
+
+===== MenuUIAudioManager (class) RGame\Uncapped\MenuUIAudioManager.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<UI, IEnumerable`1<MenuUIState>> <>9__13_1; //Field offset: 0x8
+  M public <>c() { }
+  M internal IEnumerable<MenuUIState> <ResetUIState>b__13_1(UI screen) { }
+  F public UI screen; //Field offset: 0x10
+  M public <>c__DisplayClass13_0() { }
+  M internal MenuUIState <ResetUIState>b__2(MenuUIStateLabel label) { }
+  F private AnnouncerManager _announcerManager; //Field offset: 0x38
+  F private List<SignalStream> _uiScreenSignalStream; //Field offset: 0x40
+  F private MenuUIState[] <MenuUIStates>k__BackingField; //Field offset: 0x48
+  M public MenuUIAudioManager() { }
+  M protected virtual void ConnectReceiver() { }
+  M protected virtual void DisconnectReceiver() { }
+  M public Variable get_MenuUISavedStates() { }
+  M public MenuUIState[] get_MenuUIStates() { }
+  M public void Init() { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M protected virtual void ProcessSignal(Signal signal) { }
+  M public override void Release() { }
+  M public void ResetUIState() { }
+
+===== MenuUIStateAudioPair (struct) RGame\Uncapped\MenuUIStateAudioPair.cs =====
+  F public UI MenuUIStreamName; //Field offset: 0x0
+  F public IntKey<MenuUIStateLabel> MenuStateLabelIntKey; //Field offset: 0x4
+  F public IMenuUIStateCondition NextStateCondition; //Field offset: 0x8
+  F public AudioContainer MenuStateAudio; //Field offset: 0x10
+
+===== MixerBehavior (enum) RGame\Uncapped\MixerBehavior.cs =====
+
+===== MixerContainer (class) RGame\Uncapped\MixerContainer.cs =====
+  F public AudioMixer AudioMixer; //Field offset: 0x50
+  F public MixerSetting[] MixerSettings; //Field offset: 0x58
+  F public MixerBehavior MixerBehavior; //Field offset: 0x60
+  F public float MixerChangeTTL; //Field offset: 0x64
+  F public bool IsTTLReschedulable; //Field offset: 0x68
+  M public MixerContainer() { }
+  M public virtual AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M public virtual float PlayLengthUI() { }
+
+===== MixerContainerState (class) RGame\Uncapped\MixerContainerState.cs =====
+  F private double _timeForReset; //Field offset: 0x38
+  M public MixerContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, MixerContainer definition) { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+  M public virtual bool ShouldPlay() { }
+
+===== MixerManager (class) RGame\Uncapped\MixerManager.cs =====
+  M public MixerManager() { }
+
+===== MixerSetting (class) RGame\Uncapped\MixerSetting.cs =====
+  F public string MixerNameSetting; //Field offset: 0x10
+  F public float Value; //Field offset: 0x18
+  M public MixerSetting() { }
+
+===== MusicManager (class) RGame\Uncapped\MusicManager.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<IngameMusicTrackElement, Int32> <>9__50_1; //Field offset: 0x8
+  M public <>c() { }
+  M internal int <HandleApplicationQuit>b__50_1(IngameMusicTrackElement element) { }
+  F public IngameMusicTrackElement element; //Field offset: 0x10
+  M public <>c__DisplayClass50_0() { }
+  M internal bool <HandleApplicationQuit>b__2(SoundClip x) { }
+  F private StreamId _loadoutScreenSignal; //Field offset: 0x38
+  F private StreamId _mainScreenSignal; //Field offset: 0x40
+  F private List<AudioContainer> _playlists; //Field offset: 0x48
+  F private AudioContainer _inGamePlaylist; //Field offset: 0x50
+  F private AudioContainer _lobbyPlaylist; //Field offset: 0x58
+  F private LoopContainer _playerSelectedInGamePlaylist; //Field offset: 0x60
+  F private AudioContainer _suddenDeathPlaylist; //Field offset: 0x68
+  F private AudioContainer _ftuePlaylist; //Field offset: 0x70
+  F private AudioContainer _editDeckPlaylist; //Field offset: 0x78
+  F private float _balanceOfPowerFadeOut; //Field offset: 0x80
+  F private bool _suddenDeathTriggered; //Field offset: 0x84
+  F private bool _balanceOfPowerTriggered; //Field offset: 0x85
+  F private IngameMusicTrackTable _musicTrackTable; //Field offset: 0x88
+  F private AudioManager _audioManager; //Field offset: 0x90
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x98
+  F private Simulation _simulation; //Field offset: 0xA0
+  F private IDeckSelector _deckSelector; //Field offset: 0xA8
+  F private AudioOwner _audioOwner; //Field offset: 0xB0
+  F private AudioContainer _currentPlaylist; //Field offset: 0xB8
+  F private List<SignalStream> _uiScreenSignalStream; //Field offset: 0xC0
+  F private SignalStream _loadoutScreenSignalStream; //Field offset: 0xC8
+  F private SignalStream _mainScreenSignalStream; //Field offset: 0xD0
+  M public MusicManager() { }
+  M public void AddToPlayerSelectedInGamePlaylist(AudioContainer musicTrack) { }
+  M public void CleanUp() { }
+  M protected virtual void ConnectReceiver() { }
+  M protected virtual void DisconnectReceiver() { }
+  M public void FadeCurrentPlaylist(bool stopAbruptly, float fadeOut = 0,1) { }
+  M public AudioOwner get_AudioOwner() { }
+  M public float get_BalanceOfPowerFadeOut() { }
+  M public AudioContainer get_BalanceOfPowerPlaylist() { }
+  M public AudioContainer get_EditDeckPlaylist() { }
+  M public AudioContainer get_FTUEPlaylist() { }
+  M public AudioContainer get_InGamePlaylist() { }
+  M public AudioContainer get_LobbyPlaylist() { }
+  M public int get_PlayerSelectedTrackCount() { }
+  M public List<AudioContainer> get_Playlists() { }
+  M public AudioContainer get_SuddenDeathPlaylist() { }
+  M public void HandleApplicationQuit() { }
+  M public void Init(AudioManager audioManager, AudioSourceManager audioSourceManager, Simulation simulation, IDeckSelector deckSelector) { }
+  M public bool IsMusicTrackSelected(AudioContainer musicTrack) { }
+  M public void LoadPlaylist(int index) { }
+  M public void PauseCurrentPlaylist() { }
+  M protected virtual void ProcessSignal(Signal signal) { }
+  M public void RemoveFromPlayerSelectedInGamePlaylist(AudioContainer musicTrack) { }
+  M public void Simulation_FrameUpdated(object sender, FrameUpdatedEventArgs args) { }
+  M public void StartFTUEPlaylist() { }
+  M public void StartInGamePlaylist() { }
+  M public void StartLobbylist() { }
+  M public void UpdateMusicPlaylist() { }
+
+===== NullContainerState (class) RGame\Uncapped\NullContainerState.cs =====
+  M public NullContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, AudioContainer definition) { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+  M public virtual void ResetAudio() { }
+  M public virtual bool ShouldPlay() { }
+
+===== ParallelContainer (class) RGame\Uncapped\ParallelContainer.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<SoundCollection, IEnumerable`1<SoundClip>> <>9__8_0; //Field offset: 0x8
+  F public static Func<SoundClip, Single> <>9__8_1; //Field offset: 0x10
+  M public <>c() { }
+  M internal IEnumerable<SoundClip> <PlayLengthUI>b__8_0(SoundCollection sc) { }
+  M internal float <PlayLengthUI>b__8_1(SoundClip clip) { }
+  F public SoundCollection[] SoundCollections; //Field offset: 0x50
+  F public LocalizedSoundCollectionAccess[] LocalizedSoundCollections; //Field offset: 0x58
+  F public AudioContainer[] Children; //Field offset: 0x60
+  F protected Int32[] _childrenHashes; //Field offset: 0x68
+  F private Int32[] _soundCollectionsHashes; //Field offset: 0x70
+  F private Int32[] _localizedSoundCollectionsHashes; //Field offset: 0x78
+  M public ParallelContainer() { }
+  M public virtual AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M protected virtual bool OnlySupportOneSoundCollection(ref string errorMessage, ref Nullable<InfoMessageType>& messageType) { }
+  M protected virtual void OnValidate() { }
+  M public virtual float PlayLengthUI() { }
+  M protected virtual bool ShowResumeOption() { }
+
+===== ParallelContainerState (class) RGame\Uncapped\ParallelContainerState.cs =====
+  F public LocalizedSoundCollectionAccess access; //Field offset: 0x10
+  F public ParallelContainerState <>4__this; //Field offset: 0x18
+  M public <>c__DisplayClass2_0() { }
+  M internal void <.ctor>b__1(bool _, SoundCollection sc) { }
+  F private List<SoundCollectionState> _soundStates; //Field offset: 0x38
+  F protected List<AudioContainerState> _childStates; //Field offset: 0x40
+  M public ParallelContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, ParallelContainer definition) { }
+  M public virtual bool ChildrenEndWithParent() { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduled) { }
+  M public virtual void PlaybackContextRelease(PlaybackContextHandle handleToRelease) { }
+  M public virtual void ResetAudio() { }
+  M public virtual bool ShouldPlay() { }
+
+===== PlaybackContext (class) RGame\Uncapped\PlaybackContext.cs =====
+  F public PlaybackContextHandle Id; //Field offset: 0x10
+  F public Nullable<Int32> AudioOwner; //Field offset: 0x14
+  F public AudioContainerState SoundState; //Field offset: 0x20
+  F public SoundEventType SoundEventType; //Field offset: 0x28
+  F public AudioChannelType AudioChannelType; //Field offset: 0x2C
+  F public LostOwnerReleaseBehaviour LostOwnerBehaviour; //Field offset: 0x30
+  F public Nullable<Vector3> PlayPosition; //Field offset: 0x34
+  F public double StartTime; //Field offset: 0x48
+  F public double EndTime; //Field offset: 0x50
+  F public IntKey<TransformLabel> AttachTo; //Field offset: 0x58
+  F public Nullable<PlaybackContextHandle> Parent; //Field offset: 0x5C
+  F public List<PlaybackContextHandle> Childs; //Field offset: 0x68
+  F public double LongestPlayTime; //Field offset: 0x70
+  F public double PlaybackDelay; //Field offset: 0x78
+  F public float PlaybackOffset; //Field offset: 0x80
+  F public FixedCapacityArray<UInt32> ActiveAudioSources; //Field offset: 0x88
+  F private int _currentLoopCount; //Field offset: 0x90
+  M public PlaybackContext() { }
+  M public int get_LoopedCount() { }
+  M public double GetEndTime(AudioSourceManager asm) { }
+  M public float GetProgress(AudioSourceManager asm) { }
+  M public void Init(Id assignId) { }
+  M public void Looped() { }
+  M public bool ShouldLoop(IAudioManager am) { }
+
+===== PlaybackContextHandle (struct) RGame\Uncapped\PlaybackContextHandle.cs =====
+  F public Id ID; //Field offset: 0x0
+  M public PlaybackContextHandle(Id id) { }
+  M public override bool Equals(PlaybackContextHandle other) { }
+  M public virtual bool Equals(object obj) { }
+  M public virtual int GetHashCode() { }
+  M public static PlaybackContextHandle op_Explicit(Id value) { }
+  M public static Id op_Implicit(PlaybackContextHandle value) { }
+
+===== QueuedMixerEvent (class) RGame\Uncapped\QueuedMixerEvent.cs =====
+  F public MixerSetting[] MixerSettings; //Field offset: 0x10
+  F public AudioMixer AudioMixer; //Field offset: 0x18
+  M public QueuedMixerEvent(MixerSetting[] mixerSettings, AudioMixer audioMixer) { }
+
+===== RandomContainer (class) RGame\Uncapped\RandomContainer.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<RandomClip, Single> <>9__4_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal float <PlayLengthUI>b__4_0(RandomClip sc) { }
+  F public RandomClip[] RandomClips; //Field offset: 0x50
+  F public RandomStyle DefaultRandomStyle; //Field offset: 0x58
+  F public int DontRepeatLastNClips; //Field offset: 0x5C
+  M public RandomContainer() { }
+  M public virtual AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M protected virtual void OnValidate() { }
+  M public virtual float PlayLengthUI() { }
+
+===== RandomContainerState (class) RGame\Uncapped\RandomContainerState.cs =====
+  F private RandomCollection _randomCollection; //Field offset: 0x38
+  M public RandomContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, RandomContainer definition) { }
+  M public virtual bool ChildrenEndWithParent() { }
+  M public RandomClip GetNextRandomClip(RandomStyle randomStyle = 5) { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+
+===== SequenceContainer (class) RGame\Uncapped\SequenceContainer.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<SequenceClip, Single> <>9__4_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal float <PlayLengthUI>b__4_0(SequenceClip clip) { }
+  F private SequenceClip[] _sequenceClips; //Field offset: 0x50
+  M public SequenceContainer() { }
+  M public virtual AudioContainerState CreateAudioState(AudioManager audioManager, AudioSourceManager audioSourceManager) { }
+  M public SequenceClip[] get_SequenceClips() { }
+  M public virtual float PlayLengthUI() { }
+
+===== SequenceContainerState (class) RGame\Uncapped\SequenceContainerState.cs =====
+  F private List<SequenceClip> _sequenceClips; //Field offset: 0x38
+  F private PlaybackContextHandle _activePlaybackHandle; //Field offset: 0x40
+  M public SequenceContainerState(AudioManager audioManager, AudioSourceManager audioSourceManager, SequenceContainer container) { }
+  M public virtual double Play(PlaybackContext playbackContext, bool isScheduledLoop) { }
+  M public virtual bool ShouldPlay() { }
+
+===== SoundCollection (class) RGame\Uncapped\SoundCollection.cs =====
+  F public SoundClip[] SoundClips; //Field offset: 0x18
+  F public float ChanceToPlay; //Field offset: 0x20
+  F public RandomStyle DefaultRandomStyle; //Field offset: 0x24
+  F public int DontRepeatLastNClips; //Field offset: 0x28
+  F public LimitMode LimitMode; //Field offset: 0x2C
+  F public int LimitThreshold; //Field offset: 0x30
+  F public int MaxSoundLimit; //Field offset: 0x34
+  F public SoundCollectionSettings SoundCollectionSettings; //Field offset: 0x38
+  F public bool AudioMixerGroupSync; //Field offset: 0x40
+  F public AudioMixerGroup AudioMixerGroup; //Field offset: 0x48
+  F public bool VolumeSync; //Field offset: 0x50
+  F public Vector2 Volume; //Field offset: 0x54
+  F public bool PitchSync; //Field offset: 0x5C
+  F public Vector2 Pitch; //Field offset: 0x60
+  F public bool DelaySync; //Field offset: 0x68
+  F public Vector2 InitialDelay; //Field offset: 0x6C
+  F public bool PrioritySync; //Field offset: 0x74
+  F public int Priority; //Field offset: 0x78
+  F public bool StereoPanSync; //Field offset: 0x7C
+  F public float StereoPan; //Field offset: 0x80
+  F public bool DopplerSync; //Field offset: 0x84
+  F public float DopplerLevel; //Field offset: 0x88
+  F public bool SpatialBlendSync; //Field offset: 0x8C
+  F public float SpatialBlend; //Field offset: 0x90
+  F public AnimationCurve SpatialBlendCurve; //Field offset: 0x98
+  F public bool ReverbZoneSync; //Field offset: 0xA0
+  F public float ReverbZoneMix; //Field offset: 0xA4
+  F public AnimationCurve ReverbZoneCurve; //Field offset: 0xA8
+  F public bool SpreadSync; //Field offset: 0xB0
+  F public int Spread; //Field offset: 0xB4
+  F public AnimationCurve SpreadCurve; //Field offset: 0xB8
+  F public bool VolumeRolloffSync; //Field offset: 0xC0
+  F public AudioRolloffMode VolumeRolloffMode; //Field offset: 0xC4
+  F public Vector2 VolumeDistance; //Field offset: 0xC8
+  F public AnimationCurve VolumeRolloffCurve; //Field offset: 0xD0
+  M public SoundCollection() { }
+  M public RefLinqEnumerable<SoundClip, ArrayEnumerator`1<SoundClip>> AsRefSafeEnumerable() { }
+  M public RandomCollection BuildRandomCollectionWithClips() { }
+  M public void CopySettingsTo(SoundCollection other) { }
+  M public int get_Count() { }
+  M public SoundClip get_Item(int index) { }
+  M public bool get_ReverbZoneCurveIsCustom() { }
+  M public bool get_SpatialBlendCurveIsCustom() { }
+  M public bool get_SpreadCurveIsCustom() { }
+  M public Keyframe get_Volume_FinalFrame() { }
+  M public Keyframe get_Volume_MaxFrame() { }
+  M public Keyframe get_Volume_MinFrame() { }
+  M public Keyframe get_Volume_StartingFrame() { }
+  M protected void OnValidate() { }
+  M public void ResetAudio() { }
+  M public void ResetCalculatedRanges() { }
+  M protected void ResetPitchSliders() { }
+  M public void ResetPlaybackChance() { }
+  M public bool SyncSoundCollectionSettings() { }
+  M protected override bool ValidateSoundList(ref string errorMessage) { }
+
+===== SoundCollectionSettings (class) RGame\Uncapped\SoundCollectionSettings.cs =====
+  F public AudioMixerGroup AudioMixerGroup; //Field offset: 0x18
+  F public Vector2 Volume; //Field offset: 0x20
+  F public Vector2 Pitch; //Field offset: 0x28
+  F public Vector2 InitialDelay; //Field offset: 0x30
+  F public int Priority; //Field offset: 0x38
+  F public float StereoPan; //Field offset: 0x3C
+  F public float DopplerLevel; //Field offset: 0x40
+  F public float SpatialBlend; //Field offset: 0x44
+  F public AnimationCurve SpatialBlendCurve; //Field offset: 0x48
+  F public float ReverbZoneMix; //Field offset: 0x50
+  F public AnimationCurve ReverbZoneCurve; //Field offset: 0x58
+  F public int Spread; //Field offset: 0x60
+  F public AnimationCurve SpreadCurve; //Field offset: 0x68
+  F public AudioRolloffMode VolumeRolloffMode; //Field offset: 0x70
+  F public Vector2 VolumeDistance; //Field offset: 0x74
+  F public AnimationCurve VolumeRolloffCurve; //Field offset: 0x80
+  M public SoundCollectionSettings() { }
+  M public bool get_ReverbZoneCurveIsCustom() { }
+  M public bool get_SpatialBlendCurveIsCustom() { }
+  M public bool get_SpreadCurveIsCustom() { }
+  M public Keyframe get_Volume_FinalFrame() { }
+  M public Keyframe get_Volume_MaxFrame() { }
+  M public Keyframe get_Volume_MinFrame() { }
+  M public Keyframe get_Volume_StartingFrame() { }
+  M protected void OnValidate() { }
+  M public void SanitizeVolumes() { }
+
+===== SoundCollectionState (class) RGame\Uncapped\SoundCollectionState.cs =====
+  F private AudioManager _audioManager; //Field offset: 0x10
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x18
+  F private SoundCollection _definition; //Field offset: 0x20
+  F private RandomCollection _randomCollection; //Field offset: 0x28
+  F private Transform _mainListener; //Field offset: 0x30
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x38
+  F private SparseDataSet<PlaybackContextHandle> _globalPlaybackContexts; //Field offset: 0x40
+  F private SparseSet _tempFinishedPlaybackContext; //Field offset: 0x48
+  M public SoundCollectionState(AudioManager am, AudioSourceManager audioSourceManager, Transform listener, SoundCollection definition, ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public void AddPlayerContext(PlaybackContextHandle parent) { }
+  M public AudioMixerGroup GetAudioMixerGroup() { }
+  M public AnimationCurve GetCustomReverbMixZoneCurve() { }
+  M public AnimationCurve GetCustomSpatialBlendCurve() { }
+  M public AnimationCurve GetCustomSpreadCurve() { }
+  M public AnimationCurve GetCustomVolumeRolloffCurve() { }
+  M public float GetDopplerLevel() { }
+  M public float GetInitialPlayMaxDelay() { }
+  M public float GetInitialPlayMinDelay() { }
+  M public int GetMaxDistance() { }
+  M public int GetMinDistance() { }
+  M public string GetName() { }
+  M public SoundClip GetNextSoundClip(RandomStyle randomStyle = 5) { }
+  M public float GetPitchMaxSemitones() { }
+  M public float GetPitchMinSemitones() { }
+  M public int GetPriority() { }
+  M public float GetReverbZoneMix() { }
+  M public float GetSpatialBlend() { }
+  M public int GetSpread() { }
+  M public float GetStereoPan() { }
+  M public float GetVolumeMaxDecibels() { }
+  M public float GetVolumeMinDecibels() { }
+  M public AudioRolloffMode GetVolumeRolloffMode() { }
+  M public bool IsReverbZoneMixCustomCurve() { }
+  M public bool IsSpatialBlendCustomCurve() { }
+  M public bool IsSpreadCustomCurve() { }
+  M public void PlaybackContextRelease(PlaybackContextHandle playBackContextRelease) { }
+  M public void ResetAudio() { }
+  M public void ResetState() { }
+  M public bool ShouldPlay(bool applyLimit, PlaybackContext playbackContext) { }
+
+===== SoundEventLimiterElement (class) RGame\Uncapped\SoundEventLimiterElement.cs =====
+  F public string Name; //Field offset: 0x18
+  F public SoundEventType[] LimiterSoundEventType; //Field offset: 0x20
+  F private uint _limiterSoundEventTypeHash; //Field offset: 0x28
+  F public float PercentActiveSoundEventType; //Field offset: 0x2C
+  F public int NumberActiveSoundEventType; //Field offset: 0x30
+  M public SoundEventLimiterElement() { }
+  M public uint get_LimiterSoundEventTypeHash() { }
+  M public virtual string GetName() { }
+
+===== SoundEventLimiterTable (class) RGame\Uncapped\SoundEventLimiterTable.cs =====
+  F public string Comment; //Field offset: 0x28
+  M public SoundEventLimiterTable() { }
+
+===== SoundEventType (enum) RGame\Uncapped\SoundEventType.cs =====
+
+===== StopAllAudioProperty (class) RGame\Uncapped\StopAllAudioProperty.cs =====
+  M public StopAllAudioProperty() { }
+  M public virtual string ToString() { }
+
+===== UnitSFXConfiguration (class) RGame\Uncapped\UnitSFXConfiguration.cs =====
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x10
+  F private AudioChannelState _audioChannelState; //Field offset: 0x18
+  F private AudioManager _audioManager; //Field offset: 0x20
+  F private AudioSourceManager _audioSourceManager; //Field offset: 0x28
+  M public UnitSFXConfiguration(AudioSourceManager asm, AudioManager am, ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M public override AudioChannelState get_AudioChannelState() { }
+  M public override void LimitModeHandling() { }
+  M public override void OnChannelsCreated() { }
+  M public override void SetAudioChannelState(AudioChannelState audioChannelState) { }
+

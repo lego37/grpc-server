@@ -1,0 +1,107 @@
+﻿syntax = "proto3";
+import "common_data_pb.proto";
+import "common_errors_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+import "common_social_link_server_pb.proto";
+import "external_debug_server_pb.proto";
+
+
+package external_pb;
+option csharp_namespace = "LanTest.ExternalPb";
+
+message ExternalServerConsumer {
+  // oneof external_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional external_pb.SteamAuthenticationRequest steam_authentication_request                     = 10;
+  optional external_pb.SteamAddItemsRequest steam_add_items_request                          = 11;
+  optional external_pb.SteamGetUserInfoRequest steam_get_user_info_request                      = 12;
+  optional external_pb.SteamGetInventoryRequest steam_get_inventory_request                      = 13;
+  optional external_pb.SteamWipeAccountRequest steam_wipe_account_request                       = 14;
+  optional external_pb.ABetterChoiceGetUserExperimentsRequest a_better_choice_get_user_experiments_request     = 15;
+  optional common_pb.ValidateJudgeLoginRequest validate_judge_login_request                     = 16;
+  optional external_pb.JudgeTimingRequest judge_timing_request                             = 17;
+  optional common_pb.JudgePayRequest judge_pay_request                                = 18;
+  optional common_pb.ReportPayNotification report_pay_notification                          = 19;
+  optional common_pb.GetSocialLinkRewardsRequest get_social_link_rewards_request                  = 20;
+  optional external_pb.MarkSocialLinkDropsHandledRequest mark_social_link_drops_handled_request           = 21;
+  optional external_pb.DebugCommandRequest debug_command_request                            = 22;
+  optional external_pb.MURGetSurveyStatusRequest mur_get_survey_status_request                    = 23;
+}
+message ExternalClientConsumer {
+  // oneof external_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional external_pb.SteamAuthenticationResponse steam_authentication_response                    = 10;
+  optional external_pb.SteamAddItemsResponse steam_add_items_response                         = 11;
+  optional external_pb.SteamGetUserInfoResponse steam_get_user_info_response                     = 12;
+  optional external_pb.SteamGetInventoryResponse steam_get_inventory_response                     = 13;
+  optional external_pb.SteamWipeAccountResponse steam_wipe_account_response                      = 14;
+  optional external_pb.ABetterChoiceGetUserExperimentsResponse a_better_choice_get_user_experiments_response    = 15;
+  optional common_pb.ValidateJudgeLoginResponse validate_judge_login_response                    = 16;
+  optional common_pb.JudgeTimingResponse judge_timing_response                            = 17;
+  optional common_pb.JudgePayResponse judge_pay_response                               = 18;
+  optional common_pb.GetSocialLinkRewardsResponse get_social_link_rewards_response                 = 19;
+  optional external_pb.MarkSocialLinkDropsHandledResponse mark_social_link_drops_handled_response          = 20;
+  optional external_pb.DebugCommandResponse debug_command_response                           = 21;
+  optional external_pb.MURGetSurveyStatusResponse mur_get_survey_status_response                   = 22;
+}
+message SteamAuthenticationRequest {
+  optional common_pb.SteamLoginRequestData steam_login_request_data                         = 1;
+  optional bool      require_judge_login                              = 2;
+}
+message SteamAuthenticationResponse {
+  optional common_pb.SteamLoginResponseData steam_login_response_data                        = 1;
+}
+message SteamAddItemsRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.RewardItemEntitlementList entitlements                                     = 2;
+  optional uint64    steam_request_id                                 = 3;
+}
+message SteamAddItemsResponse {
+}
+message SteamGetUserInfoRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message SteamGetUserInfoResponse {
+  optional common_pb.Country country                                          = 1;
+}
+message SteamGetInventoryRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message SteamGetInventoryResponse {
+  repeated common_pb.SteamItem items                                            = 1;
+}
+message SteamWipeAccountRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message SteamWipeAccountResponse {
+}
+message ABetterChoiceGetUserExperimentsRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message ABetterChoiceGetUserExperimentsResponse {
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 1;
+}
+message JudgeTimingRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional int32     duration_seconds                                 = 2;
+  optional common_pb.AIS_FactType fact_type                                        = 3;
+}
+message MarkSocialLinkDropsHandledRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  repeated common_pb.HandledDrops handled_drops                                    = 2;
+}
+message MarkSocialLinkDropsHandledResponse {
+}
+message MURGetSurveyStatusRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional string    survey_id                                        = 2;
+}
+message MURGetSurveyStatusResponse {
+  optional bool      survey_complete                                  = 1;
+  optional int64     unix_time_seconds                                = 2;
+}
+service ExternalService {
+  rpc ExternalConnection(stream external_pb.ExternalServerConsumer) returns (stream external_pb.ExternalClientConsumer);
+}

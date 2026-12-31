@@ -1,0 +1,12 @@
+### FixedRotationSystem(IGameDependenciesProvider)   (0x183C24440, taille max 0x160)
+   0x183C2445E: lea rcx, [rip + 0x2f07163]             0x186B2B5C8  ;= TypeInfo:Action<FixedRotationComponent>
+   0x183C24480: lea rcx, [rip + 0x2edb7d1]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C244A2: lea rcx, [rip + 0x2f07147]             0x186B2B5F0  ;= TypeInfo:List<FixedRotationComponent>
+   0x183C244CB: mov rcx, qword ptr [rip + 0x2f0711e]   0x186B2B5F0  ;= TypeInfo:List<FixedRotationComponent>
+   0x183C24536: mov rdx, qword ptr [rip + 0x2edb71b]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2454A: mov rcx, qword ptr [rip + 0x2f07077]   0x186B2B5C8  ;= TypeInfo:Action<FixedRotationComponent>
+   0x183C2456C: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+### Void Add(FixedRotationComponent)   (0x183C245A0, taille max 0xA0)
+### Void Update()   (0x183C24640, taille max 0x200)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C24840, taille max 0x70)
+   0x183C24894: jmp 0x1835c1ac0                        0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)

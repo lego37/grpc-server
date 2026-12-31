@@ -1,0 +1,34 @@
+total 3043 nonempty 0
+
+=== UIInGameContent named / special animators
+--- TimelineControlledCommandPanel TransitionIn start 1 enable 1 type 0
+    Move {"enabled": 1, "duration": 1.0, "start_delay": 0.0, "ease": 10, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 0, "to_reference_value": 2, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "from_direction": 13, "to_direction": 13, "start_value": [0.0, 12.19995, 0.0], "FromValue": [-75.0, 13.19995, 0.0], "ToValue": [0.0, 13.19995, 0.0], "FromCustomValue": [-75.0, 13.19995, 0.0], "ToCustomValue": [0.0, 13.19995, 0.0], "FromOffset": [0.0, 0.0, 0.0], "ToOffset": [0.0, 0.0, 0.0]}
+    Fade {"enabled": 1, "duration": 1.5, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 2, "from_reference_value": 0, "to_reference_value": 2, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "start_value": 1.0, "FromValue": 1.0, "ToValue": 1.0, "FromCustomValue": 1.0, "ToCustomValue": 1.0, "FromOffset": 0.0, "ToOffset": 0.0}
+--- TimelineControlledCommandPanel TransitionOut start 1 enable 1 type 0
+    Move {"enabled": 1, "duration": 1.0, "start_delay": 0.0, "ease": 10, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 0, "to_reference_value": 2, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "from_direction": 13, "to_direction": 13, "start_value": [0.0, 12.19995, 0.0], "FromValue": [0.0, 13.19995, 0.0], "ToValue": [-75.0, 13.19995, 0.0], "FromCustomValue": [0.0, 13.19995, 0.0], "ToCustomValue": [-75.0, 13.19995, 0.0], "FromOffset": [0.0, 0.0, 0.0], "ToOffset": [0.0, 0.0, 0.0]}
+    Fade {"enabled": 1, "duration": 1.0, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 2, "to_reference_value": 2, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "start_value": 1.0, "FromValue": 1.0, "ToValue": 0.0, "FromCustomValue": 1.0, "ToCustomValue": 0.0, "FromOffset": 0.0, "ToOffset": 0.0}
+--- ResearchAnims FadeIn start 0 enable 0 type 0
+    Move {"enabled": 1, "duration": 1.0, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 0, "to_reference_value": 0, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "from_direction": 0, "to_direction": 13, "start_value": [0.0, 0.0, 0.0], "FromValue": [-345.0, 0.0, 0.0], "ToValue": [0.0, 0.0, 0.0], "FromCustomValue": [0.0, 0.0, 0.0], "ToCustomValue": [0.0, 0.0, 0.0], "FromOffset": [0.0, 0.0, 0.0], "ToOffset": [0.0, 0.0, 0.0]}
+    Fade {"enabled": 1, "duration": 0.2, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 1, "to_reference_value": 0, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "start_value": 1.0, "FromValue": 1.0, "ToValue": 1.0, "FromCustomValue": 1.0, "ToCustomValue": 1.0, "FromOffset": 0.0, "ToOffset": 1.0}
+--- ResearchAnims FadeOut start 0 enable 0 type 1
+    Move {"enabled": 1, "duration": 1.0, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 0, "to_reference_value": 0, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "from_direction": 0, "to_direction": 0, "start_value": [0.0, 0.0, 0.0], "FromValue": [-345.0, 0.0, 0.0], "ToValue": [0.0, 0.0, 0.0], "FromCustomValue": [0.0, 0.0, 0.0], "ToCustomValue": [0.0, 0.0, 0.0], "FromOffset": [0.0, 0.0, 0.0], "ToOffset": [0.0, 0.0, 0.0]}
+    Fade {"enabled": 1, "duration": 0.2, "start_delay": 0.0, "ease": 1, "ease_mode": 0, "loops": 0, "loop_delay": 0.0, "play_mode": 0, "from_reference_value": 1, "to_reference_value": 0, "use_random_start_delay": 0, "use_random_duration": 0, "use_random_loops": 0, "use_random_loop_delay": 0, "start_value": 1.0, "FromValue": 1.0, "ToValue": 1.0, "FromCustomValue": 1.0, "ToCustomValue": 1.0, "FromOffset": 0.0, "ToOffset": 0.0}
+
+=== OnEnable=0 settings
+UIInGameContent ResearchAnims FadeIn start 0 | Move dur=1.0 ease=1 from=[-345.0, 0.0, 0.0] to=[0.0, 0.0, 0.0] ; Fade dur=0.2 ease=1 from=1.0 to=1.0
+UIInGameContent ResearchAnims FadeOut start 0 | Move dur=1.0 ease=1 from=[-345.0, 0.0, 0.0] to=[0.0, 0.0, 0.0] ; Fade dur=0.2 ease=1 from=1.0 to=1.0
+SelectCosmeticBannerItem Border  start 0 | Fade dur=0.75 ease=21 from=1.0 to=0.0
+SelectCosmeticBannerItem WhiteBg  start 0 | Fade dur=0.25 ease=21 from=0.0 to=1.0
+SelectCosmeticItem Border  start 0 | Fade dur=0.75 ease=21 from=1.0 to=0.0
+SelectCosmeticItem whiteBg  start 0 | Fade dur=0.25 ease=21 from=0.0 to=1.0
+PostGame_BattlepassRewardsScreen Fill  start 0 | Scale dur=1.0 ease=1 from=[0.0, 1.0, 1.0] to=[1.0, 1.0, 1.0]
+PostGame_FTUEUnitRevealScreen Fill  start 0 | Scale dur=1.0 ease=1 from=[0.0, 1.0, 1.0] to=[1.0, 1.0, 1.0]
+SelectCosmeticAvatarItem Border  start 0 | Fade dur=0.75 ease=21 from=1.0 to=0.0
+SelectCosmeticAvatarItem WhiteBg  start 0 | Fade dur=0.3 ease=21 from=0.0 to=1.0
+SelectCosmeticEmoteItem Border  start 0 | Fade dur=0.75 ease=21 from=1.0 to=0.0
+SelectCosmeticEmoteItem whiteBg  start 0 | Fade dur=0.25 ease=21 from=0.0 to=1.0
+Progression_TrackItem_PostGame SelectedBorder_Earned1  start 0 | Scale dur=0.75 ease=21 from=[1.5, 1.5, 1.0] to=[1.0, 1.0, 1.0] ; Fade dur=1.5 ease=21 from=0.0 to=1.0
+Progression_TrackItem_PostGame SelectedBorder_Earned2  start 0 | Scale dur=1.0 ease=21 from=[1.7, 1.7, 1.0] to=[1.0, 1.0, 1.0] ; Fade dur=1.75 ease=21 from=0.0 to=1.0
+Progression_TrackItem_PostGame SelectedItem_Earned  start 0 | Fade dur=1.0 ease=21 from=0.0 to=1.0
+SelectCosmeticEmoteItem_DragPreview Border  start 0 | Fade dur=0.75 ease=21 from=1.0 to=0.0
+SelectCosmeticEmoteItem_DragPreview whiteBg  start 0 | Fade dur=0.25 ease=21 from=0.0 to=1.0

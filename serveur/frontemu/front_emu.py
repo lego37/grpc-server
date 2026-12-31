@@ -19,7 +19,9 @@ Usage :
 """
 import argparse
 import gzip
+import json
 import logging
+import math
 import os
 import queue
 import sys
@@ -31,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "gen"))
 
 import grpc
+import tap as tap_mod
 from google.protobuf import descriptor_pool, json_format, message_factory, text_format
 
 import common_pb_pb2          # noqa: F401  (enregistre les descripteurs)
@@ -49,6 +52,8 @@ import front_pb_pb2_grpc as front_grpc
 import discovery_server_pb_pb2_grpc as disc_grpc
 import game_pb_pb2_grpc as game_grpc
 import replay_dec
+import backend_services
+import reward_service
 
 POOL = descriptor_pool.Default()
 CFG = None
@@ -80,6 +85,32 @@ AI_PROFILES_PAR_MODE = {m: d["normal"] for m, d in AI_PROFILS.items()}
 # Profils presents dans la table mais SANS AIConfig ni AIFuzzyTuning : l'IA
 # n'a alors aucune regle (elle reste immobile). Releves dans ai_profiles.json.
 AI_PROFILES_MUETS = (1, 8)
+
+# Profil des didacticiels : l'IA NATIVE (aiprogram.dll, pilotee par le script
+# de mission), sans AIConfig. C'est le seul profil qui sait jouer les tutos.
+# Le profil 5 declare par FTUEGame_II.asset (tuto 2) est un bot data-driven :
+# il dereference une entite morte (SimException 0x3ff8) et cesse ensuite
+# d'emettre des inputs. Mesure du 24/10 : tutos 1 et 2 termines en profil 1
+# (tutorial_01_complete 18:01:56, tutorial_02_complete 18:11:21).
+AI_PROFILE_FTUE = 1
+
+# Didacticiels : les vagues scriptees apparaissent a Team_0_Choke. Ce point est
+# a 11.55 unites du centre du cercle jaune des objectifs de choke
+# (MyChoke_AttackTarget, rayon 10) : un attack-move au centre s'arrete 1.55
+# unite hors du rayon d'aggro (minEntityAgroRange = 10), la vague ne vient
+# jamais au contact et l'objectif de kills boucle en DependencyFailed.
+# Correctif OPTIONNEL (--ftue-wave-fix) : on replace les create_entity de la
+# vague a 5 unites du centre (tuto 1) ou 9.5 (tuto 2, l'armee du joueur occupe
+# le centre), en direction du choke : la vague est dans le cercle, l'attaque du
+# centre l'engage, et son origine de retour (idleTimeBeforeReturningToOrigin =
+# 2 s) reste dans le cercle. Le tuto 1 cree 15 Wasps (type 2) ; le tuto 2 cree
+# 5 Crabs (type 75) et 5 Ballistas (type 76). Desactive par defaut : sur un
+# client retail correctement scripte, le deplacement n'est pas necessaire.
+FIXED_POINT = 1 << 32
+FTUE_WAVE_TARGET = (70.10, 44.00)       # centre du cercle (rayon 10)
+FTUE_WAVE_SPAWN = (74.55, 54.66)        # Team_0_Choke
+FTUE_WAVE_INSIDE = {3: 5.0, 100: 9.5}
+FTUE_WAVE_TYPES = {3: (2,), 100: (75, 76)}   # mode -> types de la vague
 
 
 def ai_profile_for(cfg, mode):
@@ -181,10 +212,24 @@ class Cfg:
         # n'est pas fini quand le sim demarre : animations/atterrissage de base
         # ne se jouent pas. Retarder game_started laisse le temps au prechargement.
         self.start_delay_ms = 0
+        # Fenetre de grace accordee a l'hote IA avant la frame 0 (ms). L'hote
+        # IA est un participant a part entiere, mais il peut fermer sa
+        # connexion pendant que le joueur charge la carte (24/10 : parti a
+        # 04:42:09, joueur pret a 04:42:23). Sans cette soupape le serveur
+        # attend un participant disparu et le client reste bloque sur l'ecran
+        # de chargement. 0 = attendre indefiniment (ancien comportement).
+        self.ai_grace_ms = 20000
         # None = automatique : on assigne l'armee IA au client des que le GameData
         # servi contient une armee avec ai_profile_id (cas du tutoriel : "Robot
         # d'entrainement", profil 1). --ai / --no-ai forcent le comportement.
         self.ai_assign = None
+        # Valeur forcee par --ai / --no-ai (None = automatique). Elle est
+        # reappliquee a CHAQUE partie : ai_assign est un etat par partie, pas un
+        # reglage de session. Le cacher laissait False apres un tuto sans armee
+        # IA, et les parties suivantes ne recevaient plus
+        # ai_assignment_notification -> 20 s de grace pour rien puis demarrage
+        # sans hote IA (1v1 du 24/10 06:07 et 06:09).
+        self.ai_assign_force = None
         # Profil IA a servir pour les armees IA du GameData. None = celui que le
         # client demande dans create_game_request (tutoriel : 1, TUTO2 : 5).
         # --ai-profile N le remplace (utile si le profil demande n'existe pas
@@ -197,6 +242,18 @@ class Cfg:
         # Drapeaux FTUE du GlobalConfig servi. None = automatique : actives
         # pour les modes FTUE_MODES (cf. FTUE_MODES).
         self.ftue_flags = None
+        # Correctif optionnel des vagues scriptees des didacticiels : replace
+        # les create_entity de la vague a Team_0_Choke dans le cercle de
+        # l'objectif (cf. FTUE_WAVE_TARGET). Desactive par defaut ; le jeu
+        # retail n'en a pas besoin. --ftue-wave-fix l'active.
+        self.ftue_wave_fix = False
+        # Source des valeurs de GlobalConfig pour les modes FTUE (3 et 100) :
+        #   "playable" = valeurs d'une partie retail jouable (defaut) :
+        #                400/400 ressources, 600 s (10:00)
+        #   "asset"    = valeurs LITTERALES des assets FTUEGame/FTUEGame_II
+        #                (3600 s, didacticiel 1 a 0/0)
+        #   "template" = GlobalConfig du replay temoin (ancien comportement)
+        self.ftue_data = "playable"
         # common_data_pb.AccountData.feature_flags : bitmask des deblocages du
         # compte (common_pb.FeatureUnlockBit). Le client le lit APRES le login
         # ("[Account] - Checking to see if completed Tutorial: <bool>"). Les
@@ -206,9 +263,13 @@ class Cfg:
         # fill_global_stats) : --pg-wins N force les stats "Proving Grounds"
         # (victoires du didacticiel) a N, ce qui le declare termine.
         self.pg_wins = 0
-        # Nombre de niveaux "Proving Grounds" a fabriquer dans la config servie
-        # (0 = ne rien fabriquer, comportement d'origine).
-        self.pg_items = 0
+        # Nombre de niveaux "Proving Grounds" servis.
+        #   -1 (defaut) = piste REELLE des assets (ProvingGroundsDefinition,
+        #                 6 paliers) ; c'est ce qui donne MaxLevelProgress > 0 et
+        #                 evite l'ecran PG parasite apres un 1v1.
+        #    0          = piste VIDE (opt-in : bug connu 18446744073709551615/0)
+        #    N > 0      = piste FABRIQUEE de N niveaux (tests)
+        self.pg_items = -1
         # Id d'entitlement mis dans les recompenses Proving Grounds (0 =
         # FEATURE_UNLOCK). Non nul par defaut : c'est ce qui evite le crash du
         # debrief 1v1 (Reward.Items vide, cf. reward_entitlement).
@@ -252,7 +313,11 @@ class Cfg:
         # Rang servi (common_pb.MatchmakingRating). Sans lui l'ecran de rang
         # reste vide et le salon se rabat sur un rating nul.
         self.rating = 1500
-        self.league = 1                   # MATCHMAKING_LEAGUE_IRON
+        # Ligue servie : -1 = deduite de la note (cf. league_for_rating), sinon
+        # la valeur forcee par --league. Servir une ligue fixe alors que la note
+        # change fait afficher au client un badge qui ne correspond pas au rang
+        # (le client prend l'insigne depuis `league`, pas depuis `mmr`).
+        self.league = -1
         # Test : ajoute une note a l'IA dans end_of_game_response (cf. entete
         # "Aucun(e)" de l'ecran de resultat).
         self.ai_rating = False
@@ -267,6 +332,10 @@ class Cfg:
         # liste de couples (champ de CosmeticLoadout, id CosmeticItemTable),
         # cf. --cosmetic. Vide = loadout par defaut du client.
         self.cosmetics = []
+        # Cosmetiques EQUIPES persistes : dict slot -> id par identite Steam,
+        # alimente par save_cosmetic_loadout_request et re-servi au login.
+        # None = pas encore charge (voir ensure_cosmetic_state).
+        self.cosmetic_state = None
         # Cles de cosmetiques injectees dans le deck du joueur local
         # (ArmyConfig.deck.entitlements.cosmetic_asset_keys), cf.
         # --cosmetic-key. C'est la voie qui marche hors-Steam : le sim habille
@@ -285,6 +354,54 @@ def context_of(msg):
     if msg is not None and msg.HasField("message_context"):
         ctx.CopyFrom(msg.message_context)
     return ctx
+
+
+# --- ligue servie -----------------------------------------------------------
+# `common_pb.MatchmakingLeague` : None 0, Iron 1, Bronze 2, Silver 3, Gold 4,
+# Platinum 5, Emerald 6, Diamond 7, Legend 8.
+#
+# Le client dessine l'insigne de rang depuis `MatchmakingRating.league` (pas
+# depuis `mmr`) : servir une ligue fixe alors que la note evolue fait afficher
+# un badge qui ne correspond pas au rang, et fige ce comportement dans les
+# captures de reference. On deduit donc la ligue de la note.
+#
+# Les bornes retail ne sont pas dans les assets extraits (le ladder est calcule
+# cote serveur de jeu) : ce sont des valeurs de reconstruction, a ajuster ici.
+# `--league N` force une valeur pour les tests.
+LEAGUE_RATING_MIN = (
+    (1, 0),      # IRON
+    (2, 1500),   # BRONZE
+    (3, 1700),   # SILVER
+    (4, 1900),   # GOLD
+    (5, 2100),   # PLATINUM
+    (6, 2300),   # EMERALD
+    (7, 2500),   # DIAMOND
+    (8, 2700),   # LEGEND
+)
+LEAGUE_NAMES = ("None", "Iron", "Bronze", "Silver", "Gold", "Platinum",
+                "Emerald", "Diamond", "Legend")
+
+
+def league_for_rating(rating):
+    """Ligue correspondant a une note externe (reconstruction, cf. ci-dessus)."""
+    league = 1
+    for value, minimum in LEAGUE_RATING_MIN:
+        if rating >= minimum:
+            league = value
+    return league
+
+
+def served_league(cfg):
+    """Ligue servie : forcee par --league, sinon deduite de la note."""
+    if cfg.league is not None and cfg.league >= 0:
+        return cfg.league
+    return league_for_rating(cfg.rating)
+
+
+def league_name(league):
+    if 0 <= league < len(LEAGUE_NAMES):
+        return LEAGUE_NAMES[league]
+    return str(league)
 
 
 # messages enormes dont on ne veut PAS remplir recursivement les sous-champs
@@ -369,6 +486,117 @@ def reward_entitlement(r, ent_id):
             r.ClearField(other)             # oneof : un seul reward_item
     r.entitlement.list.add().id = ent_id
     return r
+
+
+# --------------------------------------------------------------------------
+# Proving Grounds : piste REELLE des assets (ProvingGroundsDefinition)
+# --------------------------------------------------------------------------
+_PG_REAL = None
+
+
+def load_pg_real():
+    """Charge `_provinggrounds_real.json` (6 paliers extraits des assets)."""
+    global _PG_REAL
+    if _PG_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_provinggrounds_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _PG_REAL = json.load(f)
+        except (OSError, ValueError):
+            _PG_REAL = {}
+    return _PG_REAL
+
+
+def _pg_fill_real(pg, cfg):
+    """Remplit les paliers REELS (`ProvingGroundsDefinition`) ; retourne le
+    nombre ajoute.
+
+    Pourquoi c'est indispensable (mesure) : `ProvingGroundsRuntime.
+    ShowProvingGroundsPostGameUI` (0x183DD5260) compare les victoires PG a
+    `MaxLevelProgress` (+0x20) :
+
+        si victoires > MaxLevelProgress                  -> true
+        si justWonMatch et victoires == MaxLevelProgress -> true
+
+    Avec une piste VIDE, `MaxLevelProgress = 0` : `0 == 0` -> l'ecran
+    "Proving Grounds" s'affiche apres N'IMPORTE QUELLE partie, et
+    `ProvingGroundsMatchResultVM` calcule `count-1 = -1` ->
+    "18446744073709551615/0 victoire(s)". La piste reelle (seuils 1..5,
+    max = 5) rend la comparaison fausse tant que le joueur n'a pas 5
+    victoires classees.
+    """
+    real = load_pg_real()
+    items = real.get("items") or []
+    if not items:
+        return 0
+    wins = int(getattr(cfg, "pg_wins", 0) or 0)
+    for d in items:
+        it = pg.progression_config.items.add()
+        deep_fill(it, 2)
+        it.id = d["id"]
+        if int(d.get("reward_type", 0)) == 1:
+            reward_feature(it.reward, int(d.get("feature", 0)))
+        else:
+            reward_entitlement(it.reward, int(d.get("entitlement") or 0))
+        it.criteria.operator = 0
+        cr = it.criteria.criteria.add()
+        cr.stat.stat_type = int(d.get("stat_type", 0))
+        cr.operator = 0
+        cr.value = int(d["required_progress"])
+        st = pg.progression_state.items.add()
+        deep_fill(st, 2)
+        st.id = d["id"]
+        st.granted_reward.CopyFrom(it.reward)
+        st.state = 2 if int(d["required_progress"]) <= wins else 0
+    return len(items)
+
+
+# --------------------------------------------------------------------------
+# Daily login : piste REELLE des assets (DailyLoginRewardTrackDefinition)
+# --------------------------------------------------------------------------
+_DL_REAL = None
+
+
+def load_dailylogin_real():
+    """Charge `_dailylogin_real.json` (7 jours extraits des assets)."""
+    global _DL_REAL
+    if _DL_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_dailylogin_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _DL_REAL = json.load(f)
+        except (OSError, ValueError):
+            _DL_REAL = {}
+    return _DL_REAL
+
+
+def _dailylogin_fill_state(state):
+    """Remplit un `common_pb.DailyLoginRewardTrackState` :
+
+        key.track_id = 1                       (table DailyLoginRewardTrackTable)
+        items[]      = 7 jours reels, state NONE, granted_reward = entitlement
+
+    Le `track_id` etait laisse a 0 alors que la config servie porte `id = 1` :
+    `DailyLoginRewardTrackRuntime.FromProto` (0x183D2C200) associe l'etat a la
+    config par cette cle. Les 7 recompenses viennent de l'asset (236, 209, 50,
+    246, 156, 196, 202). Le GRANT quotidien reste serveur (aucun message de
+    claim cote client) : on sert l'etat NONE, pas de recompense accordee.
+    """
+    real = load_dailylogin_real()
+    track_id = int(real.get("track_id") or 1)
+    state.key.track_id = track_id
+    items = real.get("items") or []
+    for d in items:
+        it = state.items.add()
+        deep_fill(it, 2)
+        it.id = int(d["id"])
+        reward_entitlement(it.granted_reward, int(d.get("entitlement") or 0))
+        it.state = 0                       # REWARD_STATE_NONE (non accorde)
+    return len(items)
 
 
 # Cles de l'asset UnitTable du client (analysis/UnitTable.asset.raw : 64
@@ -468,24 +696,87 @@ def parse_cosmetic_args(items):
     return out
 
 
+# --------------------------------------------------------------------------
+# Persistance du loadout cosmetique (save_cosmetic_loadout_request)
+# --------------------------------------------------------------------------
+# Le client envoie `save_cosmetic_loadout_request` a CHAQUE changement d'un seul
+# slot (mesure : `save_cosmetic_loadout_request { cosmetic_loadout { emote_3 {
+# id: 134 } } }`). Le vrai service data/account conserve ce loadout et le renvoie
+# au login (`LoginResponse.cosmetic_loadout` / `ProfileData.cosmetic_loadout`).
+# Sans ce stockage, la selection se reinitialise a chaque demarrage : c'est
+# exactement le defaut de depart.
+#
+# On persiste cote serveur dans `cosmetic_loadout.json`, par identite Steam :
+#     { "76561198090297144": { "hq_skin": 11, "emote_3": 134 } }
+COSMETIC_STATE_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "cosmetic_loadout.json")
+
+
+def load_cosmetic_state():
+    """Lit cosmetic_loadout.json ; dict vide si absent/illisible."""
+    try:
+        with open(COSMETIC_STATE_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return data
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def save_cosmetic_state(state):
+    """Ecrit cosmetic_loadout.json (UTF-8 sans BOM, fin de ligne LF)."""
+    try:
+        with open(COSMETIC_STATE_FILE, "w", encoding="utf-8",
+                  newline="\n") as f:
+            json.dump(state, f, indent=1, ensure_ascii=False, sort_keys=True)
+            f.write("\n")
+    except OSError as exc:
+        log("!! cosmetic_loadout.json non ecrit : %s" % exc)
+
+
+def ensure_cosmetic_state(cfg):
+    """Charge le loadout persiste une seule fois, puis le retourne."""
+    state = getattr(cfg, "cosmetic_state", None)
+    if state is None:
+        state = load_cosmetic_state()
+        cfg.cosmetic_state = state
+    return state
+
+
+def cosmetic_state_for(cfg, ident):
+    """Dict slot -> id du joueur `ident` (cree si absent)."""
+    state = ensure_cosmetic_state(cfg)
+    key = str(ident[0]) if ident and ident[0] else "default"
+    entry = state.get(key)
+    if not isinstance(entry, dict):
+        entry = {}
+        state[key] = entry
+    return entry
+
+
 def free_unit_ids(cfg):
     """Ids a servir dans LoginResponse.free_unit_rotation.unit_list.
 
     Pourquoi c'est le seul levier hors-Steam : le deblocage d'une unite passe
-    par AccountService.GetUnitUnlockedFlags (0x183E2E320), dont le bit 4
-    (Owned) vient de SteamInventory.IsOwned et le bit 2 (Free) exige que
-    l'unite n'ait PAS de cle d'entitlement. Or les cles viennent de l'itemdef
-    Steam (EntitlementConfig n'a qu'un constructeur EntitlementConfig(InventoryDef))
-    et SmartSteamEmu ne fournit aucun inventaire : rien n'est "Owned", tout ce
-    qui a une cle reste verrouille. Reste le bit 8 (InRotation).
+    par AccountService.GetUnitUnlockedFlags (0x183E2E320) :
+
+        flag 4  (bit 2) = Owned            <- SteamInventory.IsOwned(UnitDefinition+0x140)
+        flag 8  (bit 3) = FreeRotation     <- IsUnitInFreeRotation(unitType)
+        flag 16 (bit 4) = deblocage global <- feature_flags & 0x10
+
+    et IsUnitUnlocked (0x183E2E300) = `flags > 0`. Les bits viennent d'etre
+    verifies par desassemblage : 0x183E2E4E4 `or esi,4` (IsOwned), 0x183E2E513
+    `or esi,8` (IsUnitInFreeRotation), 0x183E2E536 `or eax,0x10` (flag global).
 
     Deux espaces d'ids coexistent cote client :
       - IntKey<UnitType> = cles de l'asset UnitTable (1..64), teste par
         IsUnitInFreeRotation ;
       - les ids echangees dans les decks du protocole (75, 74, 76, 73 dans le
         deck annonce par le client), qui ne sont PAS ces cles.
-    On sert l'union des deux : une entree en trop ne peut que deverrouiller une
-    unite non jouable (HQ, tourelle...), donc c'est sans risque.
+    On sert l'union des deux, SAUF les unites vendues (PURCHASABLE_UNIT_TYPES) :
+    sinon la rotation les rendrait "unlocked" et le dialogue d'achat
+    (PurchaseUnitVM) ne s'ouvrirait jamais.
     """
     if cfg.free_units == "off":
         return []
@@ -510,76 +801,147 @@ def free_unit_ids(cfg):
             if u not in seen:
                 seen.add(u)
                 ids.append(u)
-    return ids
+    return [u for u in ids if u not in PURCHASABLE_UNIT_TYPES]
+
+
+# UnitTypes VENDUS dans l'editeur de deck (reconstruction LOT-32) : ils ne sont
+# pas dans la rotation gratuite, donc `IsUnitUnlocked` = faux et le clic de slot
+# ouvre `PurchaseUnitVM`. Doit rester aligne sur `PURCHASABLE_UNITS` de
+# `serveur/analysis/_steam_inventory_gen.py` (entitlement -> UnitType) :
+#   78 Gunbot->1, 84 Shocker->41, 87 Artillery->49, 114 MissileBot->6,
+#   118 Wasp->2.
+PURCHASABLE_UNIT_TYPES = (1, 2, 6, 41, 49)
+
+
+_BP_REAL = None
+
+
+def load_bp_real():
+    """Charge `_battlepass_real.json` (paliers reels extraits des assets)."""
+    global _BP_REAL
+    if _BP_REAL is None:
+        path = os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "analysis",
+            "_battlepass_real.json"))
+        try:
+            with open(path, encoding="utf-8") as f:
+                _BP_REAL = json.load(f)
+        except (OSError, ValueError):
+            _BP_REAL = {}
+    return _BP_REAL
+
+
+def _bp_fill_track(bp, prog_id, season_id, items, xp):
+    """Remplit une piste (free/paid) avec des paliers REELS.
+
+    Chaque palier recoit un `ProgressionItemConfig` (reward = entitlement reel,
+    criteria = seuil) et un `ProgressionItemState` (state GRANTED si atteint).
+    """
+    bp.progression_config.id = prog_id
+    bp.progression_state.key.season_id = season_id
+    bp.progression_state.key.progression_id = prog_id
+    src = bp.optional_stat_source
+    src.source_type = 1
+    src.source_key.season_id = season_id
+    src.source_key.progression_id = prog_id
+    st = src.stats.add()
+    st.stat.stat_type = 2
+    st.value = xp
+    for d in items:
+        it = bp.progression_config.items.add()
+        deep_fill(it, 2)
+        it.id = d["id"]
+        ents = d.get("entitlements") or [0]
+        reward_entitlement(it.reward, ents[0])
+        it.criteria.operator = 0
+        cr = it.criteria.criteria.add()
+        cr.stat.stat_type = 2
+        cr.operator = 0
+        cr.value = d["required_progress"]
+        ist = bp.progression_state.items.add()
+        deep_fill(ist, 2)
+        ist.id = d["id"]
+        ist.granted_reward.CopyFrom(it.reward)
+        ist.state = 2 if d["required_progress"] <= xp else 0
 
 
 def fill_battle_pass(cfg, cs, pp):
     """Remplit la piste de battle pass servie au login.
 
-    Le client n'affiche des PALIERS que si
-    LoginResponse.current_season.battle_pass.battle_pass_{free,paid}
-    .progression_config.items est non vide (meme mecanique que la piste
-    Proving Grounds, cf. --pg-items). Piste vide = un niveau isole, aucun
-    palier visible, aucune progression possible.
+    Si `_battlepass_real.json` est present (extrait de `SeasonOneDefinition` +
+    `CBT2{Free,Paid}BattlePassDefinition`), on sert les **paliers reels** :
+    reward = entitlement (cosmetique/unit) et seuil d'XP exacts. Les itemdefs
+    correspondants sont servis par le proxy, donc `EntitlementCache` les
+    connait et l'ecran ne plante pas.
 
-    Les paliers se mesurent en XP : statistique 2
-    (CRITERION_STAT_TOTAL_XP_EARNED), un palier tous les --bp-step XP.
+    Sinon (fallback) : paliers fabriques (FeatureUnlock), un tous les
+    `--bp-step` XP (ancien comportement).
     """
-    n, step = cfg.bp_items, cfg.bp_step
+    real = load_bp_real()
     xp = cfg.bp_xp if getattr(cfg, "bp_xp", None) is not None \
-        else cfg.bp_level * step
-    lvl = int(xp // step) if step else 0
-    cs.season_id = 1
-    cs.battle_pass.battle_pass_entitlement_id = 1
-    for name, bp in (("gratuit", cs.battle_pass.battle_pass_free),
-                     ("payant", cs.battle_pass.battle_pass_paid)):
-        paid = name == "payant"
-        # La piste payante est decalee d'un demi-palier : le client INTERLEAVE
-        # les deux pistes (BattlePassRuntime.InterleaveFreeAndPaidRewardItems,
-        # 0x183E25630) puis exige des seuils STRICTEMENT croissants
-        # (ProgressionRuntime.AssignProgressionRequiredLevel, 0x183D317C0) :
-        # avec les memes seuils il logue 20 erreurs
-        # "Required progress for level N is the same as the previous level".
-        offset = step // 2 if paid else 0
-        bp.progression_config.id = 1
-        bp.progression_state.key.season_id = 1
-        bp.progression_state.key.progression_id = 1
-        src = bp.optional_stat_source
-        src.source_type = 1                 # PROGRESSION_SOURCE_TYPE_SEASON
-        src.source_key.season_id = 1
-        src.source_key.progression_id = 1
-        st = src.stats.add()
-        st.stat.stat_type = 2               # CRITERION_STAT_TOTAL_XP_EARNED
-        st.value = xp
-        for i in range(1, n + 1):
-            it = bp.progression_config.items.add()
-            # ProgressionItemConfig.reward est dereference SANS test :
-            #   Uncapped.Reward.FromProto(CommonPb.Reward)
-            #     <- ProgressionRewardItemRuntime.FromProto(item, state, isFree)
-            #     <- ProgressionRuntime.FromProto
-            #     <- BattlePassRuntime.FromProto        (crash au login)
-            # deep_fill garantit reward + criteria + leurs sous-messages.
-            deep_fill(it, 2)
-            it.id = i
-            reward_feature(it.reward, cfg.bp_feature)
-            it.criteria.operator = 0        # PROGRESSION_OPERATOR_AND
-            cr = it.criteria.criteria.add()
-            cr.stat.stat_type = 2
-            cr.operator = 0                 # >=
-            cr.value = i * step + offset
-            ist = bp.progression_state.items.add()
-            deep_fill(ist, 2)               # idem : granted_reward jamais null
-            ist.id = i
-            # granted_reward est PRIORITAIRE sur progression_config.items[i].reward
-            # (ProgressionRewardItemRuntime.FromProto, 0x183D2D470) : on y met la
-            # meme recompense, sinon l'ecran lit un Reward vide et plante.
-            ist.granted_reward.CopyFrom(it.reward)
-            # GRANTED pour les paliers franchis, NONE (pas encore atteint)
-            # pour les suivants : sinon le client propose de reclamer 20
-            # recompenses d'un coup.
-            ist.state = 2 if i <= lvl else 0
-        log("    battle pass %s : %d palier(s), niveau %d (%d XP, seuil +%d)"
-            % (name, n, lvl, xp, offset))
+        else cfg.bp_level * cfg.bp_step
+    cs.season_id = real.get("season_id", 1)
+    # L'asset CBT2 porte `_paidBattlePassEntitlement = 0` (aucun) ; or
+    # `BattlePassRuntime.IsSubscribed` = `IsOwned(entitlement)`. En CBT le
+    # premium etait gratuit : on pointe un entitlement POSSEDE (3 = War
+    # Credits), sinon la piste payante resterait verrouillee.
+    ent_id = real.get("paid_entitlement_id") or 3
+    cs.battle_pass.battle_pass_entitlement_id = ent_id
+    if real.get("free") and real.get("paid"):
+        cfg.bp_config = []
+        for name, bp, items, prog in (
+                ("gratuit", cs.battle_pass.battle_pass_free,
+                 real["free"], real.get("free_progression_id", 1)),
+                ("payant", cs.battle_pass.battle_pass_paid,
+                 real["paid"], real.get("paid_progression_id", 2))):
+            _bp_fill_track(bp, prog, cs.season_id, items, xp)
+            granted = sum(1 for d in items
+                          if d["required_progress"] <= xp)
+            log("    battle pass %s (reel, id %d) : %d palier(s), %d accorde(s), "
+                "XP %d" % (name, prog, len(items), granted, xp))
+            # config pour reward_service (_bp_new_tiers) : seuil + reward
+            cfg.bp_config.append((prog, [
+                {"id": d["id"], "required_progress": d["required_progress"],
+                 "reward": {"reward_type": 0,
+                            "entitlement": (d.get("entitlements") or [0])[0]}}
+                for d in items]))
+    else:
+        n, step = cfg.bp_items, cfg.bp_step
+        lvl = int(xp // step) if step else 0
+        for name, bp in (("gratuit", cs.battle_pass.battle_pass_free),
+                         ("payant", cs.battle_pass.battle_pass_paid)):
+            paid = name == "payant"
+            # La piste payante est decalee d'un demi-palier : le client INTERLEAVE
+            # les deux pistes (0x183E25630) puis exige des seuils STRICTEMENT
+            # croissants (0x183D317C0).
+            offset = step // 2 if paid else 0
+            bp.progression_config.id = 1
+            bp.progression_state.key.season_id = 1
+            bp.progression_state.key.progression_id = 1
+            src = bp.optional_stat_source
+            src.source_type = 1
+            src.source_key.season_id = 1
+            src.source_key.progression_id = 1
+            st = src.stats.add()
+            st.stat.stat_type = 2
+            st.value = xp
+            for i in range(1, n + 1):
+                it = bp.progression_config.items.add()
+                deep_fill(it, 2)
+                it.id = i
+                reward_feature(it.reward, cfg.bp_feature)
+                it.criteria.operator = 0
+                cr = it.criteria.criteria.add()
+                cr.stat.stat_type = 2
+                cr.operator = 0
+                cr.value = i * step + offset
+                ist = bp.progression_state.items.add()
+                deep_fill(ist, 2)
+                ist.id = i
+                ist.granted_reward.CopyFrom(it.reward)
+                ist.state = 2 if i <= lvl else 0
+            log("    battle pass %s : %d palier(s), niveau %d (%d XP, seuil +%d)"
+                % (name, n, lvl, xp, offset))
     # la saison elle-meme porte aussi ses statistiques
     ss = cs.season_stat_source
     ss.source_type = 1
@@ -596,7 +958,7 @@ def fill_battle_pass(cfg, cs, pp):
                      (pp.current_season.battle_pass.battle_pass_paid,
                       cs.battle_pass.battle_pass_paid)):
         dst.key.season_id = 1
-        dst.key.progression_id = 1
+        dst.key.progression_id = src.progression_config.id
         dst.source_type = 1
         # idempotent : refresh_profile() repasse par build_login_response, et
         # fill_player_progression() a pu deja copier la piste.
@@ -608,6 +970,96 @@ def fill_battle_pass(cfg, cs, pp):
             c.granted_reward.CopyFrom(it.granted_reward)
             c.state = it.state
     return cs
+
+
+def apply_reward_login(cfg, lr, pd, ident):
+    """Applique l'etat `RewardService` (LOT-34) au login : notes persistantes,
+    quetes journalieres REELLES (QuestTable), piste de connexion quotidienne."""
+    rs = reward_service
+    st = rs.state_for(cfg, ident)
+    mmr = int(st.get("mmr") or cfg.rating)
+    league = league_for_rating(mmr)
+
+    def apply_rating(dst, mode):
+        dst.mmr = float(mmr)
+        dst.variance = 100.0
+        dst.min_mmr = 0.0
+        dst.external_rating = mmr
+        dst.external_rating_prev = mmr
+        dst.updated_external_team_rating = mmr
+        dst.game_mode = mode
+        dst.league = league
+        dst.league_prev = league
+        dst.games_played = int(st.get("games_played") or 0)
+        dst.games_won = int(st.get("games_won") or 0)
+        dst.current_streak = int(st.get("streak") or 0)
+        ph = dst.player_handle.player_handle_with_name
+        ph.player_handle.steam_id = ident[0] if ident else cfg.steam_id
+        ph.player_name = ident[1] if ident else cfg.player_name
+
+    apply_rating(pd.account_data.ratings.rating_1v1, 1)
+    apply_rating(pd.account_data.ratings.rating_2v2, 2)
+    apply_rating(pd.account_data.ratings.rating_2vAI, 4)
+
+    # XP de saison dans la progression (stat 2 = TOTAL_XP_EARNED) : c'est ce
+    # que lit l'ecran de fin / le battle pass.
+    xp = int(st.get("season_xp") or 0)
+    sc = pd.progression.current_season.stat_source
+    sc.source_type = 1                       # PROGRESSION_SOURCE_TYPE_SEASON
+    sc.source_key.season_id = 1
+    sc.source_key.progression_id = 1
+    del sc.stats[:]
+    sstat = sc.stats.add()
+    sstat.stat.stat_type = 2
+    sstat.value = xp
+
+    # Stats de compte (source GLOBALE) : sans elles, `GetStatValue` renvoie 0
+    # partout, la piste Proving Grounds (critere stat 0) n'avance pas et
+    # `ShowProvingGroundsPostGameUI` peut repondre vrai.
+    gsrc = pd.progression.global_stat_source
+    gsrc.source_type = 0                     # PROGRESSION_SOURCE_TYPE_GLOBAL
+    have = {int(s.stat.stat_type) for s in gsrc.stats}
+    for stat_type, value in ((0, int(st.get("games_won") or 0)),
+                             (1, int(st.get("games_played") or 0)),
+                             (2, xp)):
+        if stat_type in have:
+            continue
+        s = gsrc.stats.add()
+        s.stat.stat_type = stat_type
+        s.value = value
+
+    quests, _granted = rs.login_quests(cfg, ident)
+    del lr.daily_quests[:]
+    del pd.progression.daily_quests[:]
+    for qrs in quests:
+        lr.daily_quests.add().CopyFrom(qrs)
+        dq = pd.progression.daily_quests.add()
+        deep_fill(dq.quest, 2)          # state ET stat_source presents
+        dq.quest.state.CopyFrom(qrs.quest_state)
+        if qrs.HasField("optional_stat_source"):
+            dq.quest.stat_source.CopyFrom(qrs.optional_stat_source)
+
+    day = rs.login_day(cfg, ident)
+    for container in (lr.daily_login_rewards_track
+                      .daily_login_reward_track_state,
+                      pd.progression.daily_login_reward_track):
+        for it in container.items:
+            it.state = 2 if int(it.id) <= day else 0
+
+    # quetes hebdomadaires (WeeklyQuestsManagementConfigDefinition)
+    wruntime, wprog = rs.login_weekly(cfg, ident)
+    del lr.current_season.weekly_quests[:]
+    lr.current_season.weekly_quests.add().CopyFrom(wruntime)
+    del pd.progression.current_season.weekly_quests[:]
+    pd.progression.current_season.weekly_quests.add().CopyFrom(wprog)
+
+    # historique des parties recentes (persiste par le RewardService)
+    n_hist = rs.fill_game_history(cfg, ident, pd)
+    log("    RewardService : mmr=%d (joue=%d, gagne=%d), XP saison=%d, "
+        "%d quete(s) du jour, %d hebdo (semaine %d), login jour %d"
+        % (mmr, st.get("games_played", 0), st.get("games_won", 0),
+           st.get("season_xp", 0), len(quests), len(wruntime.quests),
+           wprog.weekly_id, day))
 
 
 def build_login_response(cfg, req, ident=None):
@@ -684,12 +1136,43 @@ def build_login_response(cfg, req, ident=None):
     if cfg.cosmetics:
         log("    cosmetiques equipes : %s" % ", ".join(
             "%s=%d" % (s, i) for s, i in cfg.cosmetics))
+    # --- loadout PERSISTE ------------------------------------------------
+    # Les changements recus par save_cosmetic_loadout_request sont stockes par
+    # identite puis RE-SERVIS ici : c'est ce qui fait survivre la selection au
+    # redemarrage. Ils priment sur --cosmetic (qui reste un override de debug).
+    # Un slot a 0/absent reste efface : deep_fill a rendu PRESENTS tous les
+    # sous-messages de cosmetic_loadout (id = 0) et le client equiperait un
+    # cosmetique inexistant -> crash de CosmeticItemTable.
+    saved = cosmetic_state_for(cfg, (steam_id, name))
+    served_saved = []
+    for slot, cid in sorted(saved.items()):
+        if slot not in COSMETIC_SLOTS:
+            continue
+        try:
+            cid = int(cid)
+        except (TypeError, ValueError):
+            continue
+        if cid <= 0:
+            continue
+        getattr(lr.cosmetic_loadout, slot).id = cid
+        getattr(pd.cosmetic_loadout, slot).id = cid
+        served_saved.append("%s=%d" % (slot, cid))
+    if served_saved:
+        log("    cosmetiques persistes (save_cosmetic_loadout_request) : %s"
+            % ", ".join(served_saved))
     # deblocages du compte (AccountData.feature_flags, champ 1) : c'est ce que
     # le client teste pour savoir si le didacticiel est termine.
     #   0 = nouveau compte (FTUE force)   15 = PROVING_GROUNDS|TUTO01|TUTO02|ONBOARDING
     pd.account_data.feature_flags = cfg.feature_flags
-    log("    account_data.feature_flags = 0x%x (tutoriel termine : %s)" %
-        (cfg.feature_flags, bool(cfg.feature_flags & 0x02)))
+    # Le client ne teste PAS le bit 1 (Tutorial01Complete) pour decider s'il
+    # doit rejouer le FTUE : dans ce build, IsFeatureUnlocked() est compile en
+    # `feature_flags & 1` (bit 0, ProvingGroundsComplete). Afficher les deux
+    # evite de croire que 0x2 suffit (le client logue alors "completed
+    # Tutorial: False").
+    log("    account_data.feature_flags = 0x%x (bit 0 ProvingGroundsComplete : "
+        "%s ; didacticiels 1/2 : %s/%s)" %
+        (cfg.feature_flags, bool(cfg.feature_flags & 0x01),
+         bool(cfg.feature_flags & 0x02), bool(cfg.feature_flags & 0x04)))
 
     # --- "une partie est en cours" ----------------------------------------
     # ProfileData.last_game_info (champ 17) est la MEMOIRE serveur de la
@@ -735,6 +1218,7 @@ def build_login_response(cfg, req, ident=None):
     # AccountData.ratings (RatingsData : 1v1 / 2v2 / 2vAI). C'est ce que lit
     # AccountService.TryGetMatchmakingRatingForGameMode (0x183E296B0) pour
     # afficher le rang et le passer au salon.
+    league = served_league(cfg)
     for dst, mode in ((pd.account_data.ratings.rating_1v1, 1),
                       (pd.account_data.ratings.rating_2v2, 2),
                       (pd.account_data.ratings.rating_2vAI, 4)):
@@ -745,14 +1229,14 @@ def build_login_response(cfg, req, ident=None):
         dst.external_rating_prev = cfg.rating
         dst.updated_external_team_rating = cfg.rating
         dst.game_mode = mode
-        dst.league = cfg.league
-        dst.league_prev = cfg.league
+        dst.league = league
+        dst.league_prev = league
         dst.games_played = cfg.pg_wins or 0
         dst.games_won = cfg.pg_wins or 0
         dst.player_handle.player_handle_with_name.player_handle.steam_id = steam_id
         dst.player_handle.player_handle_with_name.player_name = name
-    log("    rang servi : mmr=%d, externe=%d, ligue=%d (1v1/2v2/2vAI)"
-        % (cfg.rating, cfg.rating, cfg.league))
+    log("    rang servi : mmr=%d, externe=%d, ligue=%d (%s) (1v1/2v2/2vAI)"
+        % (cfg.rating, cfg.rating, league, league_name(league)))
 
     # --- rotation d'unites gratuite (deblocage du deck) --------------------
     # Voir free_unit_ids : hors-Steam, c'est le SEUL moyen de rendre une unite
@@ -797,7 +1281,18 @@ def build_login_response(cfg, req, ident=None):
     # stats de progression (dont les victoires "Proving Grounds" == didacticiel)
     fill_global_stats(pp)
     fill_progression_runtime_stats(pg)
-    if cfg.pg_items > 0:
+    if cfg.pg_items < 0:
+        # Piste REELLE (defaut) : ProvingGroundsDefinition, 6 paliers,
+        # seuils 1..5. MaxLevelProgress = 5 -> l'ecran PG ne s'affiche plus
+        # apres un 1v1 (voir _pg_fill_real).
+        n_real = _pg_fill_real(pg, cfg)
+        if n_real:
+            log("    niveaux Proving Grounds REELS : %d palier(s) "
+                "(ProvingGroundsDefinition, seuils 1..5)" % n_real)
+        else:
+            log("    !! _provinggrounds_real.json absent : piste PG VIDE "
+                "(l'ecran PG parasite peut revenir)")
+    elif cfg.pg_items > 0:
         # Structure de niveaux "Proving Grounds" FABRIQUEE.
         # Dans le vrai protocole cette config vient du serveur
         # (ProgressionConfig.items = un niveau par victoire exigee, avec son
@@ -831,7 +1326,7 @@ def build_login_response(cfg, req, ident=None):
             % (n_pg, n_pg))
     if cfg.pg_wins > 0:
         log("    stats didacticiel forcees : PG victoires/jouees/total = %d "
-            "(CriterionStatType 18/19/20) -> didacticiel considere termine"
+            "(CriterionStatType 0/18/19/20) -> didacticiel considere termine"
             % cfg.pg_wins)
     # Le PROFIL doit porter le meme etat que la config servie au login : c'est
     # cet etat que relit la mise a jour de progression et que compte l'ecran de
@@ -840,10 +1335,17 @@ def build_login_response(cfg, req, ident=None):
     fill_player_progression(pp)
 
     cs = lr.current_season
+    # XP de saison = etat RewardService (LOT-34) : la progression du battle pass
+    # avance avec l'XP gagne en partie (recompenses de quetes, stat 2).
+    cfg.bp_xp = reward_service.season_xp(cfg, (steam_id, name))
     fill_battle_pass(cfg, cs, pp)
 
     dlr = lr.daily_login_rewards_track
     dlr.daily_login_reward_track_config.id = 1
+    n_dl = _dailylogin_fill_state(dlr.daily_login_reward_track_state)
+    if n_dl:
+        log("    daily login : %d jour(s) reels servis (track_id=%d)"
+            % (n_dl, dlr.daily_login_reward_track_state.key.track_id))
 
     jl = lr.judge_login_data
     jl.ais_country = "US"
@@ -864,6 +1366,7 @@ def build_login_response(cfg, req, ident=None):
     lr.server_flags.eu_region_enabled = True
     # profile_request / debug : on garde ce profil complet pour le renvoyer tel
     # quel plus tard (voir profile_data()).
+    apply_reward_login(cfg, lr, pd, (steam_id, name))
     cfg.profile = mk("common_pb.ProfileData")
     cfg.profile.CopyFrom(lr.profile_data)
     # Pistes completes, reutilisees telles quelles dans profile_response et
@@ -900,6 +1403,8 @@ def fill_global_stats(pp):
 
     Le didacticiel de Battle Aces n'est pas un simple drapeau : il avance selon
     des stats de compte (common_pb.CriterionStatType) servies par le serveur :
+        0 CRITERION_STAT_TOTAL_RANKED_GAMES_WON            (critere REEL des
+                                                            paliers ProvingGrounds)
       18 CRITERION_STAT_TOTAL_PG_GAMES_WON_FTUE_ONLY      (victoires "Proving Grounds")
       19 CRITERION_STAT_TOTAL_PG_GAMES_PLAYED_FTUE_ONLY
       20 CRITERION_STAT_TOTAL_GAMES_PLAYED_FTUE_ONLY
@@ -915,7 +1420,7 @@ def fill_global_stats(pp):
     src = pp.global_stat_source
     src.source_type = 0                       # PROGRESSION_SOURCE_TYPE_GLOBAL
     src.source_key.progression_id = 1
-    for t in (18, 19, 20):
+    for t in (0, 18, 19, 20):
         st = src.stats.add()
         st.stat.stat_type = t
         st.value = n
@@ -931,7 +1436,7 @@ def fill_progression_runtime_stats(rts):
     src = rts.optional_stat_source
     src.source_type = 0
     src.source_key.progression_id = 1
-    for t in (18, 19, 20):
+    for t in (0, 18, 19, 20):
         st = src.stats.add()
         st.stat.stat_type = t
         st.value = n
@@ -955,11 +1460,7 @@ def fill_player_progression(pp):
     pp.proving_grounds.key.progression_id = 1
     pp.current_season.season_id = 1
     pp.last_played_season.season_id = 1
-    try:
-        pp.daily_login_reward_track.key.season_id = 1
-        pp.daily_login_reward_track.key.progression_id = 1
-    except (AttributeError, ValueError):
-        pass
+    _dailylogin_fill_state(pp.daily_login_reward_track)
     # --- etats Proving Grounds / battle pass, copies du login --------------
     pg = getattr(CFG, "pg_track", None)
     if pg is not None and len(pg.progression_state.items):
@@ -1035,6 +1536,95 @@ def ai_count(mode):
     MODE_1VAI (4) : 1 IA ; MODE_2VAI (5) : 2 IA. Ailleurs : aucune.
     """
     return {1: 1, 2: 3, 4: 1, 5: 2}.get(mode, 0)
+
+
+# Valeurs des didacticiels servies dans le GameData.
+#
+# Source : les ScriptableObjects du client
+#   analysis/ftue_assets/FTUEGame.asset.json      (MODE_FTUE = 3)
+#   analysis/ftue_assets/FTUEGame_II.asset.json   (MODE_TEMP_FTUE_TUTORIAL2 = 100)
+# Chacun contient un FTUEGlobalConfigToProto qui surcharge le GlobalConfig du
+# mode, et un FTUEInitialActionToProto (TotalFundTimeInMin = 60) qui surcharge
+# le fund_source de chaque unite initiale.
+#
+# Le serveur servait jusqu'ici le GlobalConfig du REPLAY TEMOIN (une partie 1v1
+# classique) : 540 s de partie, 400/400 ressources, 200 de supply, 60 s de
+# construction de worker, 480 s de financement, IA auto-jointe. Les manches du
+# didacticiel 1 sont donc injouables (aucune ressource de depart, mais 60 s par
+# worker) et le didacticiel 1 comme le 2 s'arretent au bout de 9 minutes.
+FTUE_GLOBAL_ASSET = {
+    # valeurs LITTERALES des assets (game_length en secondes)
+    3: dict(game_length=3600, ai_auto_join=False,
+            hq_health_increase_per_supply=0,
+            call_for_help_distance=20, max_entity_follow_distance=100,
+            starting_amount_primary_resource=0,
+            starting_amount_secondary_resource=0,
+            supply_capacity=300, worker_build_time=5),
+    100: dict(game_length=3600, ai_auto_join=False,
+              hq_health_increase_per_supply=0,
+              call_for_help_distance=20, max_entity_follow_distance=100,
+              starting_amount_primary_resource=400,
+              starting_amount_secondary_resource=400,
+              supply_capacity=200, worker_build_time=60),
+}
+# Valeurs par DEFAUT : celles d'une manche retail jouable. Les assets laissent
+# le didacticiel 1 a 0/0 en comptant sur le script du client (il envoie
+# debug_command add_resources 400/400 vers la frame 43) et sur un chrono de
+# 60 min qui ne sert qu'a ne jamais interrompre la lecon. Resultat en jeu : le
+# HUD affiche 0/0 pendant ~2 s puis 60:00 au compteur, ce qu'aucune manche de
+# Battle Aces ne fait. On sert donc directement 400/400 et 10:00 (600 s), la
+# duree annoncee par le joueur et compatible avec la fin du didacticiel
+# (objectifs termines en ~3 min 30 dans les replays).
+FTUE_GLOBAL_PLAYABLE = {
+    3: dict(FTUE_GLOBAL_ASSET[3], game_length=600,
+            starting_amount_primary_resource=400,
+            starting_amount_secondary_resource=400),
+    100: dict(FTUE_GLOBAL_ASSET[100], game_length=600),
+}
+FTUE_GLOBAL_SOURCES = {"asset": FTUE_GLOBAL_ASSET,
+                       "playable": FTUE_GLOBAL_PLAYABLE}
+# TotalFundTimeInMin = 60 dans les deux assets -> 3600 s de financement.
+FTUE_TOTAL_FUND_TIME_S = 3600
+
+
+def apply_ftue_gamedata_overrides(gd, mode, source="playable"):
+    """Applique au GameData servi les valeurs du didacticiel `mode`.
+
+    `source` :
+      "playable" (defaut) -> 400/400 et 600 s (manche retail jouable) ;
+      "asset"             -> valeurs litterales des assets (3600 s, 0/0) ;
+      "template"/False    -> ne touche a rien (GameData du replay temoin).
+
+    Les champs entiers de GlobalConfig sont en virgule fixe 32 bits
+    (secondes << 32) ; fund_source.total_funding_time_per_worker aussi.
+    """
+    table = FTUE_GLOBAL_SOURCES.get(source)
+    if table is None:
+        log("    FTUE : GameData du temoin conserve (--ftue-data template)")
+        return
+    vals = table.get(mode)
+    if not vals:
+        return
+    g = getattr(gd.game_config, "global")
+    fixes = sorted(vals.items())
+    for k, v in fixes:
+        setattr(g, k, int(v) << 32 if isinstance(v, int) else v)
+    log("    FTUE : GlobalConfig '%s' du mode %d applique (%s)"
+        % (source, mode, ", ".join("%s=%s" % (k, v) for k, v in fixes)))
+    # Le financement des ouvriers : le replay temoin a 480 s (QG) / 780 s
+    # (extensions), le didacticiel retail 3600 s pour TOUTES les unites
+    # initiales (FTUEInitialActionToProto.TotalFundTimeInMin = 60).
+    n = 0
+    for act in gd.initial_actions:
+        if not act.HasField("create_entity"):
+            continue
+        for usd in act.create_entity.unit_setup_data:
+            if usd.HasField("fund_source"):
+                usd.fund_source.total_funding_time_per_worker = (
+                    FTUE_TOTAL_FUND_TIME_S << 32)
+                n += 1
+    log("    FTUE : fund_source de %d unite(s) initiale(s) porte a %d s"
+        % (n, FTUE_TOTAL_FUND_TIME_S))
 
 
 def fill_matchmaking_armies(cfg, mode, ident=None):
@@ -1262,6 +1852,12 @@ def prepare_game_data(cfg, req, ident=None):
         api_major=cfg.game_api_major)
     gc = cfg.game_data.game_config
 
+    # --- valeurs RETAIL des didacticiels ----------------------------------
+    # Le Gabarit replay n'est pas une partie de didacticiel : sans surcharge, le
+    # mode 3 demarre sans ressource et les deux didacticiels durent 540 s.
+    apply_ftue_gamedata_overrides(cfg.game_data, gc.game_mode,
+                                  source=cfg.ftue_data)
+
     # --- carte : grille de placement --------------------------------------
     # map.cell_data = la grille de placement de la carte. Elle est ABSENTE des
     # replays des anciens builds (31240 et avant, donc des replays 2v2) : le sim
@@ -1311,19 +1907,44 @@ def prepare_game_data(cfg, req, ident=None):
     # Le client demande lui-meme un profil (tutoriel : 1, TUTO2 : 5) ; on peut
     # le remplacer pour tester un profil qui existe vraiment dans ses tables.
     # Les ids 1 ("Reserved ID for other native non data driven AI") et 8
-    # ("Unused Slot") n'ont NI AIConfig NI AIFuzzyTuning : l'IA reste inerte.
+    # ("Unused Slot") n'ont NI AIConfig NI AIFuzzyTuning : le client logue
+    # "AI profile 1 does not have ai tuning assigned" puis "AI profile for
+    # army 1 does not exist" et le programme IA tourne sans etat.
+    #
+    # En didacticiel, on force le profil NATIF 1 ("Reserved ID for other native
+    # non data driven AI") : c'est l'IA pilotee par aiprogram.dll et le script
+    # de mission. Le tuto 1 le demande deja ; le tuto 2 declare le profil 5
+    # (FTUEGame_II.asset), un bot data-driven qui dereference une entite morte
+    # (SimException 0x3ff8) puis n'emet plus d'inputs. Mesure du 24/10 : les
+    # deux tutos se terminent en profil 1, alors que le profil 5 bloquait le
+    # tuto 2. Le remplacement des autres profils muets reste actif pour les
+    # modes hors FTUE (`--ai-profile` reste prioritaire partout).
+    #
+    # Ne PAS retirer le profil en FTUE : sans ai_profile_id, ai_armies() est
+    # vide, aucun ai_assignment_notification n'est envoye, l'armee 1 n'a aucun
+    # joueur connecte et le client ne cree/rend pas les unites scriptees par
+    # la mission -> cercle jaune vide (tutos 1 et 2, 24/10).
+    ftue_mode = gc.game_mode in FTUE_MODES
     prof_defaut = ai_profile_for(cfg, req.game_mode)
-    n = 0
+    n = n_kept = 0
     for a in gc.armies:
         for p in a.players:
-            if p.HasField("ai_profile_id") and p.ai_profile_id:
-                n += 1
-                if cfg.ai_profile is not None:
-                    p.ai_profile_id = cfg.ai_profile
-                elif p.ai_profile_id in AI_PROFILES_MUETS:
-                    log("    IA : profil %d sans reglage -> remplace par %d"
-                        % (p.ai_profile_id, prof_defaut))
-                    p.ai_profile_id = prof_defaut
+            if not (p.HasField("ai_profile_id") and p.ai_profile_id):
+                continue
+            n += 1
+            if cfg.ai_profile is not None:
+                p.ai_profile_id = cfg.ai_profile
+            elif ftue_mode and p.ai_profile_id != AI_PROFILE_FTUE:
+                log("    IA : mode FTUE -> profil %d remplace par le profil "
+                    "natif %d" % (p.ai_profile_id, AI_PROFILE_FTUE))
+                p.ai_profile_id = AI_PROFILE_FTUE
+            elif p.ai_profile_id in AI_PROFILES_MUETS and not ftue_mode:
+                log("    IA : profil %d sans reglage -> remplace par %d"
+                    % (p.ai_profile_id, prof_defaut))
+                p.ai_profile_id = prof_defaut
+            n_kept += 1
+    if ftue_mode and n and cfg.ai_profile is None:
+        log("    IA : mode FTUE -> profil natif %d" % AI_PROFILE_FTUE)
     if cfg.ai_profile is not None:
         log("    IA : profil force a %d sur %d armee(s)" % (cfg.ai_profile, n))
 
@@ -1427,6 +2048,22 @@ def peer_identity(cfg, peer):
     return cfg.steam_id, cfg.player_name
 
 
+def game_identity(cfg, s):
+    """(steam_id, nom) d'une connexion GAME (process_game n'a pas `peer`).
+
+    Le client renvoie dans `connect_request.player_handle` le handle attribue au
+    login (LoginResponse.player_handle) : c'est la meme identite que cote front.
+    """
+    try:
+        ph = s.player_handle.player_handle_with_name
+        sid = ph.player_handle.steam_id
+        if sid:
+            return sid, (ph.player_name or cfg.player_name)
+    except (AttributeError, ValueError):
+        pass
+    return cfg.steam_id, cfg.player_name
+
+
 def identity_for(cfg, peer, wanted_id=None, wanted_name=None):
     """Fixe l'identite d'une connexion front, en la rendant UNIQUE.
 
@@ -1506,6 +2143,24 @@ def ph_with_name(steam_id, name):
     return h
 
 
+def copy_handle(handle):
+    """Copie INDEPENDANTE d'un PlayerHandleWithName (ou None).
+
+    Un handle est stocke a plusieurs endroits : `Lobby.claims`, `s.claimed`
+    et `LobbyState.host_handle`. Sans copie, ces trois emplacements partagent
+    le MEME objet protobuf : le `CopyFrom` de promote_host (qui transfere
+    `host_handle` au nouveau chef) reecrivait aussi la claim de l'ancien hote.
+    Les notifications suivantes partaient alors vers le mauvais client et
+    l'acceptation d'une invitation ajoutait le nouvel arrivant avec
+    l'identite du chef (deux fois le meme joueur dans le salon).
+    """
+    if handle is None:
+        return None
+    out = mk(handle.DESCRIPTOR.full_name)
+    out.CopyFrom(handle)
+    return out
+
+
 def fix_handle(h):
     """Complete un common_pb.PlayerGameHandle pour qu'il soit COMPARABLE.
 
@@ -1545,7 +2200,10 @@ def lobby_member(handle, role_slot, req=None):
     m = mk("common_pb.LobbyMember")
     m.player_handle.CopyFrom(handle)
     m.player_front_handle.handle = "front-1"
-    m.is_host = (role_slot == 0)
+    # is_host N'EST PAS une propriete du slot : apres une reinvitation, le
+    # premier slot libre peut etre 0 alors que l'hote occupe le slot 1.
+    # L'appelant renseigne le drapeau (new_lobby_state) ou refresh_host_flags.
+    m.is_host = False
     m.lobby_role = 1                                   # LOBBY_ROLE_PLAYER
     m.role_slot = role_slot
     if req is not None:
@@ -1557,16 +2215,53 @@ def lobby_member(handle, role_slot, req=None):
     return m
 
 
+def member_index_by_steam_id(lb, steam_id):
+    """index du membre dont le handle porte ce steam_id (-1 sinon)."""
+    for i, m in enumerate(lb.state.members):
+        if m.player_handle.player_handle.steam_id == steam_id:
+            return i
+    return -1
+
+
+def peer_of_member(lb, steam_id):
+    """connexion front correspondant a un membre du salon."""
+    for p in lb.peers:
+        h = lb.claims.get(p)
+        if h is not None and h.player_handle.steam_id == steam_id:
+            return p
+    for p in lb.peers:
+        s = FRONTS.get(p)
+        if s is not None:
+            if s.steam_id == steam_id:
+                return p
+            if (s.claimed is not None
+                    and s.claimed.player_handle.steam_id == steam_id):
+                return p
+    return None
+
+
+def refresh_host_flags(lb):
+    """is_host depends on host_handle, not on the slot number."""
+    host = lb.state.host_handle.player_handle.steam_id
+    for m in lb.state.members:
+        m.is_host = (m.player_handle.player_handle.steam_id == host)
+
+
 def new_lobby_state(cfg, req, peer=None):
     """common_pb.LobbyState d'un salon personnalise qui vient d'etre cree."""
-    ph = (req.host_player if req.HasField("host_player")
-          else ph_with_name(*peer_identity(cfg, peer)))
+    if peer is not None:
+        ph = landing_claim(cfg, peer, req)
+    elif req.HasField("host_player"):
+        ph = req.host_player
+    else:
+        ph = ph_with_name(*peer_identity(cfg, peer))
     ls = mk("common_pb.LobbyState")
     ls.lobby_status = LOBBY_OPEN
     ls.host_handle.CopyFrom(ph)
     ls.game_mode = req.game_mode or 1                  # MODE_1V1
     ls.region = req.region or 1                        # REGION_*
     ls.members.add().CopyFrom(lobby_member(ph, 0, req))
+    ls.members[0].is_host = True              # le createur est l'hote initial
     return ls
 
 
@@ -1622,13 +2317,24 @@ class Lobby:
         return max(0, self.size() - len(self.peers))
 
     def add(self, peer, handle, req=None):
-        """ajoute un joueur (2e client LAN) a la suite de la liste."""
+        """ajoute un joueur (2e client LAN) sur le premier slot libre."""
         if peer in self.peers:
             return
-        slot = len(self.peers)
-        self.claims[peer] = handle
+        # Ne pas utiliser len(self.peers) : apres une expulsion/reinvitation,
+        # l'hote restant peut occuper le slot 1 (l'UI echange les slots avant
+        # de promouvoir). Le nouveau venu prenait alors lui aussi le slot 1 :
+        # deux membres sur le meme slot, et le GameData ne savait plus a qui
+        # attribuer l'armee 0 ("sans slot valide -> armee 0 par defaut").
+        used = set(m.role_slot for m in self.state.members)
+        slot = 0
+        while slot in used:
+            slot += 1
+        self.claims[peer] = copy_handle(handle)
         self.state.members.add().CopyFrom(lobby_member(handle, slot, req))
         self.peers.append(peer)
+        # le nouveau venu n'est pas forcement l'hote (rein-vitation) : aligner
+        # is_host sur host_handle plutot que sur le slot occupe.
+        refresh_host_flags(self)
         if self.free_slots() == 0 and self.state.lobby_status < LOBBY_READY_TO_START:
             self.state.lobby_status = LOBBY_FULL
 
@@ -1671,9 +2377,24 @@ def joinable_lobby(peer, game_mode):
 
 
 def landing_claim(cfg, peer, req):
-    """handle que le client annonce pour lui-meme, rendu distinct de l'hote."""
-    ph = (req.host_player if req.HasField("host_player")
-          else ph_with_name(*peer_identity(cfg, peer)))
+    """Handle du client dans le salon, aligne sur son identite de LOGIN.
+
+    Le client annonce son handle Steam (`host_player`). En LAN, deux clients
+    peuvent partager le meme steam_id : `identity_for` decale alors l'un des
+    deux au login. Le handle utilise dans la PARTIE est celui du login (le
+    client le renvoie dans `connect_request`) ; on prefere donc l'identite de
+    login quand elle differe de l'annonce. Sinon, l'hote et l'invite peuvent
+    se retrouver avec le meme steam_id dans le salon et les actions
+    (update_member / promote_host / kick_member) ciblent le mauvais membre.
+    """
+    sid, name = peer_identity(cfg, peer)
+    if not req.HasField("host_player"):
+        return ph_with_name(sid, name)
+    ph = req.host_player
+    if not ph.player_handle.steam_id:
+        return ph_with_name(sid, name)
+    if ph.player_handle.steam_id != sid:
+        return ph_with_name(sid, ph.player_name or name)
     return ph
 
 
@@ -1708,7 +2429,7 @@ def bind_lobby(peer, lb, claim=None):
     if s is not None:
         s.lobby = lb
         if claim is not None:
-            s.claimed = claim
+            s.claimed = copy_handle(claim)
 
 
 # ===========================================================================
@@ -1720,6 +2441,85 @@ def bind_lobby(peer, lb, claim=None):
 # FrontEmu, on la lui transmet ; s'il accepte, il entre dans le salon de
 # l'hote et la partie se lance pour les deux.
 INVITES = {}                       # peer invite -> (peer hote, request)
+
+# Groupe (party) forme par les invitations acceptees. Le client a besoin de
+# PartyDisbandedNotification pour vider son etat Party (+0x178) et remettre le
+# statut de matchmaking a zero (voir ProcessMessage, cas 26 : 0x183E3A7B9).
+# Sans ce message, les autres membres gardent un groupe fantome quand le chef
+# le dissout ou se deconnecte.
+PARTIES = {}                       # peer chef -> set(peers), chef inclus
+PARTY_OF = {}                      # peer -> peer chef
+PARTIES_LOCK = threading.Lock()
+
+
+def party_join(host, guest):
+    """ajoute `guest` au groupe de `host` (cree le groupe au besoin).
+
+    Retourne (chef, membres ordonnes, chef en tete)."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.get(host, host)
+        members = PARTIES.setdefault(leader, {leader})
+        members.add(host)
+        old = PARTY_OF.get(guest)
+        if old is not None and old != leader:
+            old_members = PARTIES.get(old)
+            if old_members is not None:
+                old_members.discard(guest)
+                if len(old_members) <= 1:
+                    PARTIES.pop(old, None)
+                    for p in list(old_members):
+                        PARTY_OF.pop(p, None)
+        members.add(guest)
+        for p in members:
+            PARTY_OF[p] = leader
+        ordered = [leader] + sorted(p for p in members if p != leader)
+    return leader, ordered
+
+
+def party_disband(peer):
+    """dissout le groupe de `peer` et retourne tous ses membres."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.get(peer)
+        if leader is None:
+            return []
+        members = list(PARTIES.pop(leader, set()))
+        for p in members:
+            PARTY_OF.pop(p, None)
+    return members
+
+
+def party_remove(peer):
+    """retire un membre sans dissoudre le groupe (deconnexion simple)."""
+    with PARTIES_LOCK:
+        leader = PARTY_OF.pop(peer, None)
+        if leader is None:
+            return
+        members = PARTIES.get(leader)
+        if members is None:
+            return
+        members.discard(peer)
+        if len(members) <= 1:
+            PARTIES.pop(leader, None)
+            for p in list(members):
+                PARTY_OF.pop(p, None)
+
+
+def notify_party_disbanded_one(cfg, peer):
+    """envoie PartyDisbandedNotification a une seule connexion."""
+    ntf = mk("front_pb.PartyDisbandedNotification")
+    ntf.front_receiver.steam_id = receiver_id(cfg, peer)
+    return push_front(peer, "party_disbanded_notification", ntf)
+
+
+def notify_party_disbanded(cfg, members, except_peer=None):
+    """envoie PartyDisbandedNotification aux membres (sauf `except_peer`)."""
+    n = 0
+    for p in members:
+        if p == except_peer:
+            continue
+        if notify_party_disbanded_one(cfg, p):
+            n += 1
+    return n
 
 
 def other_front(peer):
@@ -1780,6 +2580,34 @@ def lobby_broadcast(cfg, lb, exclude=None):
                    lobby_notification(lb.state, lobby_receiver(cfg, lb, p)))
 
 
+def detach_from_previous_lobby(cfg, peer, keep=None, raison="nouveau salon"):
+    """Retire un joueur de son salon precedent avant d'en creer/rejoindre un.
+
+    Le client envoie normalement leave_lobby avant de changer de mode, mais
+    une UI qui enchaine deux create_lobby_request (ou une reconnexion) peut
+    l'oublier. Sans ce nettoyage, l'ancien salon garde le joueur dans
+    `peers`/`members` : son hote peut lancer une partie et le serveur envoie
+    create_game_response a un joueur qui est deja dans un autre salon.
+    """
+    old = LOBBIES.get(peer)
+    if old is None or old is keep:
+        return
+    old.drop(peer)
+    LOBBIES.pop(peer, None)
+    s = FRONTS.get(peer)
+    if s is not None:
+        s.lobby = None
+    if not old.peers:
+        LOBBIES.pop(old.host, None)
+        log("    salon precedent dissous (%s)" % raison)
+    else:
+        lobby_broadcast(cfg, old)
+        log("    joueur retire du salon precedent (%s) -> %d joueur(s) "
+            "restant(s), hote=%r"
+            % (raison, len(old.peers),
+               old.claims[old.host].player_name))
+
+
 def prepare_lobby_game_data(cfg, lb):
     """GameData servi a TOUS les membres : le temoin, une armee par joueur.
 
@@ -1787,6 +2615,13 @@ def prepare_lobby_game_data(cfg, lb):
     renvoie dans connect_request) : chaque joueur joue donc bien son camp.
     Le deck de chaque joueur vient de son action ready_to_start/start_game ;
     a defaut on garde celui du temoin (un deck valide de ce build).
+
+    Le joueur va sur l'armee de son `role_slot`, pas sur celle de son ordre
+    d'arrivee : les armees du temoin alternent les camps (0/2 = alliance 0,
+    1/3 = alliance 1) et portent les points de depart de la carte. Sans ce
+    mapping, un echange de slots dans le salon (glisser-deposer) reste
+    visible dans l'UI mais la partie demarre avec les equipes de l'ordre
+    d'arrivee.
     """
     req = mk("game_pb.CreateGameRequest")
     req.game_mode = lb.state.game_mode
@@ -1800,11 +2635,36 @@ def prepare_lobby_game_data(cfg, lb):
     if n > len(gc.armies):
         log("    !! salon : %d joueur(s) mais seulement %d armee(s) dans le "
             "temoin" % (n, len(gc.armies)))
-    for i, p in enumerate(lb.peers):
-        if i >= len(gc.armies):
-            break
-        a = gc.armies[i]
+    # role_slot -> (connexion, steam_id, nom). Les slots sont uniques
+    # (update_member echange les occupants) ; un slot absent ou invalide est
+    # place sur le premier slot libre pour ne jamais perdre un joueur.
+    membres = {m.player_handle.player_handle.steam_id: m
+               for m in lb.state.members}
+    par_slot = {}
+    sans_slot = []
+    for p in lb.peers:
         sid, name = peer_identity(cfg, p)
+        m = membres.get(sid)
+        slot = m.role_slot if m is not None else -1
+        if 0 <= slot < len(gc.armies) and slot not in par_slot:
+            par_slot[slot] = (p, sid, name)
+        else:
+            sans_slot.append((p, sid, name))
+    for slot in range(len(gc.armies)):
+        if slot not in par_slot and sans_slot:
+            p, sid, name = sans_slot.pop(0)
+            par_slot[slot] = (p, sid, name)
+            log("    (salon : %r sans slot valide -> armee %d par defaut)"
+                % (name, slot))
+    if sans_slot:
+        log("    !! salon : %d joueur(s) sans armee disponible (%s)" %
+            (len(sans_slot), ", ".join(x[2] for x in sans_slot)))
+    # armees dans l'ordre du temoin (donc de la carte), joueurs dans l'ordre
+    # de leur slot
+    for i in sorted(par_slot):
+        p, sid, name = par_slot[i]
+        a = gc.armies[i]
+        m = membres.get(sid)
         del a.players[:]                     # ni joueur du temoin ni IA
         pg = a.players.add()
         pg.player_handle_with_name.player_handle.steam_id = sid
@@ -1812,8 +2672,10 @@ def prepare_lobby_game_data(cfg, lb):
         d = lb.decks.get(p)
         if d is not None and len(d.units):
             a.deck.CopyFrom(d)
-        log("    armee %d : army_id=%d alliance_id=%d -> %r (%d), deck=%s" %
-            (i, a.army_id, a.alliance_id, name, sid,
+        log("    armee %d (slot %s) : army_id=%d alliance_id=%d -> %r (%d), "
+            "deck=%s" %
+            (i, m.role_slot if m is not None else "?",
+             a.army_id, a.alliance_id, name, sid,
              "%d unites" % len(a.deck.units) if len(a.deck.units)
              else "celui du temoin"))
     if n < len(gc.armies):
@@ -1879,6 +2741,21 @@ def refresh_profile(cfg, ident=None):
     return pr
 
 
+def set_feature_flags(cfg, flags):
+    """Met a jour le bitmask de deblocage du compte ET le profil en cache.
+
+    `cfg.profile` est renvoye tel quel par profile_data() : si on ne met a jour
+    que cfg.feature_flags, un profile_request ulterieur re-servirait l'ancien
+    masque. Les deux copies doivent donc avancer ensemble.
+    """
+    old = cfg.feature_flags
+    cfg.feature_flags = int(flags)
+    prof = getattr(cfg, "profile", None)
+    if prof is not None:
+        prof.account_data.feature_flags = cfg.feature_flags
+    return old
+
+
 def apply_debug_command(cfg, dc):
     """Applique une commande de debug envoyee par le client.
 
@@ -1897,32 +2774,52 @@ def apply_debug_command(cfg, dc):
             cfg.pg_wins = (cfg.pg_wins + v) if add else v
             return "stat %d -> pg_wins=%d" % (t, cfg.pg_wins)
         if t == 2:                          # XP totale (battle pass)
-            base = (cfg.bp_xp if getattr(cfg, "bp_xp", None) is not None
-                    else cfg.bp_level * cfg.bp_step)
-            cfg.bp_xp = (base + v) if add else v
-            return "XP -> %d (niveau %d)" % (cfg.bp_xp,
-                                             cfg.bp_xp // cfg.bp_step)
+            ident = (cfg.steam_id, cfg.player_name)
+            cur = reward_service.season_xp(cfg, ident)
+            new = (cur + v) if add else v
+            reward_service.set_season_xp(cfg, ident, new)
+            cfg.bp_xp = new
+            return "XP -> %d (etat RewardService)" % new
+        if t in (0, 1):                     # parties classees
+            ident = (cfg.steam_id, cfg.player_name)
+            st = reward_service.state_for(cfg, ident)
+            key = "games_won" if t == 0 else "games_played"
+            st[key] = (int(st.get(key) or 0) + v) if add else v
+            reward_service.save_state(cfg)
+            return "stat %d -> %s=%d" % (t, key, st[key])
         return "stat %d non geree (valeur %d)" % (t, v)
     if dc.HasField("clear_progression"):
         cfg.pg_wins = 0
         cfg.bp_xp = 0
-        return "progression remise a zero"
+        ident = (cfg.steam_id, cfg.player_name)
+        st = reward_service.state_for(cfg, ident)
+        st.update({"season_xp": 0, "games_played": 0, "games_won": 0,
+                   "mmr": None, "streak": 0, "granted_games": [],
+                   "daily_quests": {}})
+        reward_service.save_state(cfg)
+        return "progression remise a zero (etat RewardService inclus)"
     if dc.HasField("set_feature_flag"):
         b = 1 << int(dc.set_feature_flag.feature_flag)
-        cfg.feature_flags |= b
+        set_feature_flags(cfg, cfg.feature_flags | b)
         return "feature_flags = 0x%x" % cfg.feature_flags
     if dc.HasField("clear_feature_flags"):
-        cfg.feature_flags = 0
+        set_feature_flags(cfg, 0)
         return "feature_flags = 0"
     if dc.HasField("set_external_rating"):
         cfg.rating = int(dc.set_external_rating.external_rating)
-        return "note externe = %d" % cfg.rating
+        return "note externe = %d (ligue %d %s)" % (
+            cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("set_matchmaking_rating"):
         cfg.rating = int(dc.set_matchmaking_rating.mmr)
-        return "mmr = %d" % cfg.rating
+        reward_service.state_for(
+            cfg, (cfg.steam_id, cfg.player_name))["mmr"] = cfg.rating
+        reward_service.save_state(cfg)
+        return "mmr = %d (ligue %d %s)" % (
+            cfg.rating, served_league(cfg), league_name(served_league(cfg)))
     if dc.HasField("clear_matchmaking_rating"):
         cfg.rating = 1500
-        return "mmr = 1500"
+        return "mmr = 1500 (ligue %d %s)" % (
+            served_league(cfg), league_name(served_league(cfg)))
     return None
 
 
@@ -2026,10 +2923,36 @@ def process_front(msg, cfg, peer):
         log("    version_response pousse (api_ok/build_ok) -> IsVersionAcceptable")
         emit("version_response", sub)
 
-        # le front pousse aussi l'etat des instances de debug (visible en dev)
+        # le front pousse aussi l'etat des instances de debug (visible en dev).
+        # Le compte doit refleter les connexions REELLES (LAN/2v2) : annoncer 1
+        # en dur faisait croire a une seule instance meme avec quatre clients.
+        with FRONTS_LOCK:
+            n_clients = len(FRONTS)
         di = mk("front_pb.DebugInfoUpdateNotification")
-        di.connected_client_count = 1
+        di.connected_client_count = n_clients
+        log("    debug_info_update : %d client(s) connecte(s)" % n_clients)
         emit("debug_info_update", di)
+
+        # evenement de service : quetes du jour + progression + echeances
+        # (RewardService, cf. reseau_et_steam/services/11 §7).
+        se = mk("front_pb.ServiceEventNotification")
+        deep_fill(se, 2)
+        for q in lr.daily_quests:
+            se.daily_quests.add().CopyFrom(q)
+        ident_se = (lr.player_handle.player_handle.steam_id,
+                    lr.player_handle.player_name)
+        wruntime, _wprog = reward_service.login_weekly(CFG, ident_se)
+        se.weekly_quests.add().CopyFrom(wruntime)
+        if getattr(CFG, "profile", None) is not None:
+            se.player_progression.CopyFrom(CFG.profile.progression)
+        se.feature_flags = CFG.feature_flags
+        dl = reward_service.next_deadlines()
+        sei = se.service_event_information
+        for key in dl:
+            setattr(sei, key, dl[key])
+        log("    service_event_notification : %d quete(s) du jour, %d hebdo"
+            % (len(se.daily_quests), len(wruntime.quests)))
+        emit("service_event_notification", se)
 
     # ------------------------------------------------------------ profil / decks
     elif msg.HasField("profile_request"):
@@ -2168,6 +3091,10 @@ def process_front(msg, cfg, peer):
     elif msg.HasField("create_lobby_request"):
         req = msg.create_lobby_request
         lb = joinable_lobby(peer, req.game_mode)
+        # Le client peut demander un autre salon sans avoir envoye
+        # leave_lobby (changement de mode direct, reconnexion) : le detacher
+        # de l'ancien AVANT de le compter dans le nouveau.
+        detach_from_previous_lobby(cfg, peer, keep=lb)
         if lb is not None:
             # ---------------------------------------------- 2e client LAN
             # Aucune invitation n'est necessaire (Steam n'est pas implique) :
@@ -2198,7 +3125,7 @@ def process_front(msg, cfg, peer):
         else:
             ls = new_lobby_state(cfg, req, peer)
             lb = Lobby(peer, ls)
-            lb.claims[peer] = ls.host_handle
+            lb.claims[peer] = copy_handle(ls.host_handle)
             LOBBIES[peer] = lb
             bind_lobby(peer, lb, ls.host_handle)
             log("    create_lobby_request : mode=%d host=%r -> salon cree "
@@ -2233,9 +3160,116 @@ def process_front(msg, cfg, peer):
                         % (len(lb.peers), lb.claims[lb.host].player_name))
                 lb = None      # la reponse au partant reste vide (comme avant)
             elif k == "change_mode":
-                lb.state.game_mode = a.change_mode.new_mode
-                lb.state.lobby_status = (LOBBY_OPEN if lb.free_slots()
-                                         else LOBBY_FULL)
+                new_mode = a.change_mode.new_mode
+                new_size = LOBBY_SIZE.get(new_mode, 2)
+                if len(lb.peers) > new_size:
+                    # Un salon 2v2 a 3-4 joueurs ne peut pas passer en 1v1 :
+                    # sinon on se retrouve avec un "1v1" a 3 joueurs et un
+                    # GameData incoherent. On garde le mode courant ; la
+                    # reponse renvoie l'etat inchange au client.
+                    log("    change_mode refuse : %d joueur(s) pour un mode "
+                        "a %d place(s)" % (len(lb.peers), new_size))
+                else:
+                    lb.state.game_mode = new_mode
+                    lb.state.lobby_status = (LOBBY_OPEN if lb.free_slots()
+                                             else LOBBY_FULL)
+            elif k == "update_member":
+                # Changement de role / de slot (equipe en 2v2) ou echange de
+                # deux joueurs. Le client envoie cette action depuis l'ecran du
+                # salon ; sans traitement, l'UI change mais l'etat serveur
+                # reste sur l'ancienne disposition (et le GameData part avec
+                # les mauvais camps). `role_slot` est le slot CIBLE et
+                # `swap_with_player` l'occupant a echanger : ne pas affecter
+                # role_slot avant l'echange, sinon les deux membres se
+                # retrouvent sur le meme slot.
+                d = a.update_member
+                sid = d.player_to_change.player_handle.steam_id
+                i = member_index_by_steam_id(lb, sid)
+                if i >= 0:
+                    m = lb.state.members[i]
+                    if d.HasField("role"):
+                        m.lobby_role = d.role
+                    swapped = False
+                    if d.HasField("swap_with_player"):
+                        j = member_index_by_steam_id(
+                            lb, d.swap_with_player.player_handle.steam_id)
+                        if j >= 0 and j != i:
+                            other = lb.state.members[j]
+                            m.role_slot, other.role_slot = (other.role_slot,
+                                                            m.role_slot)
+                            m.lobby_role, other.lobby_role = (other.lobby_role,
+                                                              m.lobby_role)
+                            swapped = True
+                    if d.HasField("role_slot") and not swapped:
+                        # Le client envoie le slot cible ; si un autre membre
+                        # l'occupe deja, on l'echange pour ne jamais avoir
+                        # deux membres sur le meme slot (l'UI 2v2 perdait
+                        # l'hote quand le drag-and-drop envoyait role_slot=1
+                        # ET swap_with_player=Invite1 deja en slot 1).
+                        for k, other in enumerate(lb.state.members):
+                            if k != i and other.role_slot == d.role_slot:
+                                other.role_slot = m.role_slot
+                                break
+                        m.role_slot = d.role_slot
+                    refresh_host_flags(lb)
+                    log("    update_member : %r role=%s slot=%d%s" %
+                        (m.player_handle.player_name, m.lobby_role,
+                         m.role_slot,
+                         " (echange avec %r)" %
+                         d.swap_with_player.player_name
+                         if d.HasField("swap_with_player") else ""))
+            elif k == "promote_host":
+                # Transfert d'hote : le nouveau host doit etre un membre du
+                # salon ; on met a jour host_handle ET les drapeaux is_host,
+                # sinon le client affiche deux hotes (ou aucun).
+                h = a.promote_host.new_host
+                target = peer_of_member(lb, h.player_handle.steam_id)
+                if target is not None and target != lb.host:
+                    lb.host = target
+                    claim = lb.claims.get(target)
+                    lb.state.host_handle.CopyFrom(claim if claim is not None
+                                                  else h)
+                    refresh_host_flags(lb)
+                    log("    promote_host : %r devient hote" %
+                        lb.state.host_handle.player_name)
+                else:
+                    log("    promote_host : cible inconnue (steam_id=%d)" %
+                        h.player_handle.steam_id)
+            elif k == "kick_member":
+                # Expulsion : seul l'hote peut exclure. Le client exclu doit
+                # recevoir LOBBY_CLOSE_TYPE_KICKED pour sortir de l'ecran du
+                # salon ; les autres recoivent le nouvel etat.
+                h = a.kick_member.player_handle
+                target = peer_of_member(lb, h.player_handle.steam_id)
+                if peer != lb.host:
+                    log("    kick_member refuse : %r n'est pas l'hote" % peer)
+                elif target is None or target == peer:
+                    log("    kick_member : cible inconnue (steam_id=%d)" %
+                        h.player_handle.steam_id)
+                else:
+                    name = lb.claims.get(target)
+                    lb.drop(target)
+                    LOBBIES.pop(target, None)
+                    ts = FRONTS.get(target)
+                    if ts is not None:
+                        ts.lobby = None
+                    # Le membre exclu ne doit pas rester dans le groupe.
+                    with PARTIES_LOCK:
+                        in_party = target in PARTY_OF
+                        is_party_leader = PARTY_OF.get(target) == target
+                    if in_party:
+                        if is_party_leader:
+                            pm = party_disband(target)
+                            notify_party_disbanded(cfg, pm)
+                        else:
+                            party_remove(target)
+                            notify_party_disbanded_one(cfg, target)
+                    n = mk("front_pb.LobbyClosedNotification")
+                    n.front_receiver.steam_id = receiver_id(cfg, target)
+                    n.closure_type = 2             # LOBBY_CLOSE_TYPE_KICKED
+                    push_front(target, "lobby_closed_notification", n)
+                    log("    kick_member : %r exclu du salon (KICKED)" %
+                        (name.player_name if name is not None else target))
             elif k == "ready_to_start":
                 d = a.ready_to_start.deck
                 if len(d.units):
@@ -2294,21 +3328,44 @@ def process_front(msg, cfg, peer):
     elif msg.HasField("judge_pay_request"):
         emit("judge_pay_response", mk("common_pb.JudgePayResponse"))
     elif msg.HasField("reconcile_progression_request"):
+        # Reconciliation (RewardService, contrat §6) : rafraichit les evenements
+        # temporels (quisotines journalieres, login quotidien) puis renvoie la
+        # progression COMPLETE. On reconstruit donc le profil depuis CFG.
+        ident = peer_identity(cfg, peer)
+        pr = refresh_profile(cfg, ident)
         r = mk("common_pb.ReconcileProgressionResponse")
         deep_fill(r, 6)
-        fill_player_progression(r.player_progression)
+        r.player_progression.CopyFrom(pr.profile_data.progression)
         r.feature_flags = cfg.feature_flags
-        log("    reconcile_progression -> player_progression renseignee "
-            "(reponse vide = NullReferenceException cote client), "
-            "feature_flags=0x%x" % cfg.feature_flags)
+        log("    reconcile_progression -> player_progression complete "
+            "(quetes %d, feature_flags=0x%x)"
+            % (len(r.player_progression.daily_quests), cfg.feature_flags))
         emit("reconcile_progression_response", r)
     elif msg.HasField("save_cosmetic_loadout_request"):
-        # NB : le champ FrontClientConsumer.save_cosmetic_loadout_request (36) existe
-        # bien dans le schema, MAIS le switch de ProcessMessage (0x183E39E60, cas 36)
-        # tombe sur le handler par defaut -> "[Front] ProcessMessage -- Received
-        # message of unsupported type". Le client ne l'attend donc pas : on
-        # n'envoie AUCUNE reponse (simple acquittement cote serveur).
-        log("    save_cosmetic_loadout_request (pas de reponse : non gere par le client)")
+        # Le client envoie UN slot a la fois (mesure :
+        # `save_cosmetic_loadout_request { cosmetic_loadout { emote_3 { id: 134 }
+        # } }`) ; il n'attend AUCUNE reponse (le cas 36 de ProcessMessage tombe
+        # sur le handler par defaut). On FUSIONNE donc dans le loadout persiste,
+        # puis on l'ecrit sur disque : c'est ce qui permet de re-servir la
+        # selection au prochain login (voir build_login_response).
+        req = msg.save_cosmetic_loadout_request
+        saved = cosmetic_state_for(cfg, peer_identity(cfg, peer))
+        updated = []
+        for slot in COSMETIC_SLOTS:
+            if not req.cosmetic_loadout.HasField(slot):
+                continue
+            cid = int(getattr(req.cosmetic_loadout, slot).id)
+            if cid > 0:
+                saved[slot] = cid
+            else:
+                saved.pop(slot, None)
+            updated.append("%s=%d" % (slot, cid))
+        if updated:
+            save_cosmetic_state(ensure_cosmetic_state(cfg))
+            log("    save_cosmetic_loadout_request : %s (persiste)"
+                % ", ".join(updated))
+        else:
+            log("    save_cosmetic_loadout_request : aucun slot modifie")
     elif msg.HasField("invite_player_to_party_request"):
         req = msg.invite_player_to_party_request
         me = ph_with_name(*peer_identity(cfg, peer))
@@ -2365,12 +3422,16 @@ def process_front(msg, cfg, peer):
         party_type = req.party_type if req.HasField("party_type") else 3
         r = mk("front_pb.PartyInviteReplyResponse")
         ok = bool(req.accepted) and host is not None and host in FRONTS
-        r.in_party = ok
+        r.inParty = ok
         r.party_type = party_type
         if ok:
+            leader, ordered = party_join(host, peer)
             r.inviter.CopyFrom(ph_with_name(*peer_identity(cfg, host)))
-            r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, host)))
-            r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, peer)))
+            for p in ordered:
+                if p in FRONTS:
+                    r.members.add().CopyFrom(ph_with_name(*peer_identity(cfg, p)))
+            log("    groupe : %d membre(s), chef=%r" %
+                (len(ordered), peer_identity(cfg, leader)[1]))
         emit("party_invite_reply_response", r)
         if not ok:
             log("    invitation %s%s" %
@@ -2397,7 +3458,13 @@ def process_front(msg, cfg, peer):
             log("    (l'hote n'a pas de salon ouvert : le groupe est cree, "
                 "il peut ouvrir une 'Partie personnalisee')")
     elif msg.HasField("disband_party_notification"):
-        log("    disband_party_notification")
+        members = party_disband(peer)
+        if not members:
+            log("    disband_party_notification (aucun groupe suivi)")
+        else:
+            n = notify_party_disbanded(cfg, members, except_peer=peer)
+            log("    disband_party_notification : groupe de %d membre(s), "
+                "%d notifie(s)" % (len(members), n))
     elif msg.HasField("update_in_game_status_notification"):
         in_game = msg.update_in_game_status_notification.in_game
         log("    in_game=%s" % in_game)
@@ -2428,12 +3495,37 @@ def process_front(msg, cfg, peer):
         add_other_client_to_lobby(cfg, peer, "demande de rejoindre")
     elif msg.HasField("tutorial_part_complete_notification"):
         n = msg.tutorial_part_complete_notification
+        # Le message original utilise `oneof tutorial_part` (champs 10 et 11),
+        # mais le .proto extrait les declare en `optional` : WhichOneof leve
+        # ValueError et seul HasField est fiable. C'est ce qui faisait loguer
+        # "part=(?)" et laissait feature_flags bloque a sa valeur de lancement.
         try:
-            part = n.WhichOneof("tutorial_part") or "(?)"
+            part = n.WhichOneof("tutorial_part")
         except ValueError:
-            # le .proto recupere declare ces champs en optionnel (pas en oneof)
-            part = "(?)"
-        log("    tutorial part complete : part=%s" % part)
+            part = None
+        if part is None:
+            if n.HasField("tutorial_01_complete"):
+                part = "tutorial_01_complete"
+            elif n.HasField("tutorial_02_complete"):
+                part = "tutorial_02_complete"
+        bits = {"tutorial_01_complete": 0x2,   # Tutorial01Complete
+                "tutorial_02_complete": 0x4}   # Tutorial02Complete
+        if part not in bits:
+            log("    tutorial part complete : partie inconnue (%s)" % desc(n))
+        else:
+            # Fin du didacticiel 2 = fin du FTUE. On ajoute 0x1
+            # (ProvingGroundsComplete) et 0x8 (OnboardingExperienceComplete) :
+            # dans ce build AccountService.IsFeatureUnlocked(...) est compile
+            # en `flags & 1` (cf. README, section feature flags) et ne teste
+            # QUE le bit 0, quel que soit le GameFeatureFlags demande. Sans
+            # lui, le menu conserve les tuiles 2v2 / parties personnalisees
+            # verrouillees meme apres les deux didacticiels.
+            new = cfg.feature_flags | bits[part]
+            if part == "tutorial_02_complete":
+                new |= 0x1 | 0x8
+            old = set_feature_flags(cfg, new)
+            log("    tutorial part complete : %s -> feature_flags 0x%x -> 0x%x"
+                % (part, old, cfg.feature_flags))
     elif msg.HasField("survey_1_criteria_met_notification"):
         log("    survey 1 criteria met")
     elif msg.HasField("report_pay_notification"):
@@ -2456,6 +3548,18 @@ def front_disconnected(cfg, peer):
     if s is not None:
         s.closed = True
         s.out.put(None)
+    # Le groupe est netoye AVANT le salon : sans cela, un chef de groupe qui
+    # se deconnecte laisse les autres membres avec un Party fantome (le client
+    # ne le vide que sur PartyDisbandedNotification).
+    leader = PARTY_OF.get(peer)
+    if leader == peer:
+        members = party_disband(peer)
+        if members:
+            n = notify_party_disbanded(cfg, members, except_peer=peer)
+            log("    groupe dissous (chef deconnecte), %d membre(s) notifie(s)"
+                % n)
+    elif leader is not None:
+        party_remove(peer)
     lb = LOBBIES.get(peer)
     if lb is None:
         return
@@ -2486,6 +3590,11 @@ class FrontServicer(front_grpc.FrontServiceServicer):
         def reader():
             try:
                 for msg in request_iterator:
+                    msg = tap_mod.apply("in", msg, peer)
+                    if msg is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("in", msg, peer)
                     log("<<<", desc(msg))
                     try:
                         for r in process_front(msg, CFG, peer):
@@ -2514,6 +3623,11 @@ class FrontServicer(front_grpc.FrontServiceServicer):
                 r = sess.out.get()
                 if r is None:
                     break
+                r = tap_mod.apply("out", r, peer)
+                if r is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("out", r, peer)
                 log(">>>", desc(r))
                 yield r
         finally:
@@ -2526,6 +3640,11 @@ class DiscoveryServicer(disc_grpc.DiscoveryServiceServicer):
         log("=== DiscoveryConnection ouverte  (peer=%s)" % context.peer())
         try:
             for msg in request_iterator:
+                msg = tap_mod.apply("in", msg, context.peer())
+                if msg is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("in", msg, context.peer())
                 log("<<<", desc(msg))
                 if msg.HasField("get_environments_request"):
                     e = mk("common_pb.EnvironmentConfig")
@@ -2536,6 +3655,11 @@ class DiscoveryServicer(disc_grpc.DiscoveryServiceServicer):
                     r = mk("discovery_pb.DiscoveryClientConsumer")
                     r.message_context.CopyFrom(context_of(msg))
                     r.get_environments_response.environments.append(e)
+                    r = tap_mod.apply("out", r, context.peer())
+                    if r is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("out", r, context.peer())
                     log(">>>", desc(r))
                     yield r
         except grpc.RpcError as e:
@@ -2583,6 +3707,7 @@ class GameSession:
         self.n_frames = 0
         self.is_ai = False              # connexion d'une IA (ai_player_conn_info)
         self.ai_sent = False            # assignations IA deja envoyees
+        self.ai_seq = 0                 # dernier sequence_id d'assignation IA
         self.started = False            # game_started deja envoye a CE participant
         self.ctx = None                 # message_context du dernier message recu
 
@@ -2602,11 +3727,22 @@ class GameRoom:
         self.thread = None
         self.ev = None
         self.started = False            # partie lancee (game_started envoye)
+        # Trames deja publiees (bytes InputActions, index = numero de frame).
+        # Elles permettent de rattraper une session qui se connecte apres le
+        # demarrage (l'hote IA arrive souvent 2 a 5 s apres le joueur humain)
+        # au lieu de lui faire rater les create_entity du debut de partie.
+        self.history = []
         # nombre de joueurs humains ATTENDUS avant de lancer (0 = des que tous
         # les humains connectes sont prets). Renseigne par salon LAN : sans ca,
         # le 1er client qui se declare pret lancait la partie AVANT que le 2e
         # client ne se connecte au service de partie.
         self.expected_humans = 0
+        # Un hote IA s'est-il connecte puis deconnecte AVANT la frame 0 ?
+        # Dans ce cas il ne faut plus l'attendre : le client resterait bloque
+        # sur l'ecran de chargement (cf. maybe_start).
+        self.ai_lost = False
+        # Timer du demarrage differe (delai de prechargement ou grace IA).
+        self.start_timer = None
 
     def add(self, s):
         with self.lock:
@@ -2614,9 +3750,16 @@ class GameRoom:
                 self.sessions.append(s)
 
     def remove(self, s):
+        lost_ai = False
         with self.lock:
             if s in self.sessions:
                 self.sessions.remove(s)
+            if s.is_ai and not self.started:
+                self.ai_lost = True
+                lost_ai = True
+        if lost_ai:
+            log("    IA : hote deconnecte avant la frame 0 -> on ne l'attend plus")
+            self.maybe_start("hote IA deconnecte")
 
     def reset_if_empty(self):
         """nouvelle partie : on repart de la frame 0, mais seulement si personne
@@ -2628,7 +3771,45 @@ class GameRoom:
         self.frame = 0
         self.started = False
         self.expected_humans = 0
+        self.history = []
+        self.ai_lost = False
         return True
+
+    def attach_late_session(self, s):
+        """Rattrape une session qui arrive apres le demarrage.
+
+        L'hote IA ouvre sa GameConnection apres le joueur humain : sans
+        rattrapage il demarre sa simulation a la frame courante et ne voit
+        jamais les actions deja publiees (dans le tutoriel 2, les 113
+        create_entity scriptes des frames 41-42). On lui envoie donc
+        game_started puis toutes les trames 0..frame-1 avant de l'ajouter
+        aux destinataires des trames suivantes.
+        """
+        with self.lock:
+            # Deja demarree : soit elle a recu les trames en direct depuis la
+            # frame 0 (broadcast_started), soit le rattrapage a deja eu lieu.
+            # Rejouer l'historique une 2e fois la desynchroniserait.
+            if s.started:
+                return 0
+            if s not in self.sessions:
+                self.sessions.append(s)
+            s.ready = True
+            if not s.started:
+                m = mk("game_pb.GameClientConsumer")
+                if s.ctx is not None:
+                    m.message_context.CopyFrom(s.ctx)
+                gs = mk("game_pb.GameStarted")
+                if s.game_handle is not None:
+                    gs.game_handle.CopyFrom(s.game_handle)
+                gs.server_state = 1                     # SIMULATING
+                m.game_started.CopyFrom(gs)
+                s.out.put(m)
+                s.started = True
+            for raw in self.history:
+                wrap = mk("game_pb.GameClientConsumer")
+                wrap.input_actions_encoded.input_actions = raw
+                s.out.put(wrap)
+            return len(self.history)
 
     def human_state(self):
         """'ready' (tous les joueurs humains attendus sont prets), 'waiting'
@@ -2642,6 +3823,96 @@ class GameRoom:
         if need and len(humans) < need:
             return "waiting"
         return "ready" if all(s.ready for s in humans) else "waiting"
+
+    def ai_state(self):
+        """Etat des hotes IA attendus dans le GameData servi.
+
+        Le serveur ne doit PAS lancer la simulation avant que l'hote IA soit
+        pret : l'hote IA est un participant a part entiere et le vrai serveur
+        attend tout le monde avant la frame 0. Demarrer sans lui oblige a lui
+        rejouer l'historique ; ce rattrapage fonctionne pour une premiere
+        partie, mais dans une deuxieme partie de la meme session l'IA garde
+        l'etat natif de la partie precedente et le rejeu la fait deraper
+        (aiprogram.dll+0xe383). Renvoie 'ready', 'waiting' ou 'none'.
+        """
+        need = len(ai_armies(self.cfg))
+        if not need:
+            return "none"
+        with self.lock:
+            ais = [s for s in self.sessions if s.is_ai and not s.closed]
+        if len(ais) < need:
+            return "waiting"
+        return "ready" if all(s.ready for s in ais) else "waiting"
+
+    def maybe_start(self, why="ready_to_play"):
+        """Lance la frame 0 des que les participants attendus sont prets.
+
+        L'hote IA est attendu, mais avec une soupape : s'il ne s'est jamais
+        connecte on lui laisse `ai_grace_ms` ; s'il s'est deconnecte avant la
+        frame 0 on demarre tout de suite (attach_late_session le rattrapera
+        s'il revient). Sans ca, un hote IA qui ferme sa connexion pendant le
+        chargement du joueur laisse le client bloque sur l'ecran de
+        chargement : 24/10, IA partie a 04:42:09, joueur pret a 04:42:23,
+        plus personne pour lancer la partie.
+        """
+        if self.started:
+            return
+        etat_h = self.human_state()
+        if etat_h == "waiting":
+            log("    demarrage (%s) : en ATTENTE du joueur humain "
+                "(le sim ne doit pas demarrer sans lui)" % why)
+            return
+        etat_ia = self.ai_state()
+        if etat_ia != "waiting":
+            self.schedule_start(why, etat_h, etat_ia)
+            return
+        if self.ai_lost:
+            log("    demarrage (%s) : hote IA absent (deconnecte avant la "
+                "frame 0) -> on demarre, il sera rattrape a sa reconnexion"
+                % why)
+            self.schedule_start(why, etat_h, "absent")
+            return
+        grace = int(getattr(self.cfg, "ai_grace_ms", 0) or 0)
+        if grace <= 0:
+            # Ancien comportement : attendre l'hote IA sans limite.
+            log("    demarrage (%s) : en ATTENTE de l'hote IA "
+                "(le sim ne doit pas demarrer sans lui)" % why)
+            return
+        if self.start_timer is not None and self.start_timer.is_alive():
+            return
+        log("    demarrage (%s) : en ATTENTE de l'hote IA (grace de %d ms)"
+            % (why, grace))
+        self.start_timer = threading.Timer(grace / 1000.0,
+                                           self._ai_grace_expired)
+        self.start_timer.daemon = True
+        self.start_timer.start()
+
+    def _ai_grace_expired(self):
+        if self.started or self.human_state() == "waiting":
+            return
+        etat_ia = self.ai_state()
+        log("    demarrage : grace IA expiree (IA=%s) -> game_started sans "
+            "l'hote IA ; rattrapage s'il se connecte plus tard" % etat_ia)
+        self.schedule_start("grace IA expiree", self.human_state(), etat_ia)
+
+    def schedule_start(self, why, etat_h, etat_ia):
+        """Envoie game_started apres `start_delay_ms` (prechargement client)."""
+        delay = int(getattr(self.cfg, "start_delay_ms", 0) or 0)
+        if self.start_timer is not None:
+            self.start_timer.cancel()
+            self.start_timer = None
+        if delay > 0:
+            log("    %s (humains=%s, IA=%s) -> game_started dans %d ms "
+                "(prechargement des prefabs cote client)"
+                % (why, etat_h, etat_ia, delay))
+            self.start_timer = threading.Timer(delay / 1000.0,
+                                               self.broadcast_started)
+            self.start_timer.daemon = True
+            self.start_timer.start()
+        else:
+            log("    %s (humains=%s, IA=%s) -> game_started"
+                % (why, etat_h, etat_ia))
+            self.broadcast_started()
 
     def broadcast_started(self):
         """Envoie game_started a tous les participants DEJA prets (une seule fois
@@ -2675,11 +3946,15 @@ class GameRoom:
         if self.thread is not None and self.thread.is_alive():
             return
         self.frame = 0
+        self.history = []
         self.ev = threading.Event()
         self.thread = threading.Thread(target=self._run, args=(self.ev,), daemon=True)
         self.thread.start()
 
     def halt(self):
+        if self.start_timer is not None:
+            self.start_timer.cancel()
+            self.start_timer = None
         if self.ev is not None:
             self.ev.set()
         self.thread = None
@@ -2698,7 +3973,12 @@ class GameRoom:
             with self.lock:
                 frame = self.frame
                 self.frame += 1
-                sessions = [s for s in self.sessions if not s.closed]
+                # Ne pas envoyer de trames a une session qui n'a pas encore
+                # recu game_started : sinon l'hote IA, qui se connecte apres
+                # le demarrage, recevrait les trames 100+ AVANT son
+                # game_started et avant le rattrapage des frames 0..99.
+                sessions = [s for s in self.sessions
+                            if not s.closed and s.ready and s.started]
                 # lockstep : les entrees de TOUS les participants doivent etre
                 # diffusees a TOUS (y compris l'IA, qui se connecte avec sa
                 # propre GameConnection -- connect_request.ai_player_conn_info).
@@ -2707,31 +3987,35 @@ class GameRoom:
                     acts = s.take_pending()
                     if acts:
                         pend.append((s, acts))
+                if sessions:
+                    ia = mk("game_pb.InputActions")
+                    ia.game_frame = frame
+                    ia.debug_frames_per_second = fps
+                    ia.debug_game_time_step_ms = step_ms
+                    # Le client lit debug_game_speed dans CHAQUE trame et, si la
+                    # valeur differe de la precedente, poste GameSpeedChangedSignal
+                    # -> TimeSystem.SetTimeScale(valeur). Champ absent = 0 : sur le
+                    # 1er match apres lancement, la 1re trame fait donc passer
+                    # l'horloge de presentation a 0 et, comme toutes les trames
+                    # suivantes valent aussi 0, plus aucun signal n'est poste :
+                    # pod d'atterrissage et animations de spawn restent figes
+                    # (TimeScale 0 pendant tout le match). Envoyer 1.0 = vitesse
+                    # normale, et resynchronise l'horloge si elle a ete mise a 0.
+                    ia.debug_game_speed = 1.0
+                    for src, acts in pend:
+                        byp = ia.player_input_actions.add()
+                        if src.player_handle is not None:
+                            byp.player_handle.CopyFrom(fix_handle(src.player_handle))
+                        for a in acts:
+                            byp.actions.add().CopyFrom(a)
+                    raw = ia.SerializeToString()
+                    # Conserve la trame pour rattraper une session tardive.
+                    self.history.append(raw)
             if not sessions:
                 log("=== partie : plus aucun participant, arret de la boucle")
                 self.halt()
                 break
             for s in sessions:
-                ia = mk("game_pb.InputActions")
-                ia.game_frame = frame
-                ia.debug_frames_per_second = fps
-                ia.debug_game_time_step_ms = step_ms
-                # Le client lit debug_game_speed dans CHAQUE trame et, si la
-                # valeur differe de la precedente, poste GameSpeedChangedSignal
-                # -> TimeSystem.SetTimeScale(valeur). Champ absent = 0 : sur le
-                # 1er match apres lancement, la 1re trame fait donc passer
-                # l'horloge de presentation a 0 et, comme toutes les trames
-                # suivantes valent aussi 0, plus aucun signal n'est poste :
-                # pod d'atterrissage et animations de spawn restent figes
-                # (TimeScale 0 pendant tout le match). Envoyer 1.0 = vitesse
-                # normale, et resynchronise l'horloge si elle a ete mise a 0.
-                ia.debug_game_speed = 1.0
-                for src, acts in pend:
-                    byp = ia.player_input_actions.add()
-                    if src.player_handle is not None:
-                        byp.player_handle.CopyFrom(fix_handle(src.player_handle))
-                    for a in acts:
-                        byp.actions.add().CopyFrom(a)
                 wrap = mk("game_pb.GameClientConsumer")
                 # ATTENTION : dans le flux de frames, input_actions_encoded.input_actions
                 # est du protobuf BRUT (le client fait InputActions.Parser.ParseFrom).
@@ -2739,7 +4023,7 @@ class GameRoom:
                 # (UnityGetInputActionsMessageFromZipStream). Verifie en direct :
                 # avec du gzip le client leve "Protocol message contained a tag with
                 # an invalid wire type" (0x1f = champ 3, wire type 7).
-                wrap.input_actions_encoded.input_actions = ia.SerializeToString()
+                wrap.input_actions_encoded.input_actions = raw
                 s.out.put(wrap)
         log("=== partie : boucle lockstep arretee (frame %d)" % self.frame)
 
@@ -2757,6 +4041,71 @@ def ai_armies(cfg):
                 out.append((p, a.army_id if a.HasField("army_id") else 0,
                             p.ai_profile_id))
     return out
+
+
+def send_ai_assignments(s, why="join_game", force=False):
+    """Envoie les ai_assignment_notification a une session HUMAINE.
+
+    Le serveur ne simule pas l'IA : il designe un client hote. En recevant ce
+    message le client appelle OnAddAI puis ouvre une 2e GameConnection
+    (connect_request.ai_player_conn_info) pour envoyer les entrees de l'IA.
+    Sans lui, l'armee 1 n'a aucun joueur connecte : le client ne cree/rend pas
+    les unites scriptees et le cercle du didacticiel reste vide.
+
+    `force` permet de renvoyer l'assignation apres la perte de l'hote IA
+    (cf. ready_to_play) ; `sequence_id` est alors incremente.
+    """
+    if s.is_ai or not CFG.ai_assign:
+        return 0
+    if s.ai_sent and not force:
+        return 0
+    ctx = s.ctx if s.ctx is not None else mk("common_pb.MessageContext")
+    n = 0
+    for ph, army_id, prof in ai_armies(CFG):
+        s.ai_seq += 1
+        notif = mk("game_pb.AIPlayerAssignmentNotification")
+        notif.ai_player_game_handle.CopyFrom(ph)
+        notif.army_id = army_id
+        notif.sequence_id = s.ai_seq
+        m = mk("game_pb.GameClientConsumer")
+        m.message_context.CopyFrom(ctx)
+        m.ai_assignment_notification.CopyFrom(notif)
+        s.out.put(m)
+        log("    ai_assignment_notification (%s) -> armee %d, joueur %r, "
+            "profil IA %d, sequence %d" %
+            (why, army_id, ph.player_handle_with_name.player_name, prof,
+             s.ai_seq))
+        n += 1
+    if n:
+        s.ai_sent = True
+    return n
+
+
+def refresh_ai_assign(cfg):
+    """Recalcule cfg.ai_assign pour la partie COURANTE.
+
+    `ai_assign` ne doit pas etre un cache de session : apres un didacticiel
+    sans armee IA il restait False, et les parties suivantes (1v1 vs IA du
+    24/10 06:07 et 06:09) ne recevaient plus `ai_assignment_notification`.
+    Le serveur attendait alors 20 s un hote IA qui n'avait jamais ete
+    demande, puis lancait la partie sans IA.
+
+    `--ai` / `--no-ai` restent prioritaires (cfg.ai_assign_force). Retourne
+    la liste des armees IA trouvees (pour le journal / les notifications).
+    """
+    found = ai_armies(cfg)
+    if cfg.ai_assign_force is not None:
+        cfg.ai_assign = bool(cfg.ai_assign_force)
+        log("    IA : %s force par --ai/--no-ai (GameData = %d armee(s) "
+            "avec ai_profile_id)" %
+            ("assignation ACTIVE" if cfg.ai_assign else
+             "assignation DESACTIVEE", len(found)))
+    else:
+        cfg.ai_assign = bool(found)
+        log("    IA : %s (GameData = %d armee(s) avec ai_profile_id)" %
+            ("assignation ACTIVE" if cfg.ai_assign else "activee seulement "
+             "si necessaire, aucune armee IA", len(found)))
+    return found
 
 
 def game_state_name(v):
@@ -2784,6 +4133,161 @@ def dump_end_of_game(eo):
             % (p, os.path.getsize(p)))
     except Exception as e:                  # jamais bloquant pour la partie
         log("    !! bilan de partie non ecrit : %s" % e)
+
+
+def rewrite_ftue_wave(pi, game_mode):
+    """Replace la vague d'un didacticiel dans le cercle de l'objectif.
+
+    Le script de mission du client cree la vague a Team_0_Choke
+    (74.55, 54.66). Ce point est a 11.55 unites du centre du cercle jaune
+    (MyChoke_AttackTarget : 70.10, 44.00 ; rayon 10). Avec
+    minEntityAgroRange = 10, un attack-move au centre s'arrete 1.55 unite
+    avant l'aggro : la vague ne s'engage pas et l'objectif suivant boucle en
+    DependencyFailed. On deplace les create_entity dans le cercle, en
+    direction du choke. La distance au centre depend du didacticiel (5
+    unites au tuto 1, 9.5 au tuto 2 ou l'armee du joueur occupe le centre) :
+    la vague est visible, l'attaque du centre l'engage, et son origine de
+    retour (2 s d'inactivite) reste dans le cercle.
+
+    Correctif optionnel (--ftue-wave-fix), desactive par defaut : le client
+    retail n'en a pas besoin. Le tuto 1 (mode 3) utilise des Wasps type 2 ;
+    le tuto 2 (mode 100) utilise 5 Crabs type 75 et 5 Ballistas type 76. Ne
+    touche que l'armee 1 et la position du choke : les 110 unites de la base
+    ennemie du tuto 2 (-92.4, -72.1 et -87.09, -65.56) restent intactes.
+    Retourne le nombre d'actions modifiees.
+    """
+    types = FTUE_WAVE_TYPES.get(game_mode)
+    inside = FTUE_WAVE_INSIDE.get(game_mode)
+    if pi is None or not types or inside is None:
+        return 0
+    dx = FTUE_WAVE_SPAWN[0] - FTUE_WAVE_TARGET[0]
+    dz = FTUE_WAVE_SPAWN[1] - FTUE_WAVE_TARGET[1]
+    dist = math.hypot(dx, dz)
+    if dist <= 0.0:
+        return 0
+    wx = FTUE_WAVE_TARGET[0] + dx * inside / dist
+    wz = FTUE_WAVE_TARGET[1] + dz * inside / dist
+    fx = int(round(wx * FIXED_POINT))
+    fz = int(round(wz * FIXED_POINT))
+    n = 0
+    for a in pi.actions:
+        if not a.HasField("create_entity"):
+            continue
+        ce = a.create_entity
+        if ce.entity_type not in types or ce.army_id != 1:
+            continue
+        p = ce.initial_position
+        if abs(p.x / FIXED_POINT - FTUE_WAVE_SPAWN[0]) > 1.0:
+            continue
+        if abs(p.z / FIXED_POINT - FTUE_WAVE_SPAWN[1]) > 1.0:
+            continue
+        p.x = fx
+        p.z = fz
+        n += 1
+    if n:
+        log("    FTUE mode %d : %d unite(s) de la vague replacee(s) dans "
+            "le cercle (%.2f, %.2f), distance %.1f"
+            % (game_mode, n, wx, wz, inside))
+    return n
+
+
+def build_end_of_game_response(cfg, eo, ident=None):
+    """Construit un `common_pb.EndOfGameResponse` complet depuis `cfg`.
+
+    Extrait de `process_game` pour etre testable sans GameSession. Le client
+    applique cette reponse en revenant au menu (`AccountService.
+    HandleProgressionUpdate` / `HandleNewRewards`) : elle doit porter la
+    progression COMPLETE (piste Proving Grounds reelle, battle pass, daily
+    login, quetes) sinon la saison et le rang repartent a zero / l'ecran de fin
+    affiche `18446744073709551615/0`.
+
+    Applique d'abord le resultat de la partie via `RewardService`
+    (`reward_service.apply_end_of_game`) : XP de saison, victoires, quetes,
+    notes, login quotidien, idempotence.
+    """
+    deltas = None
+    if ident is not None:
+        deltas = reward_service.apply_end_of_game(cfg, eo, ident)
+        if deltas.get("duplicate"):
+            log("    end_of_game : partie deja accordee (%s) -> idempotent"
+                % deltas.get("game_key"))
+        else:
+            log("    RewardService : %s, XP +%d (%d total), %d recompense(s)"
+                % ("victoire" if deltas.get("won") else "defaite",
+                   deltas.get("xp_gained", 0), deltas.get("season_xp", 0),
+                   len(deltas.get("new_rewards") or [])))
+        refresh_profile(cfg, ident)      # reconstruit CFG.profile (etat a jour)
+    r = mk("common_pb.EndOfGameResponse")
+    deep_fill(r, 6)
+    prof = getattr(cfg, "profile", None)
+    if prof is not None and prof.progression.ByteSize():
+        r.progression.CopyFrom(prof.progression)
+    else:
+        fill_player_progression(r.progression)
+    if prof is not None:
+        rt = prof.account_data.ratings
+        for src_rt in (rt.rating_1v1, rt.rating_2v2, rt.rating_2vAI):
+            if src_rt.ByteSize():
+                r.player_ratings.add().CopyFrom(src_rt)
+    # Delta de classement : le client calcule `RatingChange = Rating - PrevRating`
+    # (`LocalPlayerInfoCache`, `MatchResultModel.RatingChange`). Il lit
+    # `external_rating[_prev]` : sans `prev` distinct, le delta affiche 0.
+    if deltas is not None and ident is not None:
+        before = deltas.get("mmr_before")
+        after = deltas.get("mmr_after")
+        for pr in r.player_ratings:
+            ph = pr.player_handle.player_handle_with_name
+            if ph.player_handle.steam_id != ident[0]:
+                continue
+            if before is not None and after is not None:
+                pr.external_rating_prev = int(before)
+                pr.external_rating = int(after)
+                pr.mmr = float(after)
+                pr.league_prev = league_for_rating(int(before))
+                pr.league = league_for_rating(int(after))
+                pr.updated_external_team_rating = int(after)
+    r.feature_flags = cfg.feature_flags
+    if deltas is not None:
+        for nr in deltas.get("new_rewards") or []:
+            r.new_rewards.add().CopyFrom(nr)
+    # --- note de l'IA gagnante (test) -------------------------------------
+    if getattr(cfg, "ai_rating", False):
+        gd = getattr(cfg, "game_data", None)
+        if gd is not None:
+            for a in gd.game_config.armies:
+                for p in a.players:
+                    if not (p.HasField("ai_profile_id") and p.ai_profile_id):
+                        continue
+                    mr = r.player_ratings.add()
+                    mr.player_handle.CopyFrom(p)
+                    mr.mmr = float(cfg.rating)
+                    mr.min_mmr = float(cfg.rating)
+                    ai_league = served_league(cfg)
+                    mr.league = ai_league
+                    mr.league_prev = ai_league
+                    if eo.HasField("game_mode"):
+                        mr.game_mode = eo.game_mode
+                    log("    note IA ajoutee (test) : profil %d, ligue %d (%s)"
+                        % (p.ai_profile_id, ai_league, league_name(ai_league)))
+    # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
+    if deltas is not None and int(deltas.get("winner_alliance", -1)) >= 0:
+        r.winning_alliance_id = int(deltas["winner_alliance"])
+    elif eo.HasField("winning_alliance_id"):
+        r.winning_alliance_id = eo.winning_alliance_id
+    if eo.HasField("game_mode"):
+        r.game_mode = eo.game_mode
+    # Le client n'envoie PAS game_mode dans end_of_game_request : on reprend
+    # celui du GameData servi (sinon "Aucun(e)" dans l'entete).
+    if not r.game_mode:
+        gd = getattr(cfg, "game_data", None)
+        if gd is not None and gd.game_config.game_mode:
+            r.game_mode = gd.game_config.game_mode
+            log("    game_mode de la reponse : %d (repris du GameData)"
+                % r.game_mode)
+    log("    end_of_game_response -> progression + feature_flags=0x%x, "
+        "gagnant=alliance %d, mode=%d" %
+        (cfg.feature_flags, r.winning_alliance_id, r.game_mode))
+    return r
 
 
 def process_game(msg, s):
@@ -2856,51 +4360,54 @@ def process_game(msg, s):
         # l'objectif "3b_AttackEnemy_Stage_1_Step_4_KillAny" (rien a tuer) et
         # les etapes scriptees suivantes (atterrissage de la base principale,
         # vagues) ne se declenchent jamais.
-        if CFG.ai_assign is None:
-            found = ai_armies(CFG)
-            CFG.ai_assign = bool(found)
-            log("    IA : %s (GameData = %d armee(s) avec ai_profile_id)" %
-                ("assignation ACTIVE" if CFG.ai_assign else "activee seulement "
-                 "si necessaire, aucune armee IA", len(found)))
-        if CFG.ai_assign and not s.is_ai and not s.ai_sent:
-            for ph, army_id, prof in ai_armies(CFG):
-                n = mk("game_pb.AIPlayerAssignmentNotification")
-                n.ai_player_game_handle.CopyFrom(ph)
-                n.army_id = army_id
-                n.sequence_id = 1
-                emit("ai_assignment_notification", n)
-                log("    ai_assignment_notification -> armee %d, joueur %r, profil IA %d"
-                    % (army_id,
-                       ph.player_handle_with_name.player_name, prof))
-            s.ai_sent = True
+        # ai_assign est un etat PAR PARTIE : le recalculer a chaque join_game.
+        # Le cache de session (precedent) gardait False apres un tuto sans
+        # armee IA et les parties suivantes ne recevaient plus
+        # ai_assignment_notification -> 20 s de grace pour rien, puis
+        # demarrage sans hote IA (1v1 du 24/10 06:07 et 06:09).
+        refresh_ai_assign(CFG)
+        send_ai_assignments(s, why="join_game")
 
     # ------------------------------------------------------------------ pret
     elif msg.HasField("ready_to_play"):
-        s.ready = True
-        GAME.add(s)
         who = "IA" if s.is_ai else "joueur"
-        etat = GAME.human_state()
         if GAME.started:
-            # partie deja en cours : on confirme au nouveau venu (2e joueur LAN,
-            # client hote de l'IA qui se connecte apres le depart...)
-            log("    ready_to_play (%s) : partie deja lancee -> game_started" % who)
-            GAME.broadcast_started()
-        elif etat == "waiting":
-            log("    ready_to_play (%s) : en ATTENTE du joueur humain "
-                "(le sim ne doit pas demarrer sans lui)" % who)
+            # Partie deja en cours : on confirme au nouveau venu (2e joueur LAN,
+            # client hote de l'IA qui se connecte apres le depart...) et on lui
+            # rejoue les trames deja publiees. Sans ce rattrapage l'hote IA
+            # demarre sa simulation a la frame courante et rate les actions du
+            # debut de partie (create_entity scriptes du tutoriel 2).
+            n = GAME.attach_late_session(s)
+            log("    ready_to_play (%s) : partie deja lancee -> game_started "
+                "+ %d trame(s) de rattrapage" % (who, n))
         else:
-            delay = int(getattr(CFG, "start_delay_ms", 0) or 0)
-            if delay > 0:
-                log("    ready_to_play (%s, humains=%s) -> game_started dans %d ms "
-                    "(prechargement des prefabs cote client)" % (who, etat, delay))
-                threading.Timer(delay / 1000.0, GAME.broadcast_started).start()
-            else:
-                log("    ready_to_play (%s, humains=%s) -> game_started" % (who, etat))
-                GAME.broadcast_started()
+            # L'hote IA n'est pas cree par le serveur : c'est le CLIENT qui le
+            # lance en recevant ai_assignment_notification, puis qui abandonne
+            # au bout de 40 s si la frame 0 n'est pas arrivee
+            # (AIPlayerProcess.TimeOut -> DestroyAI). Un joueur qui lit l'ecran
+            # de briefing plus de 40 s perd donc son IA : le tuto demarre sans
+            # armee 1 pilotee et le cercle jaune reste vide (24/10 08:18).
+            # On renvoie l'assignation juste avant le demarrage : le client
+            # recree un hote, qui aura sa propre fenetre de 40 s.
+            if not s.is_ai and GAME.ai_lost:
+                if send_ai_assignments(s, why="hote IA perdu", force=True):
+                    GAME.ai_lost = False
+            s.ready = True
+            GAME.add(s)
+            GAME.maybe_start("ready_to_play (%s)" % who)
 
     # ------------------------------------------------------------- entrees joueur
     elif msg.HasField("player_input"):
         pi = msg.player_input
+        # Correctif optionnel : la vague du didacticiel doit etre dans le
+        # cercle de l'objectif pour que l'attaque du centre l'engage (modes 3
+        # et 100 uniquement, cf. rewrite_ftue_wave).
+        if CFG.ftue_wave_fix:
+            try:
+                mode = CFG.game_data.game_config.game_mode
+            except Exception:
+                mode = 0
+            rewrite_ftue_wave(pi, mode)
         for a in pi.actions:
             c = mk("game_pb.InputAction")
             c.CopyFrom(a)
@@ -2931,66 +4438,7 @@ def process_game(msg, s):
         eo = msg.end_of_game_request
         log("    end_of_game_request : gagnant=alliance %d, frame %d" %
             (eo.winning_alliance_id, eo.frame_game_ended))
-        r = mk("common_pb.EndOfGameResponse")
-        deep_fill(r, 6)
-        # Le vrai serveur renvoie la progression ET les notes a jour : c'est ce
-        # que le client applique en revenant au menu (AccountService.
-        # HandleProgressionUpdate / HandleNewRewards). On renvoie donc l'etat
-        # complet deja construit au login (sinon la progression de saison et le
-        # rang repartent a zero apres chaque partie).
-        prof = getattr(CFG, "profile", None)
-        if prof is not None and prof.progression.ByteSize():
-            r.progression.CopyFrom(prof.progression)
-        else:
-            fill_player_progression(r.progression)
-        if prof is not None:
-            rt = prof.account_data.ratings
-            for src_rt in (rt.rating_1v1, rt.rating_2v2, rt.rating_2vAI):
-                if src_rt.ByteSize():
-                    r.player_ratings.add().CopyFrom(src_rt)
-        r.feature_flags = CFG.feature_flags
-        # --- note de l'IA gagnante (test) ---------------------------------
-        # L'entete de l'ecran de resultat affiche "Aucun(e)" au lieu du nom du
-        # vainqueur. Hypothese : ce texte n'est pas le nom mais la LIGUE du
-        # vainqueur, resolue depuis les notes de la reponse
-        # (EndOfGameResponse.player_ratings) -- et l'IA n'a evidemment aucune
-        # note, donc MATCHMAKING_LEAGUE_NONE (0) = "Aucun(e)". --ai-rating
-        # ajoute une note bidon pour chaque armee IA, a tester.
-        if getattr(CFG, "ai_rating", False):
-            gd = getattr(CFG, "game_data", None)
-            if gd is not None:
-                for a in gd.game_config.armies:
-                    for p in a.players:
-                        if not (p.HasField("ai_profile_id") and p.ai_profile_id):
-                            continue
-                        mr = r.player_ratings.add()
-                        mr.player_handle.CopyFrom(p)
-                        mr.mmr = float(CFG.rating)
-                        mr.min_mmr = float(CFG.rating)
-                        mr.league = CFG.league
-                        mr.league_prev = CFG.league
-                        if eo.HasField("game_mode"):
-                            mr.game_mode = eo.game_mode
-                        log("    note IA ajoutee (test) : profil %d, ligue %d"
-                            % (p.ai_profile_id, CFG.league))
-        # on renvoie le resultat tel que le client l'a calcule (ecran de fin)
-        if eo.HasField("winning_alliance_id"):
-            r.winning_alliance_id = eo.winning_alliance_id
-        if eo.HasField("game_mode"):
-            r.game_mode = eo.game_mode
-        # Le client n'envoie PAS game_mode dans end_of_game_request (verifie
-        # dans resultats/*.json). Sans ce champ la reponse porte MODE_NONE (0)
-        # et l'entete de l'ecran de resultat affiche le libelle de "None",
-        # soit "Aucun(e)" en francais. On reprend donc le mode du GameData servi.
-        if not r.game_mode:
-            gd = getattr(CFG, "game_data", None)
-            if gd is not None and gd.game_config.game_mode:
-                r.game_mode = gd.game_config.game_mode
-                log("    game_mode de la reponse : %d (repris du GameData)"
-                    % r.game_mode)
-        log("    end_of_game_response -> progression + feature_flags=0x%x, "
-            "gagnant=alliance %d, mode=%d" %
-            (CFG.feature_flags, r.winning_alliance_id, r.game_mode))
+        r = build_end_of_game_response(CFG, eo, game_identity(CFG, s))
         dump_end_of_game(eo)
         emit("end_of_game_response", r)
 
@@ -3024,6 +4472,11 @@ class GameServicer(game_grpc.GameServiceServicer):
         def reader():
             try:
                 for m in request_iterator:
+                    m = tap_mod.apply("in", m, s.peer)
+                    if m is None:
+                        continue
+                    if tap_mod.enabled():
+                        tap_mod.record("in", m, s.peer, {"service": "game"})
                     log("<<<GAME", desc_cut(m))
                     try:
                         process_game(m, s)
@@ -3050,6 +4503,11 @@ class GameServicer(game_grpc.GameServiceServicer):
                 m = s.out.get()
                 if m is None:
                     break
+                m = tap_mod.apply("out", m, s.peer)
+                if m is None:
+                    continue
+                if tap_mod.enabled():
+                    tap_mod.record("out", m, s.peer, {"service": "game"})
                 log_game_out(s, m)
                 yield m
         finally:
@@ -3070,6 +4528,27 @@ def build_server(bind, port, workers=8, cert=None, key=None):
     front_grpc.add_FrontServiceServicer_to_server(FrontServicer(), server)
     disc_grpc.add_DiscoveryServiceServicer_to_server(DiscoveryServicer(), server)
     game_grpc.add_GameServiceServicer_to_server(GameServicer(), server)
+    # LOT-24 : services backend (data/external/game manager/matchmaking/party/
+    # reward/account) exposes sur le meme endpoint. Le client ne les ouvre pas
+    # directement ; ils sont la pour l'emulation et les tests de conformite.
+    backend_state = backend_services.BackendState()
+    inventory_catalog = os.path.normpath(
+        os.path.join(HERE, "..", "analysis", "_steam_inventory.txt"))
+    loaded = backend_state.load_inventory(inventory_catalog)
+    log("backend: inventaire initialise (%d item(s), %s)"
+        % (loaded, inventory_catalog))
+    if CFG is not None:
+        backend_state.address = getattr(CFG, "game_address", "127.0.0.1")
+        backend_state.port = getattr(CFG, "game_port", 7777)
+        try:
+            backend_state.profile.CopyFrom(profile_data(CFG))
+        except Exception as exc:      # noqa: BLE001
+            log("backend: profil non initialise (%s)" % exc)
+        try:
+            fill_player_progression(backend_state.progression)
+        except Exception as exc:      # noqa: BLE001
+            log("backend: progression non initialisee (%s)" % exc)
+    backend_services.add_to_server(server, backend_state)
     try:
         if cert and key:
             with open(cert, "rb") as f:
@@ -3095,6 +4574,7 @@ def build_server(bind, port, workers=8, cert=None, key=None):
 
 
 def main():
+    tap_mod.init(desc)
     global CFG, GAME
     ap = argparse.ArgumentParser(description="FrontEmu Battle Aces")
     ap.add_argument("--port", type=int, default=10148, help="port d'ecoute du front")
@@ -3155,6 +4635,24 @@ def main():
                          "modes FTUE)")
     fg.add_argument("--no-ftue", dest="ftue_flags", action="store_false",
                     help="ne met jamais les drapeaux FTUE")
+    ap.add_argument("--ftue-data", choices=("playable", "asset", "template"),
+                    default="playable", metavar="playable|asset|template",
+                    help="valeurs de GameConfig servies pour les didacticiels "
+                         "(modes 3 et 100). 'playable' (defaut) = manche "
+                         "retail jouable : 400/400 ressources et 600 s "
+                         "(10:00), IA non auto-jointe, financement 60 min, "
+                         "supply 300/200 et worker 5/60 s. 'asset' = valeurs "
+                         "litterales des assets FTUEGame / FTUEGame_II "
+                         "(3600 s, et 0/0 pour le didacticiel 1). 'template' "
+                         "garde le GlobalConfig du replay temoin (ancien "
+                         "comportement).")
+    ap.add_argument("--ftue-wave-fix", dest="ftue_wave_fix",
+                    action="store_true", default=False,
+                    help="replace la vague scriptee des didacticiels (modes 3 "
+                         "et 100) dans le cercle de l'objectif, a Team_0_Choke "
+                         "vers MyChoke_AttackTarget. Desactive par defaut : "
+                         "correctif de l'objectif de kills bloquant en "
+                         "DependencyFailed (11.55 unites > aggro 10).")
     ap.add_argument("--feature-flags", type=lambda s: int(s, 0), default=0,
                     help="common_pb.FeatureUnlockBit servis dans "
                          "AccountData.feature_flags (bitmask, accepte 0x..). "
@@ -3167,11 +4665,12 @@ def main():
                          "valeur. 0 = comportement normal (didacticiel joue) ; "
                          "99 = didacticiel considere termine (menu principal "
                          "normal + parties personnalisees accessibles)")
-    ap.add_argument("--pg-items", type=int, default=0, metavar="N",
-                    help="fabrique une config 'Proving Grounds' de N niveaux "
-                         "cotes serveur (critere : victoires PG >= 1..N). "
-                         "A utiliser avec --pg-wins si le client continue de "
-                         "dire 'completed Tutorial: False'")
+    ap.add_argument("--pg-items", type=int, default=-1, metavar="N",
+                    help="piste 'Proving Grounds' servie. -1 (defaut) = piste "
+                         "REELLE des assets (ProvingGroundsDefinition, 6 "
+                         "paliers, seuils 1..5) ; 0 = piste VIDE (bug connu "
+                         "18446744073709551615/0) ; N > 0 = piste FABRIQUEE de "
+                         "N niveaux (critere : victoires PG >= 1..N)")
     ap.add_argument("--pg-ent-reward", type=int, default=1, metavar="ID",
                     help="id d'entitlement place dans les recompenses de la "
                          "piste Proving Grounds (defaut 1). Indispensable : "
@@ -3190,9 +4689,10 @@ def main():
     ap.add_argument("--rating", type=int, default=1500, metavar="N",
                     help="note externe servie pour le rang 1v1/2v2/2vAI "
                          "(defaut 1500)")
-    ap.add_argument("--league", type=int, default=1, metavar="N",
-                    help="ligue servie (common_pb.MatchmakingLeague, defaut 1 "
-                         "= IRON)")
+    ap.add_argument("--league", type=int, default=-1, metavar="N",
+                    help="ligue servie (common_pb.MatchmakingLeague) ; -1 "
+                         "(defaut) = deduite de --rating, sinon valeur forcee "
+                         "(0 = NONE, 1 = IRON .. 8 = LEGEND)")
     ap.add_argument("--ai-rating", dest="ai_rating", action="store_true",
                     help="ajoute une note (MatchmakingRating) pour les armees IA "
                          "dans end_of_game_response : test de l'entete "
@@ -3217,6 +4717,13 @@ def main():
                          "declare pret : a froid (1re partie), un delai de "
                          "1500-3000 ms laisse les animations se charger "
                          "(defaut 0)")
+    ap.add_argument("--ai-grace-ms", dest="ai_grace_ms", type=int,
+                    default=20000, metavar="MS",
+                    help="fenetre accordee a l'hote IA avant la frame 0 quand "
+                         "il ne s'est pas encore connecte. S'il s'est "
+                         "deconnecte avant le depart, la partie demarre "
+                         "immediatement sans lui (rattrapage a sa reconnexion). "
+                         "0 = attendre indefiniment (defaut 20000)")
     ap.add_argument("--tls-cert", default=None,
                     help="certificat PEM : active TLS (si le jeu l'exige)")
     ap.add_argument("--tls-key", default=None, help="cle privee PEM")
@@ -3231,11 +4738,14 @@ def main():
     CFG.replay_path = a.replay
     CFG.fps = a.fps
     CFG.start_delay_ms = a.start_delay_ms
-    CFG.ai_assign = a.ai_assign
+    CFG.ai_grace_ms = a.ai_grace_ms
+    CFG.ai_assign_force = a.ai_assign
     CFG.ai_profile = a.ai_profile
     CFG.ai_difficulty = a.ai_difficulty
     CFG.free_units = a.free_units
     CFG.ftue_flags = a.ftue_flags
+    CFG.ftue_data = a.ftue_data
+    CFG.ftue_wave_fix = a.ftue_wave_fix
     CFG.feature_flags = a.feature_flags
     CFG.pg_wins = a.pg_wins
     CFG.pg_items = a.pg_items

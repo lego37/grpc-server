@@ -84,7 +84,11 @@ try {
   process.exit(2);
 }
 
-const script = await session.createScript(fs.readFileSync(AGENT, 'utf8'),
+const BA_ARGS = Object.fromEntries(
+  Object.entries(process.env).filter(([k]) => k.startsWith('BA_')));
+const agentSource = 'var BA_ARGS = ' + JSON.stringify(BA_ARGS) + ';\n' +
+  fs.readFileSync(AGENT, 'utf8');
+const script = await session.createScript(agentSource,
   { name: path.basename(AGENT) });
 
 function onMessage(msg, data) {

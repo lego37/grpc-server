@@ -1,0 +1,116 @@
+==============================================================================================================
+### Void StartMission(String)   (0x183D73AD0, taille max 0x40)
+   0x183D73AD0: sub rsp, 0x28                          
+   0x183D73AD4: cmp byte ptr [rcx + 0x90], 0           
+   0x183D73ADB: je 0x183d73afe                         
+   0x183D73ADD: mov rcx, qword ptr [rcx + 0x88]        
+   0x183D73AE4: test rcx, rcx                          
+   0x183D73AE7: je 0x183d73b03                         
+   0x183D73AE9: mov rax, qword ptr [rcx]               
+   0x183D73AEC: mov r8, qword ptr [rax + 0x350]        
+   0x183D73AF3: add rsp, 0x28                          
+   0x183D73AF7: jmp qword ptr [rax + 0x348]            
+   0x183D73AFE: add rsp, 0x28                          
+   0x183D73B02: ret                                    
+   0x183D73B03: call 0x1805e46f0                       
+   0x183D73B08: int3                                   
+   0x183D73B09: int3                                   
+   0x183D73B0A: int3                                   
+   0x183D73B0B: int3                                   
+   0x183D73B0C: int3                                   
+   0x183D73B0D: int3                                   
+   0x183D73B0E: int3                                   
+   0x183D73B0F: int3                                   
+==============================================================================================================
+### IEnumerator EnterObjective()   (0x183D78600, taille max 0xA0)
+   0x183D78600: push rbx                               
+   0x183D78602: sub rsp, 0x20                          
+   0x183D78606: cmp byte ptr [rip + 0x30e1533], 0      0x186E59B40
+   0x183D7860D: mov rbx, rcx                           
+   0x183D78610: jne 0x183d7862a                        
+   0x183D78612: lea rcx, [rip + 0x2d35217]             0x186AAD830  ;= TypeInfo:_EnterObjective_d__47
+   0x183D78619: call 0x18061cc00                       
+   0x183D7861E: lock or dword ptr [rsp], 0             
+   0x183D78623: mov byte ptr [rip + 0x30e1516], 1      0x186E59B40
+   0x183D7862A: mov rcx, qword ptr [rip + 0x2d351ff]   0x186AAD830  ;= TypeInfo:_EnterObjective_d__47
+   0x183D78631: call 0x180601aa0                       
+   0x183D78636: cmp dword ptr [rip + 0x30cde0b], 0     0x186E46448
+   0x183D7863D: mov r9, rax                            
+   0x183D78640: mov qword ptr [rax + 0x20], rbx        
+   0x183D78644: lea r8, [rax + 0x20]                   
+   0x183D78648: mov dword ptr [rax + 0x10], 0          
+   0x183D7864F: je 0x183d78694                         
+   0x183D78651: shr r8, 0xc                            
+   0x183D78655: lea rax, [rip + 0x3137d44]             0x186EB03A0
+   0x183D7865C: and r8d, 0x1fffff                      
+   0x183D78663: mov ecx, r8d                           
+   0x183D78666: shr rcx, 6                             
+   0x183D7866A: and r8d, 0x3f                          
+   0x183D7866E: lea rdx, [rax + rcx*8]                 
+   0x183D78672: prefetchw byte ptr [rdx]               
+   0x183D78675: nop word ptr [rax + rax]               
+   0x183D78680: mov rax, qword ptr [rdx]               
+   0x183D78683: mov rcx, rax                           
+   0x183D78686: bts rcx, r8                            
+   0x183D7868A: lock cmpxchg qword ptr [rdx], rcx      
+   0x183D7868F: jne 0x183d78680                        
+   0x183D78691: mov rax, r9                            
+   0x183D78694: add rsp, 0x20                          
+   0x183D78698: pop rbx                                
+   0x183D78699: ret                                    
+   0x183D7869A: int3                                   
+   0x183D7869B: int3                                   
+   0x183D7869C: int3                                   
+   0x183D7869D: int3                                   
+   0x183D7869E: int3                                   
+   0x183D7869F: int3                                   
+==============================================================================================================
+### IEnumerator ExitObjective(ObjectiveStatus, Boolean)   (0x183D788C0, taille max 0xC0)
+   0x183D788C0: mov qword ptr [rsp + 8], rbx           
+   0x183D788C5: mov qword ptr [rsp + 0x10], rsi        
+   0x183D788CA: push rdi                               
+   0x183D788CB: sub rsp, 0x20                          
+   0x183D788CF: cmp byte ptr [rip + 0x30e126c], 0      0x186E59B42
+   0x183D788D6: movzx edi, r8b                         
+   0x183D788DA: mov esi, edx                           
+   0x183D788DC: mov rbx, rcx                           
+   0x183D788DF: jne 0x183d788f9                        
+   0x183D788E1: lea rcx, [rip + 0x2d34f50]             0x186AAD838  ;= TypeInfo:_ExitObjective_d__49
+   0x183D788E8: call 0x18061cc00                       
+   0x183D788ED: lock or dword ptr [rsp], 0             
+   0x183D788F2: mov byte ptr [rip + 0x30e1249], 1      0x186E59B42
+   0x183D788F9: mov rcx, qword ptr [rip + 0x2d34f38]   0x186AAD838  ;= TypeInfo:_ExitObjective_d__49
+   0x183D78900: call 0x180601aa0                       
+   0x183D78905: cmp dword ptr [rip + 0x30cdb3c], 0     0x186E46448
+   0x183D7890C: mov r9, rax                            
+   0x183D7890F: mov qword ptr [rax + 0x20], rbx        
+   0x183D78913: lea r8, [rax + 0x20]                   
+   0x183D78917: mov dword ptr [rax + 0x10], 0          
+   0x183D7891E: je 0x183d78961                         
+   0x183D78920: shr r8, 0xc                            
+   0x183D78924: lea rax, [rip + 0x3137a75]             0x186EB03A0
+   0x183D7892B: and r8d, 0x1fffff                      
+   0x183D78932: mov ecx, r8d                           
+   0x183D78935: shr rcx, 6                             
+   0x183D78939: and r8d, 0x3f                          
+   0x183D7893D: lea rdx, [rax + rcx*8]                 
+   0x183D78941: prefetchw byte ptr [rdx]               
+   0x183D78944: nop dword ptr [rax]                    
+   0x183D78948: nop dword ptr [rax + rax]              
+   0x183D78950: mov rax, qword ptr [rdx]               
+   0x183D78953: mov rcx, rax                           
+   0x183D78956: bts rcx, r8                            
+   0x183D7895A: lock cmpxchg qword ptr [rdx], rcx      
+   0x183D7895F: jne 0x183d78950                        
+   0x183D78961: mov rbx, qword ptr [rsp + 0x30]        
+   0x183D78966: mov rax, r9                            
+   0x183D78969: mov dword ptr [r9 + 0x28], esi         
+   0x183D7896D: mov rsi, qword ptr [rsp + 0x38]        
+   0x183D78972: mov byte ptr [r9 + 0x2c], dil          
+   0x183D78976: add rsp, 0x20                          
+   0x183D7897A: pop rdi                                
+   0x183D7897B: ret                                    
+   0x183D7897C: int3                                   
+   0x183D7897D: int3                                   
+   0x183D7897E: int3                                   
+   0x183D7897F: int3                                   

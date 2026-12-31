@@ -1,0 +1,25 @@
+﻿syntax = "proto3";
+import "common_pb.proto";
+
+
+package discovery_pb;
+option csharp_namespace = "LanTest.DiscoveryPb";
+
+message DiscoveryServerConsumer {
+  // oneof discovery_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional discovery_pb.GetEnvironmentsRequest get_environments_request                         = 4;
+}
+message DiscoveryClientConsumer {
+  // oneof discovery_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional discovery_pb.GetEnvironmentsResponse get_environments_response                        = 4;
+}
+message GetEnvironmentsRequest {
+}
+message GetEnvironmentsResponse {
+  repeated common_pb.EnvironmentConfig environments                                     = 1;
+}
+service DiscoveryService {
+  rpc DiscoveryConnection(stream discovery_pb.DiscoveryServerConsumer) returns (stream discovery_pb.DiscoveryClientConsumer);
+}

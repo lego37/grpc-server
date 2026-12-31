@@ -1,0 +1,32 @@
+### Void LimitEntityLightsBasedOnPriority()   (0x183C33C10, taille max 0x840)
+0x183C33C96: lea rcx, [rip + 0x2edd743]             0x186B113E0  ;= TypeInfo:Object
+0x183C33EE0: mov rcx, qword ptr [rip + 0x2edd4f9]   0x186B113E0  ;= TypeInfo:Object
+0x183C33EFE: lea rcx, [rip + 0x2edd4db]             0x186B113E0  ;= TypeInfo:Object
+0x183C33F16: mov rcx, qword ptr [rip + 0x2edd4c3]   0x186B113E0  ;= TypeInfo:Object
+0x183C33F34: lea rcx, [rip + 0x2edd4a5]             0x186B113E0  ;= TypeInfo:Object
+0x183C33F59: mov rcx, qword ptr [rip + 0x2edd480]   0x186B113E0  ;= TypeInfo:Object
+0x183C33F85: call 0x183c34450                       0x183C34450  ;= Void TrackEntityLight(UInt32, Light)
+0x183C3424E: mov rcx, qword ptr [rip + 0x2edd18b]   0x186B113E0  ;= TypeInfo:Object
+0x183C3426C: lea rcx, [rip + 0x2edd16d]             0x186B113E0  ;= TypeInfo:Object
+0x183C34284: mov rcx, qword ptr [rip + 0x2edd155]   0x186B113E0  ;= TypeInfo:Object
+0x183C342A2: lea rcx, [rip + 0x2edd137]             0x186B113E0  ;= TypeInfo:Object
+0x183C342C3: mov rcx, qword ptr [rip + 0x2edd116]   0x186B113E0  ;= TypeInfo:Object
+0x183C342F3: call 0x183b03750                       0x183B03750  ;= Void SetEnabled(Component, Boolean)
+0x183C34308: call 0x183c34450                       0x183C34450  ;= Void TrackEntityLight(UInt32, Light)
+0x183C343A0: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+0x183C343EC: call 0x1835bad50                       0x1835BAD50  ;= Void ThrowInvalidOperationException_InvalidOperation_NoValue()
+0x183C34403: lea rcx, [rip + 0x2ee29de]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+0x183C3441A: lea rcx, [rip + 0x2f1f27f]             0x186B536A0  ;= "SR.InvalidOperation_EnumFailedVersion"
+0x183C3442F: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+### Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C271E0, taille max 0x7D0)
+0x183C2725E: lea rcx, [rip + 0x2f0425b]             0x186B2B4C0  ;= TypeInfo:IReadOnlyComponentBuffer<ValueTuple<int, int>>
+0x183C2726F: lea rcx, [rip + 0x2f0fcfa]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C27280: lea rcx, [rip + 0x2f0fca1]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C27291: lea rcx, [rip + 0x2f04258]             0x186B2B4F0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ValueTuple<int, int>>
+0x183C272B3: lea rcx, [rip + 0x2eaad8e]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C273D0: mov rdx, qword ptr [rip + 0x2f0fb99]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C273EC: mov rdx, qword ptr [rip + 0x2f0fb35]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C2740C: mov r9, qword ptr [rip + 0x2f040ad]    0x186B2B4C0  ;= TypeInfo:IReadOnlyComponentBuffer<ValueTuple<int, int>>
+0x183C27699: mov rcx, qword ptr [rip + 0x2eaa9a8]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C277EC: mov r9, qword ptr [rip + 0x2f03cfd]    0x186B2B4F0  ;= TypeInfo:IReadOnlySparseDataSet_Common<ValueTuple<int, int>>
+0x183C278C3: mov rdx, qword ptr [rip + 0x2f0f6a6]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection

@@ -1,0 +1,52 @@
+### ActivationSystem(IGameDependenciesProvider)   (0x183C11B40, taille max 0x390)
+   0x183C11B9A: lea rcx, [rip + 0x2f4ccaf]             0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C11BAB: lea rcx, [rip + 0x2ec0f66]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C11BBC: lea rcx, [rip + 0x2ee1ac5]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C11BCD: lea rcx, [rip + 0x2eee084]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C11BDE: lea rcx, [rip + 0x2f0d0f3]             0x186B1ECD8  ;= TypeInfo:RenderData[]
+   0x183C11C00: lea rcx, [rip + 0x2f0d0f9]             0x186B1ED00  ;= TypeInfo:SparseDataSet<ActivationBarData>
+   0x183C11C18: mov rcx, qword ptr [rip + 0x2f4cc31]   0x186B5E850  ;= TypeInfo:EntityIdSet
+   0x183C11C38: call 0x183786420                       0x183786420  ;= EntityIdSet(Int32, Int32)
+   0x183C11C3D: mov rcx, qword ptr [rip + 0x2f0d0bc]   0x186B1ED00  ;= TypeInfo:SparseDataSet<ActivationBarData>
+   0x183C11CB9: mov rcx, qword ptr [rip + 0x2f0d018]   0x186B1ECD8  ;= TypeInfo:RenderData[]
+   0x183C11D38: call 0x183e9bac0                       0x183E9BAC0  ;= ProgressBarCustomPass get_ActivationProgressBarPass()
+   0x183C11DA5: mov rdx, qword ptr [rip + 0x2eedeac]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C11DDF: mov rdx, qword ptr [rip + 0x2eede72]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C11DEB: mov rcx, qword ptr [rip + 0x2ec0d26]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C11E24: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C11E31: mov rcx, qword ptr [rip + 0x2ee1850]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C11E66: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C11E73: mov rcx, qword ptr [rip + 0x2ee180e]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C11EBC: jmp 0x183c04ef0                        0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+### Void SetInitialAnimation(Unit)   (0x183C11ED0, taille max 0xC0)
+   0x183C11EE2: lea rcx, [rip + 0x2ee90c7]             0x186AFAFB0  ;= TypeInfo:IEventOwnerAnimationComponent
+   0x183C11EF3: lea rcx, [rip + 0x2edc286]             0x186AEE180  ;= TypeInfo:IEventOwner
+   0x183C11F60: call 0x183c01a00                       0x183C01A00  ;= Void TriggerAnimationsForState(EntityState)
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C11F90, taille max 0x350)
+   0x183C11FBB: lea rcx, [rip + 0x2f24f66]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C11FCC: lea rcx, [rip + 0x2ef1355]             0x186B03328  ;= TypeInfo:IReadOnlySparseDataSet_Common<EntityState>
+   0x183C11FDD: lea rcx, [rip + 0x2ec0d7c]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C12102: mov rdx, qword ptr [rip + 0x2f24e1f]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1211C: mov rdx, qword ptr [rip + 0x2ef1205]   0x186B03328  ;= TypeInfo:IReadOnlySparseDataSet_Common<EntityState>
+   0x183C12146: call 0x183c11ed0                       0x183C11ED0  ;= Void SetInitialAnimation(Unit)
+   0x183C1219B: call 0x183bb5220                       0x183BB5220  ;= float2 get_HalfSize()
+   0x183C121DB: call 0x183bb5310                       0x183BB5310  ;= float3 get_Offset()
+   0x183C12220: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C122E0, taille max 0x1C0)
+   0x183C122F7: lea rcx, [rip + 0x2ec0a62]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C124A0, taille max 0x50)
+### Void Sim_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C124F0, taille max 0x490)
+   0x183C12534: lea rcx, [rip + 0x2ef042d]             0x186B02968  ;= TypeInfo:IReadOnlyNativeSparseDataSet<float>
+   0x183C12545: lea rcx, [rip + 0x2f24a24]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C12556: lea rcx, [rip + 0x2f249cb]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C12567: lea rcx, [rip + 0x2ec06b2]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C125C1: mov rdx, qword ptr [rip + 0x2f249a8]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C125DB: mov rdx, qword ptr [rip + 0x2f24946]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C125FF: mov r9, qword ptr [rip + 0x2ef0362]    0x186B02968  ;= TypeInfo:IReadOnlyNativeSparseDataSet<float>
+   0x183C12743: mov rdx, qword ptr [rip + 0x2f24826]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C12773: mov rdx, qword ptr [rip + 0x2f247ae]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C1295B: jmp 0x183ccb2f0                        0x183CCB2F0  ;= Void SetData(ProgressBarCustomPass+RenderData[], Int32)
+### Void GatherProgressBarData(UInt32, ActivationComponent)   (0x183C12980, taille max 0x130)
+   0x183C129DE: call 0x183bb5220                       0x183BB5220  ;= float2 get_HalfSize()
+   0x183C12A15: call 0x183bb5310                       0x183BB5310  ;= float3 get_Offset()
+   0x183C12A4B: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)

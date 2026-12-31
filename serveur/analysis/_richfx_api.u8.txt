@@ -1,0 +1,596 @@
+===== AspectRatioParameter (class) Assembly-CSharp/IE/RichFX/LetterBox.cs =====
+  M public AspectRatioParameter() { }
+
+===== AspectRatioType (enum) Assembly-CSharp/IE/RichFX/LetterBox.cs =====
+
+===== LetterBox (class) Assembly-CSharp/IE/RichFX/LetterBox.cs =====
+  F BoolParameter enabled; //Field offset: 0x48
+  F ColorParameter color; //Field offset: 0x50
+  F AspectRatioParameter aspectRatioType; //Field offset: 0x58
+  F FloatParameter customAspect; //Field offset: 0x60
+  F Material m_Material; //Field offset: 0x68
+  F float aspect; //Field offset: 0x70
+  M public LetterBox() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== BlendMode (enum) Assembly-CSharp/IE/RichFX/Overlay.cs =====
+
+===== BlendModeParameter (class) Assembly-CSharp/IE/RichFX/Overlay.cs =====
+  M public BlendModeParameter() { }
+
+===== Overlay (class) Assembly-CSharp/IE/RichFX/Overlay.cs =====
+  F SourceTypeParameter sourceType; //Field offset: 0x48
+  F BlendModeParameter blendMode; //Field offset: 0x50
+  F ClampedFloatParameter opacity; //Field offset: 0x58
+  F ColorParameter color; //Field offset: 0x60
+  F GradientParameter gradient; //Field offset: 0x68
+  F ClampedFloatParameter angle; //Field offset: 0x70
+  F TextureParameter texture; //Field offset: 0x78
+  F BoolParameter sourceAlpha; //Field offset: 0x80
+  F GradientColorKey[] _gradientCache; //Field offset: 0x88
+  F Material m_Material; //Field offset: 0x90
+  M public Overlay() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== SourceType (enum) Assembly-CSharp/IE/RichFX/Overlay.cs =====
+
+===== SourceTypeParameter (class) Assembly-CSharp/IE/RichFX/Overlay.cs =====
+  M public SourceTypeParameter() { }
+
+===== BloomStreak (class) Assembly-CSharp/IE/RichFX/BloomStreak.cs =====
+  F ClampedFloatParameter threshold; //Field offset: 0x48
+  F ClampedFloatParameter stretch; //Field offset: 0x50
+  F ClampedFloatParameter intensity; //Field offset: 0x58
+  F ColorParameter tint; //Field offset: 0x60
+  F ClampedFloatParameter hueShift; //Field offset: 0x68
+  F Material _material; //Field offset: 0x70
+  F MaterialPropertyBlock _prop; //Field offset: 0x78
+  F Dictionary<Int32, StreakPyramid> _pyramids; //Field offset: 0x80
+  M public BloomStreak() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle srcRT, RTHandle destRT) { }
+  M public virtual void Setup() { }
+
+===== ShaderIDs (class) Assembly-CSharp/IE/RichFX/BloomStreak.cs =====
+  F int Color; //Field offset: 0x0
+  F int HighTexture; //Field offset: 0x4
+  F int InputTexture; //Field offset: 0x8
+  F int Intensity; //Field offset: 0xC
+  F int SourceTexture; //Field offset: 0x10
+  F int Stretch; //Field offset: 0x14
+  F int Threshold; //Field offset: 0x18
+
+===== CGAFilter (class) Assembly-CSharp/IE/RichFX/CGAFilter.cs =====
+  F BoolParameter enabled; //Field offset: 0x48
+  F ClampedFloatParameter gamma; //Field offset: 0x50
+  F ColorPaletteTypeParam colorPalette; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public CGAFilter() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== ColorPalette (enum) Assembly-CSharp/IE/RichFX/CGAFilter.cs =====
+
+===== ColorPaletteTypeParam (class) Assembly-CSharp/IE/RichFX/CGAFilter.cs =====
+  M public ColorPaletteTypeParam() { }
+
+===== ChromaLines (class) Assembly-CSharp/IE/RichFX/ChromaLines.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter scanlinesIntensity; //Field offset: 0x50
+  F FloatParameter speed; //Field offset: 0x58
+  F IntParameter scanlinesCount; //Field offset: 0x60
+  F Material m_Material; //Field offset: 0x68
+  M public ChromaLines() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== ColorEdges (class) Assembly-CSharp/IE/RichFX/ColorEdges.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter edgeWidth; //Field offset: 0x50
+  F ColorParameter edgeColor; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public ColorEdges() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== ColorPalettes (class) Assembly-CSharp/IE/RichFX/ColorPalettes.cs =====
+  F List<Vector4[]> colorPalettes; //Field offset: 0x0
+  F List<Vector4> colorPalettes2; //Field offset: 0x8
+
+===== DirectionalBlur (class) Assembly-CSharp/IE/RichFX/DirectionalBlur.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter angle; //Field offset: 0x50
+  F ClampedIntParameter sampleCount; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public DirectionalBlur() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== DisplaceView (class) Assembly-CSharp/IE/RichFX/DisplaceView.cs =====
+  F Vector2Parameter amount; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public DisplaceView() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Distort (class) Assembly-CSharp/IE/RichFX/Distort.cs =====
+  F FloatParameter speed; //Field offset: 0x48
+  F ClampedFloatParameter amplitude; //Field offset: 0x50
+  F FloatParameter fractionX; //Field offset: 0x58
+  F FloatParameter fractionY; //Field offset: 0x60
+  F Material m_Material; //Field offset: 0x68
+  M public Distort() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== DitherType (enum) Assembly-CSharp/IE/RichFX/Recolor.cs =====
+
+===== DitherTypeParameter (class) Assembly-CSharp/IE/RichFX/Recolor.cs =====
+  M public DitherTypeParameter() { }
+
+===== EdgeSource (enum) Assembly-CSharp/IE/RichFX/Recolor.cs =====
+
+===== EdgeSourceParameter (class) Assembly-CSharp/IE/RichFX/Recolor.cs =====
+  M public EdgeSourceParameter() { }
+
+===== Recolor (class) Assembly-CSharp/IE/RichFX/Recolor.cs =====
+  F ColorParameter edgeColor; //Field offset: 0x48
+  F EdgeSourceParameter edgeSource; //Field offset: 0x50
+  F ClampedFloatParameter edgeThreshold; //Field offset: 0x58
+  F ClampedFloatParameter edgeContrast; //Field offset: 0x60
+  F GradientParameter fillGradient; //Field offset: 0x68
+  F ClampedFloatParameter fillOpacity; //Field offset: 0x70
+  F DitherTypeParameter ditherType; //Field offset: 0x78
+  F ClampedFloatParameter ditherStrength; //Field offset: 0x80
+  F Material _material; //Field offset: 0x88
+  F Gradient _cachedGradient; //Field offset: 0x90
+  F GradientColorKey[] _cachedColorKeys; //Field offset: 0x98
+  F DitherType _ditherType; //Field offset: 0xA0
+  F Texture2D _ditherTexture; //Field offset: 0xA8
+  M public Recolor() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle srcRT, RTHandle destRT) { }
+  M public virtual void Setup() { }
+
+===== EGAFilter (class) Assembly-CSharp/IE/RichFX/EGAFilter.cs =====
+  F ClampedFloatParameter colorDetail; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public EGAFilter() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== EdgeDetection (class) Assembly-CSharp/IE/RichFX/EdgeDetection.cs =====
+  F ClampedFloatParameter threshold; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public EdgeDetection() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== EightColor (class) Assembly-CSharp/IE/RichFX/EightColor.cs =====
+  F Vector4[] _palette; //Field offset: 0x0
+  F ColorParameter color1; //Field offset: 0x48
+  F ColorParameter color2; //Field offset: 0x50
+  F ColorParameter color3; //Field offset: 0x58
+  F ColorParameter color4; //Field offset: 0x60
+  F ColorParameter color5; //Field offset: 0x68
+  F ColorParameter color6; //Field offset: 0x70
+  F ColorParameter color7; //Field offset: 0x78
+  F ColorParameter color8; //Field offset: 0x80
+  F ClampedFloatParameter dithering; //Field offset: 0x88
+  F ClampedIntParameter downsampling; //Field offset: 0x90
+  F ClampedFloatParameter opacity; //Field offset: 0x98
+  F Material _material; //Field offset: 0xA0
+  M public EightColor() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle srcRT, RTHandle destRT) { }
+  M public virtual void Setup() { }
+
+===== IDs (class) Assembly-CSharp/IE/RichFX/EightColor.cs =====
+  F int Dithering; //Field offset: 0x0
+  F int Downsampling; //Field offset: 0x4
+  F int InputTexture; //Field offset: 0x8
+  F int Opacity; //Field offset: 0xC
+  F int Palette; //Field offset: 0x10
+
+===== GaussianBlur (class) Assembly-CSharp/IE/RichFX/GaussianBlur.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public GaussianBlur() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Glitch (class) Assembly-CSharp/IE/RichFX/Glitch.cs =====
+  F ClampedFloatParameter block; //Field offset: 0x48
+  F ClampedFloatParameter drift; //Field offset: 0x50
+  F ClampedFloatParameter jitter; //Field offset: 0x58
+  F ClampedFloatParameter jump; //Field offset: 0x60
+  F ClampedFloatParameter shake; //Field offset: 0x68
+  F Material _material; //Field offset: 0x70
+  F float _prevTime; //Field offset: 0x78
+  F float _jumpTime; //Field offset: 0x7C
+  F float _blockTime; //Field offset: 0x80
+  F int _blockSeed1; //Field offset: 0x84
+  F int _blockSeed2; //Field offset: 0x88
+  F int _blockStride; //Field offset: 0x8C
+  M public Glitch() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle srcRT, RTHandle destRT) { }
+  M public virtual void Setup() { }
+
+===== GradientColorKeyExtension (class) Assembly-CSharp/IE/RichFX/GradientColorKeyExtension.cs =====
+  M public static Vector4 ToVector(GradientColorKey key) { }
+
+===== GradientParameter (class) Assembly-CSharp/IE/RichFX/GradientParameter.cs =====
+  M public GradientParameter() { }
+  M protected virtual void OnEnable() { }
+
+===== GradientUtility (class) Assembly-CSharp/IE/RichFX/GradientUtility.cs =====
+  F GradientColorKey[] _defaultColorKeys; //Field offset: 0x0
+  F GradientAlphaKey[] _defaultAlphaKeys; //Field offset: 0x8
+  F Int32[] _colorKeyPropertyIDs; //Field offset: 0x10
+  M public static Gradient get_DefaultGradient() { }
+  M public static int GetColorKeyPropertyID(int index) { }
+  M public static void SetColorKeys(Material material, GradientColorKey[] colorKeys) { }
+
+===== GrayScale (class) Assembly-CSharp/IE/RichFX/GrayScale.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public GrayScale() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== HueSaturationInvert (class) Assembly-CSharp/IE/RichFX/HueSaturationInvert.cs =====
+  F ClampedFloatParameter hueShift; //Field offset: 0x48
+  F ClampedFloatParameter saturation; //Field offset: 0x50
+  F ClampedFloatParameter invert; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public HueSaturationInvert() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== LowLightCam (class) Assembly-CSharp/IE/RichFX/LowLightCam.cs =====
+  F BoolParameter enabled; //Field offset: 0x48
+  F ClampedFloatParameter vignetteIntensity; //Field offset: 0x50
+  F ClampedFloatParameter noiseIntensity; //Field offset: 0x58
+  F ClampedFloatParameter contrast; //Field offset: 0x60
+  F ClampedFloatParameter brightness; //Field offset: 0x68
+  F Material m_Material; //Field offset: 0x70
+  M public LowLightCam() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Nightvision (class) Assembly-CSharp/IE/RichFX/Nightvision.cs =====
+  F BoolParameter enabled; //Field offset: 0x48
+  F ClampedFloatParameter darkness; //Field offset: 0x50
+  F ClampedFloatParameter greenPower; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public Nightvision() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Oil (class) Assembly-CSharp/IE/RichFX/Oil.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public Oil() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== PencilSketch (class) Assembly-CSharp/IE/RichFX/PencilSketch.cs =====
+  F IntParameter steps; //Field offset: 0x48
+  F ClampedFloatParameter tolerance; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public PencilSketch() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Pixelate (class) Assembly-CSharp/IE/RichFX/Pixelate.cs =====
+  F IntParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public Pixelate() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Posterize (class) Assembly-CSharp/IE/RichFX/Posterize.cs =====
+  F FloatParameter _Gamma; //Field offset: 0x48
+  F ClampedIntParameter _ColorCount; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public Posterize() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== RGBDistortion (class) Assembly-CSharp/IE/RichFX/RGBDistortion.cs =====
+  F FloatParameter intensity; //Field offset: 0x48
+  F FloatParameter speed; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public RGBDistortion() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== RGBSplit (class) Assembly-CSharp/IE/RichFX/RGBSplit.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F FloatParameter angle; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public RGBSplit() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== RadialBlur (class) Assembly-CSharp/IE/RichFX/RadialBlur.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter centerX; //Field offset: 0x50
+  F ClampedFloatParameter centerY; //Field offset: 0x58
+  F ClampedFloatParameter radius; //Field offset: 0x60
+  F ClampedIntParameter samples; //Field offset: 0x68
+  F Material m_Material; //Field offset: 0x70
+  M public RadialBlur() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== RainbowFlow (class) Assembly-CSharp/IE/RichFX/RainbowFlow.cs =====
+  F IntParameter steps; //Field offset: 0x48
+  F ClampedFloatParameter speed; //Field offset: 0x50
+  F FloatParameter multiplier; //Field offset: 0x58
+  F BoolParameter blackAndWhite; //Field offset: 0x60
+  F Material m_Material; //Field offset: 0x68
+  M public RainbowFlow() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== RichFXExampleSceneController (class) Assembly-CSharp/IE/RichFX/RichFXExampleSceneController.cs =====
+  F Dropdown effectCategoryDropdown; //Field offset: 0x20
+  F Volume[] postProcessVolumes; //Field offset: 0x28
+  F Volume[] combinationVolumes; //Field offset: 0x30
+  F Text effectNameText; //Field offset: 0x38
+  F bool incrementCategory; //Field offset: 0x40
+  F bool releaseMode; //Field offset: 0x41
+  F List<Int32> volumeSelectedIndices; //Field offset: 0x48
+  F int currentSelectedVolume; //Field offset: 0x50
+  F bool categoryVolumesActive; //Field offset: 0x54
+  F int activeCombinationVolume; //Field offset: 0x58
+  F Coroutine activateCombVolume; //Field offset: 0x60
+  M public RichFXExampleSceneController() { }
+  M public void DropdownValueChanged() { }
+  M public void NextButton() { }
+  M public void PreviousButton() { }
+
+===== Scanlines (class) Assembly-CSharp/IE/RichFX/Scanlines.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter noise; //Field offset: 0x50
+  F ClampedIntParameter count; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public Scanlines() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== ScreenFuzz (class) Assembly-CSharp/IE/RichFX/ScreenFuzz.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public ScreenFuzz() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== ScreenGlitch (class) Assembly-CSharp/IE/RichFX/ScreenGlitch.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F FloatParameter speed; //Field offset: 0x50
+  F ClampedFloatParameter xDisplacement; //Field offset: 0x58
+  F FloatParameter randomInferencePower; //Field offset: 0x60
+  F FloatParameter linePower; //Field offset: 0x68
+  F ClampedFloatParameter colorLerp; //Field offset: 0x70
+  F Material m_Material; //Field offset: 0x78
+  M public ScreenGlitch() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Sharpen (class) Assembly-CSharp/IE/RichFX/Sharpen.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public Sharpen() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== SimpleFrostedGlass (class) Assembly-CSharp/IE/RichFX/SimpleFrostedGlass.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public SimpleFrostedGlass() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== SimpleGaussianBlur (class) Assembly-CSharp/IE/RichFX/SimpleGaussianBlur.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F Material m_Material; //Field offset: 0x50
+  M public SimpleGaussianBlur() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== SimpleOutline (class) Assembly-CSharp/IE/RichFX/SimpleOutline.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter threshold; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public SimpleOutline() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== SketchMotion (class) Assembly-CSharp/IE/RichFX/SketchMotion.cs =====
+  F ClampedFloatParameter sketchiness; //Field offset: 0x48
+  F ClampedFloatParameter speed; //Field offset: 0x50
+  F ClampedFloatParameter motionAmount; //Field offset: 0x58
+  F ClampedFloatParameter baseModifier; //Field offset: 0x60
+  F BoolParameter invert; //Field offset: 0x68
+  F BoolParameter colored; //Field offset: 0x70
+  F Material m_Material; //Field offset: 0x78
+  M public SketchMotion() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Slice (class) Assembly-CSharp/IE/RichFX/Slice.cs =====
+  F FloatParameter rowCount; //Field offset: 0x48
+  F ClampedFloatParameter angle; //Field offset: 0x50
+  F ClampedFloatParameter displacement; //Field offset: 0x58
+  F IntParameter randomSeed; //Field offset: 0x60
+  F Material _material; //Field offset: 0x68
+  M public Slice() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle srcRT, RTHandle destRT) { }
+  M public virtual void Setup() { }
+
+===== StreakPyramid (class) Assembly-CSharp/IE/RichFX/StreakPyramid.cs =====
+  F int _baseWidth; //Field offset: 0x10
+  F int _baseHeight; //Field offset: 0x14
+  F ValueTuple<RTHandle, RTHandle>[] _mips; //Field offset: 0x18
+  M public StreakPyramid(HDCamera camera) { }
+  M public bool CheckSize(HDCamera camera) { }
+  M public ValueTuple<RTHandle, RTHandle> get_Item(int index) { }
+  M public void Reallocate(HDCamera camera) { }
+  M public void Release() { }
+
+===== TextureDistortion (class) Assembly-CSharp/IE/RichFX/TextureDistortion.cs =====
+  F ClampedFloatParameter intensity; //Field offset: 0x48
+  F ClampedFloatParameter speed; //Field offset: 0x50
+  F TextureParameter distortionTexture; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public TextureDistortion() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Underwater (class) Assembly-CSharp/IE/RichFX/Underwater.cs =====
+  F ClampedFloatParameter amount; //Field offset: 0x48
+  F FloatParameter speed; //Field offset: 0x50
+  F Material m_Material; //Field offset: 0x58
+  M public Underwater() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Wobble (class) Assembly-CSharp/IE/RichFX/Wobble.cs =====
+  F ClampedFloatParameter amplitude; //Field offset: 0x48
+  F FloatParameter speed; //Field offset: 0x50
+  F FloatParameter frequence; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public Wobble() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+
+===== Zoom (class) Assembly-CSharp/IE/RichFX/Zoom.cs =====
+  F ClampedFloatParameter scale; //Field offset: 0x48
+  F ClampedFloatParameter centerX; //Field offset: 0x50
+  F ClampedFloatParameter centerY; //Field offset: 0x58
+  F Material m_Material; //Field offset: 0x60
+  M public Zoom() { }
+  M public virtual void Cleanup() { }
+  M public virtual CustomPostProcessInjectionPoint get_injectionPoint() { }
+  M public override bool IsActive() { }
+  M public virtual void Render(CommandBuffer cmd, HDCamera camera, RTHandle source, RTHandle destination) { }
+  M public virtual void Setup() { }
+

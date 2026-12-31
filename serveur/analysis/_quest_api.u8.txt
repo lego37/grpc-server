@@ -1,0 +1,173 @@
+===== AlertContext (class) RGame\Uncapped\AlertContext.cs =====
+  F AlertType Type; //Field offset: 0x10
+  F AlertPriority Priority; //Field offset: 0x14
+  F AudioChannelType AudioChannelType; //Field offset: 0x18
+  F Vector3 Position; //Field offset: 0x1C
+  F float FireTime; //Field offset: 0x28
+  F float Radius; //Field offset: 0x2C
+  F float RadiusCooldown; //Field offset: 0x30
+  F float Age; //Field offset: 0x34
+  F bool ShouldCreateMinimapPing; //Field offset: 0x38
+  F bool ShouldCreateOnScreenPing; //Field offset: 0x39
+  F bool ShouldAlertInScreen; //Field offset: 0x3A
+  M public AlertContext() { }
+  M public static AlertContext Create(AlertEvent alertEvent, Vector3 position) { }
+
+===== AlertEventCreator (class) RGame\Uncapped\AlertEventCreator.cs =====
+  F IntKey<AlertEventRequirementElement> WelcomeBackRequirement; //Field offset: 0x20
+  F IntKey<AlertEventRequirementElement> WelcomeEventRequirement; //Field offset: 0x24
+  F IntKey<AlertEventRequirementElement> GameWonEventRequirement; //Field offset: 0x28
+  F IntKey<AlertEventRequirementElement> GameLostEventRequirement; //Field offset: 0x2C
+  F IntKey<AlertEventRequirementElement> SuddenDeathApproachWinningEventRequirement; //Field offset: 0x30
+  F IntKey<AlertEventRequirementElement> SuddenDeathApproachLosingEventRequirement; //Field offset: 0x34
+  F IntKey<AlertEventRequirementElement> SuddenDeathWinningEventRequirement; //Field offset: 0x38
+  F IntKey<AlertEventRequirementElement> SuddenDeathLosingEventRequirement; //Field offset: 0x3C
+  F IntKey<AlertEventRequirementElement> TechFoundryStartedEventRequirement; //Field offset: 0x40
+  F IntKey<AlertEventRequirementElement> TechFoundryCompletedEventRequirement; //Field offset: 0x44
+  F IntKey<AlertEventRequirementElement> TechAdvancedFoundryStartedRequirement; //Field offset: 0x48
+  F IntKey<AlertEventRequirementElement> TechAdvancedFoundryCompletedEventRequirement; //Field offset: 0x4C
+  F IntKey<AlertEventRequirementElement> TechStarforgeStartedEventRequirement; //Field offset: 0x50
+  F IntKey<AlertEventRequirementElement> TechStarforgeCompletedEventRequirement; //Field offset: 0x54
+  F IntKey<AlertEventRequirementElement> TechAdvancedStarforgeStartedEventRequirement; //Field offset: 0x58
+  F IntKey<AlertEventRequirementElement> TechAdvancedStarforgeCompletedEventRequirement; //Field offset: 0x5C
+  F IntKey<AlertEventRequirementElement> PlayerSprayOnCooldownEventRequirement; //Field offset: 0x60
+  F IntKey<AlertEventRequirementElement> ExpansionCreatedEventRequirement; //Field offset: 0x64
+  F IntKey<AlertEventRequirementElement> InvalidPlacementEventRequirement; //Field offset: 0x68
+  F IntKey<AlertEventRequirementElement> InsufficientSuppyEventRequirement; //Field offset: 0x6C
+  F IntKey<AlertEventRequirementElement> InsufficientPrimaryResourceEventRequirement; //Field offset: 0x70
+  F IntKey<AlertEventRequirementElement> InsufficientSecondaryResourceEventRequirement; //Field offset: 0x74
+  F IntKey<AlertEventRequirementElement> InsufficientHealthEventRequirement; //Field offset: 0x78
+  F Simulation _simulation; //Field offset: 0x80
+  F TechSystem _techSystem; //Field offset: 0x88
+  F UnitManager _unitManager; //Field offset: 0x90
+  F ServiceManager _serviceManager; //Field offset: 0x98
+  F AnnouncerManager _announcerManager; //Field offset: 0xA0
+  F SignalRouter _signalRouter; //Field offset: 0xA8
+  M public AlertEventCreator() { }
+  M public override void Initialize() { }
+  M public override void Inject(IGameDependenciesProvider dependencies) { }
+  M public override void Release() { }
+
+===== AlertManagerEventConfig (class) RGame\Uncapped\AlertManagerEventConfig.cs =====
+  F IntKey<TransformLabel> AttachTo; //Field offset: 0x18
+  F IntKey<AlertEvent> AlertEvent; //Field offset: 0x1C
+  F IAudioProperty[] Properties; //Field offset: 0x20
+  M public <>c__5`1() { }
+  M internal bool <HasProperty>b__5_0(IAudioProperty x) { }
+  M public AlertManagerEventConfig() { }
+  M public virtual bool get_IsValid() { }
+  M public virtual bool HasProperty() { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== AlertPingSignal (struct) RGame\Uncapped\AlertPingSignal.cs =====
+  M public AlertPingSignal(AlertType type, Vector3 position) { }
+  M public Vector3 get_Position() { }
+  M public AlertType get_Type() { }
+
+===== AlertPrefab (class) RGame\Uncapped\AlertPrefab.cs =====
+  F AlertType _alertType; //Field offset: 0x10
+  F GameObject _prefab; //Field offset: 0x18
+  M public AlertPrefab() { }
+  M public AlertType get_AlertType() { }
+  M public GameObject get_Prefab() { }
+
+===== AlertPrefabsConfig (class) RGame\Uncapped\AlertPrefabsConfig.cs =====
+  F AlertPrefab[] _alertPrefabs; //Field offset: 0x18
+  M public AlertPrefabsConfig() { }
+  M public AlertPrefab[] get_AlertPrefabs() { }
+  M protected void OnValidate() { }
+
+===== AlertPriority (enum) RGame\Uncapped\AlertPriority.cs =====
+
+===== AlertType (enum) RGame\Uncapped\AlertType.cs =====
+
+===== ArmyToProto (class) RGame\Uncapped\ArmyToProto.cs =====
+  M public ArmyToProto() { }
+  M protected virtual ArmyConfig ToProto(ArmySetup armyStup) { }
+
+===== DailyLoginRewardTrackTable (class) RGame\Uncapped\DailyLoginRewardTrackTable.cs =====
+  M public DailyLoginRewardTrackTable() { }
+
+===== FTUEArmyToProto (class) RGame\Uncapped\FTUEArmyToProto.cs =====
+  F ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x18
+  F Deck PlayerDeck; //Field offset: 0x20
+  F Cosmetics PlayerCosmetics; //Field offset: 0x28
+  F LocalizedString EnemyPlayerName; //Field offset: 0x30
+  F Deck EnemyDeck; //Field offset: 0x38
+  F Cosmetics EnemyCosmetics; //Field offset: 0x40
+  M public <>c() { }
+  M internal bool <UpdateDynamicConfig>b__7_0(IntKey<UnitType> unit) { }
+  M internal bool <UpdateDynamicConfig>b__7_1(IntKey<UnitType> unit) { }
+  M public FTUEArmyToProto() { }
+  M public virtual void Inject(ClientGlobalConfigDefinition clientGlobalConfig) { }
+  M protected virtual ArmyConfig ToProto(ArmySetup armySetup) { }
+  M public virtual void UpdateDynamicConfig(DynamicGameConfig gameConfig, FrontServerIntegration frontServerIntegration, Cosmetics cosmetics) { }
+
+===== LocalPlayerInfoCache (class) RGame\Uncapped\LocalPlayerInfoCache.cs =====
+  F int Rating; //Field offset: 0x10
+  F int PrevRating; //Field offset: 0x14
+  F MatchmakingLeague League; //Field offset: 0x18
+  F MatchmakingLeague PrevLeague; //Field offset: 0x1C
+  F bool WonMatch; //Field offset: 0x20
+  F bool IsPlayerAFK; //Field offset: 0x21
+  F bool IsFeatureJustUnlocked; //Field offset: 0x22
+  F List<Reward> NewRewards; //Field offset: 0x28
+  F List<EndOfGameProgressionReward> NewProgressionRewards; //Field offset: 0x30
+  M public LocalPlayerInfoCache() { }
+  M public void Reset() { }
+
+===== PartyInvite (class) RGame\Uncapped\PartyInvite.cs =====
+  F PlayerHandleWithName Sender; //Field offset: 0x10
+  F DateTime InviteExpiry; //Field offset: 0x18
+  F PartyType PartyType; //Field offset: 0x20
+  F GameMode GameMode; //Field offset: 0x24
+  M public PartyInvite(PlayerHandleWithName sender, PartyType partyType, GameMode gameMode, long unixTimeMilliseconds) { }
+  M public virtual bool Equals(object obj) { }
+  M public virtual int GetHashCode() { }
+
+===== PingType (class) RGame\Uncapped\PingType.cs =====
+
+===== PlayerMatchEntry (class) RGame\Uncapped\PlayerMatchEntry.cs =====
+  F SimPlayer Player; //Field offset: 0x10
+  F bool PlayerWonMatch; //Field offset: 0x18
+  M public PlayerMatchEntry() { }
+  M public void Reset() { }
+
+===== PlayerPingSignal (struct) RGame\Uncapped\PlayerPingSignal.cs =====
+  M public PlayerPingSignal(SimPlayer player, Vector3 position, IntKey<PingType> type) { }
+  M public SimPlayer get_Player() { }
+  M public Vector3 get_Position() { }
+  M public IntKey<PingType> get_Type() { }
+
+===== QuestItem (class) RGame\Uncapped\QuestItem.cs =====
+  F QuestDefinition _definition; //Field offset: 0x18
+  M public QuestItem() { }
+  M public QuestDefinition get_Definition() { }
+  M public virtual string GetName() { }
+  M public QuestConfig ToProto() { }
+
+===== QuestUtil (class) RGame\Uncapped\QuestUtil.cs =====
+  M public static int GetResultCount(List<QuestRuntimeState> quests, IQuestFilter filter) { }
+
+===== TailoredUXResponseHandler (class) RGame\Uncapped\TailoredUXResponseHandler.cs =====
+  F SignalRouter _signalRouter; //Field offset: 0x38
+  F TailoredUXManager _tailoredUXManager; //Field offset: 0x40
+  F UXTailoringType _handledType; //Field offset: 0x48
+  F UnityEvent _activeResponse; //Field offset: 0x50
+  F UnityEvent _inactiveResponse; //Field offset: 0x58
+  M public TailoredUXResponseHandler() { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+
+===== UIPlayerFunds (class) RGame\Uncapped\UIPlayerFunds.cs =====
+  F Color _supplyCapMaxed; //Field offset: 0x78
+  F Color _supplyCapDefault; //Field offset: 0x88
+  F UITween _notEnoughPrimaryFundTween; //Field offset: 0x98
+  F UITween _notEnoughSecdonaryFundTween; //Field offset: 0xA0
+  F UITween _notEnoughSupplyTween; //Field offset: 0xA8
+  F UITween _notEnoughAnyFundTween; //Field offset: 0xB0
+  F SignalRouter _signalRouter; //Field offset: 0xB8
+  F ServiceManager _serviceManager; //Field offset: 0xC0
+  M public UIPlayerFunds() { }
+  M public void UpdateFunds(ArmyResources funds) { }
+

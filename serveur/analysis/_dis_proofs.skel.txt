@@ -1,0 +1,64 @@
+### Void DoStreak(Single)   (0x183BE41C0, taille max 0xD0)
+0x183BE41D5: movss xmm6, dword ptr [rcx + 0x14]
+0x183BE41E2: movss dword ptr [rcx + 0x18], xmm7
+0x183BE4204: addss xmm6, xmm7
+0x183BE420A: comiss xmm6, xmm0
+0x183BE424B: movss dword ptr [rbx + 0x14], xmm0
+### Void PromoteToRep(IEventOwner, Boolean)   (0x183C46FC0, taille max 0x250)
+0x183C46FF6: lea rcx, [rip + 0x2ed053b]             0x186B17538  ;= TypeInfo:CachedLabel<PresentationLabelType>
+0x183C47007: lea rcx, [rip + 0x2ea7172]             0x186AEE180  ;= TypeInfo:IEventOwner
+0x183C47018: lea rcx, [rip + 0x2eee3f9]             0x186B35418  ;= TypeInfo:Id
+0x183C4703A: lea rcx, [rip + 0x2e8b007]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C4707E: lea rcx, [rip + 0x2eea09b]             0x186B31120  ;= TypeInfo:UnsafeGenericPool<Representative>
+0x183C47096: mov rcx, qword ptr [rip + 0x2eea083]   0x186B31120  ;= TypeInfo:UnsafeGenericPool<Representative>
+0x183C470CD: mov rdx, qword ptr [rip + 0x2ea70ac]   0x186AEE180  ;= TypeInfo:IEventOwner
+0x183C470EC: mov rdx, qword ptr [rip + 0x2ea708d]   0x186AEE180  ;= TypeInfo:IEventOwner
+0x183C470FF: mov rcx, qword ptr [rip + 0x2eee312]   0x186B35418  ;= TypeInfo:Id
+0x183C4713E: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+0x183C47176: mov rcx, qword ptr [rip + 0x2e8aecb]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C4718B: mov rcx, qword ptr [rip + 0x2ed03a6]   0x186B17538  ;= TypeInfo:CachedLabel<PresentationLabelType>
+0x183C471A6: mov rdx, qword ptr [rip + 0x2ea6fd3]   0x186AEE180  ;= TypeInfo:IEventOwner
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C52280, taille max 0x7A0)
+0x183C522D8: lea rcx, [rip + 0x2e80691]             0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+0x183C522E9: lea rcx, [rip + 0x2ee4c80]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C522FA: lea rcx, [rip + 0x2ee4c27]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C5230B: lea rcx, [rip + 0x2ed6ac6]             0x186B28DD8  ;= TypeInfo:IReadOnlySparseDataSet<CachedLabelSet<PresentationLabelType>>
+0x183C5232D: lea rcx, [rip + 0x2e7fd14]             0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C52408: mov rdx, qword ptr [rip + 0x2ee4b61]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C5242C: mov r9, qword ptr [rip + 0x2ee4af5]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C5249E: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+0x183C52557: movss xmm6, dword ptr [rip + 0x2891f69] 0x1864E44C8
+0x183C52574: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+0x183C52606: mov rdx, qword ptr [rip + 0x2ee4963]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C52620: mov rdx, qword ptr [rip + 0x2ee4901]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C5263D: mov r8, qword ptr [rip + 0x2e8032c]    0x186AD2970  ;= TypeInfo:IReadOnlyNativeSparseDataSet<uint>
+0x183C52655: movss xmm7, dword ptr [rip + 0x2891e6b] 0x1864E44C8
+0x183C52861: mov rcx, qword ptr [rip + 0x2e7f7e0]   0x186AD2048  ;= TypeInfo:IntKey<PresentationLabel>
+0x183C5288B: call 0x18377ffb0                       0x18377FFB0  ;= Boolean SetContains(CachedLabelSet`1[PresentationLabelType], CachedLabel`1[PresentationLabelType])
+0x183C528F2: movss xmm6, dword ptr [rax + rcx*4 + 0x20]
+0x183C52905: subss xmm6, dword ptr [rax + 0x14]
+0x183C5290A: comiss xmm8, xmm6
+0x183C5293A: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+0x183C5296A: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+0x183C529D3: call 0x183c52a20                       0x183C52A20  ;= Void ApplyFadeFactorToMaterial(UInt32, Single)
+### Void UpdateSelectionCircleVisual(SelectionCircle, Boolean, Boolean, Boolean, RGameConsts+ConfirmationColor)   (0x183C4B020, taille max 0x160)
+0x183C4B075: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+0x183C4B07A: movss xmm1, dword ptr [rip + 0x2899446] 0x1864E44C8
+0x183C4B0C1: movss dword ptr [rbx + 0x78], xmm0
+0x183C4B0C6: call 0x183bec040                       0x183BEC040  ;= Void UpdateSelectionCircleColor(RGameConsts+ConfirmationColor)
+0x183C4B0CB: movss xmm1, dword ptr [rip + 0x28993f5] 0x1864E44C8
+0x183C4B0D9: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+0x183C4B10D: subss xmm0, dword ptr [rbx + 0x78]
+0x183C4B112: divss xmm0, dword ptr [rax + 0x20]
+0x183C4B128: call 0x183bebd70                       0x183BEBD70  ;= Void SetFade(Single)
+### Void Uncapped.Systems.IUpdateGameSystem.Update()   (0x183C25040, taille max 0x280)
+0x183C25098: movss xmm6, dword ptr [rbx + 0x18]
+0x183C250C0: comiss xmm6, xmm0
+0x183C2514B: movss xmm6, dword ptr [rax + 0x60]
+0x183C2515A: divss xmm6, xmm0
+0x183C2515E: mulss xmm6, dword ptr [rip + 0x28bee76] 0x1864E3FDC
+0x183C2518E: ucomiss xmm6, xmm0
+0x183C2519B: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+0x183C25219: divss xmm2, xmm1
+0x183C2521D: subss xmm2, dword ptr [rip + 0x28beddf] 0x1864E4004
+0x183C25225: comiss xmm2, xmm6

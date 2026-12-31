@@ -1,0 +1,14 @@
+===== Uncapped.BattlePassRuntime::Init
+attributes: Public, HideBySig return: System.Void
+maxstack: 0 initlocals: True
+  local 0: System.Object
+  local 1: Uncapped.BattlePassRuntime
+  local 2: Uncapped.AccountService
+  IL_0000: ldarg.0      
+  IL_0001: ldc.i4       120
+  IL_0006: add          
+  IL_0007: stloc        V_0
+  IL_000B: ldarg        accountService
+  IL_000F: stloc        V_0
+  IL_0013: br           IL_0018: ret
+  IL_0018: ret          

@@ -1,0 +1,929 @@
+{
+ "id_generator": "UnityEngine.Localization.Tables.DistributedUIDGenerator",
+ "id_note": "IDs generes (sequence 12 bits, machine 10 bits), non inversibles en cle",
+ "tables": {
+  "Abilities": {
+   "shared": "Abilities Shared Data.asset",
+   "en_us": "Abilities_en-US.asset",
+   "keys": 24,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Battlepass": {
+   "shared": "Battlepass Shared Data.asset",
+   "en_us": "Battlepass_en-US.asset",
+   "keys": 43,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "CosmeticItems": {
+   "shared": "CosmeticItems Shared Data.asset",
+   "en_us": "CosmeticItems_en-US.asset",
+   "keys": 232,
+   "orphan_total": 46,
+   "orphan_distinct_values": 27,
+   "duplicates_total": 2,
+   "stale_total": 44,
+   "duplicates": [
+    {
+     "id": 185324134671171584,
+     "value": "Corona Elite",
+     "current_keys": [
+      "HQ_007"
+     ]
+    },
+    {
+     "id": 185324179449561088,
+     "value": "Corona Elite",
+     "current_keys": [
+      "HQ_007"
+     ]
+    }
+   ],
+   "stale": [
+    {
+     "id": 42881182007078912,
+     "value": "Green Hill Zone"
+    },
+    {
+     "id": 42881299367899136,
+     "value": "Warzone"
+    },
+    {
+     "id": 42881433422049280,
+     "value": "Cloudy with a chance of Kraken"
+    },
+    {
+     "id": 60242049540001792,
+     "value": "Sad Hunter"
+    },
+    {
+     "id": 60242124303470592,
+     "value": "Sometimes AA guns don't solve all your problems..."
+    },
+    {
+     "id": 60319010392084480,
+     "value": "Sad Hunter"
+    },
+    {
+     "id": 60319042352680960,
+     "value": "Not all of your problems can be solved with AA guns."
+    },
+    {
+     "id": 185255897828802560,
+     "value": "Twitch Purple"
+    },
+    {
+     "id": 185261346221309952,
+     "value": "HQ_006"
+    },
+    {
+     "id": 185323499536105472,
+     "value": "HQ_006"
+    },
+    {
+     "id": 185324511055429632,
+     "value": "Twitch HQ"
+    },
+    {
+     "id": 185324541292167168,
+     "value": "Twitch HQ"
+    },
+    {
+     "id": 185324836936073216,
+     "value": "HQ_009"
+    },
+    {
+     "id": 185324893651451904,
+     "value": "HQ_009"
+    },
+    {
+     "id": 185325368270503936,
+     "value": "Senkaishu Elite"
+    },
+    {
+     "id": 185325382573080576,
+     "value": "Senkaishu Elite"
+    },
+    {
+     "id": 187124949908045824,
+     "value": "Twitch Reward"
+    },
+    {
+     "id": 187124991364546560,
+     "value": "Twitch Reward 005"
+    },
+    {
+     "id": 187127770283884544,
+     "value": "Corona ResBase 006"
+    },
+    {
+     "id": 187127827926204416,
+     "value": "Corona ResBase 006"
+    },
+    {
+     "id": 187129492519632896,
+     "value": "Senkaishu ResBase 007"
+    },
+    {
+     "id": 187129551231500288,
+     "value": "Senkaishu Resbase 007"
+    },
+    {
+     "id": 187491388351430656,
+     "value": "Worker_005"
+    },
+    {
+     "id": 187491390847041536,
+     "value": "Worker_005"
+    },
+    {
+     "id": 187491397021057024,
+     "value": "Worker_006"
+    },
+    {
+     "id": 187491399663468544,
+     "value": "Worker_006"
+    },
+    {
+     "id": 187496026777698304,
+     "value": "ArmyColor_015"
+    },
+    {
+     "id": 187496041646505984,
+     "value": "ArmyColor_015 Twitch Reward"
+    },
+    {
+     "id": 187497165627703296,
+     "value": "HQ_006"
+    },
+    {
+     "id": 187497185668087808,
+     "value": "HQ_007"
+    },
+    {
+     "id": 187497219977494528,
+     "value": "HQ_007"
+    },
+    {
+     "id": 187497233919361024,
+     "value": "HQ_007"
+    },
+    {
+     "id": 187497257868836864,
+     "value": "HQ_008"
+    },
+    {
+     "id": 187497277405904896,
+     "value": "HQ_008"
+    },
+    {
+     "id": 187497304601772032,
+     "value": "HQ_009"
+    },
+    {
+     "id": 187497326412152832,
+     "value": "HQ_009"
+    },
+    {
+     "id": 187497360595730432,
+     "value": "HQ_010"
+    },
+    {
+     "id": 187497376760578048,
+     "value": "HQ_010"
+    },
+    {
+     "id": 187497555337265152,
+     "value": "ResBase_005"
+    },
+    {
+     "id": 187497575318929408,
+     "value": "ResBase_005"
+    },
+    {
+     "id": 187497602758066176,
+     "value": "ResBase_006"
+    },
+    {
+     "id": 187497623461150720,
+     "value": "ResBase_006"
+    },
+    {
+     "id": 187497647528067072,
+     "value": "ResBase_007"
+    },
+    {
+     "id": 187497668482809856,
+     "value": "ResBase_007"
+    }
+   ],
+   "value_groups": [
+    {
+     "value": "HQ_009",
+     "count": 4
+    },
+    {
+     "value": "HQ_006",
+     "count": 3
+    },
+    {
+     "value": "HQ_007",
+     "count": 3
+    },
+    {
+     "value": "Sad Hunter",
+     "count": 2
+    },
+    {
+     "value": "Corona Elite",
+     "count": 2
+    },
+    {
+     "value": "Twitch HQ",
+     "count": 2
+    },
+    {
+     "value": "Senkaishu Elite",
+     "count": 2
+    },
+    {
+     "value": "Corona ResBase 006",
+     "count": 2
+    },
+    {
+     "value": "Worker_005",
+     "count": 2
+    },
+    {
+     "value": "Worker_006",
+     "count": 2
+    },
+    {
+     "value": "HQ_008",
+     "count": 2
+    },
+    {
+     "value": "HQ_010",
+     "count": 2
+    },
+    {
+     "value": "ResBase_005",
+     "count": 2
+    },
+    {
+     "value": "ResBase_006",
+     "count": 2
+    },
+    {
+     "value": "ResBase_007",
+     "count": 2
+    },
+    {
+     "value": "Green Hill Zone",
+     "count": 1
+    },
+    {
+     "value": "Warzone",
+     "count": 1
+    },
+    {
+     "value": "Cloudy with a chance of Kraken",
+     "count": 1
+    },
+    {
+     "value": "Sometimes AA guns don't solve all your problems...",
+     "count": 1
+    },
+    {
+     "value": "Not all of your problems can be solved with AA guns.",
+     "count": 1
+    },
+    {
+     "value": "Twitch Purple",
+     "count": 1
+    },
+    {
+     "value": "Twitch Reward",
+     "count": 1
+    },
+    {
+     "value": "Twitch Reward 005",
+     "count": 1
+    },
+    {
+     "value": "Senkaishu ResBase 007",
+     "count": 1
+    },
+    {
+     "value": "Senkaishu Resbase 007",
+     "count": 1
+    },
+    {
+     "value": "ArmyColor_015",
+     "count": 1
+    },
+    {
+     "value": "ArmyColor_015 Twitch Reward",
+     "count": 1
+    }
+   ]
+  },
+  "Cosmetics": {
+   "shared": "Cosmetics Shared Data.asset",
+   "en_us": "Cosmetics_en-US.asset",
+   "keys": 21,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "CustomGame": {
+   "shared": "CustomGame Shared Data.asset",
+   "en_us": "CustomGame_en-US.asset",
+   "keys": 8,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "EditDeck": {
+   "shared": "EditDeck Shared Data.asset",
+   "en_us": "EditDeck_en-US.asset",
+   "keys": 98,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "DeckSlots": {
+   "shared": "DeckSlots Shared Data.asset",
+   "en_us": "DeckSlots_en-US.asset",
+   "keys": 7,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "FriendsList": {
+   "shared": "FriendsList Shared Data.asset",
+   "en_us": "FriendsList_en-US.asset",
+   "keys": 20,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "FTUE": {
+   "shared": "FTUE Shared Data.asset",
+   "en_us": "FTUE_en-US.asset",
+   "keys": 138,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "GameMode": {
+   "shared": "GameMode Shared Data.asset",
+   "en_us": "GameMode_en-US.asset",
+   "keys": 11,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "GlobalUI": {
+   "shared": "GlobalUI Shared Data.asset",
+   "en_us": "GlobalUI_en-US.asset",
+   "keys": 39,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "ImageLocalization": {
+   "shared": "ImageLocalization Shared Data.asset",
+   "en_us": "ImageLocalization_en-US.asset",
+   "keys": 0,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "InGame": {
+   "shared": "InGame Shared Data.asset",
+   "en_us": "InGame_en-US.asset",
+   "keys": 32,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "League": {
+   "shared": "League Shared Data.asset",
+   "en_us": "League_en-US.asset",
+   "keys": 9,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "LoadingHints": {
+   "shared": "LoadingHints Shared Data.asset",
+   "en_us": "LoadingHints_en-US.asset",
+   "keys": 18,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "MenuLaunch": {
+   "shared": "MenuLaunch Shared Data.asset",
+   "en_us": "MenuLaunch_en-US.asset",
+   "keys": 5,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Menu": {
+   "shared": "Menu Shared Data.asset",
+   "en_us": "Menu_en-US.asset",
+   "keys": 50,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "OptionsMenu": {
+   "shared": "OptionsMenu Shared Data.asset",
+   "en_us": "OptionsMenu_en-US.asset",
+   "keys": 230,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "PlayerProfile": {
+   "shared": "PlayerProfile Shared Data.asset",
+   "en_us": "PlayerProfile_en-US.asset",
+   "keys": 16,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "PlayMain": {
+   "shared": "PlayMain Shared Data.asset",
+   "en_us": "PlayMain_en-US.asset",
+   "keys": 130,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Quests": {
+   "shared": "Quests Shared Data.asset",
+   "en_us": "Quests_en-US.asset",
+   "keys": 40,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "RarityTable": {
+   "shared": "RarityTable Shared Data.asset",
+   "en_us": "RarityTable_en-US.asset",
+   "keys": 5,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Replays": {
+   "shared": "Replays Shared Data.asset",
+   "en_us": "Replays_en-US.asset",
+   "keys": 24,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Shop": {
+   "shared": "Shop Shared Data.asset",
+   "en_us": "Shop_en-US.asset",
+   "keys": 128,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "SteamRichPresence": {
+   "shared": "SteamRichPresence Shared Data.asset",
+   "en_us": "SteamRichPresence_en-US.asset",
+   "keys": 13,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "TraitsLocalization": {
+   "shared": "TraitsLocalization Shared Data.asset",
+   "en_us": "TraitsLocalization_en-US.asset",
+   "keys": 16,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "UncappedTV": {
+   "shared": "UncappedTV Shared Data.asset",
+   "en_us": "UncappedTV_en-US.asset",
+   "keys": 4,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  },
+  "Units": {
+   "shared": "Units Shared Data.asset",
+   "en_us": "Units_en-US.asset",
+   "keys": 138,
+   "orphan_total": 37,
+   "orphan_distinct_values": 28,
+   "duplicates_total": 1,
+   "stale_total": 36,
+   "duplicates": [
+    {
+     "id": 212413297891184640,
+     "value": "Guardian Shield",
+     "current_keys": [
+      "Guardian Shield",
+      "GuardianShield"
+     ]
+    }
+   ],
+   "stale": [
+    {
+     "id": 123542504654999552,
+     "value": "Flying Destroyer"
+    },
+    {
+     "id": 123542609537765376,
+     "value": "Strong Against: High Health"
+    },
+    {
+     "id": 123542718522560512,
+     "value": "Versatile Brust Damage Air Unit"
+    },
+    {
+     "id": 123550832823078912,
+     "value": "Flying Destroyer"
+    },
+    {
+     "id": 123626002040459264,
+     "value": "<b>Strong Against:</b> High Health \n<br><b>Weak Against:</b> Anti-air"
+    },
+    {
+     "id": 123626208295358464,
+     "value": "Versatile Burst Damage Air Unit"
+    },
+    {
+     "id": 123969874318823424,
+     "value": "Active Shocker"
+    },
+    {
+     "id": 123969875338039296,
+     "value": "<b>Strong Against:</b> Core Units \n<br><b>Weak Against:</b> High Health"
+    },
+    {
+     "id": 123969876252397568,
+     "value": "Burst Damage Splash Ground Unit"
+    },
+    {
+     "id": 123969877233864704,
+     "value": "[PH] Active Shocker_Lore"
+    },
+    {
+     "id": 123981928232620032,
+     "value": "Flying Destroyer"
+    },
+    {
+     "id": 123982017873285120,
+     "value": "<b>Strong Against:</b> High Health \n<br><b>Weak Against:</b> Anti-Air"
+    },
+    {
+     "id": 123982127155875840,
+     "value": "Versatile Burst Damage Air Unit"
+    },
+    {
+     "id": 205188804663808000,
+     "value": "Shadow"
+    },
+    {
+     "id": 205188806278615040,
+     "value": "[PH] Shadow_Desc"
+    },
+    {
+     "id": 205188807788564480,
+     "value": "[PH] Shadow_Lore"
+    },
+    {
+     "id": 205198140723138560,
+     "value": "Shadow"
+    },
+    {
+     "id": 205478622731931648,
+     "value": "Shadow"
+    },
+    {
+     "id": 205531985771204608,
+     "value": "Shadow"
+    },
+    {
+     "id": 205548102388518912,
+     "value": "Shadow"
+    },
+    {
+     "id": 206225572129378304,
+     "value": "Cyclone"
+    },
+    {
+     "id": 206225573760962560,
+     "value": "[PH] Cyclone_Desc"
+    },
+    {
+     "id": 206225575304466432,
+     "value": "[PH] Cyclone_Lore"
+    },
+    {
+     "id": 208080512732860416,
+     "value": "Ravager"
+    },
+    {
+     "id": 208080514708377600,
+     "value": "[PH] Ravager_Desc"
+    },
+    {
+     "id": 208080516591620096,
+     "value": "A destroyer that skipped leg day."
+    },
+    {
+     "id": 208083959016296448,
+     "value": "Ravager"
+    },
+    {
+     "id": 208084174507053056,
+     "value": "A destroyer that skipped leg day."
+    },
+    {
+     "id": 209870971918585856,
+     "value": "C-Burster"
+    },
+    {
+     "id": 209870973705359360,
+     "value": "[PH] C-Burster_Desc"
+    },
+    {
+     "id": 209870975357915136,
+     "value": "[PH] C-Burster_Lore"
+    },
+    {
+     "id": 212413299581489152,
+     "value": "[PH] Guardian Shield_Desc"
+    },
+    {
+     "id": 212413301204684800,
+     "value": "[PH] Guardian Shield_Lore"
+    },
+    {
+     "id": 212801413143564288,
+     "value": "Cannon"
+    },
+    {
+     "id": 212801415353962496,
+     "value": "[PH] Cannon_Desc"
+    },
+    {
+     "id": 212801417333673984,
+     "value": "[PH] Cannon_Lore"
+    }
+   ],
+   "value_groups": [
+    {
+     "value": "Shadow",
+     "count": 5
+    },
+    {
+     "value": "Flying Destroyer",
+     "count": 3
+    },
+    {
+     "value": "Versatile Burst Damage Air Unit",
+     "count": 2
+    },
+    {
+     "value": "Ravager",
+     "count": 2
+    },
+    {
+     "value": "A destroyer that skipped leg day.",
+     "count": 2
+    },
+    {
+     "value": "Strong Against: High Health",
+     "count": 1
+    },
+    {
+     "value": "Versatile Brust Damage Air Unit",
+     "count": 1
+    },
+    {
+     "value": "<b>Strong Against:</b> High Health \n<br><b>Weak Against:</b> Anti-air",
+     "count": 1
+    },
+    {
+     "value": "Active Shocker",
+     "count": 1
+    },
+    {
+     "value": "<b>Strong Against:</b> Core Units \n<br><b>Weak Against:</b> High Health",
+     "count": 1
+    },
+    {
+     "value": "Burst Damage Splash Ground Unit",
+     "count": 1
+    },
+    {
+     "value": "[PH] Active Shocker_Lore",
+     "count": 1
+    },
+    {
+     "value": "<b>Strong Against:</b> High Health \n<br><b>Weak Against:</b> Anti-Air",
+     "count": 1
+    },
+    {
+     "value": "[PH] Shadow_Desc",
+     "count": 1
+    },
+    {
+     "value": "[PH] Shadow_Lore",
+     "count": 1
+    },
+    {
+     "value": "Cyclone",
+     "count": 1
+    },
+    {
+     "value": "[PH] Cyclone_Desc",
+     "count": 1
+    },
+    {
+     "value": "[PH] Cyclone_Lore",
+     "count": 1
+    },
+    {
+     "value": "[PH] Ravager_Desc",
+     "count": 1
+    },
+    {
+     "value": "C-Burster",
+     "count": 1
+    },
+    {
+     "value": "[PH] C-Burster_Desc",
+     "count": 1
+    },
+    {
+     "value": "[PH] C-Burster_Lore",
+     "count": 1
+    },
+    {
+     "value": "Guardian Shield",
+     "count": 1
+    },
+    {
+     "value": "[PH] Guardian Shield_Desc",
+     "count": 1
+    },
+    {
+     "value": "[PH] Guardian Shield_Lore",
+     "count": 1
+    },
+    {
+     "value": "Cannon",
+     "count": 1
+    },
+    {
+     "value": "[PH] Cannon_Desc",
+     "count": 1
+    },
+    {
+     "value": "[PH] Cannon_Lore",
+     "count": 1
+    }
+   ]
+  },
+  "Watermark_DoNotLocalize": {
+   "shared": "Watermark_DoNotLocalize Shared Data.asset",
+   "en_us": "Watermark_DoNotLocalize_en-US.asset",
+   "keys": 5,
+   "orphan_total": 0,
+   "orphan_distinct_values": 0,
+   "duplicates_total": 0,
+   "stale_total": 0,
+   "duplicates": [],
+   "stale": [],
+   "value_groups": []
+  }
+ },
+ "totals": {
+  "tables": 29,
+  "orphans": 83,
+  "duplicates": 3,
+  "stale": 80
+ },
+ "generated": "2026-10-30T05:34:37"
+}

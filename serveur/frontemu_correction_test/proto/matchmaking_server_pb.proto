@@ -1,0 +1,40 @@
+syntax = "proto3";
+import "common_errors_pb.proto";
+import "common_matchmaking_pb.proto";
+import "common_pb.proto";
+import "common_server_pb.proto";
+import "front_matchmaking_pb.proto";
+import "game_messages_pb.proto";
+
+
+package matchmaking_pb;
+
+message MatchmakingServerConsumer {
+  // oneof matchmaking_server_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 3;
+  optional game_pb.JoinMatchmakingQueue join_matchmaking_queue                           = 10;
+  optional common_pb.LeaveMatchmakingQueue leave_matchmaking_queue                          = 11;
+  optional common_pb.ForceMatchmakingBatch force_matchmaking_batch                          = 12;
+  optional common_pb.CurrentDeckResponse current_deck_response                            = 13;
+  optional common_pb.ConnectedHandshakeNotification connected_handshake_notification                 = 14;
+  optional game_pb.CreateGameRequest create_game_request                              = 15;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 16;
+}
+message MatchmakingClientConsumer {
+  // oneof matchmaking_client_messages
+  optional common_pb.MessageContext message_context                                  = 1;
+  optional common_pb.Error error                                            = 2;
+  optional common_pb.MatchmakingQueueUpdate matchmaking_update                               = 10;
+  optional front_pb.DebugMatchmakingQueueNotification debug_matchmaking_queue_updates_notification     = 11;
+  optional game_pb.CreateGameNotification create_game_notification                         = 12;
+  optional common_pb.CurrentDeckRequest current_deck_request                             = 13;
+  optional common_pb.MatchmakingQueueUpdateNotification matchmaking_update_notification                  = 14;
+  optional common_pb.ConnectedHandshakeNotification connected_handshake_notification                 = 15;
+  optional game_pb.CreateGameResponse create_game_response                             = 16;
+  optional common_pb.ProbeConnectionNotification probe_connection_notification                    = 17;
+}
+service MatchmakingService {
+  rpc MatchmakingConnection(stream matchmaking_pb.MatchmakingServerConsumer) returns (stream matchmaking_pb.MatchmakingClientConsumer);
+}

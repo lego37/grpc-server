@@ -1,0 +1,1201 @@
+==============================================================================================================
+### RGameSingleton()   (0x183DEA900, taille max 0x17B0)
+   0x183DEA900: mov qword ptr [rsp + 8], rbx           
+   0x183DEA905: mov qword ptr [rsp + 0x10], rbp        
+   0x183DEA90A: mov qword ptr [rsp + 0x18], rsi        
+   0x183DEA90F: push rdi                               
+   0x183DEA910: push r14                               
+   0x183DEA912: push r15                               
+   0x183DEA914: sub rsp, 0x20                          
+   0x183DEA918: cmp byte ptr [rip + 0x306f4fc], 0      0x186E59E1B
+   0x183DEA91F: mov rdi, rcx                           
+   0x183DEA922: jne 0x183deab71                        
+   0x183DEA928: lea rcx, [rip + 0x2cdaa51]             0x186AC5380  ;= TypeInfo:ArmyColorsManager
+   0x183DEA92F: call 0x18061cc00                       
+   0x183DEA934: lock or dword ptr [rsp], 0             
+   0x183DEA939: lea rcx, [rip + 0x2cdaa48]             0x186AC5388  ;= TypeInfo:AudioSourceManager
+   0x183DEA940: call 0x18061cc00                       
+   0x183DEA945: lock or dword ptr [rsp], 0             
+   0x183DEA94A: lea rcx, [rip + 0x2d581df]             0x186B42B30  ;= TypeInfo:BugsnagCrashReporter
+   0x183DEA951: call 0x18061cc00                       
+   0x183DEA956: lock or dword ptr [rsp], 0             
+   0x183DEA95B: lea rcx, [rip + 0x2cdaa2e]             0x186AC5390  ;= TypeInfo:CadenceManager
+   0x183DEA962: call 0x18061cc00                       
+   0x183DEA967: lock or dword ptr [rsp], 0             
+   0x183DEA96C: lea rcx, [rip + 0x2cdaa25]             0x186AC5398
+   0x183DEA973: call 0x18061cc00                       
+   0x183DEA978: lock or dword ptr [rsp], 0             
+   0x183DEA97D: lea rcx, [rip + 0x2cdaa1c]             0x186AC53A0  ;= TypeInfo:Dictionary<int, object>
+   0x183DEA984: call 0x18061cc00                       
+   0x183DEA989: lock or dword ptr [rsp], 0             
+   0x183DEA98E: lea rcx, [rip + 0x2cdaa13]             0x186AC53A8  ;= TypeInfo:EventHandleManager
+   0x183DEA995: call 0x18061cc00                       
+   0x183DEA99A: lock or dword ptr [rsp], 0             
+   0x183DEA99F: lea rcx, [rip + 0x2cdaa0a]             0x186AC53B0  ;= TypeInfo:GameObjectPoolManager
+   0x183DEA9A6: call 0x18061cc00                       
+   0x183DEA9AB: lock or dword ptr [rsp], 0             
+   0x183DEA9B0: lea rcx, [rip + 0x2cdaa01]             0x186AC53B8  ;= TypeInfo:InGamePoolManagerList
+   0x183DEA9B7: call 0x18061cc00                       
+   0x183DEA9BC: lock or dword ptr [rsp], 0             
+   0x183DEA9C1: lea rcx, [rip + 0x2cda9f8]             0x186AC53C0  ;= TypeInfo:MinimapElementPool
+   0x183DEA9C8: call 0x18061cc00                       
+   0x183DEA9CD: lock or dword ptr [rsp], 0             
+   0x183DEA9D2: lea rcx, [rip + 0x2cda9ef]             0x186AC53C8  ;= TypeInfo:NavigationStack
+   0x183DEA9D9: call 0x18061cc00                       
+   0x183DEA9DE: lock or dword ptr [rsp], 0             
+   0x183DEA9E3: lea rcx, [rip + 0x2cda9e6]             0x186AC53D0  ;= TypeInfo:PresentationComponentBuffers
+   0x183DEA9EA: call 0x18061cc00                       
+   0x183DEA9EF: lock or dword ptr [rsp], 0             
+   0x183DEA9F4: lea rcx, [rip + 0x2cda9dd]             0x186AC53D8  ;= TypeInfo:RGameAiSmokeTestState
+   0x183DEA9FB: call 0x18061cc00                       
+   0x183DEAA00: lock or dword ptr [rsp], 0             
+   0x183DEAA05: lea rcx, [rip + 0x2cda8ec]             0x186AC52F8  ;= TypeInfo:RGameInGameState
+   0x183DEAA0C: call 0x18061cc00                       
+   0x183DEAA11: lock or dword ptr [rsp], 0             
+   0x183DEAA16: lea rcx, [rip + 0x2cda8e3]             0x186AC5300  ;= TypeInfo:RGameInitialState
+   0x183DEAA1D: call 0x18061cc00                       
+   0x183DEAA22: lock or dword ptr [rsp], 0             
+   0x183DEAA27: lea rcx, [rip + 0x2cda8da]             0x186AC5308  ;= TypeInfo:RGameJoiningGameState
+   0x183DEAA2E: call 0x18061cc00                       
+   0x183DEAA33: lock or dword ptr [rsp], 0             
+   0x183DEAA38: lea rcx, [rip + 0x2cda8d1]             0x186AC5310  ;= TypeInfo:RGameLoadingGameState
+   0x183DEAA3F: call 0x18061cc00                       
+   0x183DEAA44: lock or dword ptr [rsp], 0             
+   0x183DEAA49: lea rcx, [rip + 0x2cda8c8]             0x186AC5318  ;= TypeInfo:RGameLoadingGameUIState
+   0x183DEAA50: call 0x18061cc00                       
+   0x183DEAA55: lock or dword ptr [rsp], 0             
+   0x183DEAA5A: lea rcx, [rip + 0x2cda8bf]             0x186AC5320  ;= TypeInfo:RGameMainMenuState
+   0x183DEAA61: call 0x18061cc00                       
+   0x183DEAA66: lock or dword ptr [rsp], 0             
+   0x183DEAA6B: lea rcx, [rip + 0x2cda8b6]             0x186AC5328  ;= TypeInfo:RGamePostGameState
+   0x183DEAA72: call 0x18061cc00                       
+   0x183DEAA77: lock or dword ptr [rsp], 0             
+   0x183DEAA7C: lea rcx, [rip + 0x2cda8ad]             0x186AC5330  ;= TypeInfo:RGamePredictJoiningGameState
+   0x183DEAA83: call 0x18061cc00                       
+   0x183DEAA88: lock or dword ptr [rsp], 0             
+   0x183DEAA8D: lea rcx, [rip + 0x2cda8a4]             0x186AC5338  ;= TypeInfo:RGameReplayFileState
+   0x183DEAA94: call 0x18061cc00                       
+   0x183DEAA99: lock or dword ptr [rsp], 0             
+   0x183DEAA9E: lea rcx, [rip + 0x2cda89b]             0x186AC5340  ;= TypeInfo:RGameReplaySmokeTestState
+   0x183DEAAA5: call 0x18061cc00                       
+   0x183DEAAAA: lock or dword ptr [rsp], 0             
+   0x183DEAAAF: lea rcx, [rip + 0x2cda892]             0x186AC5348  ;= TypeInfo:RGameTutorial01State
+   0x183DEAAB6: call 0x18061cc00                       
+   0x183DEAABB: lock or dword ptr [rsp], 0             
+   0x183DEAAC0: lea rcx, [rip + 0x2cda889]             0x186AC5350  ;= TypeInfo:RGameTutorial02State
+   0x183DEAAC7: call 0x18061cc00                       
+   0x183DEAACC: lock or dword ptr [rsp], 0             
+   0x183DEAAD1: lea rcx, [rip + 0x2cda880]             0x186AC5358  ;= TypeInfo:SignalRouter
+   0x183DEAAD8: call 0x18061cc00                       
+   0x183DEAADD: lock or dword ptr [rsp], 0             
+   0x183DEAAE2: lea rcx, [rip + 0x2cda877]             0x186AC5360  ;= TypeInfo:SimTimeScheduler
+   0x183DEAAE9: call 0x18061cc00                       
+   0x183DEAAEE: lock or dword ptr [rsp], 0             
+   0x183DEAAF3: lea rcx, [rip + 0x2cda86e]             0x186AC5368
+   0x183DEAAFA: call 0x18061cc00                       
+   0x183DEAAFF: lock or dword ptr [rsp], 0             
+   0x183DEAB04: lea rcx, [rip + 0x2cda865]             0x186AC5370  ;= TypeInfo:SimulationSignalEvents
+   0x183DEAB0B: call 0x18061cc00                       
+   0x183DEAB10: lock or dword ptr [rsp], 0             
+   0x183DEAB15: lea rcx, [rip + 0x2d0fb14]             0x186AFA630  ;= TypeInfo:TailoredUXManager
+   0x183DEAB1C: call 0x18061cc00                       
+   0x183DEAB21: lock or dword ptr [rsp], 0             
+   0x183DEAB26: lea rcx, [rip + 0x2cda6ab]             0x186AC51D8  ;= TypeInfo:UnitAttackModifierDisplayCache
+   0x183DEAB2D: call 0x18061cc00                       
+   0x183DEAB32: lock or dword ptr [rsp], 0             
+   0x183DEAB37: lea rcx, [rip + 0x2cda6a2]             0x186AC51E0  ;= TypeInfo:UnitPoolManager
+   0x183DEAB3E: call 0x18061cc00                       
+   0x183DEAB43: lock or dword ptr [rsp], 0             
+   0x183DEAB48: lea rcx, [rip + 0x2cda699]             0x186AC51E8  ;= TypeInfo:UnitPresentationFactory
+   0x183DEAB4F: call 0x18061cc00                       
+   0x183DEAB54: lock or dword ptr [rsp], 0             
+   0x183DEAB59: lea rcx, [rip + 0x2cda690]             0x186AC51F0  ;= TypeInfo:VisualEffectManager
+   0x183DEAB60: call 0x18061cc00                       
+   0x183DEAB65: lock or dword ptr [rsp], 0             
+   0x183DEAB6A: mov byte ptr [rip + 0x306f2aa], 1      0x186E59E1B
+   0x183DEAB71: mov rcx, qword ptr [rip + 0x2cda808]   0x186AC5380  ;= TypeInfo:ArmyColorsManager
+   0x183DEAB78: lea rbx, [rdi + 0x128]                 
+   0x183DEAB7F: call 0x180601aa0                       
+   0x183DEAB84: cmp dword ptr [rip + 0x305b8bd], 0     0x186E46448
+   0x183DEAB8B: lea r15, [rip + 0x307f52e]             0x186E6A0C0
+   0x183DEAB92: mov qword ptr [rbx], rax               
+   0x183DEAB95: je 0x183deabdb                         
+   0x183DEAB97: shr rbx, 0xc                           
+   0x183DEAB9B: and ebx, 0x1fffff                      
+   0x183DEABA1: mov edx, ebx                           
+   0x183DEABA3: shr rdx, 6                             
+   0x183DEABA7: and ebx, 0x3f                          
+   0x183DEABAA: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEABB3: nop dword ptr [rax]                    
+   0x183DEABB7: nop word ptr [rax + rax]               
+   0x183DEABC0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEABC8: mov rcx, rax                           
+   0x183DEABCB: bts rcx, rbx                           
+   0x183DEABCF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEABD9: jne 0x183deabc0                        
+   0x183DEABDB: mov rcx, qword ptr [rip + 0x2cda7d6]   0x186AC53B8  ;= TypeInfo:InGamePoolManagerList
+   0x183DEABE2: call 0x180601aa0                       
+   0x183DEABE7: cmp byte ptr [rip + 0x306e2f6], 0      0x186E58EE4
+   0x183DEABEE: mov rsi, rax                           
+   0x183DEABF1: jne 0x183deac3e                        
+   0x183DEABF3: lea rcx, [rip + 0x2d2ad8e]             0x186B15988
+   0x183DEABFA: call 0x18061cc00                       
+   0x183DEABFF: lock or dword ptr [rsp], 0             
+   0x183DEAC04: lea rcx, [rip + 0x2d2ad95]             0x186B159A0
+   0x183DEAC0B: call 0x18061cc00                       
+   0x183DEAC10: lock or dword ptr [rsp], 0             
+   0x183DEAC15: lea rcx, [rip + 0x2d2ad74]             0x186B15990  ;= TypeInfo:PoolManager<VisualEffect, VisualEffectPool>
+   0x183DEAC1C: call 0x18061cc00                       
+   0x183DEAC21: lock or dword ptr [rsp], 0             
+   0x183DEAC26: lea rcx, [rip + 0x2d2ad83]             0x186B159B0  ;= TypeInfo:PoolManager<Material, MaterialInstancePool>
+   0x183DEAC2D: call 0x18061cc00                       
+   0x183DEAC32: lock or dword ptr [rsp], 0             
+   0x183DEAC37: mov byte ptr [rip + 0x306e2a6], 1      0x186E58EE4
+   0x183DEAC3E: mov rcx, qword ptr [rip + 0x2d2ad4b]   0x186B15990  ;= TypeInfo:PoolManager<VisualEffect, VisualEffectPool>
+   0x183DEAC45: call 0x180601aa0                       
+   0x183DEAC4A: mov rdx, qword ptr [rip + 0x2d2ad4f]   0x186B159A0
+   0x183DEAC51: mov rcx, rax                           
+   0x183DEAC54: mov rbx, rax                           
+   0x183DEAC57: call 0x1822b95e0                       
+   0x183DEAC5C: cmp dword ptr [rip + 0x305b7e5], 0     0x186E46448
+   0x183DEAC63: lea r8, [rsi + 0x10]                   
+   0x183DEAC67: mov qword ptr [r8], rbx                
+   0x183DEAC6A: je 0x183deacab                         
+   0x183DEAC6C: shr r8, 0xc                            
+   0x183DEAC70: and r8d, 0x1fffff                      
+   0x183DEAC77: mov edx, r8d                           
+   0x183DEAC7A: shr rdx, 6                             
+   0x183DEAC7E: and r8d, 0x3f                          
+   0x183DEAC82: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAC8B: nop dword ptr [rax + rax]              
+   0x183DEAC90: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAC98: mov rcx, rax                           
+   0x183DEAC9B: bts rcx, r8                            
+   0x183DEAC9F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEACA9: jne 0x183deac90                        
+   0x183DEACAB: mov rcx, qword ptr [rip + 0x2d2acfe]   0x186B159B0  ;= TypeInfo:PoolManager<Material, MaterialInstancePool>
+   0x183DEACB2: call 0x180601aa0                       
+   0x183DEACB7: mov rdx, qword ptr [rip + 0x2d2acca]   0x186B15988
+   0x183DEACBE: mov rcx, rax                           
+   0x183DEACC1: mov rbx, rax                           
+   0x183DEACC4: call 0x1822b95e0                       
+   0x183DEACC9: mov eax, dword ptr [rip + 0x305b779]   0x186E46448
+   0x183DEACCF: lea r8, [rsi + 0x18]                   
+   0x183DEACD3: mov qword ptr [r8], rbx                
+   0x183DEACD6: test eax, eax                          
+   0x183DEACD8: je 0x183dead21                         
+   0x183DEACDA: shr r8, 0xc                            
+   0x183DEACDE: and r8d, 0x1fffff                      
+   0x183DEACE5: mov edx, r8d                           
+   0x183DEACE8: shr rdx, 6                             
+   0x183DEACEC: and r8d, 0x3f                          
+   0x183DEACF0: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEACF9: nop dword ptr [rax]                    
+   0x183DEAD00: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAD08: mov rcx, rax                           
+   0x183DEAD0B: bts rcx, r8                            
+   0x183DEAD0F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEAD19: jne 0x183dead00                        
+   0x183DEAD1B: mov eax, dword ptr [rip + 0x305b727]   0x186E46448
+   0x183DEAD21: lea r8, [rdi + 0x130]                  
+   0x183DEAD28: mov qword ptr [r8], rsi                
+   0x183DEAD2B: test eax, eax                          
+   0x183DEAD2D: je 0x183dead6b                         
+   0x183DEAD2F: shr r8, 0xc                            
+   0x183DEAD33: and r8d, 0x1fffff                      
+   0x183DEAD3A: mov edx, r8d                           
+   0x183DEAD3D: shr rdx, 6                             
+   0x183DEAD41: and r8d, 0x3f                          
+   0x183DEAD45: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAD4E: nop                                    
+   0x183DEAD50: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAD58: mov rcx, rax                           
+   0x183DEAD5B: bts rcx, r8                            
+   0x183DEAD5F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEAD69: jne 0x183dead50                        
+   0x183DEAD6B: mov rcx, qword ptr [rip + 0x2cda64e]   0x186AC53C0  ;= TypeInfo:MinimapElementPool
+   0x183DEAD72: call 0x180601aa0                       
+   0x183DEAD77: cmp byte ptr [rip + 0x306e16c], 0      0x186E58EEA
+   0x183DEAD7E: mov rbx, rax                           
+   0x183DEAD81: jne 0x183dead9b                        
+   0x183DEAD83: lea rcx, [rip + 0x2d2aa0e]             0x186B15798
+   0x183DEAD8A: call 0x18061cc00                       
+   0x183DEAD8F: lock or dword ptr [rsp], 0             
+   0x183DEAD94: mov byte ptr [rip + 0x306e14f], 1      0x186E58EEA
+   0x183DEAD9B: mov rdx, qword ptr [rip + 0x2d2a9f6]   0x186B15798
+   0x183DEADA2: mov rcx, rbx                           
+   0x183DEADA5: call 0x1822bbdc0                       
+   0x183DEADAA: cmp dword ptr [rip + 0x305b697], 0     0x186E46448
+   0x183DEADB1: lea r8, [rdi + 0x138]                  
+   0x183DEADB8: mov qword ptr [r8], rbx                
+   0x183DEADBB: je 0x183deadfb                         
+   0x183DEADBD: shr r8, 0xc                            
+   0x183DEADC1: and r8d, 0x1fffff                      
+   0x183DEADC8: mov edx, r8d                           
+   0x183DEADCB: shr rdx, 6                             
+   0x183DEADCF: and r8d, 0x3f                          
+   0x183DEADD3: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEADDC: nop dword ptr [rax]                    
+   0x183DEADE0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEADE8: mov rcx, rax                           
+   0x183DEADEB: bts rcx, r8                            
+   0x183DEADEF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEADF9: jne 0x183deade0                        
+   0x183DEADFB: mov rcx, qword ptr [rip + 0x2cda3de]   0x186AC51E0  ;= TypeInfo:UnitPoolManager
+   0x183DEAE02: call 0x180601aa0                       
+   0x183DEAE07: cmp byte ptr [rip + 0x306e0e5], 0      0x186E58EF3
+   0x183DEAE0E: mov rsi, rax                           
+   0x183DEAE11: jne 0x183deae2b                        
+   0x183DEAE13: lea rcx, [rip + 0x2d2a9c6]             0x186B157E0
+   0x183DEAE1A: call 0x18061cc00                       
+   0x183DEAE1F: lock or dword ptr [rsp], 0             
+   0x183DEAE24: mov byte ptr [rip + 0x306e0c8], 1      0x186E58EF3
+   0x183DEAE2B: mov rbp, qword ptr [rip + 0x2d2a9ae]   0x186B157E0
+   0x183DEAE32: mov rcx, qword ptr [rbp + 0x20]        
+   0x183DEAE36: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEAE3D: mov rax, qword ptr [rdx + 8]           
+   0x183DEAE41: test byte ptr [rax + 0x135], 1         
+   0x183DEAE48: jne 0x183deae52                        
+   0x183DEAE4A: mov rcx, rax                           
+   0x183DEAE4D: call 0x1806570c0                       
+   0x183DEAE52: mov rcx, rax                           
+   0x183DEAE55: call 0x180601aa0                       
+   0x183DEAE5A: mov rcx, qword ptr [rbp + 0x20]        
+   0x183DEAE5E: mov rbx, rax                           
+   0x183DEAE61: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEAE68: mov rcx, rax                           
+   0x183DEAE6B: mov rdx, qword ptr [rdx + 0x40]        
+   0x183DEAE6F: call 0x182399f40                       
+   0x183DEAE74: cmp dword ptr [rip + 0x305b5cd], 0     0x186E46448
+   0x183DEAE7B: lea r8, [rsi + 0x30]                   
+   0x183DEAE7F: mov qword ptr [r8], rbx                
+   0x183DEAE82: je 0x183deaecb                         
+   0x183DEAE84: shr r8, 0xc                            
+   0x183DEAE88: and r8d, 0x1fffff                      
+   0x183DEAE8F: mov edx, r8d                           
+   0x183DEAE92: shr rdx, 6                             
+   0x183DEAE96: and r8d, 0x3f                          
+   0x183DEAE9A: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAEA3: nop dword ptr [rax]                    
+   0x183DEAEA7: nop word ptr [rax + rax]               
+   0x183DEAEB0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAEB8: mov rcx, rax                           
+   0x183DEAEBB: bts rcx, r8                            
+   0x183DEAEBF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEAEC9: jne 0x183deaeb0                        
+   0x183DEAECB: mov rax, qword ptr [rbp + 0x20]        
+   0x183DEAECF: mov rcx, rsi                           
+   0x183DEAED2: mov rdx, qword ptr [rax + 0xc0]        
+   0x183DEAED9: mov rdx, qword ptr [rdx + 0x48]        
+   0x183DEAEDD: call 0x1822b95e0                       
+   0x183DEAEE2: cmp dword ptr [rip + 0x305b55f], 0     0x186E46448
+   0x183DEAEE9: lea r8, [rdi + 0x140]                  
+   0x183DEAEF0: mov qword ptr [r8], rsi                
+   0x183DEAEF3: je 0x183deaf3b                         
+   0x183DEAEF5: shr r8, 0xc                            
+   0x183DEAEF9: and r8d, 0x1fffff                      
+   0x183DEAF00: mov edx, r8d                           
+   0x183DEAF03: shr rdx, 6                             
+   0x183DEAF07: and r8d, 0x3f                          
+   0x183DEAF0B: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAF14: nop dword ptr [rax]                    
+   0x183DEAF18: nop dword ptr [rax + rax]              
+   0x183DEAF20: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAF28: mov rcx, rax                           
+   0x183DEAF2B: bts rcx, r8                            
+   0x183DEAF2F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEAF39: jne 0x183deaf20                        
+   0x183DEAF3B: mov rcx, qword ptr [rip + 0x2cda46e]   0x186AC53B0  ;= TypeInfo:GameObjectPoolManager
+   0x183DEAF42: call 0x180601aa0                       
+   0x183DEAF47: cmp byte ptr [rip + 0x306df92], 0      0x186E58EE0
+   0x183DEAF4E: mov rsi, rax                           
+   0x183DEAF51: jne 0x183deaf6b                        
+   0x183DEAF53: lea rcx, [rip + 0x2d2aade]             0x186B15A38
+   0x183DEAF5A: call 0x18061cc00                       
+   0x183DEAF5F: lock or dword ptr [rsp], 0             
+   0x183DEAF64: mov byte ptr [rip + 0x306df75], 1      0x186E58EE0
+   0x183DEAF6B: mov rbp, qword ptr [rip + 0x2d2aac6]   0x186B15A38
+   0x183DEAF72: mov rcx, qword ptr [rbp + 0x20]        
+   0x183DEAF76: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEAF7D: mov rax, qword ptr [rdx + 8]           
+   0x183DEAF81: test byte ptr [rax + 0x135], 1         
+   0x183DEAF88: jne 0x183deaf92                        
+   0x183DEAF8A: mov rcx, rax                           
+   0x183DEAF8D: call 0x1806570c0                       
+   0x183DEAF92: mov rcx, rax                           
+   0x183DEAF95: call 0x180601aa0                       
+   0x183DEAF9A: mov rcx, qword ptr [rbp + 0x20]        
+   0x183DEAF9E: mov rbx, rax                           
+   0x183DEAFA1: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEAFA8: mov rcx, rax                           
+   0x183DEAFAB: mov rdx, qword ptr [rdx + 0x40]        
+   0x183DEAFAF: call 0x182399f40                       
+   0x183DEAFB4: cmp dword ptr [rip + 0x305b48d], 0     0x186E46448
+   0x183DEAFBB: lea r8, [rsi + 0x30]                   
+   0x183DEAFBF: mov qword ptr [r8], rbx                
+   0x183DEAFC2: je 0x183deb00b                         
+   0x183DEAFC4: shr r8, 0xc                            
+   0x183DEAFC8: and r8d, 0x1fffff                      
+   0x183DEAFCF: mov edx, r8d                           
+   0x183DEAFD2: shr rdx, 6                             
+   0x183DEAFD6: and r8d, 0x3f                          
+   0x183DEAFDA: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAFE3: nop dword ptr [rax]                    
+   0x183DEAFE7: nop word ptr [rax + rax]               
+   0x183DEAFF0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEAFF8: mov rcx, rax                           
+   0x183DEAFFB: bts rcx, r8                            
+   0x183DEAFFF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB009: jne 0x183deaff0                        
+   0x183DEB00B: mov rax, qword ptr [rbp + 0x20]        
+   0x183DEB00F: mov rcx, rsi                           
+   0x183DEB012: mov rdx, qword ptr [rax + 0xc0]        
+   0x183DEB019: mov rdx, qword ptr [rdx + 0x48]        
+   0x183DEB01D: call 0x1822b95e0                       
+   0x183DEB022: cmp dword ptr [rip + 0x305b41f], 0     0x186E46448
+   0x183DEB029: lea r8, [rdi + 0x148]                  
+   0x183DEB030: mov qword ptr [r8], rsi                
+   0x183DEB033: je 0x183deb07b                         
+   0x183DEB035: shr r8, 0xc                            
+   0x183DEB039: and r8d, 0x1fffff                      
+   0x183DEB040: mov edx, r8d                           
+   0x183DEB043: shr rdx, 6                             
+   0x183DEB047: and r8d, 0x3f                          
+   0x183DEB04B: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB054: nop dword ptr [rax]                    
+   0x183DEB058: nop dword ptr [rax + rax]              
+   0x183DEB060: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB068: mov rcx, rax                           
+   0x183DEB06B: bts rcx, r8                            
+   0x183DEB06F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB079: jne 0x183deb060                        
+   0x183DEB07B: mov rcx, qword ptr [rip + 0x2cda34e]   0x186AC53D0  ;= TypeInfo:PresentationComponentBuffers
+   0x183DEB082: lea rbx, [rdi + 0x150]                 
+   0x183DEB089: call 0x180601aa0                       
+   0x183DEB08E: cmp dword ptr [rip + 0x305b3b3], 0     0x186E46448
+   0x183DEB095: mov qword ptr [rbx], rax               
+   0x183DEB098: je 0x183deb0db                         
+   0x183DEB09A: shr rbx, 0xc                           
+   0x183DEB09E: and ebx, 0x1fffff                      
+   0x183DEB0A4: mov edx, ebx                           
+   0x183DEB0A6: shr rdx, 6                             
+   0x183DEB0AA: and ebx, 0x3f                          
+   0x183DEB0AD: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB0B6: nop word ptr [rax + rax]               
+   0x183DEB0C0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB0C8: mov rcx, rax                           
+   0x183DEB0CB: bts rcx, rbx                           
+   0x183DEB0CF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB0D9: jne 0x183deb0c0                        
+   0x183DEB0DB: mov rcx, qword ptr [rip + 0x2cda10e]   0x186AC51F0  ;= TypeInfo:VisualEffectManager
+   0x183DEB0E2: call 0x180601aa0                       
+   0x183DEB0E7: cmp byte ptr [rip + 0x306ded7], 0      0x186E58FC5
+   0x183DEB0EE: mov rsi, rax                           
+   0x183DEB0F1: jne 0x183deb13e                        
+   0x183DEB0F3: lea rcx, [rip + 0x2d3410e]             0x186B1F208
+   0x183DEB0FA: call 0x18061cc00                       
+   0x183DEB0FF: lock or dword ptr [rsp], 0             
+   0x183DEB104: lea rcx, [rip + 0x2d340ed]             0x186B1F1F8  ;= TypeInfo:Dictionary<int, ActiveVisualEffect>
+   0x183DEB10B: call 0x18061cc00                       
+   0x183DEB110: lock or dword ptr [rsp], 0             
+   0x183DEB115: lea rcx, [rip + 0x2d34124]             0x186B1F240
+   0x183DEB11C: call 0x18061cc00                       
+   0x183DEB121: lock or dword ptr [rsp], 0             
+   0x183DEB126: lea rcx, [rip + 0x2d340eb]             0x186B1F218  ;= TypeInfo:List<ActiveVisualEffect>
+   0x183DEB12D: call 0x18061cc00                       
+   0x183DEB132: lock or dword ptr [rsp], 0             
+   0x183DEB137: mov byte ptr [rip + 0x306de87], 1      0x186E58FC5
+   0x183DEB13E: mov rcx, qword ptr [rip + 0x2d340d3]   0x186B1F218  ;= TypeInfo:List<ActiveVisualEffect>
+   0x183DEB145: call 0x180601aa0                       
+   0x183DEB14A: mov rdx, qword ptr [rip + 0x2d340ef]   0x186B1F240
+   0x183DEB151: mov rcx, rax                           
+   0x183DEB154: mov rbx, rax                           
+   0x183DEB157: call 0x1819a2160                       
+   0x183DEB15C: cmp dword ptr [rip + 0x305b2e5], 0     0x186E46448
+   0x183DEB163: lea r8, [rsi + 0x28]                   
+   0x183DEB167: mov qword ptr [r8], rbx                
+   0x183DEB16A: je 0x183deb1ab                         
+   0x183DEB16C: shr r8, 0xc                            
+   0x183DEB170: and r8d, 0x1fffff                      
+   0x183DEB177: mov edx, r8d                           
+   0x183DEB17A: shr rdx, 6                             
+   0x183DEB17E: and r8d, 0x3f                          
+   0x183DEB182: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB18B: nop dword ptr [rax + rax]              
+   0x183DEB190: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB198: mov rcx, rax                           
+   0x183DEB19B: bts rcx, r8                            
+   0x183DEB19F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB1A9: jne 0x183deb190                        
+   0x183DEB1AB: mov rcx, qword ptr [rip + 0x2d34046]   0x186B1F1F8  ;= TypeInfo:Dictionary<int, ActiveVisualEffect>
+   0x183DEB1B2: call 0x180601aa0                       
+   0x183DEB1B7: mov rdx, qword ptr [rip + 0x2d3404a]   0x186B1F208
+   0x183DEB1BE: mov rcx, rax                           
+   0x183DEB1C1: mov rbx, rax                           
+   0x183DEB1C4: call 0x182ce7c90                       
+   0x183DEB1C9: mov eax, dword ptr [rip + 0x305b279]   0x186E46448
+   0x183DEB1CF: lea r8, [rsi + 0x30]                   
+   0x183DEB1D3: mov qword ptr [r8], rbx                
+   0x183DEB1D6: test eax, eax                          
+   0x183DEB1D8: je 0x183deb221                         
+   0x183DEB1DA: shr r8, 0xc                            
+   0x183DEB1DE: and r8d, 0x1fffff                      
+   0x183DEB1E5: mov edx, r8d                           
+   0x183DEB1E8: shr rdx, 6                             
+   0x183DEB1EC: and r8d, 0x3f                          
+   0x183DEB1F0: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB1F9: nop dword ptr [rax]                    
+   0x183DEB200: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB208: mov rcx, rax                           
+   0x183DEB20B: bts rcx, r8                            
+   0x183DEB20F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB219: jne 0x183deb200                        
+   0x183DEB21B: mov eax, dword ptr [rip + 0x305b227]   0x186E46448
+   0x183DEB221: mov dword ptr [rsi + 0x3c], 0x3f800000 
+   0x183DEB228: lea r8, [rdi + 0x188]                  
+   0x183DEB22F: mov qword ptr [r8], rsi                
+   0x183DEB232: test eax, eax                          
+   0x183DEB234: je 0x183deb27b                         
+   0x183DEB236: shr r8, 0xc                            
+   0x183DEB23A: and r8d, 0x1fffff                      
+   0x183DEB241: mov edx, r8d                           
+   0x183DEB244: shr rdx, 6                             
+   0x183DEB248: and r8d, 0x3f                          
+   0x183DEB24C: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB255: nop word ptr [rax + rax]               
+   0x183DEB260: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB268: mov rcx, rax                           
+   0x183DEB26B: bts rcx, r8                            
+   0x183DEB26F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB279: jne 0x183deb260                        
+   0x183DEB27B: mov rcx, qword ptr [rip + 0x2cda106]   0x186AC5388  ;= TypeInfo:AudioSourceManager
+   0x183DEB282: call 0x180601aa0                       
+   0x183DEB287: cmp dword ptr [rip + 0x305b1ba], 0     0x186E46448
+   0x183DEB28E: lea r8, [rdi + 0x190]                  
+   0x183DEB295: mov qword ptr [r8], rax                
+   0x183DEB298: mov dword ptr [rax + 0x38], 0x3f800000 
+   0x183DEB29F: mov dword ptr [rax + 0x3c], 0x3f800000 
+   0x183DEB2A6: je 0x183deb2eb                         
+   0x183DEB2A8: shr r8, 0xc                            
+   0x183DEB2AC: and r8d, 0x1fffff                      
+   0x183DEB2B3: mov edx, r8d                           
+   0x183DEB2B6: shr rdx, 6                             
+   0x183DEB2BA: and r8d, 0x3f                          
+   0x183DEB2BE: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB2C7: nop word ptr [rax + rax]               
+   0x183DEB2D0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB2D8: mov rcx, rax                           
+   0x183DEB2DB: bts rcx, r8                            
+   0x183DEB2DF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB2E9: jne 0x183deb2d0                        
+   0x183DEB2EB: mov rcx, qword ptr [rip + 0x2cda0b6]   0x186AC53A8  ;= TypeInfo:EventHandleManager
+   0x183DEB2F2: call 0x180601aa0                       
+   0x183DEB2F7: xor edx, edx                           
+   0x183DEB2F9: mov rcx, rax                           
+   0x183DEB2FC: mov rbx, rax                           
+   0x183DEB2FF: call 0x183bb95d0                       0x183BB95D0  ;= EventHandleManager()
+   0x183DEB304: cmp dword ptr [rip + 0x305b13d], 0     0x186E46448
+   0x183DEB30B: lea r8, [rdi + 0x210]                  
+   0x183DEB312: mov qword ptr [r8], rbx                
+   0x183DEB315: je 0x183deb35b                         
+   0x183DEB317: shr r8, 0xc                            
+   0x183DEB31B: and r8d, 0x1fffff                      
+   0x183DEB322: mov edx, r8d                           
+   0x183DEB325: shr rdx, 6                             
+   0x183DEB329: and r8d, 0x3f                          
+   0x183DEB32D: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB336: nop word ptr [rax + rax]               
+   0x183DEB340: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB348: mov rcx, rax                           
+   0x183DEB34B: bts rcx, r8                            
+   0x183DEB34F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB359: jne 0x183deb340                        
+   0x183DEB35B: mov rcx, qword ptr [rip + 0x2cda03e]   0x186AC53A0  ;= TypeInfo:Dictionary<int, object>
+   0x183DEB362: call 0x180601aa0                       
+   0x183DEB367: mov rdx, qword ptr [rip + 0x2cda02a]   0x186AC5398
+   0x183DEB36E: mov rcx, rax                           
+   0x183DEB371: mov rbx, rax                           
+   0x183DEB374: call 0x182ce7c90                       
+   0x183DEB379: cmp dword ptr [rip + 0x305b0c8], 0     0x186E46448
+   0x183DEB380: lea r8, [rdi + 0x218]                  
+   0x183DEB387: mov qword ptr [r8], rbx                
+   0x183DEB38A: je 0x183deb3cb                         
+   0x183DEB38C: shr r8, 0xc                            
+   0x183DEB390: and r8d, 0x1fffff                      
+   0x183DEB397: mov edx, r8d                           
+   0x183DEB39A: shr rdx, 6                             
+   0x183DEB39E: and r8d, 0x3f                          
+   0x183DEB3A2: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB3AB: nop dword ptr [rax + rax]              
+   0x183DEB3B0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB3B8: mov rcx, rax                           
+   0x183DEB3BB: bts rcx, r8                            
+   0x183DEB3BF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB3C9: jne 0x183deb3b0                        
+   0x183DEB3CB: mov rcx, qword ptr [rip + 0x2cd9ff6]   0x186AC53C8  ;= TypeInfo:NavigationStack
+   0x183DEB3D2: call 0x180601aa0                       
+   0x183DEB3D7: cmp byte ptr [rip + 0x306d7c9], 0      0x186E58BA7
+   0x183DEB3DE: mov rsi, rax                           
+   0x183DEB3E1: jne 0x183deb40c                        
+   0x183DEB3E3: lea rcx, [rip + 0x2d0fb36]             0x186AFAF20
+   0x183DEB3EA: call 0x18061cc00                       
+   0x183DEB3EF: lock or dword ptr [rsp], 0             
+   0x183DEB3F4: lea rcx, [rip + 0x2d0fb1d]             0x186AFAF18  ;= TypeInfo:List<INavigationStackable>
+   0x183DEB3FB: call 0x18061cc00                       
+   0x183DEB400: lock or dword ptr [rsp], 0             
+   0x183DEB405: mov byte ptr [rip + 0x306d79b], 1      0x186E58BA7
+   0x183DEB40C: mov rcx, qword ptr [rip + 0x2d0fb05]   0x186AFAF18  ;= TypeInfo:List<INavigationStackable>
+   0x183DEB413: call 0x180601aa0                       
+   0x183DEB418: mov rdx, qword ptr [rip + 0x2d0fb01]   0x186AFAF20
+   0x183DEB41F: mov rcx, rax                           
+   0x183DEB422: mov rbx, rax                           
+   0x183DEB425: call 0x1819a2160                       
+   0x183DEB42A: mov eax, dword ptr [rip + 0x305b018]   0x186E46448
+   0x183DEB430: lea r8, [rsi + 0x10]                   
+   0x183DEB434: mov qword ptr [r8], rbx                
+   0x183DEB437: test eax, eax                          
+   0x183DEB439: je 0x183deb481                         
+   0x183DEB43B: shr r8, 0xc                            
+   0x183DEB43F: and r8d, 0x1fffff                      
+   0x183DEB446: mov edx, r8d                           
+   0x183DEB449: shr rdx, 6                             
+   0x183DEB44D: and r8d, 0x3f                          
+   0x183DEB451: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB45A: nop word ptr [rax + rax]               
+   0x183DEB460: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB468: mov rcx, rax                           
+   0x183DEB46B: bts rcx, r8                            
+   0x183DEB46F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB479: jne 0x183deb460                        
+   0x183DEB47B: mov eax, dword ptr [rip + 0x305afc7]   0x186E46448
+   0x183DEB481: lea r8, [rdi + 0x220]                  
+   0x183DEB488: mov qword ptr [r8], rsi                
+   0x183DEB48B: test eax, eax                          
+   0x183DEB48D: je 0x183deb4cb                         
+   0x183DEB48F: shr r8, 0xc                            
+   0x183DEB493: and r8d, 0x1fffff                      
+   0x183DEB49A: mov edx, r8d                           
+   0x183DEB49D: shr rdx, 6                             
+   0x183DEB4A1: and r8d, 0x3f                          
+   0x183DEB4A5: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB4AE: nop                                    
+   0x183DEB4B0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB4B8: mov rcx, rax                           
+   0x183DEB4BB: bts rcx, r8                            
+   0x183DEB4BF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB4C9: jne 0x183deb4b0                        
+   0x183DEB4CB: mov rcx, qword ptr [rip + 0x2cd9e9e]   0x186AC5370  ;= TypeInfo:SimulationSignalEvents
+   0x183DEB4D2: lea rbx, [rdi + 0x228]                 
+   0x183DEB4D9: call 0x180601aa0                       
+   0x183DEB4DE: cmp dword ptr [rip + 0x305af63], 0     0x186E46448
+   0x183DEB4E5: mov qword ptr [rbx], rax               
+   0x183DEB4E8: je 0x183deb52b                         
+   0x183DEB4EA: shr rbx, 0xc                           
+   0x183DEB4EE: and ebx, 0x1fffff                      
+   0x183DEB4F4: mov edx, ebx                           
+   0x183DEB4F6: shr rdx, 6                             
+   0x183DEB4FA: and ebx, 0x3f                          
+   0x183DEB4FD: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB506: nop word ptr [rax + rax]               
+   0x183DEB510: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB518: mov rcx, rax                           
+   0x183DEB51B: bts rcx, rbx                           
+   0x183DEB51F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB529: jne 0x183deb510                        
+   0x183DEB52B: mov rcx, qword ptr [rip + 0x2cd9e26]   0x186AC5358  ;= TypeInfo:SignalRouter
+   0x183DEB532: call 0x180601aa0                       
+   0x183DEB537: xor edx, edx                           
+   0x183DEB539: mov rcx, rax                           
+   0x183DEB53C: mov rbx, rax                           
+   0x183DEB53F: call 0x183e57da0                       0x183E57DA0  ;= SignalRouter()
+   0x183DEB544: cmp dword ptr [rip + 0x305aefd], 0     0x186E46448
+   0x183DEB54B: lea r8, [rdi + 0x238]                  
+   0x183DEB552: mov qword ptr [r8], rbx                
+   0x183DEB555: je 0x183deb59b                         
+   0x183DEB557: shr r8, 0xc                            
+   0x183DEB55B: and r8d, 0x1fffff                      
+   0x183DEB562: mov edx, r8d                           
+   0x183DEB565: shr rdx, 6                             
+   0x183DEB569: and r8d, 0x3f                          
+   0x183DEB56D: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB576: nop word ptr [rax + rax]               
+   0x183DEB580: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB588: mov rcx, rax                           
+   0x183DEB58B: bts rcx, r8                            
+   0x183DEB58F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB599: jne 0x183deb580                        
+   0x183DEB59B: mov rcx, qword ptr [rip + 0x2d0f08e]   0x186AFA630  ;= TypeInfo:TailoredUXManager
+   0x183DEB5A2: lea rbx, [rdi + 0x248]                 
+   0x183DEB5A9: call 0x180601aa0                       
+   0x183DEB5AE: cmp dword ptr [rip + 0x305ae93], 0     0x186E46448
+   0x183DEB5B5: mov qword ptr [rbx], rax               
+   0x183DEB5B8: je 0x183deb5fb                         
+   0x183DEB5BA: shr rbx, 0xc                           
+   0x183DEB5BE: and ebx, 0x1fffff                      
+   0x183DEB5C4: mov edx, ebx                           
+   0x183DEB5C6: shr rdx, 6                             
+   0x183DEB5CA: and ebx, 0x3f                          
+   0x183DEB5CD: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB5D6: nop word ptr [rax + rax]               
+   0x183DEB5E0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB5E8: mov rcx, rax                           
+   0x183DEB5EB: bts rcx, rbx                           
+   0x183DEB5EF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB5F9: jne 0x183deb5e0                        
+   0x183DEB5FB: mov rcx, qword ptr [rip + 0x2cd9d8e]   0x186AC5390  ;= TypeInfo:CadenceManager
+   0x183DEB602: call 0x180601aa0                       
+   0x183DEB607: cmp byte ptr [rip + 0x306e6ba], 0      0x186E59CC8
+   0x183DEB60E: mov rsi, rax                           
+   0x183DEB611: jne 0x183deb63c                        
+   0x183DEB613: lea rcx, [rip + 0x2cd1526]             0x186ABCB40
+   0x183DEB61A: call 0x18061cc00                       
+   0x183DEB61F: lock or dword ptr [rsp], 0             
+   0x183DEB624: lea rcx, [rip + 0x2cd152d]             0x186ABCB58  ;= TypeInfo:Dictionary<CadenceHandle, RuntimeData>
+   0x183DEB62B: call 0x18061cc00                       
+   0x183DEB630: lock or dword ptr [rsp], 0             
+   0x183DEB635: mov byte ptr [rip + 0x306e68c], 1      0x186E59CC8
+   0x183DEB63C: mov rcx, qword ptr [rip + 0x2cd1515]   0x186ABCB58  ;= TypeInfo:Dictionary<CadenceHandle, RuntimeData>
+   0x183DEB643: call 0x180601aa0                       
+   0x183DEB648: mov rcx, qword ptr [rip + 0x2cd14f1]   0x186ABCB40
+   0x183DEB64F: mov rbx, rax                           
+   0x183DEB652: mov rdx, qword ptr [rcx + 0x20]        
+   0x183DEB656: mov rcx, qword ptr [rdx + 0xc0]        
+   0x183DEB65D: mov rcx, qword ptr [rcx]               
+   0x183DEB660: mov rcx, qword ptr [rcx + 0x20]        
+   0x183DEB664: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEB66B: mov rcx, qword ptr [rdx + 0x18]        
+   0x183DEB66F: call 0x182ccd580                       
+   0x183DEB674: test rax, rax                          
+   0x183DEB677: je 0x183deb6cb                         
+   0x183DEB679: cmp dword ptr [rip + 0x305adc8], 0     0x186E46448
+   0x183DEB680: lea r8, [rbx + 0x30]                   
+   0x183DEB684: mov qword ptr [r8], 0                  
+   0x183DEB68B: je 0x183deb6cb                         
+   0x183DEB68D: shr r8, 0xc                            
+   0x183DEB691: and r8d, 0x1fffff                      
+   0x183DEB698: mov edx, r8d                           
+   0x183DEB69B: shr rdx, 6                             
+   0x183DEB69F: and r8d, 0x3f                          
+   0x183DEB6A3: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB6AC: nop dword ptr [rax]                    
+   0x183DEB6B0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB6B8: mov rcx, rax                           
+   0x183DEB6BB: bts rcx, r8                            
+   0x183DEB6BF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB6C9: jne 0x183deb6b0                        
+   0x183DEB6CB: cmp dword ptr [rip + 0x305ad76], 0     0x186E46448
+   0x183DEB6D2: lea r8, [rsi + 0x18]                   
+   0x183DEB6D6: mov qword ptr [r8], rbx                
+   0x183DEB6D9: je 0x183deb71b                         
+   0x183DEB6DB: shr r8, 0xc                            
+   0x183DEB6DF: and r8d, 0x1fffff                      
+   0x183DEB6E6: mov edx, r8d                           
+   0x183DEB6E9: shr rdx, 6                             
+   0x183DEB6ED: and r8d, 0x3f                          
+   0x183DEB6F1: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB6FA: nop word ptr [rax + rax]               
+   0x183DEB700: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB708: mov rcx, rax                           
+   0x183DEB70B: bts rcx, r8                            
+   0x183DEB70F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB719: jne 0x183deb700                        
+   0x183DEB71B: cmp dword ptr [rip + 0x305ad26], 0     0x186E46448
+   0x183DEB722: lea r8, [rdi + 0x258]                  
+   0x183DEB729: mov qword ptr [r8], rsi                
+   0x183DEB72C: je 0x183deb76b                         
+   0x183DEB72E: shr r8, 0xc                            
+   0x183DEB732: and r8d, 0x1fffff                      
+   0x183DEB739: mov edx, r8d                           
+   0x183DEB73C: shr rdx, 6                             
+   0x183DEB740: and r8d, 0x3f                          
+   0x183DEB744: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB74D: nop dword ptr [rax]                    
+   0x183DEB750: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB758: mov rcx, rax                           
+   0x183DEB75B: bts rcx, r8                            
+   0x183DEB75F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB769: jne 0x183deb750                        
+   0x183DEB76B: mov rcx, qword ptr [rip + 0x2cd9a66]   0x186AC51D8  ;= TypeInfo:UnitAttackModifierDisplayCache
+   0x183DEB772: call 0x180601aa0                       
+   0x183DEB777: cmp byte ptr [rip + 0x306de9f], 0      0x186E5961D
+   0x183DEB77E: mov rsi, rax                           
+   0x183DEB781: jne 0x183deb7ac                        
+   0x183DEB783: lea rcx, [rip + 0x2d617f6]             0x186B4CF80
+   0x183DEB78A: call 0x18061cc00                       
+   0x183DEB78F: lock or dword ptr [rsp], 0             
+   0x183DEB794: lea rcx, [rip + 0x2d617d5]             0x186B4CF70  ;= TypeInfo:Dictionary<IntKey<UnitType>, List<UnitAttackModifierModel>>
+   0x183DEB79B: call 0x18061cc00                       
+   0x183DEB7A0: lock or dword ptr [rsp], 0             
+   0x183DEB7A5: mov byte ptr [rip + 0x306de71], 1      0x186E5961D
+   0x183DEB7AC: mov rcx, qword ptr [rip + 0x2d617bd]   0x186B4CF70  ;= TypeInfo:Dictionary<IntKey<UnitType>, List<UnitAttackModifierModel>>
+   0x183DEB7B3: call 0x180601aa0                       
+   0x183DEB7B8: mov rdx, qword ptr [rip + 0x2d617c1]   0x186B4CF80
+   0x183DEB7BF: mov rcx, rax                           
+   0x183DEB7C2: mov rbx, rax                           
+   0x183DEB7C5: call 0x182c8f320                       
+   0x183DEB7CA: mov eax, dword ptr [rip + 0x305ac78]   0x186E46448
+   0x183DEB7D0: lea r8, [rsi + 0x28]                   
+   0x183DEB7D4: mov qword ptr [r8], rbx                
+   0x183DEB7D7: test eax, eax                          
+   0x183DEB7D9: je 0x183deb821                         
+   0x183DEB7DB: shr r8, 0xc                            
+   0x183DEB7DF: and r8d, 0x1fffff                      
+   0x183DEB7E6: mov edx, r8d                           
+   0x183DEB7E9: shr rdx, 6                             
+   0x183DEB7ED: and r8d, 0x3f                          
+   0x183DEB7F1: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB7FA: nop word ptr [rax + rax]               
+   0x183DEB800: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB808: mov rcx, rax                           
+   0x183DEB80B: bts rcx, r8                            
+   0x183DEB80F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB819: jne 0x183deb800                        
+   0x183DEB81B: mov eax, dword ptr [rip + 0x305ac27]   0x186E46448
+   0x183DEB821: lea r8, [rdi + 0x260]                  
+   0x183DEB828: mov qword ptr [r8], rsi                
+   0x183DEB82B: test eax, eax                          
+   0x183DEB82D: je 0x183deb86b                         
+   0x183DEB82F: shr r8, 0xc                            
+   0x183DEB833: and r8d, 0x1fffff                      
+   0x183DEB83A: mov edx, r8d                           
+   0x183DEB83D: shr rdx, 6                             
+   0x183DEB841: and r8d, 0x3f                          
+   0x183DEB845: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB84E: nop                                    
+   0x183DEB850: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB858: mov rcx, rax                           
+   0x183DEB85B: bts rcx, r8                            
+   0x183DEB85F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB869: jne 0x183deb850                        
+   0x183DEB86B: mov rcx, qword ptr [rip + 0x2cd9aee]   0x186AC5360  ;= TypeInfo:SimTimeScheduler
+   0x183DEB872: call 0x180601aa0                       
+   0x183DEB877: cmp byte ptr [rip + 0x306d6dd], 0      0x186E58F5B
+   0x183DEB87E: mov rbp, rax                           
+   0x183DEB881: jne 0x183deb8ac                        
+   0x183DEB883: lea rcx, [rip + 0x2d35566]             0x186B20DF0
+   0x183DEB88A: call 0x18061cc00                       
+   0x183DEB88F: lock or dword ptr [rsp], 0             
+   0x183DEB894: lea rcx, [rip + 0x2d35565]             0x186B20E00  ;= TypeInfo:PriorityQueue<IScheduleTask, int>
+   0x183DEB89B: call 0x18061cc00                       
+   0x183DEB8A0: lock or dword ptr [rsp], 0             
+   0x183DEB8A5: mov byte ptr [rip + 0x306d6af], 1      0x186E58F5B
+   0x183DEB8AC: mov rcx, qword ptr [rip + 0x2d3554d]   0x186B20E00  ;= TypeInfo:PriorityQueue<IScheduleTask, int>
+   0x183DEB8B3: call 0x180601aa0                       
+   0x183DEB8B8: mov r14, qword ptr [rip + 0x2d35531]   0x186B20DF0
+   0x183DEB8BF: mov rsi, rax                           
+   0x183DEB8C2: lea rbx, [rax + 0x10]                  
+   0x183DEB8C6: mov rcx, qword ptr [r14 + 0x20]        
+   0x183DEB8CA: mov rdx, qword ptr [rcx + 0xc0]        
+   0x183DEB8D1: mov rcx, qword ptr [rdx]               
+   0x183DEB8D4: call 0x180047330                       
+   0x183DEB8D9: cmp dword ptr [rip + 0x305ab68], 0     0x186E46448
+   0x183DEB8E0: mov qword ptr [rbx], rax               
+   0x183DEB8E3: je 0x183deb91c                         
+   0x183DEB8E5: shr rbx, 0xc                           
+   0x183DEB8E9: and ebx, 0x1fffff                      
+   0x183DEB8EF: mov edx, ebx                           
+   0x183DEB8F1: shr rdx, 6                             
+   0x183DEB8F5: and ebx, 0x3f                          
+   0x183DEB8F8: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB901: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB909: mov rcx, rax                           
+   0x183DEB90C: bts rcx, rbx                           
+   0x183DEB910: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB91A: jne 0x183deb901                        
+   0x183DEB91C: mov rax, qword ptr [r14 + 0x20]        
+   0x183DEB920: lea rbx, [rsi + 0x18]                  
+   0x183DEB924: mov rcx, qword ptr [rax + 0xc0]        
+   0x183DEB92B: mov rdx, qword ptr [rcx + 0x18]        
+   0x183DEB92F: xor ecx, ecx                           
+   0x183DEB931: call 0x1802456c0                       
+   0x183DEB936: mov qword ptr [rbx], rax               
+   0x183DEB939: mov eax, dword ptr [rip + 0x305ab09]   0x186E46448
+   0x183DEB93F: test eax, eax                          
+   0x183DEB941: je 0x183deb981                         
+   0x183DEB943: shr rbx, 0xc                           
+   0x183DEB947: and ebx, 0x1fffff                      
+   0x183DEB94D: mov edx, ebx                           
+   0x183DEB94F: shr rdx, 6                             
+   0x183DEB953: and ebx, 0x3f                          
+   0x183DEB956: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB95F: nop                                    
+   0x183DEB960: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB968: mov rcx, rax                           
+   0x183DEB96B: bts rcx, rbx                           
+   0x183DEB96F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB979: jne 0x183deb960                        
+   0x183DEB97B: mov eax, dword ptr [rip + 0x305aac7]   0x186E46448
+   0x183DEB981: mov qword ptr [rbp + 0x20], rsi        
+   0x183DEB985: lea r8, [rbp + 0x20]                   
+   0x183DEB989: test eax, eax                          
+   0x183DEB98B: je 0x183deb9d1                         
+   0x183DEB98D: shr r8, 0xc                            
+   0x183DEB991: and r8d, 0x1fffff                      
+   0x183DEB998: mov edx, r8d                           
+   0x183DEB99B: shr rdx, 6                             
+   0x183DEB99F: and r8d, 0x3f                          
+   0x183DEB9A3: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB9AC: nop dword ptr [rax]                    
+   0x183DEB9B0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB9B8: mov rcx, rax                           
+   0x183DEB9BB: bts rcx, r8                            
+   0x183DEB9BF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEB9C9: jne 0x183deb9b0                        
+   0x183DEB9CB: mov eax, dword ptr [rip + 0x305aa77]   0x186E46448
+   0x183DEB9D1: lea r8, [rdi + 0x268]                  
+   0x183DEB9D8: mov qword ptr [r8], rbp                
+   0x183DEB9DB: test eax, eax                          
+   0x183DEB9DD: je 0x183deba1b                         
+   0x183DEB9DF: shr r8, 0xc                            
+   0x183DEB9E3: and r8d, 0x1fffff                      
+   0x183DEB9EA: mov edx, r8d                           
+   0x183DEB9ED: shr rdx, 6                             
+   0x183DEB9F1: and r8d, 0x3f                          
+   0x183DEB9F5: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEB9FE: nop                                    
+   0x183DEBA00: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBA08: mov rcx, rax                           
+   0x183DEBA0B: bts rcx, r8                            
+   0x183DEBA0F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBA19: jne 0x183deba00                        
+   0x183DEBA1B: mov rcx, qword ptr [rip + 0x2cd97c6]   0x186AC51E8  ;= TypeInfo:UnitPresentationFactory
+   0x183DEBA22: lea rbx, [rdi + 0x270]                 
+   0x183DEBA29: call 0x180601aa0                       
+   0x183DEBA2E: cmp dword ptr [rip + 0x305aa13], 0     0x186E46448
+   0x183DEBA35: mov qword ptr [rbx], rax               
+   0x183DEBA38: je 0x183deba7b                         
+   0x183DEBA3A: shr rbx, 0xc                           
+   0x183DEBA3E: and ebx, 0x1fffff                      
+   0x183DEBA44: mov edx, ebx                           
+   0x183DEBA46: shr rdx, 6                             
+   0x183DEBA4A: and ebx, 0x3f                          
+   0x183DEBA4D: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBA56: nop word ptr [rax + rax]               
+   0x183DEBA60: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBA68: mov rcx, rax                           
+   0x183DEBA6B: bts rcx, rbx                           
+   0x183DEBA6F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBA79: jne 0x183deba60                        
+   0x183DEBA7B: mov rcx, qword ptr [rip + 0x2d570ae]   0x186B42B30  ;= TypeInfo:BugsnagCrashReporter
+   0x183DEBA82: call 0x180601aa0                       
+   0x183DEBA87: cmp byte ptr [rip + 0x306d9f5], 0      0x186E59483
+   0x183DEBA8E: mov rsi, rax                           
+   0x183DEBA91: jne 0x183debabc                        
+   0x183DEBA93: lea rcx, [rip + 0x2d56fd6]             0x186B42A70
+   0x183DEBA9A: call 0x18061cc00                       
+   0x183DEBA9F: lock or dword ptr [rsp], 0             
+   0x183DEBAA4: lea rcx, [rip + 0x2d56fbd]             0x186B42A68  ;= TypeInfo:Dictionary<CrashEnricherRegistrationToken, Func<IEvent, bool>>
+   0x183DEBAAB: call 0x18061cc00                       
+   0x183DEBAB0: lock or dword ptr [rsp], 0             
+   0x183DEBAB5: mov byte ptr [rip + 0x306d9c7], 1      0x186E59483
+   0x183DEBABC: mov rcx, qword ptr [rip + 0x2d56fa5]   0x186B42A68  ;= TypeInfo:Dictionary<CrashEnricherRegistrationToken, Func<IEvent, bool>>
+   0x183DEBAC3: call 0x180601aa0                       
+   0x183DEBAC8: mov rdx, qword ptr [rip + 0x2d56fa1]   0x186B42A70
+   0x183DEBACF: mov rcx, rax                           
+   0x183DEBAD2: mov rbx, rax                           
+   0x183DEBAD5: call 0x182d27840                       
+   0x183DEBADA: mov eax, dword ptr [rip + 0x305a968]   0x186E46448
+   0x183DEBAE0: lea r8, [rsi + 0x10]                   
+   0x183DEBAE4: mov qword ptr [r8], rbx                
+   0x183DEBAE7: test eax, eax                          
+   0x183DEBAE9: je 0x183debb31                         
+   0x183DEBAEB: shr r8, 0xc                            
+   0x183DEBAEF: and r8d, 0x1fffff                      
+   0x183DEBAF6: mov edx, r8d                           
+   0x183DEBAF9: shr rdx, 6                             
+   0x183DEBAFD: and r8d, 0x3f                          
+   0x183DEBB01: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBB0A: nop word ptr [rax + rax]               
+   0x183DEBB10: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBB18: mov rcx, rax                           
+   0x183DEBB1B: bts rcx, r8                            
+   0x183DEBB1F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBB29: jne 0x183debb10                        
+   0x183DEBB2B: mov eax, dword ptr [rip + 0x305a917]   0x186E46448
+   0x183DEBB31: lea r8, [rdi + 0x278]                  
+   0x183DEBB38: mov qword ptr [r8], rsi                
+   0x183DEBB3B: test eax, eax                          
+   0x183DEBB3D: je 0x183debb7b                         
+   0x183DEBB3F: shr r8, 0xc                            
+   0x183DEBB43: and r8d, 0x1fffff                      
+   0x183DEBB4A: mov edx, r8d                           
+   0x183DEBB4D: shr rdx, 6                             
+   0x183DEBB51: and r8d, 0x3f                          
+   0x183DEBB55: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBB5E: nop                                    
+   0x183DEBB60: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBB68: mov rcx, rax                           
+   0x183DEBB6B: bts rcx, r8                            
+   0x183DEBB6F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBB79: jne 0x183debb60                        
+   0x183DEBB7B: mov rcx, qword ptr [rip + 0x2cd977e]   0x186AC5300  ;= TypeInfo:RGameInitialState
+   0x183DEBB82: call 0x180601aa0                       
+   0x183DEBB87: cmp byte ptr [rip + 0x306e293], 0      0x186E59E21
+   0x183DEBB8E: mov rbx, rax                           
+   0x183DEBB91: jne 0x183debbab                        
+   0x183DEBB93: lea rcx, [rip + 0x2cd96ce]             0x186AC5268
+   0x183DEBB9A: call 0x18061cc00                       
+   0x183DEBB9F: lock or dword ptr [rsp], 0             
+   0x183DEBBA4: mov byte ptr [rip + 0x306e276], 1      0x186E59E21
+   0x183DEBBAB: cmp dword ptr [rip + 0x305a896], 0     0x186E46448
+   0x183DEBBB2: lea r8, [rdi + 0x2b8]                  
+   0x183DEBBB9: mov qword ptr [r8], rbx                
+   0x183DEBBBC: je 0x183debbfb                         
+   0x183DEBBBE: shr r8, 0xc                            
+   0x183DEBBC2: and r8d, 0x1fffff                      
+   0x183DEBBC9: mov edx, r8d                           
+   0x183DEBBCC: shr rdx, 6                             
+   0x183DEBBD0: and r8d, 0x3f                          
+   0x183DEBBD4: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBBDD: nop dword ptr [rax]                    
+   0x183DEBBE0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBBE8: mov rcx, rax                           
+   0x183DEBBEB: bts rcx, r8                            
+   0x183DEBBEF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBBF9: jne 0x183debbe0                        
+   0x183DEBBFB: mov rcx, qword ptr [rip + 0x2cd971e]   0x186AC5320  ;= TypeInfo:RGameMainMenuState
+   0x183DEBC02: call 0x180601aa0                       
+   0x183DEBC07: cmp byte ptr [rip + 0x306e21b], 0      0x186E59E29
+   0x183DEBC0E: mov rbx, rax                           
+   0x183DEBC11: jne 0x183debc2b                        
+   0x183DEBC13: lea rcx, [rip + 0x2cd964e]             0x186AC5268
+   0x183DEBC1A: call 0x18061cc00                       
+   0x183DEBC1F: lock or dword ptr [rsp], 0             
+   0x183DEBC24: mov byte ptr [rip + 0x306e1fe], 1      0x186E59E29
+   0x183DEBC2B: cmp dword ptr [rip + 0x305a816], 0     0x186E46448
+   0x183DEBC32: lea r8, [rdi + 0x2c0]                  
+   0x183DEBC39: mov qword ptr [r8], rbx                
+   0x183DEBC3C: je 0x183debc7b                         
+   0x183DEBC3E: shr r8, 0xc                            
+   0x183DEBC42: and r8d, 0x1fffff                      
+   0x183DEBC49: mov edx, r8d                           
+   0x183DEBC4C: shr rdx, 6                             
+   0x183DEBC50: and r8d, 0x3f                          
+   0x183DEBC54: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBC5D: nop dword ptr [rax]                    
+   0x183DEBC60: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBC68: mov rcx, rax                           
+   0x183DEBC6B: bts rcx, r8                            
+   0x183DEBC6F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBC79: jne 0x183debc60                        
+   0x183DEBC7B: mov rcx, qword ptr [rip + 0x2cd96ae]   0x186AC5330  ;= TypeInfo:RGamePredictJoiningGameState
+   0x183DEBC82: call 0x180601aa0                       
+   0x183DEBC87: cmp byte ptr [rip + 0x306e1a0], 0      0x186E59E2E
+   0x183DEBC8E: mov rbx, rax                           
+   0x183DEBC91: jne 0x183debcab                        
+   0x183DEBC93: lea rcx, [rip + 0x2cd95ce]             0x186AC5268
+   0x183DEBC9A: call 0x18061cc00                       
+   0x183DEBC9F: lock or dword ptr [rsp], 0             
+   0x183DEBCA4: mov byte ptr [rip + 0x306e183], 1      0x186E59E2E
+   0x183DEBCAB: cmp dword ptr [rip + 0x305a796], 0     0x186E46448
+   0x183DEBCB2: lea r8, [rdi + 0x2c8]                  
+   0x183DEBCB9: mov qword ptr [r8], rbx                
+   0x183DEBCBC: je 0x183debcfb                         
+   0x183DEBCBE: shr r8, 0xc                            
+   0x183DEBCC2: and r8d, 0x1fffff                      
+   0x183DEBCC9: mov edx, r8d                           
+   0x183DEBCCC: shr rdx, 6                             
+   0x183DEBCD0: and r8d, 0x3f                          
+   0x183DEBCD4: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBCDD: nop dword ptr [rax]                    
+   0x183DEBCE0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBCE8: mov rcx, rax                           
+   0x183DEBCEB: bts rcx, r8                            
+   0x183DEBCEF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBCF9: jne 0x183debce0                        
+   0x183DEBCFB: mov rcx, qword ptr [rip + 0x2cd9606]   0x186AC5308  ;= TypeInfo:RGameJoiningGameState
+   0x183DEBD02: call 0x180601aa0                       
+   0x183DEBD07: cmp byte ptr [rip + 0x306e123], 0      0x186E59E31
+   0x183DEBD0E: mov rbx, rax                           
+   0x183DEBD11: jne 0x183debd2b                        
+   0x183DEBD13: lea rcx, [rip + 0x2cd954e]             0x186AC5268
+   0x183DEBD1A: call 0x18061cc00                       
+   0x183DEBD1F: lock or dword ptr [rsp], 0             
+   0x183DEBD24: mov byte ptr [rip + 0x306e106], 1      0x186E59E31
+   0x183DEBD2B: cmp dword ptr [rip + 0x305a716], 0     0x186E46448
+   0x183DEBD32: lea r8, [rdi + 0x2d0]                  
+   0x183DEBD39: mov qword ptr [r8], rbx                
+   0x183DEBD3C: je 0x183debd7b                         
+   0x183DEBD3E: shr r8, 0xc                            
+   0x183DEBD42: and r8d, 0x1fffff                      
+   0x183DEBD49: mov edx, r8d                           
+   0x183DEBD4C: shr rdx, 6                             
+   0x183DEBD50: and r8d, 0x3f                          
+   0x183DEBD54: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBD5D: nop dword ptr [rax]                    
+   0x183DEBD60: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBD68: mov rcx, rax                           
+   0x183DEBD6B: bts rcx, r8                            
+   0x183DEBD6F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBD79: jne 0x183debd60                        
+   0x183DEBD7B: mov rcx, qword ptr [rip + 0x2cd958e]   0x186AC5310  ;= TypeInfo:RGameLoadingGameState
+   0x183DEBD82: call 0x180601aa0                       
+   0x183DEBD87: cmp byte ptr [rip + 0x306e0a8], 0      0x186E59E36
+   0x183DEBD8E: mov rbx, rax                           
+   0x183DEBD91: jne 0x183debdab                        
+   0x183DEBD93: lea rcx, [rip + 0x2cd94ce]             0x186AC5268
+   0x183DEBD9A: call 0x18061cc00                       
+   0x183DEBD9F: lock or dword ptr [rsp], 0             
+   0x183DEBDA4: mov byte ptr [rip + 0x306e08b], 1      0x186E59E36
+   0x183DEBDAB: cmp dword ptr [rip + 0x305a696], 0     0x186E46448
+   0x183DEBDB2: lea r8, [rdi + 0x2d8]                  
+   0x183DEBDB9: mov qword ptr [r8], rbx                
+   0x183DEBDBC: je 0x183debdfb                         
+   0x183DEBDBE: shr r8, 0xc                            
+   0x183DEBDC2: and r8d, 0x1fffff                      
+   0x183DEBDC9: mov edx, r8d                           
+   0x183DEBDCC: shr rdx, 6                             
+   0x183DEBDD0: and r8d, 0x3f                          
+   0x183DEBDD4: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBDDD: nop dword ptr [rax]                    
+   0x183DEBDE0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBDE8: mov rcx, rax                           
+   0x183DEBDEB: bts rcx, r8                            
+   0x183DEBDEF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBDF9: jne 0x183debde0                        
+   0x183DEBDFB: mov rcx, qword ptr [rip + 0x2cd9516]   0x186AC5318  ;= TypeInfo:RGameLoadingGameUIState
+   0x183DEBE02: call 0x180601aa0                       
+   0x183DEBE07: cmp byte ptr [rip + 0x306e02d], 0      0x186E59E3B
+   0x183DEBE0E: mov rbx, rax                           
+   0x183DEBE11: jne 0x183debe2b                        
+   0x183DEBE13: lea rcx, [rip + 0x2cd944e]             0x186AC5268
+   0x183DEBE1A: call 0x18061cc00                       
+   0x183DEBE1F: lock or dword ptr [rsp], 0             
+   0x183DEBE24: mov byte ptr [rip + 0x306e010], 1      0x186E59E3B
+   0x183DEBE2B: cmp dword ptr [rip + 0x305a616], 0     0x186E46448
+   0x183DEBE32: lea r8, [rdi + 0x2e0]                  
+   0x183DEBE39: mov qword ptr [r8], rbx                
+   0x183DEBE3C: je 0x183debe7b                         
+   0x183DEBE3E: shr r8, 0xc                            
+   0x183DEBE42: and r8d, 0x1fffff                      
+   0x183DEBE49: mov edx, r8d                           
+   0x183DEBE4C: shr rdx, 6                             
+   0x183DEBE50: and r8d, 0x3f                          
+   0x183DEBE54: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBE5D: nop dword ptr [rax]                    
+   0x183DEBE60: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBE68: mov rcx, rax                           
+   0x183DEBE6B: bts rcx, r8                            
+   0x183DEBE6F: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBE79: jne 0x183debe60                        
+   0x183DEBE7B: mov rcx, qword ptr [rip + 0x2cd9476]   0x186AC52F8  ;= TypeInfo:RGameInGameState
+   0x183DEBE82: call 0x180601aa0                       
+   0x183DEBE87: cmp byte ptr [rip + 0x306dfb1], 0      0x186E59E3F
+   0x183DEBE8E: mov rbx, rax                           
+   0x183DEBE91: jne 0x183debeab                        
+   0x183DEBE93: lea rcx, [rip + 0x2cd93ce]             0x186AC5268
+   0x183DEBE9A: call 0x18061cc00                       
+   0x183DEBE9F: lock or dword ptr [rsp], 0             
+   0x183DEBEA4: mov byte ptr [rip + 0x306df94], 1      0x186E59E3F
+   0x183DEBEAB: cmp dword ptr [rip + 0x305a596], 0     0x186E46448
+   0x183DEBEB2: lea r8, [rdi + 0x2e8]                  
+   0x183DEBEB9: mov qword ptr [r8], rbx                
+   0x183DEBEBC: je 0x183debefb                         
+   0x183DEBEBE: shr r8, 0xc                            
+   0x183DEBEC2: and r8d, 0x1fffff                      
+   0x183DEBEC9: mov edx, r8d                           
+   0x183DEBECC: shr rdx, 6                             
+   0x183DEBED0: and r8d, 0x3f                          
+   0x183DEBED4: prefetchw byte ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBEDD: nop dword ptr [rax]                    
+   0x183DEBEE0: mov rax, qword ptr [r15 + rdx*8 + 0x462e0] 
+   0x183DEBEE8: mov rcx, rax                           
+   0x183DEBEEB: bts rcx, r8                            
+   0x183DEBEEF: lock cmpxchg qword ptr [r15 + rdx*8 + 0x462e0], rcx 
+   0x183DEBEF9: jne 0x183debee0                        
+   0x183DEBEFB: mov rcx, qword ptr [rip + 0x2cd9426]   0x186AC5328  ;= TypeInfo:RGamePostGameState
+   0x183DEBF02: call 0x180601aa0                       
+   0x183DEBF07: cmp byte ptr [rip + 0x306df38], 0      0x186E59E46
+   0x183DEBF0E: mov rbx, rax                           
+   0x183DEBF11: jne 0x183debf2b                        
+   0x183DEBF13: lea rcx, [rip + 0x2cd934e]             0x186AC5268
+   0x183DEBF1A: call 0x18061cc00                       
+   0x183DEBF1F: lock or dword ptr [rsp], 0             
+   0x183DEBF24: mov byte ptr [rip + 0x306df1b], 1      0x186E59E46
+   0x183DEBF2B: lea rcx, [rdi + 0x2f0]                 
+   0x183DEBF32: mov qword ptr [rcx], rbx               
+   0x183DEBF35: call 0x1805b3e30                       
+   0x183DEBF3A: mov rcx, qword ptr [rip + 0x2cd9407]   0x186AC5348  ;= TypeInfo:RGameTutorial01State
+   0x183DEBF41: call 0x180601aa0                       
+   0x183DEBF46: cmp byte ptr [rip + 0x306defa], 0      0x186E59E47
+   0x183DEBF4D: mov rbx, rax                           
+   0x183DEBF50: jne 0x183debf6a                        
+   0x183DEBF52: lea rcx, [rip + 0x2cd930f]             0x186AC5268
+   0x183DEBF59: call 0x18061cc00                       
+   0x183DEBF5E: lock or dword ptr [rsp], 0             
+   0x183DEBF63: mov byte ptr [rip + 0x306dedd], 1      0x186E59E47
+   0x183DEBF6A: lea rcx, [rdi + 0x2f8]                 
+   0x183DEBF71: mov qword ptr [rcx], rbx               
+   0x183DEBF74: call 0x1805b3e30                       
+   0x183DEBF79: mov rcx, qword ptr [rip + 0x2cd93d0]   0x186AC5350  ;= TypeInfo:RGameTutorial02State
+   0x183DEBF80: call 0x180601aa0                       
+   0x183DEBF85: cmp byte ptr [rip + 0x306debb], 0      0x186E59E47
+   0x183DEBF8C: mov rbx, rax                           
+   0x183DEBF8F: jne 0x183debfa9                        
+   0x183DEBF91: lea rcx, [rip + 0x2cd92d0]             0x186AC5268
+   0x183DEBF98: call 0x18061cc00                       
+   0x183DEBF9D: lock or dword ptr [rsp], 0             
+   0x183DEBFA2: mov byte ptr [rip + 0x306de9e], 1      0x186E59E47
+   0x183DEBFA9: lea rcx, [rdi + 0x300]                 
+   0x183DEBFB0: mov qword ptr [rcx], rbx               
+   0x183DEBFB3: call 0x1805b3e30                       
+   0x183DEBFB8: mov rcx, qword ptr [rip + 0x2cd9379]   0x186AC5338  ;= TypeInfo:RGameReplayFileState
+   0x183DEBFBF: call 0x180601aa0                       
+   0x183DEBFC4: cmp byte ptr [rip + 0x306deb0], 0      0x186E59E7B
+   0x183DEBFCB: mov rbx, rax                           
+   0x183DEBFCE: jne 0x183debfe8                        
+   0x183DEBFD0: lea rcx, [rip + 0x2cd9291]             0x186AC5268
+   0x183DEBFD7: call 0x18061cc00                       
+   0x183DEBFDC: lock or dword ptr [rsp], 0             
+   0x183DEBFE1: mov byte ptr [rip + 0x306de93], 1      0x186E59E7B
+   0x183DEBFE8: lea rcx, [rdi + 0x308]                 
+   0x183DEBFEF: mov qword ptr [rcx], rbx               
+   0x183DEBFF2: call 0x1805b3e30                       
+   0x183DEBFF7: mov rcx, qword ptr [rip + 0x2cd9342]   0x186AC5340  ;= TypeInfo:RGameReplaySmokeTestState
+   0x183DEBFFE: call 0x180601aa0                       
+   0x183DEC003: cmp byte ptr [rip + 0x306de74], 0      0x186E59E7E
+   0x183DEC00A: mov rbx, rax                           
+   0x183DEC00D: jne 0x183dec027                        
+   0x183DEC00F: lea rcx, [rip + 0x2cd9252]             0x186AC5268
+   0x183DEC016: call 0x18061cc00                       
+   0x183DEC01B: lock or dword ptr [rsp], 0             
+   0x183DEC020: mov byte ptr [rip + 0x306de57], 1      0x186E59E7E
+   0x183DEC027: lea rcx, [rdi + 0x310]                 
+   0x183DEC02E: mov qword ptr [rcx], rbx               
+   0x183DEC031: call 0x1805b3e30                       
+   0x183DEC036: mov rcx, qword ptr [rip + 0x2cd939b]   0x186AC53D8  ;= TypeInfo:RGameAiSmokeTestState
+   0x183DEC03D: call 0x180601aa0                       
+   0x183DEC042: cmp byte ptr [rip + 0x306de3c], 0      0x186E59E85
+   0x183DEC049: mov rbx, rax                           
+   0x183DEC04C: jne 0x183dec066                        
+   0x183DEC04E: lea rcx, [rip + 0x2cd9213]             0x186AC5268
+   0x183DEC055: call 0x18061cc00                       
+   0x183DEC05A: lock or dword ptr [rsp], 0             
+   0x183DEC05F: mov byte ptr [rip + 0x306de1f], 1      0x186E59E85
+   0x183DEC066: lea rcx, [rdi + 0x318]                 
+   0x183DEC06D: mov dword ptr [rbx + 0x24], 0x41f00000 
+   0x183DEC074: mov qword ptr [rcx], rbx               
+   0x183DEC077: call 0x1805b3e30                       
+   0x183DEC07C: mov rdx, qword ptr [rip + 0x2cd92e5]   0x186AC5368
+   0x183DEC083: mov rcx, rdi                           
+   0x183DEC086: mov rbx, qword ptr [rsp + 0x40]        
+   0x183DEC08B: mov rbp, qword ptr [rsp + 0x48]        
+   0x183DEC090: mov rsi, qword ptr [rsp + 0x50]        
+   0x183DEC095: add rsp, 0x20                          
+   0x183DEC099: pop r15                                
+   0x183DEC09B: pop r14                                
+   0x183DEC09D: pop rdi                                
+   0x183DEC09E: jmp 0x1806e40d0                        0x1806E40D0  ;= AIPlayer()
+   0x183DEC0A3: int3                                   
+   0x183DEC0A4: int3                                   
+   0x183DEC0A5: int3                                   
+   0x183DEC0A6: int3                                   
+   0x183DEC0A7: int3                                   
+   0x183DEC0A8: int3                                   
+   0x183DEC0A9: int3                                   
+   0x183DEC0AA: int3                                   
+   0x183DEC0AB: int3                                   
+   0x183DEC0AC: int3                                   
+   0x183DEC0AD: int3                                   
+   0x183DEC0AE: int3                                   
+   0x183DEC0AF: int3                                   

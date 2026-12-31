@@ -1,0 +1,96 @@
+===== BindButtonToInputAction (class) Uncapped
+ =====
+  F protected Button _button; //Field offset: 0x50
+  F private bool _canShowHighlight; //Field offset: 0x58
+  F protected UIHighlightBehaviour _optionalHighlightBehaviour; //Field offset: 0x60
+  M public BindButtonToInputAction() { }
+  M protected virtual void Awake() { }
+  M protected virtual Selectable get_Button() { }
+  M protected void InitButtonVisual() { }
+  M protected virtual void PerformButtonDown(ButtonActivationInfo buttonActivationInfo) { }
+  M protected virtual void PerformButtonUp(ButtonActivationInfo buttonActivationInfo) { }
+  M protected override void RefreshButtonVisual() { }
+  M protected virtual void RegisterButtonActionListener() { }
+  M protected override bool ShouldHighlight() { }
+  M protected virtual void UnregisterButtonActionListener() { }
+
+===== CameraShakeEventData (class) Uncapped
+ =====
+  F public float ShakeDuration; //Field offset: 0x18
+  F public float ShakeAmount; //Field offset: 0x1C
+  F public float DecreaseFactor; //Field offset: 0x20
+  M public CameraShakeEventData() { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== ColliderFilter (class) Uncapped
+ =====
+  F public const Flags AllFlags = 15; //Field offset: 0x0
+  F private Collider _collider; //Field offset: 0x10
+  F private Flags _flags; //Field offset: 0x18
+  M public ColliderFilter(Collider collider) { }
+  M public Collider get_Collider() { }
+  M public Flags get_ColliderFlags() { }
+
+===== ColliderFilterComponent (class) Uncapped
+ =====
+  F public ColliderFilter[] ColliderFilters; //Field offset: 0x20
+  M public ColliderFilterComponent() { }
+
+===== InputActionBindingPair (struct) Uncapped
+ =====
+  F public IntKey<InputActionElement> InputActionIntKey; //Field offset: 0x0
+  F public int BindingIndex; //Field offset: 0x4
+
+===== InputActionElement (class) Uncapped
+ =====
+  F public string Name; //Field offset: 0x18
+  F public InputActionReference InputAction; //Field offset: 0x20
+  M public InputActionElement() { }
+  M public virtual string GetName() { }
+
+===== MapEventOwner (class) Uncapped
+ =====
+  F protected EventOwnerComponent _eventOwnerComponent; //Field offset: 0x20
+  F protected IGameDependenciesProvider _dependencies; //Field offset: 0x28
+  F protected EventHandleManager _eventHandleManager; //Field offset: 0x30
+  M public MapEventOwner() { }
+  M public override void Init(uint armyId) { }
+  M public override void Init() { }
+  M public override void Release() { }
+  M protected void TriggerEvent(IUnitEventData eventData) { }
+
+===== MapInputCastPositionResolver (class) Uncapped
+ =====
+  M public MapInputCastPositionResolver() { }
+
+===== MapMarkerDefExtension (class) Uncapped
+ =====
+  F public MapMarkerDef mapMarkerDef; //Field offset: 0x10
+  M public <>c__DisplayClass0_0() { }
+  M internal bool <FindMarker>b__0(Marker x) { }
+  M public static Nullable<Marker> FindMarker(MapMarkerDef mapMarkerDef, Simulation simulation, uint povArmyId, uint povAllianceId) { }
+
+===== MapTechBuildingPositionResolver (class) Uncapped
+ =====
+  F private TechBuilding _techBuilding; //Field offset: 0x10
+  M public MapTechBuildingPositionResolver() { }
+
+===== PresentationEventMarker (class) Uncapped
+ =====
+  F public string Comment; //Field offset: 0x28
+  F public IntKey<PresentationLabel> Label; //Field offset: 0x30
+  M public PresentationEventMarker() { }
+
+===== SignalInputAction (class) Uncapped
+ =====
+  F public PlayerInput StreamId; //Field offset: 0x10
+  F public InputActionReference InputAction; //Field offset: 0x18
+  F private SignalStream _stream; //Field offset: 0x20
+  M public SignalInputAction() { }
+  M public void Subscribe() { }
+  M public void Unsubscribe() { }
+
+===== SignalInputSubscriber (class) Uncapped
+ =====
+  M public SignalInputSubscriber() { }
+

@@ -1,0 +1,20 @@
+Commande :
+  C:\Users\lego37\AppData\Local\Programs\Python\Python311\python.exe ^
+    E:\Battle Aces (Beta)\work\serveur\analysis\grpc_pool_probe.py ^
+    --attach --port 10151 --status-port 10152 --hold 5 --expect free
+
+Sortie (29/10/2026, copie PID 58308, client retail connecté) :
+
+serveur  : deja lance, cible 127.0.0.1:10151 (statut 10152)
+avant test : 1 session(s) front, 3 flux actif(s), pool=32
+flux 1/5 ouvert (sessions=2)
+flux 2/5 ouvert (sessions=3)
+flux 3/5 ouvert (sessions=4)
+flux 4/5 ouvert (sessions=5)
+flux 5/5 ouvert (sessions=6)
+temoin avec 5 flux de test (8 au total) : ok en 0.00 s
+un flux libere (sessions=5)
+temoin apres liberation : ok en 0.00 s (1 environnement(s))
+
+VERDICT : pool sature=False, requete liberee=True (attendu=free)
+  -> pool dimensionne : 8 flux au total laissent encore de la place, la requete temoin repond.

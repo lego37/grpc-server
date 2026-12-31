@@ -1,0 +1,180 @@
+﻿syntax = "proto3";
+import "common_data_pb.proto";
+import "common_game_pb.proto";
+import "common_party_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+import "game_messages_pb.proto";
+
+
+package front_pb;
+option csharp_namespace = "LanTest.FrontPb";
+
+enum PartyInviteState {
+  PARTY_INVITE_STATE_ACCEPTED = 0;
+  PARTY_INVITE_STATE_DECLINED = 1;
+  PARTY_INVITE_STATE_CANCELED = 2;
+}
+enum LobbyCloseType {
+  LOBBY_CLOSE_TYPE_NONE = 0;
+  LOBBY_CLOSE_TYPE_DISBANDED = 1;
+  LOBBY_CLOSE_TYPE_KICKED = 2;
+  LOBBY_CLOSE_TYPE_GAME_START = 3;
+}
+message InvitePlayerToPartyRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle front_handle                                     = 2;
+  optional common_pb.PlayerHandleWithName front_sender                                     = 3;
+  optional bool      rich_presence_join_request                       = 6;
+  optional bool      automatic_acceptance                             = 7;
+  optional common_pb.Region region                                           = 8;
+  optional game_pb.GameData custom_game_data                                 = 10;
+  optional common_pb.Deck sender_deck                                      = 11;
+  optional common_pb.GameMode game_mode                                        = 12;
+  optional common_pb.GameConfigParameters game_config_parameters                           = 13;
+  optional common_pb.PartyType party_type                                       = 14;
+  optional common_pb.MatchmakingRating rating                                           = 15;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 17;
+  optional common_pb.BICommonFields bi_common_fields                                 = 18;
+}
+message CancelInviteToPartyRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.PlayerHandleWithName front_sender                                     = 2;
+}
+message PartyInviteReplyRequest {
+  optional common_pb.PlayerHandle party_leader_handle                              = 1;
+  optional common_pb.PlayerHandleWithName front_sender                                     = 2;
+  optional bool      accepted                                         = 3;
+  optional common_pb.Deck deck                                             = 4;
+  optional uint32    banner_id                                        = 5;
+  optional uint32    portrait_id                                      = 6;
+  optional common_pb.PartyType party_type                                       = 7;
+  optional common_pb.MatchmakingRating rating                                           = 8;
+  repeated common_pb.ABetterChoiceExperiment experiments                                      = 10;
+  optional common_pb.GameMode game_mode                                        = 11;
+  optional common_pb.BICommonFields bi_common_fields                                 = 12;
+}
+message PartyInviteReplyResponse {
+  optional bool      inParty                                          = 1;
+  repeated common_pb.PlayerHandleWithName members                                          = 2;
+  optional common_pb.PlayerHandleWithName inviter                                          = 3;
+  optional common_pb.PartyType party_type                                       = 4;
+  optional int32     external_team_rating                             = 5;
+}
+message InvitePlayerToPartyResponse {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional int64     expiry_time_unix_milliseconds                    = 2;
+  optional bool      automated_acceptance                             = 3;
+  optional common_pb.PartyType party_type                                       = 4;
+}
+message CancelInviteToPartyResponse {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message PartyInviteUpdateNotification {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional front_pb.PartyInviteState invite_state                                     = 2;
+  optional common_pb.PlayerHandle front_receiver                                   = 3;
+  optional common_pb.PlayerHandleWithName party_leader                                     = 4;
+  optional common_pb.PartyType party_type                                       = 5;
+  optional int32     external_team_rating                             = 6;
+  optional common_pb.GameMode game_mode                                        = 7;
+}
+message PartyDisbandedNotification {
+  optional common_pb.PlayerHandle front_receiver                                   = 1;
+}
+message PartyInviteRequestNotification {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+  optional int64     expiry_time_unix_milliseconds                    = 2;
+  optional common_pb.PlayerHandle front_receiver                                   = 3;
+  optional common_pb.PartyType party_type                                       = 4;
+  optional common_pb.GameMode game_mode                                        = 5;
+}
+message DisbandPartyNotification {
+  optional common_pb.PlayerHandleWithName front_sender                                     = 1;
+}
+message SentRichPresenceJoinRequestNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+}
+message LobbyStateUpdateAction {
+  // oneof update_actions
+  optional front_pb.ChangeLobbyGameMode change_mode                                      = 10;
+  optional front_pb.UpdateLobbyMember update_member                                    = 11;
+  optional front_pb.PromoteLobbyHost promote_host                                     = 12;
+  optional front_pb.KickLobbyMember kick_member                                      = 13;
+  optional front_pb.LeaveLobby leave_lobby                                      = 14;
+  optional front_pb.TryStartLobbyGame start_game                                       = 15;
+  optional front_pb.ReadyToStartLobbyGame ready_to_start                                   = 16;
+  optional front_pb.UpdateCosmetics update_cosmetics                                 = 17;
+}
+message ChangeLobbyGameMode {
+  optional common_pb.GameMode new_mode                                         = 1;
+}
+message UpdateLobbyMember {
+  optional common_pb.PlayerHandleWithName player_to_change                                 = 1;
+  optional common_pb.LobbyRole role                                             = 2;
+  optional int32     role_slot                                        = 3;
+  optional common_pb.PlayerHandleWithName swap_with_player                                 = 4;
+}
+message PromoteLobbyHost {
+  optional common_pb.PlayerHandleWithName new_host                                         = 1;
+}
+message KickLobbyMember {
+  optional common_pb.PlayerHandleWithName player_handle                                    = 1;
+}
+message LeaveLobby {
+}
+message TryStartLobbyGame {
+  optional common_pb.Deck deck                                             = 1;
+  optional uint32    banner_id                                        = 2;
+  optional uint32    portrait_id                                      = 3;
+}
+message ReadyToStartLobbyGame {
+  optional common_pb.Deck deck                                             = 1;
+  optional uint32    banner_id                                        = 2;
+  optional uint32    portrait_id                                      = 3;
+}
+message CreateLobbyRequest {
+  optional common_pb.PlayerHandleWithName host_player                                      = 1;
+  optional common_pb.ServiceHandle host_front_handle                                = 2;
+  optional common_pb.GameMode game_mode                                        = 3;
+  optional common_pb.Region region                                           = 4;
+  optional common_pb.GameConfigParameters game_config_params                               = 5;
+  optional uint32    banner_id                                        = 6;
+  optional uint32    portrait_id                                      = 7;
+  optional common_pb.MatchmakingRating rating                                           = 8;
+}
+message CreateLobbyResponse {
+  optional front_pb.LobbyStateNotification lobby_state                                      = 1;
+}
+message UpdateCosmetics {
+  optional uint32    banner_id                                        = 1;
+  optional uint32    portrait_id                                      = 2;
+}
+message LobbyStateNotification {
+  optional common_pb.LobbyState lobby_state                                      = 1;
+  optional common_pb.LobbyPermissions permissions                                      = 2;
+  optional common_pb.PlayerHandle front_receiver                                   = 3;
+}
+message UpdateLobbyStateRequest {
+  repeated front_pb.LobbyStateUpdateAction update_actions                                   = 1;
+  optional common_pb.PlayerHandleWithName player_handle                                    = 2;
+}
+message UpdateLobbyStateResponse {
+  optional front_pb.LobbyStateNotification current_state                                    = 1;
+}
+message LobbyClosedNotification {
+  optional common_pb.PlayerHandle front_receiver                                   = 2;
+  optional front_pb.LobbyCloseType closure_type                                     = 3;
+}
+message ServiceEventNotification {
+  repeated common_pb.QuestRuntimeState daily_quests                                     = 1;
+  repeated common_pb.WeeklyQuestsRuntimeState weekly_quests                                    = 2;
+  optional common_pb.PlayerProgression player_progression                               = 3;
+  repeated common_pb.GrantedNewReward new_rewards                                      = 4;
+  optional uint64    feature_flags                                    = 5;
+  optional common_pb.ServiceEventInformation service_event_information                        = 6;
+}
+message PlayerShouldCheckForNewQuestsNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle service_handle                                   = 2;
+}

@@ -1,0 +1,29 @@
+### CapacitySystem(IGameDependenciesProvider)   (0x183C13910, taille max 0x3A0)
+   0x183C13938: lea rcx, [rip + 0x2f0ac59]             0x186B1E598  ;= TypeInfo:Action<CapacityInitializedSignal>
+   0x183C13949: lea rcx, [rip + 0x2f0af68]             0x186B1E8B8  ;= TypeInfo:Action<CapacityReleaseSignal>
+   0x183C1398D: lea rcx, [rip + 0x2ebf184]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C1399E: lea rcx, [rip + 0x2eec2b3]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C139C0: lea rcx, [rip + 0x2f0af59]             0x186B1E920  ;= TypeInfo:List<CapacityBarView>
+   0x183C139FA: mov rcx, qword ptr [rip + 0x2f0af1f]   0x186B1E920  ;= TypeInfo:List<CapacityBarView>
+   0x183C13A77: mov rdx, qword ptr [rip + 0x2eec1da]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C13A8B: mov rcx, qword ptr [rip + 0x2ebf086]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C13AC4: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C13AC9: mov rdx, qword ptr [rip + 0x2eec188]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C13ADD: mov rcx, qword ptr [rip + 0x2f0aab4]   0x186B1E598  ;= TypeInfo:Action<CapacityInitializedSignal>
+   0x183C13BB2: mov rdx, qword ptr [rip + 0x2eec09f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C13BC6: mov rcx, qword ptr [rip + 0x2f0aceb]   0x186B1E8B8  ;= TypeInfo:Action<CapacityReleaseSignal>
+### Void Add(CapacityInitializedSignal)   (0x183C13CB0, taille max 0xB0)
+### Void Remove(CapacityReleaseSignal)   (0x183C13D60, taille max 0x60)
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C13DC0, taille max 0x2A0)
+   0x183C13DE5: lea rcx, [rip + 0x2f02cdc]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C13E29: lea rcx, [rip + 0x2f23140]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C13E3A: lea rcx, [rip + 0x2f230e7]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C13E8F: lea rcx, [rip + 0x2f0a92a]             0x186B1E7C0  ;= "CapacityBarView registered to CapacitySystem has no valid sim information input"
+   0x183C13EB5: mov rdx, qword ptr [rip + 0x2f230b4]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C13ED2: mov rdx, qword ptr [rip + 0x2f2304f]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C13FD9: mov rcx, qword ptr [rip + 0x2f02ae8]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C13FF0: mov rcx, qword ptr [rip + 0x2f0a7c9]   0x186B1E7C0  ;= "CapacityBarView registered to CapacitySystem has no valid sim information input"
+   0x183C13FF7: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+   0x183C14013: call 0x183babf50                       0x183BABF50  ;= Void UpdateVisual(LoadCapacity)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C14060, taille max 0x70)
+   0x183C140B4: jmp 0x1835c1ac0                        0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)

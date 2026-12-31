@@ -1,0 +1,11 @@
+========== IJobUpdate.cs
+namespace Uncapped.Systems;
+public interface IJobUpdate : IGameplaySystem
+{
+	public int MaxSteps
+	{
+		 get { }
+	}
+	public int get_MaxSteps() { }
+	public void UpdateSteps(int stepIndex, int lastStep) { }
+}

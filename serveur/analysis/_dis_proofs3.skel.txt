@@ -1,0 +1,182 @@
+### FixedRotationSystem(IGameDependenciesProvider)   (0x183C24440, taille max 0x160)
+0x183C2444F: cmp byte ptr [rip + 0x3234bca], 0      0x186E59020
+0x183C2445E: lea rcx, [rip + 0x2f07163]             0x186B2B5C8  ;= TypeInfo:Action<FixedRotationComponent>
+0x183C24480: lea rcx, [rip + 0x2edb7d1]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+0x183C244A2: lea rcx, [rip + 0x2f07147]             0x186B2B5F0  ;= TypeInfo:List<FixedRotationComponent>
+0x183C244CB: mov rcx, qword ptr [rip + 0x2f0711e]   0x186B2B5F0  ;= TypeInfo:List<FixedRotationComponent>
+0x183C244E9: cmp dword ptr [rip + 0x3221f58], 0     0x186E46448
+0x183C24531: test rdi, rdi
+0x183C24536: mov rdx, qword ptr [rip + 0x2edb71b]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+0x183C2454A: mov rcx, qword ptr [rip + 0x2f07077]   0x186B2B5C8  ;= TypeInfo:Action<FixedRotationComponent>
+0x183C2456C: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+0x183C24571: test rbx, rbx
+### Void OnSimFrameUpdated(Object, FrameUpdatedEventArgs)   (0x183C3A780, taille max 0x11B0)
+0x183C3A7AA: cmp byte ptr [rip + 0x321e8c5], 0      0x186E59076
+0x183C3A894: lea rcx, [rip + 0x2eef095]             0x186B29930  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<SimPresentationLabelType>>
+0x183C3A8A5: lea rcx, [rip + 0x2e97d8c]             0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+0x183C3A8B6: lea rcx, [rip + 0x2efc6b3]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C3A8C7: lea rcx, [rip + 0x2efc65a]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C3A8D8: lea rcx, [rip + 0x2e98481]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+0x183C3A9CB: test rcx, rcx
+0x183C3A9E4: test rdx, rdx
+0x183C3AA2C: test al, al
+0x183C3AA40: test rbx, rbx
+0x183C3AA51: test rcx, rcx
+0x183C3AA69: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+0x183C3AA6E: test al, al
+0x183C3AA79: test rax, rax
+0x183C3AA87: cmp ecx, dword ptr [rax + 0x18]
+0x183C3AAA1: test al, al
+0x183C3AAB1: test rcx, rcx
+0x183C3AAC9: test r8, r8
+0x183C3AAD4: mov rdx, qword ptr [rip + 0x2efc495]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C3AAE0: test rax, rax
+0x183C3AAF1: mov rdx, qword ptr [rip + 0x2efc430]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C3AB00: test rax, rax
+0x183C3AB09: mov r9, qword ptr [rip + 0x2eeee20]    0x186B29930  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<SimPresentationLabelType>>
+0x183C3AB1E: cmp si, dx
+0x183C3AB36: cmp qword ptr [r8 + rax*8], r9
+0x183C3AB43: cmp cx, dx
+0x183C3ABAB: test byte ptr [rcx + 0x135], 1
+0x183C3ABB9: cmp edi, r12d
+0x183C3ABD1: cmp edi, dword ptr [rsp + 0x138]
+0x183C3ABED: test byte ptr [rcx + 0x135], 1
+0x183C3AC1A: test rcx, rcx
+0x183C3AC42: cmp eax, 3
+0x183C3AC53: test rcx, rcx
+0x183C3AC61: call 0x1837800d0                       0x1837800D0  ;= CachedLabelSet`1[PresentationLabelType] MapToPresentation(CachedLabelSet`1[SimPresentationLabelType])
+0x183C3AC66: test r15, r15
+0x183C3ACAA: test byte ptr [rcx + 0x135], 1
+0x183C3ACBC: test r9, r9
+0x183C3ACD3: cmp dword ptr [rip + 0x320b76e], 0     0x186E46448
+0x183C3AD7C: test rax, rax
+0x183C3AD89: cmp edx, dword ptr [rax + 0x1c]
+0x183C3AD97: cmp ecx, dword ptr [rax + 0x18]
+0x183C3ADA4: test rbx, rbx
+0x183C3ADAD: cmp ecx, dword ptr [rbx + 0x18]
+0x183C3ADCF: test rcx, rcx
+0x183C3ADDC: test rcx, rcx
+0x183C3AE05: cmp eax, 3
+0x183C3AE12: test rax, rax
+0x183C3AE23: test rcx, rcx
+0x183C3AE31: call 0x183782430                       0x183782430  ;= Int32 GetIndex(UInt32)
+0x183C3AE36: test rdi, rdi
+0x183C3AE41: cmp eax, dword ptr [rdi + 0x18]
+0x183C3AE52: test rcx, rcx
+0x183C3AE67: call 0x183780160                       0x183780160  ;= CachedLabelSet`1[PresentationLabelType] AddToSet(CachedLabel`1[PresentationLabelType], CachedLabelSet`1[PresentationLabelType])
+0x183C3AE6C: test r14, r14
+0x183C3AE8B: test byte ptr [rcx + 0x135], 1
+0x183C3AEA2: test rax, rax
+0x183C3AEAB: cmp edx, dword ptr [rax + 0x1c]
+0x183C3AECE: test rcx, rcx
+0x183C3AEE5: test rdx, rdx
+0x183C3AF3B: test byte ptr [rcx + 0x135], 1
+0x183C3AF49: cmp edi, r12d
+0x183C3AF61: cmp edi, dword ptr [rsp + 0xd8]
+0x183C3AF7D: test byte ptr [rcx + 0x135], 1
+0x183C3AFAA: test rbx, rbx
+0x183C3AFBB: test rcx, rcx
+0x183C3AFDF: cmp eax, 3
+0x183C3AFE8: test rbx, rbx
+0x183C3AFF6: cmp eax, dword ptr [rbx + 0x18]
+0x183C3B016: test byte ptr [rcx + 0x135], 1
+0x183C3B024: cmp ebx, r15d
+0x183C3B033: test rcx, rcx
+0x183C3B054: test byte ptr [rcx + 0x135], 1
+0x183C3B066: test r9, r9
+0x183C3B083: cmp dword ptr [rip + 0x320b3be], 0     0x186E46448
+0x183C3B13C: test rax, rax
+0x183C3B149: cmp edx, dword ptr [rax + 0x1c]
+0x183C3B157: cmp ecx, dword ptr [rax + 0x18]
+0x183C3B164: test rdx, rdx
+0x183C3B16D: cmp ecx, dword ptr [rdx + 0x18]
+0x183C3B18A: test r14, r14
+0x183C3B193: mov r9, qword ptr [rip + 0x2efbdd6]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C3B1A8: cmp si, dx
+0x183C3B1C6: cmp qword ptr [r8 + rax*8], r9
+0x183C3B1D3: cmp cx, dx
+0x183C3B1FB: test rax, rax
+0x183C3B204: mov r9, qword ptr [rip + 0x2efbd1d]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C3B219: cmp si, dx
+0x183C3B236: cmp qword ptr [r8 + rax*8], r9
+0x183C3B243: cmp cx, dx
+0x183C3B26B: test rax, rax
+0x183C3B274: mov r9, qword ptr [rip + 0x2e973bd]    0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+0x183C3B289: cmp si, dx
+0x183C3B2A6: cmp qword ptr [r8 + rax*8], r9
+0x183C3B2B3: cmp cx, dx
+0x183C3B2DE: mov r9, qword ptr [rip + 0x2efbc8b]    0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+0x183C3B2F3: cmp si, r8w
+0x183C3B306: cmp qword ptr [rdx + rax*8], r9
+0x183C3B313: cmp cx, r8w
+0x183C3B339: test rax, rax
+0x183C3B342: mov r9, qword ptr [rip + 0x2efbbdf]    0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+0x183C3B357: cmp si, dx
+0x183C3B376: cmp qword ptr [r8 + rax*8], r9
+0x183C3B383: cmp cx, dx
+0x183C3B3AB: test rax, rax
+0x183C3B3B4: mov r9, qword ptr [rip + 0x2e9727d]    0x186AD2638  ;= TypeInfo:IReadOnlyNativeSparseDataSet<CachedLabelSet<UnitLabelType>>
+0x183C3B3C9: cmp si, dx
+0x183C3B3E6: cmp qword ptr [r8 + rax*8], r9
+0x183C3B3F3: cmp cx, dx
+0x183C3B41E: cmp dil, bl
+0x183C3B423: test dil, dil
+0x183C3B43F: test byte ptr [rcx + 0x135], 1
+0x183C3B44D: cmp edi, ebx
+0x183C3B459: test rcx, rcx
+0x183C3B54B: test byte ptr [rcx + 0x135], 1
+0x183C3B562: test rax, rax
+0x183C3B56B: cmp edx, dword ptr [rax + 0x1c]
+0x183C3B594: test rcx, rcx
+0x183C3B5B2: test r9, r9
+0x183C3B5CF: cmp dword ptr [rip + 0x320ae72], 0     0x186E46448
+0x183C3B67C: test rax, rax
+0x183C3B689: cmp edx, dword ptr [rax + 0x1c]
+0x183C3B697: cmp ecx, dword ptr [rax + 0x18]
+0x183C3B6A4: test rdx, rdx
+0x183C3B6AD: cmp ecx, dword ptr [rdx + 0x18]
+0x183C3B6C8: test rbx, rbx
+0x183C3B6D5: test rbx, rbx
+0x183C3B6DE: mov r9, qword ptr [rip + 0x2e9767b]    0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+0x183C3B6F3: cmp si, dx
+0x183C3B706: cmp qword ptr [r8 + rax*8], r9
+0x183C3B70F: cmp cx, dx
+0x183C3B739: test rax, rax
+0x183C3B77F: test byte ptr [rcx + 0x135], 1
+0x183C3B796: test rax, rax
+0x183C3B79F: cmp edx, dword ptr [rax + 0x1c]
+0x183C3B7C1: test rcx, rcx
+0x183C3B7D4: cmp byte ptr [rip + 0x321d89e], 0      0x186E59079
+0x183C3B80A: test rax, rax
+0x183C3B819: test rax, rax
+0x183C3B828: test rax, rax
+0x183C3B897: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+0x183C3B8E9: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+0x183C3B91A: call 0x1835bac10                       0x1835BAC10  ;= Void ThrowInvalidOperationException_InvalidOperation_EnumFailedVersion()
+### Void Uncapped.Systems.IUpdateGameSystem.Update()   (0x183C25040, taille max 0x280)
+0x183C25046: cmp byte ptr [rip + 0x3233fda], 0      0x186E59027
+0x183C25098: movss xmm6, dword ptr [rbx + 0x18]
+0x183C2509D: test rax, rax
+0x183C250AE: test rax, rax
+0x183C250C0: comiss xmm6, xmm0
+0x183C250D8: test rax, rax
+0x183C250E8: test rdi, rdi
+0x183C250F1: cmp byte ptr [rip + 0x32336ae], 0      0x186E587A6
+0x183C2511F: test rcx, rcx
+0x183C2513D: test rax, rax
+0x183C2514B: movss xmm6, dword ptr [rax + 0x60]
+0x183C2515A: divss xmm6, xmm0
+0x183C2515E: mulss xmm6, dword ptr [rip + 0x28bee76] 0x1864E3FDC
+0x183C25166: test rax, rax
+0x183C25177: test rax, rax
+0x183C2518E: ucomiss xmm6, xmm0
+0x183C2519B: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+0x183C251A0: test rax, rax
+0x183C251B0: test ebx, ebx
+0x183C251C7: test rax, rax
+0x183C251D8: test rax, rax
+0x183C25219: divss xmm2, xmm1
+0x183C2521D: subss xmm2, dword ptr [rip + 0x28beddf] 0x1864E4004
+0x183C25225: comiss xmm2, xmm6
+0x183C2522B: test rdi, rdi
+0x183C25241: cmp al, bl

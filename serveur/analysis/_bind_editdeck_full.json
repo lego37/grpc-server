@@ -1,0 +1,4046 @@
+[
+ {
+  "component": "114414892031709472",
+  "go": "EditDeckScreen",
+  "script": "1957982039",
+  "bindings": [
+   {
+    "source_variable": "Is3DUIEnabled",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1724804207875695",
+      "go": "2DBackground",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114282982324125657",
+  "go": "EditDeckScreen",
+  "script": "-86967006",
+  "bindings": [
+   {
+    "source_variable": "IsFeatureUnlocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1534704304255049",
+      "go": "DeckRecommendation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1577227825340609",
+      "go": "TrainingButtonContainer",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114368795238104914",
+  "go": "Watermarks",
+  "script": "1230007570",
+  "bindings": [
+   {
+    "source_variable": "Block0",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114403944969655680",
+      "go": "0",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block1",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114802851308334855",
+      "go": "1",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block2",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114664909565914456",
+      "go": "2",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block3",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114315371683598585",
+      "go": "3",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block4",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114825852472270891",
+      "go": "4",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block5",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114598443666368413",
+      "go": "5",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block6",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114250589991685125",
+      "go": "6",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Block7",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114822859127950464",
+      "go": "7",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SteamID64Hex",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114258089171457190",
+      "go": "id3",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SteamID32",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114258089171457190",
+      "go": "id3",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     },
+     {
+      "component": "114161367720648980",
+      "go": "id1",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SteamID32Obfuscated",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114059403147132626",
+      "go": "id4",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SteamID32HexObfuscated",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114748148614940628",
+      "go": "id5",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SteamID32Hex",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114411273952157860",
+      "go": "id2",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114605825544276787",
+  "go": "Slot 1",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114971710987103285",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114330860830280435",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1295428814336086",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1601984538237284",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114971710987103285",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114390436726980656",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1785330607447594",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1007513189690300",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114330860830280435",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1177930474251431",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1294885792020211",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1633296557590524",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1617365563186364",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114036902516141123",
+      "go": "Slot 1",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114512979396106829",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1271925019662038",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1592664909728774",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1709890794832471",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114762822222617378",
+  "go": "Slot 1",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114267666665886709",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114036902516141123",
+  "go": "Slot 1",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1220697728379336",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114488521324380137",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114036902516141123",
+      "go": "Slot 1",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1708180620337799",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1695600491528212",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1433013960508438",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1168775426067361",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1038333544927157",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1146109142143575",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1168105826085154",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1649986673806370",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114392744385017891",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114851659665430533",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1771092198208730",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114854934563780853",
+  "go": "Slot 2",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114240378521611761",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114370984347201256",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1181586030114204",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1911997548769506",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114240378521611761",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114231254216790190",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1689010887986514",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1901155395665742",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114370984347201256",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1965908813272002",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1429401810989285",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1083739296819378",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1274303670636188",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114977742566902707",
+      "go": "Slot 2",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114025906674208592",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1450889307774998",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1845025230388998",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1657558218238974",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114843565151526147",
+  "go": "Slot 2",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114960871722944904",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114977742566902707",
+  "go": "Slot 2",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1719897623072781",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114847162428091724",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114977742566902707",
+      "go": "Slot 2",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1697715728111791",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1932862749439555",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1197515695889172",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1904079258986964",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1416529295595857",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1446691751160785",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1201141531394087",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1112815651697755",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114893636348916766",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114780328708868907",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1325787665662832",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114707272780384150",
+  "go": "Slot 3",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114517344581478100",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114965929376329158",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1000342987746139",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1729821067651183",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114517344581478100",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114126312779153756",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1041320612064254",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1228214996573471",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114965929376329158",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1260713349338959",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1349979204078785",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1208269818966246",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1422702022971346",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114842627253948437",
+      "go": "Slot 3",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114160258733142220",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1559203567323380",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1505682267929073",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1704877758540679",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114642145937912191",
+  "go": "Slot 3",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114907083182378140",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114842627253948437",
+  "go": "Slot 3",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1463579974499585",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114924147392956378",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114842627253948437",
+      "go": "Slot 3",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1036828218548272",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1573076885614623",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1350408777337066",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1616761771223058",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1231676679060417",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1934287144746640",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1126508818681447",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1016782227057731",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114496312270990727",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114850556806188949",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1993076962757715",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114052622027508772",
+  "go": "Slot 4",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114528684082256155",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114029242283727895",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1246887588868771",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1696792502030561",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114528684082256155",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114102369227507934",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1500050402096248",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1382656168358062",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114029242283727895",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1372353275341440",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1556043395114336",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1851449666512103",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1413603344295461",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114774610146759198",
+      "go": "Slot 4",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114261513864971386",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1096597530611644",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1616352195932608",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1754026925822528",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114060500934741353",
+  "go": "Slot 4",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114314571128683335",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114774610146759198",
+  "go": "Slot 4",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1502609866597578",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114271006640031551",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114774610146759198",
+      "go": "Slot 4",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1691570808825369",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1041608817324026",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1785416887765914",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1083485975560739",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1996317296757491",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1322008579206753",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1290791091168379",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1041287186795109",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114980642122306997",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114341400758269184",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1869737159367836",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114058737278266971",
+  "go": "Slot 5",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114008424409467043",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114776186361230188",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1386568470988373",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1405989028062321",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114008424409467043",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114080678717129812",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1202048797312955",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1722550256369544",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114776186361230188",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1547349145286502",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1891995844532801",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1962713294667487",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1077469347768860",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114060621884521580",
+      "go": "Slot 5",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114131529335666739",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1330820015962899",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1081920422494107",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1510073901028830",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114453657696714117",
+  "go": "Slot 5",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114726237854677683",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114060621884521580",
+  "go": "Slot 5",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1504506843557392",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114204625037547857",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114060621884521580",
+      "go": "Slot 5",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1566389953100910",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1518639523470932",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1844361126439134",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1023566878023198",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1910201747455131",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1985908891298522",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1428560594236482",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1663898806329775",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114825593420248789",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114866260992581016",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1493949256727870",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114654930699613746",
+  "go": "Slot 6",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114915276277851757",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114353166317216040",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1703850765261885",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1805829819301007",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114915276277851757",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114357884214886767",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1321515599905260",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1151117949762783",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114353166317216040",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1537582596312083",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1176931266004030",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1855622808019284",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1670321012828500",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114892616589882806",
+      "go": "Slot 6",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114504927135034830",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1966426351977976",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1246380077148219",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1293769854670634",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114628681617133282",
+  "go": "Slot 6",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114861054369067054",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114892616589882806",
+  "go": "Slot 6",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1384533402719018",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114729161647284137",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114892616589882806",
+      "go": "Slot 6",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1866108357657329",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1459598911568433",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1714397710475260",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1749950996922467",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1534964404139401",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1356700911858394",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1587083680832752",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1539572024531195",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114866187216065994",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114020307505077483",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1385730263066598",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114151371667325201",
+  "go": "Slot 7",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114548570921471049",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114262650826819581",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1486456068359781",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1163425435797775",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114548570921471049",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114352939580649581",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1857328259384655",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1604619800802695",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114262650826819581",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1809288501262078",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1733197508254210",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1238187980253294",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1986746396254636",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114343397922362978",
+      "go": "Slot 7",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114680986593437029",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1290410981445608",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1079961849258352",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1295988352646080",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114711599573740741",
+  "go": "Slot 7",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114899990300617637",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114343397922362978",
+  "go": "Slot 7",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1824711297872077",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114795459701807749",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114343397922362978",
+      "go": "Slot 7",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1652476007473644",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1335036306139620",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1274088443893264",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1236825115137097",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1452237593846326",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1222115391670268",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1693528703414765",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1283415492601351",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114203683287544191",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114892418462309958",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1858286384160668",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114232203643848540",
+  "go": "Slot 8",
+  "script": "-305498281",
+  "bindings": [
+   {
+    "source_variable": "SlotSprite",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114581321384551420",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "ButtonName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114434606072493236",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasUnit",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1163714622165790",
+      "go": "UnitView",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1717369901526261",
+      "go": "BackgroundEmpty",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114581321384551420",
+      "go": "SlotIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "enabled",
+      "transformer": null
+     },
+     {
+      "component": "114433655891947930",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1710268039719040",
+      "go": "BackgroundActive",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1070205081729383",
+      "go": "Corners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114434606072493236",
+      "go": "UnitName",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1459574422864414",
+      "go": "UnitName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1643520764344681",
+      "go": "SlotName",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1440584996359664",
+      "go": "BottomLine",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "1536873717977885",
+      "go": "BottomCorners",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114830457733250098",
+      "go": "Slot 8",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114971874671490663",
+      "go": "SlotName",
+      "class": 114,
+      "script": "-2024187774",
+      "variable": "Arg1",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsHoveringActiveAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1670902876012538",
+      "go": "HoveringActiveAbility",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "SlotHasNewUnits",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1031463758351742",
+      "go": "NewUnitsAvailableTag",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsUnitValidForSlot",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1324895902966674",
+      "go": "Error",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114069111746376535",
+  "go": "Slot 8",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114335422399473255",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114830457733250098",
+  "go": "Slot 8",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1333476462637410",
+      "go": "Locked",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114116029856313840",
+  "go": "UnitView",
+  "script": "802719103",
+  "bindings": [
+   {
+    "source_variable": "IsLocked",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114830457733250098",
+      "go": "Slot 8",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "IsInRotation",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1740771916615947",
+      "go": "InRotation",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "UnitType",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1749364211270325",
+      "go": "AttacksAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1007631855938283",
+      "go": "Air",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1901895415661471",
+      "go": "AntiAir",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1835092874668729",
+      "go": "AntiBig",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1846667071028776",
+      "go": "Big",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1280369416922100",
+      "go": "Small",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "1102740480427115",
+      "go": "Splash",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114357770349241761",
+  "go": "Skill",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114289192281447506",
+      "go": "SkillIcon",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1600491667411216",
+      "go": "Skill",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114362383914513139",
+  "go": "DeckAbility1",
+  "script": "-1333088509",
+  "bindings": [
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1074230059693626",
+      "go": "Ability Image",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114346554964032867",
+      "go": "DeckAbility1",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "114165304341283482",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "114304588731543017",
+      "go": "AbilityBG",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": null
+     },
+     {
+      "component": "114900329360762789",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1029543675603457",
+      "go": "AbilityBGHover",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114727302786201817",
+      "go": "DeckAbility1",
+      "class": 114,
+      "script": "611427357",
+      "variable": "CanDrag",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114727302786201817",
+  "go": "DeckAbility1",
+  "script": "611427357",
+  "bindings": [
+   {
+    "source_variable": "IsDragging",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "225059931457505093",
+      "go": "AbilityBG",
+      "class": 225,
+      "script": null,
+      "variable": "alpha",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114944600005088384",
+  "go": "DeckAbility1",
+  "script": "-2026366415",
+  "bindings": [
+   {
+    "source_variable": "IsDragPreviewOverlapping",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1680316814070636",
+      "go": "TEMP_DropHighlight",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114416523276002240",
+  "go": "DeckAbility1",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114954183861941549",
+      "go": "Ability Image",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Name",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114904187347666062",
+      "go": "Text (TMP) Localized",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114239935547990681",
+  "go": "DeckAbility1",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114900329360762789",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114204512997335122",
+  "go": "DeckAbility2",
+  "script": "-1333088509",
+  "bindings": [
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1964848804092803",
+      "go": "Ability Image",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114081566143081409",
+      "go": "DeckAbility2",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "114500820598519301",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "114035085147750505",
+      "go": "AbilityBG",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": null
+     },
+     {
+      "component": "114121493753996371",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1572022089494396",
+      "go": "AbilityBGHover",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114774768803616472",
+      "go": "DeckAbility2",
+      "class": 114,
+      "script": "611427357",
+      "variable": "CanDrag",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114774768803616472",
+  "go": "DeckAbility2",
+  "script": "611427357",
+  "bindings": [
+   {
+    "source_variable": "IsDragging",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "225257766388245292",
+      "go": "AbilityBG",
+      "class": 225,
+      "script": null,
+      "variable": "alpha",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114088606035702269",
+  "go": "DeckAbility2",
+  "script": "-2026366415",
+  "bindings": [
+   {
+    "source_variable": "IsDragPreviewOverlapping",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1712810534613357",
+      "go": "TEMP_DropHighlight",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114554959887657848",
+  "go": "DeckAbility2",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114132411290498579",
+      "go": "Ability Image",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Name",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114109789311722351",
+      "go": "Text (TMP) Localized",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114682621019008703",
+  "go": "DeckAbility2",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114121493753996371",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114266033817649412",
+  "go": "DeckAbility3",
+  "script": "-1333088509",
+  "bindings": [
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1457190560363646",
+      "go": "Ability Image",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114983273225053989",
+      "go": "DeckAbility3",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "114382668428045589",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "114997120529068557",
+      "go": "AbilityBG",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": null
+     },
+     {
+      "component": "114702881105587227",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1246618066398393",
+      "go": "AbilityBGHover",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114189035249980566",
+      "go": "DeckAbility3",
+      "class": 114,
+      "script": "611427357",
+      "variable": "CanDrag",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114189035249980566",
+  "go": "DeckAbility3",
+  "script": "611427357",
+  "bindings": [
+   {
+    "source_variable": "IsDragging",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "225796555863093801",
+      "go": "AbilityBG",
+      "class": 225,
+      "script": null,
+      "variable": "alpha",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114988579576377108",
+  "go": "DeckAbility3",
+  "script": "-2026366415",
+  "bindings": [
+   {
+    "source_variable": "IsDragPreviewOverlapping",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1626119028408548",
+      "go": "TEMP_DropHighlight",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114414222682404474",
+  "go": "DeckAbility3",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114500795986809160",
+      "go": "Ability Image",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Name",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114606975065117666",
+      "go": "Text (TMP) Localized",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114252618272626306",
+  "go": "DeckAbility3",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114702881105587227",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114605369721165190",
+  "go": "DeckAbility4",
+  "script": "-1333088509",
+  "bindings": [
+   {
+    "source_variable": "HasAbility",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1057666396558467",
+      "go": "Ability Image",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114518515213432120",
+      "go": "DeckAbility4",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "114591275356344671",
+      "go": "Hotkey",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "114956154612541777",
+      "go": "AbilityBG",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": null
+     },
+     {
+      "component": "114737716340686781",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "color",
+      "transformer": null
+     },
+     {
+      "component": "1571634487674524",
+      "go": "AbilityBGHover",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114719493729154185",
+      "go": "DeckAbility4",
+      "class": 114,
+      "script": "611427357",
+      "variable": "CanDrag",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114719493729154185",
+  "go": "DeckAbility4",
+  "script": "611427357",
+  "bindings": [
+   {
+    "source_variable": "IsDragging",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "225298147311466707",
+      "go": "AbilityBG",
+      "class": 225,
+      "script": null,
+      "variable": "alpha",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114205047335816526",
+  "go": "DeckAbility4",
+  "script": "-2026366415",
+  "bindings": [
+   {
+    "source_variable": "IsDragPreviewOverlapping",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1837661440150219",
+      "go": "TEMP_DropHighlight",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114053899944645077",
+  "go": "DeckAbility4",
+  "script": "-842201044",
+  "bindings": [
+   {
+    "source_variable": "Icon",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114273377705633108",
+      "go": "Ability Image",
+      "class": 114,
+      "script": "-765806418",
+      "variable": "sprite",
+      "transformer": "0"
+     }
+    ]
+   },
+   {
+    "source_variable": "Name",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114857053316814476",
+      "go": "Text (TMP) Localized",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114517026233235409",
+  "go": "DeckAbility4",
+  "script": "-1095163581",
+  "bindings": [
+   {
+    "source_variable": "HotkeyName",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114737716340686781",
+      "go": "HotkeyText",
+      "class": 114,
+      "script": "1453722849",
+      "variable": "text",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114126938277048744",
+  "go": "1vAIButton",
+  "script": "-1826870752",
+  "bindings": [
+   {
+    "source_variable": "IsDeckValid",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114130970177965939",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     },
+     {
+      "component": "114948150499557979",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": "0"
+     },
+     {
+      "component": "1268228675734576",
+      "go": "InvalidDeckTooltipContainer",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     },
+     {
+      "component": "114177262740977932",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114207035752662736",
+  "go": "1vAIButton",
+  "script": "-218231429",
+  "bindings": [
+   {
+    "source_variable": "IsInQueueOrActiveGameOrParty",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114130970177965939",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": null
+     },
+     {
+      "component": "114948150499557979",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "FirstValue",
+      "transformer": "0"
+     },
+     {
+      "component": "114177262740977932",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1436145482",
+      "variable": "SecondValue",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114177262740977932",
+  "go": "1vAIButton",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "1845666568172818",
+      "go": "Icon",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114560648652410232",
+      "go": "TrainingButtonContainer",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": null
+     },
+     {
+      "component": "1268228675734576",
+      "go": "InvalidDeckTooltipContainer",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114948150499557979",
+  "go": "1vAIButton",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114556076088286795",
+      "go": "LockedIconContainer",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "1654652813765854",
+      "go": "LockedIconContainer",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": "0"
+     },
+     {
+      "component": "114560648652410232",
+      "go": "TrainingButtonContainer",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "component": "114130970177965939",
+  "go": "1vAIButton",
+  "script": "1436145482",
+  "bindings": [
+   {
+    "source_variable": "OutputValue",
+    "source_transformer": "0",
+    "targets": [
+     {
+      "component": "114836668075911144",
+      "go": "1vAIButton",
+      "class": 114,
+      "script": "1102602862",
+      "variable": "interactable",
+      "transformer": "0"
+     },
+     {
+      "component": "114560648652410232",
+      "go": "TrainingButtonContainer",
+      "class": 114,
+      "script": "473981655",
+      "variable": "EnableHover",
+      "transformer": "0"
+     },
+     {
+      "component": "1268228675734576",
+      "go": "InvalidDeckTooltipContainer",
+      "class": null,
+      "script": null,
+      "variable": "active",
+      "transformer": null
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,127 @@
+syntax = "proto3";
+import "common_errors_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+
+
+package front_pb;
+
+enum DebugModifyStatType {
+  DEBUG_MODIFY_STAT_TYPE_SET = 0;
+  DEBUG_MODIFY_STAT_TYPE_ADD = 1;
+}
+message DebugCommandNotification {
+  // oneof debug_command
+  optional front_pb.DebugClearProgressionCommand clear_progression                                = 10;
+  optional front_pb.DebugModifyStatSourceCommand modify_stat_source                               = 11;
+  optional front_pb.DebugClearFeatureFlagsCommand clear_feature_flags                              = 12;
+  optional front_pb.DebugSetFeatureFlagCommand set_feature_flag                                 = 13;
+  optional front_pb.DebugSetExternalRatingCommand set_external_rating                              = 14;
+  optional front_pb.DebugSetServerTimeTravelCommand set_server_time_travel                           = 15;
+  optional front_pb.DebugClearMatchmakingRatingCommand clear_matchmaking_rating                         = 16;
+  optional front_pb.DebugSetMatchmakingRatingCommand set_matchmaking_rating                           = 17;
+  optional front_pb.DebugForceGrantQuestsCommand force_grant_quests                               = 18;
+  optional front_pb.DebugForceABQuestGroupCommand force_ab_quest_group                             = 19;
+  optional front_pb.DebugCompleteAllQuestsCommand complete_all_quests                              = 20;
+  optional front_pb.DebugForceABLosingBotProbabilityInPGCommand force_ab_losing_bot_pg_prob                      = 21;
+  optional front_pb.DebugForceABPostGradLosingBotGroupCommand force_ab_losing_bot_post_grad_group              = 22;
+  optional front_pb.DebugForceABPostPGLosingBotGroupCommand force_ab_losing_bot_post_pg_group                = 23;
+  optional front_pb.DebugForceABFTUEGradCondsGroupCommand force_ab_ftue_grad_conds_group                   = 24;
+  optional front_pb.DebugForceABBattlePassXPMultiplierCommand force_ab_battlepass_xp_multiplier                = 25;
+  optional front_pb.DebugAddJudgeTimingCommand add_judge_timing                                 = 26;
+  optional front_pb.DebugForceNextDailyLoginRewardGrantCommand force_next_daily_login_reward_grant              = 27;
+  optional front_pb.DebugForceServerBasedDisconnectCommand force_server_based_disconnect                    = 28;
+  optional front_pb.DebugForceABFTUEGradCondsCommand force_ab_ftue_grad_conds                         = 29;
+  optional front_pb.DebugForceABPostGradLosingBotProbCommand force_ab_post_grad_losing_bot_prob               = 30;
+  optional front_pb.DebugResetFulfilledTwitchDropsCommand reset_fulfilled_twitch_drops                     = 31;
+  optional front_pb.DebugForceABPGProgressionGroupCommand force_ab_pg_progression_group                    = 32;
+  optional front_pb.DebugForceABPGBotDifficultyGroupCommand force_ab_pg_bot_difficulty_group                 = 33;
+  optional front_pb.DebugFakeSocialLinkRewardsCommand fake_social_link_rewards                         = 34;
+  optional front_pb.DebugForceABShowIntelBarAtStartCommand force_ab_show_intel_bar_at_start                 = 35;
+  optional front_pb.DebugClearSurveyStatusCommand clear_survey_status                              = 36;
+}
+message DebugClearProgressionCommand {
+}
+message DebugModifyStatSourceCommand {
+  optional common_pb.CriterionStat stat                                             = 1;
+  optional uint64    value                                            = 2;
+  optional common_pb.ProgressionSourceType source_type                                      = 3;
+  optional front_pb.DebugModifyStatType action                                           = 4;
+}
+message DebugClearFeatureFlagsCommand {
+}
+message DebugSetFeatureFlagCommand {
+  optional common_pb.FeatureUnlockBit feature_flag                                     = 1;
+}
+message DebugSetExternalRatingCommand {
+  optional int32     external_rating                                  = 1;
+  optional common_pb.GameMode game_mode                                        = 2;
+}
+message DebugSetServerTimeTravelCommand {
+  optional int64     unix_seconds                                     = 1;
+}
+message DebugForceGrantQuestsCommand {
+  optional int32     force_daily_grant_quests_count                   = 1;
+}
+message DebugClearMatchmakingRatingCommand {
+  optional common_pb.GameMode game_mode                                        = 1;
+}
+message DebugSetMatchmakingRatingCommand {
+  optional common_pb.GameMode game_mode                                        = 1;
+  optional double    mmr                                              = 2;
+  optional double    variance                                         = 3;
+}
+message DebugForceABQuestGroupCommand {
+  optional int64     quest_group                                      = 1;
+}
+message DebugCompleteAllQuestsCommand {
+}
+message DebugForceABLosingBotProbabilityInPGCommand {
+  optional double    probability                                      = 1;
+}
+message DebugForceABPostPGLosingBotGroupCommand {
+  optional int64     group                                            = 1;
+}
+message DebugForceABPostGradLosingBotGroupCommand {
+  optional int64     group                                            = 1;
+}
+message DebugForceABFTUEGradCondsGroupCommand {
+  optional int64     group                                            = 1;
+}
+message DebugForceABBattlePassXPMultiplierCommand {
+  optional double    multiplier                                       = 1;
+}
+message DebugAddJudgeTimingCommand {
+  optional int32     duration_seconds                                 = 1;
+}
+message DebugForceNextDailyLoginRewardGrantCommand {
+}
+message DebugForceServerBasedDisconnectCommand {
+  optional common_pb.Error error                                            = 1;
+}
+message DebugForceABFTUEGradCondsCommand {
+  optional int64     ranked_games                                     = 1;
+  optional int64     total_games                                      = 2;
+  optional int32     external_rating                                  = 3;
+}
+message DebugForceABPostGradLosingBotProbCommand {
+  optional double    prob_mult                                        = 1;
+  optional double    prob_constant                                    = 2;
+}
+message DebugResetFulfilledTwitchDropsCommand {
+}
+message DebugForceABPGProgressionGroupCommand {
+  optional int64     group                                            = 1;
+}
+message DebugForceABPGBotDifficultyGroupCommand {
+  optional int64     group                                            = 1;
+}
+message DebugFakeSocialLinkRewardsCommand {
+  optional common_pb.SocialLinkTypeFlag social_link_type                                 = 1;
+  repeated uint32    social_link_reward_ids                           = 2;
+}
+message DebugForceABShowIntelBarAtStartCommand {
+  optional bool      show_intel_bar                                   = 1;
+}
+message DebugClearSurveyStatusCommand {
+}

@@ -1,0 +1,204 @@
+==============================================================================================================
+### Void Setup()   (0x1807EA150, taille max 0x210)
+   0x1807EA150: mov qword ptr [rsp + 8], rbx           
+   0x1807EA155: mov qword ptr [rsp + 0x10], rsi        
+   0x1807EA15A: push rdi                               
+   0x1807EA15B: sub rsp, 0x20                          
+   0x1807EA15F: cmp byte ptr [rip + 0x665e84b], 0      0x186E489B1
+   0x1807EA166: mov rdi, rcx                           
+   0x1807EA169: jne 0x1807ea1c7                        
+   0x1807EA16B: lea rcx, [rip + 0x6353bfe]             0x186B3DD70  ;= TypeInfo:CoreUtils
+   0x1807EA172: call 0x18061cc00                       
+   0x1807EA177: lock or dword ptr [rsp], 0             
+   0x1807EA17C: lea rcx, [rip + 0x635265d]             0x186B3C7E0
+   0x1807EA183: call 0x18061cc00                       
+   0x1807EA188: lock or dword ptr [rsp], 0             
+   0x1807EA18D: lea rcx, [rip + 0x6352644]             0x186B3C7D8  ;= TypeInfo:Dictionary<int, StreakPyramid>
+   0x1807EA194: call 0x18061cc00                       
+   0x1807EA199: lock or dword ptr [rsp], 0             
+   0x1807EA19E: lea rcx, [rip + 0x632cf0b]             0x186B170B0  ;= TypeInfo:MaterialPropertyBlock
+   0x1807EA1A5: call 0x18061cc00                       
+   0x1807EA1AA: lock or dword ptr [rsp], 0             
+   0x1807EA1AF: lea rcx, [rip + 0x6352612]             0x186B3C7C8  ;= "Hidden/InanEvin/RichFX/BloomStreak"
+   0x1807EA1B6: call 0x18061cc00                       
+   0x1807EA1BB: lock or dword ptr [rsp], 0             
+   0x1807EA1C0: mov byte ptr [rip + 0x665e7ea], 1      0x186E489B1
+   0x1807EA1C7: mov rcx, qword ptr [rip + 0x6353ba2]   0x186B3DD70  ;= TypeInfo:CoreUtils
+   0x1807EA1CE: cmp dword ptr [rcx + 0xe0], 0          
+   0x1807EA1D5: jne 0x1807ea1dc                        
+   0x1807EA1D7: call 0x1805ea590                       
+   0x1807EA1DC: mov rcx, qword ptr [rip + 0x63525e5]   0x186B3C7C8  ;= "Hidden/InanEvin/RichFX/BloomStreak"
+   0x1807EA1E3: lea rbx, [rdi + 0x70]                  
+   0x1807EA1E7: xor edx, edx                           
+   0x1807EA1E9: call 0x1849c8130                       0x1849C8130  ;= Material CreateEngineMaterial(String)
+   0x1807EA1EE: cmp dword ptr [rip + 0x665c253], 0     0x186E46448
+   0x1807EA1F5: lea rsi, [rip + 0x667fec4]             0x186E6A0C0
+   0x1807EA1FC: mov qword ptr [rbx], rax               
+   0x1807EA1FF: je 0x1807ea239                         
+   0x1807EA201: shr rbx, 0xc                           
+   0x1807EA205: and ebx, 0x1fffff                      
+   0x1807EA20B: mov eax, ebx                           
+   0x1807EA20D: shr rax, 6                             
+   0x1807EA211: and ebx, 0x3f                          
+   0x1807EA214: lea rdx, [rsi + rax*8]                 
+   0x1807EA218: prefetchw byte ptr [rdx + 0x462e0]     
+   0x1807EA21F: nop                                    
+   0x1807EA220: mov rax, qword ptr [rdx + 0x462e0]     
+   0x1807EA227: mov rcx, rax                           
+   0x1807EA22A: bts rcx, rbx                           
+   0x1807EA22E: lock cmpxchg qword ptr [rdx + 0x462e0], rcx 
+   0x1807EA237: jne 0x1807ea220                        
+   0x1807EA239: mov rcx, qword ptr [rip + 0x632ce70]   0x186B170B0  ;= TypeInfo:MaterialPropertyBlock
+   0x1807EA240: call 0x180601aa0                       
+   0x1807EA245: mov rbx, rax                           
+   0x1807EA248: mov rax, qword ptr [rip + 0x6678b51]   0x186E62DA0
+   0x1807EA24F: test rax, rax                          
+   0x1807EA252: jne 0x1807ea270                        
+   0x1807EA254: lea rcx, [rip + 0x4ef9b8d]             0x1856E3DE8
+   0x1807EA25B: call 0x180617190                       
+   0x1807EA260: test rax, rax                          
+   0x1807EA263: je 0x1807ea349                         
+   0x1807EA269: mov qword ptr [rip + 0x6678b30], rax   0x186E62DA0
+   0x1807EA270: call rax                               
+   0x1807EA272: cmp dword ptr [rip + 0x665c1cf], 0     0x186E46448
+   0x1807EA279: lea r8, [rdi + 0x78]                   
+   0x1807EA27D: mov qword ptr [rbx + 0x10], rax        
+   0x1807EA281: mov qword ptr [r8], rbx                
+   0x1807EA284: je 0x1807ea2c9                         
+   0x1807EA286: shr r8, 0xc                            
+   0x1807EA28A: and r8d, 0x1fffff                      
+   0x1807EA291: mov eax, r8d                           
+   0x1807EA294: shr rax, 6                             
+   0x1807EA298: and r8d, 0x3f                          
+   0x1807EA29C: lea rdx, [rsi + rax*8]                 
+   0x1807EA2A0: prefetchw byte ptr [rdx + 0x462e0]     
+   0x1807EA2A7: nop word ptr [rax + rax]               
+   0x1807EA2B0: mov rax, qword ptr [rdx + 0x462e0]     
+   0x1807EA2B7: mov rcx, rax                           
+   0x1807EA2BA: bts rcx, r8                            
+   0x1807EA2BE: lock cmpxchg qword ptr [rdx + 0x462e0], rcx 
+   0x1807EA2C7: jne 0x1807ea2b0                        
+   0x1807EA2C9: mov rcx, qword ptr [rip + 0x6352508]   0x186B3C7D8  ;= TypeInfo:Dictionary<int, StreakPyramid>
+   0x1807EA2D0: call 0x180601aa0                       
+   0x1807EA2D5: mov rdx, qword ptr [rip + 0x6352504]   0x186B3C7E0
+   0x1807EA2DC: mov rcx, rax                           
+   0x1807EA2DF: mov rbx, rax                           
+   0x1807EA2E2: call 0x182ce7c90                       
+   0x1807EA2E7: cmp dword ptr [rip + 0x665c15a], 0     0x186E46448
+   0x1807EA2EE: lea r8, [rdi + 0x80]                   
+   0x1807EA2F5: mov qword ptr [r8], rbx                
+   0x1807EA2F8: je 0x1807ea339                         
+   0x1807EA2FA: shr r8, 0xc                            
+   0x1807EA2FE: and r8d, 0x1fffff                      
+   0x1807EA305: mov eax, r8d                           
+   0x1807EA308: shr rax, 6                             
+   0x1807EA30C: and r8d, 0x3f                          
+   0x1807EA310: lea rdx, [rsi + rax*8]                 
+   0x1807EA314: prefetchw byte ptr [rdx + 0x462e0]     
+   0x1807EA31B: nop dword ptr [rax + rax]              
+   0x1807EA320: mov rax, qword ptr [rdx + 0x462e0]     
+   0x1807EA327: mov rcx, rax                           
+   0x1807EA32A: bts rcx, r8                            
+   0x1807EA32E: lock cmpxchg qword ptr [rdx + 0x462e0], rcx 
+   0x1807EA337: jne 0x1807ea320                        
+   0x1807EA339: mov rbx, qword ptr [rsp + 0x30]        
+   0x1807EA33E: mov rsi, qword ptr [rsp + 0x38]        
+   0x1807EA343: add rsp, 0x20                          
+   0x1807EA347: pop rdi                                
+   0x1807EA348: ret                                    
+   0x1807EA349: lea rcx, [rip + 0x4ef9a98]             0x1856E3DE8
+   0x1807EA350: call 0x180616df0                       
+   0x1807EA355: mov rcx, rax                           
+   0x1807EA358: xor edx, edx                           
+   0x1807EA35A: call 0x180614fd0                       
+   0x1807EA35F: int3                                   
+==============================================================================================================
+### Void Setup()   (0x1807F3450, taille max 0x190)
+   0x1807F3450: mov qword ptr [rsp + 0x10], rbx        
+   0x1807F3455: push rsi                               
+   0x1807F3456: sub rsp, 0x20                          
+   0x1807F345A: cmp byte ptr [rip + 0x6655594], 0      0x186E489F5
+   0x1807F3461: mov rsi, rcx                           
+   0x1807F3464: jne 0x1807f34a0                        
+   0x1807F3466: lea rcx, [rip + 0x634a9a3]             0x186B3DE10  ;= TypeInfo:Material
+   0x1807F346D: call 0x18061cc00                       
+   0x1807F3472: lock or dword ptr [rsp], 0             
+   0x1807F3477: lea rcx, [rip + 0x631df62]             0x186B113E0  ;= TypeInfo:Object
+   0x1807F347E: call 0x18061cc00                       
+   0x1807F3483: lock or dword ptr [rsp], 0             
+   0x1807F3488: lea rcx, [rip + 0x634e159]             0x186B415E8  ;= "Hidden/InanEvin/RichFX/GrayScale"
+   0x1807F348F: call 0x18061cc00                       
+   0x1807F3494: lock or dword ptr [rsp], 0             
+   0x1807F3499: mov byte ptr [rip + 0x6655555], 1      0x186E489F5
+   0x1807F34A0: mov rcx, qword ptr [rip + 0x634e141]   0x186B415E8  ;= "Hidden/InanEvin/RichFX/GrayScale"
+   0x1807F34A7: xor edx, edx                           
+   0x1807F34A9: call 0x185041f50                       0x185041F50  ;= Shader Find(String)
+   0x1807F34AE: mov rcx, qword ptr [rip + 0x631df2b]   0x186B113E0  ;= TypeInfo:Object
+   0x1807F34B5: mov rbx, rax                           
+   0x1807F34B8: cmp dword ptr [rcx + 0xe0], 0          
+   0x1807F34BF: jne 0x1807f34c6                        
+   0x1807F34C1: call 0x1805ea590                       
+   0x1807F34C6: cmp byte ptr [rip + 0x667161b], 0      0x186E64AE8
+   0x1807F34CD: jne 0x1807f34e7                        
+   0x1807F34CF: lea rcx, [rip + 0x631df0a]             0x186B113E0  ;= TypeInfo:Object
+   0x1807F34D6: call 0x18061cc00                       
+   0x1807F34DB: lock or dword ptr [rsp], 0             
+   0x1807F34E0: mov byte ptr [rip + 0x6671601], 1      0x186E64AE8
+   0x1807F34E7: mov rcx, qword ptr [rip + 0x631def2]   0x186B113E0  ;= TypeInfo:Object
+   0x1807F34EE: cmp dword ptr [rcx + 0xe0], 0          
+   0x1807F34F5: jne 0x1807f34fc                        
+   0x1807F34F7: call 0x1805ea590                       
+   0x1807F34FC: cmp byte ptr [rip + 0x667156f], 0      0x186E64A72
+   0x1807F3503: jne 0x1807f351d                        
+   0x1807F3505: lea rcx, [rip + 0x631ded4]             0x186B113E0  ;= TypeInfo:Object
+   0x1807F350C: call 0x18061cc00                       
+   0x1807F3511: lock or dword ptr [rsp], 0             
+   0x1807F3516: mov byte ptr [rip + 0x6671555], 1      0x186E64A72
+   0x1807F351D: test rbx, rbx                          
+   0x1807F3520: je 0x1807f35d1                         
+   0x1807F3526: mov rcx, qword ptr [rip + 0x631deb3]   0x186B113E0  ;= TypeInfo:Object
+   0x1807F352D: cmp dword ptr [rcx + 0xe0], 0          
+   0x1807F3534: jne 0x1807f353b                        
+   0x1807F3536: call 0x1805ea590                       
+   0x1807F353B: cmp qword ptr [rbx + 0x10], 0          
+   0x1807F3540: je 0x1807f35d1                         
+   0x1807F3546: mov rcx, qword ptr [rip + 0x634e09b]   0x186B415E8  ;= "Hidden/InanEvin/RichFX/GrayScale"
+   0x1807F354D: xor edx, edx                           
+   0x1807F354F: mov qword ptr [rsp + 0x30], rdi        
+   0x1807F3554: call 0x185041f50                       0x185041F50  ;= Shader Find(String)
+   0x1807F3559: mov rcx, qword ptr [rip + 0x634a8b0]   0x186B3DE10  ;= TypeInfo:Material
+   0x1807F3560: mov rbx, rax                           
+   0x1807F3563: call 0x180601aa0                       
+   0x1807F3568: xor r8d, r8d                           
+   0x1807F356B: mov rdx, rbx                           
+   0x1807F356E: mov rcx, rax                           
+   0x1807F3571: mov rdi, rax                           
+   0x1807F3574: call 0x185047720                       0x185047720  ;= Material(Shader)
+   0x1807F3579: cmp dword ptr [rip + 0x6652ec8], 0     0x186E46448
+   0x1807F3580: lea r8, [rsi + 0x50]                   
+   0x1807F3584: mov qword ptr [r8], rdi                
+   0x1807F3587: mov rdi, qword ptr [rsp + 0x30]        
+   0x1807F358C: je 0x1807f35d1                         
+   0x1807F358E: shr r8, 0xc                            
+   0x1807F3592: lea rcx, [rip + 0x66bce07]             0x186EB03A0
+   0x1807F3599: and r8d, 0x1fffff                      
+   0x1807F35A0: mov eax, r8d                           
+   0x1807F35A3: shr rax, 6                             
+   0x1807F35A7: and r8d, 0x3f                          
+   0x1807F35AB: lea rdx, [rcx + rax*8]                 
+   0x1807F35AF: prefetchw byte ptr [rdx]               
+   0x1807F35B2: nop dword ptr [rax]                    
+   0x1807F35B6: nop word ptr [rax + rax]               
+   0x1807F35C0: mov rax, qword ptr [rdx]               
+   0x1807F35C3: mov rcx, rax                           
+   0x1807F35C6: bts rcx, r8                            
+   0x1807F35CA: lock cmpxchg qword ptr [rdx], rcx      
+   0x1807F35CF: jne 0x1807f35c0                        
+   0x1807F35D1: mov rbx, qword ptr [rsp + 0x38]        
+   0x1807F35D6: add rsp, 0x20                          
+   0x1807F35DA: pop rsi                                
+   0x1807F35DB: ret                                    
+   0x1807F35DC: int3                                   
+   0x1807F35DD: int3                                   
+   0x1807F35DE: int3                                   
+   0x1807F35DF: int3                                   

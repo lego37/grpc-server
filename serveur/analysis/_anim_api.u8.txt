@@ -1,0 +1,497 @@
+===== AnimAttackEvent (class) RGame\Uncapped\AnimAttackEvent.cs =====
+  F private IUnitEventData _eventData; //Field offset: 0x20
+  F private Unit _unit; //Field offset: 0x28
+  F private IEventOwner _eventOwner; //Field offset: 0x30
+  F private IGameDependenciesProvider _gameDeps; //Field offset: 0x38
+  M public AnimAttackEvent() { }
+  M protected void Awake() { }
+  M public IUnitEventData get_EventDataForConversion() { }
+  M public void PlayAttackEvent() { }
+
+===== AnimationEventConfig (class) RGame\Uncapped\AnimationEventConfig.cs =====
+  F public ClipSelection Clip; //Field offset: 0x18
+  F public AnimationSimSyncMode SimSyncMode; //Field offset: 0x20
+  F private List<CallbackEventLabel> _timelineCallBackList; //Field offset: 0x28
+  F public IAnimationProperty[] Properties; //Field offset: 0x30
+  F public IEventProperty[] StaticProperties; //Field offset: 0x38
+  M public AnimationEventConfig() { }
+  M public virtual IEventHandle CreateEventHandle(EventContext eventContext) { }
+  M public List<CallbackEventLabel> get_AnimationTimelineCallBacks() { }
+  M public virtual bool get_IsValid() { }
+  M public ClipTransition GetReferenceClip() { }
+  M public bool GetStaticProperty(out T outProp) { }
+  M public virtual bool HasProperty() { }
+  M public void Play(EventContext eventContext) { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== AnimationEventHandle (class) RGame\Uncapped\AnimationEventHandle.cs =====
+  F public AnimationEventConfig Config; //Field offset: 0x10
+  M public AnimationEventHandle() { }
+  M public override void Dispose() { }
+
+===== AnimationEventLabelDelegate (class) RGame\Uncapped\AnimationEventRunTime.cs =====
+  M public AnimationEventLabelDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(int n, AsyncCallback callback, object object) { }
+  M public override void EndInvoke(IAsyncResult result) { }
+  M public override void Invoke(int n) { }
+  F public AnimationMaskFadeProperties Data; //Field offset: 0x18
+  F public IGameDependenciesProvider Dependencies; //Field offset: 0x20
+  F public AnimationEventRunTime OwningRuntime; //Field offset: 0x28
+  F public AnimancerState AnimancerState; //Field offset: 0x30
+  F public IEventRequirementMonitor TriggeredBy; //Field offset: 0x38
+  F public float TransitionState; //Field offset: 0x40
+  M public MaskFadeState() { }
+  M public override void Update() { }
+  F private IEventRequirementMonitor <TriggeredBy>k__BackingField; //Field offset: 0x18
+  F protected AnimationEventConfig _configRef; //Field offset: 0x20
+  F protected IEventOwner _eventOwner; //Field offset: 0x28
+  F protected AnimancerComponent _animancerComponent; //Field offset: 0x30
+  F private MaskFadeState _maskFadeState; //Field offset: 0x38
+  F private IUpdatable _mixerTween; //Field offset: 0x40
+  F private CullAnimationProperties _activeCullMode; //Field offset: 0x48
+  F private bool _hasInterrupteePendingRetrigger; //Field offset: 0x50
+  M protected AnimationEventRunTime(AnimancerComponent animancer, AnimationEventConfig config, EventContext eventContext) { }
+  M public void Exit(int nextClipLayer) { }
+  M public abstract bool get_Active() { }
+  M public abstract BaseClipConfig get_ActiveClip() { }
+  M public AnimationEventConfig get_Config() { }
+  M public abstract AnimancerState get_State() { }
+  M public abstract ITransition get_Transition() { }
+  M public IEventRequirementMonitor get_TriggeredBy() { }
+  M public IUpdatable GetMixer(IAnimationProperty forProperty) { }
+  M public bool GetStaticProperty(out T outProp) { }
+  M protected abstract void OnExit() { }
+  M protected override void OnPlay() { }
+  M protected abstract void OnRelease() { }
+  M public void Play(IEventRequirementMonitor trigger) { }
+  M protected AnimancerState PlayInternal(IClipConfig choosenClip, AnimancerState existingState, AnimancerComponent animancer, IEventOwnerAnimationComponent animationComponent, bool continuation) { }
+  M public void Release() { }
+  M public void SetHasInterruptee() { }
+  M public override void Update() { }
+
+===== AnimationEventPostUpdater (class) RGame\Uncapped\AnimationEventPostUpdater.cs =====
+  F private IGameDependenciesProvider _deps; //Field offset: 0x18
+  F private Id _eventOwnerId; //Field offset: 0x20
+  F private AnimationTimeLine[] _timelines; //Field offset: 0x28
+  F private AnimancerState _animancerState; //Field offset: 0x30
+  F private Int32[] _nextEventIndex; //Field offset: 0x38
+  F private Single[] _nextRevolution; //Field offset: 0x40
+  M public AnimationEventPostUpdater() { }
+  M public void Init(AnimancerState animancerState, IEventOwner owner, AnimationTimeLine[] timeline, IGameDependenciesProvider deps) { }
+
+===== AnimationEventRandomRunTime (class) RGame\Uncapped\AnimationEventRandomRunTime.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<ClipConfigRandom, Int32> <>9__7_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal int <.ctor>b__7_0(ClipConfigRandom x) { }
+  F private RandomCollection _randomCollection; //Field offset: 0x58
+  F private IClipConfig[] _refClips; //Field offset: 0x60
+  F private ValueTuple<Boolean, AnimancerState>[] _existingStates; //Field offset: 0x68
+  F private int _activeIndex; //Field offset: 0x70
+  F private IEventOwnerAnimationComponent _animComp; //Field offset: 0x78
+  F private ClipSelectionRandom _config; //Field offset: 0x80
+  F private Action _cachedChangeAnimationCallback; //Field offset: 0x88
+  M public AnimationEventRandomRunTime(EventContext eventContext, AnimationEventConfig config, AnimancerComponent animancer, IEventOwnerAnimationComponent animComp) { }
+  M public virtual bool get_Active() { }
+  M public virtual BaseClipConfig get_ActiveClip() { }
+  M public virtual AnimancerState get_State() { }
+  M public virtual ITransition get_Transition() { }
+  M protected virtual void OnExit() { }
+  M protected virtual void OnPlay() { }
+  M protected virtual void OnRelease() { }
+
+===== AnimationEventRunTime (class) RGame\Uncapped\AnimationEventRunTime.cs =====
+  M public AnimationEventLabelDelegate(object object, IntPtr method) { }
+  M public override IAsyncResult BeginInvoke(int n, AsyncCallback callback, object object) { }
+  M public override void EndInvoke(IAsyncResult result) { }
+  M public override void Invoke(int n) { }
+  F public AnimationMaskFadeProperties Data; //Field offset: 0x18
+  F public IGameDependenciesProvider Dependencies; //Field offset: 0x20
+  F public AnimationEventRunTime OwningRuntime; //Field offset: 0x28
+  F public AnimancerState AnimancerState; //Field offset: 0x30
+  F public IEventRequirementMonitor TriggeredBy; //Field offset: 0x38
+  F public float TransitionState; //Field offset: 0x40
+  M public MaskFadeState() { }
+  M public override void Update() { }
+  F private IEventRequirementMonitor <TriggeredBy>k__BackingField; //Field offset: 0x18
+  F protected AnimationEventConfig _configRef; //Field offset: 0x20
+  F protected IEventOwner _eventOwner; //Field offset: 0x28
+  F protected AnimancerComponent _animancerComponent; //Field offset: 0x30
+  F private MaskFadeState _maskFadeState; //Field offset: 0x38
+  F private IUpdatable _mixerTween; //Field offset: 0x40
+  F private CullAnimationProperties _activeCullMode; //Field offset: 0x48
+  F private bool _hasInterrupteePendingRetrigger; //Field offset: 0x50
+  M protected AnimationEventRunTime(AnimancerComponent animancer, AnimationEventConfig config, EventContext eventContext) { }
+  M public void Exit(int nextClipLayer) { }
+  M public abstract bool get_Active() { }
+  M public abstract BaseClipConfig get_ActiveClip() { }
+  M public AnimationEventConfig get_Config() { }
+  M public abstract AnimancerState get_State() { }
+  M public abstract ITransition get_Transition() { }
+  M public IEventRequirementMonitor get_TriggeredBy() { }
+  M public IUpdatable GetMixer(IAnimationProperty forProperty) { }
+  M public bool GetStaticProperty(out T outProp) { }
+  M protected abstract void OnExit() { }
+  M protected override void OnPlay() { }
+  M protected abstract void OnRelease() { }
+  M public void Play(IEventRequirementMonitor trigger) { }
+  M protected AnimancerState PlayInternal(IClipConfig choosenClip, AnimancerState existingState, AnimancerComponent animancer, IEventOwnerAnimationComponent animationComponent, bool continuation) { }
+  M public void Release() { }
+  M public void SetHasInterruptee() { }
+  M public override void Update() { }
+
+===== AnimationEventSingleRunTime (class) RGame\Uncapped\AnimationEventSingleRunTime.cs =====
+  F private IClipConfig _clipToPlay; //Field offset: 0x58
+  F private AnimancerState _existingState; //Field offset: 0x60
+  F private IEventOwnerAnimationComponent _animComp; //Field offset: 0x68
+  M public AnimationEventSingleRunTime(EventContext eventContext, AnimationEventConfig config, AnimancerComponent animancer, IEventOwnerAnimationComponent animationComp) { }
+  M public virtual bool get_Active() { }
+  M public virtual BaseClipConfig get_ActiveClip() { }
+  M public virtual AnimancerState get_State() { }
+  M public virtual ITransition get_Transition() { }
+  M protected virtual void OnExit() { }
+  M protected virtual void OnPlay() { }
+  M protected virtual void OnRelease() { }
+
+===== AnimationMaskFadeProperties (class) RGame\Uncapped\AnimationMaskFadeProperties.cs =====
+  F public float FadeOutTime; //Field offset: 0x10
+  F public float FadeInTime; //Field offset: 0x14
+  M public AnimationMaskFadeProperties() { }
+  M public virtual string ToString() { }
+
+===== AnimationSimSyncMode (enum) RGame\Uncapped\AnimationSimSyncMode.cs =====
+
+===== AnimationSyncPostUpdater (class) RGame\Uncapped\AnimationSyncPostUpdater.cs =====
+  F private Id _eventOwnerId; //Field offset: 0x18
+  F private AnimancerState _animancerState; //Field offset: 0x20
+  F private NativeArray<Single> _animationBuffer; //Field offset: 0x28
+  F private IAnimationSyncControl _syncTarget; //Field offset: 0x38
+  F private EventHandleManager _eventHandleManager; //Field offset: 0x40
+  M public AnimationSyncPostUpdater() { }
+  M public void Init(AnimancerState animancerState, IEventOwner owner, IAnimationSyncControl syncTarget, NativeArray<Single> animationBuffer, IGameDependenciesProvider deps) { }
+
+===== AnimationSyncTriggerEventConfig (class) RGame\Uncapped\AnimationSyncTriggerEventConfig.cs =====
+  F public ParentEventReference AnimationReference; //Field offset: 0x18
+  F public MonoBehaviour TargetToSync; //Field offset: 0x20
+  F public SyncAnimationClipSource AnimationSource; //Field offset: 0x28
+  F public TextAsset AnimationBytes; //Field offset: 0x30
+  M public AnimationSyncTriggerEventConfig() { }
+  M public virtual IEventHandle CreateEventHandle(EventContext eventContext) { }
+  M public static List<ValueDropdownItem> GetEventDropDownItems(IUnitEventData[] events, IUnitEventData exclusion) { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== AnimationSyncTriggerEventHandle (class) RGame\Uncapped\AnimationSyncTriggerEventHandle.cs =====
+  F public AnimationSyncTriggerEventConfig Config; //Field offset: 0x10
+  F private AnimationSyncPostUpdater _animationSyncUpdater; //Field offset: 0x18
+  F private IAnimationSyncControl _syncTarget; //Field offset: 0x20
+  F private AnimancerComponent _animancerComponent; //Field offset: 0x28
+  F private NativeArray<Single> _animationBuffer; //Field offset: 0x30
+  F private ClipTransition _refClipTransition; //Field offset: 0x40
+  F private bool _isRunning; //Field offset: 0x48
+  M public AnimationSyncTriggerEventHandle() { }
+  M public override void Dispose() { }
+
+===== AnimationTimeLine (class) RGame\Uncapped\AnimationTimeLine.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Comparison<TimeMarker> <>9__2_0; //Field offset: 0x8
+  M public <>c() { }
+  M internal int <SortData>b__2_0(TimeMarker a, TimeMarker b) { }
+  F public TimeMarker[] Marker; //Field offset: 0x10
+  F public IUnitEventData TriggerEvent; //Field offset: 0x18
+  M public AnimationTimeLine() { }
+
+===== AnimationTriggerEventConfig (class) RGame\Uncapped\AnimationTriggerEventConfig.cs =====
+  F public static readonly <>c <>9; //Field offset: 0x0
+  F public static Func<AnimationTimeLine, IUnitEventData> <>9__8_0; //Field offset: 0x8
+  F public static Func<IUnitEventData, IEnumerable`1<IUnitEventData>> <>9__8_1; //Field offset: 0x10
+  M public <>c() { }
+  M internal IUnitEventData <RecursivelyEnumerateChildren>b__8_0(AnimationTimeLine at) { }
+  M internal IEnumerable<IUnitEventData> <RecursivelyEnumerateChildren>b__8_1(IUnitEventData e) { }
+  F public ParentEventReference AnimationReference; //Field offset: 0x18
+  F public bool RepresentivieOnly; //Field offset: 0x20
+  F public AnimationTimeLine[] TimeLineEvents; //Field offset: 0x28
+  M public AnimationTriggerEventConfig() { }
+  M public virtual IEventHandle CreateEventHandle(EventContext eventContext) { }
+  M public virtual bool get_IsValid() { }
+  M public static List<ValueDropdownItem> GetEventDropDownItems(IUnitEventData[] events, IUnitEventData exclusion) { }
+  M public virtual bool HasProperty() { }
+  M protected virtual IEnumerable<IUnitEventData> RecursivelyEnumerateChildren() { }
+  M protected virtual void RecursivelyGetAllForChildren(List<TUnitEventData> output) { }
+  M protected virtual bool RecursivelyTryFindFirstInChildren(out TUnitEventData found, Predicate<TUnitEventData> predicate = null) { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== AnimationTriggerEventHandle (class) RGame\Uncapped\AnimationTriggerEventHandle.cs =====
+  F public AnimationTriggerEventConfig Config; //Field offset: 0x10
+  F private AnimationEventPostUpdater _animationEventUpdater; //Field offset: 0x18
+  F protected AnimancerComponent _animancerComponent; //Field offset: 0x20
+  F private ClipTransition _refClipTransition; //Field offset: 0x28
+  F private bool _isRunning; //Field offset: 0x30
+  M public AnimationTriggerEventHandle() { }
+  M public override void Dispose() { }
+
+===== AnimatorParameter (class) RGame\Uncapped\AnimatorParameter.cs =====
+  F private string _animatorParameter; //Field offset: 0x18
+  M public AnimatorParameter() { }
+  M public string get_AnimatorParameterName() { }
+  M public virtual string GetName() { }
+
+===== AnimatorParameterTable (class) RGame\Uncapped\AnimatorParameterTable.cs =====
+  M public AnimatorParameterTable() { }
+
+===== AudioContainerPlayable (class) RGame\Uncapped\AudioContainerPlayable.cs =====
+  F public AudioContainer AudioContainer; //Field offset: 0x10
+  F public AudioChannelType AudioChannelType; //Field offset: 0x18
+  F public SoundEventType SoundEventType; //Field offset: 0x1C
+  F public IAudioManager AudioManager; //Field offset: 0x20
+  F private AudioOwner _audioOwner; //Field offset: 0x28
+  M public AudioContainerPlayable() { }
+  M public virtual void OnBehaviourPause(Playable playable, FrameData info) { }
+  M public virtual void OnBehaviourPlay(Playable playable, FrameData info) { }
+  M public virtual void OnGraphStop(Playable playable) { }
+
+===== AudioContainerPlayableAsset (class) RGame\Uncapped\AudioContainerPlayableAsset.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private PlayableBinding <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x38
+  F public AudioContainerPlayableAsset <>4__this; //Field offset: 0x40
+  M public <get_outputs>d__5(int <>1__state) { }
+  F public AudioContainer AudioContainer; //Field offset: 0x18
+  F public AudioChannelType AudioChannelType; //Field offset: 0x20
+  F public SoundEventType SoundEventType; //Field offset: 0x24
+  M public AudioContainerPlayableAsset() { }
+  M public virtual Playable CreatePlayable(PlayableGraph graph, GameObject owner) { }
+  M public virtual IEnumerable<PlayableBinding> get_outputs() { }
+
+===== BaseClipConfig (class) RGame\Uncapped\BaseClipConfig.cs =====
+  F public AvatarMask Mask; //Field offset: 0x10
+  F public int Layer; //Field offset: 0x18
+  F public bool RandomOffset; //Field offset: 0x1C
+  M protected BaseClipConfig() { }
+  M public abstract ITransition get_Transition() { }
+
+===== ClipConfig (class) RGame\Uncapped\ClipConfig.cs =====
+  F public ClipTransition Clip; //Field offset: 0x20
+  M public ClipConfig() { }
+  M public virtual ITransition get_Transition() { }
+  M public virtual string ToString() { }
+
+===== ClipConfigRandom (class) RGame\Uncapped\ClipConfigRandom.cs =====
+  F public int Weight; //Field offset: 0x28
+  M public ClipConfigRandom() { }
+
+===== ClipSelection (class) RGame\Uncapped\ClipSelection.cs =====
+  M protected ClipSelection() { }
+  M public abstract IEnumerable<IClipConfig> get_ClipConfigs() { }
+  M public abstract bool get_HasRandom() { }
+
+===== ClipSelectionRandom (class) RGame\Uncapped\ClipSelectionRandom.cs =====
+  F public RandomStyle DefaultRandomStyle; //Field offset: 0x10
+  F public bool EverChanging; //Field offset: 0x14
+  F public int DontRepeatLastNClips; //Field offset: 0x18
+  F public ClipConfigRandom[] Clips; //Field offset: 0x20
+  M public ClipSelectionRandom() { }
+  M public virtual IEnumerable<IClipConfig> get_ClipConfigs() { }
+  M public virtual bool get_HasRandom() { }
+  M public virtual string ToString() { }
+
+===== ClipSelectionSingle (class) RGame\Uncapped\ClipSelectionSingle.cs =====
+  F public ClipConfig Clip; //Field offset: 0x10
+  M public ClipSelectionSingle() { }
+  M public virtual IEnumerable<IClipConfig> get_ClipConfigs() { }
+  M public virtual bool get_HasRandom() { }
+  M public virtual string ToString() { }
+
+===== ClipSelectionSingleMixer (class) RGame\Uncapped\ClipSelectionSingleMixer.cs =====
+  F public IMixerConfig Clip; //Field offset: 0x10
+  M public ClipSelectionSingleMixer() { }
+  M public virtual IEnumerable<IClipConfig> get_ClipConfigs() { }
+  M public virtual bool get_HasRandom() { }
+  M public virtual string ToString() { }
+
+===== CommonAnimationComponent (class) RGame\Uncapped\CommonAnimationComponent.cs =====
+  F protected AnimancerComponent _animancer; //Field offset: 0x20
+  F protected IEventOwner _eventOwner; //Field offset: 0x28
+  F private SignalRouter _signalRouter; //Field offset: 0x30
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x38
+  F private GameServerIntegration _gameServerIntegration; //Field offset: 0x40
+  F protected AnimationEventRunTime _activeRunTime; //Field offset: 0x48
+  F protected Dictionary<AnimationEventConfig, AnimationEventRunTime> _runTimeCache; //Field offset: 0x50
+  F protected bool _hasPendingTransition; //Field offset: 0x58
+  M public CommonAnimationComponent() { }
+  M public override void AnimancerTimelineEventTrigger(int labelID) { }
+  M public override AnimancerComponent get_Animancer() { }
+  M protected override bool HasPendingTransition(IEventRequirementMonitor eventRequirement) { }
+  M protected void OnApplicationQuit() { }
+  M protected override void PerformLifetimeInitialization() { }
+  M public override AnimationEventRunTime Play(IEventRequirementMonitor eventRequirement, AnimationEventConfig eventConfig, EventContext context) { }
+  M protected override void QueueTransition(IEventRequirementMonitor eventRequirement) { }
+
+===== CosmeticItemAssetReferenceAnimation (class) RGame\Uncapped\CosmeticItemAssetReferenceAnimation.cs =====
+  F public AssetReferenceT<AnimationClip> AssetReferenceAnimation; //Field offset: 0x10
+  M public CosmeticItemAssetReferenceAnimation() { }
+
+===== CullAnimationProperties (class) RGame\Uncapped\CullAnimationProperties.cs =====
+  F public AnimatorCullingMode CullModeStart; //Field offset: 0x10
+  F public AnimatorCullingMode CullModeEnd; //Field offset: 0x14
+  M public CullAnimationProperties() { }
+  M public virtual string ToString() { }
+
+===== EventClipIndex (struct) RGame\Uncapped\EventClipIndex.cs =====
+  F public uint Event; //Field offset: 0x0
+  F public uint Clip; //Field offset: 0x4
+
+===== EventOwnerAnimationComponent (class) RGame\Uncapped\EventOwnerAnimationComponent.cs =====
+  M public EventOwnerAnimationComponent() { }
+
+===== HealthTimeline (class) RGame\Uncapped\HealthTimeline.cs =====
+  F public HealthPresentationLabelCondition[] Timeline; //Field offset: 0x20
+  F public IntKey<PresentationLabel> ImmunityLabel; //Field offset: 0x28
+  F public IntKey<PresentationLabel> HitLabel; //Field offset: 0x2C
+  F private IEventOwner _owner; //Field offset: 0x30
+  F private SignalRouter _router; //Field offset: 0x38
+  M public HealthTimeline() { }
+
+===== IAnimationProperty (interface) RGame\Uncapped\IAnimationProperty.cs =====
+  M public void Apply(IEventOwner data, AnimationEventRunTime state) { }
+
+===== IAnimationSyncControl (interface) RGame\Uncapped\IAnimationSyncControl.cs =====
+  M public void OnAnimationSyncEnd() { }
+  M public void OnAnimationSyncStart() { }
+  M public void OnAnimationSyncUpdate(float animationValue) { }
+
+===== IClipConfig (interface) RGame\Uncapped\IClipConfig.cs =====
+  M public int get_Layer() { }
+  M public AvatarMask get_Mask() { }
+  M public bool get_RandomOffset() { }
+  M public ITransition get_Transition() { }
+
+===== IEventOwnerAnimationComponent (interface) RGame\Uncapped\IEventOwnerAnimationComponent.cs =====
+  M public void AnimancerTimelineEventTrigger(int labelID) { }
+  M public AnimationEventRunTime get_ActiveAnimation() { }
+  M public AnimancerComponent get_Animancer() { }
+  M public bool get_IsActive() { }
+  M public AnimationEventRunTime Play(IEventRequirementMonitor eventRequirement, AnimationEventConfig eventConfig, EventContext context) { }
+  M public void StopPlaying() { }
+
+===== ITimelineContextProvider (interface) RGame\Uncapped\ITimelineContextProvider.cs =====
+  M public IAudioManager get_AudioManager() { }
+
+===== InGameTimelineController (class) RGame\Uncapped\InGameTimelineController.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public InGameTimelineController <>4__this; //Field offset: 0x18
+  M public <GameTimelineUpdate>d__14(int <>1__state) { }
+  F private PlayableDirector _inGamePlayableDirector; //Field offset: 0x20
+  F private SignalRouter _signalRouter; //Field offset: 0x28
+  F private Simulation _simulation; //Field offset: 0x30
+  F private ServiceManager _serviceManager; //Field offset: 0x38
+  F private IAudioManager _audioManager; //Field offset: 0x40
+  F private CoroutineHandle _gameTimelineUpdateHandle; //Field offset: 0x48
+  F private IPresentationTime _presentationTime; //Field offset: 0x50
+  F private float _lastSimPresentedFrameTime; //Field offset: 0x58
+  M public InGameTimelineController() { }
+
+===== MixerClip2DConfig (class) RGame\Uncapped\MixerClip2DConfig.cs =====
+  F public MixerTransition2D Mixer2D; //Field offset: 0x20
+  M public MixerClip2DConfig() { }
+  M public virtual ITransition get_Transition() { }
+
+===== MixerClipConfig (class) RGame\Uncapped\MixerClipConfig.cs =====
+  F public LinearMixerTransition MixerClip; //Field offset: 0x20
+  M public MixerClipConfig() { }
+  M public virtual ITransition get_Transition() { }
+
+===== OneOffAnimation (class) RGame\Uncapped\OneOffAnimation.cs =====
+  F private Animator _animator; //Field offset: 0x20
+  F private float _speed; //Field offset: 0x28
+  F private AnimationClip _clip; //Field offset: 0x30
+  F private PlayableGraph _graph; //Field offset: 0x38
+  F private AnimationClipPlayable _playable; //Field offset: 0x48
+  M public OneOffAnimation() { }
+  M protected void Awake() { }
+  M public Animator get_Animator() { }
+  M public AnimationClip get_Clip() { }
+  M public bool get_IsInitialized() { }
+  M public bool get_StopOnDisable() { }
+  M protected override void OnDestroy() { }
+  M protected override void OnDisable() { }
+  M protected override void OnEnable() { }
+  M public void Play() { }
+  M public void Play(AnimationClip clip) { }
+  M public void set_Animator(Animator value) { }
+  M public void set_Clip(AnimationClip value) { }
+  M public void set_StopOnDisable(bool value) { }
+  M public void SetTimeScale(float timeScale) { }
+
+===== RandomClip (class) RGame\Uncapped\RandomClip.cs =====
+  F public string Name; //Field offset: 0x10
+  F public AudioContainer Container; //Field offset: 0x18
+  F public AudioContainerState State; //Field offset: 0x20
+  F public int Weight; //Field offset: 0x28
+  M public RandomClip() { }
+
+===== SequenceClip (class) RGame\Uncapped\SequenceClip.cs =====
+  F public string Name; //Field offset: 0x10
+  F public AudioContainer Container; //Field offset: 0x18
+  F public AudioContainerState State; //Field offset: 0x20
+  F public float InitialDelay; //Field offset: 0x28
+  M public SequenceClip() { }
+
+===== SoundClip (class) RGame\Uncapped\SoundClip.cs =====
+  F public string Name; //Field offset: 0x10
+  F public string PlaybackChance; //Field offset: 0x18
+  F public int Weight; //Field offset: 0x20
+  F public Vector2 Pitch; //Field offset: 0x24
+  F public Vector2 Volume; //Field offset: 0x2C
+  F private EventHandler<OnAuditionArgs> AuditionCallback; //Field offset: 0x38
+  F public AudioClip AudioClip; //Field offset: 0x40
+  M public SoundClip() { }
+  M public void add_AuditionCallback(EventHandler<OnAuditionArgs> value) { }
+  M public void Audition() { }
+  M public AudioClip GetAudioClip() { }
+  M public bool IsAuditionCallbackValid() { }
+  M public void PreloadClip() { }
+  M public void remove_AuditionCallback(EventHandler<OnAuditionArgs> value) { }
+  M public void ResetAuditionHandler() { }
+  M public void UnloadClip() { }
+
+===== SyncAnimationClipSource (class) RGame\Uncapped\SyncAnimationClipSource.cs =====
+  F public AnimationClip Clip; //Field offset: 0x10
+  F public string PropertyPath; //Field offset: 0x18
+  F public string PropertyName; //Field offset: 0x20
+  M public SyncAnimationClipSource() { }
+
+===== TimelineEventConfig (class) RGame\Uncapped\TimelineEventConfig.cs =====
+  F public TimelineAsset Timeline; //Field offset: 0x18
+  M public TimelineEventConfig() { }
+  M public virtual void Trigger(EventContext eventContext) { }
+
+===== TriggerEventProperty (struct) RGame\Uncapped\TriggerEventProperty.cs =====
+  F public IntKey<EventRequirementDataElement> EventData; //Field offset: 0x0
+
+===== TriggerEventPropertyAdditionalEvents (class) RGame\Uncapped\TriggerEventPropertyAdditionalEvents.cs =====
+  F public IntKey<EventRequirementDataElement>[] EventData; //Field offset: 0x20
+  F public IEvent LocalEventData; //Field offset: 0x28
+  M public TriggerEventPropertyAdditionalEvents() { }
+
+===== UnitAnimationComponent (class) RGame\Uncapped\UnitAnimationComponent.cs =====
+  F private Unit _unit; //Field offset: 0x60
+  F private Action _cachedPostTransitionCallback; //Field offset: 0x68
+  M public UnitAnimationComponent() { }
+  M protected void Awake() { }
+  M protected virtual bool HasPendingTransition(IEventRequirementMonitor eventRequirement) { }
+  M protected virtual void PerformLifetimeInitialization() { }
+  M protected virtual void QueueTransition(IEventRequirementMonitor eventRequirement) { }
+
+===== VFXAnimationClipBinder (class) RGame\Uncapped\VFXAnimationClipBinder.cs =====
+  F public ExposedProperty AnimatedVfxProperty; //Field offset: 0x28
+  F private float _currentAnimatedValue; //Field offset: 0x30
+  F private VisualEffect _visualEffect; //Field offset: 0x38
+  M public VFXAnimationClipBinder() { }
+  M protected virtual void Awake() { }
+  M public virtual bool IsValid(VisualEffect component) { }
+  M public override void OnAnimationSyncEnd() { }
+  M public override void OnAnimationSyncStart() { }
+  M public override void OnAnimationSyncUpdate(float animationValue) { }
+  M public virtual void UpdateBinding(VisualEffect component) { }
+

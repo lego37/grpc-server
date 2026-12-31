@@ -1,0 +1,168 @@
+### Void ExceptWith(IEnumerable`1[System.UInt32])   (0x1837829E0, taille max 0x230)
+  types: IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator, IReadOnlySparseSet
+  calls: Void ExceptWith(IReadOnlySparseSet)
+
+### Void ExceptWith(IReadOnlySparseSet)   (0x183782C10, taille max 0x190)
+  types: IReadOnlySparseSet
+
+### Void UnionWith(IEnumerable`1[System.UInt32])   (0x183782DA0, taille max 0x200)
+  types: IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator, IReadOnlySparseSet
+  calls: Boolean Add(UInt32, Int32 ByRef) | Void UnionWith(IReadOnlySparseSet)
+
+### Void UnionWith(IReadOnlySparseSet)   (0x183782FA0, taille max 0x150)
+  types: IReadOnlySparseSet
+  calls: Boolean Add(UInt32, Int32 ByRef)
+
+### Void IntersectWith(IEnumerable`1[System.UInt32])   (0x1837830F0, taille max 0x330)
+  types: ICollection<uint>, IReadOnlySparseSet, IReadOnlySet<uint>
+  calls: Boolean Remove(UInt32)
+
+### Void IntersectWith(IReadOnlySparseSet)   (0x183783420, taille max 0x130)
+  types: IReadOnlySet<uint>
+  calls: Boolean Remove(UInt32)
+
+### Void SymmetricExceptWith(IEnumerable`1[System.UInt32])   (0x183783EA0, taille max 0x260)
+  types: IReadOnlySparseSet, ISet<uint>
+  calls: Void SymmetricExceptWithSet(IEnumerable`1[System.UInt32]) | Boolean Add(UInt32, Int32 ByRef) | Void UnionWith(IEnumerable`1[System.UInt32])
+
+### Void SymmetricExceptWithSet(IEnumerable`1[System.UInt32])   (0x183784100, taille max 0x220)
+  types: IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator
+  calls: Boolean Add(UInt32, Int32 ByRef)
+
+### Void SymmetricExceptWithSet(IReadOnlySparseSet)   (0x183784320, taille max 0x1A0)
+  types: IReadOnlySparseSet
+  calls: Boolean Add(UInt32, Int32 ByRef)
+
+### Boolean ContainsAllElements(IEnumerable`1[System.UInt32])   (0x1837845A0, taille max 0x2F0)
+  types: IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator, IReadOnlySparseSet
+
+### Boolean ContainsAllElements(IReadOnlySparseSet)   (0x183784890, taille max 0x160)
+  types: IReadOnlySparseSet
+
+### ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IEnumerable`1[System.UInt32], Boolean)   (0x1837849F0, taille max 0x370)
+  types: BitHelper, IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator, IReadOnlySparseSet, int[]
+  calls: Boolean IsMarked(Int32) | Void MarkBit(Int32) | ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IReadOnlySparseSet, Boolean, AbstractSparseSet+BitHelper)
+
+### ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IReadOnlySparseSet, Boolean, AbstractSparseSet+BitHelper)   (0x183784D60, taille max 0x1E0)
+  types: IReadOnlySparseSet
+  calls: Boolean IsMarked(Int32) | Void MarkBit(Int32)
+
+### Boolean IsSubsetOf(IEnumerable`1[System.UInt32])   (0x183783660, taille max 0xF0)
+  types: ICollection<uint>, ISet<uint>
+  calls: ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IEnumerable`1[System.UInt32], Boolean) | Boolean IsSubsetOfOtherSet(ISet`1[System.UInt32])
+
+### Boolean IsSubsetOfOtherSet(ISet`1[System.UInt32])   (0x1837844C0, taille max 0xE0)
+  types: ICollection<uint>
+
+### Boolean IsSupersetOf(IEnumerable`1[System.UInt32])   (0x183783750, taille max 0xD0)
+  types: ICollection<uint>, ISet<uint>
+  calls: Boolean ContainsAllElements(IEnumerable`1[System.UInt32])
+
+### Boolean IsProperSubsetOf(IEnumerable`1[System.UInt32])   (0x183783550, taille max 0x110)
+  types: ICollection<uint>, ISet<uint>
+  calls: Boolean IsSubsetOfOtherSet(ISet`1[System.UInt32]) | ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IEnumerable`1[System.UInt32], Boolean)
+
+### Boolean IsProperSupersetOf(IEnumerable`1[System.UInt32])   (0x183783820, taille max 0x120)
+  types: ICollection<uint>, ISet<uint>
+  calls: Boolean ContainsAllElements(IEnumerable`1[System.UInt32]) | ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IEnumerable`1[System.UInt32], Boolean)
+
+### Boolean Overlaps(IEnumerable`1[System.UInt32])   (0x183783940, taille max 0x300)
+  types: IDisposable, IEnumerable<uint>, IEnumerator<uint>, IEnumerator, IReadOnlySparseSet
+
+### Boolean Overlaps(IReadOnlySparseSet)   (0x183783C40, taille max 0x160)
+  types: IReadOnlySparseSet
+
+### Boolean SetEquals(IEnumerable`1[System.UInt32])   (0x183783DA0, taille max 0x100)
+  types: ICollection<uint>, ISet<uint>
+  calls: ValueTuple`2[Int32,Int32] CheckUniqueAndMissingElements(IEnumerable`1[System.UInt32], Boolean) | Boolean ContainsAllElements(IEnumerable`1[System.UInt32])
+
+### Void CopyTo(UInt32[], Int32)   (0x183782880, taille max 0x160)
+  calls: Void Memcpy(Byte*, Byte*, Int32) | Void ThrowArgumentOutOfRangeException() | Void ThrowArgumentException_DestinationTooShort()
+
+### AbstractSparseSet+BitHelper(Int32[], Int32)   (0x183785190, taille max 0x60)
+
+### Void MarkBit(Int32)   (0x1837851F0, taille max 0x60)
+
+### Boolean IsMarked(Int32)   (0x183785250, taille max 0x70)
+
+### Int32 ToIntArrayLength(Int32)   (0x1837852C0, taille max 0x20)
+
+### Void UnionWith(IEnumerable`1[Uncapped.Unit])   (0x183C6C7E0, taille max 0x280)
+  types: IDisposable, IEnumerable<Unit>, IEnumerator<Unit>, IEnumerator
+  calls: Boolean Add(UInt32, Int32 ByRef)
+
+### Void ExceptWith(IEnumerable`1[Uncapped.Unit])   (0x183C6CB10, taille max 0x1D0)
+  types: IDisposable, IEnumerable<Unit>, IEnumerator<Unit>, IEnumerator
+  calls: Boolean Remove(Unit)
+
+### Void IntersectWith(IEnumerable`1[Uncapped.Unit])   (0x183C6CCE0, taille max 0x2A0)
+  types: ICollection<Unit>, IDisposable, IEnumerable<Unit>, IEnumerator<Unit>, IEnumerator
+  calls: Void Clear(Array, Int32, Int32) | Boolean Remove(Unit)
+
+### Void SymmetricExceptWith(IEnumerable`1[Uncapped.Unit])   (0x183C6DC40, taille max 0x140)
+  types: ISet<Unit>
+  calls: Void SymmetricExceptWithSet(IEnumerable`1[Uncapped.Unit]) | Void Clear(Array, Int32, Int32) | Void UnionWith(IEnumerable`1[Uncapped.Unit]) | Exception ArgumentNull(String)
+  strs: "source"
+
+### Void SymmetricExceptWithSet(IEnumerable`1[Uncapped.Unit])   (0x183C6DD80, taille max 0x1F0)
+  types: IDisposable, IEnumerable<Unit>, IEnumerator<Unit>, IEnumerator
+  calls: Boolean Remove(Unit) | Boolean Add(Unit)
+
+### Boolean IsSubsetOf(UnitSet)   (0x183C6D3C0, taille max 0x30)
+  calls: Boolean IsSubsetOf(IEnumerable`1[System.UInt32])
+
+### Boolean IsSubsetOf(IEnumerable`1[Uncapped.Unit])   (0x183C6D3F0, taille max 0x1F0)
+  types: Func<Unit, uint>, __c, UnitSet
+  calls: Boolean IsSubsetOf(IEnumerable`1[System.UInt32]) | MonoBtlsVerifyCallback(Object, IntPtr)
+
+### Boolean IsSupersetOf(UnitSet)   (0x183C6D5E0, taille max 0x30)
+  calls: Boolean IsSupersetOf(IEnumerable`1[System.UInt32])
+
+### Boolean IsSupersetOf(IEnumerable`1[Uncapped.Unit])   (0x183C6D610, taille max 0x1F0)
+  types: Func<Unit, uint>, __c, UnitSet
+  calls: Boolean IsSupersetOf(IEnumerable`1[System.UInt32]) | MonoBtlsVerifyCallback(Object, IntPtr)
+
+### Boolean Overlaps(UnitSet)   (0x183C6D800, taille max 0x30)
+  calls: Boolean Overlaps(IEnumerable`1[System.UInt32])
+
+### Boolean Overlaps(IEnumerable`1[Uncapped.Unit])   (0x183C6D830, taille max 0x1F0)
+  types: Func<Unit, uint>, __c, UnitSet
+  calls: Boolean Overlaps(IEnumerable`1[System.UInt32]) | MonoBtlsVerifyCallback(Object, IntPtr)
+
+### Boolean SetEquals(UnitSet)   (0x183C6DA20, taille max 0x30)
+  calls: Boolean SetEquals(IEnumerable`1[System.UInt32])
+
+### Boolean SetEquals(IEnumerable`1[Uncapped.Unit])   (0x183C6DA50, taille max 0x1F0)
+  types: Func<Unit, uint>, __c, UnitSet
+  calls: Boolean SetEquals(IEnumerable`1[System.UInt32]) | MonoBtlsVerifyCallback(Object, IntPtr)
+
+### Void MarkCountAsDirty()   (0x183C63DE0, taille max 0x10)
+
+### Void BuildLocalSpatialClusterBuff()   (0x183C63E90, taille max 0x340)
+  types: IReadOnlyNativeSparseDataSet<uint>, IReadOnlySimFrameCollection, IReadOnlySimFrameComponentBuffers
+
+### Boolean HasType(UInt32)   (0x183C63C80, taille max 0xB0)
+  types: IReadOnlySimFrameCollection, IReadOnlySimFrameComponentBuffers, IReadOnlySparseDataSet_Common<uint>
+
+### Boolean HasPosition(UInt32)   (0x183C63D30, taille max 0xB0)
+  types: IReadOnlySimFrameCollection, IReadOnlySimFrameComponentBuffers, IReadOnlySparseDataSet_Common<Vector3>
+
+### Void ValidateClusterSubsets()   (0x183C641D0, taille max 0x4D0)
+  types: ComponentBuffer<uint>, ComponentLookup, IReadOnlyNativeSparseDataSet<uint>, IReadOnlySimFrameCollection, IReadOnlySimFrameComponentBuffers, EntityIdSet[]
+  calls: Void BuildLocalSpatialClusterBuff() | Void Rebuild()
+
+### String ToString()   (0x183C65F40, taille max 0x260)
+  types: Func<IntKey<UnitType>, string>, int, SelectedUnitTypes, uint
+  calls: Int32 get_Count() | String Join(String, IEnumerable`1[System.String]) | UInt32 GetSelectionLeader() | ParamsArray(Object, Object, Object) | String FormatHelper(IFormatProvider, String, ParamsArray)
+  strs: "None" | ", " | "Unit Selection Set (Total:{0} | Types=[{1}] | Leader={2}"
+
+### Boolean Add(UInt32)   (0x183C69950, taille max 0x60)
+  calls: Boolean Add(UInt32, Int32 ByRef)
+
+### Boolean Remove(UInt32)   (0x183C699B0, taille max 0x90)
+  calls: Boolean Remove(UInt32)
+
+### Void Clear()   (0x183C69A40, taille max 0x40)
+
+### Void UnionWith(UnitSelectionSet+LedUnitSet)   (0x183C69E30, taille max 0x140)
+  calls: Boolean MoveNext() | Boolean Add(UInt32, Int32 ByRef)

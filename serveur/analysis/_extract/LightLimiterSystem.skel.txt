@@ -1,0 +1,136 @@
+### LightLimiterSystem(IGameDependenciesProvider)   (0x183C32DE0, taille max 0x6F0)
+   0x183C32E0B: lea rcx, [rip + 0x2ef7966]             0x186B2A778  ;= TypeInfo:Action<LightRequestSignal>
+   0x183C32E1C: lea rcx, [rip + 0x2eee7ad]             0x186B215D0  ;= TypeInfo:Action
+   0x183C32E3E: lea rcx, [rip + 0x2ef794b]             0x186B2A790  ;= TypeInfo:ComponentArrayBuffer<Light>
+   0x183C32E4F: lea rcx, [rip + 0x2ec0832]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C32E60: lea rcx, [rip + 0x2eba931]             0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C32E71: lea rcx, [rip + 0x2ea0150]             0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C32E82: lea rcx, [rip + 0x2eccdcf]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C32F0A: lea rcx, [rip + 0x2ef78df]             0x186B2A7F0  ;= TypeInfo:List<Light>
+   0x183C32F2C: lea rcx, [rip + 0x2ef7555]             0x186B2A488  ;= TypeInfo:PriorityQueue<EntityLightActivation, int>
+   0x183C32F55: mov rcx, qword ptr [rip + 0x2ef752c]   0x186B2A488  ;= TypeInfo:PriorityQueue<EntityLightActivation, int>
+   0x183C33089: mov rcx, qword ptr [rip + 0x2ef7760]   0x186B2A7F0  ;= TypeInfo:List<Light>
+   0x183C330F9: mov rcx, qword ptr [rip + 0x2ef7690]   0x186B2A790  ;= TypeInfo:ComponentArrayBuffer<Light>
+   0x183C33192: mov rdx, qword ptr [rip + 0x2eccabf]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C331A6: mov rcx, qword ptr [rip + 0x2eee423]   0x186B215D0  ;= TypeInfo:Action
+   0x183C331C8: call 0x18092e0a0                       0x18092E0A0  ;= Action(Object, IntPtr)
+   0x183C331DF: call 0x183e5fd70                       0x183E5FD70  ;= Void add_GamePresentationStartedEvent(Action)
+   0x183C331EC: mov rcx, qword ptr [rip + 0x2ec0495]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C33225: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C33232: mov rcx, qword ptr [rip + 0x2ec044f]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C3326B: call 0x183c04ef0                       0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C33270: mov rdx, qword ptr [rip + 0x2ecc9e1]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C332D9: mov rcx, qword ptr [rip + 0x2ef7498]   0x186B2A778  ;= TypeInfo:Action<LightRequestSignal>
+   0x183C333A1: mov rdx, qword ptr [rip + 0x2ecc8b0]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C333B5: mov rcx, qword ptr [rip + 0x2e9fc0c]   0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C333EE: call 0x183e5fa90                       0x183E5FA90  ;= Void add_GameCreatedEvent(EventHandler`1[Uncapped.GameCreatedEventArgs])
+   0x183C333F3: mov rdx, qword ptr [rip + 0x2ecc85e]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C33407: mov rcx, qword ptr [rip + 0x2eba38a]   0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C33440: call 0x183e60230                       0x183E60230  ;= Void add_SimulationShutdownEvent(EventHandler`1[Uncapped.SimulationShutdownEventArgs])
+   0x183C33445: mov rdx, qword ptr [rip + 0x2ecc80c]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+### Void Simulation_GameCreatedEvent(Object, GameCreatedEventArgs)   (0x183C334D0, taille max 0xA0)
+   0x183C334E6: lea rcx, [rip + 0x2ee2ec3]             0x186B163B0  ;= TypeInfo:Action<ScriptableRenderContext, List<Camera>>
+   0x183C33508: lea rcx, [rip + 0x2ee2ef1]             0x186B16400  ;= TypeInfo:RenderPipelineManager
+   0x183C33520: mov rcx, qword ptr [rip + 0x2ee2e89]   0x186B163B0  ;= TypeInfo:Action<ScriptableRenderContext, List<Camera>>
+   0x183C33544: mov rcx, qword ptr [rip + 0x2ee2eb5]   0x186B16400  ;= TypeInfo:RenderPipelineManager
+   0x183C33568: jmp 0x1850c7ea0                        0x1850C7EA0  ;= Void add_beginContextRendering(Action`2[UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1[UnityEngine.Camera]])
+### Void Simulation_SimulationShutdownEvent(Object, SimulationShutdownEventArgs)   (0x183C33570, taille max 0xF0)
+   0x183C33586: lea rcx, [rip + 0x2ee2e23]             0x186B163B0  ;= TypeInfo:Action<ScriptableRenderContext, List<Camera>>
+   0x183C335A8: lea rcx, [rip + 0x2ee2e51]             0x186B16400  ;= TypeInfo:RenderPipelineManager
+   0x183C335C0: mov rcx, qword ptr [rip + 0x2ee2de9]   0x186B163B0  ;= TypeInfo:Action<ScriptableRenderContext, List<Camera>>
+   0x183C335E4: mov rcx, qword ptr [rip + 0x2ee2e15]   0x186B16400  ;= TypeInfo:RenderPipelineManager
+   0x183C335FE: call 0x1850c8070                       0x1850C8070  ;= Void remove_beginContextRendering(Action`2[UnityEngine.Rendering.ScriptableRenderContext,System.Collections.Generic.List`1[UnityEngine.Camera]])
+### Void BeginContextRendering(ScriptableRenderContext, List`1[UnityEngine.Camera])   (0x183C33660, taille max 0x20)
+   0x183C3366C: call 0x183c33680                       0x183C33680  ;= Void ReportEnvironmentLightsFrustumBudget(ScriptableRenderContext)
+   0x183C3367B: jmp 0x183c33c10                        0x183C33C10  ;= Void LimitEntityLightsBasedOnPriority()
+### Void ReportEnvironmentLightsFrustumBudget(ScriptableRenderContext)   (0x183C33680, taille max 0x590)
+   0x183C336AA: lea rcx, [rip + 0x2ee3417]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C336FF: lea rcx, [rip + 0x2ee31c2]             0x186B168C8  ;= TypeInfo:int
+   0x183C33721: lea rcx, [rip + 0x2eddcb8]             0x186B113E0  ;= TypeInfo:Object
+   0x183C33732: lea rcx, [rip + 0x2ee2b37]             0x186B16270  ;= TypeInfo:ScriptableRenderContext
+   0x183C33743: lea rcx, [rip + 0x2ef6dae]             0x186B2A4F8  ;= "Environment lights frustum budget report: Current env lights is {0}, max count in map is {1}"
+   0x183C337A8: mov rcx, qword ptr [rip + 0x2eddc31]   0x186B113E0  ;= TypeInfo:Object
+   0x183C337C6: lea rcx, [rip + 0x2eddc13]             0x186B113E0  ;= TypeInfo:Object
+   0x183C337DE: mov rcx, qword ptr [rip + 0x2eddbfb]   0x186B113E0  ;= TypeInfo:Object
+   0x183C337FC: lea rcx, [rip + 0x2eddbdd]             0x186B113E0  ;= TypeInfo:Object
+   0x183C3381D: mov rcx, qword ptr [rip + 0x2eddbbc]   0x186B113E0  ;= TypeInfo:Object
+   0x183C3388A: call 0x18502a740                       0x18502A740  ;= Boolean GetCullingParameters_Internal(Camera, Boolean, ScriptableCullingParameters ByRef, Int32)
+   0x183C33897: mov rcx, qword ptr [rip + 0x2ee29d2]   0x186B16270  ;= TypeInfo:ScriptableRenderContext
+   0x183C338C6: call 0x1850cb680                       0x1850CB680  ;= CullingResults Cull(ScriptableCullingParameters ByRef)
+   0x183C33A8E: call 0x1850ceb20                       0x1850CEB20  ;= Light get_light()
+   0x183C33B0D: mov rcx, qword ptr [rip + 0x2ee2db4]   0x186B168C8  ;= TypeInfo:int
+   0x183C33B2E: mov rcx, qword ptr [rip + 0x2ee2d93]   0x186B168C8  ;= TypeInfo:int
+   0x183C33B3A: mov rdi, qword ptr [rip + 0x2ef69b7]   0x186B2A4F8  ;= "Environment lights frustum budget report: Current env lights is {0}, max count in map is {1}"
+   0x183C33B5C: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183C33B8B: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C33B93: mov rcx, qword ptr [rip + 0x2ee2f2e]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C33BAD: call 0x18502f230                       0x18502F230  ;= Void Log(Object)
+### Void LimitEntityLightsBasedOnPriority()   (0x183C33C10, taille max 0x840)
+   0x183C33C96: lea rcx, [rip + 0x2edd743]             0x186B113E0  ;= TypeInfo:Object
+   0x183C33EE0: mov rcx, qword ptr [rip + 0x2edd4f9]   0x186B113E0  ;= TypeInfo:Object
+   0x183C33EFE: lea rcx, [rip + 0x2edd4db]             0x186B113E0  ;= TypeInfo:Object
+   0x183C33F16: mov rcx, qword ptr [rip + 0x2edd4c3]   0x186B113E0  ;= TypeInfo:Object
+   0x183C33F34: lea rcx, [rip + 0x2edd4a5]             0x186B113E0  ;= TypeInfo:Object
+   0x183C33F59: mov rcx, qword ptr [rip + 0x2edd480]   0x186B113E0  ;= TypeInfo:Object
+   0x183C33F85: call 0x183c34450                       0x183C34450  ;= Void TrackEntityLight(UInt32, Light)
+   0x183C3424E: mov rcx, qword ptr [rip + 0x2edd18b]   0x186B113E0  ;= TypeInfo:Object
+   0x183C3426C: lea rcx, [rip + 0x2edd16d]             0x186B113E0  ;= TypeInfo:Object
+   0x183C34284: mov rcx, qword ptr [rip + 0x2edd155]   0x186B113E0  ;= TypeInfo:Object
+   0x183C342A2: lea rcx, [rip + 0x2edd137]             0x186B113E0  ;= TypeInfo:Object
+   0x183C342C3: mov rcx, qword ptr [rip + 0x2edd116]   0x186B113E0  ;= TypeInfo:Object
+   0x183C342F3: call 0x183b03750                       0x183B03750  ;= Void SetEnabled(Component, Boolean)
+   0x183C34308: call 0x183c34450                       0x183C34450  ;= Void TrackEntityLight(UInt32, Light)
+   0x183C343A0: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C343EC: call 0x1835bad50                       0x1835BAD50  ;= Void ThrowInvalidOperationException_InvalidOperation_NoValue()
+   0x183C34403: lea rcx, [rip + 0x2ee29de]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183C3441A: lea rcx, [rip + 0x2f1f27f]             0x186B536A0  ;= "SR.InvalidOperation_EnumFailedVersion"
+   0x183C3442F: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+### Void TrackEntityLight(UInt32, Light)   (0x183C34450, taille max 0x360)
+   0x183C344B4: lea rcx, [rip + 0x2f02ab5]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C344C5: lea rcx, [rip + 0x2f02a5c]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C344D6: lea rcx, [rip + 0x2e9e743]             0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C3454D: mov rdx, qword ptr [rip + 0x2f02a1c]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C3457D: mov rdx, qword ptr [rip + 0x2f029ec]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C34594: mov rdx, qword ptr [rip + 0x2f0298d]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C345B1: mov rdx, qword ptr [rip + 0x2e9e668]   0x186AD2C20  ;= TypeInfo:IReadOnlySparseDataSet_Common<Vector3>
+   0x183C34614: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+   0x183C346AF: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C347B0, taille max 0x440)
+   0x183C347F3: lea rcx, [rip + 0x2ef5e4e]             0x186B2A648  ;= TypeInfo:CollectionPool<List<LightLimitingComponent>, LightLimitingComponent>
+   0x183C34848: lea rcx, [rip + 0x2e9e511]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C348CE: mov rcx, qword ptr [rip + 0x2ef5d73]   0x186B2A648  ;= TypeInfo:CollectionPool<List<LightLimitingComponent>, LightLimitingComponent>
+   0x183C34ADF: call 0x183c35580                       0x183C35580  ;= LightLimiterSystem+EntityLightActivation(UInt32, Light, Nullable`1[Uncapped.Signals.ValidatedLightSignal])
+### Void ValidateLightLimiter(Unit, List`1[Uncapped.LightLimitingComponent])   (0x183C34BF0, taille max 0x400)
+   0x183C34C2D: lea rcx, [rip + 0x2ee1e94]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C34C71: lea rcx, [rip + 0x2ee1c50]             0x186B168C8  ;= TypeInfo:int
+   0x183C34C93: lea rcx, [rip + 0x2e9dfc6]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C34CD7: lea rcx, [rip + 0x2ef586a]             0x186B2A548  ;= "and {0}s ({1}), you need to author limiting priorities for all lights!"
+   0x183C34CE8: lea rcx, [rip + 0x2ef5889]             0x186B2A578  ;= "Light"
+   0x183C34CF9: lea rcx, [rip + 0x2ef5868]             0x186B2A568  ;= "LightLimitingComponent"
+   0x183C34D0A: lea rcx, [rip + 0x2ef5877]             0x186B2A588  ;= "'{0}' has mismatch between number of {1}s ({2}) "
+   0x183C34D81: call 0x183bff010                       0x183BFF010  ;= IntKey`1[UnitType] get_UnitType()
+   0x183C34D8D: mov rcx, qword ptr [rip + 0x2e9decc]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C34DCB: mov rcx, qword ptr [rip + 0x2ee1af6]   0x186B168C8  ;= TypeInfo:int
+   0x183C34DD7: mov rdi, qword ptr [rip + 0x2ef57aa]   0x186B2A588  ;= "'{0}' has mismatch between number of {1}s ({2}) "
+   0x183C34DF9: mov r8, qword ptr [rip + 0x2ef5768]    0x186B2A568  ;= "LightLimitingComponent"
+   0x183C34E08: call 0x1835a4930                       0x1835A4930  ;= ParamsArray(Object, Object, Object)
+   0x183C34E3A: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C34E5B: mov rcx, qword ptr [rip + 0x2ee1a66]   0x186B168C8  ;= TypeInfo:int
+   0x183C34E67: mov rbx, qword ptr [rip + 0x2ef56da]   0x186B2A548  ;= "and {0}s ({1}), you need to author limiting priorities for all lights!"
+   0x183C34E87: mov rdx, qword ptr [rip + 0x2ef56ea]   0x186B2A578  ;= "Light"
+   0x183C34E96: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183C34ECB: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C34ED9: call 0x183388140                       0x183388140  ;= String Concat(String, String)
+   0x183C34EE1: mov rcx, qword ptr [rip + 0x2ee1be0]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C34EFB: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+### Void Simulation_GamePresentationStartedEvent()   (0x183C34FF0, taille max 0x190)
+   0x183C35013: lea rcx, [rip + 0x2ef525e]             0x186B2A278  ;= TypeInfo:HashSet<Light>
+   0x183C35035: lea rcx, [rip + 0x2edc3a4]             0x186B113E0  ;= TypeInfo:Object
+   0x183C35060: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C3509F: mov rcx, qword ptr [rip + 0x2edc33a]   0x186B113E0  ;= TypeInfo:Object
+   0x183C350C9: mov rcx, qword ptr [rip + 0x2ef51a8]   0x186B2A278  ;= TypeInfo:HashSet<Light>
+### Void OnLightEvent(LightRequestSignal)   (0x183C35180, taille max 0x280)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C35400, taille max 0xF0)
+   0x183C3542A: lea rcx, [rip + 0x2e9d92f]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C354F0, taille max 0x90)
+   0x183C35556: call 0x1835c1ac0                       0x1835C1AC0  ;= Void Clear(Array, Int32, Int32)

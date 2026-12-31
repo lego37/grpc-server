@@ -1,0 +1,172 @@
+[
+ {
+  "name": "CosmeticPreviewRenderTexture",
+  "bundle": "2fa2b6e70fed51f3d26c422052c7443a.bundle",
+  "path_id": 5548828476543298448,
+  "texture_settings": {
+   "m_FilterMode": 1,
+   "m_Aniso": 0,
+   "m_MipBias": 0.0,
+   "m_WrapU": 1,
+   "m_WrapV": 1,
+   "m_WrapW": 1
+  },
+  "m_Width": 1440,
+  "m_Height": 1440,
+  "m_ColorFormat": 8,
+  "m_DepthStencilFormat": 94,
+  "m_AntiAliasing": 1,
+  "m_MipCount": -1,
+  "m_MipMap": false,
+  "m_GenerateMips": true,
+  "m_SRGB": false,
+  "m_UseDynamicScale": false,
+  "m_EnableRandomWrite": false,
+  "m_Dimension": 2,
+  "guid": "962a4f0ab41dc0843829e5f20b6fdc53",
+  "address": "Assets/RGame/Content/UI/Prefabs/Menu/Cosmetics/CosmeticPreviewRenderTexture.renderTexture",
+  "refs": [
+   {
+    "type": "MonoBehaviour",
+    "path_id": -6284437302406555137,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": -2624958574193568563,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 3276641698032284813,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 4702178079254942603,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 5508814150040224994,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 6177683323795214030,
+    "game_object": "VideoPreview_Glitch",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 6927264458211944797,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 8947769748627853487,
+    "game_object": "VideoPreview",
+    "script": "RawImage"
+   }
+  ]
+ },
+ {
+  "name": "MinimapFogOfWar",
+  "bundle": "8e675ab2882c5c16dacec2b050003038.bundle",
+  "path_id": 111,
+  "texture_settings": {
+   "m_FilterMode": 1,
+   "m_Aniso": 0,
+   "m_MipBias": 0.0,
+   "m_WrapU": 1,
+   "m_WrapV": 1,
+   "m_WrapW": 1
+  },
+  "m_Width": 256,
+  "m_Height": 256,
+  "m_ColorFormat": 8,
+  "m_DepthStencilFormat": 94,
+  "m_AntiAliasing": 1,
+  "m_MipCount": -1,
+  "m_MipMap": true,
+  "m_GenerateMips": true,
+  "m_SRGB": false,
+  "m_UseDynamicScale": false,
+  "m_EnableRandomWrite": false,
+  "m_Dimension": 2,
+  "refs": [
+   {
+    "type": "MonoBehaviour",
+    "path_id": 113,
+    "game_object": "RGame",
+    "script": "UINotificationCanvas"
+   },
+   {
+    "type": "MonoBehaviour",
+    "path_id": 159,
+    "game_object": "RGame",
+    "script": "AlertManager"
+   }
+  ]
+ },
+ {
+  "name": "MinimapFogOfWar",
+  "bundle": "c072a1a956f8f9f33c43dc30422eafb5.bundle",
+  "path_id": -3123105119653790497,
+  "texture_settings": {
+   "m_FilterMode": 1,
+   "m_Aniso": 0,
+   "m_MipBias": 0.0,
+   "m_WrapU": 1,
+   "m_WrapV": 1,
+   "m_WrapW": 1
+  },
+  "m_Width": 256,
+  "m_Height": 256,
+  "m_ColorFormat": 8,
+  "m_DepthStencilFormat": 94,
+  "m_AntiAliasing": 1,
+  "m_MipCount": -1,
+  "m_MipMap": true,
+  "m_GenerateMips": true,
+  "m_SRGB": false,
+  "m_UseDynamicScale": false,
+  "m_EnableRandomWrite": false,
+  "m_Dimension": 2,
+  "refs": []
+ },
+ {
+  "name": "UnitPreviewRT",
+  "bundle": "8779b549651992b1586b32e7d7927266.bundle",
+  "path_id": -8407193398643347221,
+  "texture_settings": {
+   "m_FilterMode": 1,
+   "m_Aniso": 0,
+   "m_MipBias": 0.0,
+   "m_WrapU": 1,
+   "m_WrapV": 1,
+   "m_WrapW": 1
+  },
+  "m_Width": 1024,
+  "m_Height": 1024,
+  "m_ColorFormat": 52,
+  "m_DepthStencilFormat": 94,
+  "m_AntiAliasing": 4,
+  "m_MipCount": -1,
+  "m_MipMap": false,
+  "m_GenerateMips": true,
+  "m_SRGB": false,
+  "m_UseDynamicScale": true,
+  "m_EnableRandomWrite": false,
+  "m_Dimension": 2,
+  "guid": "39e9649be8fcbcf47976ba46191872d4",
+  "address": "UnitPreviewRT",
+  "refs": []
+ }
+]

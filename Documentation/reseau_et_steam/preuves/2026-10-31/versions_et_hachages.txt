@@ -1,0 +1,67 @@
+# Versions, tailles et empreintes vérifiées le 31/10/2026
+
+## 1. Binaires
+
+| Fichier | Taille (octets) | SHA-256 |
+|---|---:|---|
+| `GameAssembly.dll` (livré et montage) | 121 248 256 | `E59D08C01479B27404778048D7E13546DBF3771F6B3912744C7C2BDF80C4E758` |
+| `grpc_csharp_ext.dll` (livré et montage) | 10 248 192 | `DDC0E268E9AB7288197FE7841D8ABC5D4B9831E737D9CF4628270312300B1A41` |
+| `steam_api64.dll` livrée (Valve) | 298 384 | `1DB3FD414039D3E5815A5721925DD2E0A3A9F2549603C6CAB7C49B84966A1AF3` |
+| `steam_api64.dll` du montage (shim) | 275 968 | `EEDD2ED8872391DE9CF66FBB73C121F66839B08839514BF8638005B2467268B6` |
+| `steam_api64_o.dll` du montage (Valve renommée) | 298 384 | `1DB3FD414039D3E5815A5721925DD2E0A3A9F2549603C6CAB7C49B84966A1AF3` |
+
+Chaîne de version lue dans `grpc_csharp_ext.dll` :
+
+```text
+..\..\..\src\csharp\ext\grpc_csharp_ext.c
+17.0.0
+```
+
+La DLL n'expose pas de ressource `VS_VERSION_INFO` ; la version `17.0.0`
+provient de la chaîne interne du binaire gRPC. C'est cohérent avec
+`Grpc.Core` 2.x de l'époque.
+
+## 2. Configuration
+
+**Build livré** (`E:\Battle Aces (Beta)\default`) :
+
+| Fichier | SHA-256 |
+|---|---|
+| `frontconfig-client.toml` | `E4A6FDE87952F90D3F85E198EE600426FA86380A8F93178B2FE223D47392F916` |
+| `gameconfig-client.toml` | `490EA9EA0554B94F58C723C7A22D1B3D93347A2EF99152760A9C8D42319C0656` |
+| `gameconfig-server.toml` | `0AA616C55DC03EC429F09DC5CB7946AF08B58A96F19431337509D543B3790CD4` |
+
+**Montage de test** (`E:\Battle Aces (Beta)\Battle Aces (Beta) - free`) :
+
+| Fichier | SHA-256 |
+|---|---|
+| `frontconfig-client.toml` | `3B3F7A11275274C465C35F1CABA235227568FE0815807C4FDCAF249F4C02D72B` |
+| `gameconfig-client.toml` | `5AD1C4E03CD8FDBD86E1F7217F0EF0A3BF552CD66DA195E45D412A9D89CFF938` |
+
+## 3. Capture
+
+| Fichier | Taille | SHA-256 |
+|---|---:|---|
+| `h2_dumps\message_stream1_1762139430672.bin` | 232 | `62A455ECD8897DC7F6ECCC7DD235D2542E61B20EFF6FCE2ABAD82D1F92E9AF5D` |
+
+Les six fichiers `h2_dumps\message_stream1_*.bin` ont tous ce même SHA-256.
+Le dossier `h2_dumps` n'existe **que** dans le montage de test ; il est absent
+de la copie livrée `default`.
+
+## 4. Commandes
+
+```powershell
+Get-FileHash `
+  "E:\Battle Aces (Beta)\default\GameAssembly.dll", `
+  "E:\Battle Aces (Beta)\default\Battle Aces_Data\Plugins\x86_64\grpc_csharp_ext.dll", `
+  "E:\Battle Aces (Beta)\default\Battle Aces_Data\Plugins\x86_64\steam_api64.dll", `
+  "E:\Battle Aces (Beta)\default\frontconfig-client.toml", `
+  "E:\Battle Aces (Beta)\default\gameconfig-client.toml", `
+  "E:\Battle Aces (Beta)\default\gameconfig-server.toml" `
+  -Algorithm SHA256
+
+Get-FileHash `
+  "E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_api64.dll", `
+  "E:\Battle Aces (Beta)\Battle Aces (Beta) - free\Battle Aces_Data\Plugins\x86_64\steam_api64_o.dll" `
+  -Algorithm SHA256
+```

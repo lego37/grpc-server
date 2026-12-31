@@ -1,0 +1,1305 @@
+{
+ "_source": "E:\\Battle Aces (Beta)\\unity\\ripped_2022_3_40f1\\ExportedProject\\Assets : QuestTable + QuestDefinition",
+ "quests": {
+  "1": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 1000
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 10
+    }
+   ],
+   "name": "TestQuestDefinition1"
+  },
+  "2": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 1000
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 5,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "TestQuestDefinition2"
+  },
+  "3": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 1000
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 7,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "TestQuestDefinition3"
+  },
+  "4": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestBuildExpansionsEasy"
+  },
+  "5": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 6
+    }
+   ],
+   "name": "QuestBuildExpansionsHard"
+  },
+  "6": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 4
+    }
+   ],
+   "name": "QuestBuildExpansionsMed"
+  },
+  "7": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 80
+    }
+   ],
+   "name": "QuestBuildUnitsEasy"
+  },
+  "8": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 240
+    }
+   ],
+   "name": "QuestBuildUnitsHard"
+  },
+  "9": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 160
+    }
+   ],
+   "name": "QuestBuildUnitsMed"
+  },
+  "10": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 8000
+    }
+   ],
+   "name": "QuestGatherMatterEasy"
+  },
+  "11": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 24000
+    }
+   ],
+   "name": "QuestGatherMatterHard"
+  },
+  "12": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 16000
+    }
+   ],
+   "name": "QuestGatherMatterMed"
+  },
+  "13": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestKillExpansionsEasy"
+  },
+  "14": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestKillExpansionsHard"
+  },
+  "15": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestKillExpansionsMed"
+  },
+  "16": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 80
+    }
+   ],
+   "name": "QuestKillUnitsEasy"
+  },
+  "17": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 240
+    }
+   ],
+   "name": "QuestKillUnitsHard"
+  },
+  "18": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 160
+    }
+   ],
+   "name": "QuestKillUnitsMed"
+  },
+  "19": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 11,
+     "operator": 0,
+     "value": 20
+    }
+   ],
+   "name": "QuestKillWorkerEasy"
+  },
+  "20": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 11,
+     "operator": 0,
+     "value": 60
+    }
+   ],
+   "name": "QuestKillWorkerHard"
+  },
+  "21": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 11,
+     "operator": 0,
+     "value": 40
+    }
+   ],
+   "name": "QuestKillWorkerMed"
+  },
+  "22": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestPlayGamesEasy"
+  },
+  "23": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 3
+    }
+   ],
+   "name": "QuestPlayGamesHard"
+  },
+  "24": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestPlayGamesMed"
+  },
+  "25": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestWinGamesEasy"
+  },
+  "26": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestWinGamesHard"
+  },
+  "27": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestWinGamesMed"
+  },
+  "28": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestTechUpEasy"
+  },
+  "29": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestTechUpMed"
+  },
+  "30": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 4
+    }
+   ],
+   "name": "QuestTechUpHard"
+  },
+  "31": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 5
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest1"
+  },
+  "32": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 13
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest2"
+  },
+  "33": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 30
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest3"
+  },
+  "34": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 3
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest1"
+  },
+  "35": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 800
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest2"
+  },
+  "36": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 30
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest3"
+  },
+  "37": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 7
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest1"
+  },
+  "38": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 1000
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest2"
+  },
+  "39": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 8
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest3"
+  },
+  "40": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 5
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest1_2v2"
+  },
+  "41": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 10
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest4"
+  },
+  "42": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 200000
+    }
+   ],
+   "name": "WeeklyQuestWeek1Quest5"
+  },
+  "43": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 10
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest1_2v2"
+  },
+  "44": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 20
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest4"
+  },
+  "45": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 11,
+     "operator": 0,
+     "value": 500
+    }
+   ],
+   "name": "WeeklyQuestWeek2Quest5"
+  },
+  "46": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 4500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 5
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest1_2v2"
+  },
+  "47": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 1600
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest4"
+  },
+  "48": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 3200
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 15
+    }
+   ],
+   "name": "WeeklyQuestWeek3Quest5"
+  },
+  "49": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestBuildExpansionsEasy2v2"
+  },
+  "50": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 16,
+     "operator": 0,
+     "value": 8
+    }
+   ],
+   "name": "QuestBuildExpansionsElite"
+  },
+  "51": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 5000
+    }
+   ],
+   "name": "QuestGatherMatterEasy2v2"
+  },
+  "52": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 3,
+     "operator": 0,
+     "value": 32000
+    }
+   ],
+   "name": "QuestGatherMatterElite"
+  },
+  "53": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 75
+    }
+   ],
+   "name": "QuestBuildUnitsEasy2v2"
+  },
+  "54": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 15,
+     "operator": 0,
+     "value": 320
+    }
+   ],
+   "name": "QuestBuildUnitsElite"
+  },
+  "55": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestKillExpansionsEasy2v2"
+  },
+  "56": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 10,
+     "operator": 0,
+     "value": 3
+    }
+   ],
+   "name": "QuestKillExpansionsElite"
+  },
+  "57": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 75
+    }
+   ],
+   "name": "QuestKillUnitsEasy2v2"
+  },
+  "58": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 9,
+     "operator": 0,
+     "value": 320
+    }
+   ],
+   "name": "QuestKillUnitsElite"
+  },
+  "59": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestPlayGamesEasy2v2"
+  },
+  "60": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 1,
+     "operator": 0,
+     "value": 4
+    }
+   ],
+   "name": "QuestPlayGamesElite"
+  },
+  "61": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestTechUpEasy2v2"
+  },
+  "62": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 17,
+     "operator": 0,
+     "value": 5
+    }
+   ],
+   "name": "QuestTechUpElite"
+  },
+  "63": {
+   "queue_type": 2,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 1
+    }
+   ],
+   "name": "QuestWinGamesEasy2v2"
+  },
+  "64": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 0,
+     "operator": 0,
+     "value": 2
+    }
+   ],
+   "name": "QuestWinGamesElite"
+  },
+  "65": {
+   "queue_type": 0,
+   "rewards": [
+    {
+     "reward_type": 2,
+     "entitlement": 0,
+     "feature": 0,
+     "stat_type": 2,
+     "value": 500
+    }
+   ],
+   "criteria": [
+    {
+     "stat_type": 11,
+     "operator": 0,
+     "value": 80
+    }
+   ],
+   "name": "QuestKillWorkerElite"
+  }
+ }
+}

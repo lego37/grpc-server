@@ -1,0 +1,1602 @@
+===== AbilityButtonMapping (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\AbilityButtonMapping.cs =====
+
+===== ArmyBuildExpansion (class) RGame\Uncapped\ObjectiveFramework\ArmyBuildExpansion.cs =====
+  F private ValueInput <ArmyId>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public ArmyBuildExpansion() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_ArmyId() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== ArmyTechUp (class) RGame\Uncapped\ObjectiveFramework\ArmyTechUp.cs =====
+  F private ValueInput <ArmyId>k__BackingField; //Field offset: 0x90
+  F private ValueInput <TechUpAbility>k__BackingField; //Field offset: 0x98
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA0
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA8
+  M public ArmyTechUp() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_ArmyId() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_TechUpAbility() { }
+
+===== AttackMoveArmyToMarker (class) RGame\Uncapped\ObjectiveFramework\AttackMoveArmyToMarker.cs =====
+  F private ValueInput <MapMarker>k__BackingField; //Field offset: 0x90
+  F private ValueInput <ArmyId>k__BackingField; //Field offset: 0x98
+  F private ValueInput <PerspectiveArmyId>k__BackingField; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB0
+  M public AttackMoveArmyToMarker() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_ArmyId() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_MapMarker() { }
+  M public ValueInput get_PerspectiveArmyId() { }
+
+===== AttackMoveLastProducedUnitsToMarker (class) RGame\Uncapped\ObjectiveFramework\AttackMoveLastProducedUnitsToMarker.cs =====
+  F private ValueInput <TargetMapMarker>k__BackingField; //Field offset: 0x90
+  F private ValueInput <ArmyId>k__BackingField; //Field offset: 0x98
+  F private ValueInput <PerspectiveArmyId>k__BackingField; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB0
+  M public AttackMoveLastProducedUnitsToMarker() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_ArmyId() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_PerspectiveArmyId() { }
+  M public ValueInput get_TargetMapMarker() { }
+
+===== CameraToMapMarker (class) RGame\Uncapped\ObjectiveFramework\CameraToMapMarker.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public CameraToMapMarker <>4__this; //Field offset: 0x28
+  F private ObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  M public <Await>d__4(int <>1__state) { }
+  F private ValueInput <MapMarker>k__BackingField; //Field offset: 0xA0
+  M public CameraToMapMarker() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_MapMarker() { }
+
+===== CleanUpHistory (class) RGame\Uncapped\ObjectiveFramework\CleanUpHistory.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public CleanUpHistory <>4__this; //Field offset: 0x28
+  F private bool <cleanUptask>5__2; //Field offset: 0x30
+  F private bool <cleanUpStats>5__3; //Field offset: 0x31
+  F private ObjectiveOwner <objectiveOwner>5__4; //Field offset: 0x38
+  M public <Await>d__12(int <>1__state) { }
+  F private ValueInput <CleanUpTask>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <CleanUpStats>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <Seconds>k__BackingField; //Field offset: 0xB0
+  M public CleanUpHistory() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_CleanUpStats() { }
+  M public ValueInput get_CleanUpTask() { }
+  M public ValueInput get_Seconds() { }
+
+===== CleanUpStats (class) RGame\Uncapped\ObjectiveFramework\CleanUpStats.cs =====
+  F private ValueInput <StatsType>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public CleanUpStats() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_StatsType() { }
+
+===== ConditionCheck (class) RGame\Uncapped\ObjectiveFramework\ConditionCheck.cs =====
+  F public ValueInput ObjectiveDefinition; //Field offset: 0x90
+  F private ValueInput <DefaultBehavior>k__BackingField; //Field offset: 0x98
+  F private ValueOutput <Result>k__BackingField; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB0
+  F private bool _checkResult; //Field offset: 0xB8
+  M public ConditionCheck() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_DefaultBehavior() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueOutput get_Result() { }
+
+===== ConditionPrewarm (class) RGame\Uncapped\ObjectiveFramework\ConditionPrewarm.cs =====
+  F public ValueInput ObjectiveDefinition; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public ConditionPrewarm() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== ConditionalExectuable (class) RGame\Uncapped\ObjectiveFramework\ConditionalExectuable.cs =====
+  F public ObjectiveMetaID MetaID; //Field offset: 0x10
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x18
+  F public Condition[] Conditions; //Field offset: 0x20
+  M public ConditionalExectuable() { }
+
+===== CounterUIController (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\CounterUIController.cs =====
+  F public GameObject HighlightSmallAntiBig; //Field offset: 0x20
+  F public GameObject HighlightBigSplash; //Field offset: 0x28
+  F public GameObject HighlightSplashSmall; //Field offset: 0x30
+  F public GameObject HighlightAntiBigBig; //Field offset: 0x38
+  M public CounterUIController() { }
+  M public void Highlight(UICounterSquareEnum side) { }
+  M public void ResetAll() { }
+
+===== CurrentOutOfRequired (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\CurrentOutOfRequired.cs =====
+  F public float CurrentValue; //Field offset: 0x10
+  F public float RequiredValue; //Field offset: 0x14
+  M public CurrentOutOfRequired() { }
+
+===== DeckRecommendationUIEnum (enum) RGame\Uncapped\ObjectiveFramework\DeckRecommendationUIEnum.cs =====
+
+===== DestroyGameObject (class) RGame\Uncapped\ObjectiveFramework\DestroyGameObject.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public DestroyGameObject <>4__this; //Field offset: 0x28
+  M public <Await>d__1(int <>1__state) { }
+  F public ValueInput Instance; //Field offset: 0xA0
+  M public DestroyGameObject() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== DynamicObjectiveDefinition (class) RGame\Uncapped\ObjectiveFramework\DynamicObjectiveDefinition.cs =====
+  F public CadenceRules Cadence; //Field offset: 0x18
+  F public Condition[] TriggerConditions; //Field offset: 0x20
+  F public ObjectiveDefinition[] Objectives; //Field offset: 0x28
+  M public DynamicObjectiveDefinition() { }
+
+===== DynamicTutorialTipDefinition (class) RGame\Uncapped\ObjectiveFramework\DynamicTutorialTipDefinition.cs =====
+  F public Condition[] TriggerConditions; //Field offset: 0x18
+  F public ObjectiveDefinition Objectives; //Field offset: 0x20
+  M public DynamicTutorialTipDefinition() { }
+
+===== DynamicTutorialTipGroupDefinition (class) RGame\Uncapped\ObjectiveFramework\DynamicTutorialTipGroupDefinition.cs =====
+  F public Condition[] TriggerConditions; //Field offset: 0x18
+  F public DynamicTutorialTipDefinition[] TutorialTips; //Field offset: 0x20
+  F public Condition[] CompletionCondition; //Field offset: 0x28
+  M public DynamicTutorialTipGroupDefinition() { }
+
+===== EndMainMenuTutorial (class) RGame\Uncapped\ObjectiveFramework\EndMainMenuTutorial.cs =====
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x90
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0x98
+  M public EndMainMenuTutorial() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== EnterObjective (class) RGame\Uncapped\ObjectiveFramework\EnterObjective.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public EnterObjective <>4__this; //Field offset: 0x28
+  F private ObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  M public <Await>d__5(int <>1__state) { }
+  F public ValueInput ObjectiveDefinition; //Field offset: 0xA0
+  F public ValueOutput Status; //Field offset: 0xA8
+  F public ValueOutput ShouldShowPointer; //Field offset: 0xB0
+  F private ObjectiveStatus _result; //Field offset: 0xB8
+  F private bool _shouldShowPointer; //Field offset: 0xBC
+  M public EnterObjective() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== EnterOpponentObjective (class) RGame\Uncapped\ObjectiveFramework\EnterOpponentObjective.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public EnterOpponentObjective <>4__this; //Field offset: 0x28
+  F private ObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  M public <Await>d__13(int <>1__state) { }
+  F public ValueInput OpponentObjectiveDef; //Field offset: 0xA0
+  F public ValueOutput Status; //Field offset: 0xA8
+  F public ValueOutput ShouldShowPointer; //Field offset: 0xB0
+  F public ValueOutput SpawnLocation; //Field offset: 0xB8
+  F public ValueOutput UnitsToProduce; //Field offset: 0xC0
+  F public ValueOutput ShouldAttackLocation; //Field offset: 0xC8
+  F public ValueOutput AttackLocation; //Field offset: 0xD0
+  F private ObjectiveStatus _result; //Field offset: 0xD8
+  F private bool _shouldShowPointer; //Field offset: 0xDC
+  F private MapMarkerDef _spawnLocation; //Field offset: 0xE0
+  F private UnitTypeProductionDef[] _unitsToProduce; //Field offset: 0xE8
+  F private bool _shouldAttackLocation; //Field offset: 0xF0
+  F private MapMarkerDef _attackLocation; //Field offset: 0xF8
+  M public EnterOpponentObjective() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== ExitObjective (class) RGame\Uncapped\ObjectiveFramework\ExitObjective.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public ExitObjective <>4__this; //Field offset: 0x28
+  M public <Await>d__2(int <>1__state) { }
+  F public ValueInput Status; //Field offset: 0xA0
+  F private ObjectiveStatus _result; //Field offset: 0xA8
+  M public ExitObjective() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== ExtractProductionUnit (class) RGame\Uncapped\ObjectiveFramework\ExtractProductionUnit.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public ExtractProductionUnit <>4__this; //Field offset: 0x28
+  M public <Await>d__5(int <>1__state) { }
+  F public ValueInput UnitToProduce; //Field offset: 0xA0
+  F public ValueOutput UnitDefinition; //Field offset: 0xA8
+  F public ValueOutput UnitCount; //Field offset: 0xB0
+  F private UnitDefinition _unitDefinition; //Field offset: 0xB8
+  F private uint _unitCount; //Field offset: 0xC0
+  M public ExtractProductionUnit() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== FindAbilityButton (class) RGame\Uncapped\ObjectiveFramework\FindAbilityButton.cs =====
+  F private ValueInput <Ability>k__BackingField; //Field offset: 0x90
+  F private ValueOutput <AbilityButtonAction>k__BackingField; //Field offset: 0x98
+  F private ValueOutput <UITransform>k__BackingField; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB0
+  F private AbilityButtonAction _abilityButton; //Field offset: 0xB8
+  M public FindAbilityButton() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Ability() { }
+  M public ValueOutput get_AbilityButtonAction() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueOutput get_UITransform() { }
+
+===== FindBuildUnitButton (class) RGame\Uncapped\ObjectiveFramework\FindBuildUnitButton.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public FindBuildUnitButton <>4__this; //Field offset: 0x20
+  M public <Await>d__2(int <>1__state) { }
+  F public ValueInput Unit; //Field offset: 0xA0
+  F public ValueOutput UITransform; //Field offset: 0xA8
+  M public FindBuildUnitButton() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== FloatingKeyboardKeyModel (class) RGame\Uncapped\ObjectiveFramework\FloatingKeyboardKeyModel.cs =====
+  F private string <KeyControlPath>k__BackingField; //Field offset: 0x10
+  M public FloatingKeyboardKeyModel(string keyControlPath) { }
+  M public string get_KeyControlPath() { }
+
+===== FloatingKeyboardKeyVM (class) RGame\Uncapped\ObjectiveFramework\FloatingKeyboardKeyVM.cs =====
+  F private string _keyControlPath; //Field offset: 0x58
+  F public string KeyControlPath; //Field offset: 0x60
+  F private GameObject _highLight; //Field offset: 0x68
+  F private string _displayName; //Field offset: 0x70
+  M public FloatingKeyboardKeyVM() { }
+  M public virtual void Create() { }
+  M public string get_DisplayName() { }
+  M public void HighlightIfMatches(InputActionReference targetKey) { }
+  M protected virtual void RefreshViewModel() { }
+
+===== FocusFirePopupUI (class) RGame\Uncapped\ObjectiveFramework\FocusFirePopupUI.cs =====
+  F public uint UnitId; //Field offset: 0x10
+  F public SimCommandCache CommandCache; //Field offset: 0x14
+  F public bool HasEngagedTarget; //Field offset: 0x1C
+  F public bool TempMarker; //Field offset: 0x1D
+  M public InvolvedUnitCache() { }
+  M public void CacheCommand(SimCommand command) { }
+  M public bool MatchCommand(SimCommand command) { }
+  F public uint AbilityId; //Field offset: 0x0
+  F public uint Target; //Field offset: 0x4
+  F private Dictionary<UInt32, InvolvedUnitCache> _unitsInvolved; //Field offset: 0xA0
+  F private IntKey<Ability> _refAbility; //Field offset: 0xA8
+  F private List<UInt32> _unitIdRemoveCache; //Field offset: 0xB0
+  M public FocusFirePopupUI(TargetedPopupUIProperties properties, TargetedPopupUIDependencies deps, Transform targetTransform, uint target, List<UInt32> unitsInvolved, IntKey<Ability> refAbility) { }
+  M public void AddUnitsInvolved(List<UInt32> newUnits) { }
+  M public uint get_Target() { }
+  M public virtual bool KeepAlive() { }
+  M public virtual void Release() { }
+
+===== FocusFirePopupUITrigger (class) RGame\Uncapped\ObjectiveFramework\FocusFirePopupUITrigger.cs =====
+  F public IntKey<Ability> ReferenceAbility; //Field offset: 0x60
+  M public FocusFirePopupUITrigger() { }
+  M public virtual void Init(TargetedPopupUIDependencies deps) { }
+  M public virtual void Release() { }
+  M public virtual void TriggerPopup() { }
+
+===== FocusLastUnit (class) RGame\Uncapped\ObjectiveFramework\FocusLastUnit.cs =====
+  F public IntKey<UnitType> UnitType; //Field offset: 0x10
+  F public bool SmoothPan; //Field offset: 0x14
+  M public FocusLastUnit() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== FocusOnLocation (class) RGame\Uncapped\ObjectiveFramework\FocusOnLocation.cs =====
+  F public MapMarkerDef MapMarker; //Field offset: 0x10
+  F public bool SmoothPan; //Field offset: 0x18
+  M public FocusOnLocation() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== GuardianShieldPopupUI (class) RGame\Uncapped\ObjectiveFramework\GuardianShieldPopupUI.cs =====
+  M public GuardianShieldPopupUI(TargetedPopupUIProperties properties, TargetedPopupUIDependencies deps, Transform targetTransform, uint target) { }
+  M public uint get_Core() { }
+  M public virtual bool KeepAlive() { }
+  M public virtual void Release() { }
+
+===== GuardianShieldPopupUITrigger (class) RGame\Uncapped\ObjectiveFramework\GuardianShieldPopupUITrigger.cs =====
+  F private uint _hqId; //Field offset: 0x60
+  F private bool _unitInDeck; //Field offset: 0x64
+  M public GuardianShieldPopupUITrigger() { }
+  M public virtual void Init(TargetedPopupUIDependencies deps) { }
+  M public virtual void TriggerPopup() { }
+
+===== HideCounterSquare (class) RGame\Uncapped\ObjectiveFramework\HideCounterSquare.cs =====
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x90
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0x98
+  M public HideCounterSquare() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== HighlightAbilityFromUnitSelect (class) RGame\Uncapped\ObjectiveFramework\HighlightAbilityFromUnitSelect.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightAbilityFromUnitSelect <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private MenuObjectiveStepDefinition <abilityStepDef>5__3; //Field offset: 0x38
+  F private SelectDeckUnitVM <selectUnit>5__4; //Field offset: 0x40
+  F private float <waitTime>5__5; //Field offset: 0x48
+  F private DateTime <currentTime>5__6; //Field offset: 0x50
+  M public <Await>d__30(int <>1__state) { }
+  F private ValueInput <UnitType>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <AbilityStepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <WaitTime>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private ValueOutput <BackToUnitSelect>k__BackingField; //Field offset: 0xC0
+  F private ValueOutput <TargetUnitEquipped>k__BackingField; //Field offset: 0xC8
+  F private bool _success; //Field offset: 0xD0
+  F private bool _backToUnitSelect; //Field offset: 0xD1
+  F private bool _onSelectUnitScreen; //Field offset: 0xD2
+  F private bool _targetUnitEquipped; //Field offset: 0xD3
+  F private IntKey<UnitType> _unitType; //Field offset: 0xD4
+  F private UIObject _abilityHighlighter; //Field offset: 0xD8
+  M public HighlightAbilityFromUnitSelect() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_AbilityStepDefinition() { }
+  M public ValueOutput get_BackToUnitSelect() { }
+  M public ValueOutput get_Success() { }
+  M public ValueOutput get_TargetUnitEquipped() { }
+  M public ValueInput get_UnitType() { }
+  M public ValueInput get_WaitTime() { }
+
+===== HighlightArrowDirection (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\ObjectiveUIController.cs =====
+  F public int indexContext; //Field offset: 0x10
+  F public ObjectiveUIController <>4__this; //Field offset: 0x18
+  M public <>c__DisplayClass37_0() { }
+  M internal Vector2 <SetPointerPosition>b__0() { }
+  M internal void <SetPointerPosition>b__1(Vector2 x) { }
+  F public UIContainer FaderContainer; //Field offset: 0x20
+  F private HighlightStyles _highlighter; //Field offset: 0x28
+  F public UIContainer PointerContainer; //Field offset: 0x30
+  F private UILineRenderer _pointerLineRenderer; //Field offset: 0x38
+  F private Vector2[] _originalLines; //Field offset: 0x40
+  F private Vector2[] _tweenGoalLines; //Field offset: 0x48
+  F protected UIElementFlag _elementFlag; //Field offset: 0x50
+  F private bool _enableFader; //Field offset: 0x58
+  F public UIContainer UIOnLocationRoot; //Field offset: 0x60
+  F public UIContainer ObjectiveBox; //Field offset: 0x68
+  F public ReactorController ObjectiveRefreshAnimation; //Field offset: 0x70
+  F public TextMeshProUGUI Title; //Field offset: 0x78
+  F public RectTransform Pointer; //Field offset: 0x80
+  F public AssetReference TaskPrefab; //Field offset: 0x88
+  F public RectTransform TaskStackTarget; //Field offset: 0x90
+  F public UIButton ReadyButton; //Field offset: 0x98
+  F private Action ReadyAcknowledged; //Field offset: 0xA0
+  F public PlayableDirector Director; //Field offset: 0xA8
+  F public GameObject CounterUI; //Field offset: 0xB0
+  F private CounterUIController _counterUIController; //Field offset: 0xB8
+  F public GameObject ResourceUIHighlight; //Field offset: 0xC0
+  F public GameObject HighlightArrowLeftLeft; //Field offset: 0xC8
+  F public GameObject HighlightArrowLeftRight; //Field offset: 0xD0
+  F public GameObject HighlightArrowRightLeft; //Field offset: 0xD8
+  F public GameObject HighlightArrowRightRight; //Field offset: 0xE0
+  F public UITutorialTipController TutorialTipController; //Field offset: 0xE8
+  F protected bool _forceHideElements; //Field offset: 0xF0
+  F public UIDirectionalIndicator UIIndicator; //Field offset: 0xF8
+  F private Sequence _pointerLineSequence; //Field offset: 0x100
+  F private HighlightArrowDirection _highlightArrowDirection; //Field offset: 0x108
+  M public ObjectiveUIController() { }
+  M public void add_ReadyAcknowledged(Action value) { }
+  M public ValueTuple<Single, Single, Vector3> CalculateFocusParams(RectTransform reactToFocus) { }
+  M public void ClearTutorialTips() { }
+  M public void EnableReadyButton() { }
+  M public void EndFocus() { }
+  M public override void ForceHideAllElementsExceptFader() { }
+  M public AsyncOperationHandle<GameObject> GetTaskHandle() { }
+  M public void HideAllElementExceptFader() { }
+  M public void HideCounterHighlight() { }
+  M public void HideFader() { }
+  M public void HideHightLight() { }
+  M public void HideObjective() { }
+  M public void HidePointer() { }
+  M public void HideTutorialTip() { }
+  M public void HighlightCounter(UICounterSquareEnum side) { }
+  M public void Init(Camera uicamera, Camera sceneCamera, CanvasScaler canvasScaler, bool enableFader) { }
+  M public void RaiseReadyAcknowledged() { }
+  M public void remove_ReadyAcknowledged(Action value) { }
+  M public void SetElementFlag(UIElementFlag flag) { }
+  M public void SetHighLight(TutorialTipHighlightElement element) { }
+  M public void SetHighLight(AbilityButtonMapping button) { }
+  M public void SetHighlightResources(bool active) { }
+  M public void SetPointerArrowDirection(HighlightArrowDirection direction) { }
+  M public void SetPointerArrowPoisition(RectTransform transform) { }
+  M public void SetPointerPosition(Vector3 position) { }
+  M public void SetTutorialTip(LocalizedString text) { }
+  M public void ShowAllElements() { }
+  M public void ShowFader() { }
+  M public void ShowHighLight() { }
+  M public void ShowObjective() { }
+  M public void ShowPoint() { }
+  M public void ShowTutorialTip() { }
+  M public void StartFocus(UIFocusContextValues focusInfo) { }
+  M protected void Update() { }
+
+===== HighlightCounterSquare (class) RGame\Uncapped\ObjectiveFramework\HighlightCounterSquare.cs =====
+  F private ValueInput <SmallVsAntiBig>k__BackingField; //Field offset: 0x90
+  F private ValueInput <BigVsSplash>k__BackingField; //Field offset: 0x98
+  F private ValueInput <SplashVsSmall>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <AntiBigVsBig>k__BackingField; //Field offset: 0xA8
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xB0
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB8
+  M public HighlightCounterSquare() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_AntiBigVsBig() { }
+  M public ValueInput get_BigVsSplash() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_SmallVsAntiBig() { }
+  M public ValueInput get_SplashVsSmall() { }
+
+===== HighlightDeckAbilitySlot (class) RGame\Uncapped\ObjectiveFramework\HighlightDeckAbilitySlot.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightDeckAbilitySlot <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private EditDeckVM <editDeck>5__3; //Field offset: 0x38
+  F private MenuObjectiveStepDefinition <definition>5__4; //Field offset: 0x40
+  F private MenuObjectiveStepDefinition <dragDefinition>5__5; //Field offset: 0x48
+  F private int <abilitySlot>5__6; //Field offset: 0x50
+  F private int <newSlot>5__7; //Field offset: 0x54
+  F private RectTransform <newSlotTransform>5__8; //Field offset: 0x58
+  F private RectTransform <targetSlotTransform>5__9; //Field offset: 0x60
+  M public <Await>d__22(int <>1__state) { }
+  F private ValueInput <Ability>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <StepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <DragStepDefinition>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private UIObject _highlighter; //Field offset: 0xC0
+  F private UIObject _highlighterNoText; //Field offset: 0xC8
+  F private bool _success; //Field offset: 0xD0
+  F private bool _deckChanged; //Field offset: 0xD1
+  F private bool _screenChanged; //Field offset: 0xD2
+  F private bool _isDragging; //Field offset: 0xD3
+  M public HighlightDeckAbilitySlot() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Ability() { }
+  M public ValueInput get_DragStepDefinition() { }
+  M public ValueInput get_StepDefinition() { }
+  M public ValueOutput get_Success() { }
+
+===== HighlightDeckEdit (class) RGame\Uncapped\ObjectiveFramework\HighlightDeckEdit.cs =====
+  F private ValueInput <Target>k__BackingField; //Field offset: 0x90
+  F private ValueInput <Slot>k__BackingField; //Field offset: 0x98
+  F private ValueInput <StepDefinition>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xA8
+  F private ValueOutput <HighlighterInstance>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private UIObject _instance; //Field offset: 0xC0
+  F private bool _success; //Field offset: 0xC8
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xD0
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xD8
+  M public HighlightDeckEdit() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueOutput get_HighlighterInstance() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueInput get_Slot() { }
+  M public ValueInput get_StepDefinition() { }
+  M public ValueOutput get_Success() { }
+  M public ValueInput get_Target() { }
+
+===== HighlightDeckRecommendationUIElement (class) RGame\Uncapped\ObjectiveFramework\HighlightDeckRecommendationUIElement.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightDeckRecommendationUIElement <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  M public <Await>d__16(int <>1__state) { }
+  F private ValueInput <HighlightTarget>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <StepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xB0
+  F public ValueOutput Instance; //Field offset: 0xB8
+  F public ValueOutput Success; //Field offset: 0xC0
+  F private UIObject _instance; //Field offset: 0xC8
+  F private bool _success; //Field offset: 0xD0
+  M public HighlightDeckRecommendationUIElement() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_HighlightTarget() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueInput get_StepDefinition() { }
+
+===== HighlightEquipFromUnitSelect (class) RGame\Uncapped\ObjectiveFramework\HighlightEquipFromUnitSelect.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightEquipFromUnitSelect <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private MenuObjectiveStepDefinition <equipStepDef>5__3; //Field offset: 0x38
+  F private SelectDeckUnitVM <selectUnit>5__4; //Field offset: 0x40
+  F private SelectUnitEquipButtonAccessor <equipButton>5__5; //Field offset: 0x48
+  M public <Await>d__25(int <>1__state) { }
+  F private ValueInput <UnitType>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <EquipStepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private ValueOutput <BackToUnitSelect>k__BackingField; //Field offset: 0xC0
+  F private bool _success; //Field offset: 0xC8
+  F private bool _backToUnitSelect; //Field offset: 0xC9
+  F private bool _onSelectUnitScreen; //Field offset: 0xCA
+  F private IntKey<UnitType> _unitType; //Field offset: 0xCC
+  F private UIObject _equipHighlighter; //Field offset: 0xD0
+  M public HighlightEquipFromUnitSelect() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueOutput get_BackToUnitSelect() { }
+  M public ValueInput get_EquipStepDefinition() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueOutput get_Success() { }
+  M public ValueInput get_UnitType() { }
+
+===== HighlightMainMenuButton (class) RGame\Uncapped\ObjectiveFramework\HighlightMainMenuButton.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightMainMenuButton <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  M public <Await>d__16(int <>1__state) { }
+  F private ValueInput <Button>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <StepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xB0
+  F public ValueOutput Instance; //Field offset: 0xB8
+  F public ValueOutput Success; //Field offset: 0xC0
+  F private UIObject _instance; //Field offset: 0xC8
+  F private bool _success; //Field offset: 0xD0
+  M public HighlightMainMenuButton() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Button() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueInput get_StepDefinition() { }
+
+===== HighlightProvingGroundsReward (class) RGame\Uncapped\ObjectiveFramework\HighlightProvingGroundsReward.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public HighlightProvingGroundsReward <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private DateTime <currentTime>5__3; //Field offset: 0x38
+  F private float <waitTime>5__4; //Field offset: 0x40
+  M public <Await>d__16(int <>1__state) { }
+  F private ValueInput <WaitTime>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <RewardHighlightDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <BackHighlightDefinition>k__BackingField; //Field offset: 0xB0
+  F public ValueOutput Success; //Field offset: 0xB8
+  F private UIObject _instance; //Field offset: 0xC0
+  F private bool _success; //Field offset: 0xC8
+  F private bool _onProvingGroundsScreen; //Field offset: 0xC9
+  M public HighlightProvingGroundsReward() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_BackHighlightDefinition() { }
+  M public ValueInput get_RewardHighlightDefinition() { }
+  M public ValueInput get_WaitTime() { }
+
+===== HighlightResourcesUI (class) RGame\Uncapped\ObjectiveFramework\HighlightResourcesUI.cs =====
+  F private ValueInput <Visible>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public HighlightResourcesUI() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_Visible() { }
+
+===== HighlightStyles (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\HighlightStyles.cs =====
+  F public float width; //Field offset: 0x10
+  F public float height; //Field offset: 0x14
+  F public Vector3 position; //Field offset: 0x18
+  M public <>c__DisplayClass5_0() { }
+  M internal void <StartHighLight>b__0(AsyncOperationHandle<GameObject> obj) { }
+  F private UIContainer _highLighterContainer; //Field offset: 0x20
+  F private List<AsyncOperationHandle`1<GameObject>> _activeHighlights; //Field offset: 0x28
+  M public HighlightStyles() { }
+  M public void EndHighLight() { }
+  M public RectTransform get_Root() { }
+  M public void Hide() { }
+  M public void Init() { }
+  M public void Show() { }
+  M public void StartHighLight(AssetReference highlightAsset, float width, float height, Vector3 position) { }
+
+===== HighlightTarget (enum) RGame\Uncapped\ObjectiveFramework\HighlightDeckEdit.cs =====
+  F private ValueInput <Target>k__BackingField; //Field offset: 0x90
+  F private ValueInput <Slot>k__BackingField; //Field offset: 0x98
+  F private ValueInput <StepDefinition>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xA8
+  F private ValueOutput <HighlighterInstance>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private UIObject _instance; //Field offset: 0xC0
+  F private bool _success; //Field offset: 0xC8
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xD0
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xD8
+  M public HighlightDeckEdit() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueOutput get_HighlighterInstance() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueInput get_Slot() { }
+  M public ValueInput get_StepDefinition() { }
+  M public ValueOutput get_Success() { }
+  M public ValueInput get_Target() { }
+
+===== IContextValue (interface) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\IContextValue.cs =====
+
+===== IExectuableMeta (interface) RGame\Uncapped\ObjectiveFramework\IExectuableMeta.cs =====
+  M public void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== IObjectiveContextProvider (interface) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\IObjectiveContextProvider.cs =====
+  M public LocStringArgsContextValue get_LocStringArgsContext() { }
+  M public UIFloatingKeyboardContextValue get_UIFloatingKeyboardContext() { }
+  M public UIFocusContextValues get_UIFocusContext() { }
+  M public WorldFocusContextValue get_WorldFocusContext() { }
+
+===== IObjectiveController (interface) RGame\Uncapped\ObjectiveFramework\IObjectiveController.cs =====
+  M public AbilityGroup get_BuildExpansionAbilityGroup() { }
+  M public IntKey<AlertEventRequirementElement> get_FTUEIntroAnnouncerEvent() { }
+  M public IntKey<ColorType> get_TaskColor() { }
+  M public IntKey<ColorType> get_TaskCompleteColor() { }
+  M public AudioContainer get_TaskCompleteSFX() { }
+  M public GameObject get_UIController() { }
+  M public void StartMission(string eventName) { }
+
+===== IObjectiveMeta (interface) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\IObjectiveMeta.cs =====
+
+===== InvolvedUnitCache (class) RGame\Uncapped\ObjectiveFramework\FocusFirePopupUI.cs =====
+  F public uint UnitId; //Field offset: 0x10
+  F public SimCommandCache CommandCache; //Field offset: 0x14
+  F public bool HasEngagedTarget; //Field offset: 0x1C
+  F public bool TempMarker; //Field offset: 0x1D
+  M public InvolvedUnitCache() { }
+  M public void CacheCommand(SimCommand command) { }
+  M public bool MatchCommand(SimCommand command) { }
+  F public uint AbilityId; //Field offset: 0x0
+  F public uint Target; //Field offset: 0x4
+  F private Dictionary<UInt32, InvolvedUnitCache> _unitsInvolved; //Field offset: 0xA0
+  F private IntKey<Ability> _refAbility; //Field offset: 0xA8
+  F private List<UInt32> _unitIdRemoveCache; //Field offset: 0xB0
+  M public FocusFirePopupUI(TargetedPopupUIProperties properties, TargetedPopupUIDependencies deps, Transform targetTransform, uint target, List<UInt32> unitsInvolved, IntKey<Ability> refAbility) { }
+  M public void AddUnitsInvolved(List<UInt32> newUnits) { }
+  M public uint get_Target() { }
+  M public virtual bool KeepAlive() { }
+  M public virtual void Release() { }
+
+===== LocStringArgsContextValue (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\LocStringArgsContextValue.cs =====
+  F public List<KeyValuePair`2<String, IVariable>> Variables; //Field offset: 0x10
+  M public LocStringArgsContextValue() { }
+
+===== MainMenuButtonEnum (enum) RGame\Uncapped\ObjectiveFramework\MainMenuButtonEnum.cs =====
+
+===== MarkFTUEFullyComplete (class) RGame\Uncapped\ObjectiveFramework\MarkFTUEFullyComplete.cs =====
+  M public MarkFTUEFullyComplete() { }
+
+===== MarkMainMenuTutorialComplete (class) RGame\Uncapped\ObjectiveFramework\MarkMainMenuTutorialComplete.cs =====
+  F private ValueInput <TutorialFlag>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public MarkMainMenuTutorialComplete() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_TutorialFlag() { }
+
+===== MenuObjectiveOwner (class) RGame\Uncapped\ObjectiveFramework\MenuObjectiveOwner.cs =====
+  F private IGameDependenciesProvider _gameDeps; //Field offset: 0x10
+  F private IMenuDependenciesProvider _menuDeps; //Field offset: 0x18
+  F private UIMenuTutorialController _controller; //Field offset: 0x20
+  F private AudioOwner _audioOwner; //Field offset: 0x28
+  F private SignalRouter _signalRouter; //Field offset: 0x30
+  F private HashSet<GameObject> _dynamicGameObject; //Field offset: 0x38
+  F private HashSet<UIObject> _dynamicUIObject; //Field offset: 0x40
+  F private HashSet<ObjectiveMetaID> _completedObjectiveMeta; //Field offset: 0x48
+  F private Id <EventOwnerId>k__BackingField; //Field offset: 0x50
+  F private EventContext _eventContext; //Field offset: 0x58
+  F private UIFocusContextValues _focusInfo; //Field offset: 0x60
+  F private WorldFocusContextValue _worldFocusInfo; //Field offset: 0x68
+  F private UIFloatingKeyboardContextValue _floatingKeyboardInfo; //Field offset: 0x70
+  F private LocStringArgsContextValue _locStringArgsInfo; //Field offset: 0x78
+  M public MenuObjectiveOwner() { }
+  M public void CleanUp() { }
+  M public void DespawnAllObject() { }
+  M public void DespawnAllUIObject() { }
+  M public void DespawnObject(GameObject objToDestroy) { }
+  M public void DespawnUIObject(UIObject instance) { }
+  M public void EndTutorial() { }
+  M public AudioOwner get_AudioOwner() { }
+  M public override Id get_EventOwnerId() { }
+  M public IGameDependenciesProvider get_GameDependencies() { }
+  M public IMenuDependenciesProvider get_MenuDependencies() { }
+  M public void Init(IMenuDependenciesProvider menuDeps, IGameDependenciesProvider gameDeps, UIMenuTutorialController controller) { }
+  M public void MarkMenuTutorialComplete(MainMenuTutorialFlags flag) { }
+  M public override void set_EventOwnerId(Id value) { }
+  M public void SetPlayerInputEnabled(bool enable) { }
+  M public GameObject SpawnObject(GameObject obj, Transform parent) { }
+  M public UIObject SpawnUIObject(ShowUIObject uiObject, Transform parent) { }
+  M public override void TriggerTimelineEvent(IntKey<PresentationLabel> presentationLabel) { }
+
+===== MenuObjectiveStepDefinition (class) RGame\Uncapped\ObjectiveFramework\MenuObjectiveStepDefinition.cs =====
+  F public ShowUIObject Highlighter; //Field offset: 0x18
+  F public LocalizedString Text; //Field offset: 0x20
+  M public MenuObjectiveStepDefinition() { }
+
+===== MissionDefinition (class) RGame\Uncapped\ObjectiveFramework\MissionDefinition.cs =====
+  F public GameDataConverter GameMode; //Field offset: 0x18
+  F public GameSceneSO GameScene; //Field offset: 0x20
+  F public AssetReference MissionMusic; //Field offset: 0x28
+  F public AssetReference TaskCompleteSFX; //Field offset: 0x30
+  F public IntKey<ColorType> TaskPendingColor; //Field offset: 0x38
+  F public IntKey<ColorType> TaskCompleteColor; //Field offset: 0x3C
+  M public MissionDefinition() { }
+
+===== ObjectiveCanSkipEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveCanSkipEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveCanSkipEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveCompleteEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveCompleteEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveCompleteEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveController (class) RGame\Uncapped\ObjectiveFramework\ObjectiveController.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public ObjectiveController <>4__this; //Field offset: 0x18
+  F public IGameDependenciesProvider gameDeps; //Field offset: 0x20
+  F public IMenuDependenciesProvider menuDeps; //Field offset: 0x28
+  F public IGameInstance game; //Field offset: 0x30
+  M public <Init>d__27(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public ObjectiveController <>4__this; //Field offset: 0x18
+  M public <ProcessLateUpdate>d__28(int <>1__state) { }
+  F public AssetReference UIConvasController; //Field offset: 0x18
+  F public MissionDefinition MissionDef; //Field offset: 0x20
+  F private AsyncOperationHandle<GameObject> _uiControllerHandle; //Field offset: 0x28
+  F private AsyncOperationHandle<AudioContainer> _taskCompleteSFX; //Field offset: 0x48
+  F private PlaybackContextHandle _musicPlaybackcontext; //Field offset: 0x68
+  F private ObjectiveOwner _objectiveOwner; //Field offset: 0x70
+  F private IGameDependenciesProvider _gameDeps; //Field offset: 0x78
+  F private Camera _uiCamera; //Field offset: 0x80
+  F private StateMachine _stateMachine; //Field offset: 0x88
+  F private bool _loadingFinished; //Field offset: 0x90
+  F private CoroutineHandle _processUpdateHandle; //Field offset: 0x94
+  F public AbilityGroup BuildExpansionAbilityGroup; //Field offset: 0x98
+  F public IntKey<AlertEventRequirementElement> FTUEIntroAnnouncerEvent; //Field offset: 0xA0
+  M public ObjectiveController() { }
+  M public void CleanUp() { }
+  M public void EndMission() { }
+  M public void FinishedLoading() { }
+  M public void ForceStart() { }
+  M public StateMachine get_StateMachine() { }
+  M public override AudioContainer get_TaskCompleteSFX() { }
+  M public override GameObject get_UIController() { }
+  M public IEnumerator<Single> Init(IGameDependenciesProvider gameDeps, IMenuDependenciesProvider menuDeps, IGameInstance game) { }
+  M protected IEnumerator<Single> ProcessLateUpdate() { }
+  M public override void StartMission(string eventName) { }
+
+===== ObjectiveDefinition (class) RGame\Uncapped\ObjectiveFramework\ObjectiveDefinition.cs =====
+  F public LocalizedString Title; //Field offset: 0x18
+  F public LocalizedString Description; //Field offset: 0x20
+  F public ObjectiveDefinition Dependency; //Field offset: 0x28
+  F public ObjectiveDefinition SkipIfObjectiveComplete; //Field offset: 0x30
+  F public bool CleanUpTaskHistory_OnEnter; //Field offset: 0x38
+  F public bool ShouldShowPointer; //Field offset: 0x39
+  F public IObjectiveMeta[] MetaDataArray; //Field offset: 0x40
+  F public Condition[] Conditions; //Field offset: 0x48
+  M public ObjectiveDefinition() { }
+
+===== ObjectiveExtensions (class) RGame\Uncapped\ObjectiveFramework\ObjectiveExtensions.cs =====
+  M public static void RefreshIContextValue(IContextValue contextValue, Condition[] conditions, EventContext context) { }
+
+===== ObjectiveOnActivateEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveOnActivateEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveOnActivateEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveOnExitEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveOnExitEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveOnExitEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveOwner (class) RGame\Uncapped\ObjectiveFramework\ObjectiveOwner.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  F public bool instant; //Field offset: 0x28
+  F private Enumerator<ObjectiveDefinition, AsyncOperationHandle<GameObject>> <>7__wrap1; //Field offset: 0x30
+  F private KeyValuePair<ObjectiveDefinition, AsyncOperationHandle`1<GameObject>> <objective>5__3; //Field offset: 0x70
+  F private UIContainer <animation>5__4; //Field offset: 0x98
+  M public <CleanUpTaskHistory>d__46(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  M public <EnterObjective>d__47(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  F public ObjectiveStatus exitingStatus; //Field offset: 0x28
+  F public bool skip; //Field offset: 0x2C
+  M public <ExitObjective>d__49(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  F private AsyncOperationHandle<GameObject> <taskhandle>5__2; //Field offset: 0x28
+  F private AsyncOperationHandle<String> <titleLocHandle>5__3; //Field offset: 0x48
+  M public <LoadAsset>d__44(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  M public <PreEnterCleanUp>d__45(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public ObjectiveOwner <>4__this; //Field offset: 0x18
+  M public <ProcessReady>d__39(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveOwner <>4__this; //Field offset: 0x20
+  F private AsyncOperationHandle<String> <descLocHandle>5__2; //Field offset: 0x28
+  F private UIContainer <uicontainer>5__3; //Field offset: 0x48
+  F private TMP_Text <tmpText>5__4; //Field offset: 0x50
+  F private AsyncOperationHandle<String> <altDescLocHandle>5__5; //Field offset: 0x58
+  M public <UpdateActiveTask>d__53(int <>1__state) { }
+  F private IGameDependenciesProvider _deps; //Field offset: 0x10
+  F private IObjectiveController _objectiveController; //Field offset: 0x18
+  F private ObjectiveUIController _objectiveUIController; //Field offset: 0x20
+  F private Dictionary<ObjectiveDefinition, ObjectiveRuntimeData> _objectiveRuntimeData; //Field offset: 0x28
+  F private Dictionary<ObjectiveDefinition, AsyncOperationHandle`1<GameObject>> _objectiveHistory; //Field offset: 0x30
+  F private ObjectiveDefinition _activeObjective; //Field offset: 0x38
+  F private AudioOwner _audioOwner; //Field offset: 0x40
+  F private AsyncOperationHandle<GameObject> _rangePreview; //Field offset: 0x48
+  F private AsyncOperationHandle<GameObject> _hoverObject; //Field offset: 0x68
+  F private AsyncOperationHandle<GameObject> _uiOnLocation; //Field offset: 0x88
+  F private string _titleHandle; //Field offset: 0xA8
+  F private string _descHandle; //Field offset: 0xB0
+  F private int _onEnterSimFrame; //Field offset: 0xB8
+  F private bool _showRangePreview; //Field offset: 0xBC
+  F private IAbilityCaster _activeAbilityCaster; //Field offset: 0xC0
+  F private Camera _uiCamera; //Field offset: 0xC8
+  F private SignalRouter _signalRouter; //Field offset: 0xD0
+  F private GameMode _gameMode; //Field offset: 0xD8
+  F private EventHandleManager _eventHandleManager; //Field offset: 0xE0
+  F private HashSet<GameObject> _dynamicGameObject; //Field offset: 0xE8
+  F private HashSet<ObjectiveMetaID> _completedObjectiveMeta; //Field offset: 0xF0
+  F private CoroutineHandle _readyToStartHandle; //Field offset: 0xF8
+  F private Id <EventOwnerId>k__BackingField; //Field offset: 0xFC
+  F private EventContext _eventContext; //Field offset: 0x100
+  F private UIFocusContextValues _focusInfo; //Field offset: 0x108
+  F private WorldFocusContextValue _worldFocusInfo; //Field offset: 0x110
+  F private UIFloatingKeyboardContextValue _floatingKeyboardInfo; //Field offset: 0x118
+  F private LocStringArgsContextValue _locStringArgsInfo; //Field offset: 0x120
+  M public ObjectiveOwner() { }
+  M public void ActivateObjective(ObjectiveDefinition objective) { }
+  M public void ArmyTechUp(uint armyId, AbilityGroup abilityGroup) { }
+  M public void AttackMove(MapMarkerDef mapMarkerDef, uint armyId, uint perspectiveArmyId) { }
+  M public void AttackMoveUnitsToTarget(MapMarkerDef targetMapMarker, uint perspectiveArmyId, Dictionary<IntKey`1<UnitType>, List`1<UInt32>> unitList) { }
+  M public void BuildExpansion(uint asArmId) { }
+  M public bool CameraAtTarget(MapMarkerDef cameraTarget) { }
+  M public bool CheckConditions(Condition[] conditions) { }
+  M public void CheckObjectiveProgressConditionMet() { }
+  M public void CleanUp() { }
+  M public void CleanUpStats() { }
+  M public IEnumerator CleanUpTaskHistory(bool instant) { }
+  M public void DespawnAllObject() { }
+  M public void DespawnObject(GameObject objToDestroy) { }
+  M public void EnableReadyButton() { }
+  M public IEnumerator EnterObjective() { }
+  M public IEnumerator ExitObjective(ObjectiveStatus exitingStatus, bool skip) { }
+  M public AudioOwner get_AudioOwner() { }
+  M public IGameDependenciesProvider get_Dependencies() { }
+  M public override Id get_EventOwnerId() { }
+  M public ObjectiveUIController get_ObjectiveUIController() { }
+  M public ObjectiveStatus GetObjectiveStatus() { }
+  M public void HideCounterUIHighlight() { }
+  M public void HighlightCounter(UICounterSquareEnum side) { }
+  M public void Init(Camera uiCamera, IMenuDependenciesProvider menuDeps, IGameDependenciesProvider gameDeps, IObjectiveController objectiveController) { }
+  M public IEnumerator LoadAsset() { }
+  M public void PanCamera(MapMarkerDef cameraTarget) { }
+  M public void PlayObjectiveAudio(AudioContainer ao) { }
+  M public IEnumerator PreEnterCleanUp() { }
+  M public void PrewarmConditions(Condition[] conditions) { }
+  M public void ProcessLateUpdate() { }
+  M protected IEnumerator<Single> ProcessReady() { }
+  M public override void set_EventOwnerId(Id value) { }
+  M public void SetConditionalTrackProducedUnits(bool val) { }
+  M public void SetPlayerInputEnabled(bool enable) { }
+  M public void SetRallyPoint(uint asArmId, MapMarkerDef mapMarkerDef) { }
+  M public void SetResources(uint armyId, int primary, int secondary) { }
+  M public void SetShowRangePreview(bool val) { }
+  M public GameObject SpawnObject(GameObject obj, Transform parent) { }
+  M public void SpawnUnit(IntKey<UnitType> unitType, MapMarkerDef mapMarkerDef, uint armyId, int count) { }
+  M public IEnumerator UpdateActiveTask() { }
+
+===== ObjectiveRuntimeData (class) RGame\Uncapped\ObjectiveFramework\ObjectiveRuntimeData.cs =====
+  F public int EntryCount; //Field offset: 0x10
+  M public ObjectiveRuntimeData() { }
+
+===== ObjectiveSkippedEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveSkippedEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveSkippedEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveStartEvent (class) RGame\Uncapped\ObjectiveFramework\ObjectiveStartEvent.cs =====
+  F public IExectuableMeta[] ExecutableMetaList; //Field offset: 0x10
+  M public ObjectiveStartEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== ObjectiveStatus (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\ObjectiveStatus.cs =====
+
+===== ObjectiveTaskExtension (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\ObjectiveTaskExtension.cs =====
+  M public static void MarkTaskComplete(AsyncOperationHandle<GameObject> task, Color color) { }
+  M public static UIContainer MarkTaskPending(AsyncOperationHandle<GameObject> task, Color color, string text) { }
+
+===== ObjectiveUIController (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\ObjectiveUIController.cs =====
+  F public int indexContext; //Field offset: 0x10
+  F public ObjectiveUIController <>4__this; //Field offset: 0x18
+  M public <>c__DisplayClass37_0() { }
+  M internal Vector2 <SetPointerPosition>b__0() { }
+  M internal void <SetPointerPosition>b__1(Vector2 x) { }
+  F public UIContainer FaderContainer; //Field offset: 0x20
+  F private HighlightStyles _highlighter; //Field offset: 0x28
+  F public UIContainer PointerContainer; //Field offset: 0x30
+  F private UILineRenderer _pointerLineRenderer; //Field offset: 0x38
+  F private Vector2[] _originalLines; //Field offset: 0x40
+  F private Vector2[] _tweenGoalLines; //Field offset: 0x48
+  F protected UIElementFlag _elementFlag; //Field offset: 0x50
+  F private bool _enableFader; //Field offset: 0x58
+  F public UIContainer UIOnLocationRoot; //Field offset: 0x60
+  F public UIContainer ObjectiveBox; //Field offset: 0x68
+  F public ReactorController ObjectiveRefreshAnimation; //Field offset: 0x70
+  F public TextMeshProUGUI Title; //Field offset: 0x78
+  F public RectTransform Pointer; //Field offset: 0x80
+  F public AssetReference TaskPrefab; //Field offset: 0x88
+  F public RectTransform TaskStackTarget; //Field offset: 0x90
+  F public UIButton ReadyButton; //Field offset: 0x98
+  F private Action ReadyAcknowledged; //Field offset: 0xA0
+  F public PlayableDirector Director; //Field offset: 0xA8
+  F public GameObject CounterUI; //Field offset: 0xB0
+  F private CounterUIController _counterUIController; //Field offset: 0xB8
+  F public GameObject ResourceUIHighlight; //Field offset: 0xC0
+  F public GameObject HighlightArrowLeftLeft; //Field offset: 0xC8
+  F public GameObject HighlightArrowLeftRight; //Field offset: 0xD0
+  F public GameObject HighlightArrowRightLeft; //Field offset: 0xD8
+  F public GameObject HighlightArrowRightRight; //Field offset: 0xE0
+  F public UITutorialTipController TutorialTipController; //Field offset: 0xE8
+  F protected bool _forceHideElements; //Field offset: 0xF0
+  F public UIDirectionalIndicator UIIndicator; //Field offset: 0xF8
+  F private Sequence _pointerLineSequence; //Field offset: 0x100
+  F private HighlightArrowDirection _highlightArrowDirection; //Field offset: 0x108
+  M public ObjectiveUIController() { }
+  M public void add_ReadyAcknowledged(Action value) { }
+  M public ValueTuple<Single, Single, Vector3> CalculateFocusParams(RectTransform reactToFocus) { }
+  M public void ClearTutorialTips() { }
+  M public void EnableReadyButton() { }
+  M public void EndFocus() { }
+  M public override void ForceHideAllElementsExceptFader() { }
+  M public AsyncOperationHandle<GameObject> GetTaskHandle() { }
+  M public void HideAllElementExceptFader() { }
+  M public void HideCounterHighlight() { }
+  M public void HideFader() { }
+  M public void HideHightLight() { }
+  M public void HideObjective() { }
+  M public void HidePointer() { }
+  M public void HideTutorialTip() { }
+  M public void HighlightCounter(UICounterSquareEnum side) { }
+  M public void Init(Camera uicamera, Camera sceneCamera, CanvasScaler canvasScaler, bool enableFader) { }
+  M public void RaiseReadyAcknowledged() { }
+  M public void remove_ReadyAcknowledged(Action value) { }
+  M public void SetElementFlag(UIElementFlag flag) { }
+  M public void SetHighLight(TutorialTipHighlightElement element) { }
+  M public void SetHighLight(AbilityButtonMapping button) { }
+  M public void SetHighlightResources(bool active) { }
+  M public void SetPointerArrowDirection(HighlightArrowDirection direction) { }
+  M public void SetPointerArrowPoisition(RectTransform transform) { }
+  M public void SetPointerPosition(Vector3 position) { }
+  M public void SetTutorialTip(LocalizedString text) { }
+  M public void ShowAllElements() { }
+  M public void ShowFader() { }
+  M public void ShowHighLight() { }
+  M public void ShowObjective() { }
+  M public void ShowPoint() { }
+  M public void ShowTutorialTip() { }
+  M public void StartFocus(UIFocusContextValues focusInfo) { }
+  M protected void Update() { }
+
+===== ObjectiveUpdateNode (class) RGame\Uncapped\ObjectiveFramework\ObjectiveUpdateNode.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public ObjectiveUpdateNode <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private bool <complete>5__2; //Field offset: 0x30
+  M public <Await>d__7(int <>1__state) { }
+  F private ValueOutput <Status>k__BackingField; //Field offset: 0xA0
+  F private ObjectiveOwner _objectiveOwner; //Field offset: 0xA8
+  F private ObjectiveStatus _result; //Field offset: 0xB0
+  M public ObjectiveUpdateNode() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueOutput get_Status() { }
+
+===== OpponentObjectiveDefinition (class) RGame\Uncapped\ObjectiveFramework\OpponentObjectiveDefinition.cs =====
+  F public UnitDefinition UnitType; //Field offset: 0x0
+  F public uint UnitCount; //Field offset: 0x8
+  F public MapMarkerDef SpawnLocation; //Field offset: 0x50
+  F public UnitTypeProductionDef[] UnitsToProduce; //Field offset: 0x58
+  F public bool ShouldUnitsAttackLocation; //Field offset: 0x60
+  F public MapMarkerDef AttackLocation; //Field offset: 0x68
+  M public OpponentObjectiveDefinition() { }
+
+===== PlayAudio (class) RGame\Uncapped\ObjectiveFramework\PlayAudio.cs =====
+  F public AudioContainer VoiceOver; //Field offset: 0x10
+  F public AudioChannelType AudioChannel; //Field offset: 0x18
+  F public SoundEventType SoundEventType; //Field offset: 0x1C
+  M public PlayAudio() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== PlayAudioContainer (class) RGame\Uncapped\ObjectiveFramework\PlayAudioContainer.cs =====
+  F public ValueInput AudioContainer; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public PlayAudioContainer() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== RGameObjectiveUIController (class) RGame\Uncapped\ObjectiveFramework\RGameObjectiveUIController.cs =====
+  F private IGameDependenciesProvider _gameDeps; //Field offset: 0x110
+  F public AudioContainerSourceComponent IntroAudioContainerSource; //Field offset: 0x118
+  F public UIFloatingKeyboardDisplay UIFloatingKeyboardDisplay; //Field offset: 0x120
+  M public RGameObjectiveUIController() { }
+  M public void BindFTUEIntroToDirector(AudioContainer audioContainer) { }
+  M public void DisplayKeyboardOnDefaultBinding(UIFloatingKeyboardContextValue keyboardInfo) { }
+  M public virtual void ForceHideAllElementsExceptFader() { }
+  M public void HideKeyboardDisplay() { }
+
+===== ReleasePopup (class) RGame\Uncapped\ObjectiveFramework\ReleasePopup.cs =====
+  F private AsyncOperationHandle<GameObject> _instance; //Field offset: 0x10
+  F private CoroutineHandle _updatePosition; //Field offset: 0x30
+  F private Camera _worldCamera; //Field offset: 0x38
+  F private Camera _uiCamera; //Field offset: 0x40
+  F private Transform _follow; //Field offset: 0x48
+  F private RectTransform _rectTransform; //Field offset: 0x50
+  F private TargetPopupUIDefinition _definition; //Field offset: 0x58
+  F private UIMenuTutorialText _popupText; //Field offset: 0x60
+  M public ReleasePopup() { }
+  M public void Follow(Camera uiCamera, Camera worldCamera, TargetPopupUIDefinition popup, Transform target, Canvas rootCanvas) { }
+
+===== SelectUnitFromUnitSelect (class) RGame\Uncapped\ObjectiveFramework\SelectUnitFromUnitSelect.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public SelectUnitFromUnitSelect <>4__this; //Field offset: 0x20
+  F public Flow flow; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private SelectDeckUnitVM <selectUnit>5__3; //Field offset: 0x38
+  F private MenuObjectiveStepDefinition <unitStepDef>5__4; //Field offset: 0x40
+  F private RectTransform <transform>5__5; //Field offset: 0x48
+  M public <Await>d__20(int <>1__state) { }
+  F private ValueInput <UnitType>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <UnitStepDefinition>k__BackingField; //Field offset: 0xA8
+  F private ValueInput <Mandatory>k__BackingField; //Field offset: 0xB0
+  F private ValueOutput <Success>k__BackingField; //Field offset: 0xB8
+  F private bool _success; //Field offset: 0xC0
+  F private bool _onSelectUnitScreen; //Field offset: 0xC1
+  F private IntKey<UnitType> _unitType; //Field offset: 0xC4
+  F private UIObject _unitHighlighter; //Field offset: 0xC8
+  M public SelectUnitFromUnitSelect() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Mandatory() { }
+  M public ValueOutput get_Success() { }
+  M public ValueInput get_UnitStepDefinition() { }
+  M public ValueInput get_UnitType() { }
+
+===== SetAbilityButtonStateOverrides (class) RGame\Uncapped\ObjectiveFramework\SetAbilityButtonStateOverrides.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public SetAbilityButtonStateOverrides <>4__this; //Field offset: 0x28
+  M public <Await>d__8(int <>1__state) { }
+  F private ValueInput <AbilityButtonAction>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <StateOverrides>k__BackingField; //Field offset: 0xA8
+  M public SetAbilityButtonStateOverrides() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_AbilityButtonAction() { }
+  M public ValueInput get_StateOverrides() { }
+
+===== SetAllowRangePreview (class) RGame\Uncapped\ObjectiveFramework\SetAllowRangePreview.cs =====
+  F public bool AllowRangePreview; //Field offset: 0x10
+  M public SetAllowRangePreview() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== SetArmyResources (class) RGame\Uncapped\ObjectiveFramework\SetArmyResources.cs =====
+  F private ValueInput <Primary>k__BackingField; //Field offset: 0x90
+  F private ValueInput <Secondary>k__BackingField; //Field offset: 0x98
+  F private ValueInput <ArmyId>k__BackingField; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB0
+  M public SetArmyResources() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_ArmyId() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_Primary() { }
+  M public ValueInput get_Secondary() { }
+
+===== SetRallyPoint (class) RGame\Uncapped\ObjectiveFramework\SetRallyPoint.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public SetRallyPoint <>4__this; //Field offset: 0x28
+  M public <Await>d__8(int <>1__state) { }
+  F private ValueInput <MapMarker>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <AsArmyId>k__BackingField; //Field offset: 0xA8
+  M public SetRallyPoint() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_AsArmyId() { }
+  M public ValueInput get_MapMarker() { }
+
+===== SetTrackUnitsProduced (class) RGame\Uncapped\ObjectiveFramework\SetTrackUnitsProduced.cs =====
+  F private ValueInput <Enable>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public SetTrackUnitsProduced() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Enable() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+
+===== ShowFloatingKeyboardState (class) RGame\Uncapped\ObjectiveFramework\UIFloatingKeyboardDisplay.cs =====
+  M public ShowFloatingKeyboardState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public WaitForInputState <>4__this; //Field offset: 0x18
+  M public <PreDisplayCountdown>d__4(int <>1__state) { }
+  F private CoroutineHandle _countdownHandle; //Field offset: 0x20
+  M public WaitForInputState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private FSM<UIFloatingKeyboardDisplay> _fsm; //Field offset: 0x38
+  F private WaitForInputState _waitForInputState; //Field offset: 0x40
+  F private ShowFloatingKeyboardState _showFloatingKeyboardState; //Field offset: 0x48
+  F private InputActionReference _inputKeyAction; //Field offset: 0x50
+  F private FloatingKeyboardKeyVM[] _displayKeyVMs; //Field offset: 0x58
+  F private float _countdownTime; //Field offset: 0x60
+  M public UIFloatingKeyboardDisplay() { }
+  M public override void Create() { }
+  M public void StartFSM(InputActionReference targetKey) { }
+  M public void StopFSM() { }
+
+===== SimCommandCache (struct) RGame\Uncapped\ObjectiveFramework\FocusFirePopupUI.cs =====
+  F public uint UnitId; //Field offset: 0x10
+  F public SimCommandCache CommandCache; //Field offset: 0x14
+  F public bool HasEngagedTarget; //Field offset: 0x1C
+  F public bool TempMarker; //Field offset: 0x1D
+  M public InvolvedUnitCache() { }
+  M public void CacheCommand(SimCommand command) { }
+  M public bool MatchCommand(SimCommand command) { }
+  F public uint AbilityId; //Field offset: 0x0
+  F public uint Target; //Field offset: 0x4
+  F private Dictionary<UInt32, InvolvedUnitCache> _unitsInvolved; //Field offset: 0xA0
+  F private IntKey<Ability> _refAbility; //Field offset: 0xA8
+  F private List<UInt32> _unitIdRemoveCache; //Field offset: 0xB0
+  M public FocusFirePopupUI(TargetedPopupUIProperties properties, TargetedPopupUIDependencies deps, Transform targetTransform, uint target, List<UInt32> unitsInvolved, IntKey<Ability> refAbility) { }
+  M public void AddUnitsInvolved(List<UInt32> newUnits) { }
+  M public uint get_Target() { }
+  M public virtual bool KeepAlive() { }
+  M public virtual void Release() { }
+
+===== SpawnUIGameObject (class) RGame\Uncapped\ObjectiveFramework\SpawnUIGameObject.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public SpawnUIGameObject <>4__this; //Field offset: 0x28
+  M public <Await>d__4(int <>1__state) { }
+  F public ValueInput GameObject; //Field offset: 0xA0
+  F public ValueInput FocusOn; //Field offset: 0xA8
+  F public ValueOutput Instance; //Field offset: 0xB0
+  F private GameObject _instance; //Field offset: 0xB8
+  M public SpawnUIGameObject() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== SpawnUnitTypeOnMarker (class) RGame\Uncapped\ObjectiveFramework\SpawnUnitTypeOnMarker.cs =====
+  F private ValueInput <MapMarker>k__BackingField; //Field offset: 0x90
+  F private ValueInput <UnitDefinition>k__BackingField; //Field offset: 0x98
+  F private ValueInput <Count>k__BackingField; //Field offset: 0xA0
+  F private ValueInput <SpawnAsArmyId>k__BackingField; //Field offset: 0xA8
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xB0
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xB8
+  M public SpawnUnitTypeOnMarker() { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Count() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_MapMarker() { }
+  M public ValueInput get_SpawnAsArmyId() { }
+  M public ValueInput get_UnitDefinition() { }
+
+===== TargetPopupUIDefinition (class) RGame\Uncapped\ObjectiveFramework\TargetPopupUIDefinition.cs =====
+  F public TargetPopupUITypeEnum TargetType; //Field offset: 0x10
+  F public Condition[] Conditions; //Field offset: 0x18
+  F public AbilityGroup[] TargetingAbilityGroup; //Field offset: 0x20
+  F public bool IsTargetLocation; //Field offset: 0x28
+  F public MapMarkerDef LocationMarker; //Field offset: 0x30
+  F public float LocationRadius; //Field offset: 0x38
+  F public uint ArmyId; //Field offset: 0x3C
+  F public IntKey<UnitType> TargetUnitType; //Field offset: 0x40
+  F public AssetReference ShowUIOnTarget; //Field offset: 0x48
+  F public LocalizedString Text; //Field offset: 0x50
+  F public float VerticalOffset; //Field offset: 0x58
+  F public float LifeTime; //Field offset: 0x5C
+  F public bool OnlyTriggerOnce; //Field offset: 0x60
+  F public bool Triggered; //Field offset: 0x61
+  M public TargetPopupUIDefinition() { }
+  M protected bool get_TargetLocation() { }
+  M protected bool get_TargetTypeAbility() { }
+  M protected bool get_TargetTypeConditional() { }
+  M protected bool get_TargetUnit() { }
+
+===== TargetPopupUITypeEnum (enum) RGame\Uncapped\ObjectiveFramework\TargetPopupUITypeEnum.cs =====
+
+===== TargetedPopupUIBase (class) RGame\Uncapped\ObjectiveFramework\TargetedPopupUIBase.cs =====
+  F protected TargetedPopupUIProperties _properties; //Field offset: 0x10
+  F protected TargetedPopupUIDependencies _dependencies; //Field offset: 0x50
+  F protected uint _targetEntityId; //Field offset: 0x58
+  F protected Transform _targetTransform; //Field offset: 0x60
+  F protected UIMenuTutorialText _popupText; //Field offset: 0x68
+  F protected Camera _worldCamera; //Field offset: 0x70
+  F protected RectTransform _rectTransform; //Field offset: 0x78
+  F protected AsyncOperationHandle<GameObject> _instance; //Field offset: 0x80
+  M protected TargetedPopupUIBase() { }
+  M protected void CreatePopup() { }
+  M protected void InitializeText(AsyncOperationHandle<GameObject> obj) { }
+  M public abstract bool KeepAlive() { }
+  M public abstract void Release() { }
+  M protected void ReleaseText() { }
+  M protected void UpdateFollow() { }
+
+===== TargetedPopupUIDependencies (class) RGame\Uncapped\ObjectiveFramework\TargetedPopupUIDependencies.cs =====
+  F public IGameDependenciesProvider GameDependencies; //Field offset: 0x10
+  F public IMenuDependenciesProvider MenuDependencies; //Field offset: 0x18
+  F public Camera UICamera; //Field offset: 0x20
+  F public Canvas RootCanvas; //Field offset: 0x28
+  F public ObjectiveOwner Owner; //Field offset: 0x30
+  M public TargetedPopupUIDependencies() { }
+
+===== TargetedPopupUIProperties (struct) RGame\Uncapped\ObjectiveFramework\TargetedPopupUIProperties.cs =====
+  F public bool IsTargetLocation; //Field offset: 0x0
+  F public MapMarkerDef LocationMarker; //Field offset: 0x8
+  F public float LocationRadius; //Field offset: 0x10
+  F public uint ArmyId; //Field offset: 0x14
+  F public IntKey<UnitType> TargetUnitType; //Field offset: 0x18
+  F public AssetReference ShowUIOnTarget; //Field offset: 0x20
+  F public LocalizedString Text; //Field offset: 0x28
+  F public float VerticalOffset; //Field offset: 0x30
+  F public float LifeTime; //Field offset: 0x34
+  F public bool OnlyTriggerOnce; //Field offset: 0x38
+
+===== TargetedPopupUITrigger (class) RGame\Uncapped\ObjectiveFramework\TargetedPopupUITrigger.cs =====
+  F public TargetedPopupUIProperties Properties; //Field offset: 0x10
+  F protected TargetedPopupUIDependencies _dependencies; //Field offset: 0x50
+  F protected List<TargetedPopupUIBase> _popupList; //Field offset: 0x58
+  M protected TargetedPopupUITrigger() { }
+  M public override void Init(TargetedPopupUIDependencies deps) { }
+  M public override void Release() { }
+  M public abstract void TriggerPopup() { }
+  M public override void Update() { }
+
+===== TogglePlayerInputState (class) RGame\Uncapped\ObjectiveFramework\TogglePlayerInputState.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public TogglePlayerInputState <>4__this; //Field offset: 0x28
+  M public <Await>d__4(int <>1__state) { }
+  F private ValueInput <Enabled>k__BackingField; //Field offset: 0xA0
+  M public TogglePlayerInputState() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueInput get_Enabled() { }
+
+===== TriggerAnnouncerEvent (class) RGame\Uncapped\ObjectiveFramework\TriggerAnnouncerEvent.cs =====
+  F public IntKey<AlertEventRequirementElement> FTUEEvent; //Field offset: 0x10
+  F public AlertType ShouldPingType; //Field offset: 0x14
+  M public TriggerAnnouncerEvent() { }
+  M public override void Execute(IObjectiveContextProvider objectiveContext, IEventOwner owner, IGameDependenciesProvider deps) { }
+
+===== TutorialTargetPopup (class) RGame\Uncapped\ObjectiveFramework\TutorialTargetPopup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public TutorialTargetPopup <>4__this; //Field offset: 0x18
+  M public <ConditionalCoroutine>d__7(int <>1__state) { }
+  F public List<TargetedPopupUITrigger> TargetPopupList; //Field offset: 0x10
+  F private TargetedPopupUIDependencies _dependencies; //Field offset: 0x18
+  F private CoroutineHandle _conditionalCoroutine; //Field offset: 0x20
+  F private bool _gameStarted; //Field offset: 0x24
+  M public TutorialTargetPopup() { }
+  M public void CleanUp() { }
+  M protected IEnumerator<Single> ConditionalCoroutine() { }
+  M public void Init(ObjectiveOwner owner, IGameDependenciesProvider gameDeps, IMenuDependenciesProvider menuDeps, Camera camera, Canvas rootCanvas) { }
+
+===== TutorialTipHighlight (class) RGame\Uncapped\ObjectiveFramework\TutorialTipHighlight.cs =====
+  F public TutorialTipHighlightElement HighlightTarget; //Field offset: 0x10
+  F public AbilityGroup Ability; //Field offset: 0x18
+  F public IntKey<UnitType> UnitType; //Field offset: 0x20
+  M public TutorialTipHighlight() { }
+  M protected bool IsCommandPanel() { }
+
+===== TutorialTipHighlightElement (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\TutorialTipHighlightElement.cs =====
+
+===== TutorialTipPosition (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\TutorialTipPosition.cs =====
+
+===== UICounterSquareEnum (enum) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UICounterSquareEnum.cs =====
+
+===== UIElementFlag (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UIElementFlag.cs =====
+  F public bool ShowObjective; //Field offset: 0x10
+  F public bool ShowHighlight; //Field offset: 0x11
+  F public bool ShowPointer; //Field offset: 0x12
+  F public bool ShowTutorialTip; //Field offset: 0x13
+  F public bool ShowPointerArrows; //Field offset: 0x14
+  F public bool ShowKeyboardHelper; //Field offset: 0x15
+  M public UIElementFlag() { }
+
+===== UIFloatingKeyboardContextValue (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UIFloatingKeyboardContextValue.cs =====
+  F private InputActionReference <InputAction>k__BackingField; //Field offset: 0x10
+  M public UIFloatingKeyboardContextValue() { }
+  M public InputActionReference get_InputAction() { }
+  M public void set_InputAction(InputActionReference value) { }
+
+===== UIFloatingKeyboardDisplay (class) RGame\Uncapped\ObjectiveFramework\UIFloatingKeyboardDisplay.cs =====
+  M public ShowFloatingKeyboardState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public WaitForInputState <>4__this; //Field offset: 0x18
+  M public <PreDisplayCountdown>d__4(int <>1__state) { }
+  F private CoroutineHandle _countdownHandle; //Field offset: 0x20
+  M public WaitForInputState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private FSM<UIFloatingKeyboardDisplay> _fsm; //Field offset: 0x38
+  F private WaitForInputState _waitForInputState; //Field offset: 0x40
+  F private ShowFloatingKeyboardState _showFloatingKeyboardState; //Field offset: 0x48
+  F private InputActionReference _inputKeyAction; //Field offset: 0x50
+  F private FloatingKeyboardKeyVM[] _displayKeyVMs; //Field offset: 0x58
+  F private float _countdownTime; //Field offset: 0x60
+  M public UIFloatingKeyboardDisplay() { }
+  M public override void Create() { }
+  M public void StartFSM(InputActionReference targetKey) { }
+  M public void StopFSM() { }
+
+===== UIFocusContextValue (struct) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UIFocusContextValue.cs =====
+  F public RectTransform UITransform; //Field offset: 0x0
+  F public AssetReference Highlight; //Field offset: 0x8
+
+===== UIFocusContextValues (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UIFocusContextValues.cs =====
+  F public List<UIFocusContextValue> Focuses; //Field offset: 0x10
+  M public UIFocusContextValues() { }
+
+===== UITutorialTipController (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\UITutorialTipController.cs =====
+  F public GameObject HighlightButton_Core; //Field offset: 0x20
+  F public GameObject HighlightButton_SelectAll; //Field offset: 0x28
+  F public GameObject HighlightFunds; //Field offset: 0x30
+  F public GameObject TutorialTip; //Field offset: 0x38
+  F public LocalizeStringEvent TutorialTipText; //Field offset: 0x40
+  F public List<GameObject> HighlightButton_Abilities; //Field offset: 0x48
+  F private List<GameObject> _currentHighlights; //Field offset: 0x50
+  M public UITutorialTipController() { }
+  M public void ClearAll() { }
+  M public void HideHighlights() { }
+  M public void HideTutorialTip() { }
+  M public void SetHighlightBuildMenu() { }
+  M public void SetHighlightButton(AbilityButtonMapping button) { }
+  M public void SetHighlightSelectAll() { }
+  M public void SetHighlightTarget(TutorialTipHighlightElement element) { }
+  M public void SetTutorialTip(LocalizedString text) { }
+  M public void ShowHighlights() { }
+  M public void ShowTutorialTip() { }
+
+===== UnitTypeProductionDef (struct) RGame\Uncapped\ObjectiveFramework\OpponentObjectiveDefinition.cs =====
+  F public UnitDefinition UnitType; //Field offset: 0x0
+  F public uint UnitCount; //Field offset: 0x8
+  F public MapMarkerDef SpawnLocation; //Field offset: 0x50
+  F public UnitTypeProductionDef[] UnitsToProduce; //Field offset: 0x58
+  F public bool ShouldUnitsAttackLocation; //Field offset: 0x60
+  F public MapMarkerDef AttackLocation; //Field offset: 0x68
+  M public OpponentObjectiveDefinition() { }
+
+===== UnloadUIObject (class) RGame\Uncapped\ObjectiveFramework\UnloadUIObject.cs =====
+  F private ValueInput <Instance>k__BackingField; //Field offset: 0x90
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x98
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0xA0
+  M public UnloadUIObject() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+  M public ValueInput get_Instance() { }
+
+===== UseHighlightArrowDirection (class) RGame\Uncapped\ObjectiveFramework\UseHighlightArrowDirection.cs =====
+  F public HighlightArrowDirection ArrowDirection; //Field offset: 0x10
+  M public UseHighlightArrowDirection() { }
+
+===== WaitForAnyRecommendedDeckSelected (class) RGame\Uncapped\ObjectiveFramework\WaitForAnyRecommendedDeckSelected.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public WaitForAnyRecommendedDeckSelected <>4__this; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private float <maximumWaitTime>5__3; //Field offset: 0x38
+  F private float <timeElapsed>5__4; //Field offset: 0x3C
+  M public <Await>d__10(int <>1__state) { }
+  F private ValueInput <MaximumWaitTime>k__BackingField; //Field offset: 0xA0
+  F private ValueOutput <AnyDeckSelected>k__BackingField; //Field offset: 0xA8
+  F private bool _anyDeckSelected; //Field offset: 0xB0
+  F private bool _navigationComplete; //Field offset: 0xB1
+  M public WaitForAnyRecommendedDeckSelected() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueOutput get_AnyDeckSelected() { }
+  M public ValueInput get_MaximumWaitTime() { }
+
+===== WaitForAnyScreenTransition (class) RGame\Uncapped\ObjectiveFramework\WaitForAnyScreenTransition.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public WaitForAnyScreenTransition <>4__this; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  M public <Await>d__1(int <>1__state) { }
+  F private bool _navigationComplete; //Field offset: 0xA0
+  M public WaitForAnyScreenTransition() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+
+===== WaitForArmyWin (class) RGame\Uncapped\ObjectiveFramework\WaitForArmyWin.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public WaitForArmyWin <>4__this; //Field offset: 0x28
+  F private ObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  F private ObjectiveDefinition <army0Condition>5__3; //Field offset: 0x38
+  F private ObjectiveDefinition <army1Condition>5__4; //Field offset: 0x40
+  M public <Await>d__15(int <>1__state) { }
+  F public ValueInput Army0WinCondition; //Field offset: 0x90
+  F public ValueInput Army1WinCondition; //Field offset: 0x98
+  F public ValueInput DefaultWinner; //Field offset: 0xA0
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0xA8
+  F private ControlOutput <Army0>k__BackingField; //Field offset: 0xB0
+  F private ControlOutput <Army1>k__BackingField; //Field offset: 0xB8
+  M public WaitForArmyWin() { }
+  M protected IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ControlOutput get_Army0() { }
+  M public ControlOutput get_Army1() { }
+  M public ControlInput get_Enter() { }
+
+===== WaitForInputState (class) RGame\Uncapped\ObjectiveFramework\UIFloatingKeyboardDisplay.cs =====
+  M public ShowFloatingKeyboardState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public WaitForInputState <>4__this; //Field offset: 0x18
+  M public <PreDisplayCountdown>d__4(int <>1__state) { }
+  F private CoroutineHandle _countdownHandle; //Field offset: 0x20
+  M public WaitForInputState() { }
+  M public virtual void TransitionIn() { }
+  M public virtual void TransitionOut() { }
+  M public virtual FSMStatus Update() { }
+  F private FSM<UIFloatingKeyboardDisplay> _fsm; //Field offset: 0x38
+  F private WaitForInputState _waitForInputState; //Field offset: 0x40
+  F private ShowFloatingKeyboardState _showFloatingKeyboardState; //Field offset: 0x48
+  F private InputActionReference _inputKeyAction; //Field offset: 0x50
+  F private FloatingKeyboardKeyVM[] _displayKeyVMs; //Field offset: 0x58
+  F private float _countdownTime; //Field offset: 0x60
+  M public UIFloatingKeyboardDisplay() { }
+  M public override void Create() { }
+  M public void StartFSM(InputActionReference targetKey) { }
+  M public void StopFSM() { }
+
+===== WaitForScreenTransition (class) RGame\Uncapped\ObjectiveFramework\WaitForScreenTransition.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public WaitForScreenTransition <>4__this; //Field offset: 0x28
+  F private MenuObjectiveOwner <objectiveOwner>5__2; //Field offset: 0x30
+  M public <Await>d__15(int <>1__state) { }
+  F private ValueInput <TargetScreen>k__BackingField; //Field offset: 0xA0
+  F private ValueOutput <HasReachedTarget>k__BackingField; //Field offset: 0xA8
+  F private ValueOutput <ScreenReached>k__BackingField; //Field offset: 0xB0
+  F private IntKey<UIPrefabType> _newRoot; //Field offset: 0xB8
+  F private IntKey<UIPrefabType> _targetScreen; //Field offset: 0xBC
+  F private bool _screenChanged; //Field offset: 0xC0
+  M public WaitForScreenTransition() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+  M public ValueOutput get_HasReachedTarget() { }
+  M public ValueOutput get_ScreenReached() { }
+  M public ValueInput get_TargetScreen() { }
+
+===== WaitForUnitSpawn (class) RGame\Uncapped\ObjectiveFramework\WaitForUnitSpawn.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public WaitForUnitSpawn <>4__this; //Field offset: 0x28
+  F private UnitDefinition <unitType>5__2; //Field offset: 0x30
+  F private int <count>5__3; //Field offset: 0x38
+  F private LabelFilter <filter>5__4; //Field offset: 0x40
+  F private uint <armyId>5__5; //Field offset: 0x48
+  F private ConditionStatsTrackingSystem <stats>5__6; //Field offset: 0x50
+  F private bool <result>5__7; //Field offset: 0x58
+  M public <Await>d__3(int <>1__state) { }
+  F public ValueInput UnitDefinition; //Field offset: 0xA0
+  F public ValueInput UnitCount; //Field offset: 0xA8
+  F public ValueInput ArmyId; //Field offset: 0xB0
+  M public WaitForUnitSpawn() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== WorldFocusContextValue (class) RGame.ObjectiveFramework\Uncapped\ObjectiveFramework\WorldFocusContextValue.cs =====
+  F public Transform Transform; //Field offset: 0x10
+  F public ConfirmationColor Color; //Field offset: 0x18
+  F public float Radius; //Field offset: 0x1C
+  F public AssetReference HoverObject; //Field offset: 0x20
+  F public float HeightOffset; //Field offset: 0x28
+  F public AssetReference AttackPreview; //Field offset: 0x30
+  F public AssetReference UIOnLocation; //Field offset: 0x38
+  F public bool UseObjectiveDescriptionAtUILocation; //Field offset: 0x40
+  F public LocalizedString AlternativeOnLocationText; //Field offset: 0x48
+  M public WorldFocusContextValue() { }
+  M public void Reset() { }
+
+===== ZipTie (class) RGame\Uncapped\ObjectiveFramework\ZipTie.cs =====
+  F private ControlInput <Enter>k__BackingField; //Field offset: 0x90
+  F private ControlOutput <Exit>k__BackingField; //Field offset: 0x98
+  M public ZipTie() { }
+  M protected virtual void Definition() { }
+  M public ControlInput get_Enter() { }
+  M public ControlOutput get_Exit() { }
+

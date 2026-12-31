@@ -1,0 +1,353 @@
+==============================================================================================================
+### Boolean Add(UInt32, Int32 ByRef)   (0x183781CE0, taille max 0x270)
+   0x183781CE0: mov qword ptr [rsp + 0x18], rbx        
+   0x183781CE5: mov qword ptr [rsp + 0x20], rbp        
+   0x183781CEA: push rdi                               
+   0x183781CEB: sub rsp, 0x30                          
+   0x183781CEF: mov r9, qword ptr [rcx]                
+   0x183781CF2: mov rdi, r8                            
+   0x183781CF5: mov ebp, edx                           
+   0x183781CF7: mov rbx, rcx                           
+   0x183781CFA: mov rax, qword ptr [r9 + 0x378]        
+   0x183781D01: mov r9, qword ptr [r9 + 0x380]         
+   0x183781D08: call rax                               
+   0x183781D0A: cmp eax, 3                             
+   0x183781D0D: je 0x183781d8a                         
+   0x183781D0F: cmp eax, 1                             
+   0x183781D12: je 0x183781e9b                         
+   0x183781D18: mov ecx, dword ptr [rbx + 0x14]        
+   0x183781D1B: cmp dword ptr [rbx + 0x10], ecx        
+   0x183781D1E: jge 0x183781df6                        
+   0x183781D24: mov qword ptr [rsp + 0x40], rsi        
+   0x183781D29: cmp eax, 2                             
+   0x183781D2C: jne 0x183781d59                        
+   0x183781D2E: mov esi, dword ptr [rbx + 0x1c]        
+   0x183781D31: cmp esi, -1                            
+   0x183781D34: je 0x183781d59                         
+   0x183781D36: mov r8, qword ptr [rbx]                
+   0x183781D39: mov rcx, rbx                           
+   0x183781D3C: mov edx, dword ptr [rdi]               
+   0x183781D3E: and esi, ebp                           
+   0x183781D40: mov rax, qword ptr [r8 + 0x338]        
+   0x183781D47: mov r8, qword ptr [r8 + 0x340]         
+   0x183781D4E: call rax                               
+   0x183781D50: mov ecx, dword ptr [rbx + 0x1c]        
+   0x183781D53: and ecx, eax                           
+   0x183781D55: cmp ecx, esi                           
+   0x183781D57: je 0x183781d9c                         
+   0x183781D59: mov eax, dword ptr [rbx + 0x10]        
+   0x183781D5C: mov edx, ebp                           
+   0x183781D5E: mov dword ptr [rdi], eax               
+   0x183781D60: mov rcx, rbx                           
+   0x183781D63: mov rax, qword ptr [rbx]               
+   0x183781D66: mov r8, qword ptr [rax + 0x360]        
+   0x183781D6D: call qword ptr [rax + 0x358]           
+   0x183781D73: mov rsi, qword ptr [rsp + 0x40]        
+   0x183781D78: mov al, 1                              
+   0x183781D7A: mov rbx, qword ptr [rsp + 0x50]        
+   0x183781D7F: mov rbp, qword ptr [rsp + 0x58]        
+   0x183781D84: add rsp, 0x30                          
+   0x183781D88: pop rdi                                
+   0x183781D89: ret                                    
+   0x183781D8A: mov rbx, qword ptr [rsp + 0x50]        
+   0x183781D8F: xor al, al                             
+   0x183781D91: mov rbp, qword ptr [rsp + 0x58]        
+   0x183781D96: add rsp, 0x30                          
+   0x183781D9A: pop rdi                                
+   0x183781D9B: ret                                    
+   0x183781D9C: mov r8d, dword ptr [rdi]               
+   0x183781D9F: mov ecx, 0x20                          
+   0x183781DA4: mov rdx, rbx                           
+   0x183781DA7: call 0x1800ec020                       
+   0x183781DAC: lea rcx, [rip + 0x3347c25]             0x186AC99D8  ;= TypeInfo:SparseSetCollisionException
+   0x183781DB3: mov ebx, eax                           
+   0x183781DB5: call 0x1805e4280                       
+   0x183781DBA: mov rcx, rax                           
+   0x183781DBD: call 0x1805e46a0                       
+   0x183781DC2: mov r9d, esi                           
+   0x183781DC5: mov qword ptr [rsp + 0x20], 0          
+   0x183781DCE: mov r8d, ebx                           
+   0x183781DD1: mov edx, ebp                           
+   0x183781DD3: mov rcx, rax                           
+   0x183781DD6: mov rdi, rax                           
+   0x183781DD9: call 0x183781a70                       0x183781A70  ;= SparseSetCollisionException(UInt32, UInt32, Int32)
+   0x183781DDE: lea rcx, [rip + 0x3347bd3]             0x186AC99B8
+   0x183781DE5: call 0x1805e4280                       
+   0x183781DEA: mov rdx, rax                           
+   0x183781DED: mov rcx, rdi                           
+   0x183781DF0: call 0x1805e46b0                       
+   0x183781DF5: int3                                   
+   0x183781DF6: lea rcx, [rip + 0x33c9333]             0x186B4B130  ;= TypeInfo:uint
+   0x183781DFD: mov dword ptr [rsp + 0x48], ebp        
+   0x183781E01: call 0x1805e4280                       
+   0x183781E06: mov rcx, rax                           
+   0x183781E09: lea rdx, [rsp + 0x48]                  
+   0x183781E0E: call 0x1805ddb50                       
+   0x183781E13: mov rcx, rbx                           
+   0x183781E16: mov rdi, rax                           
+   0x183781E19: call 0x180856a20                       0x180856A20  ;= Int32 get_y()
+   0x183781E1E: lea rcx, [rip + 0x3394aa3]             0x186B168C8  ;= TypeInfo:int
+   0x183781E25: mov dword ptr [rsp + 0x48], eax        
+   0x183781E29: call 0x1805e4280                       
+   0x183781E2E: mov rcx, rax                           
+   0x183781E31: lea rdx, [rsp + 0x48]                  
+   0x183781E36: call 0x1805ddb50                       
+   0x183781E3B: lea rcx, [rip + 0x3347b86]             0x186AC99C8  ;= "Cannot add {0} to SparseSet as it has already reached its capacity ({1})"
+   0x183781E42: mov rbx, rax                           
+   0x183781E45: call 0x1805e4280                       
+   0x183781E4A: mov rcx, rax                           
+   0x183781E4D: xor r9d, r9d                           
+   0x183781E50: mov r8, rbx                            
+   0x183781E53: mov rdx, rdi                           
+   0x183781E56: call 0x183388a40                       0x183388A40  ;= String Format(String, Object, Object)
+   0x183781E5B: lea rcx, [rip + 0x3394f86]             0x186B16DE8  ;= TypeInfo:InvalidOperationException
+   0x183781E62: mov rbx, rax                           
+   0x183781E65: call 0x1805e4280                       
+   0x183781E6A: mov rcx, rax                           
+   0x183781E6D: call 0x1805e46a0                       
+   0x183781E72: xor r8d, r8d                           
+   0x183781E75: mov rdx, rbx                           
+   0x183781E78: mov rcx, rax                           
+   0x183781E7B: mov rdi, rax                           
+   0x183781E7E: call 0x183591f20                       0x183591F20  ;= InvalidOperationException(String)
+   0x183781E83: lea rcx, [rip + 0x3347b2e]             0x186AC99B8
+   0x183781E8A: call 0x1805e4280                       
+   0x183781E8F: mov rdx, rax                           
+   0x183781E92: mov rcx, rdi                           
+   0x183781E95: call 0x1805e46b0                       
+   0x183781E9A: int3                                   
+   0x183781E9B: lea rcx, [rip + 0x33c928e]             0x186B4B130  ;= TypeInfo:uint
+   0x183781EA2: mov dword ptr [rsp + 0x48], ebp        
+   0x183781EA6: call 0x1805e4280                       
+   0x183781EAB: mov rcx, rax                           
+   0x183781EAE: lea rdx, [rsp + 0x48]                  
+   0x183781EB3: call 0x1805ddb50                       
+   0x183781EB8: mov rcx, rbx                           
+   0x183781EBB: mov rdi, rax                           
+   0x183781EBE: call 0x1806f9db0                       0x1806F9DB0  ;= Int32 GetNumMipLevels()
+   0x183781EC3: lea rcx, [rip + 0x33949fe]             0x186B168C8  ;= TypeInfo:int
+   0x183781ECA: mov dword ptr [rsp + 0x48], eax        
+   0x183781ECE: call 0x1805e4280                       
+   0x183781ED3: mov rcx, rax                           
+   0x183781ED6: lea rdx, [rsp + 0x48]                  
+   0x183781EDB: call 0x1805ddb50                       
+   0x183781EE0: lea rcx, [rip + 0x3347ac1]             0x186AC99A8  ;= "{0} exceeds the maximum allowable value '{1}'"
+   0x183781EE7: mov rbx, rax                           
+   0x183781EEA: call 0x1805e4280                       
+   0x183781EEF: mov rcx, rax                           
+   0x183781EF2: xor r9d, r9d                           
+   0x183781EF5: mov r8, rbx                            
+   0x183781EF8: mov rdx, rdi                           
+   0x183781EFB: call 0x183388a40                       0x183388A40  ;= String Format(String, Object, Object)
+   0x183781F00: lea rcx, [rip + 0x338f679]             0x186B11580  ;= TypeInfo:ArgumentOutOfRangeException
+   0x183781F07: mov rbx, rax                           
+   0x183781F0A: call 0x1805e4280                       
+   0x183781F0F: mov rcx, rax                           
+   0x183781F12: call 0x1805e46a0                       
+   0x183781F17: lea rcx, [rip + 0x33317e2]             0x186AB3700  ;= "item"
+   0x183781F1E: mov rdi, rax                           
+   0x183781F21: call 0x1805e4280                       
+   0x183781F26: mov rdx, rax                           
+   0x183781F29: xor r9d, r9d                           
+   0x183781F2C: mov r8, rbx                            
+   0x183781F2F: mov rcx, rdi                           
+   0x183781F32: call 0x1834dd980                       0x1834DD980  ;= ArgumentOutOfRangeException(String, String)
+   0x183781F37: lea rcx, [rip + 0x3347a7a]             0x186AC99B8
+   0x183781F3E: call 0x1805e4280                       
+   0x183781F43: mov rdx, rax                           
+   0x183781F46: mov rcx, rdi                           
+   0x183781F49: call 0x1805e46b0                       
+   0x183781F4E: int3                                   
+   0x183781F4F: int3                                   
+==============================================================================================================
+### AbstractSparseSet+LookupResult Lookup(UInt32, Int32 ByRef)   (0x183787770, taille max 0x50)
+   0x183787770: mov dword ptr [r8], 0xffffffff         
+   0x183787777: mov eax, dword ptr [rcx + 0x1c]        
+   0x18378777A: and eax, edx                           
+   0x18378777C: cmp eax, dword ptr [rcx + 0x40]        
+   0x18378777F: jge 0x1837877ae                        
+   0x183787781: movsxd r9, eax                         
+   0x183787784: mov rax, qword ptr [rcx + 0x38]        
+   0x183787788: movsxd r10, dword ptr [rax + r9*4]     
+   0x18378778C: mov dword ptr [r8], r10d               
+   0x18378778F: test r10d, r10d                        
+   0x183787792: js 0x1837877ab                         
+   0x183787794: cmp r10d, dword ptr [rcx + 0x10]       
+   0x183787798: jge 0x1837877ab                        
+   0x18378779A: mov rcx, qword ptr [rcx + 0x28]        
+   0x18378779E: xor eax, eax                           
+   0x1837877A0: cmp dword ptr [rcx + r10*4], edx       
+   0x1837877A4: sete al                                
+   0x1837877A7: add eax, 2                             
+   0x1837877AA: ret                                    
+   0x1837877AB: xor eax, eax                           
+   0x1837877AD: ret                                    
+   0x1837877AE: mov eax, 1                             
+   0x1837877B3: ret                                    
+   0x1837877B4: int3                                   
+   0x1837877B5: int3                                   
+   0x1837877B6: int3                                   
+   0x1837877B7: int3                                   
+   0x1837877B8: int3                                   
+   0x1837877B9: int3                                   
+   0x1837877BA: int3                                   
+   0x1837877BB: int3                                   
+   0x1837877BC: int3                                   
+   0x1837877BD: int3                                   
+   0x1837877BE: int3                                   
+   0x1837877BF: int3                                   
+==============================================================================================================
+### AbstractSparseSet+LookupResult Lookup(UInt32, Int32 ByRef)   (0x1837884C0, taille max 0x80)
+   0x1837884C0: sub rsp, 0x28                          
+   0x1837884C4: mov r10d, edx                          
+   0x1837884C7: mov dword ptr [r8], 0xffffffff         
+   0x1837884CE: mov r9, qword ptr [rcx + 0x30]         
+   0x1837884D2: mov eax, r10d                          
+   0x1837884D5: and eax, dword ptr [rcx + 0x1c]        
+   0x1837884D8: mov rdx, rcx                           
+   0x1837884DB: test r9, r9                            
+   0x1837884DE: je 0x18378852c                         
+   0x1837884E0: cmp eax, dword ptr [r9 + 0x18]         
+   0x1837884E4: jge 0x183788522                        
+   0x1837884E6: jae 0x183788532                        
+   0x1837884E8: cdqe                                   
+   0x1837884EA: movsxd rcx, dword ptr [r9 + rax*4 + 0x20] 
+   0x1837884EF: mov dword ptr [r8], ecx                
+   0x1837884F2: test ecx, ecx                          
+   0x1837884F4: js 0x18378851b                         
+   0x1837884F6: cmp ecx, dword ptr [rdx + 0x10]        
+   0x1837884F9: jge 0x18378851b                        
+   0x1837884FB: mov rdx, qword ptr [rdx + 0x28]        
+   0x1837884FF: test rdx, rdx                          
+   0x183788502: je 0x18378852c                         
+   0x183788504: cmp ecx, dword ptr [rdx + 0x18]        
+   0x183788507: jae 0x183788532                        
+   0x183788509: xor eax, eax                           
+   0x18378850B: cmp dword ptr [rdx + rcx*4 + 0x20], r10d 
+   0x183788510: sete al                                
+   0x183788513: add eax, 2                             
+   0x183788516: add rsp, 0x28                          
+   0x18378851A: ret                                    
+   0x18378851B: xor eax, eax                           
+   0x18378851D: add rsp, 0x28                          
+   0x183788521: ret                                    
+   0x183788522: mov eax, 1                             
+   0x183788527: add rsp, 0x28                          
+   0x18378852B: ret                                    
+   0x18378852C: call 0x1805e46f0                       
+   0x183788531: int3                                   
+   0x183788532: call 0x1805e4700                       
+   0x183788537: int3                                   
+   0x183788538: int3                                   
+   0x183788539: int3                                   
+   0x18378853A: int3                                   
+   0x18378853B: int3                                   
+   0x18378853C: int3                                   
+   0x18378853D: int3                                   
+   0x18378853E: int3                                   
+   0x18378853F: int3                                   
+==============================================================================================================
+### Int32 GetIndex(UInt32)   (0x183782430, taille max 0xD0)
+   0x183782430: push rbx                               
+   0x183782432: sub rsp, 0x20                          
+   0x183782436: mov r9, qword ptr [rcx]                
+   0x183782439: lea r8, [rsp + 0x38]                   
+   0x18378243E: mov dword ptr [rsp + 0x38], 0          
+   0x183782446: mov ebx, edx                           
+   0x183782448: mov rax, qword ptr [r9 + 0x378]        
+   0x18378244F: mov r9, qword ptr [r9 + 0x380]         
+   0x183782456: call rax                               
+   0x183782458: cmp eax, 3                             
+   0x18378245B: jne 0x183782467                        
+   0x18378245D: mov eax, dword ptr [rsp + 0x38]        
+   0x183782461: add rsp, 0x20                          
+   0x183782465: pop rbx                                
+   0x183782466: ret                                    
+   0x183782467: mov qword ptr [rsp + 0x40], rdi        
+   0x18378246C: lea rcx, [rip + 0x33c8cbd]             0x186B4B130  ;= TypeInfo:uint
+   0x183782473: mov dword ptr [rsp + 0x38], 0xffffffff 
+   0x18378247B: mov dword ptr [rsp + 0x30], ebx        
+   0x18378247F: call 0x1805e4280                       
+   0x183782484: mov rcx, rax                           
+   0x183782487: lea rdx, [rsp + 0x30]                  
+   0x18378248C: call 0x1805ddb50                       
+   0x183782491: lea rcx, [rip + 0x3347400]             0x186AC9898  ;= "Item {0} does not existing in sparse set. Consider using TryFindIndex() or first check for set.Conta..."
+   0x183782498: mov rbx, rax                           
+   0x18378249B: call 0x1805e4280                       
+   0x1837824A0: mov rcx, rax                           
+   0x1837824A3: xor r8d, r8d                           
+   0x1837824A6: mov rdx, rbx                           
+   0x1837824A9: call 0x1833889f0                       0x1833889F0  ;= String Format(String, Object)
+   0x1837824AE: lea rcx, [rip + 0x335c11b]             0x186ADE5D0  ;= TypeInfo:KeyNotFoundException
+   0x1837824B5: mov rbx, rax                           
+   0x1837824B8: call 0x1805e4280                       
+   0x1837824BD: mov rcx, rax                           
+   0x1837824C0: call 0x1805e46a0                       
+   0x1837824C5: xor r8d, r8d                           
+   0x1837824C8: mov rdx, rbx                           
+   0x1837824CB: mov rcx, rax                           
+   0x1837824CE: mov rdi, rax                           
+   0x1837824D1: call 0x1835282b0                       0x1835282B0  ;= KeyNotFoundException(String)
+   0x1837824D6: lea rcx, [rip + 0x3347393]             0x186AC9870
+   0x1837824DD: call 0x1805e4280                       
+   0x1837824E2: mov rdx, rax                           
+   0x1837824E5: mov rcx, rdi                           
+   0x1837824E8: call 0x1805e46b0                       
+   0x1837824ED: mov rdi, qword ptr [rsp + 0x40]        
+   0x1837824F2: int3                                   
+   0x1837824F3: int3                                   
+   0x1837824F4: int3                                   
+   0x1837824F5: int3                                   
+   0x1837824F6: int3                                   
+   0x1837824F7: int3                                   
+   0x1837824F8: int3                                   
+   0x1837824F9: int3                                   
+   0x1837824FA: int3                                   
+   0x1837824FB: int3                                   
+   0x1837824FC: int3                                   
+   0x1837824FD: int3                                   
+   0x1837824FE: int3                                   
+   0x1837824FF: int3                                   
+==============================================================================================================
+### Boolean TryFindIndex(UInt32, Int32 ByRef)   (0x183782500, taille max 0x40)
+   0x183782500: push rbx                               
+   0x183782502: sub rsp, 0x20                          
+   0x183782506: mov r9, qword ptr [rcx]                
+   0x183782509: mov rbx, r8                            
+   0x18378250C: mov rax, qword ptr [r9 + 0x378]        
+   0x183782513: mov r9, qword ptr [r9 + 0x380]         
+   0x18378251A: call rax                               
+   0x18378251C: cmp eax, 3                             
+   0x18378251F: je 0x18378252f                         
+   0x183782521: mov dword ptr [rbx], 0xffffffff        
+   0x183782527: xor al, al                             
+   0x183782529: add rsp, 0x20                          
+   0x18378252D: pop rbx                                
+   0x18378252E: ret                                    
+   0x18378252F: mov al, 1                              
+   0x183782531: add rsp, 0x20                          
+   0x183782535: pop rbx                                
+   0x183782536: ret                                    
+   0x183782537: int3                                   
+   0x183782538: int3                                   
+   0x183782539: int3                                   
+   0x18378253A: int3                                   
+   0x18378253B: int3                                   
+   0x18378253C: int3                                   
+   0x18378253D: int3                                   
+   0x18378253E: int3                                   
+   0x18378253F: int3                                   
+==============================================================================================================
+### Boolean Contains(UInt32)   (0x183782540, taille max 0x30)
+   0x183782540: sub rsp, 0x28                          
+   0x183782544: mov r9, qword ptr [rcx]                
+   0x183782547: lea r8, [rsp + 0x38]                   
+   0x18378254C: mov dword ptr [rsp + 0x38], 0          
+   0x183782554: mov rax, qword ptr [r9 + 0x378]        
+   0x18378255B: mov r9, qword ptr [r9 + 0x380]         
+   0x183782562: call rax                               
+   0x183782564: cmp eax, 3                             
+   0x183782567: sete al                                
+   0x18378256A: add rsp, 0x28                          
+   0x18378256E: ret                                    
+   0x18378256F: int3                                   

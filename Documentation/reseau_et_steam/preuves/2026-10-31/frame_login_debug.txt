@@ -1,0 +1,84 @@
+# Première trame client observée dans h2_dumps
+
+Source : `E:\Battle Aces (Beta)\Battle Aces (Beta) - free\h2_dumps\message_stream1_1762139430672.bin`
+Taille : 232 octets
+SHA-256 : `62A455ECD8897DC7F6ECCC7DD235D2542E61B20EFF6FCE2ABAD82D1F92E9AF5D`
+
+Les six fichiers `message_stream1_*.bin` de `h2_dumps` ont exactement le même
+SHA-256. Ce sont donc six copies de la même trame, pas six sessions différentes.
+
+## 1. Octets bruts
+
+```text
+00 00 00 00 E3 62 E0 01 0A DB 01 0A 0A 08 80 98
+F9 92 90 80 80 88 01 1A 22 0A 08 02 69 3A 48 27
+55 45 1D 12 04 01 04 00 00 1A 10 1A 0E 01 37 3A
+0B 26 42 3F 36 06 07 08 09 4C 4D 22 77 0A 02 08
+28 12 02 08 20 1A 07 0A 05 33 37 38 32 32 22 09
+0A 07 52 65 6C 65 61 73 65 2A 4E 0A 28 61 38 32
+37 33 34 61 39 33 61 33 66 66 64 64 63 30 35 66
+38 62 33 65 36 37 38 39 66 63 38 64 34 62 39 37
+62 64 37 34 35 12 22 44 65 73 6B 74 6F 70 2D 53 79
+73 74 65 6D 20 50 72 6F 64 75 63 74 20 4E 61 6D 65
+20 28 41 53 55 53 29 32 05 66 72 2D 46 52 3A 02 08
+01 2A 06 6C 65 67 6F 33 37 30 02 3A 04 0A 02 55 53
+42 20 36 38 31 33 33 61 61 36 64 37 38 35 36 61 30
+39 37 62 31 35 38 66 62 30 38 33 32 66 38 37 33 39
+12 00
+```
+
+## 2. En-tête de trame gRPC
+
+| Octet(s) | Valeur | Sens |
+|---|---|---|
+| 0 | `00` | non compressé |
+| 1..4 | `00 00 00 E3` | longueur du message = 227 octets |
+| 5..231 | payload | `FrontServerConsumer` de 227 octets |
+
+## 3. Décodage protobuf
+
+```text
+FrontServerConsumer
+└─ steam_login_request (champ 12, tag 0x62)
+   └─ steam_login_request_data (champ 1, tag 0x0A)
+      ├─ player_handle.steam_id = 76561198000000000
+      ├─ deck.units = [2,105,58,72,39,85,69,29]
+      ├─ deck.active_ability_groups = [1,4,0,0]
+      ├─ deck.entitlements[0].cosmetic_asset_keys = [1,55,58,11,38,66,63,54,6,7,8,9,76,77]
+      ├─ client_config.front_api_version.major = 40
+      ├─ client_config.game_api_version.major = 32
+      ├─ client_config.client_build.build = "37822"
+      ├─ client_config.dll_profile.client_dll_profile = "Release"
+      ├─ client_config.device_profile.device_id = "a82734a93a3ffddc05f8b3e6789fc8d4b97bd745"
+      ├─ client_config.device_profile.device_model = "Desktop-System Product Name (ASUS)"
+      ├─ client_config.locale = "fr-FR"
+      ├─ client_config.unified_build_version.major = 1
+      ├─ player_name = "lego37"
+      ├─ region = REGION_ASIA (2)
+      ├─ country.country_code = "US"
+      ├─ lobby_game_data_hash = "68133aa6d7856a097b158fb0832f8739"
+      └─ steam_auth_ticket ABSENT
+   └─ dev_login_data { } (présent, vide)
+```
+
+## 4. Interprétation
+
+- Le client envoie `steam_login_request` en **premier**, pas
+  `check_client_version` ni `login_request`.
+- `dev_login_data` est présent mais vide : le chemin de repli debug a été
+  utilisé parce que Steam n'était pas initialisé.
+- `steam_auth_ticket` est absent : ce n'est **pas** un login Steam réel.
+- L'identité `76561198000000000` est une identité de repli, pas le compte
+  Steam de l'utilisateur. Le login Steam réel observé le 26/10/2026 utilise
+  `76561198090297144` et un ticket de 234 octets.
+- `unified_build_version.major = 1` correspond à l'en-tête
+  `unified-build-version: 1.0.0` (voir `03_transport_grpc.md`).
+
+## 5. Commande de reproduction
+
+```powershell
+cd "E:\Battle Aces (Beta)\work\serveur\frontemu"
+py -3.11 -c "import sys; sys.path.insert(0,'gen'); import front_pb_pb2; \
+d=open(r'E:\Battle Aces (Beta)\Battle Aces (Beta) - free\h2_dumps\message_stream1_1762139430672.bin','rb').read(); \
+print(d[:5].hex()); print(front_pb_pb2.FrontServerConsumer.FromString(d[5:]))"
+```

@@ -9,9 +9,13 @@ UIInGameReplayController.*, ...). Les deux sections sont scannees ici.
 """
 import struct, sys, bisect
 
-DLL = r"E:\Battle Aces (Beta)\Battle Aces (Beta)\GameAssembly.dll"
+from paths import ANALYSIS, GAME
+
+DLL = GAME + r"\GameAssembly.dll"
+NAMES_PATH = ANALYSIS + r"\names_index.tsv"
 BASE = 0x180000000
-data = open(DLL, "rb").read()
+with open(DLL, "rb") as f:
+    data = f.read()
 e = struct.unpack_from("<I", data, 0x3C)[0]
 nsec = struct.unpack_from("<H", data, e + 6)[0]
 sizeopt = struct.unpack_from("<H", data, e + 20)[0]
@@ -23,10 +27,11 @@ for i in range(nsec):
                  struct.unpack_from("<I", b, 8)[0], struct.unpack_from("<I", b, 20)[0],
                  struct.unpack_from("<I", b, 16)[0]))
 NAMES = {}
-for line in open(r"E:\Battle Aces (Beta)\work\serveur\analysis\names_index.tsv", encoding="utf-8"):
-    p = line.rstrip("\n").split("\t")
-    if len(p) >= 2:
-        NAMES.setdefault(int(p[0], 16), p[1])
+with open(NAMES_PATH, encoding="utf-8") as f:
+    for line in f:
+        p = line.rstrip("\n").split("\t")
+        if len(p) >= 2:
+            NAMES.setdefault(int(p[0], 16), p[1])
 ADDRS = sorted(NAMES)
 
 

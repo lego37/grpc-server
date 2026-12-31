@@ -30,6 +30,17 @@ test_2.rep/
 *.dat
 *.gpr
 
+# --- Captures d'ecran / images (96 Mo de PNG, non versionnes) ---
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+
+# --- Sorties de build .NET (asm_tool) ---
+bin/
+obj/
+
 # --- Logs et sorties ---
 *.log
 *.bak
@@ -47,3 +58,14 @@ desktop.ini
 
 # Dumps GameData par partie (analysis/diff_gamedata.py)
 gamedata_dumps/
+
+# Dumps et sorties ponctuels de l'analyse (non versionnes, gardes sur disque)
+serveur/analysis/tmp_*.txt
+serveur/analysis/loadinternal.txt
+serveur/analysis/rgameinit_movenext*.txt
+serveur/analysis/*.out.txt
+
+# Etat runtime de FrontEmu (loadout cosmetique par joueur, LOT-31)
+serveur/frontemu/cosmetic_loadout.json
+# Etat runtime du RewardService (progression/notes/quetes, LOT-34)
+serveur/frontemu/reward_state.json

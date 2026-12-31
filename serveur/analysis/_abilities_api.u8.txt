@@ -1,0 +1,1257 @@
+===== Ability (class) RGame\Uncapped\Ability.cs =====
+  F private AbilityDefinition _definition; //Field offset: 0x18
+  M public Ability() { }
+  M public AbilityDefinition get_Definition() { }
+  M public virtual string GetName() { }
+
+===== AbilityButton (enum) RGame\Uncapped\AbilityButton.cs =====
+
+===== AbilityButtonAction (class) RGame\Uncapped\AbilityButtonAction.cs =====
+  F protected const int OutOfResourceTweenRunnerID = 1; //Field offset: 0x0
+  F private GameObject _visualsRoot; //Field offset: 0x60
+  F private UIUnitDetailsToggleField[] _traitToggles; //Field offset: 0x68
+  F private AbilityButton _slot; //Field offset: 0x70
+  F public IntKey<ButtonElement> EmptyVisual; //Field offset: 0x74
+  F public Action<AbilityButtonAction> OnPointerEnterCB; //Field offset: 0x78
+  F public Action<AbilityButtonAction> OnPointerExitCB; //Field offset: 0x80
+  F private Image _targetGraphicImage; //Field offset: 0x88
+  F private Image _toggleButtonGraphicImage; //Field offset: 0x90
+  F private int _largestCurrentChargesSeen; //Field offset: 0x98
+  F private int _totalChargeSeen; //Field offset: 0x9C
+  F private float _shortestRemainingCooldown; //Field offset: 0xA0
+  F private int _largestMaxChargesSeen; //Field offset: 0xA4
+  F private Nullable<Single> _shortestRemainingStatusEffect; //Field offset: 0xA8
+  F private UnitSelectionSet _mappedCasters; //Field offset: 0xB0
+  F private AbilityGroup _mappedAbilityGroup; //Field offset: 0xB8
+  F private TMP_Text _hotkeyText; //Field offset: 0xC0
+  F private Image _glow; //Field offset: 0xC8
+  F private Image _abilityIconImage; //Field offset: 0xD0
+  F private Image _abilityIconImageShadow; //Field offset: 0xD8
+  F private Image _cooldownOverlayImage; //Field offset: 0xE0
+  F private Image _chargeCooldownBgImage; //Field offset: 0xE8
+  F private Image _chargeCooldownProgressImage; //Field offset: 0xF0
+  F private TMP_Text _chargesText; //Field offset: 0xF8
+  F private GameObject _fullChargesContent; //Field offset: 0x100
+  F private Color _fullChargesColor; //Field offset: 0x108
+  F private Color _defaultChargesColor; //Field offset: 0x118
+  F private GameObject _completedState; //Field offset: 0x128
+  F private IntKey<ColorType> _cooldownActiveColor; //Field offset: 0x130
+  F private IntKey<ColorType> _cooldownInactiveColor; //Field offset: 0x134
+  F private UIContainer _readyHighlightContainer; //Field offset: 0x138
+  F private UIContainer _notEnoughFundHighlightContainer; //Field offset: 0x140
+  F private UIContainer _pressedHighlightContainer; //Field offset: 0x148
+  F private int _notEnoughResourcesTweenHandle; //Field offset: 0x150
+  F private int _buttonDisabledTweenHandle; //Field offset: 0x154
+  F private UITween _notEnoughResourcesTween; //Field offset: 0x158
+  F private UITween _buttonDisabledTween; //Field offset: 0x160
+  F private float _timeSinceLastRepeat; //Field offset: 0x168
+  F private float _repeatInvocationDuration; //Field offset: 0x16C
+  F private bool _buttonDown; //Field offset: 0x170
+  F private bool _isSelfDisplayingTooltip; //Field offset: 0x171
+  F private AbilityRepeatTimeElement _abilityRepeatTimeElement; //Field offset: 0x178
+  F private IAbilityInputHandler _abilityInputHandler; //Field offset: 0x180
+  F private ButtonActivationInfo _buttonActivatedInfo; //Field offset: 0x188
+  F private SignalRouter _signalRouter; //Field offset: 0x190
+  F private Simulation _simulation; //Field offset: 0x198
+  F private GlobalConfigDefinition _globalConfig; //Field offset: 0x1A0
+  F private AbilityRepeatTimeTable _abilityRepeatTimeTable; //Field offset: 0x1A8
+  F private bool _wasNotEnoughResources; //Field offset: 0x1B0
+  F private Nullable<AbilityButtonStateOverrides> _stateOverrides; //Field offset: 0x1B1
+  M public AbilityButtonAction() { }
+  M protected virtual bool CanPressTween() { }
+  M public bool get_ButtonPressed() { }
+  M public bool get_HasMappedAbilitySprite() { }
+  M public bool get_HasMappedCasters() { }
+  M public AbilityGroup get_MappedAbilityGroup() { }
+  M public AbilityButton get_Slot() { }
+  M public IntKey<ButtonElement> GetButtonDrawStyle() { }
+  M public AbilityConfig GetMappedAbilityConfig() { }
+  M public void MapAbilityCasters(AbilityGroup abilityGroup, UnitSelectionSet mainSelectionSet) { }
+  M protected virtual void OnDisable() { }
+  M public virtual void OnPointerEnter(PointerEventData eventData) { }
+  M public override void OnPointerExit(PointerEventData eventData) { }
+  M protected virtual void PerformButtonAction(ButtonActivationInfo buttonActivatedInfo) { }
+  M protected virtual void PerformButtonDown(ButtonActivationInfo buttonActivatedInfo) { }
+  M protected virtual void PerformButtonUp(ButtonActivationInfo buttonActivationInfo) { }
+  M public void ProcessUpdate() { }
+  M public virtual void Release() { }
+  M protected void ResetButtonState(IntKey<ButtonElement> buttonStyle) { }
+  M public void SetButtonStateOverrides(Nullable<AbilityButtonStateOverrides> overrides) { }
+  M public void SetGlow(bool on) { }
+  M public void ShowNotEnoughResources() { }
+  M public void SimFrameUpdated() { }
+  M public void TryShowReadyHighlight(ArmyResources currentResources) { }
+  M protected void UpdateButtonHoldStatus(ButtonActivationInfo buttonActivatedInfo) { }
+
+===== AbilityButtonActivationStatus (enum) RGame\Uncapped\UnitSelector.cs =====
+  F public UnitSelector <>4__this; //Field offset: 0x0
+  F public Unit currentFrameDoubleClickReferenceUnit; //Field offset: 0x8
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public UnitSelector <>4__this; //Field offset: 0x18
+  M public <FocusControlGroupRepeat>d__119(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public UnitSelector <>4__this; //Field offset: 0x18
+  M public <HideSelectionBoxVisual>d__122(int <>1__state) { }
+  F private int <>1__state; //Field offset: 0x10
+  F private float <>2__current; //Field offset: 0x14
+  F public UnitSelector <>4__this; //Field offset: 0x18
+  M public <UpdateProcess>d__93(int <>1__state) { }
+  M public PlainSelectionSet(int capacity) { }
+  M public bool SetEquals(UnitSelectionSet unitSet) { }
+  M public void UnionWith(UnitSelectionSet unitSet) { }
+  F private Unit _confirmerOverride; //Field offset: 0x18
+  F private UnitSelector _unitSelector; //Field offset: 0x20
+  F private UnitManager _unitManager; //Field offset: 0x28
+  F private PlainSelectionSet _oldSelectionSet; //Field offset: 0x30
+  F private UnitSelectionSet _newlySelectedUnits; //Field offset: 0x38
+  M public SelectionChangeHelper(UnitSelector unitSelector) { }
+  M public void ForceConfirmer(Unit unit) { }
+  M protected virtual void OnBeginSuspension() { }
+  M protected virtual void OnEndSuspension() { }
+  M protected virtual void OnRaiseEvent() { }
+  F public const int MaxSelectedUnits = 800; //Field offset: 0x0
+  F public static ISet<Unit> EmptySelectionSet; //Field offset: 0x0
+  F private CameraController _cameraController; //Field offset: 0x20
+  F private float _doubleClickTime; //Field offset: 0x28
+  F private float _doubleClickDeltaThreshold; //Field offset: 0x2C
+  F private float _dragSelectDeltaThreshold; //Field offset: 0x30
+  F private ControlGroupPanel _controlGroupPanel; //Field offset: 0x38
+  F private UnitManager _unitManager; //Field offset: 0x40
+  F private UIUnitSelectionBox _unitSelectionBox; //Field offset: 0x48
+  F private MapManager _mapManager; //Field offset: 0x50
+  F private ServiceManager _serverManager; //Field offset: 0x58
+  F private IUIPointerChecker _pointerChecker; //Field offset: 0x60
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x68
+  F private PlayerInputHandler _playerInputHandler; //Field offset: 0x70
+  F private EventHandler<SelectionChangedArgs> SelectionChanged; //Field offset: 0x78
+  F private SelectionChangeHelper _selectionChangeHelper; //Field offset: 0x80
+  F private UnitSelectionSet _previewSelectionSet; //Field offset: 0x88
+  F private UnitSelectionSet _selectionSet; //Field offset: 0x90
+  F private UnitSelectionSet _castingSet; //Field offset: 0x98
+  F private int _focusChaseControlGroup; //Field offset: 0xA0
+  F private Unit _repeatFocusUnit; //Field offset: 0xA8
+  F private CoroutineHandle _repeatControlGroupFocusHandle; //Field offset: 0xB0
+  F private Vector2 _startingPosition; //Field offset: 0xB4
+  F private Camera _camera; //Field offset: 0xC0
+  F private CommandPanel _commandPanel; //Field offset: 0xC8
+  F private ConfirmationWidgetPool _confirmationWidgetPool; //Field offset: 0xD0
+  F private WaypointManager _waypointManager; //Field offset: 0xD8
+  F private bool _hasCastOnce; //Field offset: 0xE0
+  F private bool _noDragUntilNextLeftClick; //Field offset: 0xE1
+  F private AbilityButtonActivationStatus[] _abilityButtonActivationStatuses; //Field offset: 0xE8
+  F private IAbilityCaster _hqAbilityCaster; //Field offset: 0xF0
+  F private IAbilityCaster _sprayCaster; //Field offset: 0xF8
+  F private IAbilityCaster _activeAbilityCaster; //Field offset: 0x100
+  F private ContextualAbilityCaster _contextualAbilityCaster; //Field offset: 0x108
+  F private AbilityCasterFactory _abilityCasterFactory; //Field offset: 0x110
+  F private bool _appendCommands; //Field offset: 0x118
+  F private bool _isDragging; //Field offset: 0x119
+  F private CoroutineHandle _pendingHideDragBox; //Field offset: 0x11C
+  F private Plane[] _frustumPlanes; //Field offset: 0x120
+  F private uint _doubleClickFirstClickReferenceUnitEntityId; //Field offset: 0x128
+  F private Vector2 _doubleClickFirstClickReferencePosition; //Field offset: 0x12C
+  F private Simulation _simulation; //Field offset: 0x138
+  F private CursorManager _cursorProvider; //Field offset: 0x140
+  F private bool _mouseOverFriendly; //Field offset: 0x148
+  F private bool _mouseOverEnemy; //Field offset: 0x149
+  F private Vector2 _currentPointerPosition; //Field offset: 0x14C
+  F private float _lastPointerUpTime; //Field offset: 0x154
+  F private Vector3 _currentPointerWorldPosition; //Field offset: 0x158
+  F private Vector2 _pointerDownPosition; //Field offset: 0x164
+  F private bool _isPointerDown; //Field offset: 0x16C
+  F private bool _isContextPointerDown; //Field offset: 0x16D
+  F private DeferredClickMode _deferredClickMode; //Field offset: 0x170
+  F private CoroutineHandle _update; //Field offset: 0x174
+  F private AudioManager _audioManager; //Field offset: 0x178
+  F private SignalRouter _signalRouter; //Field offset: 0x180
+  F private HitTestData _dragBoxData; //Field offset: 0x188
+  F private bool <ForceSelectAllUnitsOfSameType>k__BackingField; //Field offset: 0x190
+  F private Action<IUnitPlacementAbility> <PlacingPreviewChanged>k__BackingField; //Field offset: 0x198
+  F private IUnitPlacementAbility _currentPlacingPreview; //Field offset: 0x1A0
+  M public UnitSelector() { }
+  M public void ActivateAbility(AbilityButton abilityButton, ButtonActivationInfo buttonActivationInfo) { }
+  M public bool ActuateControlGroup(int controlGroupId) { }
+  M public void add_SelectionChanged(EventHandler<SelectionChangedArgs> value) { }
+  M public void AssignSelectionToControlGroup(int controlGroupId, bool replaceExistingContents) { }
+  M public bool DebugAllowSelectAll() { }
+  M public void FocusControlGroup(int controlGroupId, bool repeatUntilCancel) { }
+  M public void FocusControlGroupCancel(int controlGroupId) { }
+  M public IAbilityCaster get_ActiveAbilityCaster() { }
+  M public bool get_AppendCommands() { }
+  M public IUnitPlacementAbility get_CurrentPlacingPreview() { }
+  M public bool get_ForceSelectAllUnitsOfSameType() { }
+  M public bool get_IsDragSelecting() { }
+  M public bool get_MouseOverEnemy() { }
+  M public bool get_MouseOverFriendly() { }
+  M public Action<IUnitPlacementAbility> get_PlacingPreviewChanged() { }
+  M public UnitSelectionSet get_PreviewSelection() { }
+  M public UnitSelectionSet get_SelectedUnits() { }
+  M public void Init(IGameDependenciesProvider deps, ServiceManager serverManager, CursorManager cursorProvider, UIUnitSelectionBox unitSelectionBox) { }
+  M public bool IsCurrentCursorOverTargetUI(GameObject target) { }
+  M public bool IsCurrentCursorOverUI() { }
+  M public bool IsTargeted(uint entityId) { }
+  M public bool MouseOverAllUnit(Simulation sim, out Unit unit, bool isTarget = false) { }
+  M public void OnActuateControlGroup(int groupId) { }
+  M protected void OnDestroy() { }
+  M protected void OnDisable() { }
+  M protected void OnEnable() { }
+  M public void OnFocusOnHQ() { }
+  M public void OnSelectHQ() { }
+  M public Vector3 PointerWorldPosition() { }
+  M public void PopActiveAbility() { }
+  M public bool ProcessActiveAbilityCaster_Minimap(Vector3 mapPosition) { }
+  M public void ProcessContextualHover_Pointer(Vector2 mousePos) { }
+  M public void ProcessContextualRightClick_Minimap(Vector3 mapPosition) { }
+  M public void ProcessContextualRightClick_Pointer(Vector2 position) { }
+  M public void ReleaseAllWaypoints() { }
+  M public void remove_SelectionChanged(EventHandler<SelectionChangedArgs> value) { }
+  M public void set_AppendCommands(bool value) { }
+  M public void set_ForceSelectAllUnitsOfSameType(bool value) { }
+  M public void set_PlacingPreviewChanged(Action<IUnitPlacementAbility> value) { }
+  M public void SetPlacingPreview(IUnitPlacementAbility placing) { }
+
+===== AbilityButtonStateOverrides (struct) RGame\Uncapped\AbilityButtonStateOverrides.cs =====
+  F public bool Interactable; //Field offset: 0x0
+  F public bool Completed; //Field offset: 0x1
+
+===== AbilityCastType (enum) RGame\Uncapped\AbilityCastType.cs =====
+
+===== AbilityCaster (class) RGame\Uncapped\AbilityCaster.cs =====
+  F private readonly AbilityGroup <AbilityGroup>k__BackingField; //Field offset: 0x10
+  F private bool <IsRepeatCast>k__BackingField; //Field offset: 0x18
+  F private bool <QueueCast>k__BackingField; //Field offset: 0x19
+  F private Perspective <MapPerspective>k__BackingField; //Field offset: 0x1C
+  F public bool ContextualCasting; //Field offset: 0x20
+  F protected CursorManager _cursorProvider; //Field offset: 0x28
+  F private bool <ForcePreviewTargetGround>k__BackingField; //Field offset: 0x30
+  M protected AbilityCaster(AbilityGroup group, CursorManager cursorProvider) { }
+  M public override void Activate(bool queueCast, UnitSelectionSet _, bool contextual, Perspective mapPerspective) { }
+  M public override void Deactivate() { }
+  M public override AbilityGroup get_AbilityGroup() { }
+  M public abstract bool get_CanTargetUnits() { }
+  M public override bool get_ForcePreviewTargetGround() { }
+  M public override bool get_IsRepeatCast() { }
+  M public override Perspective get_MapPerspective() { }
+  M public override bool get_QueueCast() { }
+  M public abstract CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 position, bool previewOnly) { }
+  M public abstract CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+  M public override void set_ForcePreviewTargetGround(bool value) { }
+  M public override void set_IsRepeatCast(bool value) { }
+  M public override void set_MapPerspective(Perspective value) { }
+  M public override void set_QueueCast(bool value) { }
+  M public override void Update() { }
+
+===== AbilityCasterFactory (class) RGame\Uncapped\AbilityCasterFactory.cs =====
+  F private ConfirmationWidgetPool _confirmationWidgetPool; //Field offset: 0x10
+  F private UnitSelector _unitSelector; //Field offset: 0x18
+  F private Simulation _simulation; //Field offset: 0x20
+  F private UnitManager _unitManager; //Field offset: 0x28
+  F private AnnouncerManager _announcerManager; //Field offset: 0x30
+  F private IAudioManager _audioManager; //Field offset: 0x38
+  F private CadenceManager _cadenceManager; //Field offset: 0x40
+  F private SignalRouter _signalRouter; //Field offset: 0x48
+  F private IGameObjectPool _gameObjectPool; //Field offset: 0x50
+  F private ClientGlobalConfigDefinition _clientGlobalConfig; //Field offset: 0x58
+  F private CursorManager _cursorProvider; //Field offset: 0x60
+  F private SpraySystem _spraySystem; //Field offset: 0x68
+  F private IMaterialInstancePool _materialInstancePool; //Field offset: 0x70
+  F private MapSystem _mapSystem; //Field offset: 0x78
+  F private Dictionary<AbilityGroup, IAbilityCaster> _instantiatedCasters; //Field offset: 0x80
+  M public AbilityCasterFactory(IGameDependenciesProvider deps, ConfirmationWidgetPool confirmationPool, CursorManager cursorProvider) { }
+  M public IAbilityCaster GetAbilityCaster(AbilityGroup abilityGroup) { }
+
+===== AbilityConfig (class) RGame\Uncapped\AbilityConfig.cs =====
+  F protected ResourceCost _resourceCost; //Field offset: 0x10
+  F protected Prerequisite _prerequisite; //Field offset: 0x18
+  F protected Charges _charges; //Field offset: 0x20
+  F private TargetAbilityConstraintConfig <TargetAbilityConstraint>k__BackingField; //Field offset: 0x28
+  F public bool Delayable; //Field offset: 0x30
+  F public IntKey<Ability> Key; //Field offset: 0x34
+  F private UnitLabelCache _unitLabelCache; //Field offset: 0x38
+  M public AbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public bool CanCast(IReadOnlySimFrameComponentBuffers buffers, uint entityId) { }
+  M public override bool CanCast(IReadOnlySimFrameComponentBuffers buffers, uint entityId, uint armyId) { }
+  M public static AbilityConfig CreateAbilityByType(AbilityOneofCase abilityCase, Simulation simulation) { }
+  M public override void FromProto(AbilityConfig abilityConfig, StaticGameData staticGameDataConfigs) { }
+  M public TargetAbilityConstraintConfig get_TargetAbilityConstraint() { }
+  M public override Charges GetCharges(uint armyId) { }
+  M public override Prerequisite GetPrerequisite(uint armyId) { }
+  M public override ResourceCost GetResourceCost(uint armyId) { }
+  M public override float GetSupplyCost(uint armyId) { }
+  M public bool MetCost(ArmyResources currentResources, uint armyId) { }
+  M public bool MetCost(ArmyResources currentResources, uint armyId, out AbilityCostResult result) { }
+
+===== AbilityCostResult (struct) RGame\Uncapped\AbilityCostResult.cs =====
+  F public bool HasEnoughPrimaryResource; //Field offset: 0x0
+  F public bool HasEnoughSecondaryResource; //Field offset: 0x1
+  F public bool HasEnoughSupply; //Field offset: 0x2
+
+===== AbilityDefinition (class) RGame\Uncapped\AbilityDefinition.cs =====
+  F protected bool _showSecondaryGroup; //Field offset: 0x18
+  F protected bool _showGroup; //Field offset: 0x19
+  F protected bool _showResourceCost; //Field offset: 0x1A
+  F protected bool _showPrerequisite; //Field offset: 0x1B
+  F protected bool _showCharges; //Field offset: 0x1C
+  F protected bool _delayable; //Field offset: 0x1D
+  F private ResourceCost _resourceCost; //Field offset: 0x20
+  F private Prerequisite _prerequisite; //Field offset: 0x28
+  F private Charges _charges; //Field offset: 0x30
+  F private AbilityGroup _group; //Field offset: 0x38
+  F private AbilityGroup _secondaryGroup; //Field offset: 0x40
+  M protected AbilityDefinition() { }
+  M public Charges get_Charges() { }
+  M public AbilityGroup get_Group() { }
+  M public Prerequisite get_Prerequisite() { }
+  M public ResourceCost get_ResourceCost() { }
+  M public AbilityGroup get_SecondaryGroup() { }
+  M public override AbilityConfig ToProto() { }
+
+===== AbilityDefinitionToProto (class) RGame\Uncapped\AbilityDefinitionToProto.cs =====
+  M public AbilityDefinitionToProto() { }
+  M protected virtual AbilityConfig ToProto(AbilityDefinition abilityDef) { }
+
+===== AbilityGroup (class) RGame\Uncapped\AbilityGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private AbilityGroup <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public AbilityGroup <>4__this; //Field offset: 0x28
+  M public <GetAllAbilityGroups>d__43(int <>1__state) { }
+  F public string Name; //Field offset: 0x18
+  F private LocalizedString _localizedName; //Field offset: 0x20
+  F private LocalizedString _localizedDesc; //Field offset: 0x28
+  F private IntKey<AbilityPresentationElement> _abilityVisualAsset; //Field offset: 0x30
+  F public IntKey<ButtonElement> ButtonVisual; //Field offset: 0x34
+  F public AbilityGroupType AbilityGroupType; //Field offset: 0x38
+  F public bool IsRepeatable; //Field offset: 0x3C
+  F public bool SmartCasting; //Field offset: 0x3D
+  F public IntKey<CursorElement> CursorOverride; //Field offset: 0x40
+  F public IntKey<CursorElement> ContextHoverCursor; //Field offset: 0x44
+  F public IntKey<CursorElement> ContextHoverInvalidTargetCursor; //Field offset: 0x48
+  F public AlertType MinimapAlertType; //Field offset: 0x4C
+  F public ConfirmationColor ConfirmationColor; //Field offset: 0x50
+  F private AbilityCastType _castType; //Field offset: 0x54
+  F private AbilityGroupUIVisibilityState _uiVisibilityState; //Field offset: 0x58
+  F public IntKey<PingType> NotEnoughResourcePing; //Field offset: 0x5C
+  F public bool ShowTooltipDetails; //Field offset: 0x60
+  F public LocalizedString InGameTooltipTag; //Field offset: 0x68
+  M public AbilityGroup() { }
+  M public override AbilityCastType get_CastType() { }
+  M public LocalizedString get_LocalizedDescription() { }
+  M public LocalizedString get_LocalizedName() { }
+  M protected override bool get_ShowAbilityGroupType() { }
+  M protected override bool get_ShowAbilityVisual() { }
+  M protected override bool get_ShowCastType() { }
+  M protected override bool get_ShowInGameTooltipTag() { }
+  M protected override bool get_ShowName() { }
+  M public AbilityGroupUIVisibilityState get_UIVisibilityState() { }
+  M public override IntKey<AbilityPresentationElement> GetAbilityVisual() { }
+  M public override AbilityGroup GetActiveAbilityGroup(TEnumerable unitSelection, Simulation simulation) { }
+  M public override IEnumerable<AbilityGroup> GetAllAbilityGroups() { }
+  M public bool IsActiveAbilityGroup() { }
+  M public bool OnlyActivateByHotKey() { }
+  M public IntKey<ButtonElement> ResolveButtonStyleOverride() { }
+  M public override void set_CastType(AbilityCastType value) { }
+  M public bool ShouldDrawUI(bool interactable) { }
+
+===== AbilityGroupType (enum) RGame\Uncapped\AbilityGroupType.cs =====
+
+===== AbilityGroupUIVisibilityState (enum) RGame\Uncapped\AbilityGroupUIVisibilityState.cs =====
+
+===== AbilityPresentationElement (class) RGame\Uncapped\AbilityPresentationElement.cs =====
+  F public Sprite Icon; //Field offset: 0x18
+  M public AbilityPresentationElement() { }
+  M public string get_Name() { }
+  M public virtual string GetName() { }
+
+===== AbilityPresentationTable (class) RGame\Uncapped\AbilityPresentationTable.cs =====
+  M public AbilityPresentationTable() { }
+
+===== AbilityRepeatTimeElement (class) RGame\Uncapped\AbilityRepeatTimeElement.cs =====
+  F public AbilityCastType CastType; //Field offset: 0x18
+  F public float InitialDelay; //Field offset: 0x1C
+  F public float RepeatCadence; //Field offset: 0x20
+  M public AbilityRepeatTimeElement() { }
+  M public virtual string GetName() { }
+
+===== AbilityRepeatTimeTable (class) RGame\Uncapped\AbilityRepeatTimeTable.cs =====
+  M public AbilityRepeatTimeTable() { }
+
+===== AbilityTable (class) RGame\Uncapped\AbilityTable.cs =====
+  M public AbilityTable() { }
+
+===== AbilityTooltip (class) RGame\Uncapped\AbilityTooltip.cs =====
+  F private LocalizedString _buildingUnitDesc; //Field offset: 0x38
+  F private TMP_Text _abilityGroupNameText; //Field offset: 0x40
+  F private GameObject _middleContent; //Field offset: 0x48
+  F private TooltipRequirement _createUnitTechRequirement; //Field offset: 0x50
+  F private TooltipUnitCasters _unitAbilityCasters; //Field offset: 0x58
+  F private TooltipUnitUnlocks _unitUnlocks; //Field offset: 0x60
+  F private TooltipTagline _taglineText; //Field offset: 0x68
+  F private Material _notEnoughResourcesMaterial; //Field offset: 0x70
+  F private GameObject _unitTraitsContainer; //Field offset: 0x78
+  F private UnitTraitsVM _unitTraitsVM; //Field offset: 0x80
+  F private GameObject _bottomContent; //Field offset: 0x88
+  F private GameObject _primaryResource; //Field offset: 0x90
+  F private TMP_Text _primaryResourceCostText; //Field offset: 0x98
+  F private GameObject _secondaryResource; //Field offset: 0xA0
+  F private TMP_Text _secondaryResourceCostText; //Field offset: 0xA8
+  F private GameObject _supplyCost; //Field offset: 0xB0
+  F private TMP_Text _supplyCostText; //Field offset: 0xB8
+  F private GameObject _durationContainer; //Field offset: 0xC0
+  F private TMP_Text _durationText; //Field offset: 0xC8
+  F private ClientGlobalConfigDefinition _clientConfig; //Field offset: 0xD0
+  F private IDeckProvider _deckProvider; //Field offset: 0xD8
+  F private ResourceCost _resourceCost; //Field offset: 0xE0
+  F private Simulation _simulation; //Field offset: 0xE8
+  F private SignalRouter _signalRouter; //Field offset: 0xF0
+  F private Material _primaryResourceMaterial; //Field offset: 0xF8
+  F private Material _secondaryResourceMaterial; //Field offset: 0x100
+  M public AbilityTooltip() { }
+  M public void HideTooltip(HideAbilityTooltipSignal hide) { }
+  M public virtual void Initialize() { }
+  M public virtual void Release() { }
+  M public void SetTooltipData(ShowAbilityTooltipSignal toolTipSignal) { }
+  M public void SetTooltipData(ShowAbilityTooltipSignalSimple toolTipSignal) { }
+
+===== AbilityUsageContextData (class) RGame\Uncapped\AbilityUsageContextData.cs =====
+  F public int AbilityUsageCount; //Field offset: 0x10
+  M public AbilityUsageContextData() { }
+  M public override void Release() { }
+
+===== AbilityUsageCountCondition (class) RGame\Uncapped\AbilityUsageCountCondition.cs =====
+  F public uint ArmyId; //Field offset: 0x18
+  F public IntKey<Ability> Ability; //Field offset: 0x1C
+  F public uint Count; //Field offset: 0x20
+  M public AbilityUsageCountCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ActivateAbility (class) RGame\Uncapped\ActivateAbility.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private object <>2__current; //Field offset: 0x18
+  F public Flow flow; //Field offset: 0x20
+  F public ActivateAbility <>4__this; //Field offset: 0x28
+  F private IGameInstance <rgame>5__2; //Field offset: 0x30
+  F private IEnumerable<UInt32> <units>5__3; //Field offset: 0x38
+  F private AbilityGroup <abilityGroup>5__4; //Field offset: 0x40
+  F private int <count>5__5; //Field offset: 0x48
+  F private bool <waitAtleastOneSimFrame>5__6; //Field offset: 0x4C
+  M public <Await>d__4(int <>1__state) { }
+  F public ValueInput Ability; //Field offset: 0xA0
+  F public ValueInput Count; //Field offset: 0xA8
+  F public ValueInput Delay; //Field offset: 0xB0
+  F public ValueInput GameUnit; //Field offset: 0xB8
+  M public ActivateAbility() { }
+  M protected virtual IEnumerator Await(Flow flow) { }
+  M protected virtual void Definition() { }
+
+===== ActivateAbilityCondition (class) RGame\Uncapped\ActivateAbilityCondition.cs =====
+  F public AbilityButton AbilityButton; //Field offset: 0x18
+  F public AbilityGroup Ability; //Field offset: 0x20
+  F public AssetReference Highlight; //Field offset: 0x28
+  F private StringVariable _hotKeyName; //Field offset: 0x30
+  F private StringVariable _abilityName; //Field offset: 0x38
+  F private CommandPanel _commandPanel; //Field offset: 0x40
+  M public ActivateAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== ActiveAbilityGroup (class) RGame\Uncapped\ActiveAbilityGroup.cs =====
+  F private AbilityGroup _abilityGroup; //Field offset: 0x18
+  M public ActiveAbilityGroup() { }
+  M public AbilityGroup get_AbilityGroup() { }
+  M public virtual string GetName() { }
+
+===== ActiveAbilityGroupTable (class) RGame\Uncapped\ActiveAbilityGroupTable.cs =====
+  M public ActiveAbilityGroupTable() { }
+
+===== AlwaysCastable (class) RGame\Uncapped\AlwaysCastable.cs =====
+  M public AlwaysCastable() { }
+
+===== ApplyStatusEffectAbilityDefinition (class) RGame\Uncapped\ApplyStatusEffectAbilityDefinition.cs =====
+  F private IntKey<StatusEffect>[] _statusEffects; //Field offset: 0x48
+  F private IUnitEventData _eventData; //Field offset: 0x50
+  M public ApplyStatusEffectAbilityDefinition() { }
+  M public IUnitEventData get_EventData() { }
+  M public IntKey<StatusEffect>[] get_StatusEffects() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== ApplyStatusEffectsAbilityConfig (class) RGame\Uncapped\ApplyStatusEffectsAbilityConfig.cs =====
+  F public List<IntKey`1<StatusEffect>> StatusEffects; //Field offset: 0x40
+  M public ApplyStatusEffectsAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public virtual void FromProto(AbilityConfig abilityConfig, StaticGameData staticGameDataConfigs) { }
+
+===== AttachUnitArmyAbilityDefinition (class) RGame\Uncapped\AttachUnitArmyAbilityDefinition.cs =====
+  F private IntKey<UnitType> _unit; //Field offset: 0x48
+  F private LabelFilter _targetFilter; //Field offset: 0x50
+  M public AttachUnitArmyAbilityDefinition() { }
+  M public LabelFilter get_TargetFilter() { }
+  M public IntKey<UnitType> get_Unit() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== AttackAbilityConfig (class) RGame\Uncapped\AttackAbilityConfig.cs =====
+  M public AttackAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public override bool get_ExcludesSelf() { }
+
+===== AttackAbilityDefinition (class) RGame\Uncapped\AttackAbilityDefinition.cs =====
+  M public AttackAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== AttackAbilityUpgrade (class) RGame\Uncapped\AttackAbilityUpgrade.cs =====
+  F private Prerequisite _prerequisite; //Field offset: 0x10
+  F private IntKey<AttackModifier> _attackModifier; //Field offset: 0x18
+  M public AttackAbilityUpgrade() { }
+  M public void FromProto(AttackAbilityUpgrade proto) { }
+  M public IntKey<AttackModifier> get_AttackModifier() { }
+  M public Prerequisite get_Prerequisite() { }
+  M public AttackAbilityUpgrade ToProto() { }
+
+===== AttackModifier (class) RGame\Uncapped\AttackModifier.cs =====
+  F private AttackModifierDefinition _definition; //Field offset: 0x18
+  M public AttackModifier() { }
+  M public AttackModifierDefinition get_Definition() { }
+  M public virtual string GetName() { }
+
+===== BestPositionResult (struct) RGame\Uncapped\PlaceUnitAbilityCaster.cs =====
+  F public Nullable<Vector2> BestPosition; //Field offset: 0x0
+  F public Vector2 NearestExpansion; //Field offset: 0xC
+  F public Vector2 Center; //Field offset: 0x0
+  F public float Radius; //Field offset: 0x8
+  F private static int WireColorPropertyId; //Field offset: 0x0
+  F private const int SearchWidth = 15; //Field offset: 0x0
+  F private bool _isActive; //Field offset: 0x68
+  F private Simulation _simulation; //Field offset: 0x70
+  F private AnnouncerManager _announcerManager; //Field offset: 0x78
+  F private SimMap _simMap; //Field offset: 0x80
+  F private UnitLabelCache _unitLabelCache; //Field offset: 0x88
+  F private IReadOnlySimFrameComponentBuffers _currentFrame; //Field offset: 0x90
+  F private UnitSelector _unitSelector; //Field offset: 0x98
+  F private PoolObject<GameObject> _placeUnitPreviewTracker; //Field offset: 0xA0
+  F private GameObject _placeUnitPreview; //Field offset: 0xB0
+  F private List<Renderer> _previewRenderers; //Field offset: 0xB8
+  F private List<Material> _previewSharedMaterials; //Field offset: 0xC0
+  F private List<PoolObject`1<Material>> _previewMaterialInstances; //Field offset: 0xC8
+  F private uint _casterEntity; //Field offset: 0xD0
+  F private int _currentPrimaryResource; //Field offset: 0xD4
+  F private int _currentSecondaryResource; //Field offset: 0xD8
+  F private int _currentAvailableSupply; //Field offset: 0xDC
+  F private List<Vector2> _searchOffsets; //Field offset: 0xE0
+  F private bool _forcePrefabPosition; //Field offset: 0xE8
+  F private List<Vector2> _filteredPlacementPositions; //Field offset: 0xF0
+  F private List<PlacementCircle2> _potentialPlacementObstacles; //Field offset: 0xF8
+  F private CasterInputResult _invalidPlacementResult; //Field offset: 0x100
+  F private SignalRouter _signalRouter; //Field offset: 0x120
+  F private IGameObjectPool _gameObjectPool; //Field offset: 0x128
+  F private IMaterialInstancePool _materialInstancePool; //Field offset: 0x130
+  M public PlaceUnitAbilityCaster(AbilityGroup abilityGroup, ConfirmationWidgetPool confirmationPool, CursorManager cursorProvider, SignalRouter signalRouter, Simulation simulation, UnitManager unitManager, UnitSelector unitSelector, IGameObjectPool gameObjectPool, IMaterialInstancePool materialInstancePool) { }
+  M internal static int <.ctor>g__Comparer|27_0(Vector2 a, Vector2 b) { }
+  M public virtual void Activate(bool queueCast, UnitSelectionSet selectionSet, bool contextual, Perspective mapPerspective) { }
+  M public virtual void Deactivate() { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public virtual void Update() { }
+
+===== BuildExpansionAbilityConfig (class) RGame\Uncapped\BuildExpansionAbilityConfig.cs =====
+  M public BuildExpansionAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public virtual bool CanCast(IReadOnlySimFrameComponentBuffers buffers, uint entityId, uint armyId) { }
+
+===== BuildExpansionAbilityDefinition (class) RGame\Uncapped\BuildExpansionAbilityDefinition.cs =====
+  M public BuildExpansionAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== BuildUnitFromDeckAbilityDefinition (class) RGame\Uncapped\BuildUnitFromDeckAbilityDefinition.cs =====
+  F public const string SpawnLocationTag = "SpawnLocation"; //Field offset: 0x0
+  F private Slot _deckSlot; //Field offset: 0x48
+  M public BuildUnitFromDeckAbilityDefinition() { }
+  M public Slot get_DeckSlot() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== BuildUnitFromDeckAbilityGroup (class) RGame\Uncapped\BuildUnitFromDeckAbilityGroup.cs =====
+  F protected EntityConfig _entityConfig; //Field offset: 0x70
+  F protected BuildUnitFromDeckAbilityDefinition _buildUnitFromDeckAbilityDefinition; //Field offset: 0x78
+  M public BuildUnitFromDeckAbilityGroup() { }
+  M public BuildUnitFromDeckAbilityDefinition get_BuildUnitFromDeckAbilityDefinition() { }
+  M public virtual AbilityCastType get_CastType() { }
+  M public override EntityConfig get_EntityConfig() { }
+  M protected virtual bool get_ShowAbilityGroupType() { }
+  M protected virtual bool get_ShowAbilityVisual() { }
+  M protected virtual bool get_ShowCastType() { }
+  M protected virtual bool get_ShowInGameTooltipTag() { }
+  M protected virtual bool get_ShowName() { }
+  M public virtual IntKey<AbilityPresentationElement> GetAbilityVisual() { }
+  M public void SetEntityConfig(EntityConfig entityConfig) { }
+
+===== CastAbilityCondition (class) RGame\Uncapped\CastAbilityCondition.cs =====
+  F public AbilityGroup Ability; //Field offset: 0x18
+  F private CommandPanel _commandPanel; //Field offset: 0x20
+  M public CastAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityNearLatestUnitCondition (class) RGame\Uncapped\CastAbilityNearLatestUnitCondition.cs =====
+  F public IntKey<Ability> Ability; //Field offset: 0x18
+  F public uint ArmyId; //Field offset: 0x1C
+  F public List<IntKey`1<UnitType>> UnitTypes; //Field offset: 0x20
+  F public float Radius; //Field offset: 0x28
+  F public float HeightOffset; //Field offset: 0x2C
+  F public ConfirmationColor PreviewColor; //Field offset: 0x30
+  F public AssetReference AttackPreview; //Field offset: 0x38
+  F public bool UseObjectiveDescriptionAtUILocation; //Field offset: 0x40
+  F public AssetReference UIOnLocation; //Field offset: 0x48
+  F public LocalizedString TextOnLocation; //Field offset: 0x50
+  M public CastAbilityNearLatestUnitCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityOnMapCondition (class) RGame\Uncapped\CastAbilityOnMapCondition.cs =====
+  F public AbilityButton AbilityButton; //Field offset: 0x18
+  F public AbilityGroup Ability; //Field offset: 0x20
+  F public MapMarkerDef MapTarget; //Field offset: 0x28
+  F public CastAbilityOnMapTranformSearch Location; //Field offset: 0x30
+  F public float Radius; //Field offset: 0x38
+  F public bool ShowVisual; //Field offset: 0x3C
+  F public ConfirmationColor PreviewColor; //Field offset: 0x40
+  F public AssetReference HoverObject; //Field offset: 0x48
+  F public float HeightOffset; //Field offset: 0x50
+  F public AssetReference AttackPreview; //Field offset: 0x58
+  F public bool UseObjectiveDescriptionAtUILocation; //Field offset: 0x60
+  F public AssetReference UIOnLocation; //Field offset: 0x68
+  F private CommandPanel _commandPanel; //Field offset: 0x70
+  M public CastAbilityOnMapCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== CastAbilityOnMapTranformSearch (class) RGame\Uncapped\CastAbilityOnMapTranformSearch.cs =====
+  M protected CastAbilityOnMapTranformSearch() { }
+  M public abstract Transform GetTransform(IGameDependenciesProvider deps) { }
+
+===== CasterInputResult (struct) RGame\Uncapped\CasterInputResult.cs =====
+  F public ICommand Command; //Field offset: 0x0
+  F public bool ContinueCasting; //Field offset: 0x8
+  F public AbilityGroup AbilityGroup; //Field offset: 0x10
+  F public bool IsHoveringOverUnit; //Field offset: 0x18
+  M public CasterInputResult(ICommand command, AbilityGroup abilityGroup, bool continueCasting = false, bool isHoveringOverUnit = false) { }
+
+===== Charges (class) RGame\Uncapped\Charges.cs =====
+  F private int _maxNumberOfCharges; //Field offset: 0x10
+  F private int _startingNumberOfCharges; //Field offset: 0x14
+  F private float _chargeCooldownTime; //Field offset: 0x18
+  F private bool _useLifetimeLimit; //Field offset: 0x1C
+  F private int _lifetimeRecharges; //Field offset: 0x20
+  M public Charges() { }
+  M public void FromProto(Charges charges) { }
+  M public float get_ChargeCooldownTime() { }
+  M public int get_LifetimeRecharges() { }
+  M public int get_MaxNumberOfCharges() { }
+  M public int get_StartingNumberOfCharges() { }
+  M public bool get_UseLifetimeLimit() { }
+  M public Charges ToProto() { }
+
+===== CompositeAbilityCaster (class) RGame\Uncapped\CompositeAbilityCaster.cs =====
+  F protected Stack<IAbilityCaster> _abilityCasterStack; //Field offset: 0x10
+  F protected List<CasterInputResult> _cachedCasterInputResults; //Field offset: 0x18
+  F private bool _queueCast; //Field offset: 0x20
+  F private bool _isRepeatCast; //Field offset: 0x21
+  F private Perspective _mapPerspective; //Field offset: 0x24
+  F private bool <ForcePreviewTargetGround>k__BackingField; //Field offset: 0x28
+  M public CompositeAbilityCaster(int capacity = 2) { }
+  M public override void Activate(bool queueCast, UnitSelectionSet selectionSet, bool contextual, Perspective mapPerspective) { }
+  M public void AddToStack(IAbilityCaster caster) { }
+  M public override void Deactivate() { }
+  M public override AbilityGroup get_AbilityGroup() { }
+  M public override bool get_CanTargetUnits() { }
+  M public override bool get_ForcePreviewTargetGround() { }
+  M public override bool get_IsRepeatCast() { }
+  M public override Perspective get_MapPerspective() { }
+  M public override AlertType get_MinimapAlertType() { }
+  M public override bool get_QueueCast() { }
+  M protected CursorElement GetHoverPreviewCursor(bool fallbackToOverriddenCursor) { }
+  M public override CursorElement GetHoverPreviewCursor() { }
+  M public override CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public override CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+  M public override void set_ForcePreviewTargetGround(bool value) { }
+  M public override void set_IsRepeatCast(bool value) { }
+  M public override void set_MapPerspective(Perspective value) { }
+  M public override void set_QueueCast(bool value) { }
+  M public override void Update() { }
+
+===== ContextualAbilityCaster (class) RGame\Uncapped\ContextualAbilityCaster.cs =====
+  F private UnitManager _unitManager; //Field offset: 0x30
+  M public ContextualAbilityCaster(IGameDependenciesProvider deps, AbilityCasterFactory factory, CursorManager cursorProvider) { }
+  M public virtual CursorElement GetHoverPreviewCursor() { }
+
+===== ContinuesAreaDamageAbility (class) RGame\Uncapped\ContinuesAreaDamageAbility.cs =====
+  F public TargetAbilityConstraintDefinition TargetAbilityConstraint; //Field offset: 0x48
+  F public float DamagePerSecond; //Field offset: 0x50
+  F public float PulseTimeGap; //Field offset: 0x54
+  F public bool AllowStacking; //Field offset: 0x58
+  F private IntKey<PresentationLabel> _areaPresentationLabel; //Field offset: 0x5C
+  F private IntKey<PresentationLabel> _damagePresentationLabel; //Field offset: 0x60
+  M public ContinuesAreaDamageAbility() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== CreateUnitFromDeckAbilityConfig (class) RGame\Uncapped\CreateUnitFromDeckAbilityConfig.cs =====
+  F private int <DeckSlot>k__BackingField; //Field offset: 0x40
+  F private SimPlayersBuffer _simPlayers; //Field offset: 0x48
+  F private StaticGameData _staticGameData; //Field offset: 0x50
+  M public CreateUnitFromDeckAbilityConfig(UnitLabelCache unitLabelCache, SimPlayersBuffer simPlayers) { }
+  M public virtual void FromProto(AbilityConfig abilityConfig, StaticGameData staticGameDataConfigs) { }
+  M public int get_DeckSlot() { }
+  M public virtual Charges GetCharges(uint armyId) { }
+  M public virtual Prerequisite GetPrerequisite(uint armyId) { }
+  M public virtual ResourceCost GetResourceCost(uint armyId) { }
+  M public virtual float GetSupplyCost(uint armyId) { }
+  M public EntityConfig ResolveEntityConfigFromArmyDeck(uint armyId) { }
+
+===== DespawnAbility (class) RGame\Uncapped\DespawnAbility.cs =====
+  F public float TimeToDespawn; //Field offset: 0x48
+  M public DespawnAbility() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== EnterTargetAbilityConfig (class) RGame\Uncapped\EnterTargetAbilityConfig.cs =====
+  M public EnterTargetAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public override bool get_ExcludesSelf() { }
+
+===== EnterTargetAbilityDefinition (class) RGame\Uncapped\EnterTargetAbilityDefinition.cs =====
+  F private TargetAbilityConstraintDefinition _targetAbilityConstraint; //Field offset: 0x48
+  F private int _loadSize; //Field offset: 0x50
+  M public EnterTargetAbilityDefinition() { }
+  M public int get_LoadSize() { }
+  M public override TargetAbilityConstraintDefinition get_TargetAbilityConstraint() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== ExecuteTargetGroundCommand (class) RGame\Uncapped\ExecuteTargetGroundCommand.cs =====
+  F private readonly IEnumerable<ExecuteCommandEntityTypeData> <CastersByType>k__BackingField; //Field offset: 0x10
+  F private readonly Vector3 <Position>k__BackingField; //Field offset: 0x18
+  F private readonly bool <Queued>k__BackingField; //Field offset: 0x24
+  F private Perspective _mapPerspective; //Field offset: 0x28
+  M public ExecuteTargetGroundCommand(IEnumerable<ExecuteCommandEntityTypeData> castersByType, Vector3 position, Perspective mapPerspective, bool queued) { }
+  M public override IEnumerable<ExecuteCommandEntityTypeData> get_CastersByType() { }
+  M public Vector3 get_Position() { }
+  M public override bool get_Queued() { }
+  M public override InputAction ToProto() { }
+
+===== ExecuteTargetUnitCommand (class) RGame\Uncapped\ExecuteTargetUnitCommand.cs =====
+  F private readonly IEnumerable<ExecuteCommandEntityTypeData> <CastersByType>k__BackingField; //Field offset: 0x10
+  F private readonly uint <TargetId>k__BackingField; //Field offset: 0x18
+  F private readonly bool <Queued>k__BackingField; //Field offset: 0x1C
+  F private readonly bool <IsFocusFire>k__BackingField; //Field offset: 0x1D
+  F private readonly bool <IsStickyPriorityTarget>k__BackingField; //Field offset: 0x1E
+  M public ExecuteTargetUnitCommand(IEnumerable<ExecuteCommandEntityTypeData> castersByType, uint targetId, bool queued, bool isFocusFire, bool isStickyPriorityTarget) { }
+  M public override IEnumerable<ExecuteCommandEntityTypeData> get_CastersByType() { }
+  M public bool get_IsFocusFire() { }
+  M public bool get_IsStickyPriorityTarget() { }
+  M public override bool get_Queued() { }
+  M public uint get_TargetId() { }
+  M public override InputAction ToProto() { }
+
+===== FromAbilityCondition (class) RGame\Uncapped\FromAbilityCondition.cs =====
+  F public IntKey<Ability> Ability; //Field offset: 0x18
+  M public FromAbilityCondition() { }
+  M public virtual bool Evaluate(EventContext context) { }
+  M public virtual bool FetchContextValue(IContextValue contextValue, EventContext context) { }
+
+===== FromAbilityContextData (class) RGame\Uncapped\FromAbilityContextData.cs =====
+  F public IntKey<Ability> Ability; //Field offset: 0x10
+  M public FromAbilityContextData() { }
+
+===== GenericLabelFilter (class) RGame\Uncapped\GenericLabelFilter`1.cs =====
+  F public static readonly <>c<TElement> <>9; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__7_0; //Field offset: 0x0
+  F public static Func<IntKey`1<TElement>, UInt32> <>9__11_0; //Field offset: 0x0
+  M public <>c() { }
+  M internal uint <get_ExcludedLabelSet>b__11_0(IntKey<TElement> label) { }
+  M internal uint <get_RequiredLabelSet>b__7_0(IntKey<TElement> label) { }
+  F public IntKey<TElement>[] RequiredLabels; //Field offset: 0x0
+  F public IntKey<TElement>[] ExcludedLabels; //Field offset: 0x0
+  F private IReadOnlySparseSet _requiredLabelSet; //Field offset: 0x0
+  F private IReadOnlySparseSet _excludedLabelSet; //Field offset: 0x0
+  M public GenericLabelFilter`1() { }
+  M public GenericLabelFilter`1(IntKey<TElement>[] requiredLabels, IntKey<TElement>[] excludedLabels) { }
+  M public void FromProto(LabelFilter labelFilter) { }
+  M public IReadOnlySparseSet get_ExcludedLabelSet() { }
+  M public bool get_HasNoLabels() { }
+  M public IReadOnlySparseSet get_RequiredLabelSet() { }
+  M public bool Passes(IntKey<TElement> singleLabel) { }
+  M public bool PassesFilter(IntKey<TElement>[] labels) { }
+  M public override bool PassesFilter(IReadOnlySparseSet setContent) { }
+  M public LabelFilter ToProto() { }
+
+===== GrantImmunityArmyAbilityDefinition (class) RGame\Uncapped\GrantImmunityArmyAbilityDefinition.cs =====
+  F private LabelFilter _immunityTargetFilter; //Field offset: 0x48
+  M public GrantImmunityArmyAbilityDefinition() { }
+  M public LabelFilter get_ImmunityTargetFilter() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== GrantModifierArmyAbilityDefinition (class) RGame\Uncapped\GrantModifierArmyAbilityDefinition.cs =====
+  F private IntKey<Modifier> _modifier; //Field offset: 0x48
+  F private LabelFilter _modifierTargetFilter; //Field offset: 0x50
+  M public GrantModifierArmyAbilityDefinition() { }
+  M public LabelFilter get_ModifierTargetFilter() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== HoldPositionAbilityDefinition (class) RGame\Uncapped\HoldPositionAbilityDefinition.cs =====
+  M public HoldPositionAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== IAbilityCaster (interface) RGame\Uncapped\IAbilityCaster.cs =====
+  M public void Activate(bool queueCast, UnitSelectionSet selectionSet, bool contextual, Perspective mapPerspective) { }
+  M public void Deactivate() { }
+  M public AbilityGroup get_AbilityGroup() { }
+  M public bool get_CanTargetUnits() { }
+  M public bool get_ForcePreviewTargetGround() { }
+  M public bool get_IsRepeatCast() { }
+  M public Perspective get_MapPerspective() { }
+  M public AlertType get_MinimapAlertType() { }
+  M public bool get_QueueCast() { }
+  M public CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+  M public void set_ForcePreviewTargetGround(bool value) { }
+  M public void set_IsRepeatCast(bool value) { }
+  M public void set_MapPerspective(Perspective value) { }
+  M public void set_QueueCast(bool value) { }
+  M public void Update() { }
+
+===== IAbilityGrid (interface) RGame\Uncapped\IAbilityGrid.cs =====
+  M public AbilityGroup GetAbilityGroup(AbilityButton button) { }
+  M public bool IsValidButton(AbilityButton button) { }
+
+===== IAbilityInputHandler (interface) RGame\Uncapped\IAbilityInputHandler.cs =====
+  M public void OnAbilityRepeatCastChange(AbilityButton button, ButtonActivationInfo buttonActivatedInfo) { }
+  M public void OnActivateAbilityInputAction(AbilityButton button, ButtonActivationInfo buttonActivatedInfo) { }
+
+===== ICreateUnitDeckAbility (interface) RGame\Uncapped\ICreateUnitDeckAbility.cs =====
+  M public EntityConfig get_EntityConfig() { }
+
+===== IExecuteAbilityCommand (interface) RGame\Uncapped\IExecuteAbilityCommand.cs =====
+  M public IEnumerable<ExecuteCommandEntityTypeData> get_CastersByType() { }
+  M public bool get_Queued() { }
+
+===== ITargetAbility (interface) RGame\Uncapped\ITargetAbility.cs =====
+  M public bool get_ExcludesSelf() { }
+
+===== ITargetConstrainedAbility (interface) RGame\Uncapped\ITargetConstrainedAbility.cs =====
+  M public TargetAbilityConstraintDefinition get_TargetAbilityConstraint() { }
+
+===== IUnitPlacementAbility (interface) RGame\Uncapped\IUnitPlacementAbility.cs =====
+  M public ResourceCost get_ResourceCost() { }
+  M public float get_SupplyCost() { }
+  M public UnitPlacementRules get_UnitPlacementRules() { }
+  M public IntKey<UnitType> get_UnitType() { }
+
+===== IUnitTargetInputData (interface) RGame\Uncapped\IUnitTargetInputData.cs =====
+  M public Unit get_Target() { }
+
+===== InstantAbilityCaster (class) RGame\Uncapped\InstantAbilityCaster.cs =====
+  F private UnitManager _unitManager; //Field offset: 0x38
+  M public InstantAbilityCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, UnitManager unitManager) { }
+  M public virtual bool get_CanTargetUnits() { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public virtual CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+
+===== LabelFilter (class) RGame\Uncapped\LabelFilter.cs =====
+  M public LabelFilter() { }
+
+===== LoadTargetAbilityConfig (class) RGame\Uncapped\LoadTargetAbilityConfig.cs =====
+  M public LoadTargetAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public override bool get_ExcludesSelf() { }
+
+===== LoadTargetAbilityDefinition (class) RGame\Uncapped\LoadTargetAbilityDefinition.cs =====
+  F private IntKey<Modifier>[] _whileContainingModifier; //Field offset: 0x48
+  F private TargetAbilityConstraintDefinition _targetAbilityConstraint; //Field offset: 0x50
+  F private int _loadCapacity; //Field offset: 0x58
+  M public LoadTargetAbilityDefinition() { }
+  M public int get_LoadCapacity() { }
+  M public override TargetAbilityConstraintDefinition get_TargetAbilityConstraint() { }
+  M public IntKey<Modifier>[] get_WhileContainingModifier() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== Modifier (class) RGame\Uncapped\Modifier.cs =====
+  F private ModifierDefinition _definition; //Field offset: 0x18
+  M public Modifier() { }
+  M public ModifierDefinition get_Definition() { }
+  M public virtual string GetName() { }
+
+===== MoveAbilityConfig (class) RGame\Uncapped\MoveAbilityConfig.cs =====
+  M public MoveAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public override bool get_ExcludesSelf() { }
+
+===== MoveAbilityDefinition (class) RGame\Uncapped\MoveAbilityDefinition.cs =====
+  M public MoveAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== PerformActionAbilityConfig (class) RGame\Uncapped\PerformActionAbilityConfig.cs =====
+  F private IntKey<UnitType> _performSummonUnit; //Field offset: 0x40
+  F private StaticGameData _staticGameData; //Field offset: 0x48
+  M public PerformActionAbilityConfig(UnitLabelCache unitLabelCache) { }
+  M public virtual void FromProto(AbilityConfig abilityConfig, StaticGameData staticGameDataConfigs) { }
+  M public override bool get_ExcludesSelf() { }
+
+===== PerformActionAbilityDefinition (class) RGame\Uncapped\PerformActionAbilityDefinition.cs =====
+  F private TargetAbilityConstraintDefinition _targetAbilityConstraint; //Field offset: 0x48
+  F public float PerformTime; //Field offset: 0x50
+  F public float PerformArc; //Field offset: 0x54
+  F public PerformAction[] PerformActions; //Field offset: 0x58
+  F public IntKey<Modifier>[] AddModifiersOnPerformStart; //Field offset: 0x60
+  F public IntKey<Modifier>[] RemoveModifiersOnPerformStart; //Field offset: 0x68
+  F public IntKey<Modifier>[] RemoveModifiersOnPerformEnd; //Field offset: 0x70
+  F public IntKey<Modifier>[] AddModifiersOnPerformEnd; //Field offset: 0x78
+  M public PerformActionAbilityDefinition() { }
+  M public void EnsureValid() { }
+  M public override TargetAbilityConstraintDefinition get_TargetAbilityConstraint() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== PingGroundCaster (class) RGame\Uncapped\PingGroundCaster.cs =====
+  F private SignalRouter _signalRouter; //Field offset: 0x58
+  F private MapSystem _mapSystem; //Field offset: 0x60
+  F private IntKey<PingType> _pingType; //Field offset: 0x68
+  M public PingGroundCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, Simulation simulation, UnitManager unitManager, SignalRouter signalRouter, MapSystem mapSystem) { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 position, bool previewOnly) { }
+
+===== PingInstantCaster (class) RGame\Uncapped\PingInstantCaster.cs =====
+  F private Simulation _simulation; //Field offset: 0x40
+  F private SignalRouter _signalRouter; //Field offset: 0x48
+  F private MapSystem _mapSystem; //Field offset: 0x50
+  F private IntKey<PingType> _pingType; //Field offset: 0x58
+  M public PingInstantCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, UnitManager unitManager, Simulation simulation, SignalRouter signalRouter, MapSystem mapSystem) { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 position, bool previewOnly) { }
+  M public virtual CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+
+===== PlaceUnitAbilityCaster (class) RGame\Uncapped\PlaceUnitAbilityCaster.cs =====
+  F public Nullable<Vector2> BestPosition; //Field offset: 0x0
+  F public Vector2 NearestExpansion; //Field offset: 0xC
+  F public Vector2 Center; //Field offset: 0x0
+  F public float Radius; //Field offset: 0x8
+  F private static int WireColorPropertyId; //Field offset: 0x0
+  F private const int SearchWidth = 15; //Field offset: 0x0
+  F private bool _isActive; //Field offset: 0x68
+  F private Simulation _simulation; //Field offset: 0x70
+  F private AnnouncerManager _announcerManager; //Field offset: 0x78
+  F private SimMap _simMap; //Field offset: 0x80
+  F private UnitLabelCache _unitLabelCache; //Field offset: 0x88
+  F private IReadOnlySimFrameComponentBuffers _currentFrame; //Field offset: 0x90
+  F private UnitSelector _unitSelector; //Field offset: 0x98
+  F private PoolObject<GameObject> _placeUnitPreviewTracker; //Field offset: 0xA0
+  F private GameObject _placeUnitPreview; //Field offset: 0xB0
+  F private List<Renderer> _previewRenderers; //Field offset: 0xB8
+  F private List<Material> _previewSharedMaterials; //Field offset: 0xC0
+  F private List<PoolObject`1<Material>> _previewMaterialInstances; //Field offset: 0xC8
+  F private uint _casterEntity; //Field offset: 0xD0
+  F private int _currentPrimaryResource; //Field offset: 0xD4
+  F private int _currentSecondaryResource; //Field offset: 0xD8
+  F private int _currentAvailableSupply; //Field offset: 0xDC
+  F private List<Vector2> _searchOffsets; //Field offset: 0xE0
+  F private bool _forcePrefabPosition; //Field offset: 0xE8
+  F private List<Vector2> _filteredPlacementPositions; //Field offset: 0xF0
+  F private List<PlacementCircle2> _potentialPlacementObstacles; //Field offset: 0xF8
+  F private CasterInputResult _invalidPlacementResult; //Field offset: 0x100
+  F private SignalRouter _signalRouter; //Field offset: 0x120
+  F private IGameObjectPool _gameObjectPool; //Field offset: 0x128
+  F private IMaterialInstancePool _materialInstancePool; //Field offset: 0x130
+  M public PlaceUnitAbilityCaster(AbilityGroup abilityGroup, ConfirmationWidgetPool confirmationPool, CursorManager cursorProvider, SignalRouter signalRouter, Simulation simulation, UnitManager unitManager, UnitSelector unitSelector, IGameObjectPool gameObjectPool, IMaterialInstancePool materialInstancePool) { }
+  M internal static int <.ctor>g__Comparer|27_0(Vector2 a, Vector2 b) { }
+  M public virtual void Activate(bool queueCast, UnitSelectionSet selectionSet, bool contextual, Perspective mapPerspective) { }
+  M public virtual void Deactivate() { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public virtual void Update() { }
+
+===== PlayerGroundCaster (class) RGame\Uncapped\PlayerGroundCaster.cs =====
+  F protected Simulation _simulation; //Field offset: 0x50
+  M protected PlayerGroundCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, Simulation simulation, UnitManager unitManager) { }
+  M public virtual bool get_CanTargetUnits() { }
+  M public virtual CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+
+===== Prerequisite (class) RGame\Uncapped\Prerequisite.cs =====
+  F private LabelFilter _requiredFilter; //Field offset: 0x10
+  F private TechBuilding _techBuilding; //Field offset: 0x18
+  F private TechTier _techTier; //Field offset: 0x1C
+  M public Prerequisite() { }
+  M public void FromProto(Prerequisite prerequisite) { }
+  M public bool get_IsNone() { }
+  M public LabelFilter get_RequiredFilter() { }
+  M public TechBuilding get_TechBuilding() { }
+  M public TechTier get_TechTier() { }
+  M public Prerequisite ToProto() { }
+
+===== RallyPointAbilityDefinition (class) RGame\Uncapped\RallyPointAbilityDefinition.cs =====
+  M public RallyPointAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== ResourceCost (class) RGame\Uncapped\ResourceCost.cs =====
+  F public const int PrimaryResourceMax = 10000; //Field offset: 0x0
+  F public const int SecondaryResourceMax = 10000; //Field offset: 0x0
+  F private float _healthPercent; //Field offset: 0x10
+  F private int _primaryResource; //Field offset: 0x14
+  F private int _secondaryResource; //Field offset: 0x18
+  M public ResourceCost() { }
+  M internal static long <ToProto>g__GetProtoCastedResourceCost|14_0(int resource, int max) { }
+  M public void FromProto(ResourceCost resourceCost) { }
+  M public float get_HealthPercent() { }
+  M public int get_PrimaryResource() { }
+  M public int get_SecondaryResource() { }
+  M public void set_HealthPercent(float value) { }
+  M public void set_PrimaryResource(int value) { }
+  M public void set_SecondaryResource(int value) { }
+  M public ResourceCost ToProto() { }
+
+===== SelfDestructAbilityConfig (class) RGame\Uncapped\SelfDestructAbilityConfig.cs =====
+  M public SelfDestructAbilityConfig(UnitLabelCache unitLabelCache) { }
+
+===== SelfDestructAbilityDefinition (class) RGame\Uncapped\SelfDestructAbilityDefinition.cs =====
+  M public SelfDestructAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== SelfDestructDeniedAbilityConfig (class) RGame\Uncapped\SelfDestructDeniedAbilityConfig.cs =====
+  M public SelfDestructDeniedAbilityConfig(UnitLabelCache unitLabelCache) { }
+
+===== SelfDestructDeniedAbilityDefinition (class) RGame\Uncapped\SelfDestructDeniedAbilityDefinition.cs =====
+  M public SelfDestructDeniedAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== SetupAbilityDefinition (class) RGame\Uncapped\SetupAbilityDefinition.cs =====
+  F private float _setupTime; //Field offset: 0x48
+  F private IntKey<Modifier>[] _addModifiersInstant; //Field offset: 0x50
+  F private IntKey<Modifier>[] _addModifiersComplete; //Field offset: 0x58
+  F private IntKey<Modifier>[] _removeModifiersInstant; //Field offset: 0x60
+  F private IntKey<Modifier>[] _removeModifiersComplete; //Field offset: 0x68
+  M public SetupAbilityDefinition() { }
+  M public IntKey<Modifier>[] get_AddModifiersComplete() { }
+  M public IntKey<Modifier>[] get_AddModifiersInstant() { }
+  M public IntKey<Modifier>[] get_RemoveModifiersComplete() { }
+  M public IntKey<Modifier>[] get_RemoveModifiersInstant() { }
+  M public float get_SetupTime() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== SetupAbilityGroup (class) RGame\Uncapped\SetupAbilityGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private AbilityGroup <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public SetupAbilityGroup <>4__this; //Field offset: 0x28
+  M public <GetAllAbilityGroups>d__1(int <>1__state) { }
+  F public AbilityGroup UnsetupAbilityGroup; //Field offset: 0x70
+  M public SetupAbilityGroup() { }
+  M public virtual AbilityGroup GetActiveAbilityGroup(TEnumerable unitSelection, Simulation simulation) { }
+  M public virtual IEnumerable<AbilityGroup> GetAllAbilityGroups() { }
+
+===== SimAbilityChargeExtensions (class) RGame\Uncapped\SimAbilityChargeExtensions.cs =====
+  M public static bool CanCast(SimAbilityCharge abilityCharge) { }
+  M public static float GetCooldownRemainingPercentage(SimAbilityCharge abilityCharge) { }
+
+===== SpawnWorkerAbilityDefinition (class) RGame\Uncapped\SpawnWorkerAbilityDefinition.cs =====
+  F public const string SpawnLocationTag = "SpawnWorkerLocation"; //Field offset: 0x0
+  M public SpawnWorkerAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== SprayGroundCaster (class) RGame\Uncapped\SprayGroundCaster.cs =====
+  F private static readonly int SprayPreviewMode; //Field offset: 0x0
+  F private SignalRouter _signalRouter; //Field offset: 0x58
+  F private SpraySystem _spraySystem; //Field offset: 0x60
+  F private SpraySystemSettings _settings; //Field offset: 0x68
+  F private PoolObject<GameObject> _sprayPreviewTracker; //Field offset: 0x70
+  F private GameObject _sprayPreview; //Field offset: 0x80
+  F private DecalProjector _sprayPreviewDecal; //Field offset: 0x88
+  F private Material _sprayPreviewMaterial; //Field offset: 0x90
+  F private IGameObjectPool _gameObjectPool; //Field offset: 0x98
+  M public SprayGroundCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, Simulation simulation, UnitManager unitManager, SignalRouter signalRouter, SpraySystem spraySystem, SpraySystemSettings settings, IGameObjectPool gameObjectPool) { }
+  M public virtual void Activate(bool queueCast, UnitSelectionSet selection, bool contextual, Perspective mapPerspective) { }
+  M public virtual void Deactivate() { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 position, bool previewOnly) { }
+
+===== StatusEffect (class) RGame\Uncapped\StatusEffect.cs =====
+  F private StatusEffectDefinition _definition; //Field offset: 0x18
+  M public StatusEffect() { }
+  M public StatusEffectDefinition get_Definition() { }
+  M public virtual string GetName() { }
+  M public StatusEffectConfig ToProto() { }
+
+===== StatusEffectDefinition (class) RGame\Uncapped\StatusEffectDefinition.cs =====
+  F private float _lifetime; //Field offset: 0x18
+  F private bool _interruptOnAttack; //Field offset: 0x1C
+  F private IntKey<Modifier>[] _modifiers; //Field offset: 0x20
+  M public StatusEffectDefinition() { }
+  M public bool get_InterruptOnAttack() { }
+  M public float get_Lifetime() { }
+  M public IntKey<Modifier>[] get_Modifiers() { }
+
+===== StatusEffectTable (class) RGame\Uncapped\StatusEffectTable.cs =====
+  M public StatusEffectTable() { }
+
+===== TargetAbilityCaster (class) RGame\Uncapped\TargetAbilityCaster.cs =====
+  F private readonly Camera <Camera>k__BackingField; //Field offset: 0x38
+  F protected UnitManager _unitManager; //Field offset: 0x40
+  F private RaycastHit[] _rayHitCache; //Field offset: 0x48
+  M protected TargetAbilityCaster(AbilityGroup abilityGroup, UnitManager unitManager, CursorManager cursorProvider) { }
+  M public Camera get_Camera() { }
+  M protected bool HitTestGround(Vector2 position, out Vector3 hitPosition) { }
+  M protected bool HitTestLayer(Vector2 position, out Vector3 hitPosition, int layerMask) { }
+
+===== TargetAbilityConstraintConfig (class) RGame\Uncapped\TargetAbilityConstraintConfig.cs =====
+  F public LabelFilter RequiredFilter; //Field offset: 0x10
+  F public LabelFilter TargetFilter; //Field offset: 0x18
+  F public float Range; //Field offset: 0x20
+  F public ArmyFilterType ActivatedArmyFilterType; //Field offset: 0x24
+  M public TargetAbilityConstraintConfig() { }
+  M public void FromProto(TargetAbilityConstraint proto) { }
+
+===== TargetAbilityConstraintDefinition (class) RGame\Uncapped\TargetAbilityConstraintDefinition.cs =====
+  F public LabelFilter RequiredFilter; //Field offset: 0x10
+  F public LabelFilter TargetFilter; //Field offset: 0x18
+  F public float Range; //Field offset: 0x20
+  F public ArmyFilterType ActivatedArmyFilterType; //Field offset: 0x24
+  M public TargetAbilityConstraintDefinition() { }
+  M public TargetAbilityConstraint ToProto() { }
+
+===== TargetGroundAbilityCaster (class) RGame\Uncapped\TargetGroundAbilityCaster.cs =====
+  F public uint abilityId; //Field offset: 0x10
+  F public IReadOnlySimFrameComponentBuffers frameBuffers; //Field offset: 0x18
+  M public <>c__DisplayClass9_0() { }
+  M internal bool <ProcessMapInput>b__0(uint entityId) { }
+  F private readonly ConfirmationWidgetPool <ConfirmationWidgetPool>k__BackingField; //Field offset: 0x50
+  F private Simulation _simulation; //Field offset: 0x58
+  F private SignalRouter _signalRouter; //Field offset: 0x60
+  M public TargetGroundAbilityCaster(AbilityGroup abilityGroup, ConfirmationWidgetPool confirmationPool, CursorManager cursorProvider, Simulation sim, UnitManager unitManager, SignalRouter signalrouter) { }
+  M public virtual bool get_CanTargetUnits() { }
+  M protected ConfirmationWidgetPool get_ConfirmationWidgetPool() { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 position, bool previewOnly) { }
+  M public virtual CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+
+===== TargetGroundOrUnitAbilityCaster (class) RGame\Uncapped\TargetGroundOrUnitAbilityCaster.cs =====
+  M public TargetGroundOrUnitAbilityCaster(AbilityGroup abilityGroup, ConfirmationWidgetPool confirmationWidgetPool, CursorManager cursorProvider, Simulation sim, UnitManager unitManager, SignalRouter signalrouter) { }
+
+===== TargetPriorityFilter (struct) RGame\Uncapped\TargetPriorityFilter.cs =====
+  F public LabelFilter Filter; //Field offset: 0x0
+  F public bool LowThreat; //Field offset: 0x8
+  M public void FromProto(TargetPriorityFilter proto) { }
+  M public TargetPriorityFilter ToProto() { }
+
+===== TargetPriorityFilterConfig (class) RGame\Uncapped\TargetPriorityFilterConfig.cs =====
+  F public TargetPriorityFilter[] TargetFilters; //Field offset: 0x10
+  M public TargetPriorityFilterConfig() { }
+  M public void FromProto(TargetPriorityFilterConfig proto) { }
+
+===== TargetPriorityFilterTable (class) RGame\Uncapped\TargetPriorityFilterTable.cs =====
+  M public TargetPriorityFilterTable() { }
+
+===== TargetPriorityFilterType (class) RGame\Uncapped\TargetPriorityFilterType.cs =====
+  F public string Name; //Field offset: 0x18
+  F public TargetPriorityFilter[] TargetFilters; //Field offset: 0x20
+  M public TargetPriorityFilterType() { }
+  M public virtual string GetName() { }
+
+===== TargetState (enum) RGame\Uncapped\TargetState.cs =====
+
+===== TargetUnitAbilityCaster (class) RGame\Uncapped\TargetUnitAbilityCaster.cs =====
+  F public IReadOnlySimFrameComponentBuffers frameBuffers; //Field offset: 0x10
+  F public uint abilityId; //Field offset: 0x18
+  F public bool excludeSelf; //Field offset: 0x1C
+  F public TargetUnitAbilityCaster <>4__this; //Field offset: 0x20
+  M public <>c__DisplayClass8_0() { }
+  M internal bool <GetCasters>b__0(uint entityId) { }
+  F protected uint _targetEntity; //Field offset: 0x50
+  F protected Simulation _simulation; //Field offset: 0x58
+  F protected SignalRouter _signalRouter; //Field offset: 0x60
+  M public TargetUnitAbilityCaster(AbilityGroup abilityGroup, CursorManager cursorProvider, Simulation sim, UnitManager unitManager, SignalRouter signalRouter) { }
+  M public virtual bool get_CanTargetUnits() { }
+  M protected IEnumerable<UInt32> GetCasters(IEnumerable<UInt32> units, uint abilityId, bool excludeSelf) { }
+  M public virtual CasterInputResult ProcessMapInput(UnitSelectionSet selectionSet, Vector3 mapPosition, bool previewOnly) { }
+  M public virtual CasterInputResult ProcessPointerInput(UnitSelectionSet selectionSet, Vector2 position, bool previewOnly) { }
+
+===== TooltipUnitCasters (class) RGame\Uncapped\TooltipUnitCasters.cs =====
+  F private const int MaxUnlocks = 3; //Field offset: 0x0
+  F private Image[] _unitImages; //Field offset: 0x20
+  M public TooltipUnitCasters() { }
+  M public bool UpdateCasters(List<ICreateUnitDeckAbility> unitCasters) { }
+
+===== UnitAbilityCrispOutput (class) RGame\Uncapped\UnitAbilityCrispOutput.cs =====
+  M public UnitAbilityCrispOutput() { }
+  M public virtual uint get_ApplyToAsIndex() { }
+
+===== UnitAbilityPanel (class) RGame\Uncapped\UnitAbilityPanel.cs =====
+  F public const int NumSlots = 6; //Field offset: 0x0
+  F public AbilityGroup[] MappedSlots; //Field offset: 0x18
+  F private AbilityGroup _attack; //Field offset: 0x20
+  F private AbilityGroup _holdPosition; //Field offset: 0x28
+  F private AbilityButton _triggerAbility1Button; //Field offset: 0x30
+  F private AbilityButton _triggerAbility2Button; //Field offset: 0x34
+  F private AbilityButton _triggerAbility3Button; //Field offset: 0x38
+  F private AbilityButton _triggerAbility4Button; //Field offset: 0x3C
+  F private AbilityButton _attackButton; //Field offset: 0x40
+  F private AbilityButton _holdPositionButton; //Field offset: 0x44
+  M public UnitAbilityPanel() { }
+  M protected void Awake() { }
+  M public AbilityGroup GetAbilityGroup(Slot slot) { }
+  M public override AbilityGroup GetAbilityGroup(AbilityButton button) { }
+  M public override bool IsValidButton(AbilityButton button) { }
+  M protected void OnValidate() { }
+  M public void SetUnitAbility(AbilityGroup abilityGroup, Slot abilitySlot) { }
+
+===== UnitPlacementRules (class) RGame\Uncapped\UnitPlacementRules.cs =====
+  F private float _blockingRadius; //Field offset: 0x10
+  F private FloatInfiniteOption _validPlacementRadius; //Field offset: 0x14
+  F private bool _placementNeedsVision; //Field offset: 0x1C
+  F private bool _useGridLockedPlacementRules; //Field offset: 0x1D
+  F private float _randomRotationRangeDeg; //Field offset: 0x20
+  F private ConfirmationColor _validColor; //Field offset: 0x24
+  F private ConfirmationColor _invalidPlacementColor; //Field offset: 0x28
+  F private ConfirmationColor _insufficientResourcesColor; //Field offset: 0x2C
+  F private GameObject _previewPrefab; //Field offset: 0x30
+  M public UnitPlacementRules() { }
+  M public float get_BlockingRadius() { }
+  M public ConfirmationColor get_InsufficientResourcesColor() { }
+  M public ConfirmationColor get_InvalidPlacementColor() { }
+  M public bool get_PlacementNeedsVision() { }
+  M public GameObject get_PreviewPrefab() { }
+  M public float get_RandomRotationRangeDeg() { }
+  M public bool get_UseGridLockedPlacementRules() { }
+  M public ConfirmationColor get_ValidColor() { }
+  M public FloatInfiniteOption get_ValidPlacementRadius() { }
+  M public ConfirmationColor GetConfirmationColor(bool isValidPlacement, bool hasEnoughResources) { }
+  M public void InitializeFromConfig(UnitPlacementRules fromUnitDefinition, EntityConfig entityConfig) { }
+
+===== UnloadAbilityDefinition (class) RGame\Uncapped\UnloadAbilityDefinition.cs =====
+  F private float _unloadRange; //Field offset: 0x48
+  F private float _unloadDelay; //Field offset: 0x4C
+  M public UnloadAbilityDefinition() { }
+  M public float get_UnloadDelay() { }
+  M public float get_UnloadRange() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== UpgradeTechAbilityGroup (class) RGame\Uncapped\UpgradeTechAbilityGroup.cs =====
+  F private int <>1__state; //Field offset: 0x10
+  F private AbilityGroup <>2__current; //Field offset: 0x18
+  F private int <>l__initialThreadId; //Field offset: 0x20
+  F public UpgradeTechAbilityGroup <>4__this; //Field offset: 0x28
+  F private AbilityGroup[] <>7__wrap1; //Field offset: 0x30
+  F private int <>7__wrap2; //Field offset: 0x38
+  M public <GetAllAbilityGroups>d__1(int <>1__state) { }
+  F public AbilityGroup[] TechTiers; //Field offset: 0x70
+  M public UpgradeTechAbilityGroup() { }
+  M public virtual AbilityGroup GetActiveAbilityGroup(TEnumerable unitSelection, Simulation simulation) { }
+  M public virtual IEnumerable<AbilityGroup> GetAllAbilityGroups() { }
+
+===== UpgradeTechBuildingAbilityConfig (class) RGame\Uncapped\UpgradeTechBuildingAbilityConfig.cs =====
+  F public TechBuilding TechBuilding; //Field offset: 0x40
+  F public TechTier TechTier; //Field offset: 0x44
+  F public float ResearchTime; //Field offset: 0x48
+  F private SimPlayersBuffer _simPlayers; //Field offset: 0x50
+  F private StaticGameData _staticGameData; //Field offset: 0x58
+  M public UpgradeTechBuildingAbilityConfig(UnitLabelCache unitLabelCache, SimPlayersBuffer simPlayers) { }
+  M public virtual bool CanCast(IReadOnlySimFrameComponentBuffers buffers, uint entityId, uint armyId) { }
+  M public virtual void FromProto(AbilityConfig abilityConfig, StaticGameData staticGameDataConfigs) { }
+  M public bool IsFullyCompleted(TechInfo techInfo, uint armyId) { }
+
+===== UpgradeTechBuildingAbilityDefinition (class) RGame\Uncapped\UpgradeTechBuildingAbilityDefinition.cs =====
+  F private TechBuilding _building; //Field offset: 0x48
+  F private TechTier _tier; //Field offset: 0x4C
+  F private float _researchTime; //Field offset: 0x50
+  M public UpgradeTechBuildingAbilityDefinition() { }
+  M public TechBuilding get_Building() { }
+  M public float get_ResearchTime() { }
+  M public TechTier get_Tier() { }
+  M public virtual AbilityConfig ToProto() { }
+
+===== WorkerAbilityDefinition (class) RGame\Uncapped\WorkerAbilityDefinition.cs =====
+  M public WorkerAbilityDefinition() { }
+  M public virtual AbilityConfig ToProto() { }
+

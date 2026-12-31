@@ -1,0 +1,84 @@
+### BalanceOfPowerSystem(IGameDependenciesProvider)   (0x183C12B30, taille max 0x260)
+   0x183C12B6B: lea rcx, [rip + 0x2ebffa6]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C12B7C: lea rcx, [rip + 0x2ec0445]             0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C12B8D: lea rcx, [rip + 0x2eed0c4]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C12C19: mov rdx, qword ptr [rip + 0x2eed038]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C12CD9: mov rdx, qword ptr [rip + 0x2eecf78]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C12CED: mov rcx, qword ptr [rip + 0x2ebfe24]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C12D22: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C12D27: mov rdx, qword ptr [rip + 0x2eecf2a]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C12D3B: mov rcx, qword ptr [rip + 0x2ec0286]   0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C12D84: jmp 0x183e5fa90                        0x183E5FA90  ;= Void add_GameCreatedEvent(EventHandler`1[Uncapped.GameCreatedEventArgs])
+### Void Simulation_GameCreatedEvent(Object, GameCreatedEventArgs)   (0x183C12D90, taille max 0x10)
+### Void Simulation_FrameUpdatedEvent(Object, FrameUpdatedEventArgs)   (0x183C12DA0, taille max 0x260)
+   0x183C12DC1: lea rcx, [rip + 0x2f241a8]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C12DD2: lea rcx, [rip + 0x2f2414f]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C12DE3: lea rcx, [rip + 0x2f281b6]             0x186B3AFA0  ;= TypeInfo:Simulation
+   0x183C12E1C: mov rdx, qword ptr [rip + 0x2f2414d]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C12E40: mov rdx, qword ptr [rip + 0x2f28159]   0x186B3AFA0  ;= TypeInfo:Simulation
+   0x183C12EB1: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+   0x183C12F41: call 0x183c137a0                       0x183C137A0  ;= Boolean IsWinningInSuddenDeath(BalanceOfPower, UInt32)
+   0x183C12F4F: call 0x183c130c0                       0x183C130C0  ;= Void TriggerBalanceOfPowerAlert(Boolean)
+   0x183C12F60: call 0x180af9720                       0x180AF9720  ;= Int32 __offset(Int32)
+### Void ProcessBalanceOfPower(Simulation, BalanceOfPower)   (0x183C13000, taille max 0xC0)
+   0x183C13048: call 0x1839ff1c0                       0x1839FF1C0  ;= Boolean get_IsAliased()
+   0x183C13071: call 0x183c137a0                       0x183C137A0  ;= Boolean IsWinningInSuddenDeath(BalanceOfPower, UInt32)
+   0x183C1307F: call 0x183c130c0                       0x183C130C0  ;= Void TriggerBalanceOfPowerAlert(Boolean)
+   0x183C13089: call 0x183a070f0                       0x183A070F0  ;= Boolean get_SuddenDeathActive()
+### Void TriggerBalanceOfPowerAlert(Boolean)   (0x183C130C0, taille max 0x370)
+   0x183C130E9: lea rcx, [rip + 0x2f039d8]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C130FA: lea rcx, [rip + 0x2f0e347]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183C1310B: lea rcx, [rip + 0x2f23e5e]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1311C: lea rcx, [rip + 0x2ebfc3d]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C1312D: lea rcx, [rip + 0x2eda5b4]             0x186AED6E8  ;= TypeInfo:IntKey<AlertEventRequirementElement>
+   0x183C1313E: lea rcx, [rip + 0x2f37feb]             0x186B4B130  ;= TypeInfo:uint
+   0x183C13160: lea rcx, [rip + 0x2eda571]             0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C13171: lea rcx, [rip + 0x2f0b3e0]             0x186B1E558  ;= "Player{0} HQ not found by Unit Manager, not able to trigger {1} in balance of power"
+   0x183C1324E: mov rdx, qword ptr [rip + 0x2f23d1b]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C13262: call 0x183c6f290                       0x183C6F290  ;= UInt32 GetHeadQuartersId(IReadOnlySimFrameComponentBuffers, UInt32)
+   0x183C1328D: mov rcx, qword ptr [rip + 0x2eda444]   0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C132F6: call 0x183b27dc0                       0x183B27DC0  ;= Void TriggerAnnouncerTimelineEvent(EventContext, Unit, Nullable`1[UnityEngine.Vector3], IntKey`1[AlertEventRequirementElement])
+   0x183C13308: mov rdx, qword ptr [rip + 0x2f0e139]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C13325: mov rdx, qword ptr [rip + 0x2f0e11c]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C1335C: mov rcx, qword ptr [rip + 0x2f37dcd]   0x186B4B130  ;= TypeInfo:uint
+   0x183C1337A: mov rcx, qword ptr [rip + 0x2eda367]   0x186AED6E8  ;= TypeInfo:IntKey<AlertEventRequirementElement>
+   0x183C13386: mov rbx, qword ptr [rip + 0x2f0b1cb]   0x186B1E558  ;= "Player{0} HQ not found by Unit Manager, not able to trigger {1} in balance of power"
+   0x183C133A8: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183C133D7: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C133DF: mov rcx, qword ptr [rip + 0x2f036e2]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C133F9: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+### Void TriggerSuddenDeathAlert(Boolean)   (0x183C13430, taille max 0x370)
+   0x183C13459: lea rcx, [rip + 0x2f03668]             0x186B16AC8  ;= TypeInfo:Debug
+   0x183C1346A: lea rcx, [rip + 0x2f0dfd7]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183C1347B: lea rcx, [rip + 0x2f23aee]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C1348C: lea rcx, [rip + 0x2ebf8cd]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C1349D: lea rcx, [rip + 0x2eda244]             0x186AED6E8  ;= TypeInfo:IntKey<AlertEventRequirementElement>
+   0x183C134AE: lea rcx, [rip + 0x2f37c7b]             0x186B4B130  ;= TypeInfo:uint
+   0x183C134D0: lea rcx, [rip + 0x2eda201]             0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C134E1: lea rcx, [rip + 0x2f0b070]             0x186B1E558  ;= "Player{0} HQ not found by Unit Manager, not able to trigger {1} in balance of power"
+   0x183C135BE: mov rdx, qword ptr [rip + 0x2f239ab]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C135D2: call 0x183c6f290                       0x183C6F290  ;= UInt32 GetHeadQuartersId(IReadOnlySimFrameComponentBuffers, UInt32)
+   0x183C135FD: mov rcx, qword ptr [rip + 0x2eda0d4]   0x186AED6D8  ;= TypeInfo:UnsafeGenericPool<EventContext>
+   0x183C13666: call 0x183b27dc0                       0x183B27DC0  ;= Void TriggerAnnouncerTimelineEvent(EventContext, Unit, Nullable`1[UnityEngine.Vector3], IntKey`1[AlertEventRequirementElement])
+   0x183C13678: mov rdx, qword ptr [rip + 0x2f0ddc9]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C13695: mov rdx, qword ptr [rip + 0x2f0ddac]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C136CC: mov rcx, qword ptr [rip + 0x2f37a5d]   0x186B4B130  ;= TypeInfo:uint
+   0x183C136EA: mov rcx, qword ptr [rip + 0x2ed9ff7]   0x186AED6E8  ;= TypeInfo:IntKey<AlertEventRequirementElement>
+   0x183C136F6: mov rbx, qword ptr [rip + 0x2f0ae5b]   0x186B1E558  ;= "Player{0} HQ not found by Unit Manager, not able to trigger {1} in balance of power"
+   0x183C13718: call 0x1835a4770                       0x1835A4770  ;= ParamsArray(Object, Object)
+   0x183C13747: call 0x183388c50                       0x183388C50  ;= String FormatHelper(IFormatProvider, String, ParamsArray)
+   0x183C1374F: mov rcx, qword ptr [rip + 0x2f03372]   0x186B16AC8  ;= TypeInfo:Debug
+   0x183C13769: call 0x18502fbf0                       0x18502FBF0  ;= Void LogWarning(Object)
+### Boolean IsWinningInSuddenDeath(BalanceOfPower, UInt32)   (0x183C137A0, taille max 0x170)
+   0x183C137CD: call 0x183a05cc0                       0x183A05CC0  ;= UInt32 AbilityIds(Int32)
+   0x183C137F9: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C1380B: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C13823: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C1383B: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C13849: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C13863: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C13875: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C1388D: call 0x180af5b30                       0x180AF5B30  ;= Int16 GetShort(Int32)
+   0x183C138AA: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+   0x183C138BD: call 0x180af5c60                       0x180AF5C60  ;= UInt32 GetUint(Int32)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)

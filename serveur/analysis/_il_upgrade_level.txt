@@ -1,0 +1,139 @@
+===== Uncapped.UI.UIBattlepassPurchaseLevelsVM::UpgradeBattlePassLevel
+attributes: Private, HideBySig return: System.Void
+maxstack: 0 initlocals: True
+  local 0: Uncapped.UI.UIBattlepassPurchaseLevelsVM
+  local 1: Uncapped.BattlePassRuntime
+  local 2: Uncapped.BattlePassRuntime
+  local 3: System.Object
+  local 4: System.Object
+  local 5: Uncapped.BattlePassRuntime
+  local 6: Uncapped.BattlePassRuntime
+  local 7: System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>
+  local 8: Uncapped.BattlePassRuntime
+  local 9: Uncapped.BattlePassRuntime
+  local 10: Uncapped.BattlePassRuntime
+  local 11: System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>
+  local 12: Uncapped.BattlePassRuntime
+  local 13: System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>
+  local 14: System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>
+  local 15: System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>
+  local 16: System.Boolean
+  local 17: System.Boolean
+  local 18: System.Boolean
+  local 19: System.Boolean
+  local 20: System.Boolean
+  IL_0000: br           IL_018f: ldarg.0
+  IL_0005: ldarg.0      
+  IL_0006: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_000B: stloc        V_2
+  IL_000F: br           IL_0014: ldarg.0
+  IL_0014: ldarg.0      
+  IL_0015: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_001A: stloc        V_5
+  IL_001E: br           IL_0023: ldloc V_5
+  IL_0023: ldloc        V_5
+  IL_0027: ldfld        System.UInt32 Uncapped.UI.ProgressionRuntime::<CurrentLevel>k__BackingField
+  IL_002C: ldarg.0      
+  IL_002D: ldfld        System.UInt32 Uncapped.UI.UIBattlepassPurchaseLevelsVM::_purchaseLevelCount
+  IL_0032: add          
+  IL_0033: stloc        V_4
+  IL_0037: ldarg.0      
+  IL_0038: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_003D: stloc        V_6
+  IL_0041: br           IL_0046: ldloc V_6
+  IL_0046: ldloc        V_6
+  IL_004A: ldfld        System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime> Uncapped.UI.ProgressionRuntime::_rewardItems
+  IL_004F: stloc        V_7
+  IL_0053: br           IL_0058: ldloc V_4
+  IL_0058: ldloc        V_4
+  IL_005C: ldc.i4       1
+  IL_0061: sub          
+  IL_0062: stloc        V_3
+  IL_0066: ldloc        V_3
+  IL_006A: ldloc        V_7
+  IL_006E: ldfld        System.Int32 System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>::_size
+  IL_0073: clt          
+  IL_0075: ldc.i4.0     
+  IL_0076: ceq          
+  IL_0078: stloc        V_16
+  IL_007C: ldloc        V_16
+  IL_0080: brtrue       IL_019e: call System.Void System.ThrowHelper::ThrowArgumentOutOfRange_IndexException()
+  IL_0085: br           IL_008a: ldarg.0
+  IL_008A: ldarg.0      
+  IL_008B: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_0090: stloc        V_8
+  IL_0094: br           IL_0099: br IL_01a4
+  IL_0099: br           IL_01a4: ldloc V_8
+  IL_009E: ldloc        V_4
+  IL_00A2: ldloc        V_14
+  IL_00A6: ldfld        System.Int32 System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>::_size
+  IL_00AB: ceq          
+  IL_00AD: stloc        V_20
+  IL_00B1: ldloc        V_20
+  IL_00B5: brtrue       IL_018e: ret
+  IL_00BA: br           IL_00bf: ldarg.0
+  IL_00BF: ldarg.0      
+  IL_00C0: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_00C5: stloc        V_9
+  IL_00C9: br           IL_00ce: ldloc V_9
+  IL_00CE: ldloc        V_9
+  IL_00D2: ldfld        System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime> Uncapped.UI.ProgressionRuntime::_rewardItems
+  IL_00D7: stloc        V_15
+  IL_00DB: br           IL_00e0: ldloc V_4
+  IL_00E0: ldloc        V_4
+  IL_00E4: ldloc        V_15
+  IL_00E8: ldfld        System.Int32 System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>::_size
+  IL_00ED: clt          
+  IL_00EF: ldc.i4.0     
+  IL_00F0: ceq          
+  IL_00F2: stloc        V_17
+  IL_00F6: ldloc        V_17
+  IL_00FA: brtrue       IL_019e: call System.Void System.ThrowHelper::ThrowArgumentOutOfRange_IndexException()
+  IL_00FF: br           IL_0104: ldarg.0
+  IL_0104: ldarg.0      
+  IL_0105: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_010A: stloc        V_10
+  IL_010E: br           IL_0113: ldloc V_10
+  IL_0113: ldloc        V_10
+  IL_0117: ldfld        System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime> Uncapped.UI.ProgressionRuntime::_rewardItems
+  IL_011C: stloc        V_11
+  IL_0120: br           IL_0125: ldloc V_3
+  IL_0125: ldloc        V_3
+  IL_0129: ldloc        V_11
+  IL_012D: ldfld        System.Int32 System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>::_size
+  IL_0132: clt          
+  IL_0134: ldc.i4.0     
+  IL_0135: ceq          
+  IL_0137: stloc        V_18
+  IL_013B: ldloc        V_18
+  IL_013F: brtrue       IL_019e: call System.Void System.ThrowHelper::ThrowArgumentOutOfRange_IndexException()
+  IL_0144: br           IL_0149: ldarg.0
+  IL_0149: ldarg.0      
+  IL_014A: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_014F: stloc        V_12
+  IL_0153: br           IL_0158: ldloc V_12
+  IL_0158: ldloc        V_12
+  IL_015C: ldfld        System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime> Uncapped.UI.ProgressionRuntime::_rewardItems
+  IL_0161: stloc        V_13
+  IL_0165: br           IL_016a: ldloc V_3
+  IL_016A: ldloc        V_3
+  IL_016E: ldloc        V_13
+  IL_0172: ldfld        System.Int32 System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime>::_size
+  IL_0177: clt          
+  IL_0179: ldc.i4.0     
+  IL_017A: ceq          
+  IL_017C: stloc        V_19
+  IL_0180: ldloc        V_19
+  IL_0184: brtrue       IL_019e: call System.Void System.ThrowHelper::ThrowArgumentOutOfRange_IndexException()
+  IL_0189: br           IL_018e: ret
+  IL_018E: ret          
+  IL_018F: ldarg.0      
+  IL_0190: call         T Uncapped.UI.ViewModel`1<Uncapped.BattlePassRuntime>::get_Model()
+  IL_0195: stloc        V_1
+  IL_0199: br           IL_0005: ldarg.0
+  IL_019E: call         System.Void System.ThrowHelper::ThrowArgumentOutOfRange_IndexException()
+  IL_01A3: ret          
+  IL_01A4: ldloc        V_8
+  IL_01A8: ldfld        System.Collections.Generic.List`1<Uncapped.UI.ProgressionRewardItemRuntime> Uncapped.UI.ProgressionRuntime::_rewardItems
+  IL_01AD: stloc        V_14
+  IL_01B1: br           IL_009e: ldloc V_4

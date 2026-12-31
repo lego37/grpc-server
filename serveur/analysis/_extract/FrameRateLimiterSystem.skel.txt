@@ -1,0 +1,55 @@
+### FrameRateLimiterSystem(IGameDependenciesProvider)   (0x183C248B0, taille max 0x3A0)
+   0x183C248CD: lea rcx, [rip + 0x2edb3fc]             0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C248DE: lea rcx, [rip + 0x2ec8eb3]             0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C248EF: lea rcx, [rip + 0x2eae6d2]             0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C24944: lea rcx, [rip + 0x2edb30d]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C24955: lea rcx, [rip + 0x2eb614c]             0x186ADAAA8  ;= "GPU Frame Time"
+   0x183C24980: mov rdx, qword ptr [rip + 0x2edb2d1]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C24994: mov rcx, qword ptr [rip + 0x2eae62d]   0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C249CD: call 0x183e5fa90                       0x183E5FA90  ;= Void add_GameCreatedEvent(EventHandler`1[Uncapped.GameCreatedEventArgs])
+   0x183C249D2: mov rdx, qword ptr [rip + 0x2edb27f]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C249E6: mov rcx, qword ptr [rip + 0x2ec8dab]   0x186AED798  ;= TypeInfo:EventHandler<SimulationShutdownEventArgs>
+   0x183C24A1F: call 0x183e60230                       0x183E60230  ;= Void add_SimulationShutdownEvent(EventHandler`1[Uncapped.SimulationShutdownEventArgs])
+   0x183C24A26: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24A34: mov rcx, qword ptr [rip + 0x2edb295]   0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C24A5A: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+   0x183C24A71: call 0x183b08ab0                       0x183B08AB0  ;= Void add_OnChanged(Action`1[Uncapped.Variable])
+   0x183C24A78: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24A86: mov rcx, qword ptr [rip + 0x2edb243]   0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C24AAC: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+   0x183C24AC3: call 0x183b08ab0                       0x183B08AB0  ;= Void add_OnChanged(Action`1[Uncapped.Variable])
+   0x183C24AC8: mov rdx, qword ptr [rip + 0x2edb189]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C24B32: call 0x183c24db0                       0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+   0x183C24B41: mov rax, qword ptr [rip + 0x2eb5f60]   0x186ADAAA8  ;= "GPU Frame Time"
+   0x183C24BC1: call 0x183aeaf00                       0x183AEAF00  ;= Int32 GetHashCodeImpl()
+### Void Dispose()   (0x183C24C50, taille max 0x110)
+   0x183C24C62: lea rcx, [rip + 0x2edb067]             0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C24CA8: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24CB6: mov rcx, qword ptr [rip + 0x2edb013]   0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C24CDC: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+   0x183C24CEF: call 0x183b08c20                       0x183B08C20  ;= Void remove_OnChanged(Action`1[Uncapped.Variable])
+   0x183C24CF6: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24D00: mov rcx, qword ptr [rip + 0x2edafc9]   0x186AFFCD0  ;= TypeInfo:Action<Variable>
+   0x183C24D26: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+   0x183C24D48: jmp 0x183b08c20                        0x183B08C20  ;= Void remove_OnChanged(Action`1[Uncapped.Variable])
+### Void OnVSyncCountChanged(Variable)   (0x183C24D60, taille max 0x50)
+   0x183C24D7F: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+   0x183C24D96: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+### Void OnVSyncCountChanged(Variable)   (0x183C24D60, taille max 0x50)
+   0x183C24D7F: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+   0x183C24D96: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+### Void ApplyFrameRateSettings(Boolean)   (0x183C24DB0, taille max 0x270)
+   0x183C24DC9: lea rcx, [rip + 0x2ef24d0]             0x186B172A0  ;= TypeInfo:Application
+   0x183C24E41: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24E7F: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()
+   0x183C24EBA: call 0x183c10500                       0x183C10500  ;= Single GetEffectiveTargetFrameRate(Int32, Int32)
+   0x183C24F64: mov rcx, qword ptr [rip + 0x2ef2335]   0x186B172A0  ;= TypeInfo:Application
+### Void Simulation_GameCreatedEvent(Object, GameCreatedEventArgs)   (0x183C25020, taille max 0x10)
+   0x183C25025: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+### Void Simulation_SimulationShutdownEvent(Object, SimulationShutdownEventArgs)   (0x183C25030, taille max 0x10)
+   0x183C25035: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+### Void OnVSyncCountChanged(Variable)   (0x183C24D60, taille max 0x50)
+   0x183C24D7F: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+   0x183C24D96: jmp 0x183c24db0                        0x183C24DB0  ;= Void ApplyFrameRateSettings(Boolean)
+### Void Uncapped.Systems.IUpdateGameSystem.Update()   (0x183C25040, taille max 0x280)
+   0x183C2519B: call 0x183b0a670                       0x183B0A670  ;= VariableRegister get_Instance()

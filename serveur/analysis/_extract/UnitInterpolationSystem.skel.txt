@@ -1,0 +1,132 @@
+### UnitInterpolationSystem(IGameDependenciesProvider)   (0x183C53100, taille max 0x490)
+   0x183C53127: lea rcx, [rip + 0x2e7f9ea]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C53138: lea rcx, [rip + 0x2ea0549]             0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C53149: lea rcx, [rip + 0x2eacb08]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C5315A: lea rcx, [rip + 0x2edd85f]             0x186B309C0  ;= TypeInfo:StandardTurretsBuffer
+   0x183C5319E: lea rcx, [rip + 0x2edd833]             0x186B309D8  ;= TypeInfo:VisualTurretBuffers
+   0x183C531B6: mov rcx, qword ptr [rip + 0x2edd803]   0x186B309C0  ;= TypeInfo:StandardTurretsBuffer
+   0x183C5321A: mov rcx, qword ptr [rip + 0x2edd7b7]   0x186B309D8  ;= TypeInfo:VisualTurretBuffers
+   0x183C532D9: mov rdx, qword ptr [rip + 0x2eac978]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C53349: mov rdx, qword ptr [rip + 0x2eac908]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C533B9: mov rdx, qword ptr [rip + 0x2eac898]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C53491: mov rcx, qword ptr [rip + 0x2ea01f0]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C534CA: call 0x183c04930                       0x183C04930  ;= Void add_UnitsInitialized(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C534D7: mov rcx, qword ptr [rip + 0x2ea01aa]   0x186AF3688  ;= TypeInfo:EventHandler<UnitEventArgs>
+   0x183C5350C: call 0x183c04ef0                       0x183C04EF0  ;= Void add_UnitsReleased(EventHandler`1[Uncapped.UnitEventArgs])
+   0x183C53511: mov rdx, qword ptr [rip + 0x2eac740]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C53525: mov rcx, qword ptr [rip + 0x2e7f5ec]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C5355A: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C53578: jmp 0x183c53590                        0x183C53590  ;= Void InitNativeMemory()
+### Void InitNativeMemory()   (0x183C53590, taille max 0x5B0)
+   0x183C535D8: lea rcx, [rip + 0x2ec3551]             0x186B16B30  ;= TypeInfo:NativeEntityIdSet
+   0x183C535FA: lea rcx, [rip + 0x2edd11f]             0x186B30720  ;= TypeInfo:NativeSparseDataSet<Vector3>
+   0x183C53619: mov rcx, qword ptr [rip + 0x2ec3510]   0x186B16B30  ;= TypeInfo:NativeEntityIdSet
+   0x183C53645: call 0x183787550                       0x183787550  ;= NativeSparseSet(Int32, Int32, UInt32)
+   0x183C536C1: call 0x1850a7c00                       0x1850A7C00  ;= Void Allocate(Int32, Int32, TransformAccessArray ByRef)
+   0x183C53733: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C537A1: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C53813: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C53881: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C538F3: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C53961: call 0x18501fdb0                       0x18501FDB0  ;= Void MemClear(Void*, Int64)
+   0x183C53971: mov rcx, qword ptr [rip + 0x2ec31b8]   0x186B16B30  ;= TypeInfo:NativeEntityIdSet
+   0x183C5399D: call 0x183787550                       0x183787550  ;= NativeSparseSet(Int32, Int32, UInt32)
+   0x183C53A0B: call 0x183c56c60                       0x183C56C60  ;= Void InitBuffers()
+   0x183C53A2A: call 0x183c59910                       0x183C59910  ;= Void InitBuffers()
+   0x183C53A2F: mov rcx, qword ptr [rip + 0x2edccea]   0x186B30720  ;= TypeInfo:NativeSparseDataSet<Vector3>
+### Void Dispose()   (0x183C53B40, taille max 0x390)
+   0x183C53BB2: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C53C1C: call 0x1850a7cd0                       0x1850A7CD0  ;= Void Dispose()
+   0x183C53E5C: call 0x1850a7cd0                       0x1850A7CD0  ;= Void Dispose()
+   0x183C53EC1: jmp 0x183c59f80                        0x183C59F80  ;= Void DisposeBuffers()
+### Void ClearTransformAccessArray(TransformAccessArray)   (0x183C53ED0, taille max 0xF0)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C53FC0, taille max 0x630)
+   0x183C53FEB: lea rcx, [rip + 0x2ecd456]             0x186B21448  ;= TypeInfo:IDisposable
+   0x183C53FFC: lea rcx, [rip + 0x2edc745]             0x186B30748  ;= TypeInfo:IEnumerable<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C5400D: lea rcx, [rip + 0x2edc754]             0x186B30768  ;= TypeInfo:IEnumerator<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C5401E: lea rcx, [rip + 0x2ecdd1b]             0x186B21D40  ;= TypeInfo:IEnumerator
+   0x183C5402F: lea rcx, [rip + 0x2edc722]             0x186B30758  ;= TypeInfo:IReadOnlyCollection<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C54051: lea rcx, [rip + 0x2e7ec08]             0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C540D0: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C540F2: call 0x183c53ed0                       0x183C53ED0  ;= Void ClearTransformAccessArray(TransformAccessArray)
+   0x183C5419C: call 0x183c53ed0                       0x183C53ED0  ;= Void ClearTransformAccessArray(TransformAccessArray)
+   0x183C54282: call 0x183c53ed0                       0x183C53ED0  ;= Void ClearTransformAccessArray(TransformAccessArray)
+   0x183C54358: mov rdx, qword ptr [rip + 0x2edc3f9]   0x186B30758  ;= TypeInfo:IReadOnlyCollection<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C5439B: mov rdx, qword ptr [rip + 0x2edc3b6]   0x186B30758  ;= TypeInfo:IReadOnlyCollection<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C54427: mov rdx, qword ptr [rip + 0x2edc31a]   0x186B30748  ;= TypeInfo:IEnumerable<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C54463: mov rdx, qword ptr [rip + 0x2ecd8d6]   0x186B21D40  ;= TypeInfo:IEnumerator
+   0x183C54488: mov r9, qword ptr [rip + 0x2edc2d9]    0x186B30768  ;= TypeInfo:IEnumerator<KeyValuePair<IntKey<UnitType>, EntityConfig>>
+   0x183C544F2: mov rcx, qword ptr [rip + 0x2e7e767]   0x186AD2C60  ;= TypeInfo:IntKey<UnitType>
+   0x183C54580: mov rdx, qword ptr [rip + 0x2eccec1]   0x186B21448  ;= TypeInfo:IDisposable
+   0x183C5459D: mov rdx, qword ptr [rip + 0x2eccea4]   0x186B21448  ;= TypeInfo:IDisposable
+### Single ComputeVerticalAngle(Vector3)   (0x183C545F0, taille max 0x30)
+### Single ComputeVerticalAngle(Quaternion)   (0x183C54620, taille max 0xB0)
+   0x183C54637: lea rcx, [rip + 0x2ebc2ca]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C5464F: mov rax, qword ptr [rip + 0x2ebc2b2]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C54689: call 0x18507bd50                       0x18507BD50  ;= Vector3 op_Multiply(Quaternion, Vector3)
+### Single ComputeHorizontalAngle(Vector3)   (0x183C546D0, taille max 0x10)
+### Single ComputeHorizontalAngle(Quaternion)   (0x183C546E0, taille max 0x90)
+   0x183C546F2: lea rcx, [rip + 0x2ebc20f]             0x186B10908  ;= TypeInfo:Vector3
+   0x183C5470A: mov rax, qword ptr [rip + 0x2ebc1f7]   0x186B10908  ;= TypeInfo:Vector3
+   0x183C54744: call 0x18507bd50                       0x18507BD50  ;= Vector3 op_Multiply(Quaternion, Vector3)
+### Quaternion ComputeHorizontalRotation(Single)   (0x183C54770, taille max 0x60)
+### Quaternion ComputeVerticalRotation(Single)   (0x183C547D0, taille max 0x60)
+### Void UnitManager_UnitsInitialized(Object, UnitEventArgs)   (0x183C54830, taille max 0x290)
+   0x183C54859: lea rcx, [rip + 0x2e7e500]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C548AB: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C5492B: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C54A0F: call 0x183c573e0                       0x183C573E0  ;= Void TryRegisterTurret(Unit, AimingRotationComponent)
+   0x183C54A2B: call 0x183c5a150                       0x183C5A150  ;= Void TryRegisterVisualTurret(Unit, AimingRotationComponent)
+### Void UnitManager_UnitsReleased(Object, UnitEventArgs)   (0x183C54AC0, taille max 0x2C0)
+   0x183C54AD8: lea rcx, [rip + 0x2e7e281]             0x186AD2D60  ;= TypeInfo:IReadOnlyUnitSet
+   0x183C54B2D: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C54CD2: call 0x183781ce0                       0x183781CE0  ;= Boolean Add(UInt32, Int32 ByRef)
+   0x183C54CFC: call 0x183c57b80                       0x183C57B80  ;= Void TryUnregisterTurret(NativeEntityIdSet)
+   0x183C54D17: call 0x183c5a700                       0x183C5A700  ;= Void TryUnregisterVisualTurrets(NativeEntityIdSet)
+### Single WrapedAngleDelta(Single, Single)   (0x183C54D80, taille max 0x90)
+### Void StartSimFrameUnitJobs()   (0x183C54E10, taille max 0x1230)
+   0x183C54E98: lea rcx, [rip + 0x2e7dd71]             0x186AD2C10  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Vector3>
+   0x183C54EA9: lea rcx, [rip + 0x2edb838]             0x186B306E8  ;= TypeInfo:IReadOnlyNativeSparseDataSet<Quaternion>
+   0x183C54EBA: lea rcx, [rip + 0x2ee20af]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C54ECB: lea rcx, [rip + 0x2ee2056]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C54FAB: mov rdx, qword ptr [rip + 0x2ee1fbe]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C54FC5: mov rdx, qword ptr [rip + 0x2ee1f5c]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C55229: mov rdx, qword ptr [rip + 0x2ee1d40]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C55243: mov rdx, qword ptr [rip + 0x2ee1cde]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C554AF: mov rdx, qword ptr [rip + 0x2ee1aba]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C554CC: mov rdx, qword ptr [rip + 0x2ee1a55]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C554F8: mov rdx, qword ptr [rip + 0x2ee1a71]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C55543: mov rdx, qword ptr [rip + 0x2ee19de]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C557D4: mov rdx, qword ptr [rip + 0x2ee1795]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C557F1: mov rdx, qword ptr [rip + 0x2ee1730]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C5581D: mov rdx, qword ptr [rip + 0x2ee174c]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C5586A: mov rdx, qword ptr [rip + 0x2ee16b7]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+### Void EnsureJobsComplete()   (0x183C56040, taille max 0x110)
+### Void ProcessSimulationUpdate()   (0x183C56150, taille max 0x1B0)
+   0x183C56162: lea rcx, [rip + 0x2ec056f]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C5619A: mov rdx, qword ptr [rip + 0x2ec0537]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C561B8: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C561EB: mov rdx, qword ptr [rip + 0x2ec04e6]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C5623E: call 0x183c5aa00                       0x183C5AA00  ;= JobHandle StartSimFrameJobs(IReadOnlySimFrameCollection, Single, NativeHashMap`2[System.UInt32,System.Single], JobHandle)
+   0x183C56277: mov rdx, qword ptr [rip + 0x2ec045a]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C562C6: call 0x183c57e60                       0x183C57E60  ;= JobHandle StartSimFrameJobs(IReadOnlySimFrameCollection, Single, NativeHashMap`2[System.UInt32,System.Single], JobHandle)
+   0x183C562EF: jmp 0x183c54e10                        0x183C54E10  ;= Void StartSimFrameUnitJobs()
+### CustomPostProcessInjectionPoint get_injectionPoint()   (0x1806F7C10, taille max 0x10)
+### Void Uncapped.Systems.IJobUpdate.UpdateSteps(Int32, Int32)   (0x183C56300, taille max 0x960)
+   0x183C5635B: lea rcx, [rip + 0x2ec0376]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C563CF: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C56402: mov rdx, qword ptr [rip + 0x2ec02cf]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C56443: mov rdx, qword ptr [rip + 0x2ec028e]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C56487: call 0x183c5ba40                       0x183C5BA40  ;= JobHandle StartInterpolatedFrameJobs(Single, JobHandle)
+   0x183C564B5: call 0x183e4faa0                       0x183E4FAA0  ;= Single GetScaledSimTimeStepSeconds()
+   0x183C56526: mov rdx, qword ptr [rip + 0x2ec01ab]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C5656F: call 0x183c591c0                       0x183C591C0  ;= JobHandle StartInterpolatedFrameJobs(Single, Single, JobHandle)
+### Void ProcessSimulationUpdate()   (0x183C56150, taille max 0x1B0)
+   0x183C56162: lea rcx, [rip + 0x2ec056f]             0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C5619A: mov rdx, qword ptr [rip + 0x2ec0537]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C561B8: call 0x183c56040                       0x183C56040  ;= Void EnsureJobsComplete()
+   0x183C561EB: mov rdx, qword ptr [rip + 0x2ec04e6]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C5623E: call 0x183c5aa00                       0x183C5AA00  ;= JobHandle StartSimFrameJobs(IReadOnlySimFrameCollection, Single, NativeHashMap`2[System.UInt32,System.Single], JobHandle)
+   0x183C56277: mov rdx, qword ptr [rip + 0x2ec045a]   0x186B166D8  ;= TypeInfo:IPresentationTime
+   0x183C562C6: call 0x183c57e60                       0x183C57E60  ;= JobHandle StartSimFrameJobs(IReadOnlySimFrameCollection, Single, NativeHashMap`2[System.UInt32,System.Single], JobHandle)
+   0x183C562EF: jmp 0x183c54e10                        0x183C54E10  ;= Void StartSimFrameUnitJobs()

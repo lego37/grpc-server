@@ -1,0 +1,11 @@
+﻿Contexte : serveur 10148 redemarre (PID 16284, 18:01:32) avec front_emu.py courant
+(garde change_mode, commit f342dc8). Salon 2v2 4/4 (hote UI lego37 + Invite1/2/3 gRPC),
+clic 1v1 a 18:03:30. Resultat : serveur refuse, UI reste 2v2, aucun
+ArgumentOutOfRangeException.
+
+Extrait front_emu.log :
+[18:03:30] <<< update_lobby_state_request { update_actions { change_mode { new_mode: MODE_1V1 } } }
+[18:03:30]     change_mode refuse : 4 joueur(s) pour un mode a 2 place(s)
+[18:03:30]     update_lobby_state_request : actions=['change_mode'] -> salon statut=4, 4 membre(s), 3 deck(s)
+
+Captures : shot_guard_new_full.png (4/4), shot_guard_new_1v1.png (reste 2v2).

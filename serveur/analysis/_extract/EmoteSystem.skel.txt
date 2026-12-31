@@ -1,0 +1,94 @@
+### EmoteSystem(IGameDependenciesProvider)   (0x183C220E0, taille max 0x6D0)
+   0x183C220FB: lea rcx, [rip + 0x2f09796]             0x186B2B898  ;= TypeInfo:Action<RegisterEmoteSignal>
+   0x183C2210C: lea rcx, [rip + 0x2f097a5]             0x186B2B8B8  ;= TypeInfo:Action<UnregisterEmoteSignal>
+   0x183C2211D: lea rcx, [rip + 0x2ecb4f4]             0x186AED618  ;= TypeInfo:Action<SimPlayer>
+   0x183C2212E: lea rcx, [rip + 0x2f09773]             0x186B2B8A8  ;= TypeInfo:Action<EmoteSignal>
+   0x183C2213F: lea rcx, [rip + 0x2f09922]             0x186B2BA68  ;= TypeInfo:ArmyEmoteState[]
+   0x183C221B6: lea rcx, [rip + 0x2eb095b]             0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C221C7: lea rcx, [rip + 0x2eb0dfa]             0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C221D8: lea rcx, [rip + 0x2edda79]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C22240: mov rdx, qword ptr [rip + 0x2edda11]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C222A9: mov rdx, qword ptr [rip + 0x2edd9a8]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C22309: mov rdx, qword ptr [rip + 0x2edd948]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C22379: mov rcx, qword ptr [rip + 0x2f096e8]   0x186B2BA68  ;= TypeInfo:ArmyEmoteState[]
+   0x183C223D9: mov rdx, qword ptr [rip + 0x2edd878]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C223ED: mov rcx, qword ptr [rip + 0x2eb0bd4]   0x186AD2FC8  ;= TypeInfo:EventHandler<GameCreatedEventArgs>
+   0x183C22426: call 0x183e5fa90                       0x183E5FA90  ;= Void add_GameCreatedEvent(EventHandler`1[Uncapped.GameCreatedEventArgs])
+   0x183C2242B: mov rdx, qword ptr [rip + 0x2edd826]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C22448: mov rcx, qword ptr [rip + 0x2ecb1c9]   0x186AED618  ;= TypeInfo:Action<SimPlayer>
+   0x183C2246E: call 0x18092e1a0                       0x18092E1A0  ;= HDMaterial+MaterialResetter(Object, IntPtr)
+   0x183C2247C: call 0x1835f88e0                       0x1835F88E0  ;= Delegate Combine(Delegate, Delegate)
+   0x183C22481: mov rdi, qword ptr [rip + 0x2ecb190]   0x186AED618  ;= TypeInfo:Action<SimPlayer>
+   0x183C224AF: mov rdi, qword ptr [rip + 0x2ecb162]   0x186AED618  ;= TypeInfo:Action<SimPlayer>
+   0x183C22509: mov rdx, qword ptr [rip + 0x2edd748]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2251D: mov rcx, qword ptr [rip + 0x2eb05f4]   0x186AD2B18  ;= TypeInfo:EventHandler<FrameUpdatedEventArgs>
+   0x183C22556: call 0x183e5f7b0                       0x183E5F7B0  ;= Void add_FrameUpdatedEvent(EventHandler`1[Uncapped.FrameUpdatedEventArgs])
+   0x183C2255B: mov rdx, qword ptr [rip + 0x2edd6f6]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C2256F: mov rcx, qword ptr [rip + 0x2f09332]   0x186B2B8A8  ;= TypeInfo:Action<EmoteSignal>
+   0x183C225AE: mov rdx, qword ptr [rip + 0x2edd6a3]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C225C2: mov rcx, qword ptr [rip + 0x2f092cf]   0x186B2B898  ;= TypeInfo:Action<RegisterEmoteSignal>
+   0x183C22692: mov rdx, qword ptr [rip + 0x2edd5bf]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C226A6: mov rcx, qword ptr [rip + 0x2f0920b]   0x186B2B8B8  ;= TypeInfo:Action<UnregisterEmoteSignal>
+### CosmeticItem GetArmyEmote(UInt32, UInt32)   (0x183C227B0, taille max 0x70)
+   0x183C227EF: call 0x183c23210                       0x183C23210  ;= Boolean TryGetEmote(UInt32, CosmeticItem ByRef)
+### Void OnGameCreated(Object, GameCreatedEventArgs)   (0x183C22820, taille max 0x90)
+   0x183C22865: call 0x183c23460                       0x183C23460  ;= Void Dispose()
+### Void OnPlayerJoined(SimPlayer)   (0x183C228B0, taille max 0x200)
+   0x183C228C9: lea rcx, [rip + 0x2f09290]             0x186B2BB60  ;= TypeInfo:ArmyEmoteState
+   0x183C2295E: call 0x183da4250                       0x183DA4250  ;= IEnumerable`1[Uncapped.CosmeticItem] FindCosmeticItems(CosmeticSlotLabelFilter, IntKey`1[CosmeticItem][])
+   0x183C22971: mov rcx, qword ptr [rip + 0x2f091e8]   0x186B2BB60  ;= TypeInfo:ArmyEmoteState
+   0x183C2299D: lea rcx, [rip + 0x2f09054]             0x186B2B9F8  ;= TypeInfo:CollectionPool<List<CosmeticItem>, CosmeticItem>
+   0x183C229C6: mov rcx, qword ptr [rip + 0x2f0902b]   0x186B2B9F8  ;= TypeInfo:CollectionPool<List<CosmeticItem>, CosmeticItem>
+### Void OnFrameUpdated(Object, FrameUpdatedEventArgs)   (0x183C22AB0, taille max 0x170)
+   0x183C22ACD: lea rcx, [rip + 0x2f1449c]             0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C22ADE: lea rcx, [rip + 0x2f14443]             0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C22B6B: mov rdx, qword ptr [rip + 0x2f143fe]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C22B85: mov rdx, qword ptr [rip + 0x2f1439c]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C22B9B: mov rdx, qword ptr [rip + 0x2f143ce]   0x186B36F70  ;= TypeInfo:IReadOnlySimFrameCollection
+   0x183C22BB1: mov rdx, qword ptr [rip + 0x2f14370]   0x186B36F28  ;= TypeInfo:IReadOnlySimFrameComponentBuffers
+   0x183C22BDC: call 0x183c22c20                       0x183C22C20  ;= Void HideEmote(UInt32, EmoteSystem+ArmyEmoteState, Boolean)
+### Void HideEmote(UInt32, EmoteSystem+ArmyEmoteState, Boolean)   (0x183C22C20, taille max 0x100)
+   0x183C22C46: call 0x183c81160                       0x183C81160  ;= EmoteDisplayVM GetEmoteDisplay(UInt32)
+### Void TriggerEmote(EmoteSignal)   (0x183C22D20, taille max 0x2B0)
+   0x183C22D38: lea rcx, [rip + 0x2eee6a1]             0x186B113E0  ;= TypeInfo:Object
+   0x183C22DA4: call 0x183b21490                       0x183B21490  ;= Boolean IsDone(UInt32)
+   0x183C22DB1: mov rcx, qword ptr [rip + 0x2eee628]   0x186B113E0  ;= TypeInfo:Object
+   0x183C22DD3: lea rcx, [rip + 0x2eee606]             0x186B113E0  ;= TypeInfo:Object
+   0x183C22DEB: mov rcx, qword ptr [rip + 0x2eee5ee]   0x186B113E0  ;= TypeInfo:Object
+   0x183C22E09: lea rcx, [rip + 0x2eee5d0]             0x186B113E0  ;= TypeInfo:Object
+   0x183C22E2A: mov rcx, qword ptr [rip + 0x2eee5af]   0x186B113E0  ;= TypeInfo:Object
+   0x183C22E88: call 0x183c23210                       0x183C23210  ;= Boolean TryGetEmote(UInt32, CosmeticItem ByRef)
+   0x183C22EBB: call 0x183e10a30                       0x183E10A30  ;= Boolean TryGetEmoteAssetReference(CosmeticEmoteAssetReference ByRef)
+   0x183C22EE0: call 0x183c80ef0                       0x183C80EF0  ;= Void Show(SimPlayer, CosmeticItem)
+   0x183C22F28: call 0x183e4f890                       0x183E4F890  ;= Int32 GetUnscaledSimTickRate()
+### Void set_decalData(ComputeBuffer)   (0x1806F9FF0, taille max 0x60)
+### Void UnregisterEmote(UnregisterEmoteSignal)   (0x1817D0D30, taille max 0xE10)
+   0x1817D0DB1: lea rcx, [rip + 0x5370a38]             0x186B417F0  ;= TypeInfo:SparseSet
+   0x1817D0FE5: mov rcx, qword ptr [rip + 0x5370804]   0x186B417F0  ;= TypeInfo:SparseSet
+   0x1817D10BE: lea rcx, [rip + 0x52e26ab]             0x186AB3770  ;= TypeInfo:LabelFilter
+   0x1817D10CF: lea rcx, [rip + 0x5326852]             0x186AF7928  ;= TypeInfo:ProtocolUtil
+   0x1817D10F8: mov rcx, qword ptr [rip + 0x52e2671]   0x186AB3770  ;= TypeInfo:LabelFilter
+   0x1817D1111: call 0x183a5fe80                       0x183A5FE80  ;= LabelFilter()
+   0x1817D111F: mov rcx, qword ptr [rip + 0x5326802]   0x186AF7928  ;= TypeInfo:ProtocolUtil
+   0x1817D155D: lea rcx, [rip + 0x534001c]             0x186B11580  ;= TypeInfo:ArgumentOutOfRangeException
+   0x1817D1571: lea rcx, [rip + 0x53500b0]             0x186B21628  ;= "index"
+   0x1817D1589: call 0x1834dd920                       0x1834DD920  ;= ArgumentOutOfRangeException(String)
+   0x1817D15A0: lea rcx, [rip + 0x533ffd9]             0x186B11580  ;= TypeInfo:ArgumentOutOfRangeException
+   0x1817D15B4: lea rcx, [rip + 0x535006d]             0x186B21628  ;= "index"
+   0x1817D15CC: call 0x1834dd920                       0x1834DD920  ;= ArgumentOutOfRangeException(String)
+   0x1817D1609: lea rcx, [rip + 0x52e20b0]             0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D1763: mov rdx, qword ptr [rip + 0x52e1f56]   0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D17E1: lea rcx, [rip + 0x52e1ed8]             0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D1818: mov rdx, qword ptr [rip + 0x52e1ea1]   0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D1862: mov rdx, qword ptr [rip + 0x52e1e57]   0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D18C0: lea rcx, [rip + 0x52e1df9]             0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D194F: mov rdx, qword ptr [rip + 0x52e1d6a]   0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+   0x1817D19D2: mov rdx, qword ptr [rip + 0x52e1ce7]   0x186AB36C0  ;= TypeInfo:IReadOnlySet<uint>
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C22FD0, taille max 0x140)
+   0x183C22FE6: lea rcx, [rip + 0x2eee3f3]             0x186B113E0  ;= TypeInfo:Object
+   0x183C22FFE: mov rcx, qword ptr [rip + 0x2eee3db]   0x186B113E0  ;= TypeInfo:Object
+   0x183C23020: lea rcx, [rip + 0x2eee3b9]             0x186B113E0  ;= TypeInfo:Object
+   0x183C23038: mov rcx, qword ptr [rip + 0x2eee3a1]   0x186B113E0  ;= TypeInfo:Object
+   0x183C23056: lea rcx, [rip + 0x2eee383]             0x186B113E0  ;= TypeInfo:Object
+   0x183C23073: mov rcx, qword ptr [rip + 0x2eee366]   0x186B113E0  ;= TypeInfo:Object
+   0x183C230D5: call 0x183c22c20                       0x183C22C20  ;= Void HideEmote(UInt32, EmoteSystem+ArmyEmoteState, Boolean)

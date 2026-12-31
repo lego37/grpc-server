@@ -1,0 +1,25 @@
+### UInt32 <RegisterRenderingDebug>b__104_12()   (0x1806F7190, taille max 0x10)
+### DebugDrawSystem(IGameDependenciesProvider)   (0x183C1A110, taille max 0x210)
+   0x183C1A133: lea rcx, [rip + 0x2f0308e]             0x186B1D1C8  ;= TypeInfo:Action<DebugDrawPopupTextSignal>
+   0x183C1A155: lea rcx, [rip + 0x2ee5afc]             0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1A166: lea rcx, [rip + 0x2f0307b]             0x186B1D1E8  ;= TypeInfo:PopupTextData
+   0x183C1A18F: mov rcx, qword ptr [rip + 0x2f03052]   0x186B1D1E8  ;= TypeInfo:PopupTextData
+   0x183C1A208: call 0x183c19e20                       0x183C19E20  ;= Void Init()
+   0x183C1A216: mov rdx, qword ptr [rip + 0x2ee5a3b]   0x186AFFC58  ;= TypeInfo:IGameDependenciesProvider
+   0x183C1A22A: mov rcx, qword ptr [rip + 0x2f02f97]   0x186B1D1C8  ;= TypeInfo:Action<DebugDrawPopupTextSignal>
+### Void Dispose()   (0x183C1A320, taille max 0xC0)
+### Void Uncapped.Systems.IGameplaySystem.Reset(ResetMode)   (0x183C1A3E0, taille max 0x50)
+### Void DebugDrawPopupText()   (0x183C1A430, taille max 0x440)
+   0x183C1A451: lea rcx, [rip + 0x2ef7320]             0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1A462: lea rcx, [rip + 0x2ef743f]             0x186B118A8  ;= TypeInfo:DrawingManager
+   0x183C1A4B4: mov rcx, qword ptr [rip + 0x2ef73ed]   0x186B118A8  ;= TypeInfo:DrawingManager
+   0x183C1A4D2: call 0x1806e25c0                       0x1806E25C0  ;= CommandBuilder GetBuilder(Boolean)
+   0x183C1A4F7: mov rcx, qword ptr [rip + 0x2ef727a]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1A518: lea rcx, [rip + 0x2ef7259]             0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1A530: mov rcx, qword ptr [rip + 0x2ef7241]   0x186B11778  ;= TypeInfo:CommandBuilder
+   0x183C1A54F: call 0x1806b0030                       0x1806B0030  ;= Void Reserve(Int32)
+   0x183C1A751: call 0x1806af890                       0x1806AF890  ;= Void DisposeAfter(JobHandle)
+### CameraStackingCompositing+<>c()   (0x1806AF170, taille max 0x10)
+### Void RequestPopupText(DebugDrawPopupTextSignal)   (0x183C1A870, taille max 0x220)
+   0x183C1A90D: call 0x18338c820                       0x18338C820  ;= String Substring(Int32, Int32)
+   0x183C1A982: call 0x184627df0                       0x184627DF0  ;= ConversionError Utf16ToUtf8(Char*, Int32, Byte*, Int32 ByRef, Int32)

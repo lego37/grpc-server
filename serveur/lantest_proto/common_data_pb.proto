@@ -1,0 +1,365 @@
+﻿syntax = "proto3";
+import "_stub_common_pb.proto";
+import "common_errors_pb.proto";
+import "common_game_pb.proto";
+import "common_pb.proto";
+import "common_reward_pb.proto";
+
+
+package common_pb;
+option csharp_namespace = "LanTest.CommonPb";
+
+enum TechBuilding {
+  TECH_BUILDING_NONE = 0;
+  TECH_BUILDING_FOUNDRY = 1;
+  TECH_BUILDING_STARFORGE = 2;
+}
+enum TechTier {
+  TECH_TIER_NONE = 0;
+  TECH_TIER_BASIC = 1;
+  TECH_TIER_ADVANCED = 2;
+}
+enum IntelligenceBarAction {
+  INTELLIGENCE_BAR_ACTION_HIDE = 0;
+  INTELLIGENCE_BAR_ACTION_SHOW = 1;
+}
+enum AIS_FactType {
+  AIS_FACT_TYPE_NONE = 0;
+  AIS_FACT_TYPE_ALERT = 1;
+  AIS_FACT_TYPE_FORCE_LOGOUT = 2;
+  AIS_FACT_TYPE_JUDGE_TIMING_OUT_OF_TIME = 3;
+  AIS_FACT_TYPE_JUDGE_PAY_LIMIT_REACHED = 7;
+  AIS_FACT_TYPE_JUDGE_TIMING_START = 11;
+  AIS_FACT_TYPE_JUDGE_TIMING_HEARTBEAT = 12;
+  AIS_FACT_TYPE_JUDGE_TIMING_END = 13;
+}
+enum AIS_TrackingReportPeriodType {
+  AIS_TRACKING_REPORT_PERIOD_TYPE_DEFAULT = 0;
+  AIS_TRACKING_REPORT_PERIOD_TYPE_LAST_MONTH = 1;
+}
+enum AIS_ReportDataStatusType {
+  AIS_REPORT_DATA_STATUS_TYPE_DISABLED = 0;
+  AIS_REPORT_DATA_STATUS_TYPE_DATA_CALCULATING = 1;
+  AIS_REPORT_DATA_STATUS_TYPE_DATA_COMPLETED = 2;
+}
+message BICommonFields {
+  optional uint64    n_steam_id                                       = 1;
+  optional common_pb.Region i_region                                         = 2;
+  optional string    s_client_build_id                                = 3;
+  optional string    s_server_build_id                                = 4;
+  optional string    s_device_id                                      = 5;
+  optional string    s_device_model                                   = 6;
+  optional string    s_country                                        = 7;
+  optional string    s_steam_country                                  = 8;
+  optional string    s_language                                       = 9;
+  optional string    s_session_id                                     = 10;
+}
+message ProfileData {
+  optional common_pb.ProfileId id                                               = 1;
+  optional string    name                                             = 2;
+  optional uint64    steam_id                                         = 3;
+  optional bool      is_alias                                         = 4;
+  repeated common_pb.Deck decks                                            = 5;
+  optional common_pb.Deck selected_deck                                    = 7;
+  optional common_pb.ServiceHandle last_session                                     = 8;
+  optional common_pb.ProfileLocks profile_locks                                    = 9;
+  optional bool      is_developer                                     = 11;
+  optional common_pb.PlayerProgression progression                                      = 12;
+  optional uint32    migration_version                                = 13;
+  optional common_pb.SessionTime session_start                                    = 14;
+  optional common_pb.SessionTime session_end                                      = 15;
+  optional common_pb.AccountData account_data                                     = 16;
+  optional common_pb.GameConnectionInfo last_game_info                                   = 17;
+  optional common_pb.CosmeticLoadout cosmetic_loadout                                 = 18;
+}
+message ProfileId {
+  optional string    profile_id                                       = 1;
+}
+message ProfileLocks {
+  optional int64     login_lock_ms                                    = 1;
+  optional int64     progression_lock_ms                              = 2;
+}
+message SteamLoginRequestData {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional bytes     steam_auth_ticket                                = 2;
+  optional common_pb.Deck deck                                             = 3;
+  optional common_pb.ClientConfig client_config                                    = 4;
+  optional string    player_name                                      = 5;
+  optional common_pb.Region region                                           = 6;
+  optional common_pb.Country country                                          = 7;
+  optional string    lobby_game_data_hash                             = 8;
+}
+message DevLoginData {
+  optional bool      delete_account_before_login                      = 1;
+}
+message AIS_Instructions {
+  optional common_pb.AIS_FactType type                                             = 1;
+  optional string    url                                              = 2;
+  optional bool      modal                                            = 3;
+}
+message JudgeLoginData {
+  repeated common_pb.AIS_Instructions instructions                                     = 1;
+  optional string    ais_country                                      = 2;
+  optional bool      is_adult                                         = 3;
+  optional common_pb.AIS_GameTrackingReport game_tracking_report                             = 4;
+  optional common_pb.AIS_EnabledConf enabled_config                                   = 5;
+}
+message SteamLoginResponseData {
+  optional uint32    http_response_code                               = 2;
+  optional common_pb.JudgeLoginData judge_login_data                                 = 3;
+}
+message SessionTime {
+  optional int64     session_time_ms                                  = 1;
+}
+message AIPlayerInfo {
+  optional uint32    ai_profile_id                                    = 1;
+  optional bool      is_losing_ai                                     = 2;
+  optional int32     ai_reason                                        = 3;
+  optional double    ai_mmr                                           = 4;
+  optional double    ai_variance                                      = 5;
+  optional common_pb.AICheatModifier ai_cheat_modifier                                = 6;
+}
+message GamePlayerInfo {
+  optional common_pb.PlayerGameHandle player_game_handle                               = 1;
+  optional common_pb.Deck deck                                             = 2;
+  optional uint32    alliance_id                                      = 3;
+  optional uint32    army_id                                          = 4;
+  optional common_pb.MatchmakingRating rating                                           = 5;
+  optional common_pb.PlayerProgression progression                                      = 6;
+  optional uint64    feature_flags                                    = 7;
+  optional common_pb.RecentGameHistory recent_game_history                              = 8;
+  optional common_pb.AIPlayerInfo ai_player_info                                   = 9;
+  optional common_pb.PlayersQueuedTogether queued_with                                      = 10;
+  optional bool      sent_end_of_game_request                         = 16;
+  optional common_pb.ServiceHandle front_handle                                     = 18;
+  optional bool      battle_pass_paid_track_owned                     = 19;
+  optional bool      should_check_for_new_quests                      = 20;
+  optional uint64    previous_seasonal_xp                             = 21;
+  optional uint64    earned_from_match_xp                             = 22;
+  optional uint64    current_seasonal_xp                              = 23;
+  optional common_pb.PracticeVsAIInitiation practice_vs_ai_init                              = 24;
+  optional common_pb.Error last_error                                       = 25;
+  repeated common_pb.GrantedNewReward granted_rewards                                  = 26;
+  optional bool      progression_lock_acquired                        = 27;
+  repeated common_pb.ABetterChoiceExperiment ab_test_experiments                              = 28;
+  optional common_pb.ClientStatTracker client_stats                                     = 29;
+  optional int32     ai_difficulty_level                              = 30;
+  optional common_pb.BICommonFields bi_common_fields                                 = 31;
+}
+message ArmyStatTracker {
+  repeated common_pb.StatSource stats                                            = 1;
+}
+message ArmyGameAnalyticsTracker {
+  repeated common_pb.GameAnalyticsStatSource stats                                            = 1;
+}
+message GameStatTracker {
+  repeated common_pb.ArmyStatTracker army_stat_trackers                               = 1;
+}
+message ExpansionTimestamp {
+  optional int32     order                                            = 1;
+  optional int32     frame                                            = 2;
+}
+message TechTimestamp {
+  optional common_pb.TechBuilding tech_building                                    = 1;
+  optional common_pb.TechTier tech_tier                                        = 2;
+  optional int32     frame                                            = 3;
+}
+message ArmyTimestamps {
+  repeated common_pb.ExpansionTimestamp expansion_timestamps                             = 1;
+  repeated common_pb.TechTimestamp tech_timestamps                                  = 2;
+  repeated common_pb.ExpansionTimestamp destroyed_expansion_timestamps                   = 3;
+}
+message GameAnalyticsStatTracker {
+  repeated common_pb.ArmyGameAnalyticsTracker army_stat_trackers                               = 1;
+  repeated common_pb.ArmyTimestamps army_timestamps                                  = 2;
+  repeated bool      army_conceded                                    = 3;
+}
+message AnalyticsPlayerPing {
+  optional uint32    i_type                                           = 1;
+  repeated int64     a_time                                           = 2;
+}
+message AnalyticsPlayerSpray {
+  optional uint32    i_id                                             = 1;
+  repeated int64     a_time                                           = 2;
+}
+message AnalyticsPlayerEmote {
+  optional uint32    i_id                                             = 1;
+  repeated int64     a_time                                           = 2;
+}
+message AnalyticsPlayerIntelligenceBarAction {
+  optional common_pb.IntelligenceBarAction i_action_type                                    = 1;
+  repeated int64     a_time                                           = 2;
+}
+message AnalyticsUIActions {
+  repeated common_pb.AnalyticsPlayerPing j_pings                                          = 1;
+  repeated common_pb.AnalyticsPlayerSpray j_sprays                                         = 2;
+  repeated common_pb.AnalyticsPlayerEmote j_emotes                                         = 3;
+  repeated common_pb.AnalyticsPlayerIntelligenceBarAction j_intel_bar_actions                              = 4;
+}
+message ClientStatTracker {
+  optional uint32    avg_rtt_ms                                       = 1;
+  optional uint32    avg_fps                                          = 2;
+  optional common_pb.AnalyticsUIActions ui_actions                                       = 3;
+}
+message EndOfGameRequest {
+  optional uint32    winning_alliance_id                              = 1;
+  optional uint64    final_checksum                                   = 2;
+  optional uint32    frame_game_ended                                 = 3;
+  optional common_pb.GameHandle game_handle                                      = 4;
+  optional common_pb.VersionBuild build_version                                    = 5;
+  repeated common_pb.GamePlayerInfo players                                          = 6;
+  optional bool      update_rating                                    = 7;
+  optional uint32    game_length                                      = 8;
+  optional common_pb.Region region                                           = 9;
+  optional common_pb.GameMode game_mode                                        = 10;
+  optional int64     game_start_time_s                                = 11;
+  optional int64     game_end_time_s                                  = 12;
+  optional common_pb.GameStatTracker game_stats                                       = 13;
+  optional common_pb.GameAnalyticsStatTracker game_analytics_stats                             = 14;
+  optional common_pb.ClientStatTracker client_stats                                     = 15;
+  optional uint32    ms_per_frame                                     = 16;
+  optional bool      is_sudden_death                                  = 17;
+  optional bool      was_zombie_game                                  = 18;
+}
+message EndOfGameResponse {
+  optional common_pb.PlayerProgression progression                                      = 1;
+  repeated common_pb.GrantedNewReward new_rewards                                      = 2;
+  optional uint64    feature_flags                                    = 3;
+  repeated common_pb.MatchmakingRating player_ratings                                   = 4;
+  optional common_pb.GameMode game_mode                                        = 5;
+  optional uint32    winning_alliance_id                              = 6;
+}
+message ReconcileProgressionRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.ServiceHandle front_handle                                     = 2;
+  optional common_pb.Region region                                           = 3;
+  optional common_pb.BICommonFields bi_common_fields                                 = 4;
+}
+message ReconcileProgressionResponse {
+  optional common_pb.PlayerProgression player_progression                               = 1;
+  repeated common_pb.GrantedNewReward new_rewards                                      = 2;
+  optional uint64    feature_flags                                    = 3;
+}
+message GamePlayedRecord {
+  optional int64     unix_time_seconds                                = 1;
+  optional common_pb.GameHandle game_handle                                      = 2;
+  optional common_pb.Reward reward                                           = 3;
+  optional common_pb.RewardState reward_state                                     = 4;
+  optional uint64    steam_request_id                                 = 5;
+}
+message RecentGameHistory {
+  repeated common_pb.GamePlayedRecord recent_games                                     = 1;
+}
+message RatingsData {
+  optional common_pb.MatchmakingRating rating_1v1                                       = 1;
+  optional common_pb.MatchmakingRating rating_2v2                                       = 2;
+  optional common_pb.MatchmakingRating rating_2vAI                                      = 3;
+}
+message SurveyCompletedState {
+  optional string    survey_id                                        = 1;
+  optional string    survey_link                                      = 2;
+  optional int64     unix_time_seconds                                = 3;
+  optional bool      completed                                        = 4;
+}
+message SurveysCompleted {
+  optional common_pb.SurveyCompletedState survey_1                                         = 1;
+  optional common_pb.SurveyCompletedState survey_2                                         = 2;
+  optional common_pb.SurveyCompletedState survey_3                                         = 3;
+}
+message AccountData {
+  optional uint64    feature_flags                                    = 1;
+  optional common_pb.RecentGameHistory game_history                                     = 2;
+  optional common_pb.RatingsData ratings                                          = 3;
+  optional int32     ai_difficulty_level                              = 4;
+  optional common_pb.SurveysCompleted surveys_completed                                = 5;
+}
+message EndOfGameProgressionReward {
+  optional common_pb.ProgressionKey key                                              = 1;
+  optional common_pb.ProgressionItemState reward_state                                     = 2;
+}
+message EndOfGameGamePlayedReward {
+  optional common_pb.GamePlayedRecord game_played_reward                               = 1;
+}
+message EndOfGameQuestReward {
+  optional common_pb.QuestKey key                                              = 1;
+  optional int64     instance_id                                      = 2;
+  optional common_pb.QuestItemState reward_state                                     = 3;
+}
+message DailyLoginReward {
+  optional common_pb.DailyLoginRewardTrackKey key                                              = 1;
+  optional common_pb.DailyLoginRewardItemState reward_state                                     = 2;
+}
+message SocialLinkReward {
+  optional common_pb.SocialLinkRewardItemState reward_state                                     = 1;
+}
+message GrantedNewReward {
+  // oneof Reward
+  optional common_pb.EndOfGameProgressionReward progression_reward                               = 10;
+  optional common_pb.EndOfGameGamePlayedReward game_played_reward                               = 11;
+  optional common_pb.EndOfGameQuestReward quest_reward                                     = 12;
+  optional common_pb.DailyLoginReward daily_login_reward                               = 13;
+  optional common_pb.SocialLinkReward social_link_reward                               = 14;
+}
+message CosmeticLoadout {
+  optional common_pb.Cosmetic fatality                                         = 1;
+  optional common_pb.Cosmetic army_color                                       = 2;
+  optional common_pb.Cosmetic hq_skin                                          = 3;
+  optional common_pb.Cosmetic expansion_skin                                   = 4;
+  optional common_pb.Cosmetic worker_skin                                      = 5;
+  optional common_pb.Cosmetic portrait                                         = 6;
+  optional common_pb.Cosmetic banner                                           = 7;
+  optional common_pb.Cosmetic emote_1                                          = 8;
+  optional common_pb.Cosmetic emote_2                                          = 9;
+  optional common_pb.Cosmetic emote_3                                          = 10;
+  optional common_pb.Cosmetic emote_4                                          = 11;
+  optional common_pb.Cosmetic spray                                            = 12;
+}
+message SaveCosmeticLoadoutRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.CosmeticLoadout cosmetic_loadout                                 = 2;
+}
+message SaveCosmeticLoadoutResponse {
+}
+message AIS_EnabledConf {
+  optional bool      time_limit                                       = 1;
+  optional bool      pay_limit                                        = 2;
+  optional bool      tracking_report                                  = 3;
+  optional bool      social_auth_z                                    = 4;
+}
+message AIS_GameTrackingReport {
+  optional int64     total_play_seconds                               = 1;
+  optional int64     total_recharge                                   = 2;
+  optional int64     start_time                                       = 3;
+  optional int64     end_time                                         = 4;
+}
+message ValidateJudgeLoginRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional common_pb.Country country                                          = 2;
+  optional string    locale                                           = 3;
+}
+message ValidateJudgeLoginResponse {
+  optional string    ais_country                                      = 1;
+  optional bool      is_adult                                         = 2;
+  optional common_pb.AIS_EnabledConf enabled_config                                   = 3;
+  optional common_pb.AIS_GameTrackingReport game_tracking_report                             = 4;
+}
+message JudgePayRequest {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional int32     pay_amount                                       = 2;
+}
+message JudgePayResponse {
+  repeated common_pb.AIS_Instructions instructions                                     = 1;
+}
+message ReportPayNotification {
+  optional common_pb.PlayerHandle player_handle                                    = 1;
+  optional int32     pay_amount                                       = 2;
+  optional uint64    pay_order_id                                     = 3;
+}
+message JudgeTimingResponse {
+  repeated common_pb.AIS_Instructions instructions                                     = 1;
+}
+message JudgeTimingNotification {
+  repeated common_pb.AIS_Instructions instructions                                     = 1;
+}
+message DisconnectNotification {
+}

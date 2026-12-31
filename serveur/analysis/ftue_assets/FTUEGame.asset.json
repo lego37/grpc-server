@@ -1,0 +1,253 @@
+{
+  "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 0
+  },
+  "m_Enabled": 1,
+  "m_Script": {
+    "m_FileID": 0,
+    "m_PathID": 5896419789288328506
+  },
+  "m_Name": "FTUEGame",
+  "GlobalConfigConverter": {
+    "rid": 4778730673817518155
+  },
+  "AbilityConfigConverter": {
+    "rid": 4778730666414571534
+  },
+  "ArmiesConverter": {
+    "rid": 4778731122369757187
+  },
+  "InitialActionConverter": {
+    "rid": 1944782652135702535
+  },
+  "references": {
+    "version": 2,
+    "RefIds": [
+      {
+        "rid": 1944782652135702535,
+        "type": {
+          "class": "FTUEInitialActionToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {
+          "_baseConverter": {
+            "rid": 1944782652135702537
+          },
+          "TotalFundTimeInMin": 60
+        }
+      },
+      {
+        "rid": 1944782652135702537,
+        "type": {
+          "class": "InitialActionToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {}
+      },
+      {
+        "rid": 4778730666414571534,
+        "type": {
+          "class": "OverrideAllResearchTime",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {
+          "_baseConverter": {
+            "rid": 4778730673817518117
+          },
+          "ResearchTime": 5.0
+        }
+      },
+      {
+        "rid": 4778730673817518117,
+        "type": {
+          "class": "AbilityDefinitionToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {}
+      },
+      {
+        "rid": 4778730673817518155,
+        "type": {
+          "class": "FTUEGlobalConfigToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {
+          "_baseConverter": {
+            "rid": 4778730673817518156
+          },
+          "GameLengthOverride": 3600,
+          "StartingAmountPrimaryResource": 0,
+          "StartingAmountSecondaryResource": 0,
+          "SupplyCapacity": 300,
+          "HqHealthIncreasePerSupply": 0,
+          "WorkerBuildTime": 5,
+          "CallForHelpDistance": 20,
+          "MaxFollowDistance": 100
+        }
+      },
+      {
+        "rid": 4778730673817518156,
+        "type": {
+          "class": "GlobalConfigToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {
+          "AiAutoJoin": 0,
+          "ShowDynamicTutorial": 0,
+          "AllowSkippingPregameCountdown": 0,
+          "Player0AlwaysWinBalanceOfPower": 0
+        }
+      },
+      {
+        "rid": 4778731122369757187,
+        "type": {
+          "class": "FTUEArmyToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {
+          "_baseConverter": {
+            "rid": 4778731122369757188
+          },
+          "PlayerDeck": {
+            "_name": "Tutorial Deck",
+            "_units": [
+              {
+                "_id": 75
+              },
+              {
+                "_id": 74
+              },
+              {
+                "_id": 76
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 77
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              }
+            ],
+            "_activeAbilities": [
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              }
+            ]
+          },
+          "PlayerCosmetics": {
+            "_savedItems": []
+          },
+          "EnemyPlayerName": {
+            "m_TableReference": {
+              "m_TableCollectionName": "GUID:64b97d6e26e17484595646df1b708c7a"
+            },
+            "m_TableEntryReference": {
+              "m_KeyId": 33941311352733696,
+              "m_Key": ""
+            },
+            "m_FallbackState": 0,
+            "m_WaitForCompletion": 0,
+            "m_LocalVariables": []
+          },
+          "EnemyDeck": {
+            "_name": "FTUE",
+            "_units": [
+              {
+                "_id": 2
+              },
+              {
+                "_id": 1
+              },
+              {
+                "_id": 76
+              },
+              {
+                "_id": 73
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              }
+            ],
+            "_activeAbilities": [
+              {
+                "_id": 1
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              },
+              {
+                "_id": 0
+              }
+            ]
+          },
+          "EnemyCosmetics": {
+            "_savedItems": [
+              {
+                "Slot": {
+                  "_id": 6
+                },
+                "Item": {
+                  "_id": 80
+                }
+              },
+              {
+                "Slot": {
+                  "_id": 5
+                },
+                "Item": {
+                  "_id": 41
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "rid": 4778731122369757188,
+        "type": {
+          "class": "ArmyToProto",
+          "ns": "Uncapped",
+          "asm": "RGame"
+        },
+        "data": {}
+      }
+    ]
+  }
+}

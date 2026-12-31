@@ -1,0 +1,571 @@
+=== 31 Uncapped.UI.HCPurchaseVM comp=6 bind=11 tgt=11 bytes=728575
+  - HCContainer | script -508172582
+      Count -> HCText.text
+  - HC1 | script 1717395440
+      Price -> HCPrice.text
+      PurchaseCount -> PriceText.text
+  - HC2 | script 1717395440
+      Price -> HCPrice.text
+      PurchaseCount -> PriceText.text
+  - HC3 | script 1717395440
+      Price -> HCPrice.text
+      PurchaseCount -> PriceText.text
+  - HC4 | script 1717395440
+      Price -> HCPrice.text
+      PurchaseCount -> PriceText.text
+  - HC5 | script 1717395440
+      Price -> HCPrice.text
+      PurchaseCount -> PriceText.text
+=== 33 Uncapped.UI.UILootBoxInfoVM comp=0 bind=0 tgt=0 bytes=270542
+=== 35 Uncapped.UI.UIShopOpenLootBoxVM comp=1 bind=2 tgt=2 bytes=318000
+  - Shop_OpenLootBoxDialog | script 847178728
+      SeasonLootBoxCount -> OpenLootBoxText.Arg1
+      LootBoxIntKey -> OpenLootBoxText.Arg2
+=== 36 Uncapped.UI.ShopRewardConfirmationVM comp=1 bind=1 tgt=1 bytes=268934
+  - Shop_RewardConfirmationDialog | script 1447364896
+      IntKey -> ItemName.text
+=== 37 Uncapped.UI.UIShopRewardSummaryVM comp=1 bind=4 tgt=4 bytes=274250
+  - Shop_RewardSummaryDialog | script -1073441808
+      HasSeasonItem -> ProgressContainer.active
+      TotalNumberOfSeasonItem -> ProgressText.Arg2
+      NumberOfOwnedSeasonItem -> ProgressText.Arg1
+      SeasonItemProgress -> Fill.fillAmount
+=== 38 Uncapped.UI.UIShopRewardUnlockVM comp=3 bind=13 tgt=13 bytes=375670
+  - Shop_RewardUnlockDialog | script 2123637490
+      TitleText -> Title_Loc.text
+      ShowSeasonProgress -> ProgressContainer.active
+      SeasonProgressCounter -> ProgressText.text
+      ShowPackageRemaining -> PackagesRemainingText.active
+      PackageRemainingText -> PackagesRemainingText.text
+      ShowEquipButton -> EquipButton.active
+      ShowContinueButton -> CancelButton.active
+      ShowSkipButton -> SkipButton.active
+  - CosmeticItem | script -318385883
+      Color -> PreviewImage.color
+      Sprite -> PreviewImage.sprite
+  - CosmeticItem | script 1112502233
+      Rarity -> RarityBorder.color
+      HasItem -> Locked.active
+      Name -> ItemName.text
+=== 39 Uncapped.UI.ShopPurchaseItemVM comp=7 bind=12 tgt=21 bytes=385572
+  - Shop_PurchaseItemDialog | script -1893645737
+      DisplayPrice -> PriceText.text
+      IsHardCurrencyPurchase -> HC.active
+      IsHardCurrencyPurchase -> HCIcon.active
+      IsHardCurrencyPurchase -> SCIcon.active
+      IsSoftCurrencyPurchase -> SC.active
+      IsSoftCurrencyPurchase -> SCIcon.active
+      IsSoftCurrencyPurchase -> HCIcon.active
+      InsufficientType -> ErrorTag.active
+      InsufficientType -> PurchaseButton.active
+      InsufficientType -> ErrorText.text
+      InsufficientType -> Shop_PurchaseItemDialog.FirstValue
+      PurchaseMoreThanOne -> Title_Loc_One.active
+      PurchaseMoreThanOne -> Title_Loc_Multiple.active
+      Amount -> Title_Loc_Multiple.Arg2
+  - Shop_PurchaseItemDialog | script -2102293368
+      ItemIntKey -> Title_Loc_One.Arg1
+      ItemIntKey -> Title_Loc_Multiple.Arg1
+  - Shop_PurchaseItemDialog | script 46744114
+      HasPendingRequest -> PurchaseButton.interactable
+  - Shop_PurchaseItemDialog | script 1957982039
+      ReleasesInOB -> Shop_PurchaseItemDialog.SecondValue
+  - Shop_PurchaseItemDialog | script 1436145482
+      OutputValue -> PurchaseHCButton.active
+  - SC | script -508172582
+      Count -> SCText.text
+  - HC | script -508172582
+      Count -> HCText.text
+=== 41 Uncapped.UI.UIBattlepassPurchaseLevelsVM comp=3 bind=5 tgt=8 bytes=606314
+  - Battlepass_PurchaseLevelsDialog | script 1112506397
+      TotalPurchasePrice -> PriceText.text
+      PurchaseLevelCount -> LevelInput.text
+      PurchaseLevelCount -> Label_loc.Arg1
+      HasEnoughCurrency -> ErrorTag.active
+      HasEnoughCurrency -> PurchaseButton.active
+      HasEnoughCurrency -> PurchaseHCButton.active
+  - SC | script -508172582
+      Count -> SCText.text
+  - HC | script -508172582
+      Count -> HCText.text
+=== 43 Uncapped.UI.UIBattlepassSeasonEndVM comp=0 bind=0 tgt=0 bytes=319536
+=== 44 Uncapped.UI.UIBattlepassSeasonWelcomeVM comp=0 bind=0 tgt=0 bytes=283266
+=== 45 Uncapped.UI.UIBattlepassSkipUnitTutorialVM comp=0 bind=0 tgt=0 bytes=253182
+=== 70 Uncapped.UI.UIShopBPPurchaseVM comp=5 bind=8 tgt=11 bytes=427122
+  - Shop_PurchaseBattlepassDialog | script 35558851
+      BattlePassId -> SeasonText.Arg1
+  - Shop_PurchaseBattlepassDialog | script -1893645737
+      DisplayPrice -> PriceText.text
+      IsHardCurrencyPurchase -> HC.active
+      IsSoftCurrencyPurchase -> SC.active
+      InsufficientType -> PurchaseHCButton.active
+      InsufficientType -> ErrorTag.active
+      InsufficientType -> PurchaseButton.active
+      InsufficientType -> ErrorText.text
+  - Shop_PurchaseBattlepassDialog | script -2102293368
+      ItemIntKey -> Title_Loc.text
+  - SC | script -508172582
+      Count -> SCText.text
+  - HC | script -508172582
+      Count -> HCText.text
+=== 71 Uncapped.UI.BattlePassItemConfirmationVM comp=1 bind=2 tgt=3 bytes=332620
+  - BattlePass_ItemConfirmationDialog | script -180546507
+      LevelPurchased -> PurchaseLevelCount.Arg1
+      IsSingleItem -> EquipCosmetic.active
+      IsSingleItem -> ViewCosmetics.active
+=== 74 Uncapped.UI.BattlepassPostGameVM comp=61 bind=158 tgt=233 bytes=3991978
+  - PostGame_BattlepassRewardsScreen | script 415048601
+      PreviewItemEntitlementType -> CosmeticItemPreview.active
+      PreviewItemEntitlementType -> UnitPreview.active
+      PreviewItemEntitlementType -> CurrencyPreview.active
+      ShowBundleItemList -> BundlePreview.active
+      CurrentLevelProgress -> XPText.Arg1
+      TotalProgressToNextLevel -> XPText.Arg2
+      ShouldPlayItemClaimAnimation -> UnitEarnedAnim.active
+      ShouldPlayItemClaimAnimation -> SoftCurrencyEarnedAnim.active
+      ShouldPlayItemClaimAnimation -> HighlightFill.active
+      ShouldPlayItemClaimAnimation -> EarnedItemGlowContainer.active
+      ShouldPlayItemClaimAnimation -> Cosmetic3DEarnedAnim.active
+      ShouldPlayItemClaimAnimation -> BannerEarnedAnim.active
+      ShouldPlayItemClaimAnimation -> PortraitEarnedAnim.active
+      ShouldPlayItemClaimAnimation -> Spray_EarnedAnim.active
+      ShouldPlayItemClaimAnimation -> Emote_EarnedAnim.active
+      ShouldPlayItemClaimAnimation -> Emote_EarnedAnim2.active
+      ShouldPlayItemClaimAnimation -> VideoEarnedAnimation.active
+      ShouldPlayItemGlitchAnimation -> Unit3DPreview_Glitch.active
+      ShouldPlayItemGlitchAnimation -> Cosmetic3DPreview_Glitch.active
+      ShouldPlayItemGlitchAnimation -> SoftCurrencyPreview_Locked.active
+      ShouldPlayItemGlitchAnimation -> Banner_Glitch.active
+      ShouldPlayItemGlitchAnimation -> Portrait_Glitch.active
+      ShouldPlayItemGlitchAnimation -> Spray_Glitch.active
+      ShouldPlayItemGlitchAnimation -> Emote_Glitch.active
+      ShouldPlayItemGlitchAnimation -> VideoPreview_Glitch.active
+  - PostGame_BattlepassRewardsScreen | script -1721375001
+      IsFirstPage -> PrevPageButton.interactable
+      IsLastPage -> NextPageButton.interactable
+      IsLastPage -> TempRewardsGrid.active
+      HasPages -> PagingContainer.active
+  - Watermarks | script 1230007570
+      Block0 -> 0.color
+      Block1 -> 1.color
+      Block2 -> 2.color
+      Block3 -> 3.color
+      Block4 -> 4.color
+      Block5 -> 5.color
+      Block6 -> 6.color
+      Block7 -> 7.color
+      SteamID64Hex -> id3.Arg1
+      SteamID32 -> id3.Arg1
+      SteamID32 -> id1.Arg1
+      SteamID32Obfuscated -> id4.Arg1
+      SteamID32HexObfuscated -> id5.Arg1
+      SteamID32Hex -> id2.Arg1
+  - UnitPreview | script -518709747
+      SlotSprite -> BuildingIcon.sprite
+      SlotName -> BuildingText.Arg1
+  - UnitPreview | script 802719103
+      UnitName -> UnitName.text
+  - UnitDetails | script -1409974244
+      Value -> UnitDetailedStatsPanel.active
+      Value -> ToggleDetailedStatsButton.IsSelected
+  - AbilityInfo | script -842201044
+      Icon -> Icon.sprite
+      Description -> Description.text
+      Name -> Name.text
+      HasAbility -> AbilityInfo.active
+  - UnitDetailedStatsPanel | script 1336253934
+      HasModifiers -> AttackModifierTitle.active
+  - UnitStatItem_Health | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Health.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Health.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Health | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Health.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Health.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Speed | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Speed.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Speed.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Cycle | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Cycle.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Cycle.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Cycle | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Cycle.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Cycle.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Range | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Range.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Range.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_SplashRadius | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_SplashRadius.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_SplashRadius.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2SplashRadius | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2SplashRadius.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2SplashRadius.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Damage | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Damage.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Damage.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Damage | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Damage.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Damage.EnableHover
+      Text -> Text (TMP) Localized.text
+  - ToggleDetailedStatsButton | script -1980566878
+      HotkeyText -> Label_Loc.Arg1
+  - UnitTraitList | script 757539775
+      NonDomainTraits -> UnitTraitText.Arg1
+      UnitTypeFormattedString -> UnitTypeText.Arg1
+      TargetDomains -> UnitAttacksText.Arg1
+      Description -> UnitDescriptionText.StringReference
+      Description -> UnitDescription.active
+      UnitType -> AntiAir.active
+      UnitType -> AntiBig.active
+      UnitType -> Big.active
+      UnitType -> Small.active
+      UnitType -> Splash.active
+      UnitType -> AttacksAir.active
+  - UnitDescriptionText | script -2096388861
+      IsTextTruncated -> UnitDescriptionText.EnableHover
+      Text -> Text (TMP) Localized.text
+  - CounterList | script 723679504
+      CountersTraits -> CounterText.Arg1
+      CounteredByTraits -> CounteredByText.Arg1
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit1.active
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit2.active
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit3.active
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit1.active
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit2.active
+  - UnitView | script 802719103
+      UnitSprite -> UnitImage.sprite
+      IsRevealed -> UnitImage.enabled
+      UnitName -> Text (TMP) Localized.text
+      IsValid -> Unit3.active
+  - UnitTraitList | script 757539775
+      NonDomainTraits -> UnitTraitText.Arg1
+      UnitTypeFormattedString -> UnitTypeText.Arg1
+      TargetDomains -> UnitAttacksText.Arg1
+      Description -> UnitDescriptionText.StringReference
+      Description -> UnitDescription.active
+      UnitType -> AntiAir.active
+      UnitType -> AntiBig.active
+      UnitType -> Big.active
+      UnitType -> Small.active
+      UnitType -> Splash.active
+      UnitType -> AttacksAir.active
+  - CurrencyPreview | script -393401270
+      CurrencyType -> SoftCurrencyContainer.active
+      CurrencyType -> HardCurrencyContainer.active
+      CurrencyAmount -> CurrencyAmt.Arg1
+      IntKey -> CurrencyAmt.Arg2
+  - BundlePreview | script 1410434979
+      ItemCount -> BundleHeaderText.Arg1
+  - CosmeticItemPreview | script -1684978658
+      Category -> Cosmetic3DPreview.active
+      Category -> UnitCosmetic.active
+      Category -> ArmyColorParent_PostGameBPPreview.active
+      Category -> SprayCosmeticParent.active
+      Category -> CosmeticNameContainer.active
+      Category -> CosmeticDescription.active
+      Category -> Divider.active
+      Category -> Portriat_Generic.active
+      Category -> BannerContainer.active
+      Category -> Cosmetic3DPreview_Anims.active
+      CosmeticItemName -> CosmeticName.text
+      SlotLabel -> CosmeticType.text
+      CosmeticItemDesc -> CosmeticDescription.text
+      HasVideo -> VideoPreview.active
+      HasEmote -> EmotePreviewParent.active
+  - CosmeticItemPreview | script 1112502233
+      Rarity -> TagLine.text
+      Rarity -> TagLine.color
+      Rarity -> RarityTag.active
+      IsCBTOnly -> ClosedBetaInfoContainer.active
+  - VideoPreview | script -127999965
+      VideoClip -> VideoPreview.clip
+      IsVideoLoaded -> VideoPreview.enabled
+      IsVideoLoaded -> Spinner.active
+  - VideoPreview_Glitch | script -127999965
+      VideoClip -> VideoPreview_Glitch.clip
+      IsVideoLoaded -> VideoPreview_Glitch.enabled
+      IsVideoLoaded -> Spinner.active
+  - EmotePreview | script 581111434
+      Dialog -> EmoteText.text
+      IsTypeWriter -> EmoteText.typewriterStartsAutomatically
+      Material -> Avatar.material
+      Animation -> Avatar.Clip
+      Animation -> Avatar.enabled
+      Vfx -> ?.visualEffectAsset
+  - EmotePreview | script 581111434
+      Dialog -> EmoteText.text
+      IsTypeWriter -> EmoteText.typewriterStartsAutomatically
+      Material -> Avatar.material
+      Animation -> Avatar.Clip
+      Animation -> Avatar.enabled
+      Vfx -> ?.visualEffectAsset
+  - EmotePreview | script 581111434
+      Dialog -> EmoteText.text
+      IsTypeWriter -> EmoteText.typewriterStartsAutomatically
+      Material -> Avatar.material
+      Animation -> Avatar.Clip
+      Animation -> Avatar.enabled
+      Vfx -> ?.visualEffectAsset
+  - EmotePreview | script 581111434
+      Dialog -> EmoteText.text
+      IsTypeWriter -> EmoteText.typewriterStartsAutomatically
+      Material -> Avatar.material
+      Animation -> Avatar.Clip
+      Animation -> Avatar.enabled
+      Vfx -> VFX.visualEffectAsset
+  - SprayCosmetic | script -318385883
+      Material -> SprayCosmetic.material
+      Material -> SprayCosmetic.enabled
+      Sprite -> Spray_Glitch.sprite
+      Sprite -> White.sprite
+      Sprite -> Scan.sprite
+  - EquippedBanner | script -318385883
+      Material -> BannerImage.material
+      Animation -> BannerImage.Clip
+      Animation -> BannerImage.enabled
+  - EquippedBanner | script 1112502233
+      Rarity -> RarityBorder.color
+  - Selected Avatar | script -318385883
+      Material -> Selected Avatar.material
+      Animation -> Selected Avatar.Clip
+      Animation -> Selected Avatar.enabled
+      CosmeticType -> Selected Avatar.CosmeticType
+      Sprite -> Portrait_Glitch.sprite
+      Sprite -> White.sprite
+      Sprite -> Scan.sprite
+  - SelectedBanner | script -318385883
+      Material -> BannerImage.material
+      Animation -> BannerImage.Clip
+      Animation -> BannerImage.enabled
+      Sprite -> White.sprite
+      Sprite -> Scan.sprite
+      Sprite -> Banner_Glitch.sprite
+      Sprite -> White (1).sprite
+      Sprite -> White (2).sprite
+  - SelectedBanner | script 1112502233
+      Rarity -> RarityBorder.color
+  - Equipped Avatar | script -318385883
+      Material -> Equipped Avatar.material
+      Animation -> Equipped Avatar.Clip
+      Animation -> Equipped Avatar.enabled
+      CosmeticType -> Equipped Avatar.CosmeticType
+  - Battlepass_TEMP_ProgressionTrackItem_Final | script -516581233
+      IsSelected -> SelectedBorder.active
+  - ProgressBar | script 1910142337
+      FromValue -> ProgressBar.fromValue
+      ToValue -> ProgressBar.toValue
+  - GameCurrencyContainer | script 1957982039
+      ReleasesInOB -> HCButton.active
+  - SCContainer | script -508172582
+      Count -> SCText.text
+  - HCContainer | script -508172582
+      Count -> HCText.text
+=== 75 Uncapped.UI.PostGameLevelUpNoticeVM comp=1 bind=2 tgt=2 bytes=261476
+  - PostGame_LootBoxEarnedDialog | script 1332166026
+      LevelUpText -> DescriptionText.text
+      ItemName -> ItemText.text
+=== 88 Uncapped.UI.PurchaseUnitVM comp=40 bind=74 tgt=99 bytes=2085889
+  - SC | script -508172582
+      Count -> SCText.text
+  - UnitContainer | script -518709747
+      SlotName -> BuildingText.text
+      SlotName -> Section_Building.active
+      SlotSprite -> BuildingIcon.sprite
+  - UnitContainer | script 802719103
+      UnitName -> UnitName.text
+      IsInRotation -> FreeRotationContainer.active
+      UnitSprite -> UnitIcon.sprite
+      UnitFaction -> FactionLogo.sprite
+  - UnitContainer | script -941901862
+      UnlockSource -> UnlockErrorContainer.SecondValue
+      UnlockSource -> PurchaseSCContainer.active
+      UnlockSource -> LockedSourceText.text
+      IsUnlocked -> UnlockErrorContainer.FirstValue
+  - OverviewContent | script -1409974244
+      Value -> UnitDetailedStatsPanel.active
+      Value -> ToggleDetailedStatsButton.IsSelected
+  - DetailedStatsContainer | script -1409974244
+      Value -> UnitDetailedStatsPanel.active
+      Value -> ToggleDetailedStatsButton.IsSelected
+  - UnitDetailedStatsPanel | script 1336253934
+      HasModifiers -> AttackModifierTitle.active
+      UnitType -> ToggleDetailedStatsButton.interactable
+  - UnitStatItem_Health | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Health.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Health.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Health | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Health.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Health.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Speed | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Speed.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Speed.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Cycle | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Cycle.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Cycle.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Cycle | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Cycle.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Cycle.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Range | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Range.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Range.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_SplashRadius | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_SplashRadius.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_SplashRadius.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2SplashRadius | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2SplashRadius.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2SplashRadius.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_Damage | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_Damage.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_Damage.EnableHover
+      Text -> Text (TMP) Localized.text
+  - UnitStatItem_2v2Damage | script -1344532323
+      StatValue -> StatValue.text
+      StatValue -> UnitStatItem_2v2Damage.active
+  - StatName | script -2096388861
+      IsTextTruncated -> UnitStatItem_2v2Damage.EnableHover
+      Text -> Text (TMP) Localized.text
+  - ToggleDetailedStatsButton | script -1980566878
+      HotkeyText -> Label_Loc.Arg1
+  - UnitTraitList | script 757539775
+      NonDomainTraits -> UnitTraitText.Arg1
+      UnitTypeFormattedString -> UnitTypeText.Arg1
+      TargetDomains -> UnitAttacksText.Arg1
+      Description -> UnitDescriptionText.StringReference
+      Description -> UnitDescription.active
+      UnitType -> AntiAir.active
+      UnitType -> AntiBig.active
+      UnitType -> Big.active
+      UnitType -> Small.active
+      UnitType -> Splash.active
+      UnitType -> AttacksAir.active
+  - UnitDescriptionText | script -2096388861
+      IsTextTruncated -> UnitDescriptionText.EnableHover
+      Text -> Text (TMP) Localized.text
+  - Section_Ability | script -842201044
+      Icon -> Icon.sprite
+      Name -> Name.text
+      Description -> Description.text
+      HasAbility -> Section_Ability.active
+  - Description | script -2096388861
+      IsTextTruncated -> Description.EnableHover
+      Text -> Text (TMP) Localized.text
+  - CountersContent | script 723679504
+      Filter -> BuildingFilterDropDown.SelectedEnumValue
+      CountersCount -> Strong_HeaderText.Arg1
+      CountersCount -> Strong_NoItemsContent.active
+      CounteredByCount -> Weak_HeaderText.Arg1
+      CounteredByCount -> Weak_NoItemsContent.active
+      ShouldAutoExpandCounters -> Strong_ExpandButton.isOn
+      ShouldAutoExpandCounteredBy -> Weak_ExpandButton.isOn
+  - UnlockErrorContainer | script 1436145482
+      OutputValue -> UnlockSourceContainer.active
+  - PurchaseSCContainer | script -1893645737
+      IsItemOwned -> OwnedContainer.active
+      IsItemOwned -> UnitPriceContainer.active
+      ShowCurrencyInsufficiency -> ErrorTagSC.active
+      DisplayPrice -> PriceText.text
+      CanPurchaseItem -> PurchaseSCContainer.FirstValue
+  - PurchaseSCContainer | script 46744114
+      HasPendingRequest -> PurchaseSCContainer.SecondValue
+  - PurchaseSCContainer | script 1436145482
+      OutputValue -> PurchaseSCButton.interactable
+  - PurchaseHCContainer | script -1893645737
+      IsItemOwned -> OwnedContainer.active
+      DisplayPrice -> PriceText.text
+      CanPurchaseItem -> UnitPriceContainer.active
+      CanPurchaseItem -> PurchaseHCContainer.FirstValue
+  - PurchaseHCContainer | script 46744114
+      HasPendingRequest -> PurchaseHCContainer.SecondValue
+  - PurchaseHCContainer | script 1436145482
+      OutputValue -> PurchaseHCButton.interactable
+=== 89 Uncapped.UI.SimpleDialogVM comp=1 bind=3 tgt=3 bytes=318051
+  - Common_SimpleDialog | script -1923228025
+      Button1Enabled -> OkButton.active
+      Button2Enabled -> CancelButton.active
+      Button3Enabled -> QuitGameButton.active
+=== 105 Uncapped.UI.RewardGrantedDialogVM comp=0 bind=0 tgt=0 bytes=325393
+=== 107 Uncapped.UI.SpinnerDialogVM comp=1 bind=1 tgt=1 bytes=260109
+  - Common_SpinnerDialog | script 875050371
+      Text -> Title_Loc.StringReference
+=== 109 Uncapped.UI.PurchaseProcessingVM comp=1 bind=1 tgt=1 bytes=274691
+  - Shop_PurchaseProcessingConfirmDialog | script 1089950253
+      Item -> ItemName.text
+=== 143 Uncapped.UI.DailyRewardDialogVM comp=1 bind=2 tgt=2 bytes=318629
+  - Menu_DailyRewards_Dialog | script 2083369203
+      HasNextReward -> NextRewardAvailableContainer.active
+      NextRewardCountdown -> NextAvailableText.Arg1
+=== 145 Uncapped.UI.CBTReturningPlayerDialogVM comp=0 bind=0 tgt=0 bytes=359100

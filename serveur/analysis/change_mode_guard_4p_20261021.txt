@@ -1,0 +1,66 @@
+﻿Contexte : salon 2v2 4/4 (hote UI lego37 + Invite1/2/3 gRPC), clic 1v1.
+Serveur externe 10148 PID 2236 demarre 16:22:51, front_emu.py modifie 17:10:12
+=> processus STALE, sans le garde change_mode (commit f342dc8).
+Le serveur a accepte MODE_1V1 avec 4 membres ; le client a leve :
+
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+UpdateLobbyRequest singleAction ChangeMode
+UpdateLobbyStateResponse Message: { "currentState": { "lobbyState": { "lobbyStatus": "LOBBY_STATUS_OPEN", "hostHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "members": [ { "playerHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "playerFrontHandle": { "handle": "front-1" }, "isHost": true, "lobbyRole": "LOBBY_ROLE_PLAYER", "externalRating": 1500, "league": "MATCHMAKING_LEAGUE_IRON" } ], "gameMode": "MODE_1V1", "region": "REGION_EU" }, "permissions": { "permissions": [ { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_LEAVE" ] } ], "hostPermissions": { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_CHANGE_MODE", "PERMISSION_TYPE_UPDATE_MEMBER", "PERMISSION_TYPE_PROMOTE_HOST", "PERMISSION_TYPE_KICK_MEMBER", "PERMISSION_TYPE_LEAVE", "PERMISSION_TYPE_START_GAME", "PERMISSION_TYPE_INVITE_PLAYER" ] } }, "frontReceiver": { "steamId": "76561200028960933" } } } Error: Ok
+Active lobby update error code: Ok
+UpdateLobbyRequest singleAction ChangeMode
+UpdateLobbyStateResponse Message: { "currentState": { "lobbyState": { "lobbyStatus": "LOBBY_STATUS_OPEN", "hostHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "members": [ { "playerHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "playerFrontHandle": { "handle": "front-1" }, "isHost": true, "lobbyRole": "LOBBY_ROLE_PLAYER", "externalRating": 1500, "league": "MATCHMAKING_LEAGUE_IRON" } ], "gameMode": "MODE_2V2", "region": "REGION_EU" }, "permissions": { "permissions": [ { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_LEAVE" ] } ], "hostPermissions": { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_CHANGE_MODE", "PERMISSION_TYPE_UPDATE_MEMBER", "PERMISSION_TYPE_PROMOTE_HOST", "PERMISSION_TYPE_KICK_MEMBER", "PERMISSION_TYPE_LEAVE", "PERMISSION_TYPE_START_GAME", "PERMISSION_TYPE_INVITE_PLAYER" ] } }, "frontReceiver": { "steamId": "76561200028960933" } } } Error: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+Active lobby update error code: Ok
+UpdateLobbyRequest singleAction ChangeMode
+UpdateLobbyStateResponse Message: { "currentState": { "lobbyState": { "lobbyStatus": "LOBBY_STATUS_FULL", "hostHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "members": [ { "playerHandle": { "playerHandle": { "steamId": "76561200028960933" }, "playerName": "lego37" }, "playerFrontHandle": { "handle": "front-1" }, "isHost": true, "lobbyRole": "LOBBY_ROLE_PLAYER", "externalRating": 1500, "league": "MATCHMAKING_LEAGUE_IRON" }, { "playerHandle": { "playerHandle": { "steamId": "76561200028960934" }, "playerName": "Invite1" }, "playerFrontHandle": { "handle": "front-1" }, "lobbyRole": "LOBBY_ROLE_PLAYER", "roleSlot": 1, "league": "MATCHMAKING_LEAGUE_IRON" }, { "playerHandle": { "playerHandle": { "steamId": "76561200028960935" }, "playerName": "Invite2" }, "playerFrontHandle": { "handle": "front-1" }, "lobbyRole": "LOBBY_ROLE_PLAYER", "roleSlot": 2, "league": "MATCHMAKING_LEAGUE_IRON" }, { "playerHandle": { "playerHandle": { "steamId": "76561200028960936" }, "playerName": "Invite3" }, "playerFrontHandle": { "handle": "front-1" }, "lobbyRole": "LOBBY_ROLE_PLAYER", "roleSlot": 3, "league": "MATCHMAKING_LEAGUE_IRON" } ], "gameMode": "MODE_1V1", "region": "REGION_EU" }, "permissions": { "permissions": [ { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_LEAVE" ] } ], "hostPermissions": { "role": "LOBBY_ROLE_PLAYER", "allowedActions": [ "PERMISSION_TYPE_CHANGE_MODE", "PERMISSION_TYPE_UPDATE_MEMBER", "PERMISSION_TYPE_PROMOTE_HOST", "PERMISSION_TYPE_KICK_MEMBER", "PERMISSION_TYPE_LEAVE", "PERMISSION_TYPE_START_GAME", "PERMISSION_TYPE_INVITE_PLAYER" ] } }, "frontReceiver": { "steamId": "76561200028960933" } } } Error: Ok
+ArgumentOutOfRangeException: Specified argument was out of the range of valid values.
+Parameter name: Lobby player Invite2 has role slot 2 with only 2 available slots.
+  at Uncapped.UI.CustomGameMainScreenVM.RefreshViewModel () [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.UI.CustomGameLobbyManager.SendUpdateActions () [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.UI.CustomGameLobbyManager.OnUpdateLobbyStateResponse (CommonPb.Error error) [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.FrontServerIntegration.ProcessUpdateLobbyStateResponse (FrontPb.UpdateLobbyStateResponse message, CommonPb.Error error) [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.FrontServerIntegration.ProcessMessage (FrontPb.FrontClientConsumer message) [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.ServiceIntegration`3[ClientConsumer,ServerConsumer,ServiceClient].ProcessIncomingMessageQueue () [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.FrontServerIntegration.ProcessUpdate () [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.RGameInstance.ProcessUpdate () [0x00000] in <00000000000000000000000000000000>:0 
+  at Uncapped.RGameSingleton+<ProcessUpdate>d__315.MoveNext () [0x00000] in <00000000000000000000000000000000>:0 
+  at MEC.Timing.Update () [0x00000] in <00000000000000000000000000000000>:0 
+BugsnagUnity.BugsnagLogHandler:LogException(Exception, Object)
+Uncapped.ExceptionInterceptionLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Uncapped.ServiceIntegration`3:ProcessIncomingMessageQueue()
+Uncapped.FrontServerIntegration:ProcessUpdate()
+Uncapped.RGameInstance:ProcessUpdate()
+Uncapped.<ProcessUpdate>d__315:MoveNext()
+MEC.Timing:Update()
+
+[front] ProcessIncomingMessageQueue: Caught Exception above
+0x00007ffc9d5e9ded (UnityPlayer) UnityMain
+0x00007ffc9d5e9b68 (UnityPlayer) UnityMain
+0x00007ffc9d5d0c69 (UnityPlayer) UnityMain
+0x00007ffc9dc6c221 (UnityPlayer) UnityMain
+0x00007ffc9cc6a655 (UnityPlayer) 
+0x00007ffc2b15ecec (GameAssembly) BrotliEncoderHasMoreOutput
+0x00007ffc269492f5 (GameAssembly) BrotliEncoderHasMoreOutput
+0x00007ffc29edcb55 (GameAssembly) BrotliEncoderHasMoreOutput
+
+Extrait front_emu.log (serveur stale) :
+[17:55:19] <<< update_lobby_state_request { update_actions { change_mode { new_mode: MODE_1V1 } } }
+[17:55:19]     update_lobby_state_request : actions=['change_mode'] -> salon statut=2, 4 membre(s), 3 deck(s)
+[17:55:20]     salon : 3 joueur(s) restant(s) apres deconnexion
